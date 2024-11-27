@@ -176,7 +176,7 @@ const Assessment : React.FC = () => {
                 });
                 const confirmation = await Swal.fire({
                     title: 'Add Assessmentm Code / project Code',
-                    text: 'Are you sure you want to add Assessment Code / Project Code ?',
+                    html:'<span style="color: green;">Are you sure you want to add Assessment Code / Project Code ?</span>',
                     // icon: 'warning',
                     showCancelButton: true,
                     confirmButtonColor: '#008000',
@@ -656,7 +656,7 @@ const Assessment : React.FC = () => {
                                             <label htmlFor="horizontalCode_desc" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                                 Assessment Description<span>*</span>
                                             </label>
-                                            <div className="w-full sm:w-3/4">
+                                          
                                             <input
                                                 id="horizontalCode_desc"
                                                 type="text"
@@ -666,20 +666,21 @@ const Assessment : React.FC = () => {
                                                 className="form-input"
                                             />
                                        
+                                       
+                                        
+                                        </div>
                                         {errors.Code_Desc && (
-                                            <div className="error sm:pl-[calc(%+0.5rem)]  sm:text-sm mt-1">
+                                            <div className="error sm:pl-[calc(27%+0.5rem)]   sm:text-sm mt-1">
                                                 {errors.Code_Desc}
                                             </div>
                                         )}
-                                        </div>
-                                        </div>
 
                                             
                                             <div className="flex flex-row items-center w-full gap-2 sm:gap-4">
                                                 <label htmlFor="horizontalAssessment_Code" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                                     Assessment Code / Project Code<span>*</span>
                                                 </label>
-                                                <div className="w-full sm:w-3/4">
+                                               
                                                 <input
                                                     id="horizontalAssessment_Code"
                                                     type="text"
@@ -690,19 +691,20 @@ const Assessment : React.FC = () => {
                                                 />
                                                    {/* {errors.Assessment_Code && <div className="text-red-500 test2">{errors.Assessment_Code}</div>} */}
                                             
-                                            {errors.Assessment_Code && (
-                                            <div className="error sm:pl-[calc(%+0.5rem)]  sm:text-sm mt-1 ">
+                                          
+                                       
+                                        </div>
+                                        {errors.Assessment_Code && (
+                                            <div className="error sm:pl-[calc(27%+0.5rem)]   sm:text-sm mt-1 ">
                                                 {errors.Assessment_Code}
                                             </div>
                                         )}
-                                        </div>
-                                        </div>
                         
                                             <div className="flex flex-row items-center w-full gap-7 sm:gap-4">
                                                 <label htmlFor="horizontalFrom_Date" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                                     From Date<span>*</span>
                                                 </label>
-                                                <div className="w-full sm:w-3/4">
+                                               
                                                 <input
                                                     id="horizontalFrom_Date"
                                                     type="date"
@@ -711,18 +713,19 @@ const Assessment : React.FC = () => {
                                                     onChange={(e) => handleInputChange('From_Date', e.target.value)}
                                                 />
                                                
-                                           {errors.From_Date && (
-                                            <div className="error sm:pl-[calc(%+0.5rem)]  sm:text-sm mt-1 ">
+                                          
+                                       
+                                        </div>
+                                        {errors.From_Date && (
+                                            <div className="error sm:pl-[calc(27%+0.5rem)]  sm:text-sm mt-1 ">
                                                 {errors.From_Date}
                                             </div>
                                         )}
-                                        </div>
-                                        </div>
                                             <div className="flex flex-row items-center w-full gap-7 sm:gap-4">
                                                 <label htmlFor="horizontalTo_Date" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                                     To Date<span>*</span>
                                                 </label>
-                                                <div className="w-full sm:w-3/4">
+                                              
                                                 <input
                                                     id="horizontalTo_Date"
                                                     type="date"
@@ -731,20 +734,20 @@ const Assessment : React.FC = () => {
                                                     onChange={(e) => handleInputChange('To_Date', e.target.value)}
                                                     min={inputValues.From_Date ? new Date(minToDate).toISOString().split('T')[0] : ''}
                                                 />
-                                            {errors.To_Date && (
-                                            <div className="error sm:pl-[calc(%+0.5rem)]  sm:text-sm mt-1">
+                                            
+                                       
+                                        </div>
+                                        {errors.To_Date && (
+                                            <div className="error sm:pl-[calc(27%+0.5rem)]  sm:text-sm mt-1">
                                                 {errors.To_Date}
                                             </div>
                                         )}
-                                        </div>
-                                        </div>
-                                          
                                             
                                             <div className="flex flex-row items-center w-full gap-7 sm:gap-4">
                                                 <label htmlFor="horizontalService_From" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                                     Service From Date<span>*</span>
                                                 </label>
-                                                <div className="w-full sm:w-3/4">
+                                                
                                                 <input
                                                     id="horizontalService_From"
                                                     type="date"
@@ -753,18 +756,18 @@ const Assessment : React.FC = () => {
                                                     onChange={(e) => handleInputChange('Service_From', e.target.value)}
                                                 />
                                             
-                                            {errors.Service_From && (
-                                            <div className="error sm:pl-[calc(%+0.5rem)]  sm:text-sm mt-1 ">
+                                          
+                                        
+                                        </div>
+                                        {errors.Service_From && (
+                                            <div className="error sm:pl-[calc(27%+0.5rem)]   sm:text-sm mt-1 ">
                                                 {errors.Service_From}
                                             </div>
                                         )}
-                                        </div>
-                                        </div>
                                             <div className="flex flex-row items-center w-full gap-7 sm:gap-4">
                                                 <label htmlFor="horizontalService_To" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                                     Service To Date<span>*</span>
                                                 </label>
-                                                <div className="w-full sm:w-3/4">
                                                 <input
                                                     id="horizontalService_To"
                                                     type="date"
@@ -774,13 +777,15 @@ const Assessment : React.FC = () => {
                                                     min={inputValues.Service_From ? new Date(minToDate2).toISOString().split('T')[0] : ''}
                                                 />
                                               
-                                            {errors.Service_To && (
-                                            <div className="error sm:pl-[calc(%+0.5rem)]  sm:text-sm mt-1 ">
+                                            
+                                       
+
+                                        </div>
+                                        {errors.Service_To && (
+                                            <div className="error sm:pl-[calc(27%+0.5rem)]  sm:text-sm mt-1 ">
                                                 {errors.Service_To}
                                             </div>
                                         )}
-                                        </div>
-                                        </div>
                                             <div className="mt-8 flex items-center justify-end">
                                                 <button type="button" className="btn btn-danger danger test2" onClick={handleModal}>
                                                     Close
@@ -899,7 +904,7 @@ const Assessment : React.FC = () => {
                                             </form>
                                             <div className="mt-8 flex items-center justify-end">
                                                 <button type="button" className="btn btn-danger danger test2" onClick={handleModal}>
-                                                    cancel
+                                                    Cancel
                                                 </button>
                                                 <button type="button" className="btn btn-primary button_color test2 ltr:ml-4 rtl:mr-4" onClick={handleEditAssessment}>
                                                     Save

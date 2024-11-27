@@ -57,7 +57,7 @@ const ActiveUnassignedBusDetails : React.FC = () => {
     const [InvoiceData , setInvoiceData] = useState<Invoice[]>([]);
     const access_token = localStorage.getItem('approver1_access_token');
     const [loading, setLoading] = useState(true); // State to track loading
-    const has_assessment_codes=localStorage.getItem('has_assessment_codes')=='1';
+    const has_assessment_codes=localStorage.getItem('approver1_has_assessment_codes')=='1';
     const [modal1, setModal1] = useState(false);
     const [bookingIds, setBookingIds] = useState<number[]>([]);
     const [currentBookingIndex, setCurrentBookingIndex] = useState(index);

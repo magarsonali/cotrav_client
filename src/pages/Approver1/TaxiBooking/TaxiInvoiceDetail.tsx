@@ -98,7 +98,7 @@ const Detail: React.FC = () => {
     const navigate = useNavigate();
     const [loading, setLoading] = useState(true); // State to track loading
     const [modal1, setModal1] = useState(false);
-    const has_assessment_codes = localStorage.getItem('has_assessment_codes') == '1';
+    const has_assessment_codes = localStorage.getItem('approver1_has_assessment_codes') == '1';
 
     var paramsId = useParams(); // Destructure 'id' from the params
 

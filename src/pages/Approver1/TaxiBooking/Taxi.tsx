@@ -900,7 +900,7 @@ const Taxi: React.FC = () => {
                 // console.log(formData.toString());
                 const confirmation = await Swal.fire({
                     title: 'Reject Booking',
-                    text: 'Are you sure you want to reject this booking?',
+                    html: `<span style="color: red;">Are you sure you want to reject this taxi booking?</span><br/><strong>Booking ID: ${id}</strong>`,
                     // icon: 'warning',
                     showCancelButton: true,
                     confirmButtonColor: '#d33',
@@ -921,7 +921,7 @@ const Taxi: React.FC = () => {
                     const data = await response.json();
                     // console.log(data);
                     // console.log(data);
-                    if (response.ok) {
+                    if (response.ok && data.success=='1') {
                         setModal5(false);
                         setInputValues({
                             fromdate: '',
@@ -938,9 +938,11 @@ const Taxi: React.FC = () => {
                     } else {
                         // Handle error or display error message
                         Swal.fire({
-                            title: 'Error',
-                            text: 'Failed to cancel booking. Please try again later.',
+                            title: 'Time Limit Exceeded',
+  
+                            text: 'You can no longer reject the booking as the time limit has passed..',
                             icon: 'error',
+                            customClass: 'sweet-alerts',
                         });
                     }
                 }
@@ -977,7 +979,7 @@ const Taxi: React.FC = () => {
                 const confirmation = await Swal.fire({
                     title: 'Approve Booking',
                     // text: 'Are you sure you want to approve this taxi booking?',
-                    html: '<span style="color: green;">Are you sure you want to approve this Taxi booking?</span>',
+                    html: `<span style="color: green;">Are you sure you want to approve this taxi booking?</span><br/><span style="color:blue;">Booking ID: ${id}</span>`,
                     showCancelButton: true,
                     confirmButtonColor: '#008000',
                     cancelButtonColor: '#3085d6',
@@ -996,7 +998,7 @@ const Taxi: React.FC = () => {
                         body: formData.toString(),
                     });
                     const data = await response.json();
-                    console.log(data);
+                    // console.log(data);
                     if (response.ok && data.success === '1') {
                         // Display success message
 // Immediately show "Accepted"
@@ -1014,9 +1016,10 @@ setAcceptIds((prevIds) => [...prevIds, id]);
                     } else {
                         // Handle error or display error message
                         Swal.fire({
-                            title: 'Booking Error',
-                            text: 'Cannot Accept the Booking.',
-                            icon: 'error',
+                            title: 'Time Limit Exceeded',
+  
+                            text: 'You can no longer approve the booking as the time limit has passed..',
+                            // icon: 'error',
                             customClass: 'sweet-alerts',
                         });
                     }

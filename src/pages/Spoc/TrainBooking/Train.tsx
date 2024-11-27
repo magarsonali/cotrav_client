@@ -851,7 +851,7 @@ const OrderSorting : React.FC = () => {
                 // Show confirmation dialog
                 const confirmation = await Swal.fire({
                   title: 'Confirm Cancellation',
-                  text: 'Are you sure you want to cancel this booking?',
+                  html: `<span style="color: red;">Are you sure you want to cancel this train booking?</span><br/><strong>Booking ID: ${id}</strong>`,
                   // icon: 'warning',
                   showCancelButton: true,
                   confirmButtonColor: '#d33',
@@ -1020,7 +1020,7 @@ const confirmation = await Swal.fire({
                 const confirmation = await Swal.fire({
                     title: 'Approve Booking',
                     // text: 'Are you sure you want to approve this taxi booking?',
-                    html: '<span style="color: green;">Are you sure you want to approve this Train booking?</span>',
+                    html: `<span style="color: green;">Are you sure you want to approve this train booking?</span><br/><span style="color:blue;">Booking ID: ${referenceNo}</span>`,
                     showCancelButton: true,
                     confirmButtonColor: '#008000',
                     cancelButtonColor: '#3085d6',
@@ -1088,7 +1088,7 @@ const confirmation = await Swal.fire({
   // console.log(formData.toString());
               const confirmation = await Swal.fire({
                   title: 'Reject Booking',
-                  text: 'Are You Sure You Want To Reject This Train Booking?',
+                  html: `<span style="color: red;">Are you sure you want to reject this train booking?</span><br/><strong>Booking ID: ${referenceNo}</strong>`,
                   showCancelButton: true,
                   confirmButtonColor: '#d33',
                   cancelButtonColor: '#3085d6',
@@ -1120,12 +1120,23 @@ const confirmation = await Swal.fire({
           console.error('Error during rejection process:', error);
       }
   };
-  const handleSearch = () => {
-    // Navigate to home page with data
-    navigate(`/Spoc/Train/Search`, { state: { InputValues } });
-    // console.log(InputValues.date2);
+  
+const handleSearch = () => {
+  const { reference_no2, prn_no1, date2, spoc_name2, city1 } = InputValues;
+  // console.log(date);
+  // Check if all fields are empty
+  if (!reference_no2 && !prn_no1 && !date2 && !spoc_name2 &&! city1) {
+      Swal.fire({
+          title: 'Field Required',
+          text: 'Please fill in at least one field to proceed.',
+          customClass: 'sweet-alerts',
+          confirmButtonText: 'OK',
+      });
+      return; // Stop further execution
+  }
 
-    // console.log(InputValues.date);
+  // Navigate if at least one field is filled
+  navigate(`/Spoc/Train/Search`, { state: { InputValues } });
 };
   const handleClear= ()=>{
     setModal5(false);
@@ -1222,26 +1233,26 @@ const confirmation = await Swal.fire({
                                         />
                                     </div>
                                     <div className="flex sm:flex-row flex-col">
-                                        <label htmlFor="horizontalPassword" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                            Journey Date
-                                        </label>
-                                        <Flatpickr
-                                                        data-enable-time
-                                                        options={{
-                                                            enableTime: false, // Since you are using the 'YYYY-MM-DD' format, you probably want to disable time selection
-                                                            dateFormat: 'Y-m-d',
-                                                            position: isRtl ? 'auto right' : 'auto left',
-                                                        }}
-                                                        value={InputValues.date2}
-                                                        onChange={(date: Date[]) => {
-                                                            // Format the date before updating the state
-                                                            const formattedDate = format(date[0], 'yyyy-MM-dd'); // format using 'yyyy-MM-dd'
-                                                            handleInputChange('date2', formattedDate); // Pass the formatted date to your handler
-                                                        }}
-                                                        placeholder="yyyy-mm-dd"
-                                                        className="form-input text-white-dark"
-                                                    />
-                                    </div>
+                                                        <label htmlFor="horizontalPassword" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                                            Journey Date
+                                                        </label>
+                                                        <Flatpickr
+                                                            data-enable-time
+                                                            options={{
+                                                                enableTime: false, // Disable time selection
+                                                                dateFormat: 'd-m-Y', // Show as DD-MM-YYYY
+                                                                position: isRtl ? 'auto right' : 'auto left',
+                                                            }}
+                                                            value={InputValues.date2 ? new Date(InputValues.date2) : ''} // Ensure value is a valid Date or an empty string
+                                                            onChange={(date: Date[]) => {
+                                                                // Format the date as 'YYYY-MM-DD' and update the state
+                                                                const formattedDate = format(date[0], 'yyyy-MM-dd'); // Convert to 'YYYY-MM-DD'
+                                                                handleInputChange('date2', formattedDate); // Pass the formatted date to the handler
+                                                            }}
+                                                            placeholder="dd-mm-yyyy"
+                                                            className="form-input text-white-dark"
+                                                        />
+                                                    </div>
                                     {/* <div className="flex sm:flex-row flex-col">
                                         <label htmlFor="horizontalPassword" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                             SPOC Name
@@ -1330,7 +1341,7 @@ const confirmation = await Swal.fire({
                                     <div className="flex sm:flex-row flex-col">
                                         <label
                                             htmlFor="horizontalAssessmentCode"
-                                            className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2"
+                                            className="mb-0 sm:w-1/2 sm:ltr:mr-2 rtl:ml-2"
                                         >
                                             Rejection Reason
                                         </label>

@@ -519,7 +519,7 @@ setModal1(false);
                                                     <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                                         Sub Group Name<span>*</span>
                                                     </label>
-                                                    <div className="w-full sm:w-3/4">
+                                                    
                                                     <input
                                                         id="horizontalName"
                                                         type="text"
@@ -528,15 +528,15 @@ setModal1(false);
                                                         value={inputValues.subgroup_name}
                                                         onChange={(e) => handleInputChange('subgroup_name', e.target.value)}
                                                     />
-                                                       {errors.subgroup_name && <div className="error sm:pl-[calc(%+0.5rem)]  sm:text-sm mt-1">{errors.subgroup_name}</div>}
+                                                      
                                                        </div>
-                                                </div>
+                                                       {errors.subgroup_name && <div className="error sm:pl-[calc(27%+0.5rem)]  sm:text-sm mt-1">{errors.subgroup_name}</div>}
                                                 
                                                 <div className="flex flex-row items-center w-full gap-4">
                                                     <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                                         Approver Name<span>*</span>
                                                     </label>
-                                                    <div className="w-full sm:w-3/4">
+                                                  
                                                     <input
                                                         id="horizontalName"
                                                         type="text"
@@ -545,15 +545,14 @@ setModal1(false);
                                                         value={inputValues.auth_name}
                                                         onChange={(e) => handleInputChange('auth_name', e.target.value)}
                                                     />
-                                                     {errors.auth_name && <div className="error sm:pl-[calc(%+0.5rem)]  sm:text-sm mt-1 ">{errors.auth_name}</div>}
+                                                     
                                                 </div>
-                                                </div>
-                                                
+                                                {errors.auth_name && <div className="error sm:pl-[calc(27%+0.5rem)]  sm:text-sm mt-1 ">{errors.auth_name}</div>}
                                                 <div className="flex flex-row items-center w-full gap-4">
                                                     <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                                         Approver Email<span>*</span>
                                                     </label>
-                                                    <div className="w-full sm:w-3/4">
+                                                
                                                     <input
                                                         id="horizontalName"
                                                         type="text"
@@ -562,15 +561,15 @@ setModal1(false);
                                                         value={inputValues.subgroup_auth_email}
                                                         onChange={(e) => handleInputChange('subgroup_auth_email', e.target.value)}
                                                     />
-                                                       {errors.subgroup_auth_email && <div className="error sm:pl-[calc(%+0.5rem)]  sm:text-sm mt-1 ">{errors.subgroup_auth_email}</div>}
+                                                       
                                                     </div>
-                                                </div>
+                                                    {errors.subgroup_auth_email && <div className="error sm:pl-[calc(27%+0.5rem)]  sm:text-sm mt-1 ">{errors.subgroup_auth_email}</div>}
                                              <div className="flex flex-row items-center w-full gap-4">
                                                     <label htmlFor="horizontalSpocid" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                                         Group<span>*</span>
                                                     </label>
                                                     
-                                                    <div className="w-full sm:w-3/4">
+                                                  
                                                     <select
                                                         id="ctnSelect1"
                                                         className="form-select text-white-dark"
@@ -586,15 +585,14 @@ setModal1(false);
                                                                 </option>
                                                             ))}
                                                     </select>
-                                                    {errors.group_id && <div className="error sm:pl-[calc(%+0.5rem)]  sm:text-sm mt-1">{errors.group_id}</div>}
+                                                   
                                                 </div>
-                                                </div>
-                                               
+                                                {errors.group_id && <div className="error sm:pl-[calc(27%+0.5rem)]  sm:text-sm mt-1">{errors.group_id}</div>}
                                                 <div className="flex flex-row items-center w-full gap-4">
                                                     <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                                         Group Approver Contact No<span>*</span>
                                                     </label>
-                                                    <div className="w-full sm:w-3/4">
+                                                   
                                                     <input
                                                         id="horizontalName"
                                                         type="text"
@@ -607,15 +605,15 @@ setModal1(false);
                                                         
                                                       
                                                     />
-                                                    {errors.subgroup_auth_contact && <div className="error sm:pl-[calc(%+0.5rem)]  sm:text-sm mt-1">{errors.subgroup_auth_contact}</div>}
+                                                    
                                                 </div>
-                                                </div>
+                                                {errors.subgroup_auth_contact && <div className="error sm:pl-[calc(27%+0.5rem)]  sm:text-sm mt-1">{errors.subgroup_auth_contact}</div>}
                                                 
                                                 <div className="flex flex-row items-center w-full gap-2 sm:gap-4">
                                                     <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                                         Approver Password<span>*</span>
                                                     </label>
-                                                    <div className="w-full sm:w-3/4">
+                                                   
                                                     <input
                                                         id="horizontalName"
                                                         type="text"
@@ -624,15 +622,15 @@ setModal1(false);
                                                         value={inputValues.approve_password}
                                                         onChange={(e) => handleInputChange('approve_password', e.target.value)}
                                                     />
-                                                    {errors.approve_password && <div className="error sm:pl-[calc(%+0.5rem)]  sm:text-sm mt-1">{errors.approve_password}</div>}
+                                                   
                                                     </div>
-                                                </div>
+                                                    {errors.approve_password && <div className="error sm:pl-[calc(27%+0.5rem)]  sm:text-sm mt-1">{errors.approve_password}</div>}
                                                 
                                                 <div className="flex flex-row items-center w-full gap-4">
                                                     <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                                         Approver Empolyee ID<span>*</span>
                                                     </label>
-                                                    <div className="w-full sm:w-3/4">
+                                                   
                                                     <input
                                                         id="horizontalName"
                                                         type="text"
@@ -641,9 +639,9 @@ setModal1(false);
                                                         value={inputValues.approve_id}
                                                         onChange={(e) => handleInputChange('approve_id', e.target.value)}
                                                     />
-                                                     {errors.approve_id && <div className="error sm:pl-[calc(%+0.5rem)]  sm:text-sm mt-1 ">{errors.approve_id}</div>}
+                                                    
                                                     </div>
-                                                </div>
+                                                    {errors.approve_id && <div className="error sm:pl-[calc(27%+0.5rem)]  sm:text-sm mt-1 ">{errors.approve_id}</div>}
                                                
                                                 <div className="flex flex-row items-center w-full gap-4">
                                                     <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">

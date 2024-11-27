@@ -65,7 +65,7 @@ const Detail: React.FC = () => {
     const [Data, setData] = useState<PackageData>();
 
     const access_token = localStorage.getItem('spoc_access_token');
-    const has_assessment_codes = localStorage.getItem('has_assessment_codes') == '1';
+    const has_assessment_codes = localStorage.getItem('spoc_has_assessment_codes') == '1';
     const [status, setStatus] = useState('');
     const [invoice_id, setInvoice] = useState('');
     const navigate = useNavigate();

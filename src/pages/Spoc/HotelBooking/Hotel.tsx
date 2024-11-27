@@ -498,7 +498,7 @@ const Hotel : React.FC = () => {
                 // Show confirmation dialog
                 const confirmation = await Swal.fire({
                     title: 'Confirm Cancellation',
-                    text: 'Are you sure you want to cancel this booking?',
+                    html: `<span style="color: red;">Are you sure you want to cancel this hotel booking?</span><br/><strong>Booking ID: ${id}</strong>`,
                     // icon: 'warning',
                     showCancelButton: true,
                     confirmButtonColor: '#d33',
@@ -533,8 +533,9 @@ const Hotel : React.FC = () => {
                     } else {
                         // Handle error or display error message
                         Swal.fire({
-                          title: 'Cancellation Denied',
-                          text: 'You are not allowed to cancel this booking.',
+                          title: 'Time Limit Exceeded',
+
+                          text: 'You can no longer approve or reject the booking as the time limit has passed..',
                           icon: 'error',
                           customClass: 'sweet-alerts',
                       });
@@ -1052,7 +1053,7 @@ const Hotel : React.FC = () => {
                 const confirmation = await Swal.fire({
                     title: 'Approve Booking',
                     // text: 'Are you sure you want to approve this ho booking?',
-                    html: '<span style="color: green;">Are you sure you want to approve this hotel booking?</span>',
+                    html: `<span style="color: green;">Are you sure you want to approve this hotel booking?</span><br/><span style="color:blue;">Booking ID: ${referenceNo}</span>`,
                     
                     showCancelButton: true,
                     confirmButtonColor: '#008000',
@@ -1120,7 +1121,7 @@ const Hotel : React.FC = () => {
   // console.log(formData.toString());
               const confirmation = await Swal.fire({
                   title: 'Reject Booking',
-                  text: 'Are You Sure You Want To Reject This Hotel Booking?',
+                  html: `<span style="color: red;">Are you sure you want to reject this hotel booking?</span><br/><strong>Booking ID: ${referenceNo}</strong>`,
                   showCancelButton: true,
                   confirmButtonColor: '#d33',
                   cancelButtonColor: '#3085d6',
@@ -1174,13 +1175,24 @@ setModal2(false);
         date3: '',
     })
   }
-  const handleSearch = () => {
-    // Navigate to home page with data
-    navigate(`/Spoc/Hotel/Search`, { state: { InputValues } });
-    // console.log(InputValues.date1);
+ 
+const handleSearch = () => {
+  const { reference_no3, prn_no2, date3, spoc_name3,city2 } = InputValues;
+  // console.log(date);
+  // Check if all fields are empty
+  if (!reference_no3 && !date3 && !spoc_name3 && !city2 && !prn_no2) {
+      Swal.fire({
+          title: 'Field Required',
+          text: 'Please fill in at least one field to proceed.',
+          customClass: 'sweet-alerts',
+          confirmButtonText: 'OK',
+      });
+      return; // Stop further execution
+  }
 
-    // console.log(InputValues.date);
-}
+  // Navigate if at least one field is filled
+  navigate(`/Spoc/Hotel/Search`, { state: { InputValues } });
+};
     return (
         <div>
            <div className="mb-5">
@@ -1342,26 +1354,27 @@ setModal2(false);
                                         />
                                     </div>
                                     <div className="flex sm:flex-row flex-col">
-                                        <label htmlFor="hoteldate" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                            Check-In Date
-                                        </label>
-                                        <Flatpickr
+                                                    <label htmlFor="horizontalPassword" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                                    Check-In Date
+                                                    </label>
+                                                    <Flatpickr
                                                         data-enable-time
                                                         options={{
-                                                            enableTime: false, // Since you are using the 'YYYY-MM-DD' format, you probably want to disable time selection
-                                                            dateFormat: 'Y-m-d',
+                                                            enableTime: false, // Disable time selection
+                                                            dateFormat: 'd-m-Y', // Show as DD-MM-YYYY
                                                             position: isRtl ? 'auto right' : 'auto left',
                                                         }}
-                                                        value={InputValues.date3}
+                                                        value={InputValues.date3 ? new Date(InputValues.date3) : ''} // Ensure value is a valid Date or an empty string
                                                         onChange={(date: Date[]) => {
-                                                            // Format the date before updating the state
-                                                            const formattedDate = format(date[0], 'yyyy-MM-dd'); // format using 'yyyy-MM-dd'
-                                                            handleInputChange('date3', formattedDate); // Pass the formatted date to your handler
+                                                            // Format the date as 'YYYY-MM-DD' and update the state
+                                                            const formattedDate = format(date[0], 'yyyy-MM-dd'); // Convert to 'YYYY-MM-DD'
+                                                            handleInputChange('date3', formattedDate); // Pass the formatted date to the handler
                                                         }}
-                                                        placeholder="yyyy-mm-dd"
+                                                        placeholder="dd-mm-yyyy"
                                                         className="form-input text-white-dark"
                                                     />
-                                    </div>
+                                                </div>
+                                   
                                     {/* <div className="flex sm:flex-row flex-col">
                                         <label htmlFor="hotelspoc" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                             SPOC Name
@@ -1724,19 +1737,19 @@ setModal2(false);
                                                               return formatDate(row.dep_datetime); // or return an empty string, or a different JSX element
                                                             }
                                                           }, },
-                                                        { accessor: 'room_occupancy', title: 'Room Occupancy', sortable: true, render: (row) => {
-                                                            const isMobileView = window.innerWidth <= 768; // adjust the breakpoint value as needed
-                                                            if (isMobileView) {
-                                                              return (
-                                                                <div className="table-row">
-                                                                  <span className="label">Room Occupancy</span>
-                                                                  <span className="data">{row.room_occupancy}</span>
-                                                                </div>
-                                                              );
-                                                            } else {
-                                                              return row.room_occupancy; // or return an empty string, or a different JSX element
-                                                            }
-                                                          }, },
+                                                        // { accessor: 'room_occupancy', title: 'Room Occupancy', sortable: true, render: (row) => {
+                                                        //     const isMobileView = window.innerWidth <= 768; // adjust the breakpoint value as needed
+                                                        //     if (isMobileView) {
+                                                        //       return (
+                                                        //         <div className="table-row">
+                                                        //           <span className="label">Room Occupancy</span>
+                                                        //           <span className="data">{row.room_occupancy}</span>
+                                                        //         </div>
+                                                        //       );
+                                                        //     } else {
+                                                        //       return row.room_occupancy; // or return an empty string, or a different JSX element
+                                                        //     }
+                                                        //   }, },
                                                         { accessor: 'days', title: 'Room Nights', sortable: true, render: (row) => {
                                                             const isMobileView = window.innerWidth <= 768; // adjust the breakpoint value as needed
                                                             if (isMobileView) {

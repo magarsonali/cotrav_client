@@ -84,7 +84,7 @@ const ActiveUnassignTrainDetail: React.FC = () => {
     const [passengerData, setPassengerData] = useState<Passenger[]>([]);
     const [companyData, setCompanyData] = useState<Company[]>([]);
     const access_token = localStorage.getItem('admin_access_token');
-    const has_assessment_codes = localStorage.getItem('has_assessment_codes') == '1';
+    const has_assessment_codes = localStorage.getItem('admin_has_assessment_codes') == '1';
     const [status, setStatus] = useState('');
     const [Package, setPackage] = useState('');
     const [invoice_id, setInvoice] = useState('');

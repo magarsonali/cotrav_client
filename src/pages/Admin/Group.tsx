@@ -684,7 +684,7 @@ group_name2: '',
                                                     <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2 ">
                                                         Group Name<span>*</span>
                                                     </label>
-                                                    <div className="w-full sm:w-3/4">
+                                                   
                                                     <input
                                                         id="horizontalName"
                                                         type="text"
@@ -693,19 +693,19 @@ group_name2: '',
                                                         onChange={(e) => handleInputChange('group_name', e.target.value)}
                                                         className="form-input "
                                                     />
-                                                    {errors.group_name && (
-                                                <div className="error sm:pl-[calc(%+0.5rem)]  sm:text-sm mt-1 ">
+                                                    
+                                                   
+                                                </div>
+                                                {errors.group_name && (
+                                                <div className="error sm:pl-[calc(27%+0.5rem)]  sm:text-sm mt-1 ">
                                                     {errors.group_name}
                                                 </div>
                                             )}
-                                                    </div>
-                                                </div>
-                                                
                                                 <div className="flex flex-row items-center w-full gap-4">
                                                     <label htmlFor="horizontalEmail" className="w-1/4  sm:ltr:mr-2 rtl:ml-2">
                                                         Group Approver Name<span>*</span>
                                                     </label>
-                                                    <div className="w-full sm:w-3/4">
+                                                   
                                                     <input
                                                         id="horizontalName"
                                                         type="text"
@@ -714,20 +714,20 @@ group_name2: '',
                                                         onChange={(e) => handleInputChange('auth_name', e.target.value)}
                                                         className="form-input"
                                                     />
-                                                     {errors.auth_name && (
-                                                <div className="error sm:pl-[calc(%+0.5rem)]  sm:text-sm mt-1 ">
+                                                     
+                                               
+                                                </div>
+                                                {errors.auth_name && (
+                                                <div className="error sm:pl-[calc(27%+0.5rem)]  sm:text-sm mt-1 ">
                                                     {errors.auth_name}
                                                 </div>
                                             )}
-                                                </div>
-                                                </div>
-                                                
                                                
                                                 <div className="flex flex-row items-center w-full gap-4">
                                                     <label htmlFor="horizontalEmail" className=" w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                                         Group Approver Email<span>*</span>
                                                     </label>
-                                                    <div className="w-full sm:w-3/4">
+                                                   
                                                     <input
                                                         id="horizontalName"
                                                         type="email"
@@ -736,19 +736,20 @@ group_name2: '',
                                                         onChange={(e) => handleInputChange('group_auth_email', e.target.value)}
                                                         className="form-input"
                                                     />
-                                                    {errors.group_auth_email && (
-                                                <div className="error sm:pl-[calc(%+0.5rem)]  sm:text-sm mt-1">
+                                                   
+                                                  
+                                                </div> 
+                                                {errors.group_auth_email && (
+                                                <div className="error sm:pl-[calc(27%+0.5rem)]  sm:text-sm mt-1">
                                                     {errors.group_auth_email}
                                                 </div>
                                             )}
-                                                    </div>
-                                                </div> 
                                                 
                                                 <div className="flex flex-row items-center w-full gap-4">
                                                     <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                                         Group Approver Employee ID<span>*</span>
                                                     </label>
-                                                    <div className="w-full sm:w-3/4">
+                                                   
                                                     <input
                                                         id="horizontalName"
                                                         type="text"
@@ -757,19 +758,19 @@ group_name2: '',
                                                         onChange={(e) => handleInputChange('approve_id', e.target.value)}
                                                         className="form-input"
                                                     />
-                                                    {errors.approve_id && (
-                                                <div className="error sm:pl-[calc(%+0.5rem)]  sm:text-sm mt-1">
+                                                   
+                                              
+                                                </div>
+                                                {errors.approve_id && (
+                                                <div className="error sm:pl-[calc(27%+0.5rem)]  sm:text-sm mt-1">
                                                     {errors.approve_id}
                                                 </div>
                                             )}
-                                                </div>
-                                                </div>
-                                                
                                                 <div className="flex flex-row items-center w-full gap-4">
                                                     <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                                         Group Approver Contact No<span>*</span>
                                                     </label>
-                                                    <div className="w-full sm:w-3/4">
+                                                   
                                                     <input
                                                         id="horizontalName"
                                                         type="text"
@@ -779,18 +780,18 @@ group_name2: '',
                                                         onChange={(e) => handleInputChange('group_auth_contact', e.target.value)}
                                                         className="form-input"
                                                     />
-                                                    {errors.group_auth_contact && (
-                                                <div className="error sm:pl-[calc(%+0.5rem)]  sm:text-sm mt-1 ">
+                                                    
+                                                </div>
+                                                {errors.group_auth_contact && (
+                                                <div className="error sm:pl-[calc(27%+0.5rem)]  sm:text-sm mt-1 ">
                                                     {errors.group_auth_contact}
                                                 </div>
                                             )}
-                                                </div>
-                                              </div>
                                                 <div className="flex flex-row items-center w-full gap-2 sm:gap-4">
                                                     <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                                         Approver Password<span>*</span>
                                                     </label>
-                                                    <div className="w-full sm:w-3/4">
+                                                   
                                                     <input
                                                         id="horizontalName"
                                                         type="text"
@@ -799,14 +800,14 @@ group_name2: '',
                                                         onChange={(e) => handleInputChange('approve_password', e.target.value)}
                                                         className="form-input"
                                                     />
-                                                     {errors.approve_password && (
-                                                <div className="error sm:pl-[calc(%+0.5rem)]  sm:text-sm mt-1 ">
+                                                    
+                                                    </div>
+                                                    {errors.approve_password && (
+                                                <div className="error sm:pl-[calc(27%+0.5rem)]  sm:text-sm mt-1 ">
                                                     {errors.approve_password}
                                                 </div>
 
                                             )}
-                                                    </div>
-                                                </div>
                                                
                                                 <div className="flex flex-row items-center w-full gap-4">
                                                     <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2 ">
@@ -815,7 +816,7 @@ group_name2: '',
                                                     <div className="Row">
                                                       
                                                             <div className='grid grid-cols-3'>
-                                                            <label className="inline-flex ml-2 ">
+                                                            <label className="inline-flex ">
                                                                 <input
                                                                     type="checkbox"
                                                                     className="form-checkbox w-3 h-3"
@@ -843,7 +844,7 @@ group_name2: '',
                                                                 <span className="test2">Bus</span>
                                                             </label>
                                                             
-                                                            <label className="inline-flex ml-2 ">
+                                                            <label className="inline-flex">
                                                                 <input
                                                                     type="checkbox"
                                                                     className="form-checkbox w-3 h-3"
@@ -877,7 +878,7 @@ group_name2: '',
                                             </form>
                                             <div className="mt-8 flex sm:items-center  justify-end">
                                                 <button type="button" className="btn btn-danger danger test2" onClick={handleModel}>
-                                                    close
+                                                    Close
                                                 </button>
                                                 <button type="button" className="btn btn-primary test2 button_color ltr:ml-4 rtl:mr-4" onClick={handleSubmit}>
                                                     Save

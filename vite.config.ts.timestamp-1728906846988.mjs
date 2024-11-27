@@ -20,7 +20,7 @@ var vite_config_default = defineConfig({
   server: {
     proxy: {
       "/mapi": {
-        target: "http://demo.taxivaxi.com",
+        target: "http://demo.cotrav.com",
         changeOrigin: true,
         rewrite: (path2) => path2.replace(/^\/mapi/, "")
       }

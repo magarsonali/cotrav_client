@@ -1150,7 +1150,7 @@ const [selectedRowData, setSelectedRowData] = useState<RowData | null>(null);
             // console.log(formData.toString());
             const confirmation = await Swal.fire({
               title: 'Reject Booking',
-              text: 'Are you sure you want to reject this booking?',
+              html: `<span style="color: red;">Are you sure you want to reject this bus booking?</span><br/><strong>Booking ID: ${id}</strong>`,
               // icon: 'warning',
               showCancelButton: true,
               confirmButtonColor: '#d33',
@@ -1170,38 +1170,42 @@ const [selectedRowData, setSelectedRowData] = useState<RowData | null>(null);
                 });
 
                 const data = await response.json();
+
                 // console.log(data);
-                if (response.ok) {
-                    setModal5(false);
-                    setInputValues({
-                      fromdate: '',
-                      todate: '',
-                      bookingtype: '',
-                      people_id: '',
-                      Assessment_code: '',
-                      Data: '',
-                      Comment:'',
-                    })
-                    // Update UI to reflect cancellation
-                    setCancelledIds(prevIds => [...prevIds, id]);
+                if (response.ok && data.success=='1') {
+                  setModal5(false);
+                  setInputValues({
+                   fromdate: '',
+                   todate: '',
+                   bookingtype: '',
+                   people_id: '',
+                   Assessment_code: '',
+                   Data: '',
+                   Comment:'',
+                 })
+
+                   // Update UI to reflect cancellation
+                   setCancelledIds(prevIds => [...prevIds, id]);
                 } else {
                     // Handle error or display error message
                     Swal.fire({
-                        title: 'Error',
-                        text: 'Failed to cancel booking. Please try again later.',
-                        icon: 'error',
-                        customClass:'sweet-alerts',
-                    });
+                      title: 'Time Limit Exceeded',
+
+                      text: 'You can no longer reject the booking as the time limit has passed..',
+                      icon: 'error',
+                      customClass: 'sweet-alerts',
+                  });
                 }
             }
         }
     } catch (error) {
-        // console.error('Error cancelling booking:', error);
+        console.error('Error cancelling booking:', error);
         // Handle error, e.g., display a generic error message
         Swal.fire({
             title: 'Error',
             text: 'An error occurred while processing your request. Please try again later.',
             icon: 'error',
+            customClass:'sweet-alerts',
         });
     }
 };
@@ -1227,7 +1231,7 @@ const [selectedRowData, setSelectedRowData] = useState<RowData | null>(null);
         const confirmation = await Swal.fire({
           title: 'Approve Booking',
           // text: 'Are you sure you want to approve this taxi booking?',
-          html: '<span style="color: green;">Are you sure you want to approve this Bus booking?</span>',
+          html: `<span style="color: green;">Are you sure you want to approve this bus booking?</span><br/><span style="color:blue;">Booking ID: ${id}</span>`,
           showCancelButton: true,
           confirmButtonColor: '#008000',
           cancelButtonColor: '#3085d6',
@@ -1248,8 +1252,8 @@ const [selectedRowData, setSelectedRowData] = useState<RowData | null>(null);
             },
             body: formData.toString(),
           });
-  
-          if (response.ok) {
+  const data = await response.json();
+          if (response.ok && data.success=='1') {
             // Display success message
          
   
@@ -1265,10 +1269,12 @@ const [selectedRowData, setSelectedRowData] = useState<RowData | null>(null);
           } else {
             // Handle error or display error message
             Swal.fire({
-              title: 'Error',
-              text: 'Failed to accept booking. Please try again later.',
+              title: 'Time Limit Exceeded',
+
+              text: 'You can no longer approve the booking as the time limit has passed..',
               icon: 'error',
-            });
+              customClass: 'sweet-alerts',
+          });
           }
         }
       }

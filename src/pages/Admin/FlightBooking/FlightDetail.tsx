@@ -87,7 +87,7 @@ const ActiveUnassignFlightDetail: React.FC = () => {
     const [Package, setPackage] = useState('');
     const navigate = useNavigate();
     const [modal1, setModal1] = useState(false);
-    const has_assessment_codes = localStorage.getItem('has_assessment_codes') == '1';
+    const has_assessment_codes = localStorage.getItem('admin_has_assessment_codes') == '1';
 
     const [InputValues, setInputValues] = useState<InputState>({
         Comment: '',

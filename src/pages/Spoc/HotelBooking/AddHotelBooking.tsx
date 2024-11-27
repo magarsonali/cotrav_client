@@ -545,52 +545,35 @@ const AddHotelBookings: React.FC = () => {
         });
     };
 
-    const handleEvent = (employeeIndex: number, people_name: string) => {
-        if (selectedEmployees.has(people_name) && previousSelections[employeeIndex] !== people_name) {
-            setErrorMessage('Select another employee');
-            return;
-        } else {
-            setErrorMessage(null);
-        }
-    
+    const handleEvent = (employeeIndex: number, people_name: string | null) => {
         const selectedEmployee = employee.find((emp) => emp.people_name === people_name) || {};
-    
+
         setEmployeeDetails((prevDetails) => {
             const updatedDetails = [...prevDetails];
             updatedDetails[employeeIndex] = { ...updatedDetails[employeeIndex], ...selectedEmployee };
             return updatedDetails;
         });
-    
+
         setSelectedEmployees((prevSelected) => {
             const updatedSelected = new Set(prevSelected);
             const previousSelection = previousSelections[employeeIndex];
-    
+
             if (previousSelection) {
                 updatedSelected.delete(previousSelection);
             }
-    
+
             if (people_name) {
                 updatedSelected.add(people_name);
             }
-    
+
             const updatedSelections = [...previousSelections];
             updatedSelections[employeeIndex] = people_name;
             setPreviousSelections(updatedSelections);
-    
+
             return updatedSelected;
         });
     };
-    
-    // const handleEvent = (index: number, value: string) => {
-    //     const updatedEmployeeDetails = [...employeeDetails];
-    //     updatedEmployeeDetails[index] = { ...updatedEmployeeDetails[index], people_name: value };
-    //     setEmployeeDetails(updatedEmployeeDetails);
-    //     setSelectedEmployees((prev) => {
-    //       const newSelected = new Set(prev);
-    //       newSelected.add(value);
-    //       return newSelected;
-    //     });
-    //   };
+
     const handleChange = (index: number, field: string, value: string) => {
         setEmployeeDetails((prevDetails) => {
             const updatedDetails = [...prevDetails];
@@ -601,12 +584,6 @@ const AddHotelBookings: React.FC = () => {
             return updatedDetails;
         });
     };
-
-    // const handleChange = (index: number, field: keyof Employee, value: string) => {
-    //     const updatedEmployeeDetails = [...employeeDetails];
-    //     updatedEmployeeDetails[index] = { ...updatedEmployeeDetails[index], [field]: value };
-    //     setEmployeeDetails(updatedEmployeeDetails);
-    //   };
     const handleKeypress = (e: React.KeyboardEvent<HTMLInputElement>) => {
         const charCode = e.charCode;
 
@@ -763,8 +740,12 @@ const AddHotelBookings: React.FC = () => {
                             navigate('/Spoc/Hotel', { state: { message } });
                         } else {
                             const message2 = data.error;
-                            alert(message2);
-                            //  navigate('/Spoc/Hotel', { state: { message2 } });
+                            Swal.fire({
+                                // icon: 'error',
+                                title: 'Something Went Wrong',
+                                customClass: 'sweet-alerts',
+                                text: message2, // Your error message
+                            });
                         }
                         //   console.log(data);
                     } //   console.log(data);
@@ -813,7 +794,7 @@ const AddHotelBookings: React.FC = () => {
                             formData.append(`id_proof_no_${index + 1}`, (emp as Employee).id_proof_no);
                         }
                     });
-                    console.log('Form Data:', formData.toString());
+                    // console.log('Form Data:', formData.toString());
                     // console.log(inputValues.pickupDateTime);
                     const confirmation = await Swal.fire({
                         title: 'Confirm Booking',
@@ -844,8 +825,12 @@ const AddHotelBookings: React.FC = () => {
                             navigate('/Spoc/Hotel', { state: { message } });
                         } else {
                             const message2 = data.error;
-                            alert(message2);
-                            //  navigate('/Spoc/Hotel', { state: { message2 } });
+                            Swal.fire({
+                                // icon: 'error',
+                                title: 'Something Went Wrong',
+                                customClass: 'sweet-alerts',
+                                text: message2, // Your error message
+                            });
                         }
                         //   console.log(data);
                     } //   console.log(data);
@@ -914,8 +899,12 @@ const AddHotelBookings: React.FC = () => {
                             navigate('/Spoc/Hotel', { state: { message } });
                         } else {
                             const message2 = data.error;
-                            alert(message2);
-                            //  navigate('/Spoc/Hotel', { state: { message2 } });
+                            Swal.fire({
+                                // icon: 'error',
+                                title: 'Something Went Wrong',
+                                customClass: 'sweet-alerts',
+                                text: message2, // Your error message
+                            });
                         }
                         //   console.log(data);
                     }
@@ -1378,46 +1367,47 @@ const AddHotelBookings: React.FC = () => {
                     )} */}
                             <br />
                             <div className="grid lg:grid-cols-1 p-2 Add_form space-y-2">
-                                {[...Array(numberOfEmployees)].map((_, index) => {
-                                    const employeeKey = `employee${index + 1}` as keyof InputState;
-                                    //   const contactKey = `contact_number${index + 1}` as keyof InputState;
-                                    //   const ageKey = `age${index + 1}` as keyof InputState;
-                                    //   const genderKey = `gender${index + 1}` as keyof InputState;
-                                    return (
-                                        <div key={index} className="flex flex-row  w-full gap-4 ">
-                                            <label htmlFor={`horizontalEmail${index + 1}`} className="w-1/4_employee sm:ltr:mr-2 rtl:ml-2">
-                                                Employee {index + 1}
-                                                <span>*</span>
-                                            </label>
-                                            <div className="grid lg:grid-cols-6 w-full">
-                                                <div className="mb-3">
-                                                    <select
-                                                        id={`employee${index + 1}`}
-                                                        className="form-select text-white-dark border-black "
-                                                        value={(employeeDetails[index] as Employee)?.people_name || ''}
-                                                        onChange={(e) => {
-                                                            handleEvent(index, e.target.value);
-                                                            clearAllErrors(index);
-                                                        }}
-                                                    >
-                                                        <option value="">--Select--</option>
-                                                        {employee.map((emp) => (
-                                                            <option
-                                                                key={emp.people_cid}
-                                                                value={emp.people_name}
-                                                                className={
-                                                                    selectedEmployees.has(emp.people_name) && (employeeDetails[index] as Employee)?.people_name !== emp.people_name
-                                                                        ? 'option-faded'
-                                                                        : 'option-dark'
-                                                                }
-                                                                disabled={selectedEmployees.has(emp.people_name) && (employeeDetails[index] as Employee)?.people_name !== emp.people_name}
-                                                            >
-                                                                {emp.people_name} | {emp.people_cid}
-                                                            </option>
-                                                        ))}
-                                                    </select>
-                                                    {reqerrors[employeeKey] && <div className="error">{reqerrors[employeeKey]}</div>}
-                                                </div>
+                            {[...Array(numberOfEmployees)].map((_, index) => {
+                                  const employeeKey = `employee${index + 1}` as keyof InputState;
+                    // Filter options to exclude already selected employees
+                    const availableOptions = employee
+                        .filter(
+                            (emp) =>
+                                !selectedEmployees.has(emp.people_name) || 
+                                emp.people_name === previousSelections[index]
+                        )
+                        .map((emp) => ({
+                            value: emp.people_name,
+                            label: `${emp.people_name} | ${emp.people_cid}`,
+                        }));
+
+                    return (
+                        <div key={index} className="flex flex-row w-full gap-4">
+                            <label htmlFor={`employee${index + 1}`} className="mb-0 mt-3 label_width_employee sm:ltr:mr-2 rtl:ml-2">
+                                Employee {index + 1} <span>*</span>
+                            </label>
+                            <div className="grid lg:grid-cols-6 mt-3 w-full">
+                                <div className="mb-3">
+                                    <Select
+                                        id={`employee${index + 1}`}
+                                        className='Select2'
+                                        options={availableOptions}
+                                        value={
+                                            employeeDetails[index] && (employeeDetails[index] as Employee).people_name
+                                                ? {
+                                                      value: (employeeDetails[index] as Employee).people_name,
+                                                      label: `${(employeeDetails[index] as Employee).people_name} | ${(employeeDetails[index] as Employee).people_cid}`,
+                                                  }
+                                                : null
+                                        }
+                                        onChange={(selectedOption) => {
+                                            handleEvent(index, selectedOption?.value || null);clearAllErrors(index);
+                                        }}
+                                        isSearchable
+                                        isClearable
+                                    />
+                                      {reqerrors[employeeKey] && <div className="error">{reqerrors[employeeKey]}</div>}
+                                </div>
                                                 <div className="sm:flex-row flex-col mb-3 center w-full">
                                                     <input
                                                         id={`contact_number${index + 1}`}

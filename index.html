@@ -73,6 +73,29 @@
             }
         </script> -->
         
-  
+        <!-- <script type="text/javascript">
+            'use strict';
+          
+            // Dynamically load the script
+            const script = document.createElement('script');
+            script.type = 'module';
+            script.src = '/src/main.tsx'; // Path to your module script
+          
+            // Event listener for successful loading
+            script.onload = () => {
+              console.log('Script loaded successfully.');
+            };
+          
+            // Event listener for errors during loading
+            script.onerror = () => {
+              console.error('Failed to load the script:', script.src);
+              alert('ERROR: The main.tsx script failed to load. Please check the script path or try again later.');
+            };
+          
+            // Append the script to the document body or head
+            document.body.appendChild(script);
+          </script> -->
+          
+          
     </body>
 </html>

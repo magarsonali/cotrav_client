@@ -53,7 +53,7 @@ const ActiveUnassignedTrainDetail: React.FC = () => {
     const [Data, setData] = useState<PackageData>();
     const [loading, setLoading] = useState(true); // State to track loading
     const access_token = localStorage.getItem('approver2_access_token');
-    const has_assessment_codes = localStorage.getItem('has_assessment_codes') == '1';
+    const has_assessment_codes = localStorage.getItem('approver2_has_assessment_codes') == '1';
     useEffect(() => {
         const fetchData = async () => {
             try {

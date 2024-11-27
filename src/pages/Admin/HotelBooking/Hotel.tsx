@@ -923,13 +923,25 @@ const Hotel : React.FC = () => {
         // Navigate to home page with data
         navigate(`/Admin/Hotel/view/${rowData.id}`, { state: { rowData } });
     };
-    const handleSearch = () => {
-      // Navigate to home page with data
-      navigate(`/admin/hotel/SearchHotel`, { state: { InputValues } });
-      // console.log(InputValues.date1);
+   
+  const handleSearch = () => {
+    const { reference_no3, prn_no2, date3, spoc_name3,city2 } = InputValues;
+    // console.log(date);
+    // Check if all fields are empty
+    if (!reference_no3 && !date3 && !spoc_name3 && !city2 && !prn_no2) {
+        Swal.fire({
+            title: 'Field Required',
+            text: 'Please fill in at least one field to proceed.',
+            customClass: 'sweet-alerts',
+            confirmButtonText: 'OK',
+        });
+        return; // Stop further execution
+    }
 
-      // console.log(InputValues.date);
-  }
+    // Navigate if at least one field is filled
+    navigate(`/admin/hotel/SearchHotel`, { state: { InputValues } });
+};
+
     const handleAccept = async (rowData: RowData) => {
         const { reference_no: referenceNo, invoice_id: invoiceId } = rowData;
         try {
@@ -941,7 +953,7 @@ const Hotel : React.FC = () => {
                 const confirmation = await Swal.fire({
                   title: 'Approve Booking',
                   // text: 'Are you sure you want to approve this taxi booking?',
-                  html: '<span style="color: green;">Are you sure you want to approve this Hotel booking?</span>',
+                  html: `<span style="color: green;">Are you sure you want to approve this hotel booking?</span><br/><span style="color:blue;">Booking ID: ${referenceNo}</span>`,
                   showCancelButton: true,
                   confirmButtonColor: '#008000',
                   cancelButtonColor: '#3085d6',
@@ -1014,7 +1026,7 @@ const Hotel : React.FC = () => {
   // console.log(formData.toString());
               const confirmation = await Swal.fire({
                   title: 'Reject Booking',
-                  text: 'Are You Sure You Want To Reject This Hotel Booking?',
+                  html: `<span style="color: red;">Are you sure you want to reject this hotel booking?</span><br/><strong>Booking ID: ${referenceNo}</strong>`,
                   showCancelButton: true,
                   confirmButtonColor: '#d33',
                   cancelButtonColor: '#3085d6',
@@ -1344,26 +1356,27 @@ const Hotel : React.FC = () => {
                                         />
                                     </div>
                                     <div className="flex sm:flex-row flex-col">
-                                        <label htmlFor="hoteldate" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                            Check-In Date
-                                        </label>
-                                        <Flatpickr
+                                                    <label htmlFor="horizontalPassword" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                                    Check-In Date
+                                                    </label>
+                                                    <Flatpickr
                                                         data-enable-time
                                                         options={{
-                                                            enableTime: false, // Since you are using the 'YYYY-MM-DD' format, you probably want to disable time selection
-                                                            dateFormat: 'Y-m-d',
+                                                            enableTime: false, // Disable time selection
+                                                            dateFormat: 'd-m-Y', // Show as DD-MM-YYYY
                                                             position: isRtl ? 'auto right' : 'auto left',
                                                         }}
-                                                        value={InputValues.date3}
+                                                        value={InputValues.date3 ? new Date(InputValues.date3) : ''} // Ensure value is a valid Date or an empty string
                                                         onChange={(date: Date[]) => {
-                                                            // Format the date before updating the state
-                                                            const formattedDate = format(date[0], 'yyyy-MM-dd'); // format using 'yyyy-MM-dd'
-                                                            handleInputChange('date3', formattedDate); // Pass the formatted date to your handler
+                                                            // Format the date as 'YYYY-MM-DD' and update the state
+                                                            const formattedDate = format(date[0], 'yyyy-MM-dd'); // Convert to 'YYYY-MM-DD'
+                                                            handleInputChange('date3', formattedDate); // Pass the formatted date to the handler
                                                         }}
-                                                        placeholder="yyyy-mm-dd"
+                                                        placeholder="dd-mm-yyyy"
                                                         className="form-input text-white-dark"
                                                     />
-                                    </div>
+                                                </div>
+                                   
                                     <div className="flex sm:flex-row flex-col">
                                         <label htmlFor="hotelspoc" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                             SPOC Name

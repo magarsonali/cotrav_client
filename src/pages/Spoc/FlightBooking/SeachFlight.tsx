@@ -1,17 +1,23 @@
 import { DataTable, DataTableSortStatus } from 'mantine-datatable';
-import { useEffect, useState } from 'react';
+import { Fragment, useEffect, useState } from 'react';
 import sortBy from 'lodash/sortBy';
 import { useDispatch, useSelector } from 'react-redux';
 import { IRootState } from '../../../store';
 import { setPageTitle } from '../../../store/themeConfigSlice';
 import IconBell from '../../../components/Icon/IconBell';
 import { useLocation, useNavigate } from 'react-router-dom';
-import IconSearch from '../../../components/Icon/IconSearch';
+import { Tab } from '@headlessui/react';
+import IconLoader from '../../../components/Icon/IconLoader';
 import { API_BASE_URL } from '../../API';
+import { Dialog, Transition } from '@headlessui/react';
+import * as XLSX from 'xlsx';
+import IconX from '../../../components/Icon/IconX'
+import useAuth from '../../UseAuth';
+import Swal from 'sweetalert2';
 import Flatpickr from 'react-flatpickr';
 import { format } from 'date-fns'; // Import date-fns to handle date formatting
 import 'flatpickr/dist/flatpickr.css';
-import IconLoader from '../../../components/Icon/IconLoader';
+import IconSearch from '../../../components/Icon/IconSearch';
 
 interface RowData {
     [key: string]: string;
@@ -38,6 +44,13 @@ interface InputState {
     prn_no3: string;
     city3: string;
     date4: string;
+    reference_no: string;
+    // pickup_location2: string;
+    // pickup_datetime2: string;
+    spoc_name: string;
+    prn_no: string;
+    city: string;
+    date: string;
 }
 
 const serachFlight = () => {
@@ -60,6 +73,7 @@ const serachFlight = () => {
     const [sortStatus, setSortStatus] = useState<DataTableSortStatus>({ columnAccessor: 'reference_no', direction: 'asc' });
     const [loading, setLoading] = useState(true); // State to track loading
     const [spoc, setSpoc] = useState<Spoc[]>([]);
+    const [modal2, setModal2] = useState(false);
     const [InputValues, setInputValues] = useState<InputState>({
         reference_no4: '',
         // pickup_datetime2: '',
@@ -67,6 +81,12 @@ const serachFlight = () => {
         city3: '',
         prn_no3: '',
         date4: '',
+        reference_no: '',
+        // pickup_datetime2: '',
+        spoc_name: '',
+        city: '',
+        prn_no: '',
+        date: '',
     });
     const handleInputChange = async (fieldName: keyof InputState, value: string) => {
         setInputValues((prevValues) => ({ ...prevValues, [fieldName]: value }));
@@ -77,39 +97,39 @@ const serachFlight = () => {
             setInputValues(location.state.InputValues);
         }
     }, [location.state]);
-    useEffect(() => {
-        // Fetch data from API
-        fetchspocData();
-    }, []);
-    // console.log(access_token);
-    const fetchspocData = async () => {
-        try {
-            if (access_token) {
-                const formData = new URLSearchParams();
-                formData.append('access_token', access_token);
-                // Fetch data from API
+    // useEffect(() => {
+    //     // Fetch data from API
+    //     fetchspocData();
+    // }, []);
+    // // console.log(access_token);
+    // const fetchspocData = async () => {
+    //     try {
+    //         if (access_token) {
+    //             const formData = new URLSearchParams();
+    //             formData.append('access_token', access_token);
+    //             // Fetch data from API
 
-                const response = await fetch(`${API_BASE_URL}/getAllSpocs`, {
-                    method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/x-www-form-urlencoded',
-                    },
-                    body: formData.toString(),
-                });
+    //             const response = await fetch(`${API_BASE_URL}/getAllSpocs`, {
+    //                 method: 'POST',
+    //                 headers: {
+    //                     'Content-Type': 'application/x-www-form-urlencoded',
+    //                 },
+    //                 body: formData.toString(),
+    //             });
 
-                if (!response.ok) {
-                    throw new Error('Network response was not ok');
-                }
+    //             if (!response.ok) {
+    //                 throw new Error('Network response was not ok');
+    //             }
 
-                const responseData = await response.json();
-                const data = responseData.response.Employees;
-                // console.log(data);
-                setSpoc(data);
-            }
-        } catch (error) {
-            console.error('Error fetching data');
-        }
-    };
+    //             const responseData = await response.json();
+    //             const data = responseData.response.Employees;
+    //             // console.log(data);
+    //             setSpoc(data);
+    //         }
+    //     } catch (error) {
+    //         console.error('Error fetching data');
+    //     }
+    // };
     useEffect(() => {
         if (InputValues.reference_no4 || InputValues.prn_no3 || InputValues.date4 || InputValues.spoc_name4 || InputValues.city3) {
             fetchData();
@@ -144,18 +164,29 @@ const serachFlight = () => {
                 }
 
                 const responseData = await response.json();
-                console.log(responseData);
-                const data = responseData.response.Bookings;
-                // console.log(data);
-                const bookings = data;
+                if (response.ok && responseData.success == '1') {
+                    // console.log(responseData);
+                    const data = responseData.response.Bookings;
+                    // console.log(data);
+                    const bookings = data;
 
-                if (Array.isArray(bookings)) {
-                    setInitialRecords(bookings);
-                    setRecordsData(bookings.slice(0, pageSize));
+                    if (Array.isArray(bookings)) {
+                        setInitialRecords(bookings);
+                        setRecordsData(bookings.slice(0, pageSize));
+                    } else {
+                        console.error('Error: Response data is not an array');
+                    }
+                    // setModal2(false);
+                    setLoading(false); // Set loading state to true while fetching data
                 } else {
-                    console.error('Error: Response data is not an array');
+                    // Swal.fire({
+                    //     title: 'No result found',
+                    //     // text: responseData.error || 'Something went wrong. Please try again later.',
+                    //     // icon: 'error',
+                    //     customClass: 'sweet-alerts',
+                    //     confirmButtonText: 'OK',
+                    // });
                 }
-                setLoading(false); // Set loading state to true while fetching data
             }
         } catch (error) {
             console.error('Error fetching data');
@@ -170,11 +201,11 @@ const serachFlight = () => {
                 const formData = new URLSearchParams();
                 formData.append('access_token', access_token);
                 formData.append('user', user);
-                formData.append('booking_id', InputValues.reference_no4);
-                formData.append('pickup_date', InputValues.date4);
+                formData.append('booking_id', InputValues.reference_no);
+                formData.append('pickup_date', InputValues.date);
                 // formData.append('spoc_name', InputValues.spoc_name4);
-                formData.append('pnr_no', InputValues.prn_no3);
-                formData.append('city', InputValues.city3);
+                formData.append('pnr_no', InputValues.prn_no);
+                formData.append('city', InputValues.city);
 
                 // console.log(formData.toString());
                 const response = await fetch(`${API_BASE_URL}/search/searchSpocFlightBookings`, {
@@ -190,18 +221,29 @@ const serachFlight = () => {
                 }
 
                 const responseData = await response.json();
-                // console.log(responseData);
-                const data = responseData.response.Bookings;
-                // console.log(data);
-                const bookings = data;
+                if (response.ok && responseData.success == '1') {
+                    // console.log(responseData);
+                    const data = responseData.response.Bookings;
+                    // console.log(data);
+                    const bookings = data;
 
-                if (Array.isArray(bookings)) {
-                    setInitialRecords(bookings);
-                    setRecordsData(bookings.slice(0, pageSize));
+                    if (Array.isArray(bookings)) {
+                        setInitialRecords(bookings);
+                        setRecordsData(bookings.slice(0, pageSize));
+                    } else {
+                        console.error('Error: Response data is not an array');
+                    }
+                    setModal2(false);
+                    setLoading(false); // Set loading state to true while fetching data
                 } else {
-                    console.error('Error: Response data is not an array');
+                    Swal.fire({
+                        title: 'No result found',
+                        // text: responseData.error || 'Something went wrong. Please try again later.',
+                        // icon: 'error',
+                        customClass: 'sweet-alerts',
+                        confirmButtonText: 'OK',
+                    });
                 }
-                setLoading(false); // Set loading state to true while fetching data
             }
         } catch (error) {
             console.error('Error fetching data');
@@ -264,77 +306,150 @@ const serachFlight = () => {
                     <div className="ltr:ml-auto rtl:mr-auto flex gap-2">
                         <input type="text" className="form-input" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
                     </div>
+                    <button className="btn btn-dark test2  btn-sm" onClick={() => setModal2(true)}>
+                        Advance Serach
+                    </button>
                 </div>
-                <div className="ltr:ml-auto rtl:mr-auto flex gap-2 mb-2">
-                    <div className="grid lg:grid-cols-5 ltr:ml-auto rtl:mr-auto gap-2">
-                        <input
-                            id="horizontalCode_desc"
-                            type="text"
-                            className="form-input w-auto"
-                            placeholder="Booking ID"
-                            value={InputValues.reference_no4}
-                            onChange={(e) => handleInputChange('reference_no4', e.target.value)}
-                        />
-                        <input
-                            id="horizontalCode_desc"
-                            type="text"
-                            className="form-input w-auto"
-                            placeholder="PRN NO"
-                            value={InputValues.prn_no3}
-                            onChange={(e) => handleInputChange('prn_no3', e.target.value)}
-                        />
-                        <input
-                            id="horizontalCode_desc"
-                            type="text"
-                            className="form-input w-auto"
-                            placeholder="Pickup Location"
-                            value={InputValues.city3}
-                            onChange={(e) => handleInputChange('city3', e.target.value)}
-                        />
-                        {/* <input
-                            id="horizontalCode_desc"
-                            type="text"
-                            className="form-input w-auto"
-                            placeholder="Spoc Name"
-                            value={InputValues.spoc_name4}
-                            onChange={(e) => handleInputChange('spoc_name4', e.target.value)}
-                        /> */}
-                        {/* <select
-                            id="ctnSelect1"
-                            className="form-select text-white-dark w-full"
-                            value={InputValues.spoc_name4}
-                            onChange={(e) => handleInputChange('spoc_name4', e.target.value)}
-                            required
+                <div className="">
+                <Transition appear show={modal2} as={Fragment}>
+                    <Dialog as="div" open={modal2} onClose={() => setModal2(true)}>
+                        <Transition.Child
+                            as={Fragment}
+                            enter="ease-out duration-300"
+                            enterFrom="opacity-0"
+                            enterTo="opacity-100"
+                            leave="ease-in duration-200"
+                            leaveFrom="opacity-100"
+                            leaveTo="opacity-0"
                         >
-                            <option value="">Select</option>
-                            {spoc.length > 0 &&
-                                spoc.map((Spoc) => (
-                                    <option key={Spoc.id} value={Spoc.id}>
-                                        {Spoc.user_name}
-                                    </option>
-                                ))}
-                        </select> */}
-                        <Flatpickr
-                            data-enable-time
-                            options={{
-                                enableTime: false, // Since you are using the 'YYYY-MM-DD' format, you probably want to disable time selection
-                                dateFormat: 'Y-m-d',
-                                position: isRtl ? 'auto right' : 'auto left',
-                            }}
-                            value={InputValues.date4}
-                            onChange={(date: Date[]) => {
-                                // Format the date before updating the state
-                                const formattedDate = format(date[0], 'yyyy-MM-dd'); // format using 'yyyy-MM-dd'
-                                handleInputChange('date4', formattedDate); // Pass the formatted date to your handler
-                            }}
-                            placeholder="yyyy-mm-dd"
-                            className="form-input text-white-dark"
-                        />
-                        <button className="btn btn-success button_color" onClick={handleSearch}>
-                            Search
-                        </button>
-                    </div>
-                </div>
+                            <div className="fixed inset-0" />
+                        </Transition.Child>
+                        <div className="fixed inset-0 z-[999] overflow-y-auto bg-[black]/60">
+                            <div className="flex min-h-screen items-start justify-center px-4">
+                                <Transition.Child
+                                    as={Fragment}
+                                    enter="ease-out duration-300"
+                                    enterFrom="opacity-0 scale-95"
+                                    enterTo="opacity-100 scale-100"
+                                    leave="ease-in duration-200"
+                                    leaveFrom="opacity-100 scale-100"
+                                    leaveTo="opacity-0 scale-95"
+                                >
+                                    <Dialog.Panel as="div" className="panel my-8 w-full max-w-lg overflow-hidden rounded-lg border-0 p-0 text-black dark:text-white-dark">
+                                        <div className="flex items-center justify-between bg-[#fbfbfb] px-5 py-3 dark:bg-[#121c2c]">
+                                            <div className="text-sm font-bold">Search Hotel Booking</div>
+                                            <button type="button" className="text-white-dark hover:text-dark" style={{ color: 'red' }} onClick={() => setModal2(false)}>
+                                                <IconX />
+                                            </button>
+                                        </div>
+                                        <div className="p-5">
+                                        <form className="space-y-5 ml-2 item-center">
+                                        <div className="flex sm:flex-row flex-col">
+                                        <label htmlFor="bookingflight" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                            Booking ID
+                                        </label>
+                                        <input
+                                            id="bookingflight"
+                                            type="text"
+                                            placeholder="Booking ID "
+                                            className="form-input text-white-dark"
+                                            value={InputValues.reference_no}
+                                            onChange={(e) => handleInputChange('reference_no', e.target.value)}
+                                        />
+                                    </div>
+                                    <div className="flex sm:flex-row flex-col">
+                                        <label htmlFor="flightprn" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                            PRN NO
+                                        </label>
+                                        <input
+                                            id="flightprn"
+                                            type="text"
+                                            placeholder="PRN"
+                                            className="form-input text-white-dark"
+                                            value={InputValues.prn_no}
+                                            onChange={(e) => handleInputChange('prn_no', e.target.value)}
+                                        />
+                                    </div>
+                                    <div className="flex sm:flex-row flex-col">
+                                        <label htmlFor="flightcity" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                            City
+                                        </label>
+                                        <input
+                                            id="flightcity"
+                                            type="text"
+                                            placeholder="City Name"
+                                            className="form-input text-white-dark"
+                                            value={InputValues.city}
+                                            onChange={(e) => handleInputChange('city', e.target.value)}
+                                        />
+                                    </div>
+                                    <div className="flex sm:flex-row flex-col">
+                                                    <label htmlFor="horizontalPassword" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                                    Jounery Date
+                                                    </label>
+                                                    <Flatpickr
+                                                        data-enable-time
+                                                        options={{
+                                                            enableTime: false, // Disable time selection
+                                                            dateFormat: 'd-m-Y', // Show as DD-MM-YYYY
+                                                            position: isRtl ? 'auto right' : 'auto left',
+                                                        }}
+                                                        value={InputValues.date ? new Date(InputValues.date) : ''} // Ensure value is a valid Date or an empty string
+                                                        onChange={(date: Date[]) => {
+                                                            // Format the date as 'YYYY-MM-DD' and update the state
+                                                            const formattedDate = format(date[0], 'yyyy-MM-dd'); // Convert to 'YYYY-MM-DD'
+                                                            handleInputChange('date', formattedDate); // Pass the formatted date to the handler
+                                                        }}
+                                                        placeholder="dd-mm-yyyy"
+                                                        className="form-input text-white-dark"
+                                                    />
+                                                </div>
+                                   
+                                    {/* <div className="flex sm:flex-row flex-col">
+                                        <label htmlFor="flightspoc" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                            SPOC Name
+                                        </label>
+                                        <input
+                                            id="horizontalPassword"
+                                            type="text"
+                                            placeholder='Spoc Name'
+                                            className="form-input text-white-dark"
+                                            value={InputValues.spoc_name4}
+                                            onChange={(e) => handleInputChange('spoc_name4', e.target.value)}
+                                        /> */}
+                                        {/* <select
+                                            id="flightspoc"
+                                            className="form-select text-white-dark"
+                                            value={inputValues.spoc_name4}
+                                            onChange={(e) => handleInputChange('spoc_name4', e.target.value)}
+                                            required
+                                        >
+                                            <option value="">Select</option>
+                                            {spoc.length > 0 &&
+                                                spoc.map((Spoc) => (
+                                                    <option key={Spoc.id} value={Spoc.id}>
+                                                        {Spoc.user_name}
+                                                    </option>
+                                                ))}
+                                        </select> */}
+                                    {/* </div> */}
+                                    
+                                      
+                                   
+                                    <div className="button-center mt-5">
+                                                    <button type="button" className="btn btn-primary mb-2 ml-2 mt-2 details-button" onClick={handleSearch}>
+                                                        Search
+                                                    </button>
+                                                    </div>
+                                </form>
+                                        </div>
+                                    </Dialog.Panel>
+                                </Transition.Child>
+                            </div>
+                        </div>
+                    </Dialog>
+                </Transition>
+            </div>
                 {/* {loading ? ( // Display loader if loading state is true
                         <div className="loader custom-loader item-center justify-center">
                             <IconLoader className="w-full h-12 animate-[spin_2s_linear_infinite] inline-block align-middle ltr:ml-2 rtl:mr-2 shrink-0" />
@@ -398,7 +513,7 @@ const serachFlight = () => {
                                 sortable: false,
                                 render: (rowData: RowData) => (
                                     <div onClick={() => handleSearchDeatils(rowData)}>
-                                        <IconSearch />
+                                        <IconSearch/>
                                     </div>
                                 ),
                             },

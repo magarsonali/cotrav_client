@@ -7,7 +7,7 @@ import { setPageTitle } from '../../store/themeConfigSlice';
 import IconBell from '../../components/Icon/IconBell';
 import { useNavigate } from 'react-router-dom';
 import IconCode from '../../components/Icon/IconCode';
-import { Tab } from '@headlessui/react';
+import { Dialog, Tab, Transition } from '@headlessui/react';
 import IconUser from '../../components/Icon/IconUser';
 import IconPhone from '../../components/Icon/IconPhone';
 import IconInfoCircle from '../../components/Icon/IconInfoCircle';
@@ -15,6 +15,7 @@ import IconHome from '../../components/Icon/IconHome';
 import IconLoader from '../../components/Icon/IconLoader';
 import { API_BASE_URL } from '../API';
 import useAuth from '../UseAuth';
+import IconX from '../../components/Icon/IconX';
 
 interface RowData {
     [key: string]: string;
@@ -255,7 +256,15 @@ const Bills: React.FC = () => {
         const formattedDate = date.toLocaleDateString('en-GB', options).replace(',', '');
         return formattedDate;
     };
-
+    const [modal5, setModal5] = useState(false);
+    const [selectedRowData, setSelectedRowData] = useState<RowData | null>(null);
+    const handleReject = (rowData: RowData) => {
+        setSelectedRowData(rowData); // Store the rowData in state
+        setModal5(true); // Open the modal
+    };
+const handleClear = async()=>{
+  setModal5(false);
+}
     
 
     return (
@@ -265,6 +274,72 @@ const Bills: React.FC = () => {
                     <IconLoader className="w-full h-12 animate-[spin_2s_linear_infinite] inline-block align-middle ltr:ml-2 rtl:mr-2 shrink-0" />
                 </div>
             ) : ( */}
+            <div className="mb-5">
+                <Transition appear show={modal5} as={Fragment}>
+                    <Dialog as="div" open={modal5} onClose={() => setModal5(true)}>
+                        <Transition.Child
+                            as={Fragment}
+                            enter="ease-out duration-300"
+                            enterFrom="opacity-0"
+                            enterTo="opacity-100"
+                            leave="ease-in duration-200"
+                            leaveFrom="opacity-100"
+                            leaveTo="opacity-0"
+                        >
+                            <div className="fixed inset-0" />
+                        </Transition.Child>
+
+                        <div className="fixed inset-0 z-[999] overflow-y-auto bg-[black]/60">
+                            <div className="testste flex min-h-screen items-start justify-center px-4" style={{ width: '30%', margin: 'auto' }}>
+                                <Transition.Child
+                                    as={Fragment}
+                                    enter="ease-out duration-300"
+                                    enterFrom="opacity-0 scale-95"
+                                    enterTo="opacity-100 scale-100"
+                                    leave="ease-in duration-200"
+                                    leaveFrom="opacity-100 scale-100"
+                                    leaveTo="opacity-0 scale-95"
+                                >
+                                    <Dialog.Panel as="div" className="panel my-8 w-full max-w-lg overflow-hidden rounded-lg border-0 p-0 text-black dark:text-white-dark">
+                                        <div className="flex items-center justify-between bg-[#fbfbfb] px-5 py-3 dark:bg-[#121c2c]">
+                                            <div className="text-sm font-bold">Verify Bill</div>
+                                            <button type="button" className="text-white-dark hover:text-dark" style={{ color: 'red' }} onClick={() => handleClear()}>
+                                                <IconX />
+                                            </button>
+                                        </div>
+
+                                        <div className="p-5">
+                                            <div className="flex sm:flex-row flex-col">
+                                                <label htmlFor="horizontalAssessmentCode" className="mb-0 sm:w-1/2 sm:ltr:mr-2 rtl:ml-2">
+                                             Comment
+                                                </label>
+                                                <textarea
+                                                    id="horizontalAssessmentCode"
+                                                    // type="text"
+                                                      placeholder="Enter the Comment"
+                                                    // value={InputValues.Comment}
+                                                    // onChange={(e) => handleInputChange('Comment', e.target.value)}
+                                                    className="textarea"
+                                                    required
+                                                />
+                                            </div>
+
+                                            <div className="mt-8 flex items-center justify-end">
+                                                <button type="button" className="btn btn-danger test2" onClick={() => handleClear()}>
+                                                    Close
+                                                </button>
+                                                <button type="submit" className="btn btn-primary test2 ltr:ml-4 rtl:mr-4" onClick={() => handleClear()}>
+                                                    Submit
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </Dialog.Panel>
+                                </Transition.Child>
+                            </div>
+                        </div>
+                    </Dialog>
+                </Transition>
+            </div>
             <div className="panel ">
           
                 <Tab.Group>
@@ -275,7 +350,7 @@ const Bills: React.FC = () => {
                                 className={`${selected ? '!border-white-light !border-b-white nav-color theme_color !outline-none dark:!border-[#191e3a] dark:!border-b-black ' : ''}
                                 dark:hover:border-b-black' -mb-[1px] block border border-transparent p-3.5 py-2 hover:border-white-light hover:border-b-white text-xs`}
                              >
-                                                Unpaid Bills
+                                                Unpaid Data
                                             </button>
                                         )}
                                     </Tab>
@@ -286,12 +361,22 @@ const Bills: React.FC = () => {
                                 dark:hover:border-b-black' -mb-[1px] block border border-transparent p-3.5 py-2 hover:border-white-light hover:border-b-white text-xs`}
                              >
                                                 
-                                                Paid Bills
+                                                Verified Billing Data
                                             </button>
                                         )}
                                     </Tab>
                         
-                        
+                                    <Tab as={Fragment}>
+                            {({ selected }) => (
+                                <button
+                                className={`${selected ? '!border-white-light !border-b-white nav-color theme_color !outline-none dark:!border-[#191e3a] dark:!border-b-black ' : ''}
+                                dark:hover:border-b-black' -mb-[1px] block border border-transparent p-3.5 py-2 hover:border-white-light hover:border-b-white text-xs`}
+                             >
+                                                
+                                               Final Biils
+                                            </button>
+                                        )}
+                                    </Tab>
                     </Tab.List>
                     <Tab.Panels>
                         <Tab.Panel>
@@ -379,19 +464,7 @@ const Bills: React.FC = () => {
                                                           return row.gst; // or return an empty string, or a different JSX element
                                                         }
                                                       },},
-                                                    { accessor: 'management_fee', title: 'Management Fee', sortable: true , render: (row) => {
-                                                        const isMobileView = window.innerWidth <= 768;
-                                                        if (isMobileView) {
-                                                          return (
-                                                            <div className="table-row">
-                                                              <span className="label">Management Fee </span>
-                                                              <span className="data">{row.management_fee}</span>
-                                                            </div>
-                                                          );
-                                                        } else {
-                                                          return row.management_fee; // or return an empty string, or a different JSX element
-                                                        }
-                                                      },},
+                                                  
                                                     
                                                     { accessor: 'bill_amount', title: 'Total Amount', sortable: true , render: (row) => {
                                                         const isMobileView = window.innerWidth <= 768;
@@ -432,32 +505,7 @@ const Bills: React.FC = () => {
                                                           },
                                                        
                                                     },
-                                                    { 
-                                                        accessor: 'bill_copy', 
-                                                        title: 'Actual Invoice Copy', 
-                                                        sortable: true, 
-                                                        render: (rowData) => {
-                                                            const isMobileView = window.innerWidth <= 768;
-                                                            const billcopy =() => (
-                                                                rowData.bill_copy ? (
-                                                                    <a href={rowData.bill_copy} download style={{color:'blue'}}>
-                                                                        Download
-                                                                    </a>
-                                                                ) : null
-                                                            )
-                                                            if (isMobileView) {
-                                                              return (
-                                                                <div className="table-row">
-                                                                  <span className="label">Actual Invoice Copy </span>
-                                                                  <span className="data">{billcopy()}</span>
-                                                                </div>
-                                                              );
-                                                            } else {
-                                                              return billcopy(); // or return an empty string, or a different JSX element
-                                                            }
-                                                          },
-                                                        
-                                                    },
+                                                   
                                                     { accessor: 'is_paid', title: 'Payment Status', sortable: true , render: (row) => {
                                                       const isMobileView = window.innerWidth <= 768;
                                                       if (isMobileView) {
@@ -471,6 +519,40 @@ const Bills: React.FC = () => {
                                                         return row.is_paid; // or return an empty string, or a different JSX element
                                                       }
                                                     }, },
+                                                    {
+                                                      accessor: 'Reject',
+                                                      title: 'Reject',
+                                                      sortable: false,
+                                                      render: (rowData) => {
+                                                          const isMobileView = window.innerWidth <= 768;
+                                                          if (isMobileView) {
+                                                              return (
+                                                                  <div className="table-row">
+                                                                      <span className="label">Verify</span>
+                                                                      <span className="data">
+                                                                          <button
+                                                                              className="btn btn-success datatable-icon danger"
+                                                                              onClick={() => handleReject(rowData)} // Pass rowData to handleReject
+                                                                          >
+                                                                              Verify
+                                                                          </button>
+                                                                      </span>
+                                                                  </div>
+                                                              );
+                                                          } else {
+                                                              return (
+                                                                  <div>
+                                                                      <button
+                                                                          className="btn btn-success "
+                                                                          onClick={() => handleReject(rowData)} // Pass rowData to handleReject
+                                                                      >
+                                                                          Verify
+                                                                      </button>
+                                                                  </div>
+                                                              );
+                                                          }
+                                                      },
+                                                  },
                                                 ]}
                                                    
                                             

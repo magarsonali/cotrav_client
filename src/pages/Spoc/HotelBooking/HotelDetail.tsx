@@ -82,7 +82,7 @@ const ActveUnassignHotelDetail: React.FC = () => {
     const [modal1, setModal1] = useState(false);
     const [Data, setData] = useState<PackageData>();
     const access_token = localStorage.getItem('spoc_access_token');
-    const has_assessment_codes = localStorage.getItem('has_assessment_codes') == '1';
+    const has_assessment_codes = localStorage.getItem('spoc_has_assessment_codes') == '1';
     const has_auth_level = localStorage.getItem('spoc_has_auth_level') === '1';
     var paramsId = useParams(); // Destructure 'id' from the params
     const [InputValues, setInputValues] = useState<InputState>({

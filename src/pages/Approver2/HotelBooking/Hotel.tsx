@@ -1168,7 +1168,7 @@ const Hotel: React.FC = () => {
                 // Show confirmation dialog
                 const confirmation = await Swal.fire({
                   title: 'Reject Booking',
-                  text: 'Are you sure you want to reject this booking?',
+                  html: `<span style="color: red;">Are you sure you want to reject this hotel booking?</span><br/><strong>Booking ID: ${id}</strong>`,
                   // icon: 'warning',
                   showCancelButton: true,
                   confirmButtonColor: '#d33',
@@ -1188,8 +1188,9 @@ const Hotel: React.FC = () => {
                     });
     
                     const data = await response.json();
-                     // console.log(data);
-                     if (response.ok) {
+
+                    // console.log(data);
+                    if (response.ok && data.success=='1') {
                       setModal5(false);
                       setInputValues({
                        fromdate: '',
@@ -1200,17 +1201,18 @@ const Hotel: React.FC = () => {
                        Data: '',
                        Comment:'',
                      })
-   
+    
                        // Update UI to reflect cancellation
                        setCancelledIds(prevIds => [...prevIds, id]);
                     } else {
                         // Handle error or display error message
                         Swal.fire({
-                            title: 'Error',
-                            text: 'Failed to cancel booking. Please try again later.',
-                            icon: 'error',
-                            customClass:'sweet-alerts',
-                        });
+                          title: 'Time Limit Exceeded',
+    
+                          text: 'You can no longer reject the booking as the time limit has passed..',
+                          icon: 'error',
+                          customClass: 'sweet-alerts',
+                      });
                     }
                 }
             }
@@ -1225,7 +1227,6 @@ const Hotel: React.FC = () => {
             });
         }
     };
-    
       //Accept Bookings
       const [acceptIds, setAcceptIds] = useState<string[]>([]);
       const [hiddenIds, setHiddenIds] = useState<string[]>([]);
@@ -1243,7 +1244,7 @@ const Hotel: React.FC = () => {
             const confirmation = await Swal.fire({
               title: 'Approve Booking',
               // text: 'Are you sure you want to approve this taxi booking?',
-              html: '<span style="color: green;">Are you sure you want to approve this Hotel booking?</span>',
+              html: `<span style="color: green;">Are you sure you want to approve this hotel booking?</span><br/><span style="color:blue;">Booking ID: ${id}</span>`,
               showCancelButton: true,
               confirmButtonColor: '#008000',
               cancelButtonColor: '#3085d6',
@@ -1265,7 +1266,8 @@ const Hotel: React.FC = () => {
                 body: formData.toString(),
               });
       
-              if (response.ok) {
+              const data = await response.json();
+              if (response.ok && data.success=='1') {
                 // Display success message
              
       
@@ -1281,16 +1283,17 @@ const Hotel: React.FC = () => {
               } else {
                 // Handle error or display error message
                 Swal.fire({
-                  title: 'Error',
-                  text: 'Failed to accept booking. Please try again later.',
+                  title: 'Time Limit Exceeded',
+    
+                  text: 'You can no longer approve the booking as the time limit has passed..',
                   icon: 'error',
-                  customClass:'sweet-alerts',
-                });
+                  customClass: 'sweet-alerts',
+              });
               }
             }
           }
         } catch (error) {
-          console.error('Error accepting booking:', error);
+        //   console.error('Error accepting booking:', error);
           // Handle error, e.g., display a generic error message
           Swal.fire({
             title: 'Error',

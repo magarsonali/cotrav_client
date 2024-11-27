@@ -1151,7 +1151,7 @@ const Flight : React.FC = () => {
                 // Show confirmation dialog
                 const confirmation = await Swal.fire({
                   title: 'Reject Booking',
-                  text: 'Are you sure you want to reject this booking?',
+                  html: `<span style="color: red;">Are you sure you want to reject this flight booking?</span><br/><strong>Booking ID: ${id}</strong>`,
                   // icon: 'warning',
                   showCancelButton: true,
                   confirmButtonColor: '#d33',
@@ -1170,8 +1170,10 @@ const Flight : React.FC = () => {
                         body: formData.toString(),
                     });
 
-                     // console.log(data);
-                     if (response.ok) {
+                    const data = await response.json();
+
+                    // console.log(data);
+                    if (response.ok && data.success=='1') {
                       setModal5(false);
                       setInputValues({
                        fromdate: '',
@@ -1182,27 +1184,29 @@ const Flight : React.FC = () => {
                        Data: '',
                        Comment:'',
                      })
-   
+    
                        // Update UI to reflect cancellation
                        setCancelledIds(prevIds => [...prevIds, id]);
                     } else {
                         // Handle error or display error message
                         Swal.fire({
-                            title: 'Error',
-                            text: 'Failed to cancel booking. Please try again later.',
-                            icon: 'error',
-                            customClass:'sweet-alerts',
-                        });
+                          title: 'Time Limit Exceeded',
+    
+                          text: 'You can no longer reject the booking as the time limit has passed..',
+                          icon: 'error',
+                          customClass: 'sweet-alerts',
+                      });
                     }
                 }
             }
         } catch (error) {
-            // console.error('Error cancelling booking:', error);
+            console.error('Error cancelling booking:', error);
             // Handle error, e.g., display a generic error message
             Swal.fire({
                 title: 'Error',
                 text: 'An error occurred while processing your request. Please try again later.',
                 icon: 'error',
+                customClass:'sweet-alerts',
             });
         }
     };
@@ -1228,7 +1232,7 @@ const Flight : React.FC = () => {
                 const confirmation = await Swal.fire({
                   title: 'Approve Booking',
                   // text: 'Are you sure you want to approve this taxi booking?',
-                  html: '<span style="color: green;">Are you sure you want to approve this Flight booking?</span>',
+                  html: `<span style="color: green;">Are you sure you want to approve this flight booking?</span><br/><span style="color:blue;">Booking ID: ${id}</span>`,
                   showCancelButton: true,
                   confirmButtonColor: '#008000',
                   cancelButtonColor: '#3085d6',
@@ -1250,41 +1254,41 @@ const Flight : React.FC = () => {
                         body: formData.toString(),
                     });
                     const data = await response.json();
-                    // console.log(data);
-                    if (response.ok) {
-                        // Display success message
-
-                        // Set a timeout to transition from "Accepted" to hidden after 2 seconds
-                        setTimeout(() => {
-                            setAcceptIds((prevIds) => prevIds.filter((acceptId) => acceptId !== id));
-                            setHiddenIds((prevIds) => {
-                                const newHiddenIds = [...prevIds, id];
-                                localStorage.setItem('hiddenIds', JSON.stringify(newHiddenIds));
-                                return newHiddenIds;
-                            });
-                        }, 2000);
-                    } 
-                    else {
-                        // Handle error or display error message
-                        Swal.fire({
-                            title: 'Error',
-                            text: 'Failed to accept booking. Please try again later.',
-                            icon: 'error',
-                            customClass:'sweet-alerts',
+                    if (response.ok && data.success=='1') {
+                      // Display success message
+                   
+            
+                      // Set a timeout to transition from "Accepted" to hidden after 2 seconds
+                      setTimeout(() => {
+                        setAcceptIds((prevIds) => prevIds.filter((acceptId) => acceptId !== id));
+                        setHiddenIds((prevIds) => {
+                          const newHiddenIds = [...prevIds, id];
+                          localStorage.setItem('hiddenIds', JSON.stringify(newHiddenIds));
+                          return newHiddenIds;
                         });
+                      }, 50000);
+                    } else {
+                      // Handle error or display error message
+                      Swal.fire({
+                        title: 'Time Limit Exceeded',
+          
+                        text: 'You can no longer approve the booking as the time limit has passed..',
+                        icon: 'error',
+                        customClass: 'sweet-alerts',
+                    });
                     }
+                  }
                 }
-            }
-        } catch (error) {
-            // console.error('Error accepting booking:', error);
-            // Handle error, e.g., display a generic error message
-            Swal.fire({
-                title: 'Error',
-                text: 'An error occurred while processing your request. Please try again later.',
-                icon: 'error',
-            });
-        }
-    };
+              } catch (error) {
+              //   console.error('Error accepting booking:', error);
+                // Handle error, e.g., display a generic error message
+                Swal.fire({
+                  title: 'Error',
+                  text: 'An error occurred while processing your request. Please try again later.',
+                  icon: 'error',
+                });
+              }
+            };
 
     // Function to render accept button with proper status
     const renderAcceptButton = (rowData: RowData) => {

@@ -17,6 +17,7 @@ import router from './router/index';
 // Redux
 import { Provider } from 'react-redux';
 import store from './store/index';
+import ErrorBoundary from './ErrorBoundary';
 
 
 ReactDOM.createRoot(document.getElementById('root') as HTMLElement).render(
@@ -28,4 +29,16 @@ ReactDOM.createRoot(document.getElementById('root') as HTMLElement).render(
         </Suspense>
     </React.StrictMode>
 );
+
+// ReactDOM.createRoot(document.getElementById('root') as HTMLElement).render(
+//     <React.StrictMode>
+//       <ErrorBoundary>
+//         <React.Suspense fallback={<div>Loading...</div>}>
+//           <Provider store={store}>
+//             <RouterProvider router={router} />
+//           </Provider>
+//         </React.Suspense>
+//       </ErrorBoundary>
+//     </React.StrictMode>
+//   );
 

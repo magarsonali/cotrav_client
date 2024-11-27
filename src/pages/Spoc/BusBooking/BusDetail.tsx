@@ -96,7 +96,7 @@ const ActveUnassignBustDetail: React.FC = () => {
         setInputValues((prevValues) => ({ ...prevValues, [field]: value }));
     };
 
-    const has_assessment_codes = localStorage.getItem('has_assessment_codes') == '1';
+    const has_assessment_codes = localStorage.getItem('spoc_has_assessment_codes') == '1';
 
     useEffect(() => {
         const fetchData = async () => {
@@ -2198,7 +2198,7 @@ const ActveUnassignBustDetail: React.FC = () => {
                                                                             <td className="mb-5 mr-5 table-cell">{CompanyData.total}</td>
                                                                         </tr>
 
-                                                                        <tr>
+                                                                        {/* <tr>
                                                                             <td className="mb-5 mr-5 table-cell">Management Fee</td>
                                                                             <td className="mb-5 mr-5 table-cell">{Data.bus_mgmt_fee}</td>
                                                                         </tr>
@@ -2222,14 +2222,14 @@ const ActveUnassignBustDetail: React.FC = () => {
                                                                                 ) : (
                                                                                     <span style={{ color: 'red' }}>Ticket Not Available</span>
                                                                                 )}
-                                                                            </td>
+                                                                            </td> */}
                                                                             {/* <td className="mb-5 mr-5 table-cell">
                                      <a href={CompanyData.ticket} target="blank" style={{color:'blue'}}>
                                          {' '}
                                          Click To Open
                                      </a>
                                  </td> */}
-                                                                        </tr>
+                                                                        {/* </tr> */}
 
                                                                         <tr>
                                                                             <td className="mb-5 mr-5 table-cell">Invoice Status</td>
@@ -2514,7 +2514,7 @@ const ActveUnassignBustDetail: React.FC = () => {
                                                                             <td className="mb-5 mr-5 table-cell">{CompanyData.total}</td>
                                                                         </tr>
 
-                                                                        <tr>
+                                                                        {/* <tr>
                                                                             <td className="mb-5 mr-5 table-cell">Management Fee</td>
                                                                             <td className="mb-5 mr-5 table-cell">{Data.bus_mgmt_fee}</td>
                                                                         </tr>
@@ -2538,14 +2538,14 @@ const ActveUnassignBustDetail: React.FC = () => {
                                                                                 ) : (
                                                                                     <span style={{ color: 'red' }}>Ticket Not Available</span>
                                                                                 )}
-                                                                            </td>
+                                                                            </td> */}
                                                                             {/* <td className="mb-5 mr-5 table-cell">
                                                                     <a href={CompanyData.ticket} target="blank" style={{color:'blue'}}>
                                                                         {' '}
                                                                         Click To Open
                                                                     </a>
                                                                 </td> */}
-                                                                        </tr>
+                                                                        {/* </tr> */}
 
                                                                         <tr>
                                                                             <td className="mb-5 mr-5 table-cell">Invoice Status</td>

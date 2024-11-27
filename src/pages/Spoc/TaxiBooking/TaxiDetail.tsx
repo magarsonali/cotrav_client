@@ -83,6 +83,7 @@ interface PackageData {
     approver2_name: string;
     approver2_contact: number;
     approver1_contact: number;
+    booking_type: string;
 }
 
 const Detail: React.FC = () => {
@@ -94,6 +95,7 @@ const Detail: React.FC = () => {
     const [passengerData, setPassengerData] = useState<Passenger[]>([]);
     const [Data, setData] = useState<PackageData>();
     const access_token = localStorage.getItem('spoc_access_token');
+    const spoc_admin_id = localStorage.getItem('spoc_admin_id');
     const [isuueType, setIssueType] = useState([]);
 
     const [Comment, setComment] = useState('');
@@ -101,10 +103,11 @@ const Detail: React.FC = () => {
     const [status, setStatus] = useState('');
     const [invoice_id, setInvoice] = useState('');
     const [Package, setPackage] = useState('');
+    const [tour_type_name, setTaxiName] = useState('');
     const navigate = useNavigate();
     const [loading, setLoading] = useState(true); // State to track loading
     const [modal1, setModal1] = useState(false);
-    const has_assessment_codes = localStorage.getItem('has_assessment_codes') == '1';
+    const has_assessment_codes = localStorage.getItem('spoc_has_assessment_codes') == '1';
     const has_auth_level = localStorage.getItem('spoc_has_auth_level') === '1';
     // console.log(has_auth_level);
 
@@ -242,7 +245,7 @@ const Detail: React.FC = () => {
                     const formData = new URLSearchParams();
                     formData.append('access_token', access_token);
                     formData.append('booking_id', booking_id);
-
+                    console.log(formData.toString());
                     const response = await fetch(`${API_BASE_URL}/taxis/viewBookingTaxivaxi`, {
                         method: 'POST',
                         headers: {
@@ -257,13 +260,15 @@ const Detail: React.FC = () => {
 
                     const responseData = await response.json();
                     const data = responseData.response.BookingDetail;
-                    console.log(data);
+                    // console.log(data);
+                    const Taxi =data.tour_type_name;
+                    setTaxiName(Taxi);
                     const Packages = data.tour_type_name;
                     setPackage(Packages);
                     const status = data.invoice_status;
                     const id = data.invoice_id;
                     const Billslip = data.duty_slip;
-                    console.log(Billslip);
+                    // console.log(Billslip);
                     setTicket(Billslip);
                     const bookings = responseData.response.BookingDetail.People;
                     setStatus(status);
@@ -680,10 +685,12 @@ const Detail: React.FC = () => {
                                                                         <td className="mb-5 mr-5 table-cell">Booking ID</td>
                                                                         <td className="mb-5 mr-5 table-cell">{rowData.reference_no}</td>
                                                                     </tr>
-                                                                    {/* <tr>
-                                                <td className="mb-5 mr-5 table-cell">Booking Reason</td>
-                                                <td className="mb-5 mr-5 table-cell">{rowData.booking_type}</td>
-                                            </tr> */}
+                                                                   {spoc_admin_id == '1' && (
+                                                                        <tr>
+                                                                            <td className="mb-5 mr-5 table-cell">Booking Reason</td>
+                                                                            <td className="mb-5 mr-5 table-cell">{Data.booking_type}</td>
+                                                                        </tr>
+                                                                    )}
                                                                     <tr>
                                                                         <td className="mb-5 mr-5 table-cell">Booking Date | Time</td>
                                                                         <td className="mb-5 mr-5 table-cell">{formatDate(rowData.booking_date)}</td>
@@ -708,10 +715,14 @@ const Detail: React.FC = () => {
                                                                         <td className="mb-5 mr-5 table-cell">Usage Type</td>
                                                                         <td className="mb-5 mr-5 table-cell">{rowData.tour_type}</td>
                                                                     </tr>
+                                                                    
+                                                                    {tour_type_name==='Local'|| tour_type_name==='Oustation' && (
                                                                     <tr>
                                                                         <td className="mb-5 mr-5 table-cell">Taxi Type</td>
                                                                         <td className="mb-5 mr-5 table-cell">{rowData.taxi_type_name}</td>
                                                                     </tr>
+                                                                    )}
+                                                                  
                                                                     {Package === 'Local' && (
                                                                         <tr>
                                                                             <td className="mb-5 mr-5 table-cell">Package</td>
@@ -808,22 +819,22 @@ const Detail: React.FC = () => {
                                                         <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">SPOC DETAILS</h5>
                                                         <div className="overflow-x-auto whitespace-nowrap table-bordered table-striped">
                                                             <table className="w-full table-auto table-striped">
-                                                                {Data &&(
-                                    <tbody>
-                                        <tr>
-                                            <td className="mb-5 mr-5 table-cell">Name</td>
-                                            <td className="mb-5 mr-5 table-cell">{rowData.user_name}</td>
-                                        </tr>
-                                        <tr>
-                                            <td className="mb-5 mr-5 table-cell">Contact</td>
-                                            <td className="mb-5 mr-5 table-cell">{rowData.user_contact}</td>
-                                        </tr>
-                                        <tr>
-                                            <td className="mb-5 mr-5 table-cell">Email</td>
-                                            <td className="mb-5 mr-5 table-cell">{Data.user_email}</td>
-                                        </tr>
-                                    </tbody>
-                                )}
+                                                                {Data && (
+                                                                    <tbody>
+                                                                        <tr>
+                                                                            <td className="mb-5 mr-5 table-cell">Name</td>
+                                                                            <td className="mb-5 mr-5 table-cell">{rowData.user_name}</td>
+                                                                        </tr>
+                                                                        <tr>
+                                                                            <td className="mb-5 mr-5 table-cell">Contact</td>
+                                                                            <td className="mb-5 mr-5 table-cell">{rowData.user_contact}</td>
+                                                                        </tr>
+                                                                        <tr>
+                                                                            <td className="mb-5 mr-5 table-cell">Email</td>
+                                                                            <td className="mb-5 mr-5 table-cell">{Data.user_email}</td>
+                                                                        </tr>
+                                                                    </tbody>
+                                                                )}
                                                             </table>
                                                         </div>
                                                     </div>
@@ -942,10 +953,12 @@ const Detail: React.FC = () => {
                                                                         <td className="mb-5 mr-5 table-cell">Booking ID</td>
                                                                         <td className="mb-5 mr-5 table-cell">{rowData.reference_no}</td>
                                                                     </tr>
-                                                                    {/* <tr>
-                                            <td className="mb-5 mr-5 table-cell">Booking Reason</td>
-                                            <td className="mb-5 mr-5 table-cell">{rowData.booking_type}</td>
-                                        </tr> */}
+                                                                   {spoc_admin_id == '1' && (
+                                                                        <tr>
+                                                                            <td className="mb-5 mr-5 table-cell">Booking Reason</td>
+                                                                            <td className="mb-5 mr-5 table-cell">{Data.booking_type}</td>
+                                                                        </tr>
+                                                                    )}
                                                                     <tr>
                                                                         <td className="mb-5 mr-5 table-cell">Booking Date | Time</td>
                                                                         <td className="mb-5 mr-5 table-cell">{formatDate(rowData.booking_date)}</td>
@@ -963,10 +976,12 @@ const Detail: React.FC = () => {
                                                                         <td className="mb-5 mr-5 table-cell">Usage Type</td>
                                                                         <td className="mb-5 mr-5 table-cell">{Data.tour_type_name}</td>
                                                                     </tr>
+                                                                    {tour_type_name==='Local'|| tour_type_name==='Oustation' && (
                                                                     <tr>
                                                                         <td className="mb-5 mr-5 table-cell">Taxi Type</td>
                                                                         <td className="mb-5 mr-5 table-cell">{rowData.taxi_type_name}</td>
                                                                     </tr>
+                                                                    )}
                                                                     {Package === 'Local' && (
                                                                         <tr>
                                                                             <td className="mb-5 mr-5 table-cell">Package</td>
@@ -1024,22 +1039,22 @@ const Detail: React.FC = () => {
                                                         <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">SPOC DETAILS</h5>
                                                         <div className="overflow-x-auto whitespace-nowrap table-bordered table-striped">
                                                             <table className="w-full table-auto table-striped">
-                                                                {Data &&(
-                                    <tbody>
-                                        <tr>
-                                            <td className="mb-5 mr-5 table-cell">Name</td>
-                                            <td className="mb-5 mr-5 table-cell">{rowData.user_name}</td>
-                                        </tr>
-                                        <tr>
-                                            <td className="mb-5 mr-5 table-cell">Contact</td>
-                                            <td className="mb-5 mr-5 table-cell">{rowData.user_contact}</td>
-                                        </tr>
-                                        <tr>
-                                            <td className="mb-5 mr-5 table-cell">Email</td>
-                                            <td className="mb-5 mr-5 table-cell">{Data.user_email}</td>
-                                        </tr>
-                                    </tbody>
-                                )}
+                                                                {Data && (
+                                                                    <tbody>
+                                                                        <tr>
+                                                                            <td className="mb-5 mr-5 table-cell">Name</td>
+                                                                            <td className="mb-5 mr-5 table-cell">{rowData.user_name}</td>
+                                                                        </tr>
+                                                                        <tr>
+                                                                            <td className="mb-5 mr-5 table-cell">Contact</td>
+                                                                            <td className="mb-5 mr-5 table-cell">{rowData.user_contact}</td>
+                                                                        </tr>
+                                                                        <tr>
+                                                                            <td className="mb-5 mr-5 table-cell">Email</td>
+                                                                            <td className="mb-5 mr-5 table-cell">{Data.user_email}</td>
+                                                                        </tr>
+                                                                    </tbody>
+                                                                )}
                                                             </table>
                                                         </div>
                                                     </div>
@@ -1218,10 +1233,12 @@ const Detail: React.FC = () => {
                                                                         <td className="mb-5 mr-5 table-cell">Booking ID</td>
                                                                         <td className="mb-5 mr-5 table-cell">{rowData.reference_no}</td>
                                                                     </tr>
-                                                                    {/* <tr>
-                                            <td className="mb-5 mr-5 table-cell">Booking Reason</td>
-                                            <td className="mb-5 mr-5 table-cell">{rowData.booking_type}</td>
-                                        </tr> */}
+                                                                   {spoc_admin_id == '1' && (
+                                                                        <tr>
+                                                                            <td className="mb-5 mr-5 table-cell">Booking Reason</td>
+                                                                            <td className="mb-5 mr-5 table-cell">{Data.booking_type}</td>
+                                                                        </tr>
+                                                                    )}
                                                                     <tr>
                                                                         <td className="mb-5 mr-5 table-cell">Booking Date | Time</td>
                                                                         <td className="mb-5 mr-5 table-cell">{formatDate(rowData.booking_date)}</td>
@@ -1239,10 +1256,12 @@ const Detail: React.FC = () => {
                                                                         <td className="mb-5 mr-5 table-cell">Usage Type</td>
                                                                         <td className="mb-5 mr-5 table-cell">{rowData.tour_type_name}</td>
                                                                     </tr>
+                                                                    {tour_type_name==='Local'|| tour_type_name==='Oustation' && (
                                                                     <tr>
                                                                         <td className="mb-5 mr-5 table-cell">Taxi Type</td>
                                                                         <td className="mb-5 mr-5 table-cell">{rowData.taxi_type_name}</td>
                                                                     </tr>
+                                                                    )}
                                                                     {Package === 'Local' && (
                                                                         <tr>
                                                                             <td className="mb-5 mr-5 table-cell">Package</td>
@@ -1300,22 +1319,22 @@ const Detail: React.FC = () => {
                                                         <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">SPOC DETAILS</h5>
                                                         <div className="overflow-x-auto whitespace-nowrap table-bordered table-striped">
                                                             <table className="w-full table-auto table-striped">
-                                                                {Data &&(
-                                    <tbody>
-                                        <tr>
-                                            <td className="mb-5 mr-5 table-cell">Name</td>
-                                            <td className="mb-5 mr-5 table-cell">{rowData.user_name}</td>
-                                        </tr>
-                                        <tr>
-                                            <td className="mb-5 mr-5 table-cell">Contact</td>
-                                            <td className="mb-5 mr-5 table-cell">{rowData.user_contact}</td>
-                                        </tr>
-                                        <tr>
-                                            <td className="mb-5 mr-5 table-cell">Email</td>
-                                            <td className="mb-5 mr-5 table-cell">{Data.user_email}</td>
-                                        </tr>
-                                    </tbody>
-                                )}
+                                                                {Data && (
+                                                                    <tbody>
+                                                                        <tr>
+                                                                            <td className="mb-5 mr-5 table-cell">Name</td>
+                                                                            <td className="mb-5 mr-5 table-cell">{rowData.user_name}</td>
+                                                                        </tr>
+                                                                        <tr>
+                                                                            <td className="mb-5 mr-5 table-cell">Contact</td>
+                                                                            <td className="mb-5 mr-5 table-cell">{rowData.user_contact}</td>
+                                                                        </tr>
+                                                                        <tr>
+                                                                            <td className="mb-5 mr-5 table-cell">Email</td>
+                                                                            <td className="mb-5 mr-5 table-cell">{Data.user_email}</td>
+                                                                        </tr>
+                                                                    </tbody>
+                                                                )}
                                                             </table>
                                                         </div>
                                                     </div>
@@ -1495,10 +1514,12 @@ const Detail: React.FC = () => {
                                                                         <td className="mb-5 mr-5 table-cell">Booking ID</td>
                                                                         <td className="mb-5 mr-5 table-cell">{rowData.reference_no}</td>
                                                                     </tr>
-                                                                    {/* <tr>
-                                            <td className="mb-5 mr-5 table-cell">Booking Reason</td>
-                                            <td className="mb-5 mr-5 table-cell">{rowData.booking_type}</td>
-                                        </tr> */}
+                                                                   {spoc_admin_id == '1' && (
+                                                                        <tr>
+                                                                            <td className="mb-5 mr-5 table-cell">Booking Reason</td>
+                                                                            <td className="mb-5 mr-5 table-cell">{Data.booking_type}</td>
+                                                                        </tr>
+                                                                    )}
                                                                     <tr>
                                                                         <td className="mb-5 mr-5 table-cell">Booking Date | Time</td>
                                                                         <td className="mb-5 mr-5 table-cell">{formatDate(rowData.booking_date)}</td>
@@ -1516,10 +1537,12 @@ const Detail: React.FC = () => {
                                                                         <td className="mb-5 mr-5 table-cell">Usage Type</td>
                                                                         <td className="mb-5 mr-5 table-cell">{rowData.tour_type_name}</td>
                                                                     </tr>
+                                                                    {tour_type_name==='Local'|| tour_type_name==='Oustation' && (
                                                                     <tr>
                                                                         <td className="mb-5 mr-5 table-cell">Taxi Type</td>
                                                                         <td className="mb-5 mr-5 table-cell">{rowData.taxi_type_name}</td>
                                                                     </tr>
+                                                                    )}
                                                                     {Package === 'Local' && (
                                                                         <tr>
                                                                             <td className="mb-5 mr-5 table-cell">Package</td>
@@ -1577,22 +1600,22 @@ const Detail: React.FC = () => {
                                                         <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">SPOC DETAILS</h5>
                                                         <div className="overflow-x-auto whitespace-nowrap table-bordered table-striped">
                                                             <table className="w-full table-auto table-striped">
-                                                                {Data &&(
-                                    <tbody>
-                                        <tr>
-                                            <td className="mb-5 mr-5 table-cell">Name</td>
-                                            <td className="mb-5 mr-5 table-cell">{rowData.user_name}</td>
-                                        </tr>
-                                        <tr>
-                                            <td className="mb-5 mr-5 table-cell">Contact</td>
-                                            <td className="mb-5 mr-5 table-cell">{rowData.user_contact}</td>
-                                        </tr>
-                                        <tr>
-                                            <td className="mb-5 mr-5 table-cell">Email</td>
-                                            <td className="mb-5 mr-5 table-cell">{Data.user_email}</td>
-                                        </tr>
-                                    </tbody>
-                                )}
+                                                                {Data && (
+                                                                    <tbody>
+                                                                        <tr>
+                                                                            <td className="mb-5 mr-5 table-cell">Name</td>
+                                                                            <td className="mb-5 mr-5 table-cell">{rowData.user_name}</td>
+                                                                        </tr>
+                                                                        <tr>
+                                                                            <td className="mb-5 mr-5 table-cell">Contact</td>
+                                                                            <td className="mb-5 mr-5 table-cell">{rowData.user_contact}</td>
+                                                                        </tr>
+                                                                        <tr>
+                                                                            <td className="mb-5 mr-5 table-cell">Email</td>
+                                                                            <td className="mb-5 mr-5 table-cell">{Data.user_email}</td>
+                                                                        </tr>
+                                                                    </tbody>
+                                                                )}
                                                             </table>
                                                         </div>
                                                     </div>
@@ -1772,6 +1795,12 @@ const Detail: React.FC = () => {
                                                                             <td className="mb-5 mr-5 table-cell">Booking ID:</td>
                                                                             <td className="mb-5 mr-5 table-cell">{Data.reference_no}</td>
                                                                         </tr>
+                                                                        {spoc_admin_id == '1' && (
+                                                                            <tr>
+                                                                                <td className="mb-5 mr-5 table-cell">Booking Reason</td>
+                                                                                <td className="mb-5 mr-5 table-cell">{rowData.booking_type}</td>
+                                                                            </tr>
+                                                                        )}
                                                                         <tr>
                                                                             <td className="mb-5 mr-5 table-cell">Booking Date | Time :</td>
                                                                             <td className="mb-5 mr-5 table-cell">{formatDate(Data.booking_date)}</td>
@@ -2489,22 +2518,22 @@ const Detail: React.FC = () => {
                                                             <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">SPOC DETAILS</h5>
                                                             <div className="overflow-x-auto whitespace-nowrap table-bordered table-striped">
                                                                 <table className="w-full table-auto table-striped">
-                                                                {Data &&(
-                                    <tbody>
-                                        <tr>
-                                            <td className="mb-5 mr-5 table-cell">Name</td>
-                                            <td className="mb-5 mr-5 table-cell">{rowData.user_name}</td>
-                                        </tr>
-                                        <tr>
-                                            <td className="mb-5 mr-5 table-cell">Contact</td>
-                                            <td className="mb-5 mr-5 table-cell">{rowData.user_contact}</td>
-                                        </tr>
-                                        <tr>
-                                            <td className="mb-5 mr-5 table-cell">Email</td>
-                                            <td className="mb-5 mr-5 table-cell">{Data.user_email}</td>
-                                        </tr>
-                                    </tbody>
-                                )}
+                                                                    {Data && (
+                                                                        <tbody>
+                                                                            <tr>
+                                                                                <td className="mb-5 mr-5 table-cell">Name</td>
+                                                                                <td className="mb-5 mr-5 table-cell">{rowData.user_name}</td>
+                                                                            </tr>
+                                                                            <tr>
+                                                                                <td className="mb-5 mr-5 table-cell">Contact</td>
+                                                                                <td className="mb-5 mr-5 table-cell">{rowData.user_contact}</td>
+                                                                            </tr>
+                                                                            <tr>
+                                                                                <td className="mb-5 mr-5 table-cell">Email</td>
+                                                                                <td className="mb-5 mr-5 table-cell">{Data.user_email}</td>
+                                                                            </tr>
+                                                                        </tbody>
+                                                                    )}
                                                                 </table>
                                                             </div>
                                                         </div>
@@ -2704,6 +2733,12 @@ const Detail: React.FC = () => {
                                                                         <td className="mb-5 mr-5 table-cell">{rowData.reference_no}</td>
                                                                     </tr>
 
+                                                                    {spoc_admin_id == '1' && (
+                                                                        <tr>
+                                                                            <td className="mb-5 mr-5 table-cell">Booking Reason</td>
+                                                                            <td className="mb-5 mr-5 table-cell">{Data.booking_type}</td>
+                                                                        </tr>
+                                                                    )}
                                                                     <tr>
                                                                         <td className="mb-5 mr-5 table-cell">Booking Date | Time</td>
                                                                         <td className="mb-5 mr-5 table-cell">{formatDate(rowData.booking_date)}</td>
@@ -2719,12 +2754,14 @@ const Detail: React.FC = () => {
 
                                                                     <tr>
                                                                         <td className="mb-5 mr-5 table-cell">Usage Type</td>
-                                                                        <td className="mb-5 mr-5 table-cell">{rowData.tour_type_name}</td>
+                                                                        <td className="mb-5 mr-5 table-cell">{Data.tour_type_name}</td>
                                                                     </tr>
+                                                                    {tour_type_name==='Local'|| tour_type_name==='Oustation' && (
                                                                     <tr>
                                                                         <td className="mb-5 mr-5 table-cell">Taxi Type</td>
                                                                         <td className="mb-5 mr-5 table-cell">{rowData.taxi_type_name}</td>
                                                                     </tr>
+                                                                    )}
                                                                     {Package === 'Local' && (
                                                                         <tr>
                                                                             <td className="mb-5 mr-5 table-cell">Package</td>
@@ -2803,22 +2840,22 @@ const Detail: React.FC = () => {
                                                         <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">SPOC DETAILS</h5>
                                                         <div className="overflow-x-auto whitespace-nowrap table-bordered table-striped">
                                                             <table className="w-full table-auto table-striped">
-                                                                {Data &&(
-                                    <tbody>
-                                        <tr>
-                                            <td className="mb-5 mr-5 table-cell">Name</td>
-                                            <td className="mb-5 mr-5 table-cell">{rowData.user_name}</td>
-                                        </tr>
-                                        <tr>
-                                            <td className="mb-5 mr-5 table-cell">Contact</td>
-                                            <td className="mb-5 mr-5 table-cell">{rowData.user_contact}</td>
-                                        </tr>
-                                        <tr>
-                                            <td className="mb-5 mr-5 table-cell">Email</td>
-                                            <td className="mb-5 mr-5 table-cell">{Data.user_email}</td>
-                                        </tr>
-                                    </tbody>
-                                )}
+                                                                {Data && (
+                                                                    <tbody>
+                                                                        <tr>
+                                                                            <td className="mb-5 mr-5 table-cell">Name</td>
+                                                                            <td className="mb-5 mr-5 table-cell">{rowData.user_name}</td>
+                                                                        </tr>
+                                                                        <tr>
+                                                                            <td className="mb-5 mr-5 table-cell">Contact</td>
+                                                                            <td className="mb-5 mr-5 table-cell">{rowData.user_contact}</td>
+                                                                        </tr>
+                                                                        <tr>
+                                                                            <td className="mb-5 mr-5 table-cell">Email</td>
+                                                                            <td className="mb-5 mr-5 table-cell">{Data.user_email}</td>
+                                                                        </tr>
+                                                                    </tbody>
+                                                                )}
                                                             </table>
                                                         </div>
                                                     </div>

@@ -1259,7 +1259,7 @@ const handleActionClick9 = (rowData: RowData) => {
             // console.log(formData.toString());
             const confirmation = await Swal.fire({
               title: 'Reject Booking',
-              text: 'Are you sure you want to reject this booking?',
+              html: `<span style="color: red;">Are you sure you want to reject this train booking?</span><br/><strong>Booking ID: ${id}</strong>`,
               // icon: 'warning',
               showCancelButton: true,
               confirmButtonColor: '#d33',
@@ -1278,9 +1278,9 @@ const handleActionClick9 = (rowData: RowData) => {
                 });
 
                 const data = await response.json();
+
                 // console.log(data);
-                // console.log(data);
-                if (response.ok) {
+                if (response.ok && data.success=='1') {
                   setModal5(false);
                   setInputValues({
                    fromdate: '',
@@ -1297,21 +1297,23 @@ const handleActionClick9 = (rowData: RowData) => {
                 } else {
                     // Handle error or display error message
                     Swal.fire({
-                        title: 'Error',
-                        text: 'Failed to cancel booking. Please try again later.',
-                        icon: 'error',
-                        customClass:'sweet-alerts',
-                    });
+                      title: 'Time Limit Exceeded',
+
+                      text: 'You can no longer reject the booking as the time limit has passed..',
+                      icon: 'error',
+                      customClass: 'sweet-alerts',
+                  });
                 }
             }
         }
     } catch (error) {
-        // console.error('Error cancelling booking:', error);
+        console.error('Error cancelling booking:', error);
         // Handle error, e.g., display a generic error message
         Swal.fire({
             title: 'Error',
             text: 'An error occurred while processing your request. Please try again later.',
             icon: 'error',
+            customClass:'sweet-alerts',
         });
     }
 };
@@ -1337,7 +1339,7 @@ const handleActionClick9 = (rowData: RowData) => {
         const confirmation = await Swal.fire({
           title: 'Approve Booking',
           // text: 'Are you sure you want to approve this taxi booking?',
-          html: '<span style="color: green;">Are you sure you want to approve this Train booking?</span>',
+          html: `<span style="color: green;">Are you sure you want to approve this train booking?</span><br/><span style="color:blue;">Booking ID: ${id}</span>`,
           showCancelButton: true,
           confirmButtonColor: '#008000',
           cancelButtonColor: '#3085d6',
@@ -1359,7 +1361,8 @@ const handleActionClick9 = (rowData: RowData) => {
             body: formData.toString(),
           });
   
-          if (response.ok) {
+          const data = await response.json();
+          if (response.ok && data.success=='1') {
             // Display success message
          
   
@@ -1375,21 +1378,22 @@ const handleActionClick9 = (rowData: RowData) => {
           } else {
             // Handle error or display error message
             Swal.fire({
-              title: 'Error',
-              text: 'Failed to accept booking. Please try again later.',
+              title: 'Time Limit Exceeded',
+
+              text: 'You can no longer approve the booking as the time limit has passed..',
               icon: 'error',
-              customClass:'sweet-alerts',
-            });
+              customClass: 'sweet-alerts',
+          });
           }
         }
       }
     } catch (error) {
-      // console.error('Error accepting booking:', error);
+    //   console.error('Error accepting booking:', error);
       // Handle error, e.g., display a generic error message
       Swal.fire({
         title: 'Error',
         text: 'An error occurred while processing your request. Please try again later.',
-        icon: 'error',customClass:'sweet-alerts',
+        icon: 'error',
       });
     }
   };

@@ -861,13 +861,24 @@ const Flight: React.FC = () => {
     const replaceBrTag = (text: any) => {
         return text.replace(/<br>/g, '<br/>');
     };
+    
     const handleSearch = () => {
-        // Navigate to home page with data
+        const { reference_no4, prn_no3, date4, spoc_name4,city3 } = InputValues;
+        // console.log(date);
+        // Check if all fields are empty
+        if (!reference_no4 && !date4 && !spoc_name4 && !city3 && !prn_no3) {
+            Swal.fire({
+                title: 'Field Required',
+                text: 'Please fill in at least one field to proceed.',
+                customClass: 'sweet-alerts',
+                confirmButtonText: 'OK',
+            });
+            return; // Stop further execution
+        }
+      
+        // Navigate if at least one field is filled
         navigate(`/admin/flight/SearchFlight`, { state: { InputValues } });
-        // console.log(InputValues.date1);
-  
-        // console.log(InputValues.date);
-    }
+      };
     const [visibleButtons, setVisibleButtons] = useState<VisibleButtons>({});
 
     const handleAccept = async (rowData: RowData) => {
@@ -881,7 +892,7 @@ const Flight: React.FC = () => {
                 const confirmation = await Swal.fire({
                     title: 'Approve Booking',
                     // text: 'Are you sure you want to approve this taxi booking?',
-                    html: '<span style="color: green;">Are you sure you want to approve this Flight booking?</span>',
+                    html: `<span style="color: green;">Are you sure you want to approve this flight booking?</span><br/><span style="color:blue;">Booking ID: ${referenceNo}</span>`,
                     showCancelButton: true,
                     confirmButtonColor: '#008000',
                     cancelButtonColor: '#3085d6',
@@ -939,7 +950,7 @@ const Flight: React.FC = () => {
                 // console.log(formData.toString());
                 const confirmation = await Swal.fire({
                     title: 'Reject Booking',
-                    text: 'Are You Sure You Want To Reject This Flight Booking?',
+                    html: `<span style="color: red;">Are you sure you want to reject this flight booking?</span><br/><strong>Booking ID: ${referenceNo}</strong>`,
                     showCancelButton: true,
                     confirmButtonColor: '#d33',
                     cancelButtonColor: '#3085d6',
@@ -1203,7 +1214,7 @@ const Flight: React.FC = () => {
                                 >
                                     <Dialog.Panel as="div" className="panel my-8 w-full max-w-lg overflow-hidden rounded-lg border-0 p-0 text-black dark:text-white-dark">
                                         <div className="flex items-center justify-between bg-[#fbfbfb] px-5 py-3 dark:bg-[#121c2c]">
-                                            <div className="text-sm font-bold">Search Hotel Booking</div>
+                                            <div className="text-sm font-bold">Search Flight Booking</div>
                                             <button type="button" className="text-white-dark hover:text-dark" style={{ color: 'red' }} onClick={() => setModal2(false)}>
                                                 <IconX />
                                             </button>
@@ -1251,26 +1262,26 @@ const Flight: React.FC = () => {
                                     </div>
                                        
                                     <div className="flex sm:flex-row flex-col">
-                                        <label htmlFor="hoteldate" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                            Jounery Date
-                                        </label>
-                                        <Flatpickr
+                                                    <label htmlFor="horizontalPassword" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                                    Jounery Date
+                                                    </label>
+                                                    <Flatpickr
                                                         data-enable-time
                                                         options={{
-                                                            enableTime: false, // Since you are using the 'YYYY-MM-DD' format, you probably want to disable time selection
-                                                            dateFormat: 'Y-m-d',
+                                                            enableTime: false, // Disable time selection
+                                                            dateFormat: 'd-m-Y', // Show as DD-MM-YYYY
                                                             position: isRtl ? 'auto right' : 'auto left',
                                                         }}
-                                                        value={InputValues.date4}
+                                                        value={InputValues.date4 ? new Date(InputValues.date4) : ''} // Ensure value is a valid Date or an empty string
                                                         onChange={(date: Date[]) => {
-                                                            // Format the date before updating the state
-                                                            const formattedDate = format(date[0], 'yyyy-MM-dd'); // format using 'yyyy-MM-dd'
-                                                            handleInputChange('date4', formattedDate); // Pass the formatted date to your handler
+                                                            // Format the date as 'YYYY-MM-DD' and update the state
+                                                            const formattedDate = format(date[0], 'yyyy-MM-dd'); // Convert to 'YYYY-MM-DD'
+                                                            handleInputChange('date4', formattedDate); // Pass the formatted date to the handler
                                                         }}
-                                                        placeholder="yyyy-mm-dd"
+                                                        placeholder="dd-mm-yyyy"
                                                         className="form-input text-white-dark"
                                                     />
-                                    </div>
+                                                </div>
                                     <div className="flex sm:flex-row flex-col">
                                         <label htmlFor="flightspoc" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                             SPOC Name

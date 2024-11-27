@@ -45,7 +45,7 @@ const ActiveUnassignedFlightDetail : React.FC = () => {
     const [Data, setData] = useState<PackageData>();
     const [loading, setLoading] = useState(true); // State to track loading
     const access_token = localStorage.getItem('approver1_access_token');
-    const has_assessment_codes = localStorage.getItem('has_assessment_codes')== '1';
+    const has_assessment_codes = localStorage.getItem('approver1_has_assessment_codes')== '1';
     const [Ticket, setTicket] = useState<any[]>([]); 
     useEffect(() => {
         const fetchData = async () => {
