@@ -1488,7 +1488,7 @@ const formatDate = (dateString: string) => {
                                             className={`${selected ? '!border-white-light !border-b-white nav-color theme_color !outline-none dark:!border-[#191e3a] dark:!border-b-black ' : ''}
                                            font-bold  dark:hover:border-b-black' -mb-[1px] block border border-transparent p-3.5 py-2 hover:border-white-light hover:border-b-white text-xs`}
                                         >
-                                                Active Bookings: UnAssigned
+                                                  Active Bookings: Unassigned
                                             </button>
                                         )}
                                     </Tab>

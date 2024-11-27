@@ -1516,7 +1516,7 @@ const handleClear= ()=>{
                  <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5 mt-6">
                 <div className="ltr:ml-auto rtl:mr-auto flex gap-2">
                         <button className="btn btn-success test2 mr-2 button_color" onClick={handleAdd}>
-                            ADD BUS BOOKING
+                            Add Bus Booking
                         </button>
                         <button className="btn btn-dark test2  btn-sm"  onClick={() => setModal2(true)}>
               Advance Serach
@@ -1559,7 +1559,7 @@ const handleClear= ()=>{
                                                     className={`${selected ? '!border-white-light !border-b-white  nav-color theme_color !outline-none dark:!border-[#191e3a] dark:!border-b-black ' : ''}
                                                     font-bold dark:hover:border-b-black' -mb-[1px] block border border-transparent lg:p-3.5 lg:py-2 p-2 hover:border-white-light hover:border-b-white text-xs`}
                                                 >
-                                                    Active Bookings: UnAssigned
+                                                     Active Bookings: Unassigned
                                                 </button>
                                             )}
                                         </Tab>
