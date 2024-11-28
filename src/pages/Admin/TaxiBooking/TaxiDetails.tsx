@@ -348,7 +348,7 @@ const Detail: React.FC = () => {
                 const confirmation = await Swal.fire({
                     title: 'Approve Booking',
                     // text: 'Are you sure you want to approve this taxi booking?',
-                    html: '<span style="color: green;">Are you sure you want to approve this Taxi booking?</span>',
+                    html: '<span style="color: green;">Are you sure you want to approve this taxi booking?</span>',
                     showCancelButton: true,
                     confirmButtonColor: '#008000',
                     cancelButtonColor: '#3085d6',
@@ -409,7 +409,7 @@ const Detail: React.FC = () => {
                 // console.log('Form Data:', formData.toString());
                 const confirmation = await Swal.fire({
                     title: 'Reject Booking',
-                    text: 'Are You Sure You Want To Reject This Taxi Booking',
+                    text: 'Are You Sure You Want To Reject This axi Booking',
                     // icon: 'warning',
                     showCancelButton: true,
                     confirmButtonColor: '#d33',
@@ -601,10 +601,13 @@ const Detail: React.FC = () => {
                                                                     <td className="mb-5 mr-5 table-cell">Usage Type</td>
                                                                     <td className="mb-5 mr-5 table-cell">{rowData.tour_type_name}</td>
                                                                 </tr>
+                                                                
+                                                                 {(Package === 'Local' || Package === 'Outstation') && (
                                                                 <tr>
                                                                     <td className="mb-5 mr-5 table-cell">Taxi Type</td>
                                                                     <td className="mb-5 mr-5 table-cell">{rowData.taxi_type_name}</td>
                                                                 </tr>
+                                                                )}
                                                                 {Package === 'Local' && (
                                                                     <tr>
                                                                         <td className="mb-5 mr-5 table-cell">Package</td>
@@ -860,10 +863,12 @@ const Detail: React.FC = () => {
                                                                     <td className="mb-5 mr-5 table-cell">Usage Type</td>
                                                                     <td className="mb-5 mr-5 table-cell">{rowData.tour_type_name}</td>
                                                                 </tr>
+                                                                 {(Package === 'Local' || Package === 'Outstation') && (
                                                                 <tr>
                                                                     <td className="mb-5 mr-5 table-cell">Taxi Type</td>
                                                                     <td className="mb-5 mr-5 table-cell">{rowData.taxi_type_name}</td>
                                                                 </tr>
+                                                                )}
                                                                 {Package === 'Local' && (
                                                                     <tr>
                                                                         <td className="mb-5 mr-5 table-cell">Package</td>
@@ -1093,10 +1098,12 @@ const Detail: React.FC = () => {
                                                                     <td className="mb-5 mr-5 table-cell">Usage Type</td>
                                                                     <td className="mb-5 mr-5 table-cell">{rowData.tour_type_name}</td>
                                                                 </tr>
+                                                                 {(Package === 'Local' || Package === 'Outstation') && (
                                                                 <tr>
                                                                     <td className="mb-5 mr-5 table-cell">Taxi Type</td>
                                                                     <td className="mb-5 mr-5 table-cell">{rowData.taxi_type_name}</td>
                                                                 </tr>
+                                                                )}
                                                                 {Package === 'Local' && (
                                                                     <tr>
                                                                         <td className="mb-5 mr-5 table-cell">Package</td>
@@ -1326,10 +1333,12 @@ const Detail: React.FC = () => {
                                                                     <td className="mb-5 mr-5 table-cell">Usage Type</td>
                                                                     <td className="mb-5 mr-5 table-cell">{rowData.tour_type_name}</td>
                                                                 </tr>
+                                                                 {(Package === 'Local' || Package === 'Outstation') && (
                                                                 <tr>
                                                                     <td className="mb-5 mr-5 table-cell">Taxi Type</td>
                                                                     <td className="mb-5 mr-5 table-cell">{rowData.taxi_type_name}</td>
                                                                 </tr>
+                                                                )}
                                                                 {Package === 'Local' && (
                                                                     <tr>
                                                                         <td className="mb-5 mr-5 table-cell">Package</td>
@@ -1841,10 +1850,12 @@ const Detail: React.FC = () => {
                                                                     <td className="mb-5 mr-5 table-cell">Usage Type</td>
                                                                     <td className="mb-5 mr-5 table-cell">{rowData.tour_type_name}</td>
                                                                 </tr>
+                                                                 {(Package === 'Local' || Package === 'Outstation') && (
                                                                 <tr>
                                                                     <td className="mb-5 mr-5 table-cell">Taxi Type</td>
                                                                     <td className="mb-5 mr-5 table-cell">{rowData.taxi_type_name}</td>
                                                                 </tr>
+                                                                )}
                                                                 {Package === 'Local' && (
                                                                     <tr>
                                                                         <td className="mb-5 mr-5 table-cell">Package</td>

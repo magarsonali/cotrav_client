@@ -1113,12 +1113,12 @@ setAcceptIds((prevIds) => [...prevIds, id]);
                                         <div className="p-5">
                                             <div className="flex sm:flex-row flex-col">
                                                 <label htmlFor="horizontalAssessmentCode" className="mb-0 sm:w-1/2 sm:ltr:mr-2 rtl:ml-2">
-                                                    Enter Rejection Reason
+                                                    Rejection Reason
                                                 </label>
                                                 <textarea
                                                     id="horizontalAssessmentCode"
                                                     // type="text"
-                                                    placeholder="Enter Your Comment"
+                                                    placeholder="Enter Rejection Reason"
                                                     value={InputValues.Comment}
                                                     onChange={(e) => handleInputChange('Comment', e.target.value)}
                                                     className="textarea"

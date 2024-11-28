@@ -256,9 +256,7 @@ const ActiveUnassignedFlightDetail : React.FC = () => {
                         }
                     );
 
-                    if (!response.ok) {
-                        throw new Error('Network response was not ok');
-                    }
+                  
 
                     const data = await response.json();
                     if (response.ok && data.success === '1') {
@@ -266,9 +264,14 @@ const ActiveUnassignedFlightDetail : React.FC = () => {
 
                         // navigate('/Spoc/Bus');
                     } else {
-                        const message2 = data.error;
-                        alert(message2);
-                        //  navigate('/Spoc/Hotel', { state: { message2 } });
+                        // Handle error or display error message
+                        Swal.fire({
+                            title: 'Time Limit Exceeded',
+  
+                            text: 'You can no longer reject the booking as the time limit has passed..',
+                            icon: 'error',
+                            customClass: 'sweet-alerts',
+                        });
                     }
                 }
             }
@@ -409,7 +412,7 @@ const ActiveUnassignedFlightDetail : React.FC = () => {
                                     <div className="flex sm:flex-row flex-col">
                                         <label
                                             htmlFor="horizontalAssessmentCode"
-                                            className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2"
+                                            className="mb-0 sm:w-1/2 sm:ltr:mr-2 rtl:ml-2"
                                         >
                                            Rejection Reason
                                         </label>

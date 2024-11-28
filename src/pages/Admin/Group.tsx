@@ -300,7 +300,7 @@ const Group : React.FC = () => {
                 const confirmation = await Swal.fire({
                     title: 'Add New Group ',
                     // html: '<span style="color: green;">Are you sure you want to approve this hotel booking?</span>',
-                    html:'<span style="color:green">Are you sure you want to add New Group ?</span>' ,
+                    html:'<span style="color:green">Are you sure you want to add new group ?</span>' ,
                     // icon: 'warning',
                     showCancelButton: true,
                     confirmButtonColor: '#008000',
@@ -350,12 +350,14 @@ const Group : React.FC = () => {
 
                         navigate('/Admin/Group', { state: { message } });
                     } else {
-                        const message2 = data.error;
-                        alert(message2);
-                        // setModal2(false);
-                        // window.location.reload();
-                        // navigate('/Admin/Group', { state: { message2 } });
-                    }
+                            const message2 = data.error;
+                            Swal.fire({
+                                // icon: 'error',
+                                title: 'Something Went Wrong',
+                                customClass: 'sweet-alerts',
+                                text: message2, // Your error message
+                            });
+                        }
                 }
             }
         } catch (error) {
@@ -466,7 +468,13 @@ const Group : React.FC = () => {
           if (data && Array.isArray(data)) {
             downloadExcel(data);
           } else {
-            // console.error('No data to download');
+           
+            Swal.fire({
+                title: 'No Data Found',
+                // text: 'Please fill in at least one field to proceed.',
+                customClass: 'sweet-alerts',
+                confirmButtonText: 'OK',
+            });
           }
         } catch (error) {
         //   console.error('Error downloading data:', error);

@@ -1351,22 +1351,23 @@ const Flight: React.FC = () => {
               };
       // Function to render accept button with proper status
       const renderAcceptButton = (rowData: RowData) => {
-          const id = rowData.id;
-          const isAccepted = acceptIds.includes(id);
-          const isHidden = hiddenIds.includes(id);
-  
-          if (isHidden) {
-              return null; // Render nothing if ID is in hiddenIds
-          }
-  
-          return isAccepted ? (
-              <p style={{ color: 'green' }}>Approved</p>
-          ) : (
-              <button className="btn btn-success datatable-icon success" onClick={() => handleAccept(rowData)}>
-                  Approve
-              </button>
-          );
-      };
+        const id = rowData.id;
+        const isAccepted = acceptIds.includes(id);
+        const isHidden = hiddenIds.includes(id);
+        const isApproved = rowData.status_company === 'Approved';
+    
+        if (isHidden || isApproved) {
+            return null; // Render nothing if ID is in hiddenIds or status_company is 'approved'
+        }
+
+        return isAccepted ? (
+            <p style={{ color: 'blue' }}>Approved</p>
+        ) : (
+            <button className="btn btn-success datatable-icon success" onClick={() => handleAccept(rowData)}>
+                Approve
+            </button>
+        );
+    };
       useEffect(() => {
           // Retrieve hidden IDs from local storage on initial load
           const storedHiddenIds = localStorage.getItem('hiddenIds');
@@ -1826,7 +1827,7 @@ const Flight: React.FC = () => {
                                                         if (isMobileView) {
                                                           return (
                                                             <div className="table-row">
-                                                              <span className="label">Client Approval Status  </span>
+                                                              <span className="label">Client Approval Status </span>
                                                               <span className="data"> { renderAcceptButton(rowData)}</span>
                                                             </div>
                                                           );

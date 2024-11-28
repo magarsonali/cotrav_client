@@ -261,14 +261,14 @@ const Detail: React.FC = () => {
                     const responseData = await response.json();
                     const data = responseData.response.BookingDetail;
                     // console.log(data);
-                    const Taxi =data.tour_type_name;
+                    const Taxi = data.tour_type_name;
                     setTaxiName(Taxi);
                     const Packages = data.tour_type_name;
                     setPackage(Packages);
                     const status = data.invoice_status;
                     const id = data.invoice_id;
                     const Billslip = data.duty_slip;
-                    // console.log(Billslip);
+                    // console.log(Packages);
                     setTicket(Billslip);
                     const bookings = responseData.response.BookingDetail.People;
                     setStatus(status);
@@ -716,7 +716,7 @@ const Detail: React.FC = () => {
                                                                         <td className="mb-5 mr-5 table-cell">{rowData.tour_type}</td>
                                                                     </tr>
                                                                     
-                                                                    {tour_type_name==='Local'|| tour_type_name==='Oustation' && (
+                                                                    {(Package === 'Local' || Package === 'Outstation') && (
                                                                     <tr>
                                                                         <td className="mb-5 mr-5 table-cell">Taxi Type</td>
                                                                         <td className="mb-5 mr-5 table-cell">{rowData.taxi_type_name}</td>
@@ -976,7 +976,7 @@ const Detail: React.FC = () => {
                                                                         <td className="mb-5 mr-5 table-cell">Usage Type</td>
                                                                         <td className="mb-5 mr-5 table-cell">{Data.tour_type_name}</td>
                                                                     </tr>
-                                                                    {tour_type_name==='Local'|| tour_type_name==='Oustation' && (
+                                                                    {(Package === 'Local' || Package === 'Outstation') && (
                                                                     <tr>
                                                                         <td className="mb-5 mr-5 table-cell">Taxi Type</td>
                                                                         <td className="mb-5 mr-5 table-cell">{rowData.taxi_type_name}</td>
@@ -1256,7 +1256,7 @@ const Detail: React.FC = () => {
                                                                         <td className="mb-5 mr-5 table-cell">Usage Type</td>
                                                                         <td className="mb-5 mr-5 table-cell">{rowData.tour_type_name}</td>
                                                                     </tr>
-                                                                    {tour_type_name==='Local'|| tour_type_name==='Oustation' && (
+                                                                  {(Package === 'Local' || Package === 'Outstation') && (
                                                                     <tr>
                                                                         <td className="mb-5 mr-5 table-cell">Taxi Type</td>
                                                                         <td className="mb-5 mr-5 table-cell">{rowData.taxi_type_name}</td>
@@ -1537,7 +1537,7 @@ const Detail: React.FC = () => {
                                                                         <td className="mb-5 mr-5 table-cell">Usage Type</td>
                                                                         <td className="mb-5 mr-5 table-cell">{rowData.tour_type_name}</td>
                                                                     </tr>
-                                                                    {tour_type_name==='Local'|| tour_type_name==='Oustation' && (
+                                                                  {(Package === 'Local' || Package === 'Outstation') && (
                                                                     <tr>
                                                                         <td className="mb-5 mr-5 table-cell">Taxi Type</td>
                                                                         <td className="mb-5 mr-5 table-cell">{rowData.taxi_type_name}</td>
@@ -2756,7 +2756,7 @@ const Detail: React.FC = () => {
                                                                         <td className="mb-5 mr-5 table-cell">Usage Type</td>
                                                                         <td className="mb-5 mr-5 table-cell">{Data.tour_type_name}</td>
                                                                     </tr>
-                                                                    {tour_type_name==='Local'|| tour_type_name==='Oustation' && (
+                                                                  {(Package === 'Local' || Package === 'Outstation') && (
                                                                     <tr>
                                                                         <td className="mb-5 mr-5 table-cell">Taxi Type</td>
                                                                         <td className="mb-5 mr-5 table-cell">{rowData.taxi_type_name}</td>

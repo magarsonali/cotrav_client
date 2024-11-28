@@ -359,8 +359,9 @@ const OrderSorting : React.FC = () => {
                 // console.log('Request Body:', formData.toString());
 
                 const confirmation = await Swal.fire({
-                    title: 'Confirm',
-                    text: 'Are you sure you want to add New User ?',
+                    title: 'Add New Spoc ',
+                    // html: '<span style="color: green;">Are you sure you want to approve this hotel booking?</span>',
+                    html:'<span style="color:green">Are you sure you want to add new spoc ?</span>' ,
                     // icon: 'warning',
                     showCancelButton: true,
                     confirmButtonColor: '#008000',
@@ -415,8 +416,12 @@ const OrderSorting : React.FC = () => {
                         navigate('/Admin/Spoc', { state: { message } });
                     } else {
                         const message2 = data.error;
-                        
-                        alert(message2);
+                        Swal.fire({
+                            // icon: 'error',
+                            title: 'Something Went Wrong',
+                            customClass: 'sweet-alerts',
+                            text: message2, // Your error message
+                        });
                     }
                 }
             }
@@ -453,7 +458,7 @@ const OrderSorting : React.FC = () => {
                 // console.log('Request Body:', formData.toString());
                 const confirmation = await Swal.fire({
                     title: 'Edit Spoc Details',
-                    html: '<span style="color: green;">Are you sure you want to edit Spoc Details ?</span>',
+                    html: '<span style="color: green;">Are you sure you want to edit spoc details ?</span>',
                     // text: '',
                     // icon: 'warning',
                     showCancelButton: true,
@@ -508,8 +513,12 @@ const OrderSorting : React.FC = () => {
                         navigate('/Admin/Spoc', { state: { message } });
                     } else {
                         const message2 = data.error;
-                    alert(message2);    
-                    // navigate('/Admin/Spoc', { state: { message2 } });
+                        Swal.fire({
+                            // icon: 'error',
+                            title: 'Something Went Wrong',
+                            customClass: 'sweet-alerts',
+                            text: message2, // Your error message
+                        });
                     }
                 }
             }
@@ -590,7 +599,13 @@ const OrderSorting : React.FC = () => {
             if (data && Array.isArray(data)) {
                 downloadExcel(data);
             } else {
-                // console.error('No data to download');
+                
+                Swal.fire({
+                    title: 'No Data Found',
+                    // text: 'Please fill in at least one field to proceed.',
+                    customClass: 'sweet-alerts',
+                    confirmButtonText: 'OK',
+                });
             }
         } catch (error) {
             // console.error('Error downloading data:', error);
@@ -667,7 +682,7 @@ const OrderSorting : React.FC = () => {
                                 >
                                     <Dialog.Panel as="div" className="panel border-0 p-0 rounded-lg overflow-hidden my-8 w-full max-w-lg text-black dark:text-white-dark">
                                         <div className="flex bg-[#fbfbfb] dark:bg-[#121c2c] items-center justify-between px-5 py-3">
-                                            <div className="text-sm font-bold">Add New User</div>
+                                            <div className="text-sm font-bold">Add New Spoc</div>
                                             <button type="button" className="text-white-dark hover:text-dark" style={{color:'red'}} onClick={handleModel}>
                                                 <IconX />
                                             </button>
