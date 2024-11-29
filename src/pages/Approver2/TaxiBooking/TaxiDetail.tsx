@@ -258,6 +258,7 @@ const Detail: React.FC = () => {
         try {
             if (access_token) {
                 const id = rowData.id;
+                const reference_no= rowData.reference_no;
                 const formData = new URLSearchParams();
                 const send_sms='1';
                 const send_email ='1';
@@ -269,7 +270,7 @@ const Detail: React.FC = () => {
                 const confirmation = await Swal.fire({
                     title: 'Approve Booking',
                     // text: 'Are You Sure You Want To Approve Bus Booking',
-                    html: `<span style="color: green;">Are you sure you want to approve this Taxi booking?</span><br/><span style="color:blue;">Booking ID: ${id}</span>`,
+                    html: `<span style="color: green;">Are you sure you want to approve this taxi booking?</span><br/><span style="color:blue;">Booking ID: ${reference_no}</span>`,
                     // icon: 'warning',
                     showCancelButton: true,
                     confirmButtonColor: '#008000',
@@ -334,6 +335,7 @@ const Detail: React.FC = () => {
         try {
             if (access_token) {
                 const id = rowData.id;
+                const reference_no= rowData.reference_no;
             const formData = new URLSearchParams();
             const send_sms='1';
             const send_email ='1';
@@ -345,7 +347,7 @@ const Detail: React.FC = () => {
                 // console.log('Form Data:', formData.toString());
                 const confirmation = await Swal.fire({
                     title: 'Reject Booking',
-                    html: `<span style="color: red;">Are you sure you want to reject this taxi booking?</span><br/><strong>Booking ID: ${id}</strong>`,
+                    html: `<span style="color: red;">Are you sure you want to reject this taxi booking?</span><br/><strong>Booking ID: ${reference_no}</strong>`,
                     // icon: 'warning',
                     showCancelButton: true,
                     confirmButtonColor: '#d33',

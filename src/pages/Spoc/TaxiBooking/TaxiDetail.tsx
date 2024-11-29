@@ -136,6 +136,7 @@ const Detail: React.FC = () => {
     const [fetchBookingId, setFetchBookingId] = useState<number | null>(null); // Change to single number
     const [bookingIds, setBookingIds] = useState<number[]>([]); // Explicitly specify type here
     const [Ticket, setTicket] = useState('');
+    const [reference, setReference] = useState('');
     const [rating, setRating] = useState(0); // Track selected rating
 
     useEffect(() => {
@@ -219,7 +220,7 @@ const Detail: React.FC = () => {
                     </div>
                 )}
 
-                <button type="submit" className="btn btn-outline-success" onClick={Approve}>
+                <button type="submit" className="btn btn-outline-success"  onClick={() => Approve({ reference_no: reference, invoice_id })}>
                     Approve
                 </button>
                 <button type="submit" className="btn btn-outline-danger" onClick={() => setModal1(true)}>
@@ -245,7 +246,7 @@ const Detail: React.FC = () => {
                     const formData = new URLSearchParams();
                     formData.append('access_token', access_token);
                     formData.append('booking_id', booking_id);
-                    console.log(formData.toString());
+                    // console.log(formData.toString());
                     const response = await fetch(`${API_BASE_URL}/taxis/viewBookingTaxivaxi`, {
                         method: 'POST',
                         headers: {
@@ -261,6 +262,9 @@ const Detail: React.FC = () => {
                     const responseData = await response.json();
                     const data = responseData.response.BookingDetail;
                     // console.log(data);
+                    const ref = data.reference_no;
+                    // console.log(ref);
+                    setReference(ref);
                     const Taxi = data.tour_type_name;
                     setTaxiName(Taxi);
                     const Packages = data.tour_type_name;
@@ -411,54 +415,48 @@ const Detail: React.FC = () => {
         const options: Intl.DateTimeFormatOptions = { day: '2-digit', month: 'short', year: 'numeric' };
         return new Date(date).toLocaleDateString('en-GB', options);
     }
-    const Approve = async () => {
-        try {
-            if (access_token) {
-                const formData = new URLSearchParams();
-                formData.append('access_token', access_token);
-                formData.append('invoice_id', invoice_id);
+    
+    const Approve = async ({ reference_no, invoice_id }: { reference_no: string; invoice_id: string }) => {
+    try {
+        if (access_token) {
+            const formData = new URLSearchParams();
+            formData.append('access_token', access_token);
+            formData.append('invoice_id', invoice_id); // Ensure `invoice_id` is passed here
 
-                const confirmation = await Swal.fire({
-                    title: 'Approve Booking',
-                    // text: 'Are You Sure You Want To Approve This Taxi Booking',
-                    html: '<span style="color: green;">Are you sure you want to approve this Taxi booking?</span>',
-                    // icon: 'warning',
-                    showCancelButton: true,
-                    confirmButtonColor: '#008000',
-                    cancelButtonColor: '#3085d6',
-                    confirmButtonText: 'Yes!',
-                    customClass: 'sweet-alerts',
+            const confirmation = await Swal.fire({
+                title: 'Approve Booking',
+                html: `<span style="color: green;">Are you sure you want to approve this taxi booking?</span><br/><span style="color:blue;">Booking ID: ${reference_no}</span>`,
+                showCancelButton: true,
+                confirmButtonColor: '#008000',
+                cancelButtonColor: '#3085d6',
+                confirmButtonText: 'Yes!',
+                customClass: 'sweet-alerts',
+            });
+
+            if (confirmation.isConfirmed) {
+                const response = await fetch(`${API_BASE_URL}/taxis/spocClearInvoice`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/x-www-form-urlencoded',
+                    },
+                    body: formData.toString(),
                 });
 
-                if (confirmation.isConfirmed) {
-                    const response = await fetch(`${API_BASE_URL}/taxis/spocClearInvoice`, {
-                        method: 'POST',
-                        headers: {
-                            'Content-Type': 'application/x-www-form-urlencoded',
-                        },
-                        body: formData.toString(),
-                    });
+                const data = await response.json();
 
-                    if (!response.ok) {
-                        throw new Error('Network response was not ok');
-                    }
-
-                    const data = await response.json();
-                    if (response.ok && data.success === '1') {
-                        window.location.reload();
-                        // navigate('/Spoc/Taxi');
-                    } else {
-                        const message2 = data.error;
-                        alert(message2);
-                        //  navigate('/Spoc/Hotel', { state: { message2 } });
-                    }
+                if (response.ok && data.success === '1') {
+                    window.location.reload();
+                } else {
+                    alert(data.error);
                 }
             }
-        } catch (error) {
-            console.error('Error fetching additional data:', error);
         }
-    };
-    const Reject = async () => {
+    } catch (error) {
+        console.error('Error fetching additional data:', error);
+    }
+};
+
+    const Reject = async ({ reference_no }: { reference_no: string }) => {
         if (!InputValues.Comment.trim()) {
             Swal.fire({
                 // title: 'Error',
@@ -481,7 +479,7 @@ const Detail: React.FC = () => {
                 // console.log('Form Data:', formData.toString());
                 const confirmation = await Swal.fire({
                     title: 'Reject Booking',
-                    text: 'Are You Sure You Want To Reject This Taxi Booking',
+                    html: `<span style="color: red;">Are you sure you want to reject this taxi booking?</span><br/><strong>Booking ID: ${reference_no}</strong>`,
                     // icon: 'warning',
                     showCancelButton: true,
                     confirmButtonColor: '#d33',
@@ -656,7 +654,7 @@ const Detail: React.FC = () => {
                                                         <button type="button" className="btn btn-danger test2" onClick={() => handleClear()}>
                                                             Close
                                                         </button>
-                                                        <button type="submit" className="btn btn-primary test2 ltr:ml-4 rtl:mr-4" onClick={Reject}>
+                                                        <button type="submit" className="btn btn-primary test2 ltr:ml-4 rtl:mr-4"  onClick={() => Reject({ reference_no: reference })}>
                                                             Submit
                                                         </button>
                                                     </div>

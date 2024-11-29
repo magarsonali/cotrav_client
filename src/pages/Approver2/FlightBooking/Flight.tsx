@@ -83,7 +83,7 @@ const Flight: React.FC = () => {
     const [search, setSearch] = useState('');
     const [sortStatus, setSortStatus] = useState<DataTableSortStatus>({ columnAccessor: 'reference_no', direction: 'asc' });
     const access_token = localStorage.getItem('approver2_access_token');
-
+const approver2_admin_id= localStorage.getItem('approver2_admin_id');
     const [modal1, setModal1] = useState(false);
     const formatDate = (dateString: string) => {
         const date = new Date(dateString);
@@ -1848,7 +1848,7 @@ const Flight: React.FC = () => {
                                                           const isCancelled = cancelledIds.includes(id);
                                                           const { status_taxivaxi } = rowData
                                                           const { status_company } = rowData
-                                                          if (status_taxivaxi === 'Accepted') {
+                                                          if (status_taxivaxi === 'Accepted' || approver2_admin_id==='1') {
                                                             return null; // Hide the Cancel button
                                                           }
                                                           return (

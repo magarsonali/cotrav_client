@@ -204,3 +204,7 @@
 .flatpickr-months .flatpickr-prev-month svg, .flatpickr-months .flatpickr-next-month svg{
     fill: white !important;
 }
+.flatpickr-monthDropdown-month{
+    background-color: #785eff !important;
+    color: white !important;
+}

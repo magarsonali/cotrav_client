@@ -84,7 +84,7 @@ const ActveUnassignBustDetail: React.FC = () => {
     const [loading, setLoading] = useState(true); // State to track loading
     const access_token = localStorage.getItem('spoc_access_token');
     const has_auth_level = localStorage.getItem('spoc_has_auth_level') === '1';
-
+    const [reference, setReference] = useState('');
     const [currentBookingIndex, setCurrentBookingIndex] = useState(index);
     const [fetchBookingId, setFetchBookingId] = useState<number | null>(null); // Change to single number
     const [bookingIds, setBookingIds] = useState<number[]>([]); // Explicitly specify type here
@@ -124,6 +124,9 @@ const ActveUnassignBustDetail: React.FC = () => {
                     const responseData = await response.json();
                     // console.log(responseData);
                     const data = responseData.response.BookingDetail;
+                    const ref = data.reference_no;
+                    // console.log(ref);
+                    setReference(ref);
                     const bookings = responseData.response.BookingDetail.People;
                     const Company = data.InvoiceDetail || [];
                     // const invoice_id = Company[0].id;
@@ -359,7 +362,7 @@ const ActveUnassignBustDetail: React.FC = () => {
                     </div>
                 )}
 
-                <button type="submit" className="btn btn-outline-success" onClick={Approve}>
+            <button type="submit" className="btn btn-outline-success"  onClick={() => Approve({ reference_no: reference })}>
                     Approve
                 </button>
                 <button type="submit" className="btn btn-outline-danger" onClick={() => setModal1(true)}>
@@ -375,7 +378,7 @@ const ActveUnassignBustDetail: React.FC = () => {
         );
     };
 
-    const Approve = async () => {
+    const Approve = async ({ reference_no }: { reference_no: string }) => {
         try {
             if (access_token) {
                 const formData = new URLSearchParams();
@@ -384,7 +387,7 @@ const ActveUnassignBustDetail: React.FC = () => {
                 // console.log('Form Data:', formData.toString());
                 const confirmation = await Swal.fire({
                     title: 'Approve Booking',
-                    html: '<span style="color: green;">Are you sure you want to approve this Bus booking?</span>',
+                    html: `<span style="color: green;">Are you sure you want to approve this bus booking?</span><br/><span style="color:blue;">Booking ID: ${reference_no}</span>`,
                     // icon: 'warning',
                     showCancelButton: true,
                     confirmButtonColor: '#008000',
@@ -421,7 +424,7 @@ const ActveUnassignBustDetail: React.FC = () => {
             // console.error('Error fetching additional data:', error);
         }
     };
-    const Reject = async () => {
+    const Reject = async ({ reference_no }: { reference_no: string }) => {
         try {
             if (access_token) {
                 const formData = new URLSearchParams();
@@ -434,7 +437,7 @@ const ActveUnassignBustDetail: React.FC = () => {
                 // console.log('Form Data:', formData.toString());
                 const confirmation = await Swal.fire({
                     title: 'Reject Booking',
-                    text: 'Are You Sure You Want To Reject This Bus Booking',
+                    html: `<span style="color: red;">Are you sure you want to reject this bus booking?</span><br/><strong>Booking ID: ${reference_no}</strong>`,
                     // icon: 'warning',
                     showCancelButton: true,
                     confirmButtonColor: '#d33',
@@ -571,7 +574,7 @@ const ActveUnassignBustDetail: React.FC = () => {
                                                 <button type="button" className="btn btn-danger test2" onClick={handleClear}>
                                                     Close
                                                 </button>
-                                                <button type="submit" className="btn btn-primary test2 ltr:ml-4 rtl:mr-4" onClick={Reject}>
+                                                <button type="submit" className="btn btn-primary test2 ltr:ml-4 rtl:mr-4" onClick={() => Reject({ reference_no: reference })}>
                                                     Submit
                                                 </button>
                                             </div>

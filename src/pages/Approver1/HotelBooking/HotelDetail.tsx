@@ -56,6 +56,7 @@ interface Invoice{
 const ActiveUnassignedHotelDetail : React.FC = () => {
     useAuth();
     const location = useLocation();
+    
     const rowData = location.state?.rowData;
     const [passengerData, setPassengerData] = useState<Passenger[]>([]);
     // const [companyData, setCompanyData] = useState<Company[]>([]);
@@ -172,6 +173,8 @@ const ActiveUnassignedHotelDetail : React.FC = () => {
         try {
             if (access_token) {
                 const id = rowData.id;
+                const reference_no= rowData.reference_no;
+                // console.log(reference_no);
                 const formData = new URLSearchParams();
                 const send_sms='1';
                 const send_email ='1';
@@ -183,7 +186,7 @@ const ActiveUnassignedHotelDetail : React.FC = () => {
                 const confirmation = await Swal.fire({
                     title: 'Approve Booking',
                     // text: 'Are You Sure You Want To Approve Bus Booking',
-                    html: '<span style="color: green;">Are you sure you want to approve this Hotel booking?</span>',
+                    html: `<span style="color: green;">Are you sure you want to approve this hotel booking?</span><br/><span style="color:blue;">Booking ID: ${reference_no}</span>`,
                     // icon: 'warning',
                     showCancelButton: true,
                     confirmButtonColor: '#008000',
@@ -236,6 +239,7 @@ const ActiveUnassignedHotelDetail : React.FC = () => {
         try {
             if (access_token) {
                 const id = rowData.id;
+                const reference_no= rowData.reference_no;
             const formData = new URLSearchParams();
             const send_sms='1';
             const send_email ='1';
@@ -247,7 +251,7 @@ const ActiveUnassignedHotelDetail : React.FC = () => {
                 // console.log('Form Data:', formData.toString());
                 const confirmation = await Swal.fire({
                     title: 'Reject Booking',
-                    text: 'Are You Sure You Want To Reject This Hotel Booking',
+                    html: `<span style="color: red;">Are you sure you want to reject this hotel booking?</span><br/><strong>Booking ID: ${reference_no}</strong>`,
                     // icon: 'warning',
                     showCancelButton: true,
                     confirmButtonColor: '#d33',

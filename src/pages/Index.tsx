@@ -275,6 +275,7 @@ const LoginWithOTP = () => {
                 localStorage.setItem('contact', roleData.contact_no);
                 localStorage.setItem('spoc_access_token', roleData.access_token);
                 localStorage.setItem('userRole', 'approver1');
+                localStorage.setItem('approver1_admin_id', roleData.admin_id);
     
                 navigate('/Approver1/Dashboard', { replace: true });
                 break;
@@ -285,8 +286,9 @@ const LoginWithOTP = () => {
                 localStorage.setItem('userName', roleData.name);
                 localStorage.setItem('userEmail', roleData.email);
                 localStorage.setItem('contact', roleData.contact_no);
-                localStorage.setItem('spoc_access_token', roleData.access_token);
+                localStorage.setItem('approver2_access_token', roleData.access_token);
                 localStorage.setItem('userRole', 'approver2');
+                localStorage.setItem('approver2_admin_id', roleData.admin_id);
     
                 navigate('/Approver2/Dashboard', { replace: true });
                 break;
