@@ -172,8 +172,13 @@ const Hotel : React.FC = () => {
                 // console.log(formData.toString());
                 const responseData = await response.json();
                 if (response.ok && responseData.success === '0') {
-                    alert('No Data Found');
-                 }
+                  Swal.fire({
+                      title: 'No Data Found',
+                      // text: 'Please fill in at least one field to proceed.',
+                      customClass: 'sweet-alerts',
+                      confirmButtonText: 'OK',
+                  });
+              }
                 return responseData.response.Bookings;
             }
         } catch (error) {
@@ -237,8 +242,13 @@ const Hotel : React.FC = () => {
     
                 const responseData = await response.json();
                 if (response.ok && responseData.success === '0') {
-                    alert('No Data Found');
-                 }
+                  Swal.fire({
+                      title: 'No Data Found',
+                      // text: 'Please fill in at least one field to proceed.',
+                      customClass: 'sweet-alerts',
+                      confirmButtonText: 'OK',
+                  });
+              }
                 return responseData.response.Bookings;
             }
                
@@ -1552,7 +1562,7 @@ const handleSearch = () => {
                     <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5 mt-6">
                 <div className="ltr:ml-auto rtl:mr-auto flex gap-2">
                         <button className="btn btn-success test2 mr-2 button_color" onClick={handleAdd}>
-                            ADD HOTEL BOOKING
+                            Add Hotel Booking
                         </button>
                         <button className="btn btn-dark test2  btn-sm" onClick={()=> setModal2(true)}>
               Advance Serach
@@ -1594,7 +1604,7 @@ const handleSearch = () => {
                                                     className={`${selected ? '!border-white-light !border-b-white  nav-color theme_color !outline-none dark:!border-[#191e3a] dark:!border-b-black ' : ''}
                                                     font-bold dark:hover:border-b-black' -mb-[1px] block border border-transparent lg:p-3.5 lg:py-2 p-2 hover:border-white-light hover:border-b-white text-xs`}
                                                 >
-                                                    Active Bookings: UnAssigned
+                                                    Active Bookings: Unassigned
                                                 </button>
                                             )}
                                         </Tab>
@@ -1737,19 +1747,19 @@ const handleSearch = () => {
                                                               return formatDate(row.dep_datetime); // or return an empty string, or a different JSX element
                                                             }
                                                           }, },
-                                                        // { accessor: 'room_occupancy', title: 'Room Occupancy', sortable: true, render: (row) => {
-                                                        //     const isMobileView = window.innerWidth <= 768; // adjust the breakpoint value as needed
-                                                        //     if (isMobileView) {
-                                                        //       return (
-                                                        //         <div className="table-row">
-                                                        //           <span className="label">Room Occupancy</span>
-                                                        //           <span className="data">{row.room_occupancy}</span>
-                                                        //         </div>
-                                                        //       );
-                                                        //     } else {
-                                                        //       return row.room_occupancy; // or return an empty string, or a different JSX element
-                                                        //     }
-                                                        //   }, },
+                                                        { accessor: 'room_occupancy', title: 'Room Occupancy', sortable: true, render: (row) => {
+                                                            const isMobileView = window.innerWidth <= 768; // adjust the breakpoint value as needed
+                                                            if (isMobileView) {
+                                                              return (
+                                                                <div className="table-row">
+                                                                  <span className="label">Room Occupancy</span>
+                                                                  <span className="data">{row.room_occupancy}</span>
+                                                                </div>
+                                                              );
+                                                            } else {
+                                                              return row.room_occupancy; // or return an empty string, or a different JSX element
+                                                            }
+                                                          }, },
                                                         { accessor: 'days', title: 'Room Nights', sortable: true, render: (row) => {
                                                             const isMobileView = window.innerWidth <= 768; // adjust the breakpoint value as needed
                                                             if (isMobileView) {
@@ -1763,19 +1773,19 @@ const handleSearch = () => {
                                                               return row.days; // or return an empty string, or a different JSX element
                                                             }
                                                           }, },
-                                                        { accessor: 'room_type_name', title: 'Room Type', sortable: true, render: (row) => {
-                                                            const isMobileView = window.innerWidth <= 768; // adjust the breakpoint value as needed
-                                                            if (isMobileView) {
-                                                              return (
-                                                                <div className="table-row">
-                                                                  <span className="label">Room Type</span>
-                                                                  <span className="data">{row.room_type_name}</span>
-                                                                </div>
-                                                              );
-                                                            } else {
-                                                              return row.room_type_name; // or return an empty string, or a different JSX element
-                                                            }
-                                                          }, },
+                                                        // { accessor: 'room_type_name', title: 'Room Type', sortable: true, render: (row) => {
+                                                        //     const isMobileView = window.innerWidth <= 768; // adjust the breakpoint value as needed
+                                                        //     if (isMobileView) {
+                                                        //       return (
+                                                        //         <div className="table-row">
+                                                        //           <span className="label">Room Type</span>
+                                                        //           <span className="data">{row.room_type_name}</span>
+                                                        //         </div>
+                                                        //       );
+                                                        //     } else {
+                                                        //       return row.room_type_name; // or return an empty string, or a different JSX element
+                                                        //     }
+                                                        //   }, },
 
                                                         {
                                                             accessor: 'status_company',
@@ -2027,17 +2037,17 @@ const handleSearch = () => {
                                                               return row.days; // or return an empty string, or a different JSX element
                                                             }
                                                           }, },
-                                                        { accessor: 'room_type_name', title: 'Room Type', sortable: true, render: (row) => {
+                                                        { accessor: 'assigned_room_type', title: 'Room Type', sortable: true, render: (row) => {
                                                             const isMobileView = window.innerWidth <= 768; // adjust the breakpoint value as needed
                                                             if (isMobileView) {
                                                               return (
                                                                 <div className="table-row">
                                                                   <span className="label">Room Type</span>
-                                                                  <span className="data">{row.room_type_name}</span>
+                                                                  <span className="data">{row.assigned_room_type}</span>
                                                                 </div>
                                                               );
                                                             } else {
-                                                              return row.room_type_name; // or return an empty string, or a different JSX element
+                                                              return row.assigned_room_type; // or return an empty string, or a different JSX element
                                                             }
                                                           }, },
                                                         
@@ -2725,17 +2735,17 @@ const handleSearch = () => {
                                                               return row.days; // or return an empty string, or a different JSX element
                                                             }
                                                           }, },
-                                                        { accessor: 'room_type_name', title: 'Room Type', sortable: true, render: (row) => {
+                                                        { accessor: 'assigned_room_type', title: 'Room Type', sortable: true, render: (row) => {
                                                             const isMobileView = window.innerWidth <= 768; // adjust the breakpoint value as needed
                                                             if (isMobileView) {
                                                               return (
                                                                 <div className="table-row">
                                                                   <span className="label">Room Type</span>
-                                                                  <span className="data">{row.room_type_name}</span>
+                                                                  <span className="data">{row.assigned_room_type}</span>
                                                                 </div>
                                                               );
                                                             } else {
-                                                              return row.room_type_name; // or return an empty string, or a different JSX element
+                                                              return row.assigned_room_type; // or return an empty string, or a different JSX element
                                                             }
                                                           }, },
                                                           { accessor: 'invoice_created', title: 'Invoice Date', sortable: true,render: (row) => {
@@ -3037,17 +3047,17 @@ const handleSearch = () => {
                                                               return row.days; // or return an empty string, or a different JSX element
                                                             }
                                                           }, },
-                                                        { accessor: 'room_type_name', title: 'Room Type', sortable: true, render: (row) => {
+                                                        { accessor: 'assigned_room_type', title: 'Room Type', sortable: true, render: (row) => {
                                                             const isMobileView = window.innerWidth <= 768; // adjust the breakpoint value as needed
                                                             if (isMobileView) {
                                                               return (
                                                                 <div className="table-row">
                                                                   <span className="label">Room Type</span>
-                                                                  <span className="data">{row.room_type_name}</span>
+                                                                  <span className="data">{row.assigned_room_type}</span>
                                                                 </div>
                                                               );
                                                             } else {
-                                                              return row.room_type_name; // or return an empty string, or a different JSX element
+                                                              return row.assigned_room_type; // or return an empty string, or a different JSX element
                                                             }
                                                           }, },
                                                           { accessor: 'invoice_created', title: 'Invoice Date', sortable: true,render: (row) => {
@@ -3240,17 +3250,17 @@ const handleSearch = () => {
                                                               return row.days; // or return an empty string, or a different JSX element
                                                             }
                                                           }, },
-                                                        { accessor: 'room_type_name', title: 'Room Type', sortable: true, render: (row) => {
+                                                        { accessor: 'assigned_room_type', title: 'Room Type', sortable: true, render: (row) => {
                                                             const isMobileView = window.innerWidth <= 768; // adjust the breakpoint value as needed
                                                             if (isMobileView) {
                                                               return (
                                                                 <div className="table-row">
                                                                   <span className="label">Room Type</span>
-                                                                  <span className="data">{row.room_type_name}</span>
+                                                                  <span className="data">{row.assigned_room_type}</span>
                                                                 </div>
                                                               );
                                                             } else {
-                                                              return row.room_type_name; // or return an empty string, or a different JSX element
+                                                              return row.assigned_room_type; // or return an empty string, or a different JSX element
                                                             }
                                                           }, },
                                                           { accessor: 'invoice_created', title: 'Invoice Date', sortable: true,render: (row) => {
@@ -3706,17 +3716,17 @@ const handleSearch = () => {
                                                               return row.days; // or return an empty string, or a different JSX element
                                                             }
                                                           }, },
-                                                        { accessor: 'room_type_name', title: 'Room Type', sortable: true, render: (row) => {
+                                                        { accessor: 'assigned_room_type', title: 'Room Type', sortable: true, render: (row) => {
                                                             const isMobileView = window.innerWidth <= 768; // adjust the breakpoint value as needed
                                                             if (isMobileView) {
                                                               return (
                                                                 <div className="table-row">
                                                                   <span className="label">Room Type</span>
-                                                                  <span className="data">{row.room_type_name}</span>
+                                                                  <span className="data">{row.assigned_room_type}</span>
                                                                 </div>
                                                               );
                                                             } else {
-                                                              return row.room_type_name; // or return an empty string, or a different JSX element
+                                                              return row.assigned_room_type; // or return an empty string, or a different JSX element
                                                             }
                                                           }, },
                                                         // { accessor: 'sub_total', title: 'Invoice Amount	', sortable: true },
@@ -3903,17 +3913,17 @@ const handleSearch = () => {
                                                               return row.days; // or return an empty string, or a different JSX element
                                                             }
                                                           }, },
-                                                        { accessor: 'room_type_name', title: 'Room Type', sortable: true, render: (row) => {
+                                                        { accessor: 'assigned_room_type', title: 'Room Type', sortable: true, render: (row) => {
                                                             const isMobileView = window.innerWidth <= 768; // adjust the breakpoint value as needed
                                                             if (isMobileView) {
                                                               return (
                                                                 <div className="table-row">
                                                                   <span className="label">Room Type</span>
-                                                                  <span className="data">{row.room_type_name}</span>
+                                                                  <span className="data">{row.assigned_room_type}</span>
                                                                 </div>
                                                               );
                                                             } else {
-                                                              return row.room_type_name; // or return an empty string, or a different JSX element
+                                                              return row.assigned_room_type; // or return an empty string, or a different JSX element
                                                             }
                                                           }, },
                                                         // { accessor: 'sub_total', title: 'Invoice Amount	', sortable: true },

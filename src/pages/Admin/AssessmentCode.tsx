@@ -176,7 +176,7 @@ const Assessment : React.FC = () => {
                 });
                 const confirmation = await Swal.fire({
                     title: 'Add Assessmentm Code / project Code',
-                    html:'<span style="color: green;">Are you sure you want to add Assessment Code / Project Code ?</span>',
+                    html:'<span style="color: green;">Are you sure you want to add assessment Code / project Code ?</span>',
                     // icon: 'warning',
                     showCancelButton: true,
                     confirmButtonColor: '#008000',
@@ -208,9 +208,12 @@ const Assessment : React.FC = () => {
                         navigate('/Admin/ProjectCode', { state: { message} });
                     } else {
                         const message2 = data.error;
-                        // console.log('Error Message:', message2);
-                        alert(message2);
-                       
+                        Swal.fire({
+                            // icon: 'error',
+                            title: 'Something Went Wrong',
+                            customClass: 'sweet-alerts',
+                            text: message2, // Your error message
+                        });
                     }
                 }
             }
@@ -239,7 +242,7 @@ const Assessment : React.FC = () => {
 
                 const confirmation = await Swal.fire({
                     title: 'Edit Assessment / Project Code',
-                    html: '<span style="color: green;">Are you sure you want to edit  this Assessment Code / Project Code?</span>',
+                    html: '<span style="color: green;">Are you sure you want to edit this assessment code / Project Code?</span>',
                     // text: '',
                     // icon: 'warning',
                     showCancelButton: true,
@@ -269,12 +272,16 @@ const Assessment : React.FC = () => {
                         setModal1(false);
                         
                         navigate('/Admin/ProjectCode', { state: { message } });
-                    } else {
-                        const message2 = data.error;
-                        setModal1(false);
-                        alert(message2);
-                        // navigate('/Admin/AssessmentCode', { state: { message2 } });
-                    }
+                    }else {
+                            const message2 = data.error;
+                            setModal1(false);
+                            Swal.fire({
+                                // icon: 'error',
+                                title: 'Something Went Wrong',
+                                customClass: 'sweet-alerts',
+                                text: message2, // Your error message
+                            });
+                        }
                 }
             }
         } catch {}
@@ -469,7 +476,7 @@ const Assessment : React.FC = () => {
 
                 const confirmation = await Swal.fire({
                     title: 'Add Service Date',
-                    html: '<span style="color: green;">Are you sure you want to add Service Date ?</span>',
+                    html: '<span style="color: green;">Are you sure you want to add service date ?</span>',
                     // text: 'Are you sure you want to add Service Date ?',
                     // icon: 'warning',
                     showCancelButton: true,
@@ -489,12 +496,14 @@ const Assessment : React.FC = () => {
                         // console.log('Success Message:', message);
                         setModal3(false);
                         navigate('/Admin/ProjectCode', { state: { message } });
-                    } else {
+                    }else {
                         const message2 = data.error;
-                        // console.log('Error Message:', message2);
-                        alert(message2);
-                        // setModal3(false);
-                        // navigate('/Admin/AssessmentCode', { state: { message2 } });
+                        Swal.fire({
+                            // icon: 'error',
+                            title: 'Something Went Wrong',
+                            customClass: 'sweet-alerts',
+                            text: message2, // Your error message
+                        });
                     }
                 }
             }
@@ -527,13 +536,16 @@ const Assessment : React.FC = () => {
                     // console.log('Success Message:', message);
                     setModal5(false);
                     navigate('/Admin/ProjectCode', { state: { message } });
+
                 } else {
-                    const message2 = 'Service Date Was Not Deleted!!!';
-                    // console.log('Error Message:', message2);
-                    alert(message2)
-                    // setModal5(false);
-                    // navigate('/Admin/AssessmentCode', { state: { message2 } });
-                }
+                            const message2 = 'Service Date Was Not Deleted!!!';
+                            Swal.fire({
+                                // icon: 'error',
+                                title: 'Something Went Wrong',
+                                customClass: 'sweet-alerts',
+                                text: message2, // Your error message
+                            });
+                        }
             }
         } catch (error) {
             // console.error('Error deleting service date:', error);
@@ -580,6 +592,14 @@ const Assessment : React.FC = () => {
           if (data && Array.isArray(data)) {
             downloadExcel(data);
           } else {
+           
+                Swal.fire({
+                    title: 'No Data Found',
+                    // text: 'Please fill in at least one field to proceed.',
+                    customClass: 'sweet-alerts',
+                    confirmButtonText: 'OK',
+                });
+            
             // console.error('No data to download');
           }
         } catch (error) {

@@ -53,6 +53,7 @@ const ActiveUnassignedBusDetails : React.FC = () => {
     const [passengerData, setPassengerData] = useState<Passenger[]>([]);
     // const [companyData, setCompanyData] = useState<Company[]>([]);
     const navigate = useNavigate();
+    
     const [Data, setData] = useState<PackageData>();
     const [InvoiceData , setInvoiceData] = useState<Invoice[]>([]);
     const access_token = localStorage.getItem('approver1_access_token');
@@ -217,6 +218,8 @@ const ActiveUnassignedBusDetails : React.FC = () => {
         try {
             if (access_token) {
                 const id = rowData.id;
+                const reference_no= rowData.reference_no;
+                // console.log(reference_no);
                 const formData = new URLSearchParams();
                 const send_sms='1';
                 const send_email ='1';
@@ -228,7 +231,7 @@ const ActiveUnassignedBusDetails : React.FC = () => {
                 const confirmation = await Swal.fire({
                     title: 'Approve Booking',
                     // text: 'Are You Sure You Want To Approve Bus Booking',
-                    html: '<span style="color: green;">Are you sure you want to approve this Bus booking?</span>',
+                    html: `<span style="color: green;">Are you sure you want to approve this bus booking?</span><br/><span style="color:blue;">Booking ID: ${reference_no}</span>`,
                     // icon: 'warning',
                     showCancelButton: true,
                     confirmButtonColor: '#008000',
@@ -281,6 +284,7 @@ const ActiveUnassignedBusDetails : React.FC = () => {
         try {
             if (access_token) {
                 const id = rowData.id;
+                const reference_no= rowData.reference_no;
             const formData = new URLSearchParams();
             const send_sms='1';
             const send_email ='1';
@@ -292,7 +296,7 @@ const ActiveUnassignedBusDetails : React.FC = () => {
                 // console.log('Form Data:', formData.toString());
                 const confirmation = await Swal.fire({
                     title: 'Reject Booking',
-                    text: 'Are You Sure You Want To Reject This Bus Booking',
+                    html: `<span style="color: red;">Are you sure you want to reject this bus booking?</span><br/><strong>Booking ID: ${reference_no}</strong>`,
                     // icon: 'warning',
                     showCancelButton: true,
                     confirmButtonColor: '#d33',
@@ -324,11 +328,16 @@ const ActiveUnassignedBusDetails : React.FC = () => {
 
                         // navigate('/Spoc/Bus');
                     } else {
-                        const message2 = data.error;
-                        alert(message2);
-                        //  navigate('/Spoc/Hotel', { state: { message2 } });
-                    }
+                        // Handle error or display error message
+                        Swal.fire({
+                            title: 'Time Limit Exceeded',
+  
+                            text: 'You can no longer reject the booking as the time limit has passed..',
+                            icon: 'error',
+                            customClass: 'sweet-alerts',
+                        });
                 }
+            }
             }
         } catch (error) {
             // console.error('Error fetching additional data:', error);
@@ -465,7 +474,7 @@ const ActiveUnassignedBusDetails : React.FC = () => {
                                     <div className="flex sm:flex-row flex-col">
                                         <label
                                             htmlFor="horizontalAssessmentCode"
-                                            className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2"
+                                            className="mb-0 sm:w-1/2 sm:ltr:mr-2 rtl:ml-2"
                                         >
                                            Rejection Reason
                                         </label>

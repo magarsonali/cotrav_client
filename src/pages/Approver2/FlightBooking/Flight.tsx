@@ -83,7 +83,7 @@ const Flight: React.FC = () => {
     const [search, setSearch] = useState('');
     const [sortStatus, setSortStatus] = useState<DataTableSortStatus>({ columnAccessor: 'reference_no', direction: 'asc' });
     const access_token = localStorage.getItem('approver2_access_token');
-
+const approver2_admin_id= localStorage.getItem('approver2_admin_id');
     const [modal1, setModal1] = useState(false);
     const formatDate = (dateString: string) => {
         const date = new Date(dateString);
@@ -1351,22 +1351,23 @@ const Flight: React.FC = () => {
               };
       // Function to render accept button with proper status
       const renderAcceptButton = (rowData: RowData) => {
-          const id = rowData.id;
-          const isAccepted = acceptIds.includes(id);
-          const isHidden = hiddenIds.includes(id);
-  
-          if (isHidden) {
-              return null; // Render nothing if ID is in hiddenIds
-          }
-  
-          return isAccepted ? (
-              <p style={{ color: 'green' }}>Approved</p>
-          ) : (
-              <button className="btn btn-success datatable-icon success" onClick={() => handleAccept(rowData)}>
-                  Approve
-              </button>
-          );
-      };
+        const id = rowData.id;
+        const isAccepted = acceptIds.includes(id);
+        const isHidden = hiddenIds.includes(id);
+        const isApproved = rowData.status_company === 'Approved';
+    
+        if (isHidden || isApproved) {
+            return null; // Render nothing if ID is in hiddenIds or status_company is 'approved'
+        }
+
+        return isAccepted ? (
+            <p style={{ color: 'blue' }}>Approved</p>
+        ) : (
+            <button className="btn btn-success datatable-icon success" onClick={() => handleAccept(rowData)}>
+                Approve
+            </button>
+        );
+    };
       useEffect(() => {
           // Retrieve hidden IDs from local storage on initial load
           const storedHiddenIds = localStorage.getItem('hiddenIds');
@@ -1638,7 +1639,7 @@ const Flight: React.FC = () => {
                                                     className={`${selected ? '!border-white-light !border-b-white  nav-color theme_color !outline-none dark:!border-[#191e3a] dark:!border-b-black ' : ''}
                                                     font-bold dark:hover:border-b-black' -mb-[1px] block border border-transparent lg:p-3.5 lg:py-2 p-2 hover:border-white-light hover:border-b-white text-xs`}
                                                 >
-                                                    Active Bookings: UnAssigned
+                                                  Active Bookings: Unassigned
                                                 </button>
                                             )}
                                         </Tab>
@@ -1826,7 +1827,7 @@ const Flight: React.FC = () => {
                                                         if (isMobileView) {
                                                           return (
                                                             <div className="table-row">
-                                                              <span className="label">Client Approval Status  </span>
+                                                              <span className="label">Client Approval Status </span>
                                                               <span className="data"> { renderAcceptButton(rowData)}</span>
                                                             </div>
                                                           );
@@ -1847,7 +1848,7 @@ const Flight: React.FC = () => {
                                                           const isCancelled = cancelledIds.includes(id);
                                                           const { status_taxivaxi } = rowData
                                                           const { status_company } = rowData
-                                                          if (status_taxivaxi === 'Accepted') {
+                                                          if (status_taxivaxi === 'Accepted' || approver2_admin_id==='1') {
                                                             return null; // Hide the Cancel button
                                                           }
                                                           return (

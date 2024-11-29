@@ -159,6 +159,7 @@ const ActiveUnassignedFlightDetail : React.FC = () => {
         try {
             if (access_token) {
                 const id = rowData.id;
+                const reference_no= rowData.reference_no;
                 const formData = new URLSearchParams();
                 const send_sms='1';
                 const send_email ='1';
@@ -170,7 +171,7 @@ const ActiveUnassignedFlightDetail : React.FC = () => {
                 const confirmation = await Swal.fire({
                     title: 'Approve Booking',
                     // text: 'Are You Sure You Want To Approve Bus Booking',
-                    html: '<span style="color: green;">Are you sure you want to approve this Flight booking?</span>',
+                    html: `<span style="color: green;">Are you sure you want to approve this flight booking?</span><br/><span style="color:blue;">Booking ID: ${reference_no}</span>`,
                     // icon: 'warning',
                     showCancelButton: true,
                     confirmButtonColor: '#008000',
@@ -223,6 +224,7 @@ const ActiveUnassignedFlightDetail : React.FC = () => {
         try {
             if (access_token) {
                 const id = rowData.id;
+                const reference_no= rowData.reference_no;
             const formData = new URLSearchParams();
             const send_sms='1';
             const send_email ='1';
@@ -234,7 +236,7 @@ const ActiveUnassignedFlightDetail : React.FC = () => {
                 // console.log('Form Data:', formData.toString());
                 const confirmation = await Swal.fire({
                     title: 'Reject Booking',
-                    text: 'Are You Sure You Want To Reject This Flight Booking',
+                    html: `<span style="color: red;">Are you sure you want to reject this flight booking?</span><br/><strong>Booking ID: ${reference_no}</strong>`,
                     // icon: 'warning',
                     showCancelButton: true,
                     confirmButtonColor: '#d33',
@@ -256,9 +258,7 @@ const ActiveUnassignedFlightDetail : React.FC = () => {
                         }
                     );
 
-                    if (!response.ok) {
-                        throw new Error('Network response was not ok');
-                    }
+                  
 
                     const data = await response.json();
                     if (response.ok && data.success === '1') {
@@ -266,9 +266,14 @@ const ActiveUnassignedFlightDetail : React.FC = () => {
 
                         // navigate('/Spoc/Bus');
                     } else {
-                        const message2 = data.error;
-                        alert(message2);
-                        //  navigate('/Spoc/Hotel', { state: { message2 } });
+                        // Handle error or display error message
+                        Swal.fire({
+                            title: 'Time Limit Exceeded',
+  
+                            text: 'You can no longer reject the booking as the time limit has passed..',
+                            icon: 'error',
+                            customClass: 'sweet-alerts',
+                        });
                     }
                 }
             }
@@ -409,7 +414,7 @@ const ActiveUnassignedFlightDetail : React.FC = () => {
                                     <div className="flex sm:flex-row flex-col">
                                         <label
                                             htmlFor="horizontalAssessmentCode"
-                                            className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2"
+                                            className="mb-0 sm:w-1/2 sm:ltr:mr-2 rtl:ml-2"
                                         >
                                            Rejection Reason
                                         </label>

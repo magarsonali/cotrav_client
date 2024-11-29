@@ -81,7 +81,7 @@ const ActiveUnassignFlightDetail: React.FC = () => {
     const [status, setStatus] = useState('');
     const [status2, setStatus2] = useState('');
     var paramsId = useParams(); // Destructure 'id' from the params
-
+    const [reference, setReference] = useState('');
     const [invoice_id, setInvoice] = useState('');
     const [loading, setLoading] = useState(true); // State to track loading
     const [Package, setPackage] = useState('');
@@ -190,7 +190,7 @@ const ActiveUnassignFlightDetail: React.FC = () => {
                     </div>
                 )}
 
-                <button type="submit" className="btn btn-outline-success" onClick={Approve}>
+<button type="submit" className="btn btn-outline-success"  onClick={() => Approve({ reference_no: reference, invoice_id })}>
                     Approve
                 </button>
                 <button type="submit" className="btn btn-outline-danger" onClick={() => setModal1(true)}>
@@ -234,6 +234,9 @@ const ActiveUnassignFlightDetail: React.FC = () => {
                     // console.log(responseData);
 
                     const data = responseData.response.BookingDetail;
+                    const ref = data.reference_no;
+                    // console.log(ref);
+                    setReference(ref);
                     setRowData(data);
                     // console.log(data)
                     const status2 = data.status;
@@ -337,7 +340,7 @@ const ActiveUnassignFlightDetail: React.FC = () => {
         return new Date(date).toLocaleDateString('en-GB', options);
     }
 
-    const Approve = async () => {
+    const Approve = async ({ reference_no, invoice_id }: { reference_no: string; invoice_id: string }) => {
         try {
             if (access_token) {
                 const formData = new URLSearchParams();
@@ -347,7 +350,7 @@ const ActiveUnassignFlightDetail: React.FC = () => {
                 const confirmation = await Swal.fire({
                     title: 'Approve Booking',
                     // text: 'Are you sure you want to approve this taxi booking?',
-                    html: '<span style="color: green;">Are you sure you want to approve this Flight booking?</span>',
+                    html: `<span style="color: green;">Are you sure you want to approve this flight booking?</span><br/><span style="color:blue;">Booking ID: ${reference_no}</span>`,
                     showCancelButton: true,
                     confirmButtonColor: '#008000',
                     cancelButtonColor: '#3085d6',
@@ -385,7 +388,7 @@ const ActiveUnassignFlightDetail: React.FC = () => {
             // console.error('Error fetching additional data:', error);
         }
     };
-    const Reject = async () => {
+    const Reject = async ({ reference_no }: { reference_no: string }) => {
         if (!InputValues.Comment.trim()) {
             Swal.fire({
                 // title: 'Error',
@@ -408,7 +411,7 @@ const ActiveUnassignFlightDetail: React.FC = () => {
                 // console.log('Form Data:', formData.toString());
                 const confirmation = await Swal.fire({
                     title: 'Reject Booking',
-                    text: 'Are You Sure You Want To Reject This Flight Booking',
+                    html: `<span style="color: red;">Are you sure you want to reject this flight booking?</span><br/><strong>Booking ID: ${reference_no}</strong>`,
                     // icon: 'warning',
                     showCancelButton: true,
                     confirmButtonColor: '#d33',
@@ -535,7 +538,7 @@ const ActiveUnassignFlightDetail: React.FC = () => {
                                                 <button type="button" className="btn btn-danger test2" onClick={() => handleClear()}>
                                                     Close
                                                 </button>
-                                                <button type="submit" className="btn btn-primary test2 ltr:ml-4 rtl:mr-4" onClick={Reject}>
+                                                <button type="submit" className="btn btn-primary test2 ltr:ml-4 rtl:mr-4" onClick={() => Reject({ reference_no: reference })}>
                                                     Submit
                                                 </button>
                                             </div>

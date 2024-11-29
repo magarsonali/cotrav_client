@@ -653,7 +653,7 @@ const AddTaxiBookings: React.FC = () => {
                     formData.forEach((val, key) => {
                         // console.log(key + " : " + val);
                     });
-                    console.log(formData.toString());
+                    // console.log(formData.toString());
                     const confirmation = await Swal.fire({
                         title: 'Confirm Booking',
                         html: '<span style="color: green;">Are you sure you want to add the taxi booking?</span>',

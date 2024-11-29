@@ -1113,12 +1113,12 @@ setAcceptIds((prevIds) => [...prevIds, id]);
                                         <div className="p-5">
                                             <div className="flex sm:flex-row flex-col">
                                                 <label htmlFor="horizontalAssessmentCode" className="mb-0 sm:w-1/2 sm:ltr:mr-2 rtl:ml-2">
-                                                    Enter Rejection Reason
+                                                    Rejection Reason
                                                 </label>
                                                 <textarea
                                                     id="horizontalAssessmentCode"
                                                     // type="text"
-                                                    placeholder="Enter Your Comment"
+                                                    placeholder="Enter Rejection Reason"
                                                     value={InputValues.Comment}
                                                     onChange={(e) => handleInputChange('Comment', e.target.value)}
                                                     className="textarea"
@@ -1320,7 +1320,7 @@ setAcceptIds((prevIds) => [...prevIds, id]);
                                                 className={`${selected ? '!border-white-light !border-b-white  nav-color theme_color !outline-none dark:!border-[#191e3a] dark:!border-b-black ' : ''}
                                                     dark:hover:border-b-black' -mb-[1px] block border border-transparent lg:p-3.5 lg:py-2 p-2 hover:border-white-light hover:border-b-white text-xs`}
                                             >
-                                                Active Bookings: UnAssigned
+                                            Active Bookings: Unassigned
                                             </button>
                                         )}
                                     </Tab>

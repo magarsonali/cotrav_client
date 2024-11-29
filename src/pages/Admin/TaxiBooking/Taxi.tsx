@@ -181,7 +181,12 @@ const Taxi: React.FC = () => {
 
                 const responseData = await response.json();
                 if (response.ok && responseData.success === '0') {
-                    alert('No Data Found');
+                    Swal.fire({
+                        title: 'No Data Found',
+                        // text: 'Please fill in at least one field to proceed.',
+                        customClass: 'sweet-alerts',
+                        confirmButtonText: 'OK',
+                    });
                 }
                 return responseData.response.Bookings;
             }
@@ -236,7 +241,12 @@ const Taxi: React.FC = () => {
 
                 const data = await response.json();
                 if (response.ok && data.success === '0') {
-                    alert('No Data Found');
+                    Swal.fire({
+                        title: 'No Data Found',
+                        // text: 'Please fill in at least one field to proceed.',
+                        customClass: 'sweet-alerts',
+                        confirmButtonText: 'OK',
+                    });
                 }
                 // console.log(data);
 
@@ -1583,7 +1593,7 @@ const Taxi: React.FC = () => {
                                                 } font-bold
                                             dark:hover:border-b-black' -mb-[1px] block border border-transparent p-3.5 py-2 hover:border-white-light hover:border-b-white text-xs `}
                                             >
-                                                Active Bookings: UnAssigned
+                                                Active Bookings: Unassigned
                                             </button>
                                         )}
                                     </Tab>

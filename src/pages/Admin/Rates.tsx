@@ -15,6 +15,7 @@ import * as XLSX from 'xlsx';
 import IconDollarSign from '../../components/Icon/IconDollarSign';
 import IconDollarSignCircle from '../../components/Icon/IconDollarSignCircle';
 import useAuth from '../UseAuth';
+import Swal from 'sweetalert2';
 
 interface RowData {
     [key: string]: string;
@@ -177,7 +178,13 @@ const Rate : React.FC = () => {
           if (data && Array.isArray(data)) {
             downloadExcel(data);
           } else {
-            // console.error('No data to download');
+            
+            Swal.fire({
+              title: 'No Data Found',
+              // text: 'Please fill in at least one field to proceed.',
+              customClass: 'sweet-alerts',
+              confirmButtonText: 'OK',
+          });
           }
         } catch (error) {
           // console.error('Error downloading data:', error);

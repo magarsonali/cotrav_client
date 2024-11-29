@@ -187,7 +187,12 @@ const OrderSorting: React.FC = () => {
 
                 const responseData = await response.json();
                 if (response.ok && responseData.success === '0') {
-                    alert('No Data Found');
+                    Swal.fire({
+                        title: 'No Data Found',
+                        // text: 'Please fill in at least one field to proceed.',
+                        customClass: 'sweet-alerts',
+                        confirmButtonText: 'OK',
+                    });
                 }
                 return responseData.response.Bookings;
             }
@@ -244,7 +249,12 @@ const OrderSorting: React.FC = () => {
 
                 const responseData = await response.json();
                 if (response.ok && responseData.success === '0') {
-                    alert('No Data Found');
+                    Swal.fire({
+                        title: 'No Data Found',
+                        // text: 'Please fill in at least one field to proceed.',
+                        customClass: 'sweet-alerts',
+                        confirmButtonText: 'OK',
+                    });
                 }
                 return responseData.response.Bookings;
             }
@@ -1477,7 +1487,7 @@ const OrderSorting: React.FC = () => {
                 <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5 mt-6">
                 <div className="ltr:ml-auto rtl:mr-auto flex gap-2">
                         <button className="btn btn-success test2 mr-2 button_color" onClick={handleAdd}>
-                            ADD TAXI BOOKING
+                            Add Taxi Booking
                         </button>
                         <button className="btn btn-dark test2  btn-sm" onClick={() => setModal2(true)}>
               Advance Serach
@@ -1519,7 +1529,7 @@ const OrderSorting: React.FC = () => {
                                                 className={`${selected ? '!border-white-light !border-b-white  nav-color theme_color !outline-none dark:!border-[#191e3a] dark:!border-b-black ' : ''}
                                                      font-bold dark:hover:border-b-black' -mb-[1px] block border border-transparent p-3.5 py-2 hover:border-white-light hover:border-b-white text-xs`}
                                             >
-                                                Active Bookings: UnAssigned
+                                              Active Bookings: Unassigned
                                             </button>
                                         )}
                                     </Tab>
