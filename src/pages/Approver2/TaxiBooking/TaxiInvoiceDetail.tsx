@@ -587,10 +587,12 @@ const Detail: React.FC = () => {
                                          <td className="mb-5 mr-5 table-cell">Package</td>
                                          <td className="mb-5 mr-5 table-cell">{Data.rate_name} </td>
                                      </tr> */}
-                                     <tr>
-                                         <td className="mb-5 mr-5 table-cell">Taxi Type</td>
-                                         <td className="mb-5 mr-5 table-cell">{rowData.taxi_type_name} </td>
-                                     </tr>
+                                      {(Package === 'Local' || Package === 'Outstation') && (
+                                                                <tr>
+                                                                    <td className="mb-5 mr-5 table-cell">Taxi Type</td>
+                                                                    <td className="mb-5 mr-5 table-cell">{rowData.taxi_type_name}</td>
+                                                                </tr>
+                                                                )}
                                      {Package==='Local' &&  (
                                      <tr>
                                  <td className="mb-5 mr-5 table-cell">Package</td>

@@ -210,7 +210,7 @@ const AddHotelBookings: React.FC = () => {
                 });
                 const data = await response.json();
                 const data2 = data.response.People;
-                console.log(data2);
+                // console.log(data2);
                 if (data2.length === 1) {
                    
                     setRoom(true);
@@ -479,7 +479,15 @@ const AddHotelBookings: React.FC = () => {
             setSelectedCityId(null); // Clear selected city ID when option is cleared
         }
     };
-
+    const handleCityChange2 = (selectedOption: SingleValue<CityOption>, fieldName: string) => {
+        if (selectedOption) {
+            setInputValues({ ...inputValues, From_city: selectedOption.value });
+            setSelectedCityId(selectedOption.key); // Store selected city ID
+        } else {
+            setInputValues({ ...inputValues, From_city: '' });
+            setSelectedCityId(null); // Clear selected city ID when option is cleared
+        }
+    };
     useEffect(() => {
         fetchAssCities();
     }, []);
@@ -947,7 +955,56 @@ const AddHotelBookings: React.FC = () => {
 
             <form className="md:space-y-2 md:p-5 center " onSubmit={handleSubmit(OnSubmit)}>
                 <div className="grid lg:grid-cols-2 p-2 gap-5 Add_form">
-                    <div className="lg:grid-rows-6">
+                    <div className="lg:grid-rows-7">
+                    {admin_id_1 && (
+                            <div className="flex flex-row items-center w-full gap-4 mt-5">
+                                <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                    From City<span>*</span>
+                                </label>
+                                <div className="sm:flex-row flex-col center w-full">
+                                <Controller
+                    name="From_city"
+                    control={control}
+                    rules={{ required: 'Select the City' }}
+                    render={({ field }) => (
+                        <Select
+                            id="From_city"
+                            className="Select input text-white-dark"
+                            value={cityoptions.find((option) => option.value === inputValues.From_city)}
+                            onChange={(selectedOption) => {
+                                handleCityChange2(selectedOption, 'From_city');
+                                clearErrors('From_city');
+                                field.onChange(selectedOption);
+                            }}
+                            options={cityoptions}
+                            isClearable
+                            placeholder="--Select--"
+                            classNamePrefix="select"
+                            styles={selectStyles}
+                        />
+                    )}
+                />
+                                {errors.From_city && <p style={{ color: 'red', fontSize: '10px' }}>{String(errors.From_city.message)}</p>}
+                                {/* <select
+                                id="ctnSelect1"
+                                className="form-select text-white-dark"
+                                onChange={(e) => handle('Location', e.target.value)}
+                                // onBlur={() => handleInputBlur('Location')}
+                                // onChange={(e)=> handle}
+                                value={inputValues.Location}
+                                required
+                            >
+                                <option value="">Select a city</option>
+                                {cities.length > 0 &&
+                                    cities.map((city) => (
+                                        <option key={city.id} value={city.name}>
+                                            {city.name}
+                                        </option>
+                                    ))}
+                            </select> */}
+                            </div>
+                            </div>
+                        )}
                         <div className="flex flex-row items-center w-full gap-4 mt-5">
                             <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                 Visiting City<span>*</span>
@@ -1111,38 +1168,9 @@ const AddHotelBookings: React.FC = () => {
                                 </div>
                             </div>
                         )}
+                      
                         {admin_id_1 && (
-                            <div className="flex flex-row items-center w-full gap-4 mt-5">
-                                <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                    From City<span>*</span>
-                                </label>
-                                <div className="sm:flex-row flex-col center w-full">
-                                    <select
-                                        id="From_city"
-                                        className="form-select text-white-dark"
-                                        {...register('From_city', { required: 'Select the City' })}
-                                        onChange={(e) => {
-                                            handle('From_city', e.target.value);
-                                            clearErrors('From_city');
-                                        }}
-                                        // onBlur={() => handleInputBlur('From_city')}
-                                        // onChange={(e)=> handle}
-                                        value={inputValues.From_city}
-                                    >
-                                        <option value="">Select a city</option>
-                                        {cities.length > 0 &&
-                                            cities.map((city) => (
-                                                <option key={city.id} value={city.name}>
-                                                    {city.name}
-                                                </option>
-                                            ))}
-                                    </select>
-                                    {errors.From_city && <p style={{ color: 'red', fontSize: '10px' }}>{String(errors.From_city.message)}</p>}
-                                </div>
-                            </div>
-                        )}
-                        {admin_id_1 && (
-                            <div className="flex sm:flex-row flex-col center">
+                         <div className="flex flex-row items-center w-full gap-4 mt-5">
                                 <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                     Room Type 2<span>*</span>
                                 </label>

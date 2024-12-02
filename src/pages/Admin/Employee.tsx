@@ -288,7 +288,7 @@ const Employee: React.FC = () => {
                 // formData.append('designation',inputValues.designation);
                 // formData.append('department',inputValues.department);
                 // formData.append('band',inputValues.band);
-                console.log(formData.toString());
+                // console.log(formData.toString());
                 const response = await fetch(`${API_BASE_URL}/editPeople`, {
                     method: 'POST',
                     headers: {
@@ -299,7 +299,7 @@ const Employee: React.FC = () => {
                 const data = await response.json();
                 const confirmation = await Swal.fire({
                     title: 'Edit Employee Details',
-                    html: '<span style="color: green;">Are you sure you Want to edit Employee Details ?</span>',
+                    html: '<span style="color: green;">Are you sure you want to edit employee details ?</span>',
                     // icon: 'warning',
                     showCancelButton: true,
                     confirmButtonColor: '#008000',
@@ -317,11 +317,12 @@ const Employee: React.FC = () => {
                         navigate('/Admin/Employee', { state: { message } });
                     } else {
                         const message2 = data.error;
-                        // console.log('Error Message:', message2);
-                        alert(message2);
-                        // setModal1(false);
-                        // window.location.reload();
-                        // navigate('/Admin/Employee', { state: { message2 } });
+                        Swal.fire({
+                            // icon: 'error',
+                            title: 'Something Went Wrong',
+                            customClass: 'sweet-alerts',
+                            text: message2, // Your error message
+                        });
                     }
                     // console.log(data);
                 }
@@ -405,7 +406,7 @@ const Employee: React.FC = () => {
                 const data = await response.json();
                 const confirmation = await Swal.fire({
                     title: 'Add New Employee',
-                    html: '<span style="color:green">Are you sure you want to add New Employee ?</span>',
+                    html: '<span style="color:green">Are you sure you want to add new employee ?</span>',
                     // text: 'Are you sure you want to add New Employee ?',
                     // icon: 'warning',
                     showCancelButton: true,
@@ -443,11 +444,12 @@ const Employee: React.FC = () => {
                         navigate('/Admin/Employee', { state: { message } });
                     } else {
                         const message2 = data.error;
-                        alert(message2);
-                        // console.log('Error Message:', message2);
-                        // setModal2(false);
-                        // // window.location.reload();
-                        // navigate('/Admin/Employee', { state: { message2 } });
+                        Swal.fire({
+                            // icon: 'error',
+                            title: 'Something Went Wrong',
+                            customClass: 'sweet-alerts',
+                            text: message2, // Your error message
+                        });
                     }
                     // console.log(data);
                 }
@@ -648,6 +650,14 @@ const Employee: React.FC = () => {
             if (data && Array.isArray(data)) {
                 downloadExcel(data);
             } else {
+               
+                    Swal.fire({
+                        title: 'No Data Found',
+                        // text: 'Please fill in at least one field to proceed.',
+                        customClass: 'sweet-alerts',
+                        confirmButtonText: 'OK',
+                    });
+                
                 // console.error('No data to download');
             }
         } catch (error) {

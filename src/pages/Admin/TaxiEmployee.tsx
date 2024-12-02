@@ -61,6 +61,7 @@ interface InputState {
     designation: string;
     id: string;
     tagging_start_date: string;
+    subgroup_name:string;
     tagging_end_date: string;
 }
 interface PickupOption {
@@ -131,6 +132,7 @@ const TaxiEmployee: React.FC = () => {
         Location: '',
         Age: '',
         band: '',
+        subgroup_name:'',
         department: '',
         designation: '',
         id: '',
@@ -246,7 +248,7 @@ const TaxiEmployee: React.FC = () => {
         }
 
         if (!inputValues.people_email) newErrors.people_email = 'Email is required';
-        if (!inputValues.spoc_name) newErrors.spoc_name = 'Spoc is required';
+      
         if (!inputValues.Location) newErrors.Location = 'Location is required';
         if (!inputValues.date_of_birth) newErrors.date_of_birth = 'Date Of Birth is required';
         if (!inputValues.gender) newErrors.gender = 'Gender is required';
@@ -259,7 +261,7 @@ const TaxiEmployee: React.FC = () => {
     const validateForm2 = () => {
         const newErrors: Partial<InputState> = {};
 
-        if (!inputValues.Location) newErrors.Location = 'Location is required';
+        if (!inputValues.spoc_name) newErrors.spoc_name = 'Spoc is required';
         if (!inputValues.people_contact) {
             newErrors.people_contact = 'Contact Number is required';
         } else if (inputValues.people_contact.length !== 10) {
@@ -306,7 +308,7 @@ const TaxiEmployee: React.FC = () => {
                 const data = await response.json();
                 const confirmation = await Swal.fire({
                     title: 'Add New Taxi Employee',
-                    html: '<span style="color:green">Are you sure you want to add New taxi Employee ?</span>',
+                    html: '<span style="color:green">Are you sure you want to add new taxi employee ?</span>',
                     // text: 'Are you sure you want to add New Employee ?',
                     // icon: 'warning',
                     showCancelButton: true,
@@ -341,15 +343,17 @@ const TaxiEmployee: React.FC = () => {
                             tagging_start_date: '',
                             tagging_end_date: '',
                             people_id:'',
+                            subgroup_name:'',
                         });
                         navigate('/Admin/TaxiEmployee', { state: { message } });
-                    } else {
+                    }else {
                         const message2 = data.error;
-                        alert(message2);
-                        // console.log('Error Message:', message2);
-                        // setModal2(false);
-                        // // window.location.reload();
-                        navigate('/Admin/TaxiEmployee', { state: { message2 } });
+                        Swal.fire({
+                            // icon: 'error',
+                            title: 'Something Went Wrong',
+                            customClass: 'sweet-alerts',
+                            text: message2, // Your error message
+                        });
                     }
                     // console.log(data);
                 }
@@ -360,7 +364,7 @@ const TaxiEmployee: React.FC = () => {
     };
     const[people_id,setPeopleId]=useState('');
     const handleEditClick = (rowData: any) => {
-        console.log(rowData);
+        // console.log(rowData);
         setInputValues({
             people_name: rowData.people_name,
             people_cid: rowData.people_cid,
@@ -371,6 +375,7 @@ const TaxiEmployee: React.FC = () => {
             aadhar_card_number: rowData.aadhar_card_number,
             is_active: rowData.is_active,
             spoc_name: rowData.spoc_name,
+            subgroup_name: rowData.subgroup_name,
 people_id:rowData.id,
             Age: rowData.Age,
             band: rowData.band,
@@ -456,11 +461,13 @@ people_id:rowData.id,
             }));
         }
     };
+    
     const handleEditTaxiEmployee = async (e: any) => {
         e.preventDefault();
 
         try {
             if (access_token) {
+                if (!validateForm2()) return;
                 // console.log('hello');
 
                 // if (!validateForm2()) return;
@@ -485,7 +492,7 @@ people_id:rowData.id,
                 // formData.append('designation',inputValues.designation);
                 // formData.append('department',inputValues.department);
                 // formData.append('band',inputValues.band);
-                console.log(formData.toString());
+                // console.log(formData.toString());
                 const response = await fetch(`${API_BASE_URL}/editTcsTaxiPeople`, {
                     method: 'POST',
                     headers: {
@@ -495,15 +502,15 @@ people_id:rowData.id,
                 });
                 const data = await response.json();
                 const confirmation = await Swal.fire({
-                    title: 'Add Tagging Employee',
-                    html: '<span style="color: green;">Are you sure you Want to add tagging date ?</span>',
-                    // icon: 'warning',
+                    title: 'Confirm Tagging Date Addition',
+                    html: '<span style="color: green;">Are you sure you want to add this tagging date for the employee? </span>',
                     showCancelButton: true,
                     confirmButtonColor: '#008000',
                     cancelButtonColor: '#d33',
-                    confirmButtonText: 'Edit',
+                    confirmButtonText: 'Add',
                     customClass: 'sweet-alerts',
                 });
+                
 
                 if (confirmation.isConfirmed) {
                     if (response.ok && data.success === '1') {
@@ -690,7 +697,13 @@ people_id:rowData.id,
             if (data && Array.isArray(data)) {
                 downloadExcel(data);
             } else {
-                // console.error('No data to download');
+               
+                Swal.fire({
+                    title: 'No Data Found',
+                    // text: 'Please fill in at least one field to proceed.',
+                    customClass: 'sweet-alerts',
+                    confirmButtonText: 'OK',
+                });
             }
         } catch (error) {
             // console.error('Error downloading data:', error);
@@ -741,6 +754,20 @@ people_id:rowData.id,
             return () => clearTimeout(fadeTimer);
         }
     }, [location.state, navigate]);
+
+    const handleCheckboxChange = (event: React.ChangeEvent<HTMLInputElement>, id: string) => {
+        const isChecked = event.target.checked;
+      
+        // Update the 'is_deleted' status immediately
+        const updatedServiceDates = serviceDates.map((date) =>
+          date.id === id ? { ...date, is_deleted: isChecked ? '0' : '1' } : date
+        );
+        // console.log(updatedServiceDates);
+      
+        // Update the service dates state
+        setServiceDates(updatedServiceDates);
+      };
+      
     return (
         <div>
             <div className="mb-5">
@@ -864,6 +891,7 @@ people_id:rowData.id,
                                                                             // defaultInputValue={`${inputValues.spoc_name} (${inputValues.subgroup_name})`}
 
                                                                             value={spocOptions.find((option) => option.value.toString() === inputValues.spoc_name)}
+                                                                            defaultInputValue={`${inputValues.spoc_name} (${inputValues.subgroup_name})`}
                                                                             // placeholder="Select Spoc"
                                                                             required
                                                                         />
@@ -1400,6 +1428,7 @@ people_id:rowData.id,
                                 >
                                     <Dialog.Panel as="div" className="panel my-8 w-full max-w-lg overflow-hidden rounded-lg border-0 p-0 text-black dark:text-white-dark">
                                         <div className="flex items-center justify-between bg-[#fbfbfb] px-5 py-3 dark:bg-[#121c2c]">
+                                           
                                             <div className="text-sm font-bold">All Service Dates</div>
                                             <button type="button" className="text-white-dark hover:text-dark" style={{ color: 'red' }} onClick={() => setModal4(false)}>
                                                 <IconX />
@@ -1425,18 +1454,35 @@ people_id:rowData.id,
                                                             <td className="mb-5 mr-5 text-xs">{date.spoc_name}</td>
                                                             <td className="mb-5 mr-5 text-xs">{date.tagging_start_date}</td>
                                                             <td className="mb-5 mr-5 text-xs">{date.tagging_end_date}</td>
-                                                            <td className="mb-5 mr-5 text-xs">{date.is_deleted === '0' ? 'Active' : 'Inactive'}</td>
-                                                            <td className="mb-5 mr-5">
+                                                            <td className="mb-5 mr-5 text-xs">
+          <label className="flex items-center">
+            <input
+              type="checkbox"
+              checked={date.is_deleted === '0'} // '0' is Active, checked when Active
+              onChange={(e) => handleCheckboxChange(e, date.id)} // Immediately update when checkbox is toggled
+              className="mr-2"
+            />
+            <span
+              style={{
+                color: date.is_deleted === '0' ? 'green' : 'red', // Green for Active, Red for Inactive
+                fontWeight: 'bold',
+              }}
+            >
+              {date.is_deleted === '0' ? 'Active' : 'Inactive'}
+            </span>
+          </label>
+        </td>
+             {/* <td className="mb-5 mr-5"> */}
                                                                 {/* <div onClick={(event) => handleDelete(event, date.id)} style={{ cursor: 'pointer' }}>
                                                                     <IconTrash />
                                                                 </div> */}
-                                                            </td>
+                                                            {/* </td> */}
                                                         </tr>
                                                     ))}
                                                 </tbody>
                                             </table>
                                             <div className="mt-8 flex items-center justify-end">
-                                                <button type="button" className="btn btn-primary danger test2 ltr:ml-4 rtl:mr-4" onClick={() => setModal4(false)}>
+                                                <button type="button" className="btn btn-primary  test2 ltr:ml-4 rtl:mr-4" onClick={() => setModal4(false)}>
                                                     Close
                                                 </button>
                                             </div>

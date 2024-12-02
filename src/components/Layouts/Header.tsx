@@ -588,7 +588,7 @@ const Header: React.FC = () => {
                                                 style={{ width: '13px' }}
                                                 className={`nav-icon-color shrink-0 ${selected === '/Admin/Flight' ? 'active-icon-color' : ''}`}
                                             />
-                                            <span className={`px-1 test nav-color ${selected === '/Admin/Flight' ? 'active-text-color' : ''}`}>{t('FLight')}</span>
+                                            <span className={`px-1 test nav-color ${selected === '/Admin/Flight' ? 'active-text-color' : ''}`}>{t('Flight')}</span>
                                         </div>
                                     </NavLink>
                                 </li>

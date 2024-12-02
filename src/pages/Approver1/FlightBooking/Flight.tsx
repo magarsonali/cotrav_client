@@ -84,6 +84,8 @@ const Flight : React.FC = () => {
     const [billunpaidrecordsData, setBillunpaidRecordsData] = useState<RowData[]>([]);
     const [billpaidrecordsData, setBillpaidRecordsData] = useState<RowData[]>([]);
     const [loading, setloading] = useState(true);
+
+    const approver1_admin_id = localStorage.getItem('approver1_admin_id')||'';
     const [search, setSearch] = useState('');
     const [sortStatus, setSortStatus] = useState<DataTableSortStatus>({ columnAccessor: 'reference_no', direction: 'asc' });
     const access_token = localStorage.getItem('approver1_access_token');
@@ -1624,7 +1626,7 @@ const Flight : React.FC = () => {
                                                     className={`${selected ? '!border-white-light !border-b-white  nav-color theme_color !outline-none dark:!border-[#191e3a] dark:!border-b-black ' : ''}
                                                     dark:hover:border-b-black' -mb-[1px] block border border-transparent lg:p-3.5 lg:py-2 p-2 hover:border-white-light hover:border-b-white text-xs`}
                                                 >
-                                                    Active Bookings: UnAssigned
+                                                 Active Bookings: Unassigned
                                                 </button>
                                             )}
                                         </Tab>
@@ -1819,46 +1821,42 @@ const Flight : React.FC = () => {
                                                               },
                                                         
                                                         },
+                                                        
                                                         {
                                                           accessor: 'Reject_booking',
                                                           title: 'Reject Booking',
                                                           sortable: false,
                                                           render: (rowData) => {
-                                                              const isMobileView = window.innerWidth <= 768;
-                                                              const Rejectbooking=()=> {
+                                                              const Rejectbooking = () => {
+                                                                  // Fetch approver1_admin_id from localStorage within the function
+                                                                  const approver1_admin_id = localStorage.getItem('approver1_admin_id') || ''; // Ensure it is a string
                                                                   const id = rowData.id;
                                                                   const isCancelled = cancelledIds.includes(id);
-                                                                  const { status_taxivaxi } = rowData
-                                                                  const { status_company } = rowData
-                                                                  if (status_taxivaxi === 'Accepted') {
-                                                                    return null; // Hide the Cancel button
+                                                                  const { status_taxivaxi } = rowData;
+                                                      
+                                                                
+                                                                  // Ensure the Reject button is hidden based on the conditions
+                                                                  if (status_taxivaxi === 'Accepted' || approver1_admin_id == '1') {
+                                                                      return null; // Hide the Reject button
                                                                   }
-                                                                  return (
-                                                                      isCancelled ? (
-                                                                          <p style={{color:'red'}}>
-                                                                              Rejected
-                                                                          </p>
-                                                                          
-                                                                      ) : (
-                                                                          <button className="btn btn-danger datatable-icon danger"  onClick={() => handleReject(rowData)}>
-                                                                              Reject
-                                                                          </button>
-                                                                      )
+                                                      
+                                                                  return isCancelled ? (
+                                                                      <p style={{ color: 'red' }}>Rejected</p>
+                                                                  ) : (
+                                                                      <button
+                                                                          className="btn btn-danger datatable-icon danger"
+                                                                          onClick={() => handleReject(rowData)}
+                                                                      >
+                                                                          Reject
+                                                                      </button>
                                                                   );
-                                                                  
-                                                              }
-                                                              if (isMobileView) {
-                                                                return (
-                                                                  <div className="table-row">
-                                                                    <span className="label">Reject Booking</span>
-                                                                    <span className="data" >{Rejectbooking()}</span>
-                                                                  </div>
-                                                                );
-                                                              } else {
-                                                                return Rejectbooking(); // or return an empty string, or a different JSX element
-                                                              }
-                                                            },
+                                                              };
+                                                      
+                                                              return Rejectbooking();
+                                                          },
                                                       },
+                                                      
+                                                      
                                                         {
                                                             accessor: 'details',
                                                             title: 'Details',

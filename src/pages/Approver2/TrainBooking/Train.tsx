@@ -1421,11 +1421,13 @@ const handleActionClick9 = (rowData: RowData) => {
     const id = rowData.id;
     const isAccepted = acceptIds.includes(id);
     const isHidden = hiddenIds.includes(id);
-  
-    if (isHidden) {
-      return null; // Render nothing if ID is in hiddenIds
+    const isApproved = rowData.status_company === 'Approved';
+
+    if (isHidden || isApproved) {
+        return null; // Render nothing if ID is in hiddenIds or status_company is 
+        'approved'
     }
-  
+
     return (
       isAccepted ? (
         <p style={{ color: 'blue' }}>Approved</p>
@@ -1435,7 +1437,7 @@ const handleActionClick9 = (rowData: RowData) => {
         </button>
       )
     );
-  };
+};
   useEffect(() => {
     // Retrieve hidden IDs from local storage on initial load
     const storedHiddenIds = localStorage.getItem('hiddenIds');
@@ -1710,7 +1712,7 @@ const handleActionClick9 = (rowData: RowData) => {
                                                     className={`${selected ? '!border-white-light !border-b-white  nav-color theme_color !outline-none dark:!border-[#191e3a] dark:!border-b-black ' : ''}
                                                    font-bold  dark:hover:border-b-black' -mb-[1px] block border border-transparent  lg:p-3.5 lg:py-2 p-2 hover:border-white-light hover:border-b-white text-xs`}
                                                 >
-                                                    Active Bookings: UnAssigned
+                                                  Active Bookings: Unassigned
                                                 </button>
                                             )}
                                         </Tab>
