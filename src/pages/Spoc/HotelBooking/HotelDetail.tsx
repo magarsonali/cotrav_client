@@ -209,7 +209,7 @@ const ActveUnassignHotelDetail: React.FC = () => {
                     }
 
                     const responseData = await response.json();
-                    console.log(responseData);
+                    // console.log(responseData);
                     const data = responseData.response.BookingDetail;
                     const ref = data.reference_no;
                     // console.log(ref);

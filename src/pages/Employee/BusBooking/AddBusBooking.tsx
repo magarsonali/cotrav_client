@@ -18,7 +18,7 @@ import IconCalendar from '../../../components/Icon/IconCalendar';
 import { useSelector } from 'react-redux';
 import { IRootState } from '../../../store';
 import useAuth from '../../UseAuth';
-import 'flatpickr/dist/themes/material_blue.css'; // Import Flatpickr theme
+
 
 interface InputState {
     pickupLocation: string;

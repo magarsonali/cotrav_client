@@ -160,11 +160,82 @@ const AddTrainBookings : React.FC = () => {
         return new Date().toISOString(); // Assuming you want the current date and time in ISO format
     };
 
+    // const onDateChange = (dates: any, dateStr: any, instance: any, field: any) => {
+    //     if (dates.length) {
+    //         const date = dates[0];
+    //         const now = new Date();
+    //         const isToday = date.getDate() === now.getDate() && date.getMonth() === now.getMonth() && date.getFullYear() === now.getFullYear();
+    
+    //         // Round minutes to the nearest 5
+    //         const roundMinutes = (minutes: number) => {
+    //             return Math.ceil(minutes / 5) * 5;
+    //         };
+    
+    //         if (isToday) {
+    //             const minTime = new Date(now.getTime() + 6 * 60 * 60 * 1000); // 6 hours from now
+    //             let roundedMinutes = roundMinutes(minTime.getMinutes());
+    
+    //             // If rounded minutes are 60, increment the hour
+    //             if (roundedMinutes === 60) {
+    //                 minTime.setHours(minTime.getHours() + 1);
+    //                 roundedMinutes = 0;
+    //             }
+    
+    //             minTime.setMinutes(roundedMinutes);
+    //             const minTimeString = `${minTime.getHours()}:${minTime.getMinutes().toString().padStart(2, '0')}`;
+    
+    //             if (date.getTime() < minTime.getTime()) {
+    //                 date.setHours(minTime.getHours());
+    //                 date.setMinutes(minTime.getMinutes());
+    //                 instance.setDate(date, false); // Update date without triggering onChange
+    //             }
+    //             instance.set('minTime', minTimeString);
+    //         } else {
+    //             instance.set('minTime', '00:00');
+    //         }
+    
+    //         // Round the selected date's minutes to the nearest 5
+    //         let selectedMinutes = roundMinutes(date.getMinutes());
+    
+    //         // If selected minutes are 60, increment the hour
+    //         if (selectedMinutes === 60) {
+    //             date.setHours(date.getHours() + 1);
+    //             selectedMinutes = 0;
+    //         }
+    
+    //         date.setMinutes(selectedMinutes);
+    
+    //         const formattedDate = formatDate(date);
+    //         handleInputChange('pickup_time_from', formattedDate);
+    //         field.onChange(formattedDate); // Call field.onChange with the formatted date
+    //     }
+    // };
     const onDateChange = (dates: any, dateStr: any, instance: any, field: any) => {
         if (dates.length) {
             const date = dates[0];
             const now = new Date();
-            const isToday = date.getDate() === now.getDate() && date.getMonth() === now.getMonth() && date.getFullYear() === now.getFullYear();
+    
+            // Calculate the time 6 hours from now
+            const sixHoursLater = new Date(now.getTime() + 6 * 60 * 60 * 1000);
+    
+            // Check if 6 hours from now crosses midnight
+            const crossesMidnight = sixHoursLater.getDate() !== now.getDate();
+    
+            // If it crosses midnight, disable the current date
+            if (crossesMidnight) {
+                const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+                if (date.getTime() === today.getTime()) {
+                    // If the selected date is today, prevent it
+                    instance.clear(); // Clear the date selection
+                    alert("You cannot select today's date as the time exceeds midnight.");
+                    return;
+                }
+            }
+    
+            const isToday =
+                date.getDate() === now.getDate() &&
+                date.getMonth() === now.getMonth() &&
+                date.getFullYear() === now.getFullYear();
     
             // Round minutes to the nearest 5
             const roundMinutes = (minutes: number) => {
@@ -182,7 +253,10 @@ const AddTrainBookings : React.FC = () => {
                 }
     
                 minTime.setMinutes(roundedMinutes);
-                const minTimeString = `${minTime.getHours()}:${minTime.getMinutes().toString().padStart(2, '0')}`;
+                const minTimeString = `${minTime.getHours()}:${minTime
+                    .getMinutes()
+                    .toString()
+                    .padStart(2, '0')}`;
     
                 if (date.getTime() < minTime.getTime()) {
                     date.setHours(minTime.getHours());
@@ -210,7 +284,6 @@ const AddTrainBookings : React.FC = () => {
             field.onChange(formattedDate); // Call field.onChange with the formatted date
         }
     };
-    
    
    
     const [minDateTo, setMinDateTo] = useState<any | null>(null);
@@ -1170,7 +1243,7 @@ const [buttonDisabled, setButtonDisabled] = useState(false);
                                 <option value='Executive Class (EC)'>Executive Class (EC)</option>
                                 <option value='First Class (FC)'>First Class (FC)</option>
                                 <option value='Third AC (3A)'>Third AC (3A)</option>
-                                <option value='Third AC Economy(3E)'>Third AC Economy(3E)</option>
+                                <option value='Third AC Economy (3E)'>Third AC Economy (3E)</option>
                                 <option value='Second AC (2A)'>Second AC (2A)</option>
                                 <option value='Sleeper (SL)'>Sleeper (SL)</option>
                                 <option value='Chair Car (CC)'>Chair Car (CC)</option>
@@ -1198,7 +1271,7 @@ const [buttonDisabled, setButtonDisabled] = useState(false);
                                 <option value='Executive Class (EC)'>Executive Class (EC)</option>
                                 <option value='First Class (FC)'>First Class (FC)</option>
                                 <option value='Third AC (3A)'>Third AC (3A)</option>
-                                <option value='Third AC Economy(3E)'>Third AC Economy(3E)</option>
+                                <option value='Third AC Economy (3E)'>Third AC Economy (3E)</option>
                                 <option value='Second AC (2A)'>Second AC (2A)</option>
                                 <option value='Sleeper (SL)'>Sleeper (SL)</option>
                                 <option value='Chair Car (CC)'>Chair Car (CC)</option>
@@ -1227,7 +1300,7 @@ const [buttonDisabled, setButtonDisabled] = useState(false);
                                 <option value='Executive Class (EC)'>Executive Class (EC)</option>
                                 <option value='First Class (FC)'>First Class (FC)</option>
                                 <option value='Third AC (3A)'>Third AC (3A)</option>
-                                <option value='Third AC Economy(3E)'>Third AC Economy(3E)</option>
+                                <option value='Third AC Economy (3E)'>Third AC Economy (3E)</option>
                                 <option value='Second AC (2A)'>Second AC (2A)</option>
                                 <option value='Sleeper (SL)'>Sleeper (SL)</option>
                                 <option value='Chair Car (CC)'>Chair Car (CC)</option>

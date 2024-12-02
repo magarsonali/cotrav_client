@@ -222,7 +222,7 @@ const searchHotel: React.FC = () => {
 
                 const responseData = await response.json();
                 if (response.ok && responseData.success == '1') {
-                    console.log(responseData);
+                    // console.log(responseData);
                     const data = responseData.response.Bookings;
                     // console.log(data);
                     const bookings = data;

@@ -524,7 +524,7 @@ const AddTaxiBookings: React.FC = () => {
                             formData.append(`id_proof_no_${index + 1}`, (emp as Employee).id_proof_no);
                         }
                     });
-                    console.log('Form Data:', formData.toString());
+                    // console.log('Form Data:', formData.toString());
                     // console.log(inputValues.pickupDateTime);
 
                     const confirmation = await Swal.fire({
@@ -874,7 +874,80 @@ const AddTaxiBookings: React.FC = () => {
             field.onChange(formattedDate); // Call field.onChange with the formatted date
         }
     };
-
+    // const onDateChange = (dates: any, dateStr: any, instance: any, field: any) => {
+    //     if (dates.length) {
+    //         const date = dates[0];
+    //         const now = new Date();
+    
+    //         // Calculate the time 6 hours from now
+    //         const sixHoursLater = new Date(now.getTime() + 6 * 60 * 60 * 1000);
+    
+    //         // Check if 6 hours from now crosses midnight
+    //         const crossesMidnight = sixHoursLater.getDate() !== now.getDate();
+    
+    //         // If it crosses midnight, disable the current date
+    //         if (crossesMidnight) {
+    //             const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    //             if (date.getTime() === today.getTime()) {
+    //                 // If the selected date is today, prevent it
+    //                 instance.clear(); // Clear the date selection
+    //                 alert("You cannot select today's date as the time exceeds midnight.");
+    //                 return;
+    //             }
+    //         }
+    
+    //         const isToday =
+    //             date.getDate() === now.getDate() &&
+    //             date.getMonth() === now.getMonth() &&
+    //             date.getFullYear() === now.getFullYear();
+    
+    //         // Round minutes to the nearest 5
+    //         const roundMinutes = (minutes: number) => {
+    //             return Math.ceil(minutes / 5) * 5;
+    //         };
+    
+    //         if (isToday) {
+    //             const minTime = new Date(now.getTime() + 6 * 60 * 60 * 1000); // 6 hours from now
+    //             let roundedMinutes = roundMinutes(minTime.getMinutes());
+    
+    //             // If rounded minutes are 60, increment the hour
+    //             if (roundedMinutes === 60) {
+    //                 minTime.setHours(minTime.getHours() + 1);
+    //                 roundedMinutes = 0;
+    //             }
+    
+    //             minTime.setMinutes(roundedMinutes);
+    //             const minTimeString = `${minTime.getHours()}:${minTime
+    //                 .getMinutes()
+    //                 .toString()
+    //                 .padStart(2, '0')}`;
+    
+    //             if (date.getTime() < minTime.getTime()) {
+    //                 date.setHours(minTime.getHours());
+    //                 date.setMinutes(minTime.getMinutes());
+    //                 instance.setDate(date, false); // Update date without triggering onChange
+    //             }
+    //             instance.set('minTime', minTimeString);
+    //         } else {
+    //             instance.set('minTime', '00:00');
+    //         }
+    
+    //         // Round the selected date's minutes to the nearest 5
+    //         let selectedMinutes = roundMinutes(date.getMinutes());
+    
+    //         // If selected minutes are 60, increment the hour
+    //         if (selectedMinutes === 60) {
+    //             date.setHours(date.getHours() + 1);
+    //             selectedMinutes = 0;
+    //         }
+    
+    //         date.setMinutes(selectedMinutes);
+    
+    //         const formattedDate = formatDate(date);
+    //         handleInputChange('departure_date', formattedDate);
+    //         field.onChange(formattedDate); // Call field.onChange with the formatted date
+    //     }
+    // };
     const [minDateTo, setMinDateTo] = useState<any | null>(null);
 
     useEffect(() => {

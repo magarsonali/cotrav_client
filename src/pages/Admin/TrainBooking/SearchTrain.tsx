@@ -200,7 +200,7 @@ const SearchTrain: React.FC = () => {
                 formData.append('pnr_no', InputValues.prn_no);
                 formData.append('city', InputValues.city);
 
-                console.log(formData.toString());
+                // console.log(formData.toString());
                 const response = await fetch(`${API_BASE_URL}/search/searchTrainBookings`, {
                     method: 'POST',
                     headers: {
@@ -214,7 +214,7 @@ const SearchTrain: React.FC = () => {
                 }
 
                 const responseData = await response.json();
-                console.log(responseData);
+                // console.log(responseData);
                 if (response.ok && responseData.success == '1') {
                     const data = responseData.response.Bookings;
                     // console.log(data);

@@ -76,7 +76,7 @@ const UnbilledHotelDetail : React.FC = () => {
 
                     const responseData = await response.json();
                     const data = responseData.response.BookingDetail;
-                    console.log(data);
+                    // console.log(data);
                     const bookings = responseData.response.BookingDetail.People;
                     // console.log('Passenger Data:', bookings); // Add this line to debug
                     // const company = responseData.response.BookingDetail.InvoiceDetail;

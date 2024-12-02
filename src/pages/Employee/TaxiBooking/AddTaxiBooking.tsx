@@ -581,7 +581,7 @@ const AddTaxiBookings: React.FC = () => {
                 formData.append('send_sms', send_sms);
                 formData.append('send_email', send_email);
 
-                console.log(formData.toString());
+                // console.log(formData.toString());
                 const confirmation = await Swal.fire({
                     title: 'Confirm Booking',
                     html: '<span style="color: green;">Are you sure you want to add the taxi booking?</span>',
@@ -605,7 +605,7 @@ const AddTaxiBookings: React.FC = () => {
                     });
 
                     const data = await response.json();
-                    console.log(data);
+                    // console.log(data);
                     if (response.ok && data.success === '1') {
                         const message = data.response.Message;
                         // console.log(message);
@@ -1483,7 +1483,7 @@ const AddTaxiBookings: React.FC = () => {
                                                 >
                                                     <option value="">--Select--</option>
                                                     <option value="Inventory Movement With NOM Approval">Inventory Movement With NOM Approval</option>
-                                                    <option value=">Local Cab Usage For Outside Associate">Local Cab Usage For Outside Associate</option>
+                                                    <option value="Local Cab Usage For Outside Associate">Local Cab Usage For Outside Associate</option>
                                                     <option value="Exceptional Manpower Movement With NOM Approval">Exceptional Manpower Movement With NOM Approval</option>
                                                 </select>
                                                 {reqerrors.selectReason && <div className="error">{reqerrors.selectReason}</div>}
@@ -1847,7 +1847,7 @@ const AddTaxiBookings: React.FC = () => {
                                                 >
                                                     <option value="">--Select--</option>
                                                     <option value="Inventory Movement With NOM Approval">Inventory Movement With NOM Approval</option>
-                                                    <option value=">Local Cab Usage For Outside Associate">Local Cab Usage For Outside Associate</option>
+                                                    <option value="Local Cab Usage For Outside Associate">Local Cab Usage For Outside Associate</option>
                                                     <option value="Exceptional Manpower Movement With NOM Approval">Exceptional Manpower Movement With NOM Approval</option>
                                                 </select>
                                                 {reqerrors.selectReason2 && <div className="error">{reqerrors.selectReason2}</div>}
@@ -2168,7 +2168,7 @@ const AddTaxiBookings: React.FC = () => {
                                                 >
                                                     <option value="">--Select--</option>
                                                     <option value="Inventory Movement With NOM Approval">Inventory Movement With NOM Approval</option>
-                                                    <option value=">Local Cab Usage For Outside Associate">Local Cab Usage For Outside Associate</option>
+                                                    <option value="Local Cab Usage For Outside Associate">Local Cab Usage For Outside Associate</option>
                                                     <option value="Exceptional Manpower Movement With NOM Approval">Exceptional Manpower Movement With NOM Approval</option>
                                                 </select>
                                                 {reqerrors.selectReason3 && <div className="error">{reqerrors.selectReason3}</div>}

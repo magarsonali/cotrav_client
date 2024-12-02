@@ -25,6 +25,7 @@ interface PackageData {
     approver2_name: string;
     approver2_contact: number;
     approver1_contact: number;
+    trip_type:string;
 }
 
 const ActiveUnassignedFlightDetail: React.FC = () => {
@@ -37,7 +38,8 @@ const ActiveUnassignedFlightDetail: React.FC = () => {
     const access_token = localStorage.getItem('employee_access_token');
     const has_assessment_codes = localStorage.getItem('employee_has_assessment_codes') == '1';
     const has_auth_level = localStorage.getItem('employee_has_auth_level') == '1';
-
+    const [returnFlight, setReturnFlight] = useState<any[]>([]); // Define state for return flight
+    const [Flight, setFlight] = useState<any[]>([]); // Define state for return flight
     const [Ticket, setTicket] = useState<any[]>([]);
     useEffect(() => {
         const fetchData = async () => {
@@ -66,9 +68,10 @@ const ActiveUnassignedFlightDetail: React.FC = () => {
                     const data = responseData.response.BookingDetail;
                     const status = data.status;
 
-                    // console.log(status);
+                    const return_flight = data.ReturnFlights; // Assuming this comes from API response
+                    setReturnFlight(return_flight); // Save to st
                     const flights = data.Flights;
-
+                    setFlight(flights);
                     const bookings = responseData.response.BookingDetail.People;
 
                     setData(data);
@@ -621,29 +624,109 @@ const ActiveUnassignedFlightDetail: React.FC = () => {
                                             <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">ASSIGNED FLIGHT DETAILS</h5>
                                             <div className=" overflow-x-auto whitespace-nowrap table-bordered table-striped">
                                                 <table className=" w-full table-auto table-striped">
+                                                {Data && (
                                                     <tbody>
-                                                        <tr>
+                                                        {/* <tr>
                                                             <td className="mb-5 mr-5 table-cell">Assign Date | Time</td>
-                                                            <td className="mb-5 mr-5 table-cell">{formatDate(rowData.taxivaxi_assign_time)}</td>
-                                                        </tr>
+                                                            <td className="mb-5 mr-5 table-cell">{formatDate(Data.taxivaxi_assign_time)}</td>
+                                                        </tr> */}
                                                         <tr>
-                                                            <td className="mb-5 mr-5 table-cell">Flight Name</td>
-                                                            <td className="mb-5 mr-5 table-cell">{rowData.flight_name}</td>
+                                                            <td colSpan={2} className="mb-5 mt-5 nav-color2 w-5 h-8" style={{ textAlign: 'center' }}>
+                                                                Onward Jounery Details
+                                                            </td>
                                                         </tr>
-                                                        <tr>
-                                                            <td className="mb-5 mr-5 table-cell">Flight Number</td>
-                                                            <td className="mb-5 mr-5 table-cell">{rowData.flight_number}</td>
-                                                        </tr>
+                                                        {Flight && Flight.length > 0 ? (
+                                                            Flight.map((flight: any, index: number) => (
+                                                                <React.Fragment key={index}>
+                                                                    <tr>
+                                                                        <td className="mb-5 mr-5 table-cell">From City</td>
+                                                                        <td className="mb-5 mr-5 table-cell">{flight.from_city || 'NA'}</td>
+                                                                    </tr>
+                                                                    <tr>
+                                                                        <td className="mb-5 mr-5 table-cell">To City</td>
+                                                                        <td className="mb-5 mr-5 table-cell">{flight.to_city || 'NA'}</td>
+                                                                    </tr>
 
-                                                        <tr>
-                                                            <td className="mb-5 mr-5 table-cell">PRN Number</td>
-                                                            <td className="mb-5 mr-5 table-cell">{rowData.pnr_number}</td>
-                                                        </tr>
-                                                        <tr>
-                                                            <td className="mb-5 mr-5 table-cell">Boarding Time</td>
-                                                            <td className="mb-5 mr-5 table-cell">{rowData.departure_datetime_taxivaxi}</td>
-                                                        </tr>
+                                                                    <tr>
+                                                                        <td className="mb-5 mr-5 table-cell">Arrives Date | Time</td>
+                                                                        <td className="mb-5 mr-5 table-cell">{flight.arrival_datetime ? formatDate(flight.arrival_datetime) : 'N/A'}</td>
+                                                                    </tr>
+                                                                    <tr>
+                                                                        <td className="mb-5 mr-5 table-cell">Departure Date | Time</td>
+                                                                        <td className="mb-5 mr-5 table-cell">{flight.departure_datetime ? formatDate(flight.departure_datetime) : 'N/A'}</td>
+                                                                    </tr>
+                                                                    <tr>
+                                                                        <td className="mb-5 mr-5 table-cell">Flight Name</td>
+                                                                        <td className="mb-5 mr-5 table-cell">{flight.flight_name || 'NA'}</td>
+                                                                    </tr>
+                                                                    <tr>
+                                                                        <td className="mb-5 mr-5 table-cell">Flight Number</td>
+                                                                        <td className="mb-5 mr-5 table-cell">{flight.flight_no || 'NA'}</td>
+                                                                    </tr>
+                                                                    <tr>
+                                                                        <td className="mb-5 mr-5 table-cell">PNR Number</td>
+                                                                        <td className="mb-5 mr-5 table-cell">{flight.pnr_no || ''}</td>
+                                                                    </tr>
+                                                                </React.Fragment>
+                                                            ))
+                                                        ) : (
+                                                            <tr>
+                                                                <td colSpan={2} className="mb-5 mt-5 nav-color2 w-5 h-8" style={{ textAlign: 'center' }}>
+                                                                    No Journey Details Available
+                                                                </td>
+                                                            </tr>
+                                                        )}
+                                                        {Data.trip_type === 'Round Trip' && (
+                                                            <>
+                                                                <tr>
+                                                                    <td colSpan={2} className="mb-5 mt-5 nav-color2 w-5 h-8" style={{ textAlign: 'center' }}>
+                                                                        Return Journey Details
+                                                                    </td>
+                                                                </tr>
+                                                                {returnFlight && returnFlight.length > 0 ? (
+                                                                    returnFlight.map((flight: any, index: number) => (
+                                                                        <React.Fragment key={index}>
+                                                                            <tr>
+                                                                                <td className="mb-5 mr-5 table-cell">From City</td>
+                                                                                <td className="mb-5 mr-5 table-cell">{flight.from_city || 'NA'}</td>
+                                                                            </tr>
+                                                                            <tr>
+                                                                                <td className="mb-5 mr-5 table-cell">To City</td>
+                                                                                <td className="mb-5 mr-5 table-cell">{flight.to_city || 'NA'}</td>
+                                                                            </tr>
+                                                                            <tr>
+                                                                                <td className="mb-5 mr-5 table-cell">Arrives Date | Time</td>
+                                                                                <td className="mb-5 mr-5 table-cell">{flight.arrival_datetime ? formatDate(flight.arrival_datetime) : 'N/A'}</td>
+                                                                            </tr>
+                                                                            <tr>
+                                                                                <td className="mb-5 mr-5 table-cell">Departure Date | Time</td>
+                                                                                <td className="mb-5 mr-5 table-cell">{flight.departure_datetime ? formatDate(flight.departure_datetime) : 'N/A'}</td>
+                                                                            </tr>
+                                                                            <tr>
+                                                                                <td className="mb-5 mr-5 table-cell">Flight Name</td>
+                                                                                <td className="mb-5 mr-5 table-cell">{flight.flight_name || 'NA'}</td>
+                                                                            </tr>
+                                                                            <tr>
+                                                                                <td className="mb-5 mr-5 table-cell">Flight Number</td>
+                                                                                <td className="mb-5 mr-5 table-cell">{flight.flight_no || 'NA'}</td>
+                                                                            </tr>
+                                                                            <tr>
+                                                                                <td className="mb-5 mr-5 table-cell">PNR Number</td>
+                                                                                <td className="mb-5 mr-5 table-cell">{flight.pnr_no || ''}</td>
+                                                                            </tr>
+                                                                        </React.Fragment>
+                                                                    ))
+                                                                ) : (
+                                                                    <tr>
+                                                                        <td colSpan={2} className="mb-5 mt-5 nav-color2 w-5 h-8" style={{ textAlign: 'center' }}>
+                                                                            No Return Journey Details Available
+                                                                        </td>
+                                                                    </tr>
+                                                                )}
+                                                            </>
+                                                        )}
                                                     </tbody>
+                                                )}
                                                 </table>
                                             </div>
                                         </div>
@@ -864,32 +947,109 @@ const ActiveUnassignedFlightDetail: React.FC = () => {
                                             <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">ASSIGNED FLIGHT DETAILS</h5>
                                             <div className=" overflow-x-auto whitespace-nowrap table-bordered table-striped">
                                                 <table className=" w-full table-auto table-striped">
+                                                {Data && (
                                                     <tbody>
-                                                        <tr>
+                                                        {/* <tr>
                                                             <td className="mb-5 mr-5 table-cell">Assign Date | Time</td>
-                                                            <td className="mb-5 mr-5 table-cell">{formatDate(rowData.taxivaxi_assign_time)}</td>
-                                                        </tr>
+                                                            <td className="mb-5 mr-5 table-cell">{formatDate(Data.taxivaxi_assign_time)}</td>
+                                                        </tr> */}
                                                         <tr>
-                                                            <td className="mb-5 mr-5 table-cell">Flight Name</td>
-                                                            <td className="mb-5 mr-5 table-cell">{rowData.flight_name}</td>
+                                                            <td colSpan={2} className="mb-5 mt-5 nav-color2 w-5 h-8" style={{ textAlign: 'center' }}>
+                                                                Onward Jounery Details
+                                                            </td>
                                                         </tr>
-                                                        <tr>
-                                                            <td className="mb-5 mr-5 table-cell">Flight Number</td>
-                                                            <td className="mb-5 mr-5 table-cell">{rowData.flight_number}</td>
-                                                        </tr>
-                                                        <tr>
-                                                            <td className="mb-5 mr-5 table-cell">Ticket Number</td>
-                                                            <td className="mb-5 mr-5 table-cell">{rowData.ticket_number}</td>
-                                                        </tr>
-                                                        <tr>
-                                                            <td className="mb-5 mr-5 table-cell">PRN Number</td>
-                                                            <td className="mb-5 mr-5 table-cell">{rowData.pnr_number}</td>
-                                                        </tr>
-                                                        <tr>
-                                                            <td className="mb-5 mr-5 table-cell">Boarding Time</td>
-                                                            <td className="mb-5 mr-5 table-cell">{rowData.departure_datetime_taxivaxi}</td>
-                                                        </tr>
+                                                        {Flight && Flight.length > 0 ? (
+                                                            Flight.map((flight: any, index: number) => (
+                                                                <React.Fragment key={index}>
+                                                                    <tr>
+                                                                        <td className="mb-5 mr-5 table-cell">From City</td>
+                                                                        <td className="mb-5 mr-5 table-cell">{flight.from_city || 'NA'}</td>
+                                                                    </tr>
+                                                                    <tr>
+                                                                        <td className="mb-5 mr-5 table-cell">To City</td>
+                                                                        <td className="mb-5 mr-5 table-cell">{flight.to_city || 'NA'}</td>
+                                                                    </tr>
+
+                                                                    <tr>
+                                                                        <td className="mb-5 mr-5 table-cell">Arrives Date | Time</td>
+                                                                        <td className="mb-5 mr-5 table-cell">{flight.arrival_datetime ? formatDate(flight.arrival_datetime) : 'N/A'}</td>
+                                                                    </tr>
+                                                                    <tr>
+                                                                        <td className="mb-5 mr-5 table-cell">Departure Date | Time</td>
+                                                                        <td className="mb-5 mr-5 table-cell">{flight.departure_datetime ? formatDate(flight.departure_datetime) : 'N/A'}</td>
+                                                                    </tr>
+                                                                    <tr>
+                                                                        <td className="mb-5 mr-5 table-cell">Flight Name</td>
+                                                                        <td className="mb-5 mr-5 table-cell">{flight.flight_name || 'NA'}</td>
+                                                                    </tr>
+                                                                    <tr>
+                                                                        <td className="mb-5 mr-5 table-cell">Flight Number</td>
+                                                                        <td className="mb-5 mr-5 table-cell">{flight.flight_no || 'NA'}</td>
+                                                                    </tr>
+                                                                    <tr>
+                                                                        <td className="mb-5 mr-5 table-cell">PNR Number</td>
+                                                                        <td className="mb-5 mr-5 table-cell">{flight.pnr_no || ''}</td>
+                                                                    </tr>
+                                                                </React.Fragment>
+                                                            ))
+                                                        ) : (
+                                                            <tr>
+                                                                <td colSpan={2} className="mb-5 mt-5 nav-color2 w-5 h-8" style={{ textAlign: 'center' }}>
+                                                                    No Journey Details Available
+                                                                </td>
+                                                            </tr>
+                                                        )}
+                                                        {Data.trip_type === 'Round Trip' && (
+                                                            <>
+                                                                <tr>
+                                                                    <td colSpan={2} className="mb-5 mt-5 nav-color2 w-5 h-8" style={{ textAlign: 'center' }}>
+                                                                        Return Journey Details
+                                                                    </td>
+                                                                </tr>
+                                                                {returnFlight && returnFlight.length > 0 ? (
+                                                                    returnFlight.map((flight: any, index: number) => (
+                                                                        <React.Fragment key={index}>
+                                                                            <tr>
+                                                                                <td className="mb-5 mr-5 table-cell">From City</td>
+                                                                                <td className="mb-5 mr-5 table-cell">{flight.from_city || 'NA'}</td>
+                                                                            </tr>
+                                                                            <tr>
+                                                                                <td className="mb-5 mr-5 table-cell">To City</td>
+                                                                                <td className="mb-5 mr-5 table-cell">{flight.to_city || 'NA'}</td>
+                                                                            </tr>
+                                                                            <tr>
+                                                                                <td className="mb-5 mr-5 table-cell">Arrives Date | Time</td>
+                                                                                <td className="mb-5 mr-5 table-cell">{flight.arrival_datetime ? formatDate(flight.arrival_datetime) : 'N/A'}</td>
+                                                                            </tr>
+                                                                            <tr>
+                                                                                <td className="mb-5 mr-5 table-cell">Departure Date | Time</td>
+                                                                                <td className="mb-5 mr-5 table-cell">{flight.departure_datetime ? formatDate(flight.departure_datetime) : 'N/A'}</td>
+                                                                            </tr>
+                                                                            <tr>
+                                                                                <td className="mb-5 mr-5 table-cell">Flight Name</td>
+                                                                                <td className="mb-5 mr-5 table-cell">{flight.flight_name || 'NA'}</td>
+                                                                            </tr>
+                                                                            <tr>
+                                                                                <td className="mb-5 mr-5 table-cell">Flight Number</td>
+                                                                                <td className="mb-5 mr-5 table-cell">{flight.flight_no || 'NA'}</td>
+                                                                            </tr>
+                                                                            <tr>
+                                                                                <td className="mb-5 mr-5 table-cell">PNR Number</td>
+                                                                                <td className="mb-5 mr-5 table-cell">{flight.pnr_no || ''}</td>
+                                                                            </tr>
+                                                                        </React.Fragment>
+                                                                    ))
+                                                                ) : (
+                                                                    <tr>
+                                                                        <td colSpan={2} className="mb-5 mt-5 nav-color2 w-5 h-8" style={{ textAlign: 'center' }}>
+                                                                            No Return Journey Details Available
+                                                                        </td>
+                                                                    </tr>
+                                                                )}
+                                                            </>
+                                                        )}
                                                     </tbody>
+                                                )}
                                                 </table>
                                             </div>
                                         </div>

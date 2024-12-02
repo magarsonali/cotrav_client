@@ -218,7 +218,7 @@ const AddTrainBookings : React.FC = () => {
             // Set the minDate to the same day as pickup_time_from
             // minDate.setHours(0, 0, 0, 0);
             setMinDateTo(minDate);
-            console.log(minDate)
+            // console.log(minDate)
         } else {
             setMinDateTo(null); // No min date if pickup_time_from is not set
         }
@@ -483,7 +483,7 @@ const [buttonDisabled, setButtonDisabled] = useState(false);
                         if (response.ok && data.success === "1") {
                            
                             const message = data.response.Message;
-                            console.log(message);
+                            // console.log(message);
                            
                             navigate('/Employee/Train', { state: { message } });
                         } else {
@@ -903,7 +903,7 @@ const selectStyles = {
                                 <option value='Executive Class (EC)'>Executive Class (EC)</option>
                                 <option value='First Class (FC)'>First Class (FC)</option>
                                 <option value='Third AC (3A)'>Third AC (3A)</option>
-                                <option value='Third AC Economy(3E)'>Third AC Economy(3E)</option>
+                                <option value='Third AC Economy (3E)'>Third AC Economy(3E)</option>
                                 <option value='Second AC (2A)'>Second AC (2A)</option>
                                 <option value='Sleeper (SL)'>Sleeper (SL)</option>
                                 <option value='Chair Car (CC)'>Chair Car (CC)</option>
@@ -931,7 +931,7 @@ const selectStyles = {
                                 <option value='Executive Class (EC)'>Executive Class (EC)</option>
                                 <option value='First Class (FC)'>First Class (FC)</option>
                                 <option value='Third AC (3A)'>Third AC (3A)</option>
-                                <option value='Third AC Economy(3E)'>Third AC Economy(3E)</option>
+                                <option value='Third AC Economy (3E)'>Third AC Economy(3E)</option>
                                 <option value='Second AC (2A)'>Second AC (2A)</option>
                                 <option value='Sleeper (SL)'>Sleeper (SL)</option>
                                 <option value='Chair Car (CC)'>Chair Car (CC)</option>
@@ -960,7 +960,7 @@ const selectStyles = {
                                 <option value='Executive Class (EC)'>Executive Class (EC)</option>
                                 <option value='First Class (FC)'>First Class (FC)</option>
                                 <option value='Third AC (3A)'>Third AC (3A)</option>
-                                <option value='Third AC Economy(3E)'>Third AC Economy(3E)</option>
+                                <option value='Third AC Economy (3E)'>Third AC Economy(3E)</option>
                                 <option value='Second AC (2A)'>Second AC (2A)</option>
                                 <option value='Sleeper (SL)'>Sleeper (SL)</option>
                                 <option value='Chair Car (CC)'>Chair Car (CC)</option>

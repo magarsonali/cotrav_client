@@ -107,7 +107,7 @@ const Detail: React.FC = () => {
                     },
                     body: formData.toString(),
                 });
-                console.log(formData.toString());
+                // console.log(formData.toString());
 
                 if (!response.ok) {
                     throw new Error('Network response was not ok');
@@ -498,7 +498,7 @@ const Detail: React.FC = () => {
             // setLoading(false);
             return;
         }
-        console.log(Ticket)
+        // console.log(Ticket)
         // Check if the file is available
         const checkFile = async () => {
             try {

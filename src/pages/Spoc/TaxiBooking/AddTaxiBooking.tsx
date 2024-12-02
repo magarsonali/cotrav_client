@@ -829,7 +829,7 @@ const AddTaxiBookings: React.FC = () => {
                     //     console.log(key + " : " + val);
                     // })
                     // console.log(formData.toString());
-                    console.log(formData.toString());
+                    // console.log(formData.toString());
                     const confirmation = await Swal.fire({
                         title: 'Confirm Booking',
                         html: '<span style="color: green;">Are you sure you want to add the taxi booking?</span>',
@@ -1807,80 +1807,103 @@ const AddTaxiBookings: React.FC = () => {
         return new Date().toISOString(); // Assuming you want the current date and time in ISO format
     };
 
+    // const onDateChange = (dates: any, dateStr: any, instance: any, field: any) => {
+    //     if (dates.length) {
+    //         const date = dates[0];
+    //         const now = new Date();
+    //         const isToday = date.getDate() === now.getDate() && date.getMonth() === now.getMonth() && date.getFullYear() === now.getFullYear();
+
+    //         // Round minutes to the nearest 5
+    //         const roundMinutes = (minutes: number) => Math.ceil(minutes / 5) * 5;
+
+    //         if (isToday) {
+    //             const minTime = new Date(now.getTime() + 6 * 60 * 60 * 1000); // 6 hours from now
+    //             let roundedMinutes = roundMinutes(minTime.getMinutes());
+
+    //             if (roundedMinutes === 60) {
+    //                 minTime.setHours(minTime.getHours() + 1);
+    //                 roundedMinutes = 0;
+    //             }
+
+    //             minTime.setMinutes(roundedMinutes);
+    //             const minTimeString = `${minTime.getHours()}:${minTime.getMinutes().toString().padStart(2, '0')}`;
+
+    //             if (date.getTime() < minTime.getTime()) {
+    //                 date.setHours(minTime.getHours());
+    //                 date.setMinutes(minTime.getMinutes());
+    //                 instance.setDate(date, false);
+    //             }
+
+    //             instance.set('minTime', minTimeString);
+    //         } else {
+    //             instance.set('minTime', '00:00');
+    //         }
+
+    //         let selectedMinutes = roundMinutes(date.getMinutes());
+
+    //         if (selectedMinutes === 60) {
+    //             date.setHours(date.getHours() + 1);
+    //             selectedMinutes = 0;
+    //         }
+
+    //         date.setMinutes(selectedMinutes);
+
+    //         const formattedDate = formatDate(date);
+    //         handleInputChange('pickupDateTime', formattedDate);
+    //         field.onChange(formattedDate);
+
+    //         // Clear the pickupDateTime error when a valid date is selected
+    //         setReqErrors((prevErrors) => ({ ...prevErrors, pickupDateTime: '' }));
+    //     }
+    // };
     const onDateChange = (dates: any, dateStr: any, instance: any, field: any) => {
         if (dates.length) {
             const date = dates[0];
             const now = new Date();
-            const isToday = date.getDate() === now.getDate() && date.getMonth() === now.getMonth() && date.getFullYear() === now.getFullYear();
-
-            // Round minutes to the nearest 5
-            const roundMinutes = (minutes: number) => Math.ceil(minutes / 5) * 5;
-
-            if (isToday) {
-                const minTime = new Date(now.getTime() + 6 * 60 * 60 * 1000); // 6 hours from now
-                let roundedMinutes = roundMinutes(minTime.getMinutes());
-
-                if (roundedMinutes === 60) {
-                    minTime.setHours(minTime.getHours() + 1);
-                    roundedMinutes = 0;
+    
+            // Calculate the time 6 hours from now
+            const sixHoursLater = new Date(now.getTime() + 6 * 60 * 60 * 1000);
+    
+            // Check if 6 hours from now crosses midnight
+            const crossesMidnight = sixHoursLater.getDate() !== now.getDate();
+    
+            // If it crosses midnight, disable the current date
+            if (crossesMidnight) {
+                const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+                if (date.getTime() === today.getTime()) {
+                    // If the selected date is today, prevent it
+                    instance.clear(); // Clear the date selection
+                    alert("You cannot select today's date as the time exceeds midnight.");
+                    return;
                 }
-
-                minTime.setMinutes(roundedMinutes);
-                const minTimeString = `${minTime.getHours()}:${minTime.getMinutes().toString().padStart(2, '0')}`;
-
-                if (date.getTime() < minTime.getTime()) {
-                    date.setHours(minTime.getHours());
-                    date.setMinutes(minTime.getMinutes());
-                    instance.setDate(date, false);
-                }
-
-                instance.set('minTime', minTimeString);
-            } else {
-                instance.set('minTime', '00:00');
             }
-
-            let selectedMinutes = roundMinutes(date.getMinutes());
-
-            if (selectedMinutes === 60) {
-                date.setHours(date.getHours() + 1);
-                selectedMinutes = 0;
-            }
-
-            date.setMinutes(selectedMinutes);
-
-            const formattedDate = formatDate(date);
-            handleInputChange('pickupDateTime', formattedDate);
-            field.onChange(formattedDate);
-
-            // Clear the pickupDateTime error when a valid date is selected
-            setReqErrors((prevErrors) => ({ ...prevErrors, pickupDateTime: '' }));
-        }
-    };
-
-    const onDateChange2 = (dates: any, dateStr: any, instance: any, field: any) => {
-        if (dates.length) {
-            const date = dates[0];
-            const now = new Date();
-            const isToday = date.getDate() === now.getDate() && date.getMonth() === now.getMonth() && date.getFullYear() === now.getFullYear();
-
+    
+            const isToday =
+                date.getDate() === now.getDate() &&
+                date.getMonth() === now.getMonth() &&
+                date.getFullYear() === now.getFullYear();
+    
             // Round minutes to the nearest 5
             const roundMinutes = (minutes: number) => {
                 return Math.ceil(minutes / 5) * 5;
             };
-
+    
             if (isToday) {
                 const minTime = new Date(now.getTime() + 6 * 60 * 60 * 1000); // 6 hours from now
                 let roundedMinutes = roundMinutes(minTime.getMinutes());
-
+    
                 // If rounded minutes are 60, increment the hour
                 if (roundedMinutes === 60) {
                     minTime.setHours(minTime.getHours() + 1);
                     roundedMinutes = 0;
                 }
-
+    
                 minTime.setMinutes(roundedMinutes);
-                const minTimeString = `${minTime.getHours()}:${minTime.getMinutes().toString().padStart(2, '0')}`;
-
+                const minTimeString = `${minTime.getHours()}:${minTime
+                    .getMinutes()
+                    .toString()
+                    .padStart(2, '0')}`;
+    
                 if (date.getTime() < minTime.getTime()) {
                     date.setHours(minTime.getHours());
                     date.setMinutes(minTime.getMinutes());
@@ -1890,48 +1913,145 @@ const AddTaxiBookings: React.FC = () => {
             } else {
                 instance.set('minTime', '00:00');
             }
-
+    
             // Round the selected date's minutes to the nearest 5
             let selectedMinutes = roundMinutes(date.getMinutes());
-
+    
             // If selected minutes are 60, increment the hour
             if (selectedMinutes === 60) {
                 date.setHours(date.getHours() + 1);
                 selectedMinutes = 0;
             }
-
+    
             date.setMinutes(selectedMinutes);
-
+    
+            const formattedDate = formatDate(date);
+            handleInputChange('pickupDateTime', formattedDate);
+            field.onChange(formattedDate); // Call field.onChange with the formatted date
+        }
+    };
+    const onDateChange2 = (dates: any, dateStr: any, instance: any, field: any) => {
+        if (dates.length) {
+            const date = dates[0];
+            const now = new Date();
+    
+            // Calculate the time 6 hours from now
+            const sixHoursLater = new Date(now.getTime() + 6 * 60 * 60 * 1000);
+    
+            // Check if 6 hours from now crosses midnight
+            const crossesMidnight = sixHoursLater.getDate() !== now.getDate();
+    
+            // If it crosses midnight, disable the current date
+            if (crossesMidnight) {
+                const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+                if (date.getTime() === today.getTime()) {
+                    // If the selected date is today, prevent it
+                    instance.clear(); // Clear the date selection
+                    alert("You cannot select today's date as the time exceeds midnight.");
+                    return;
+                }
+            }
+    
+            const isToday =
+                date.getDate() === now.getDate() &&
+                date.getMonth() === now.getMonth() &&
+                date.getFullYear() === now.getFullYear();
+    
+            // Round minutes to the nearest 5
+            const roundMinutes = (minutes: number) => {
+                return Math.ceil(minutes / 5) * 5;
+            };
+    
+            if (isToday) {
+                const minTime = new Date(now.getTime() + 6 * 60 * 60 * 1000); // 6 hours from now
+                let roundedMinutes = roundMinutes(minTime.getMinutes());
+    
+                // If rounded minutes are 60, increment the hour
+                if (roundedMinutes === 60) {
+                    minTime.setHours(minTime.getHours() + 1);
+                    roundedMinutes = 0;
+                }
+    
+                minTime.setMinutes(roundedMinutes);
+                const minTimeString = `${minTime.getHours()}:${minTime
+                    .getMinutes()
+                    .toString()
+                    .padStart(2, '0')}`;
+    
+                if (date.getTime() < minTime.getTime()) {
+                    date.setHours(minTime.getHours());
+                    date.setMinutes(minTime.getMinutes());
+                    instance.setDate(date, false); // Update date without triggering onChange
+                }
+                instance.set('minTime', minTimeString);
+            } else {
+                instance.set('minTime', '00:00');
+            }
+    
+            // Round the selected date's minutes to the nearest 5
+            let selectedMinutes = roundMinutes(date.getMinutes());
+    
+            // If selected minutes are 60, increment the hour
+            if (selectedMinutes === 60) {
+                date.setHours(date.getHours() + 1);
+                selectedMinutes = 0;
+            }
+    
+            date.setMinutes(selectedMinutes);
+    
             const formattedDate = formatDate(date);
             handleInputChange('pickupDateTime2', formattedDate);
             field.onChange(formattedDate); // Call field.onChange with the formatted date
         }
     };
-
     const onDateChange3 = (dates: any, dateStr: any, instance: any, field: any) => {
         if (dates.length) {
             const date = dates[0];
             const now = new Date();
-            const isToday = date.getDate() === now.getDate() && date.getMonth() === now.getMonth() && date.getFullYear() === now.getFullYear();
-
+    
+            // Calculate the time 6 hours from now
+            const sixHoursLater = new Date(now.getTime() + 6 * 60 * 60 * 1000);
+    
+            // Check if 6 hours from now crosses midnight
+            const crossesMidnight = sixHoursLater.getDate() !== now.getDate();
+    
+            // If it crosses midnight, disable the current date
+            if (crossesMidnight) {
+                const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+                if (date.getTime() === today.getTime()) {
+                    // If the selected date is today, prevent it
+                    instance.clear(); // Clear the date selection
+                    alert("You cannot select today's date as the time exceeds midnight.");
+                    return;
+                }
+            }
+    
+            const isToday =
+                date.getDate() === now.getDate() &&
+                date.getMonth() === now.getMonth() &&
+                date.getFullYear() === now.getFullYear();
+    
             // Round minutes to the nearest 5
             const roundMinutes = (minutes: number) => {
                 return Math.ceil(minutes / 5) * 5;
             };
-
+    
             if (isToday) {
                 const minTime = new Date(now.getTime() + 6 * 60 * 60 * 1000); // 6 hours from now
                 let roundedMinutes = roundMinutes(minTime.getMinutes());
-
+    
                 // If rounded minutes are 60, increment the hour
                 if (roundedMinutes === 60) {
                     minTime.setHours(minTime.getHours() + 1);
                     roundedMinutes = 0;
                 }
-
+    
                 minTime.setMinutes(roundedMinutes);
-                const minTimeString = `${minTime.getHours()}:${minTime.getMinutes().toString().padStart(2, '0')}`;
-
+                const minTimeString = `${minTime.getHours()}:${minTime
+                    .getMinutes()
+                    .toString()
+                    .padStart(2, '0')}`;
+    
                 if (date.getTime() < minTime.getTime()) {
                     date.setHours(minTime.getHours());
                     date.setMinutes(minTime.getMinutes());
@@ -1941,23 +2061,125 @@ const AddTaxiBookings: React.FC = () => {
             } else {
                 instance.set('minTime', '00:00');
             }
-
+    
             // Round the selected date's minutes to the nearest 5
             let selectedMinutes = roundMinutes(date.getMinutes());
-
+    
             // If selected minutes are 60, increment the hour
             if (selectedMinutes === 60) {
                 date.setHours(date.getHours() + 1);
                 selectedMinutes = 0;
             }
-
+    
             date.setMinutes(selectedMinutes);
-
+    
             const formattedDate = formatDate(date);
             handleInputChange('pickupDateTime3', formattedDate);
             field.onChange(formattedDate); // Call field.onChange with the formatted date
         }
     };
+
+    // const onDateChange2 = (dates: any, dateStr: any, instance: any, field: any) => {
+    //     if (dates.length) {
+    //         const date = dates[0];
+    //         const now = new Date();
+    //         const isToday = date.getDate() === now.getDate() && date.getMonth() === now.getMonth() && date.getFullYear() === now.getFullYear();
+
+    //         // Round minutes to the nearest 5
+    //         const roundMinutes = (minutes: number) => {
+    //             return Math.ceil(minutes / 5) * 5;
+    //         };
+
+    //         if (isToday) {
+    //             const minTime = new Date(now.getTime() + 6 * 60 * 60 * 1000); // 6 hours from now
+    //             let roundedMinutes = roundMinutes(minTime.getMinutes());
+
+    //             // If rounded minutes are 60, increment the hour
+    //             if (roundedMinutes === 60) {
+    //                 minTime.setHours(minTime.getHours() + 1);
+    //                 roundedMinutes = 0;
+    //             }
+
+    //             minTime.setMinutes(roundedMinutes);
+    //             const minTimeString = `${minTime.getHours()}:${minTime.getMinutes().toString().padStart(2, '0')}`;
+
+    //             if (date.getTime() < minTime.getTime()) {
+    //                 date.setHours(minTime.getHours());
+    //                 date.setMinutes(minTime.getMinutes());
+    //                 instance.setDate(date, false); // Update date without triggering onChange
+    //             }
+    //             instance.set('minTime', minTimeString);
+    //         } else {
+    //             instance.set('minTime', '00:00');
+    //         }
+
+    //         // Round the selected date's minutes to the nearest 5
+    //         let selectedMinutes = roundMinutes(date.getMinutes());
+
+    //         // If selected minutes are 60, increment the hour
+    //         if (selectedMinutes === 60) {
+    //             date.setHours(date.getHours() + 1);
+    //             selectedMinutes = 0;
+    //         }
+
+    //         date.setMinutes(selectedMinutes);
+
+    //         const formattedDate = formatDate(date);
+    //         handleInputChange('pickupDateTime2', formattedDate);
+    //         field.onChange(formattedDate); // Call field.onChange with the formatted date
+    //     }
+    // };
+
+    // const onDateChange3 = (dates: any, dateStr: any, instance: any, field: any) => {
+    //     if (dates.length) {
+    //         const date = dates[0];
+    //         const now = new Date();
+    //         const isToday = date.getDate() === now.getDate() && date.getMonth() === now.getMonth() && date.getFullYear() === now.getFullYear();
+
+    //         // Round minutes to the nearest 5
+    //         const roundMinutes = (minutes: number) => {
+    //             return Math.ceil(minutes / 5) * 5;
+    //         };
+
+    //         if (isToday) {
+    //             const minTime = new Date(now.getTime() + 6 * 60 * 60 * 1000); // 6 hours from now
+    //             let roundedMinutes = roundMinutes(minTime.getMinutes());
+
+    //             // If rounded minutes are 60, increment the hour
+    //             if (roundedMinutes === 60) {
+    //                 minTime.setHours(minTime.getHours() + 1);
+    //                 roundedMinutes = 0;
+    //             }
+
+    //             minTime.setMinutes(roundedMinutes);
+    //             const minTimeString = `${minTime.getHours()}:${minTime.getMinutes().toString().padStart(2, '0')}`;
+
+    //             if (date.getTime() < minTime.getTime()) {
+    //                 date.setHours(minTime.getHours());
+    //                 date.setMinutes(minTime.getMinutes());
+    //                 instance.setDate(date, false); // Update date without triggering onChange
+    //             }
+    //             instance.set('minTime', minTimeString);
+    //         } else {
+    //             instance.set('minTime', '00:00');
+    //         }
+
+    //         // Round the selected date's minutes to the nearest 5
+    //         let selectedMinutes = roundMinutes(date.getMinutes());
+
+    //         // If selected minutes are 60, increment the hour
+    //         if (selectedMinutes === 60) {
+    //             date.setHours(date.getHours() + 1);
+    //             selectedMinutes = 0;
+    //         }
+
+    //         date.setMinutes(selectedMinutes);
+
+    //         const formattedDate = formatDate(date);
+    //         handleInputChange('pickupDateTime3', formattedDate);
+    //         field.onChange(formattedDate); // Call field.onChange with the formatted date
+    //     }
+    // };
 
     const formatDate = (date: Date) => {
         const year = date.getFullYear();
@@ -2069,7 +2291,7 @@ const AddTaxiBookings: React.FC = () => {
                                                     >
                                                         <option value="">--Select--</option>
                                                         <option value="Inventory Movement With NOM Approval">Inventory Movement With NOM Approval</option>
-                                                        <option value=">Local Cab Usage For Outside Associate">Local Cab Usage For Outside Associate</option>
+                                                        <option value="Local Cab Usage for Outside Associate">Local Cab Usage for Outside Associate</option>
                                                         <option value="Exceptional Manpower Movement With NOM Approval">Exceptional Manpower Movement With NOM Approval</option>
                                                     </select>
                                                     {reqerrors.selectReason && <div className="error sm:pl-[calc(-1%+0.5rem)] pl-0 ">{String(reqerrors.selectReason)}</div>}
@@ -2594,7 +2816,7 @@ const AddTaxiBookings: React.FC = () => {
                                                     >
                                                         <option value="">--Select--</option>
                                                         <option value="Inventory Movement With NOM Approval">Inventory Movement With NOM Approval</option>
-                                                        <option value=">Local Cab Usage For Outside Associate">Local Cab Usage For Outside Associate</option>
+                                                        <option value="Local Cab Usage for Outside Associate">Local Cab Usage for Outside Associate</option>
                                                         <option value="Exceptional Manpower Movement With NOM Approval">Exceptional Manpower Movement With NOM Approval</option>
                                                     </select>
                                                     {reqerrors.selectReason2 && <div className="error sm:pl-[calc(-1%+0.5rem)] pl-0 ">{String(reqerrors.selectReason2)}</div>}
@@ -3068,7 +3290,7 @@ const AddTaxiBookings: React.FC = () => {
                                                     >
                                                         <option value="">--Select--</option>
                                                         <option value="Inventory Movement With NOM Approval">Inventory Movement With NOM Approval</option>
-                                                        <option value=">Local Cab Usage For Outside Associate">Local Cab Usage For Outside Associate</option>
+                                                        <option value="Local Cab Usage for Outside Associate">Local Cab Usage for Outside Associate</option>
                                                         <option value="Exceptional Manpower Movement With NOM Approval">Exceptional Manpower Movement With NOM Approval</option>
                                                     </select>
                                                     {reqerrors.selectReason3 && <div className="error sm:pl-[calc(-1%+0.5rem)] pl-0 ">{String(reqerrors.selectReason3)}</div>}

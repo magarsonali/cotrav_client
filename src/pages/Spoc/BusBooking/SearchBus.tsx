@@ -152,7 +152,7 @@ const SearhBus: React.FC = () => {
                 formData.append('pnr_no', InputValues.prn_no);
                 formData.append('city', InputValues.city);
 
-                console.log(formData.toString());
+                // console.log(formData.toString());
                 const response = await fetch(`${API_BASE_URL}/search/searchSpocBusBookings`, {
                     method: 'POST',
                     headers: {

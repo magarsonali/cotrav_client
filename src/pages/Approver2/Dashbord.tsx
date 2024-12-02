@@ -193,7 +193,7 @@ const dashboard : React.FC = () => {
                 const Booking = data.response.TotalBookings;
                 //console.log(Booking);
 
-                // Filter out the desired keys
+                
                 const filteredBooking = {
                     busbooking: Booking.taxi_bookings_count,
                     flightbooking: Booking.bus_bookings_count,
@@ -228,6 +228,15 @@ const dashboard : React.FC = () => {
                         },
                         legend: {
                             position: 'bottom', // Hide the legend
+                        },
+                        dataLabels: {
+                            enabled: true,
+                            formatter: function (val:any, opts:any) {
+                                return opts.w.config.series[opts.seriesIndex]; // Show raw values
+                            },
+                            style: {
+                                fontSize: '10px',
+                            },
                         },
                     },
                     series: values,

@@ -137,7 +137,7 @@ const SerchTaxi: React.FC = () => {
                 // formData.append('spoc_name', InputValues.spoc_name);
                 formData.append('pickup_location', InputValues.pickup_location);
 
-                console.log(formData.toString());
+                // console.log(formData.toString());
                 const response = await fetch(`${API_BASE_URL}/search/searchSpocTaxiBookings`, {
                     method: 'POST',
                     headers: {
@@ -193,7 +193,7 @@ const SerchTaxi: React.FC = () => {
                 formData.append('spoc_name', InputValues.spoc_name2);
                 formData.append('pickup_location', InputValues.pickup_location2);
 
-                console.log(formData.toString());
+                // console.log(formData.toString());
                 const response = await fetch(`${API_BASE_URL}/search/searchSpocTaxiBookings`, {
                     method: 'POST',
                     headers: {

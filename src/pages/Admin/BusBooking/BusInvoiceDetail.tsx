@@ -92,7 +92,7 @@ const UnbilledBusDetail : React.FC = () => {
                     const bookings = responseData.response.BookingDetail.People;
                     const Company = responseData.response.BookingDetail.InvoiceDetail;
                     const status = Company.status;
-                    console.log(status);
+                    // console.log(status);
                     const id = Company.invoice_id;
                     setStatus(status);
                     setInvoice(id);
@@ -183,7 +183,7 @@ const UnbilledBusDetail : React.FC = () => {
                 formData.append('invoice_id', invoice);
                 formData.append('comment', InputValues.Comment);
 
-                console.log('Form Data:', formData.toString());
+                // console.log('Form Data:', formData.toString());
                 const confirmation = await Swal.fire({
                     title: 'Confirm Booking',
                     text: 'Are You Sure You Want To Reject This Bus Booking',
