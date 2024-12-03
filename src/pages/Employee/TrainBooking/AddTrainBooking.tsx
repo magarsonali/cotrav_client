@@ -89,28 +89,15 @@ const AddTrainBookings : React.FC = () => {
     const [FromCity, setFromCity] = useState<string>('');
     const [ToCity, setToCity] = useState<string>('');
     const currentRole = localStorage.getItem('currentRole');
+    const has_assessment_codes = localStorage.getItem('employee_has_assessment_codes')=='1';
     // const [hasSingleEmployee, setHasSingleEmployee] = useState<number | null>(null);
     const [is_train,setIsTrain]=useState<boolean | null >(null);
     const [is_train_0,setIsTrain_0]=useState<boolean | null >(null);
-    const[has_assessment_codes, setHasAsessementCodes]=useState<boolean | null >(null);
+   
     const[has_auth_level, setHasAuthLevel]=useState<boolean | null >(null);
     const[has_auth_level2, setHasAuthLevel_2]=useState<boolean | null >(null);
     
-    useEffect(() => {
-        if (currentRole) {
-            const is_train_0= localStorage.getItem(`${currentRole}_is_train`) == '0';
-            const is_train = localStorage.getItem(`${currentRole}_is_train`) == '1';
-            const has_auth_level = localStorage.getItem(`${currentRole}_has_auth_level`) === '1';
-            const has_auth_level_2 = localStorage.getItem(`${currentRole}_has_auth_level`) === '0';
-            const has_assessment_codes = localStorage.getItem(`${currentRole}_has_assessment_codes`) ==='1';
-           
-            setHasAuthLevel(has_auth_level);
-            setHasAuthLevel_2(has_auth_level_2);
-            setIsTrain(is_train);
-            setIsTrain_0(is_train_0);
-            setHasAsessementCodes(has_assessment_codes);
-        }
-    }, [currentRole]); 
+    
     const [reqerrors, setReqErrors] = useState<Partial<InputState>>({});
     // console.log(group_id);
     const isRtl = useSelector((state: IRootState) => state.themeConfig.rtlClass) === 'rtl' ? true : false;
@@ -670,7 +657,7 @@ const selectStyles = {
     return (
         <div className="panel" id="justify_pills">
             <div className="text-center">
-                <h5 className="heading_text font-bold dark:text-white-light ml-2 text-center">ADD TRAIN BOOKINGS</h5>
+                <h5 className="heading_text font-bold dark:text-white-light ml-2 text-center">Add Train Bookings</h5>
             </div>
             <form className="md:space-y-2 ml-3 " onSubmit={handleSubmit(OnSubmit)}>
                 <div className="grid lg:grid-cols-2  p-2 gap-5 Add_form">
@@ -880,7 +867,36 @@ const selectStyles = {
                         </div>
                     </div>
                     )}
-                   
+                     {has_assessment_codes && (
+                    <div className="flex flex-row items-center w-full gap-4 mt-5">
+                        <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                            Assessment City<span>*</span>
+                        </label>
+                        <div className="sm:flex-row flex-col center w-full">
+                        <Controller
+                        name="assessment_city"
+                        control={control}
+                        rules={{ required: 'Select the Assessment City' }}
+                        render={({ field }) => (
+                        <Select
+                            id="assessment_city"
+                            className="Select input text-white-dark"
+                            value={options.find(option => option.value === inputValues.assessment_city) }
+                            // {...register('assessment_city', { required: 'Enter the Assessmen' })}
+                            onChange={(selectedOption)=>{handleCityChange(selectedOption,'assessment_city'),clearErrors('assessment_city'),field.onChange(selectedOption)}}
+                            options={options}
+                            isClearable
+                            placeholder="--Select--"
+                            classNamePrefix="select"
+                            styles={selectStyles}
+                            
+                            />
+                        )}
+                        />   {errors.assessment_city && <p style={{ color: 'red', fontSize: '10px' }}>{String(errors.assessment_city.message)}</p>}
+                          
+                        </div>
+                    </div>
+                    )}
                     </div>
 
                     <div className='lg:grid-rows-6 '>
@@ -1011,36 +1027,7 @@ const selectStyles = {
                             {/* <div className="error test2 text-danger">{errors.bookingReason}</div> */}
                         </div>
                     </div>
-                    {has_assessment_codes && (
-                    <div className="flex flex-row items-center w-full gap-4 mt-5">
-                        <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                            Assessment City<span>*</span>
-                        </label>
-                        <div className="sm:flex-row flex-col center w-full">
-                        <Controller
-                        name="assessment_city"
-                        control={control}
-                        rules={{ required: 'Select the Assessment City' }}
-                        render={({ field }) => (
-                        <Select
-                            id="assessment_city"
-                            className="Select input text-white-dark"
-                            value={options.find(option => option.value === inputValues.assessment_city) }
-                            // {...register('assessment_city', { required: 'Enter the Assessmen' })}
-                            onChange={(selectedOption)=>{handleCityChange(selectedOption,'assessment_city'),clearErrors('assessment_city'),field.onChange(selectedOption)}}
-                            options={options}
-                            isClearable
-                            placeholder="--Select--"
-                            classNamePrefix="select"
-                            styles={selectStyles}
-                            
-                            />
-                        )}
-                        />   {errors.assessment_city && <p style={{ color: 'red', fontSize: '10px' }}>{String(errors.assessment_city.message)}</p>}
-                          
-                        </div>
-                    </div>
-                    )}
+                  
                     </div>
                     
                 </div>

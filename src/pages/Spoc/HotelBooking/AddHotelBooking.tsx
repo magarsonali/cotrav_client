@@ -951,7 +951,7 @@ const AddHotelBookings: React.FC = () => {
 
     return (
         <div className="panel" id="justify_pills">
-            <h5 className="heading_text font-bold dark:text-white-light ml-2 text-center">ADD HOTEL BOOKINGS</h5>
+            <h5 className="heading_text font-bold dark:text-white-light ml-2 text-center">Add Hotel Booking</h5>
 
             <form className="md:space-y-2 md:p-5 center " onSubmit={handleSubmit(OnSubmit)}>
                 <div className="grid lg:grid-cols-2 p-2 gap-5 Add_form">
@@ -1388,7 +1388,7 @@ const AddHotelBookings: React.FC = () => {
                     {numberOfEmployees > 0 && (
                         <>
                             <div>
-                                <h5 className="text-sm font-semibold dark:text-white-light ml-2 text-center">EMPLOYEE DETAILS</h5>
+                            <h5 className="heading_text font-bold dark:text-white-light ml-2 text-center">Employee Details</h5>
                             </div>
                             {/* {errorMessage && (
                         <div style={{ color: 'red', fontSize: '14px', textAlign: 'center' }}>{errorMessage}</div>

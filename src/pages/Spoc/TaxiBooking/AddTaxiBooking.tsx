@@ -2226,7 +2226,7 @@ const AddTaxiBookings: React.FC = () => {
     return (
         <div className="panel" id="justify_pills">
             <div className="text-center">
-                <h5 className="heading_text font-bold dark:text-white-light ml-2">ADD TAXI BOOKING</h5>
+                <h5 className="heading_text font-bold dark:text-white-light ml-2">Add Taxi Booking</h5>
             </div>
             <div className="mb-5">
                 <Tab.Group>
@@ -2630,7 +2630,7 @@ const AddTaxiBookings: React.FC = () => {
                                 {hasSingleEmployee === 0 && (
                                     <>
                                         <div>
-                                            <h5 className="text-sm font-semibold dark:text-white-light ml-2 text-center">EMPLOYEE DETAILS</h5>
+                                        <h5 className="heading_text font-bold dark:text-white-light ml-2 text-center">Employee Details</h5>
                                         </div>
                                         <br />
                                         <div className="grid lg:grid-cols-1 p-2 gap-5 Add_form">

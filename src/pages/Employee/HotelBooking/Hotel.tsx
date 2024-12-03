@@ -125,6 +125,60 @@ const Hotel : React.FC = () => {
             setloading(false); // Ensure loading state is set to false in case of error
         }
     };
+    const formatDate = (dateString: string) => {
+      const date = new Date(dateString);
+  
+      if (isNaN(date.getTime())) {
+          return "Invalid date"; // Handle invalid date strings
+      }
+  
+      const dateOptions: Intl.DateTimeFormatOptions = {
+          day: '2-digit',
+          month: 'short',
+          year: 'numeric',
+      };
+  
+      const timeOptions: Intl.DateTimeFormatOptions = {
+          hour: '2-digit',
+          minute: '2-digit',
+          hour12: true, // 12-hour format with AM/PM
+      };
+  
+      // Format the date and time
+      const formattedDate = date.toLocaleDateString('en-GB', dateOptions).replace(',', '');
+      const formattedTime = date.toLocaleTimeString('en-GB', timeOptions);
+  
+      // Regex to check if the input string has the correct date and time format
+      const dateRegex = /^\d{2}\s\w{3}\s\d{4}$/; // e.g., 09 Aug 2024
+      const timeRegex = /^\d{2}:\d{2}\s(?:AM|PM)$/i; // e.g., 12:36 PM
+      const dateTimeRegex = /^\d{2}\s\w{3}\s\d{4}\s-\s\d{2}:\d{2}\s(?:AM|PM)$/i; // e.g., 09 Aug 2024 - 12:36 PM
+  
+      // Convert the input date string to the expected format
+      const inputDate = new Date(dateString);
+      const inputFormattedDate = inputDate.toLocaleDateString('en-GB', dateOptions).replace(',', '');
+      const inputFormattedTime = inputDate.toLocaleTimeString('en-GB', timeOptions);
+  
+      // If the entire string is properly formatted, return it
+      if (dateTimeRegex.test(`${inputFormattedDate} - ${inputFormattedTime}`)) {
+          return `${inputFormattedDate} | ${inputFormattedTime}`;
+      } 
+  
+      // If only the date part is formatted correctly
+      const [datePart, timePart] = dateString.split(' ');
+  
+      if (dateRegex.test(formattedDate)) {
+          // If time is properly formatted, return the date with the given time
+          if (timePart && timeRegex.test(formattedTime)) {
+              return `${formattedDate} | ${formattedTime}`;
+          } else {
+              // Otherwise, return the date with the corrected time
+              return `${formattedDate}| ${formattedTime}`;
+          }
+      } 
+  
+      // If neither date nor time are in the correct format, return the fully formatted date and time
+      return `${formattedDate} | ${formattedTime}`;
+  };
 
     //current
     useEffect(() => {
@@ -636,32 +690,51 @@ const Hotel : React.FC = () => {
                                                               return row.city; // or return an empty string, or a different JSX element
                                                             }
                                                           }, },
-                                                        { accessor: 'arrival_datetime', title: 'Check In', sortable: true, render: (row) => {
-                                                            const isMobileView = window.innerWidth <= 768;
+                                                          { accessor: 'booking_date', title: 'Booking Date', sortable: true,render: (row) => {
+                                                            const isMobileView = window.innerWidth <= 768; // adjust the breakpoint value as needed
                                                             if (isMobileView) {
                                                               return (
                                                                 <div className="table-row">
-                                                                  <span className="label">Check In </span>
-                                                                  <span className="data">{formatDateTime(row.arrival_datetime)}</span>
+                                                                  <span className="label">Booking Date</span>
+                                                                  <span className="data">{formatDate(row.booking_date)}</span>
                                                                 </div>
                                                               );
                                                             } else {
-                                                              return row.arrival_datetime; // or return an empty string, or a different JSX element
+                                                              return formatDate(row.booking_date); // or return an empty string, or a different JSX element
                                                             }
-                                                          },  },
-                                                        { accessor: 'dep_datetime', title: 'Check Out', sortable: true, render: (row) => {
-                                                            const isMobileView = window.innerWidth <= 768;
+                                                          }, },
+                                                        {
+                                                            accessor: 'arrival_datetime',
+                                                            title: 'Check-In Date|Time',
+                                                            sortable: true,
+                                                            render: (row) => {
+                                                                const isMobileView = window.innerWidth <= 768; // adjust the breakpoint value as needed
+                                                                if (isMobileView) {
+                                                                  return (
+                                                                    <div className="table-row">
+                                                                      <span className="label">Check-In Date|Time</span>
+                                                                      <span className="data">{formatDate(row.arrival_datetime)}</span>
+                                                                    </div>
+                                                                  );
+                                                                } else {
+                                                                  return formatDate(row.arrival_datetime); // or return an empty string, or a different JSX element
+                                                                }
+                                                              },
+                                                            
+                                                        },
+                                                        { accessor: 'dep_datetime', title: 'Check-Out Date|Time', sortable: true, render: (row) => {
+                                                            const isMobileView = window.innerWidth <= 768; // adjust the breakpoint value as needed
                                                             if (isMobileView) {
                                                               return (
                                                                 <div className="table-row">
-                                                                  <span className="label">Check Out </span>
-                                                                  <span className="data">{formatDateTime(row.dep_datetime)}</span>
+                                                                  <span className="label">Check-Out Date|Time</span>
+                                                                  <span className="data">{formatDate(row.dep_datetime)}</span>
                                                                 </div>
                                                               );
                                                             } else {
-                                                              return row.dep_datetime; // or return an empty string, or a different JSX element
+                                                              return formatDate(row.dep_datetime); // or return an empty string, or a different JSX element
                                                             }
-                                                          },  },
+                                                          }, },
                                                         {
                                                             accessor: 'status_company',
                                                             title: 'Client Approval Status',
@@ -815,32 +888,51 @@ const Hotel : React.FC = () => {
                                                               return row.city; // or return an empty string, or a different JSX element
                                                             }
                                                           }, },
-                                                        {accessor: 'arrival_datetime', title: 'Check In', sortable: true , render: (row) => {
-                                                            const isMobileView = window.innerWidth <= 768;
+                                                          { accessor: 'booking_date', title: 'Booking Date', sortable: true,render: (row) => {
+                                                            const isMobileView = window.innerWidth <= 768; // adjust the breakpoint value as needed
                                                             if (isMobileView) {
                                                               return (
                                                                 <div className="table-row">
-                                                                  <span className="label">Check In </span>
-                                                                  <span className="data">{formatDateTime(row.arrival_datetime)}</span>
+                                                                  <span className="label">Booking Date</span>
+                                                                  <span className="data">{formatDate(row.booking_date)}</span>
                                                                 </div>
                                                               );
                                                             } else {
-                                                              return row.arrival_datetime; // or return an empty string, or a different JSX element
+                                                              return formatDate(row.booking_date); // or return an empty string, or a different JSX element
                                                             }
                                                           }, },
-                                                        { accessor: 'dep_datetime', title: 'Check Out', sortable: true , render: (row) => {
-                                                            const isMobileView = window.innerWidth <= 768;
+                                                        {
+                                                            accessor: 'arrival_datetime',
+                                                            title: 'Check-In Date|Time',
+                                                            sortable: true,
+                                                            render: (row) => {
+                                                                const isMobileView = window.innerWidth <= 768; // adjust the breakpoint value as needed
+                                                                if (isMobileView) {
+                                                                  return (
+                                                                    <div className="table-row">
+                                                                      <span className="label">Check-In Date|Time</span>
+                                                                      <span className="data">{formatDate(row.arrival_datetime)}</span>
+                                                                    </div>
+                                                                  );
+                                                                } else {
+                                                                  return formatDate(row.arrival_datetime); // or return an empty string, or a different JSX element
+                                                                }
+                                                              },
+                                                            
+                                                        },
+                                                        { accessor: 'dep_datetime', title: 'Check-Out Date|Time', sortable: true, render: (row) => {
+                                                            const isMobileView = window.innerWidth <= 768; // adjust the breakpoint value as needed
                                                             if (isMobileView) {
                                                               return (
                                                                 <div className="table-row">
-                                                                  <span className="label">Check Out </span>
-                                                                  <span className="data">{formatDateTime(row.dep_datetime)}</span>
+                                                                  <span className="label">Check-Out Date|Time</span>
+                                                                  <span className="data">{formatDate(row.dep_datetime)}</span>
                                                                 </div>
                                                               );
                                                             } else {
-                                                              return row.dep_datetime; // or return an empty string, or a different JSX element
+                                                              return formatDate(row.dep_datetime); // or return an empty string, or a different JSX element
                                                             }
-                                                          },},
+                                                          }, },
                                                         {
                                                             accessor: 'status_company',
                                                             title: 'Client Approval Status',
@@ -996,32 +1088,51 @@ const Hotel : React.FC = () => {
                                                               return row.city; // or return an empty string, or a different JSX element
                                                             }
                                                           },},
-                                                        { accessor: 'arrival_datetime', title: 'Check In', sortable: true , render: (row) => {
-                                                            const isMobileView = window.innerWidth <= 768;
+                                                          { accessor: 'booking_date', title: 'Booking Date', sortable: true,render: (row) => {
+                                                            const isMobileView = window.innerWidth <= 768; // adjust the breakpoint value as needed
                                                             if (isMobileView) {
                                                               return (
                                                                 <div className="table-row">
-                                                                  <span className="label">Check In </span>
-                                                                  <span className="data">{row.arrival_datetime}</span>
+                                                                  <span className="label">Booking Date</span>
+                                                                  <span className="data">{formatDate(row.booking_date)}</span>
                                                                 </div>
                                                               );
                                                             } else {
-                                                              return row.arrival_datetime; // or return an empty string, or a different JSX element
+                                                              return formatDate(row.booking_date); // or return an empty string, or a different JSX element
                                                             }
                                                           }, },
-                                                        { accessor: 'dep_datetime', title: 'Check Out', sortable: true , render: (row) => {
-                                                            const isMobileView = window.innerWidth <= 768;
+                                                        {
+                                                            accessor: 'arrival_datetime',
+                                                            title: 'Check-In Date|Time',
+                                                            sortable: true,
+                                                            render: (row) => {
+                                                                const isMobileView = window.innerWidth <= 768; // adjust the breakpoint value as needed
+                                                                if (isMobileView) {
+                                                                  return (
+                                                                    <div className="table-row">
+                                                                      <span className="label">Check-In Date|Time</span>
+                                                                      <span className="data">{formatDate(row.arrival_datetime)}</span>
+                                                                    </div>
+                                                                  );
+                                                                } else {
+                                                                  return formatDate(row.arrival_datetime); // or return an empty string, or a different JSX element
+                                                                }
+                                                              },
+                                                            
+                                                        },
+                                                        { accessor: 'dep_datetime', title: 'Check-Out Date|Time', sortable: true, render: (row) => {
+                                                            const isMobileView = window.innerWidth <= 768; // adjust the breakpoint value as needed
                                                             if (isMobileView) {
                                                               return (
                                                                 <div className="table-row">
-                                                                  <span className="label">Check Out </span>
-                                                                  <span className="data">{row.dep_datetime}</span>
+                                                                  <span className="label">Check-Out Date|Time</span>
+                                                                  <span className="data">{formatDate(row.dep_datetime)}</span>
                                                                 </div>
                                                               );
                                                             } else {
-                                                              return row.dep_datetime; // or return an empty string, or a different JSX element
+                                                              return formatDate(row.dep_datetime); // or return an empty string, or a different JSX element
                                                             }
-                                                          },},
+                                                          }, },
                                                         {
                                                             accessor: 'status_company',
                                                             title: 'Client Approval Status',
@@ -1178,32 +1289,51 @@ const Hotel : React.FC = () => {
                                                               return row.city; // or return an empty string, or a different JSX element
                                                             }
                                                           },},
-                                                        { accessor: 'arrival_datetime', title: 'Check In', sortable: true, render: (row) => {
-                                                            const isMobileView = window.innerWidth <= 768;
+                                                          { accessor: 'booking_date', title: 'Booking Date', sortable: true,render: (row) => {
+                                                            const isMobileView = window.innerWidth <= 768; // adjust the breakpoint value as needed
                                                             if (isMobileView) {
                                                               return (
                                                                 <div className="table-row">
-                                                                  <span className="label">Check In </span>
-                                                                  <span className="data">{row.arrival_datetime}</span>
+                                                                  <span className="label">Booking Date</span>
+                                                                  <span className="data">{formatDate(row.booking_date)}</span>
                                                                 </div>
                                                               );
                                                             } else {
-                                                              return row.arrival_datetime; // or return an empty string, or a different JSX element
+                                                              return formatDate(row.booking_date); // or return an empty string, or a different JSX element
                                                             }
                                                           }, },
-                                                        { accessor: 'dep_datetime', title: 'Check Out', sortable: true , render: (row) => {
-                                                            const isMobileView = window.innerWidth <= 768;
+                                                        {
+                                                            accessor: 'arrival_datetime',
+                                                            title: 'Check-In Date|Time',
+                                                            sortable: true,
+                                                            render: (row) => {
+                                                                const isMobileView = window.innerWidth <= 768; // adjust the breakpoint value as needed
+                                                                if (isMobileView) {
+                                                                  return (
+                                                                    <div className="table-row">
+                                                                      <span className="label">Check-In Date|Time</span>
+                                                                      <span className="data">{formatDate(row.arrival_datetime)}</span>
+                                                                    </div>
+                                                                  );
+                                                                } else {
+                                                                  return formatDate(row.arrival_datetime); // or return an empty string, or a different JSX element
+                                                                }
+                                                              },
+                                                            
+                                                        },
+                                                        { accessor: 'dep_datetime', title: 'Check-Out Date|Time', sortable: true, render: (row) => {
+                                                            const isMobileView = window.innerWidth <= 768; // adjust the breakpoint value as needed
                                                             if (isMobileView) {
                                                               return (
                                                                 <div className="table-row">
-                                                                  <span className="label">Check Out </span>
-                                                                  <span className="data">{row.dep_datetime}</span>
+                                                                  <span className="label">Check-Out Date|Time</span>
+                                                                  <span className="data">{formatDate(row.dep_datetime)}</span>
                                                                 </div>
                                                               );
                                                             } else {
-                                                              return row.dep_datetime; // or return an empty string, or a different JSX element
+                                                              return formatDate(row.dep_datetime); // or return an empty string, or a different JSX element
                                                             }
-                                                          },},
+                                                          }, },
                                                         {
                                                             accessor: 'status_company',
                                                             title: 'Client Approval Status',

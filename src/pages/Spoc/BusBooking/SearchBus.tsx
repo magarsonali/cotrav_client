@@ -223,8 +223,15 @@ const SearhBus: React.FC = () => {
                     throw new Error('Network response was not ok');
                 }
 
-                if (!response.ok) {
-                    throw new Error('Network response was not ok');
+                const { reference_no, prn_no1, date ,city1 } = InputValues;
+                if (!reference_no && !date && !city1 && !prn_no1) {
+                    Swal.fire({
+                        title: 'Field Required',
+                        text: 'Please fill in at least one field to proceed.',
+                        customClass: 'sweet-alerts',
+                        confirmButtonText: 'OK',
+                    });
+                    return; // Stop further execution
                 }
 
                 const responseData = await response.json();

@@ -984,7 +984,7 @@ const AddTaxiBookings: React.FC = () => {
                 </div>
             ) : (
                 <>
-                    <h5 className="heading_text font-bold dark:text-white-light ml-2 text-center">ADD FLIGHT BOOKINGS</h5>
+                    <h5 className="heading_text font-bold dark:text-white-light ml-2 text-center">Add Flight Booking</h5>
 
                     <form className="md:space-y-2 md:p-5 center " onSubmit={handleSubmit(OnSubmit)}>
                         <div className="grid lg:grid-cols-2 p-2 gap-5 Add_form">
@@ -1372,7 +1372,7 @@ const AddTaxiBookings: React.FC = () => {
                         {hasSingleEmployee === 0 && numberOfEmployees > 0 && (
                             <>
                                 <div>
-                                    <h5 className="text-sm font-semibold dark:text-white-light ml-2 text-center">EMPLOYEE DETAILS</h5>
+                                <h5 className="heading_text font-bold dark:text-white-light ml-2 text-center">Employee Details</h5>
                                 </div>
                                 <br />
                                 <div className="grid lg:grid-cols-1 p-2 Add_form space-y-2 ">

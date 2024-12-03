@@ -757,7 +757,7 @@ const Bus: React.FC = () => {
 
     const handleActionClick4 = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/Approver_2/Bus/Invoice/view/${rowData.id}`, { state: { rowData } });
+        navigate(`/Approver_2/Bus/view/${rowData.id}`, { state: { rowData } });
     };
 
     //ADMIN Approval
@@ -838,7 +838,7 @@ const Bus: React.FC = () => {
 
     const handleActionClick5 = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/Approver_2/Bus/Invoice/view/${rowData}`, { state: { rowData } });
+        navigate(`/Approver_2/Bus/view/${rowData}`, { state: { rowData } });
     };
 
     //Unbilled
@@ -919,7 +919,7 @@ const Bus: React.FC = () => {
 
     const handleActionClick6 = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/Approver_2/Bus/Invoice/view/${rowData.id}`, { state: { rowData } });
+        navigate(`/Approver_2/Bus/view/${rowData.id}`, { state: { rowData } });
     };
 
     //PENDING
@@ -1000,7 +1000,7 @@ const Bus: React.FC = () => {
 
     const handleActionClick7 = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/Approver_2/Bus/Invoice/view/${rowData.id}`, { state: { rowData } });
+        navigate(`/Approver_2/Bus/view/${rowData.id}`, { state: { rowData } });
     };
     //BilledUNpaid
     useEffect(() => {
@@ -1080,7 +1080,7 @@ const Bus: React.FC = () => {
 
     const handleActionClick8 = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/Approver_2/Bus/Invoice/view/${rowData.id}`, { state: { rowData } });
+        navigate(`/Approver_2/Bus/view/${rowData.id}`, { state: { rowData } });
     };
 
     //Billpaid
@@ -1160,7 +1160,7 @@ const Bus: React.FC = () => {
     }, [sortStatus]);
     const handleActionClick9 = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/Approver_2/Bus/Invoice/view/${rowData.id}`, { state: { rowData } });
+        navigate(`/Approver_2/Bus/view/${rowData.id}`, { state: { rowData } });
     };
 
     //canncel Booking

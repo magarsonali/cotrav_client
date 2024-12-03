@@ -709,7 +709,7 @@ const Flight : React.FC = () => {
 
     const handleActionClick4 = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/Approver_1/Flight/Invoice/view/${rowData.id}`, { state: { rowData } });
+        navigate(`/Approver_1/Flight/view/${rowData.id}`, { state: { rowData } });
     };
 
     //ADMIN Approval
@@ -789,7 +789,7 @@ const Flight : React.FC = () => {
 
     const handleActionClick5 = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/Approver_1/Flight/Invoice/view/${rowData.id}`, { state: { rowData } });
+        navigate(`/Approver_1/Flight/view/${rowData.id}`, { state: { rowData } });
     };
 
     //clearForBilling
@@ -870,7 +870,7 @@ const Flight : React.FC = () => {
 
     const handleActionClick6 = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/Approver_1/Flight/Invoice/view/${rowData.id}`, { state: { rowData } });
+        navigate(`/Approver_1/Flight/view/${rowData.id}`, { state: { rowData } });
     };
 
     //Undercorreaction
@@ -951,7 +951,7 @@ const Flight : React.FC = () => {
 
     const handleActionClick7 = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/Approver_1/Flight/Invoice/view/${rowData.id}`, { state: { rowData } });
+        navigate(`/Approver_1/Flight/view/${rowData.id}`, { state: { rowData } });
     };
 
     //BilledUNpaid
@@ -1033,7 +1033,7 @@ const Flight : React.FC = () => {
 
     const handleActionClick8 = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/Approver_1/Flight/Invoice/view/${rowData.id}`, { state: { rowData } });
+        navigate(`/Approver_1/Flight/view/${rowData.id}`, { state: { rowData } });
     };
 
     //Billpaid
@@ -1114,7 +1114,7 @@ const Flight : React.FC = () => {
 
     const handleActionClick9 = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/Approver_1/Flight/Invoice/view/${rowData.id}`, { state: { rowData } });
+        navigate(`/Approver_1/Flight/view/${rowData.id}`, { state: { rowData } });
     };
     const [modal5, setModal5] = useState(false);
     const [selectedRowData, setSelectedRowData] = useState<RowData | null>(null);

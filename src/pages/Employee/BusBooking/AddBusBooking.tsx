@@ -110,25 +110,11 @@ const AddBusBookings: React.FC = () => {
     const currentRole = localStorage.getItem('currentRole');
     const [is_bus,setIsBus]=useState<boolean | null >(null);
     const [is_bus_0,setIsBus_0]=useState<boolean | null >(null);
-    const[has_assessment_codes, setHasAsessementCodes]=useState<boolean | null >(null);
     const[has_auth_level, setHasAuthLevel]=useState<boolean | null >(null);
+    const has_assessment_codes = localStorage.getItem('employee_has_assessment_codes')=='1';
     const[has_auth_level2, setHasAuthLevel_2]=useState<boolean | null >(null);
     
-    useEffect(() => {
-        if (currentRole) {
-            const is_bus_0 = localStorage.getItem(`${currentRole}_is_bus`) == '0';
-            const is_bus = localStorage.getItem(`${currentRole}_is_bus`) == '1';
-            const has_auth_level = localStorage.getItem(`${currentRole}_has_auth_level`) === '1';
-            const has_auth_level_2 = localStorage.getItem(`${currentRole}_has_auth_level`) === '0';
-            const has_assessment_codes = localStorage.getItem(`${currentRole}_has_assessment_codes`) ==='1';
-           
-            setHasAuthLevel(has_auth_level);
-            setHasAuthLevel_2(has_auth_level_2);
-            setIsBus(is_bus);
-            setIsBus_0(is_bus_0);
-            setHasAsessementCodes(has_assessment_codes);
-        }
-    }, [currentRole]); 
+   
     const isRtl = useSelector((state: IRootState) => state.themeConfig.rtlClass) === 'rtl' ? true : false;
     // console.log(group_id);
     useEffect(() => {
@@ -222,7 +208,9 @@ const AddBusBookings: React.FC = () => {
             return newErrors;
         });
     };
-
+    useEffect(() => {
+        fetchCode();
+    }, []);
     // Function to fetch code
     const [codeoptions, setcodeOptions] = useState<codeOption[]>([]);
     const fetchCode = async () => {
@@ -565,7 +553,7 @@ const AddBusBookings: React.FC = () => {
     return (
         <div className="panel" id="justify_pills">
             <div className="text-center">
-                <h5 className="heading_text font-bold dark:text-white-light ml-2 text-center">ADD BUS BOOKINGS</h5>
+                <h5 className="heading_text font-bold dark:text-white-light ml-2 text-center">Add Bus Booking</h5>
             </div>
             <form className="md:space-y-0.5 ml-3 " onSubmit={handleSubmit(OnSubmit)}>
                 <div className="grid lg:grid-cols-2  p-2 gap-5 Add_form">
@@ -721,39 +709,36 @@ const AddBusBookings: React.FC = () => {
     </div>
 </div>
 
-                        {has_assessment_codes && (
-                            <div className="flex flex-row items-center w-full gap-4 mt-3">
-                                <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                    Assessment Code / Project Code<span>*</span>
-                                </label>
-                                <div className="sm:flex-row flex-col center w-full">
-                                    <Controller
-                                        name="assessment_code"
-                                        control={control}
-                                        rules={{ required: 'Enter the Assessment Code' }}
-                                        render={({ field }) => (
-                                            <Select
-                                                id="assessment_code"
-                                                className="Select input text-white-dark"
-                                                // {...register('assessment_code', { required: 'Select the Assessment Code' })}
-                                                value={codeoptions.find((option) => option.value === inputValues.assessment_code)}
-                                                onChange={(selectedOption) => {
-                                                    handleCodeChange(selectedOption, 'assessment_code');
-                                                    field.onChange(selectedOption);
-                                                    clearErrors('assessment_code');
-                                                }}
-                                                options={codeoptions}
-                                                isClearable
-                                                placeholder="--Select--"
-                                                classNamePrefix="select"
-                                                styles={selectStyles}
-                                            />
-                                        )}
-                                    />
-                                    {errors.assessment_code && <p style={{ color: 'red', fontSize: '10px' }}>{String(errors.assessment_code.message)}</p>}
-                                </div>
-                            </div>
+{has_assessment_codes && (
+                    <div className="flex flex-row items-center w-full gap-4 mt-5">
+                        <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                            Assessment Code / Project Code<span>*</span>
+                        </label>
+                        <div className="sm:flex-row flex-col center w-full">
+                        <Controller
+                        name="assessment_code"
+                        control={control}
+                        rules={{ required: 'Select the Assessment Code' }}
+                        render={({ field }) => (
+                        <Select
+                            id="assessment_code"
+                            className="Select input text-white-dark"
+                            value={codeoptions.find(option => option.value === inputValues.assessment_code) }
+                            onChange={(selectedOption)=>{handleCodeChange(selectedOption,'assessment_code'),field.onChange(selectedOption);clearErrors('assessment_code')}}
+                            options={codeoptions}
+                            isClearable
+                            placeholder="--Select--"
+                            classNamePrefix="select"
+                            
+                            styles={selectStyles}
+                            />
                         )}
+                        />
+                           {errors.assessment_code && <p style={{ color: 'red', fontSize: '10px' }}>{String(errors.assessment_code.message)}</p>}
+                            
+                        </div>
+                    </div>
+                    )}
                         <div className="flex flex-row items-center w-full gap-4 mt-3">
                             <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                 Boarding Point<span>*</span>

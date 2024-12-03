@@ -802,7 +802,7 @@ useEffect(() => {
 
 const handleActionClick4 = (rowData: RowData) => {
     // Navigate to home page with data
-    navigate(`/Approver_1/Train/Invoice/view/${rowData.id}`, { state: { rowData } });
+    navigate(`/Approver_1/Train/view/${rowData.id}`, { state: { rowData } });
 };
 
 //ADMIN Approval
@@ -885,7 +885,7 @@ useEffect(() => {
 
 const handleActionClick5 = (rowData: RowData) => {
     // Navigate to home page with data
-    navigate(`/Approver_1/Train/Invoice/view/${rowData.id}`, { state: { rowData } });
+    navigate(`/Approver_1/Train/view/${rowData.id}`, { state: { rowData } });
 };
 
 //Unbilled
@@ -968,7 +968,7 @@ useEffect(() => {
 
 const handleActionClick6 = (rowData: RowData) => {
     // Navigate to home page with data
-    navigate(`/Approver_1/Train/Invoice/view/${rowData.id}`, { state: { rowData } });
+    navigate(`/Approver_1/Train/view/${rowData.id}`, { state: { rowData } });
 };
 
 //PENDING
@@ -1051,7 +1051,7 @@ useEffect(() => {
 
 const handleActionClick7 = (rowData: RowData) => {
     // Navigate to home page with data
-    navigate(`/Approver_1/Train/Invoice/view/${rowData.id}`, { state: { rowData } });
+    navigate(`/Approver_1/Train/view/${rowData.id}`, { state: { rowData } });
 };
 //BilledUNpaid
 useEffect(() => {
@@ -1133,7 +1133,7 @@ useEffect(() => {
 
 const handleActionClick8 = (rowData: RowData) => {
     // Navigate to home page with data
-    navigate(`/Approver_1/Train/Invoice/view/${rowData.id}`, { state: { rowData } });
+    navigate(`/Approver_1/Train/view/${rowData.id}`, { state: { rowData } });
 };
 
 //Billpaid
@@ -1216,7 +1216,7 @@ useEffect(() => {
 
 const handleActionClick9 = (rowData: RowData) => {
     // Navigate to home page with data
-    navigate(`/Approver_1/Train/Invoice/view/${rowData.id}`, { state: { rowData } });
+    navigate(`/Approver_1/Train/view/${rowData.id}`, { state: { rowData } });
 };
 
   

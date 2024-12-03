@@ -104,6 +104,7 @@ const ActiveUnassignedBusDetails : React.FC = () => {
                     // console.log(responseData);
                     const data = responseData.response.BookingDetail;
                     // console.log(data);
+                   
                     const bookings = responseData.response.BookingDetail.People;
                     const Invoice = responseData.response.BookingDetail.InvoiceDetail;
                     // console.log(Invoice);
@@ -281,10 +282,12 @@ const ActiveUnassignedBusDetails : React.FC = () => {
                                                 <td className="mb-5 mr-5 table-cell">Booking Date | Time</td>
                                                 <td className="mb-5 mr-5 table-cell">{formatDate(Data.booking_datetime)}</td>
                                             </tr>
-                                            <tr>
-                                                <td className="mb-5 mr-5 table-cell">Approval Date | Time </td>
-                                                <td className="mb-5 mr-5 table-cell">{rowData.auth_accept_time === '0000-00-00 00:00:00' ? 'NA' : formatDate(rowData.auth_accept_time)}</td>
-                                            </tr>
+                                             <tr>
+                                                                <td className="mb-5 mr-5 table-cell">Approval Date | Time </td>
+                                                                <td className="mb-5 mr-5 table-cell">
+                                                                    {rowData.auth_accept_time === '0000-00-00 00:00:00' ||'null'? 'NA' : formatDate(rowData.auth_accept_time)}
+                                                                </td>
+                                                            </tr>
                                             <tr>
                                                 <td className="mb-5 mr-5 table-cell">Bus Priority Requested</td>
                                                 <td className="mb-5 mr-5 table-cell">{Data.bus_type_priority_1}<br/>{Data.bus_type_priority_2}<br/>{Data.bus_type_priority_3}</td>
@@ -449,10 +452,12 @@ const ActiveUnassignedBusDetails : React.FC = () => {
                                                 <td className="mb-5 mr-5 table-cell">Booking Date | Time</td>
                                                 <td className="mb-5 mr-5 table-cell">{formatDate(Data.booking_datetime)}</td>
                                             </tr>
-                                            <tr>
-                                                <td className="mb-5 mr-5 table-cell">Approval Date | Time </td>
-                                                <td className="mb-5 mr-5 table-cell">{rowData.auth_accept_time === '0000-00-00 00:00:00' ? 'NA' : formatDate(rowData.auth_accept_time)}</td>
-                                            </tr>
+                                             <tr>
+                                                                <td className="mb-5 mr-5 table-cell">Approval Date | Time </td>
+                                                                <td className="mb-5 mr-5 table-cell">
+                                                                    {rowData.auth_accept_time === '0000-00-00 00:00:00' ||'null'? 'NA' : formatDate(rowData.auth_accept_time)}
+                                                                </td>
+                                                            </tr>
                                             <tr>
                                                 <td className="mb-5 mr-5 table-cell">Bus Priority Requested</td>
                                                 <td className="mb-5 mr-5 table-cell">{Data.bus_type_priority_1}<br/>{Data.bus_type_priority_2}<br/>{Data.bus_type_priority_3}</td>
@@ -733,10 +738,12 @@ const ActiveUnassignedBusDetails : React.FC = () => {
                                                 <td className="mb-5 mr-5 table-cell">Booking Date | Time</td>
                                                 <td className="mb-5 mr-5 table-cell">{formatDate(Data.booking_datetime)}</td>
                                             </tr>
-                                            <tr>
-                                                <td className="mb-5 mr-5 table-cell">Approval Date | Time </td>
-                                                <td className="mb-5 mr-5 table-cell">{rowData.auth_accept_time === '0000-00-00 00:00:00' ? 'NA' : formatDate(rowData.auth_accept_time)}</td>
-                                            </tr>
+                                             <tr>
+                                                                <td className="mb-5 mr-5 table-cell">Approval Date | Time </td>
+                                                                <td className="mb-5 mr-5 table-cell">
+                                                                    {rowData.auth_accept_time === '0000-00-00 00:00:00' ||'null'? 'NA' : formatDate(rowData.auth_accept_time)}
+                                                                </td>
+                                                            </tr>
                                             <tr>
                                                 <td className="mb-5 mr-5 table-cell">Bus Priority Requested</td>
                                                 <td className="mb-5 mr-5 table-cell">{Data.bus_type_priority_1}<br/>{Data.bus_type_priority_2}<br/>{Data.bus_type_priority_3}</td>
@@ -948,10 +955,12 @@ const ActiveUnassignedBusDetails : React.FC = () => {
                                                 <td className="mb-5 mr-5 table-cell">Booking Date | Time</td>
                                                 <td className="mb-5 mr-5 table-cell">{formatDate(Data.booking_datetime)}</td>
                                             </tr>
-                                            <tr>
-                                                <td className="mb-5 mr-5 table-cell">Approval Date | Time </td>
-                                                <td className="mb-5 mr-5 table-cell">{rowData.auth_accept_time === '0000-00-00 00:00:00' ? 'NA' : formatDate(rowData.auth_accept_time)}</td>
-                                            </tr>
+                                             <tr>
+                                                                <td className="mb-5 mr-5 table-cell">Approval Date | Time </td>
+                                                                <td className="mb-5 mr-5 table-cell">
+                                                                    {rowData.auth_accept_time === '0000-00-00 00:00:00' ||'null'? 'NA' : formatDate(rowData.auth_accept_time)}
+                                                                </td>
+                                                            </tr>
                                             <tr>
                                                 <td className="mb-5 mr-5 table-cell">Bus Priority Requested</td>
                                                 <td className="mb-5 mr-5 table-cell">{Data.bus_type_priority_1}<br/>{Data.bus_type_priority_2}<br/>{Data.bus_type_priority_3}</td>
@@ -1114,10 +1123,12 @@ const ActiveUnassignedBusDetails : React.FC = () => {
                                                 <td className="mb-5 mr-5 table-cell">Booking Date | Time</td>
                                                 <td className="mb-5 mr-5 table-cell">{formatDate(Data.booking_datetime)}</td>
                                             </tr>
-                                            <tr>
-                                                <td className="mb-5 mr-5 table-cell">Approval Date | Time </td>
-                                                <td className="mb-5 mr-5 table-cell">{rowData.auth_accept_time === '0000-00-00 00:00:00' ? 'NA' : formatDate(rowData.auth_accept_time)}</td>
-                                            </tr>
+                                             <tr>
+                                                                <td className="mb-5 mr-5 table-cell">Approval Date | Time </td>
+                                                                <td className="mb-5 mr-5 table-cell">
+                                                                    {rowData.auth_accept_time === '0000-00-00 00:00:00' ||'null'? 'NA' : formatDate(rowData.auth_accept_time)}
+                                                                </td>
+                                                            </tr>
                                             <tr>
                                                 <td className="mb-5 mr-5 table-cell">Bus Priority Requested</td>
                                                 <td className="mb-5 mr-5 table-cell">{Data.bus_type_priority_1}<br/>{Data.bus_type_priority_2}<br/>{Data.bus_type_priority_3}</td>
@@ -1347,10 +1358,12 @@ const ActiveUnassignedBusDetails : React.FC = () => {
                                                 <td className="mb-5 mr-5 table-cell">Booking Date | Time</td>
                                                 <td className="mb-5 mr-5 table-cell">{formatDate(Data.booking_datetime)}</td>
                                             </tr>
-                                            <tr>
-                                                <td className="mb-5 mr-5 table-cell">Approval Date | Time </td>
-                                                <td className="mb-5 mr-5 table-cell">{rowData.auth_accept_time === '0000-00-00 00:00:00' ? 'NA' : formatDate(rowData.auth_accept_time)}</td>
-                                            </tr>
+                                             <tr>
+                                                                <td className="mb-5 mr-5 table-cell">Approval Date | Time </td>
+                                                                <td className="mb-5 mr-5 table-cell">
+                                                                    {rowData.auth_accept_time === '0000-00-00 00:00:00' ||'null'? 'NA' : formatDate(rowData.auth_accept_time)}
+                                                                </td>
+                                                            </tr>
                                             <tr>
                                                 <td className="mb-5 mr-5 table-cell">Bus Priority Requested</td>
                                                 <td className="mb-5 mr-5 table-cell">{Data.bus_type_priority_1}<br/>{Data.bus_type_priority_2}<br/>{Data.bus_type_priority_3}</td>
@@ -1513,9 +1526,11 @@ const ActiveUnassignedBusDetails : React.FC = () => {
                                                 <td className="mb-5 mr-5 table-cell">{formatDate(Data.booking_datetime)}</td>
                                             </tr>
                                             <tr>
-                                                <td className="mb-5 mr-5 table-cell">Approval Date | Time </td>
-                                                <td className="mb-5 mr-5 table-cell">{rowData.auth_accept_time === '0000-00-00 00:00:00' ? 'NA' : formatDate(rowData.auth_accept_time)}</td>
-                                            </tr>
+                                                                <td className="mb-5 mr-5 table-cell">Approval Date | Time </td>
+                                                                <td className="mb-5 mr-5 table-cell">
+                                                                    {rowData.auth_accept_time === '0000-00-00 00:00:00' ||'null'? 'NA' : formatDate(rowData.auth_accept_time)}
+                                                                </td>
+                                                            </tr>
                                             
                                             <tr>
                                                 <td className="mb-5 mr-5 table-cell">Bus Priority Requested</td>
@@ -1615,11 +1630,11 @@ const ActiveUnassignedBusDetails : React.FC = () => {
                                     <tbody>
                                         <tr>
                                             <td className="mb-5 mr-5 table-cell">Name</td>
-                                            <td className="mb-5 mr-5 table-cell">{rowData.user_name}</td>
+                                            <td className="mb-5 mr-5 table-cell">{Data.user_name}</td>
                                         </tr>
                                         <tr>
                                             <td className="mb-5 mr-5 table-cell">Contact</td>
-                                            <td className="mb-5 mr-5 table-cell">{rowData.user_contact}</td>
+                                            <td className="mb-5 mr-5 table-cell">{Data.user_contact}</td>
                                         </tr>
                                         <tr>
                                             <td className="mb-5 mr-5 table-cell">Email</td>

@@ -709,7 +709,7 @@ const loderData = async () => {
 
     const handleActionClick4 = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/Approver_1/Bus/Invoice/view/${rowData.id}`, { state: { rowData } });
+        navigate(`/Approver_1/Bus/view/${rowData.id}`, { state: { rowData } });
     };
 
     //ADMIN Approval
@@ -790,7 +790,7 @@ const loderData = async () => {
 
     const handleActionClick5 = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/Approver_1/Bus/Invoice/view/${rowData}`, { state: { rowData } });
+        navigate(`/Approver_1/Bus/view/${rowData}`, { state: { rowData } });
     };
 
     //Unbilled
@@ -871,7 +871,7 @@ const loderData = async () => {
 
     const handleActionClick6 = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/Approver_1/Bus/Invoice/view/${rowData.id}`, { state: { rowData } });
+        navigate(`/Approver_1/Bus/view/${rowData.id}`, { state: { rowData } });
     };
 
     //PENDING
@@ -952,7 +952,7 @@ const loderData = async () => {
 
     const handleActionClick7 = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/Approver_1/Bus/Invoice/view/${rowData.id}`, { state: { rowData } });
+        navigate(`/Approver_1/Bus/view/${rowData.id}`, { state: { rowData } });
     };
     //BilledUNpaid
     useEffect(() => {
@@ -1032,7 +1032,7 @@ const loderData = async () => {
 
     const handleActionClick8 = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/Approver_1/Bus/Invoice/view/${rowData.id}`, { state: { rowData } });
+        navigate(`/Approver_1/Bus/view/${rowData.id}`, { state: { rowData } });
     };
 
     //Billpaid
@@ -1112,7 +1112,7 @@ const loderData = async () => {
     }, [sortStatus]);
     const handleActionClick9 = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/Approver_1/Bus/Invoice/view/${rowData.id}`, { state: { rowData } });
+        navigate(`/Approver_1/Bus/view/${rowData.id}`, { state: { rowData } });
     };
     const [modal5, setModal5] = useState(false);
 const [selectedRowData, setSelectedRowData] = useState<RowData | null>(null);

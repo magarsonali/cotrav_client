@@ -811,7 +811,7 @@ const [selectedBookingType, setSelectedBookingType] = useState([]);
 
     const handleActionClick4 = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/Approver_2/Taxi/Invoice/view/${rowData.id}`, { state: { rowData } });
+        navigate(`/Approver_2/Taxi/view/${rowData.id}`, { state: { rowData } });
     };
 
     //ADMIN Approval
@@ -893,7 +893,7 @@ const [selectedBookingType, setSelectedBookingType] = useState([]);
 
     const handleActionClick5 = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/Approver_2/Taxi/Invoice/view/${rowData.id}`, { state: { rowData } });
+        navigate(`/Approver_2/Taxi/view/${rowData.id}`, { state: { rowData } });
     };
 
     //Unbilled
@@ -974,7 +974,7 @@ const [selectedBookingType, setSelectedBookingType] = useState([]);
 
     const handleActionClick6 = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/Approver_2/Taxi/Invoice/view/${rowData.id}`, { state: { rowData } });
+        navigate(`/Approver_2/Taxi/view/${rowData.id}`, { state: { rowData } });
     };
 
     //PENDING
@@ -1055,7 +1055,7 @@ const [selectedBookingType, setSelectedBookingType] = useState([]);
 
     const handleActionClick7 = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/Approver_2/Taxi/Invoice/view/${rowData.id}`, { state: { rowData } });
+        navigate(`/Approver_2/Taxi/view/${rowData.id}`, { state: { rowData } });
     };
     //BilledUNpaid
     useEffect(() => {
@@ -1135,7 +1135,7 @@ const [selectedBookingType, setSelectedBookingType] = useState([]);
 
     const handleActionClick8 = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/Approver_2/Taxi/Invoice/view/${rowData.id}`, { state: { rowData } });
+        navigate(`/Approver_2/Taxi/view/${rowData.id}`, { state: { rowData } });
     };
 
     //Billpaid

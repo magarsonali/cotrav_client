@@ -765,7 +765,7 @@ const approver2_admin_id= localStorage.getItem('approver2_admin_id');
 
     const handleActionClick4 = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/Approver_2/Flight/Invoice/view/${rowData.id}`, { state: { rowData } });
+        navigate(`/Approver_2/Flight/view/${rowData.id}`, { state: { rowData } });
     };
 
     //ADMIN Approval
@@ -845,7 +845,7 @@ const approver2_admin_id= localStorage.getItem('approver2_admin_id');
 
     const handleActionClick5 = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/Approver_2/Flight/Invoice/view/${rowData.id}`, { state: { rowData } });
+        navigate(`/Approver_2/Flight/view/${rowData.id}`, { state: { rowData } });
     };
 
     //clearForBilling
@@ -926,7 +926,7 @@ const approver2_admin_id= localStorage.getItem('approver2_admin_id');
 
     const handleActionClick6 = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/Approver_2/Flight/Invoice/view/${rowData.id}`, { state: { rowData } });
+        navigate(`/Approver_2/Flight/view/${rowData.id}`, { state: { rowData } });
     };
 
     //Undercorreaction
@@ -1007,7 +1007,7 @@ const approver2_admin_id= localStorage.getItem('approver2_admin_id');
 
     const handleActionClick7 = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/Approver_2/Flight/Invoice/view/${rowData.id}`, { state: { rowData } });
+        navigate(`/Approver_2/Flight/view/${rowData.id}`, { state: { rowData } });
     };
 
 
@@ -1090,7 +1090,7 @@ const approver2_admin_id= localStorage.getItem('approver2_admin_id');
 
     const handleActionClick8 = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/Approver_2/Flight/Invoice/view/${rowData.id}`, { state: { rowData } });
+        navigate(`/Approver_2/Flight/view/${rowData.id}`, { state: { rowData } });
     };
 
     //Billpaid
@@ -1171,7 +1171,7 @@ const approver2_admin_id= localStorage.getItem('approver2_admin_id');
 
     const handleActionClick9 = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/Approver_2/Flight/Invoice/view/${rowData.id}`, { state: { rowData } });
+        navigate(`/Approver_2/Flight/view/${rowData.id}`, { state: { rowData } });
     };
 
      

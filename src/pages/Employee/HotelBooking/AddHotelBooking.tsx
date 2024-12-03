@@ -91,7 +91,7 @@ const AddHotelBookings : React.FC = () => {
     const [cities, setCities] = useState<City[]>([]);
     // const has_auth_level = localStorage.getItem('has_auth_level') == '1';
     // const has_auth_level2 = localStorage.getItem('has_auth_level') == '0';
-    // const has_assessment_codes = localStorage.getItem('has_assessment_codes') == '1';
+    const has_assessment_codes = localStorage.getItem('employee_has_assessment_codes') == '1';
     // const is_hotel = localStorage.getItem('spoc_is_hotel') == '1';
     // const is_hotel_0 = localStorage.getItem('spoc_is_hotel') == '0';
     const [reqerrors, setReqErrors] = useState<Partial<InputState>>({});
@@ -101,25 +101,11 @@ const AddHotelBookings : React.FC = () => {
     const [hasSingleEmployee, setHasSingleEmployee] = useState<number | null>(null);
     const [is_hotel,setIsHotel]=useState<boolean | null >(null);
     const [is_hotel_0,setIsHotel_0]=useState<boolean | null >(null);
-    const[has_assessment_codes, setHasAsessementCodes]=useState<boolean | null >(null);
+  
     const[has_auth_level, setHasAuthLevel]=useState<boolean | null >(null);
     const[has_auth_level2, setHasAuthLevel_2]=useState<boolean | null >(null);
     
-    useEffect(() => {
-        if (currentRole) {
-            const is_hotel_0= localStorage.getItem(`${currentRole}_is_hotel`) == '0';
-            const is_hotel = localStorage.getItem(`${currentRole}_is_hotel`) == '1';
-            const has_auth_level = localStorage.getItem(`${currentRole}_has_auth_level`) === '1';
-            const has_auth_level_2 = localStorage.getItem(`${currentRole}_has_auth_level`) === '0';
-            const has_assessment_codes = localStorage.getItem(`${currentRole}_has_assessment_codes`) ==='1';
-           
-            setHasAuthLevel(has_auth_level);
-            setHasAuthLevel_2(has_auth_level_2);
-            setIsHotel(is_hotel);
-            setIsHotel_0(is_hotel_0);
-            setHasAsessementCodes(has_assessment_codes);
-        }
-    }, [currentRole]); 
+ 
     const {
         register,
         handleSubmit,
@@ -407,7 +393,15 @@ const AddHotelBookings : React.FC = () => {
             setSelectedCityId(null); // Clear selected city ID when option is cleared
         }
     };
-
+    const handleCityChange2 = (selectedOption: SingleValue<CityOption>, fieldName: string) => {
+        if (selectedOption) {
+            setInputValues({ ...inputValues, From_city: selectedOption.value });
+            setSelectedCityId(selectedOption.key); // Store selected city ID
+        } else {
+            setInputValues({ ...inputValues, From_city: '' });
+            setSelectedCityId(null); // Clear selected city ID when option is cleared
+        }
+    };
     useEffect(() => {
         fetchAssCities();
     }, []);
@@ -510,7 +504,7 @@ const formatForApi = (dateString: string) => {
          
         //    console.log(Employee_admin_id);
                 if (access_token && Employee_admin_id && subgroup_id && group_id) {
-                    console.log('hello');
+                    // console.log('hello');
                     const NearbyLocationElement = document.getElementById('nearby_location') as HTMLInputElement;
                     const Nearby = NearbyLocationElement.value;
                     const Employee_admin_id = '1';
@@ -544,7 +538,7 @@ const formatForApi = (dateString: string) => {
                     formData.append('city_id', selectedCityId||'');
 
                   
-                    console.log('Form Data:', formData.toString());
+                    // console.log('Form Data:', formData.toString());
                     // console.log(inputValues.pickupDateTime);
                     const confirmation = await Swal.fire({
                         title: 'Confirm Booking',
@@ -756,7 +750,7 @@ const formatForApi = (dateString: string) => {
 
     return (
         <div className="panel" id="justify_pills">
-            <h5 className="heading_text font-bold dark:text-white-light ml-2 text-center">ADD HOTEL BOOKINGS</h5>
+            <h5 className="heading_text font-bold dark:text-white-light ml-2 text-center">Add Hotel Booking</h5>
 
             <form className="md:space-y-2 ml-3 " onSubmit={handleSubmit(OnSubmit)}>
                 <div className="grid lg:grid-cols-2  p-2 gap-5 Add_form">
@@ -934,35 +928,54 @@ const formatForApi = (dateString: string) => {
                     </div>
                     )}
                     {Employee_admin_id && (
-                    <div className="flex flex-row items-center w-full gap-4 mt-5">
-                            <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                From City<span>*</span>
-                            </label>
-                            <div className="sm:flex-row flex-col center w-full">
-                                <select
-                                    id="From_city"
-                                    className="form-select text-white-dark"
-                                    {...register('From_city', { required: 'Select the City' })}
-                                    onChange={(e) => {
-                                        handle('From_city', e.target.value);
-                                        clearErrors('From_city');
-                                    }}
-                                    // onBlur={() => handleInputBlur('From_city')}
-                                    // onChange={(e)=> handle}
-                                    value={inputValues.From_city}
-                                >
-                                    <option value="">Select a city</option>
-                                    {cities.length > 0 &&
-                                        cities.map((city) => (
-                                            <option key={city.id} value={city.name}>
-                                                {city.name}
-                                            </option>
-                                        ))}
-                                </select>
-                                {errors.From_city && <p style={{ color: 'red', fontSize: '10px' }}>{String(errors.From_city.message)}</p>}
-                            </div>
-                    </div>
+                            <div className="flex flex-row items-center w-full gap-4 mt-5">
+                                <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                    From City<span>*</span>
+                                </label>
+                                <div className="sm:flex-row flex-col center w-full">
+                                <Controller
+                    name="From_city"
+                    control={control}
+                    rules={{ required: 'Select the City' }}
+                    render={({ field }) => (
+                        <Select
+                            id="From_city"
+                            className="Select input text-white-dark"
+                            value={cityoptions.find((option) => option.value === inputValues.From_city)}
+                            onChange={(selectedOption) => {
+                                handleCityChange2(selectedOption, 'From_city');
+                                clearErrors('From_city');
+                                field.onChange(selectedOption);
+                            }}
+                            options={cityoptions}
+                            isClearable
+                            placeholder="--Select--"
+                            classNamePrefix="select"
+                            styles={selectStyles}
+                        />
                     )}
+                />
+                                {errors.From_city && <p style={{ color: 'red', fontSize: '10px' }}>{String(errors.From_city.message)}</p>}
+                                {/* <select
+                                id="ctnSelect1"
+                                className="form-select text-white-dark"
+                                onChange={(e) => handle('Location', e.target.value)}
+                                // onBlur={() => handleInputBlur('Location')}
+                                // onChange={(e)=> handle}
+                                value={inputValues.Location}
+                                required
+                            >
+                                <option value="">Select a city</option>
+                                {cities.length > 0 &&
+                                    cities.map((city) => (
+                                        <option key={city.id} value={city.name}>
+                                            {city.name}
+                                        </option>
+                                    ))}
+                            </select> */}
+                            </div>
+                            </div>
+                        )}
                     {Employee_admin_id && (
                         <div className="flex flex-row items-center w-full gap-4 mt-5">
                             <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">

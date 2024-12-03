@@ -66,6 +66,7 @@ const ActiveUnassignedFlightDetail: React.FC = () => {
 
                     const responseData = await response.json();
                     const data = responseData.response.BookingDetail;
+                    // console.log(data);
                     const status = data.status;
 
                     const return_flight = data.ReturnFlights; // Assuming this comes from API response

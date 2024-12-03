@@ -2375,6 +2375,7 @@ const ActveUnassignBustDetail: React.FC = () => {
                                         </div>
                                     </div>
                                 )}
+                             
                                 {Data.is_invoice == 1 && Data.booking_status !== 'Invoice Cancelled' && (
                                     <div className=" sm:col-span-1  md:col-span-4 lg:col-span-4 grid-rows-7 ">
                                         <div className="py-4 px-6  md:py-6 md:px-5 lg:py-8 lg:px-5 ">

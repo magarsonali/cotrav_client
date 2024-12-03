@@ -273,7 +273,9 @@ const ActiveUnassignedTrainDetail: React.FC = () => {
                                                             </tr>
                                                             <tr>
                                                                 <td className="mb-5 mr-5 table-cell">Approval Date | Time</td>
-                                                                <td className="mb-5 mr-5 table-cell">{formatDate(rowData.auth_accept_time)}</td>
+                                                                <td className="mb-5 mr-5 table-cell">
+                                                                    {rowData.approved_date === '0000-00-00 00:00:00' || 'null'? 'NA' : formatDate(rowData.approved_date)}
+                                                                </td>
                                                             </tr>
                                                             <tr>
                                                                 <td className="mb-5 mr-5 table-cell">Coach Priority Requested </td>
@@ -446,7 +448,9 @@ const ActiveUnassignedTrainDetail: React.FC = () => {
                                                             </tr>
                                                             <tr>
                                                                 <td className="mb-5 mr-5 table-cell">Approval Date | Time</td>
-                                                                <td className="mb-5 mr-5 table-cell">{formatDate(rowData.auth_accept_time)}</td>
+                                                                <td className="mb-5 mr-5 table-cell">
+                                                                    {rowData.approved_date === '0000-00-00 00:00:00' || 'null'? 'NA' : formatDate(rowData.approved_date)}
+                                                                </td>
                                                             </tr>
                                                             <tr>
                                                                 <td className="mb-5 mr-5 table-cell">Coach Priority Requested </td>
@@ -619,7 +623,9 @@ const ActiveUnassignedTrainDetail: React.FC = () => {
                                                             </tr>
                                                             <tr>
                                                                 <td className="mb-5 mr-5 table-cell">Approval Date | Time</td>
-                                                                <td className="mb-5 mr-5 table-cell">{formatDate(rowData.auth_accept_time)}</td>
+                                                                <td className="mb-5 mr-5 table-cell">
+                                                                    {rowData.approved_date === '0000-00-00 00:00:00' || 'null'? 'NA' : formatDate(rowData.approved_date)}
+                                                                </td>
                                                             </tr>
                                                             <tr>
                                                                 <td className="mb-5 mr-5 table-cell">Coach Priority Requested </td>
@@ -792,7 +798,9 @@ const ActiveUnassignedTrainDetail: React.FC = () => {
                                                             </tr>
                                                             <tr>
                                                                 <td className="mb-5 mr-5 table-cell">Approval Date | Time</td>
-                                                                <td className="mb-5 mr-5 table-cell">{formatDate(rowData.auth_accept_time)}</td>
+                                                                <td className="mb-5 mr-5 table-cell">
+                                                                    {rowData.approved_date === '0000-00-00 00:00:00' || 'null'? 'NA' : formatDate(rowData.approved_date)}
+                                                                </td>
                                                             </tr>
                                                             <tr>
                                                                 <td className="mb-5 mr-5 table-cell">Coach Priority Requested </td>
@@ -965,7 +973,9 @@ const ActiveUnassignedTrainDetail: React.FC = () => {
                                                             </tr>
                                                             <tr>
                                                                 <td className="mb-5 mr-5 table-cell">Approval Date | Time</td>
-                                                                <td className="mb-5 mr-5 table-cell">{formatDate(rowData.auth_accept_time)}</td>
+                                                                <td className="mb-5 mr-5 table-cell">
+                                                                    {rowData.approved_date === '0000-00-00 00:00:00' || 'null'? 'NA' : formatDate(rowData.approved_date)}
+                                                                </td>
                                                             </tr>
                                                             <tr>
                                                                 <td className="mb-5 mr-5 table-cell">Coach Priority Requested </td>
@@ -1440,7 +1450,9 @@ const ActiveUnassignedTrainDetail: React.FC = () => {
                                                             </tr>
                                                             <tr>
                                                                 <td className="mb-5 mr-5 table-cell">Approval Date | Time</td>
-                                                                <td className="mb-5 mr-5 table-cell">{formatDate(rowData.auth_accept_time)}</td>
+                                                                <td className="mb-5 mr-5 table-cell">
+                                                                    {rowData.approved_date === '0000-00-00 00:00:00' || 'null'? 'NA' : formatDate(rowData.approved_date)}
+                                                                </td>
                                                             </tr>
                                                             <tr>
                                                                 <td className="mb-5 mr-5 table-cell">Coach Priority Requested </td>

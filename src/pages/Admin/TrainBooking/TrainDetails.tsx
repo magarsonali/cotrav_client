@@ -1319,7 +1319,6 @@ const ActiveUnassignTrainDetail: React.FC = () => {
                                     </div>
                                 </div>
                             )}
-
                             {Data.booking_status == 'Approved' && (
                                 <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-3">
                                     <div className="py-4 px-6  md:py-6 md:px-8 lg:py-8 lg:px-10 ">

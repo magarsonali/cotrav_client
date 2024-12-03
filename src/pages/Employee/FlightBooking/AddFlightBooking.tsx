@@ -111,6 +111,7 @@ const AddTaxiBookings: React.FC = () => {
     const Employee_admin_id = localStorage.getItem('employee_admin_id') == '1';
     const subgroup_id = localStorage.getItem('employee_subgroup_id');
     const group_id = localStorage.getItem('employee_group_id');
+    const has_assessment_codes= localStorage.getItem('employee_has_assessment_codes')=='1';
     const user_type = localStorage.getItem('userRole');
     const [code, setCode] = useState<Assessment[]>([]);
     const [asseCity, setAsseCity] = useState<Assessment_city[]>([]);
@@ -122,26 +123,12 @@ const AddTaxiBookings: React.FC = () => {
     const currentRole = localStorage.getItem('currentRole');
     const [is_flight, setIsFlight] = useState<boolean | null>(null);
     const [is_flight_0, setIsFlight_0] = useState<boolean | null>(null);
-    const [has_assessment_codes, setHasAsessementCodes] = useState<boolean | null>(null);
+   
     const [has_auth_level, setHasAuthLevel] = useState<boolean | null>(null);
     const [has_auth_level2, setHasAuthLevel_2] = useState<boolean | null>(null);
     const [loading, setLoading] = useState(true);
 
-    useEffect(() => {
-        if (currentRole) {
-            const is_flight_0 = localStorage.getItem(`${currentRole}_is_flight`) == '0';
-            const is_flight = localStorage.getItem(`${currentRole}_is_flight`) == '1';
-            const has_auth_level = localStorage.getItem(`${currentRole}_has_auth_level`) === '1';
-            const has_auth_level_2 = localStorage.getItem(`${currentRole}_has_auth_level`) === '0';
-            const has_assessment_codes = localStorage.getItem(`${currentRole}_has_assessment_codes`) === '1';
-
-            setHasAuthLevel(has_auth_level);
-            setHasAuthLevel_2(has_auth_level_2);
-            setIsFlight(is_flight);
-            setIsFlight_0(is_flight_0);
-            setHasAsessementCodes(has_assessment_codes);
-        }
-    }, [currentRole]);
+    
     // const [city, setCity] = useState<string>('');
     const isRtl = useSelector((state: IRootState) => state.themeConfig.rtlClass) === 'rtl' ? true : false;
     const [reqerrors, setReqErrors] = useState<Partial<InputState>>({});
@@ -717,7 +704,7 @@ const AddTaxiBookings: React.FC = () => {
                 </div>
             ) : (
                 <>
-                    <h5 className="heading_text font-bold dark:text-white-light ml-2 text-center">ADD FLIGHT BOOKINGS</h5>
+                    <h5 className="heading_text font-bold dark:text-white-light ml-2 text-center">Add Flight Booking</h5>
                     <form className="md:space-y-2 ml-4" onSubmit={handleSubmit(OnSubmit)}>
                         <div className="grid lg:grid-cols-2  p-2 gap-5 Add_form">
                             <div className="lg:grid-rows-6">

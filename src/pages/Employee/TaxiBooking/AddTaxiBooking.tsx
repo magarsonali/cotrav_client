@@ -125,6 +125,7 @@ const AddTaxiBookings: React.FC = () => {
     const Employee_admin_id = localStorage.getItem('employee_admin_id')=='1';
     const subgroup_id = localStorage.getItem('employee_subgroup_id');
     const group_id = localStorage.getItem('employee_group_id');
+    const has_assessment_codes = localStorage.getItem('employee_has_assessment_codes')=='1';
     const user_type = localStorage.getItem('userRole');
     const [reqerrors, setReqErrors] = useState<Partial<InputState>>({});
 
@@ -138,33 +139,8 @@ const AddTaxiBookings: React.FC = () => {
     const[is_radio, setIsRadio]=useState<boolean | null >(null);
     const[is_radio_0, setIsRadio_0]=useState<boolean | null >(null);
     const[has_auth_level2, setHasAuthLevel_2]=useState<boolean | null >(null);
-    const[has_assessment_codes, setHasAsessementCodes]=useState<boolean | null >(null);
-
-    useEffect(() => {
-        if (currentRole) {
-            const is_local = localStorage.getItem(`${currentRole}_is_local`) === '1';
-            const has_auth_level = localStorage.getItem(`${currentRole}_has_auth_level`) === '1';
-            const is_local_0 = localStorage.getItem(`${currentRole}_is_local`) === '0';
-            const has_auth_level_2 = localStorage.getItem(`${currentRole}_has_auth_level`) === '0';
-            const has_assessment_codes = localStorage.getItem(`${currentRole}_has_assessment_codes`) ==='1';
-            const is_outstation = localStorage.getItem(`${currentRole}_is_outstation`) === '1';
-            const is_outstation_0 = localStorage.getItem(`${currentRole}_is_outstation_0`) === '0';
-            const is_radio = localStorage.getItem(`${currentRole}_is_radio`) === '1';
-            const is_radio_0 = localStorage.getItem(`${currentRole}_is_radio_0`) === '0';
-            // const access_token = localStorage.getItem(`${currentRole}_access_token`);
-            // setAccess_Token(access_token);
-            setIsLocal(is_local);
-            setIsRadio(is_radio);
-            setIsRadio_0(is_radio_0);
-            setOutstation_0(is_outstation_0);
-            setOutstation(is_outstation);
-            setHasAuthLevel(has_auth_level);
-            setIsLocal_0(is_local_0);
-            setHasAuthLevel_2(has_auth_level_2);
-            setHasAsessementCodes(has_assessment_codes);
-           
-        }
-    }, [currentRole]); // The effect runs only when `currentRole` changes
+    
+  
     const {
         register,
         setValue,
@@ -912,8 +888,8 @@ const AddTaxiBookings: React.FC = () => {
                 const data2 = data.response.AssCodes;
                 const formatted: codeOption[] = data.response.AssCodes.map((Assessment: any) => ({
                     key: Assessment.id,
-                    value: `${Assessment.assessment_code}  ${Assessment.code_desc}`,
-                    label: `${Assessment.assessment_code}  ${Assessment.code_desc}`,
+                    value: `${Assessment.assessment_code}`,
+                    label: `${Assessment.code_desc} (${Assessment.assessment_code})`,
                 }));
                 setcodeOptions(formatted);
                 // setCode(data2); // Set the fetched cities to state
@@ -1418,7 +1394,7 @@ const AddTaxiBookings: React.FC = () => {
     return (
         <div className="panel" id="justify_pills">
             <div className="text-center">
-                <h5 className="heading_text font-bold dark:text-white-light ml-2">ADD TAXI BOOKING</h5>
+                <h5 className="heading_text font-bold dark:text-white-light ml-2">Add Taxi Booking</h5>
             </div>
             <div className="mb-5">
                 <Tab.Group>
@@ -1621,7 +1597,40 @@ const AddTaxiBookings: React.FC = () => {
                                             </div>
                                     </div>
                                       )} 
-                                 
+                                   {has_assessment_codes && (
+                                    <div className="flex flex-row items-center w-full gap-4 mt-5">
+                                            <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                                Assessment City<span>*</span>
+                                            </label>
+                                            <div className="sm:flex-row flex-col center w-full">
+                                                <Controller
+                                                    name="assessment_city"
+                                                    control={control}
+                                                    rules={{ required: 'Enter the Assessment code' }}
+                                                    render={({ field }) => (
+                                                        <Select
+                                                            id="assessment_city"
+                                                            className="Select input text-white-dark"
+                                                            {...register('assessment_city', { required: 'Select the Assessment City' })}
+                                                            value={options.find((option) => option.value === inputValues.assessment_city)}
+                                                            onChange={(selectedOption) => {
+                                                                handleCityChange(selectedOption, 'assessment_city');
+                                                                clearErrors('assessment_city');
+                                                                field.onChange(selectedOption);
+                                                            }}
+                                                            options={options}
+                                                            isClearable
+                                                            placeholder="--Select--"
+                                                            classNamePrefix="select"
+                                                            // message={formErrors.assessment_city}
+                                                            styles={selectStyles}
+                                                        />
+                                                    )}
+                                                />
+                                                {reqerrors.assessment_city && <div className="error sm:pl-[calc(-1%+0.5rem)] pl-0 ">{reqerrors.assessment_city}</div>}
+                                            </div>
+                                    </div>
+                                     )} 
                                     </div>
 
                                     <div className='lg:grid-rows-6 '>
@@ -1684,40 +1693,7 @@ const AddTaxiBookings: React.FC = () => {
                                         </div>
                                     </div>
                                     )}
-                                    {has_assessment_codes && (
-                                    <div className="flex flex-row items-center w-full gap-4 mt-5">
-                                            <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                                Assessment City<span>*</span>
-                                            </label>
-                                            <div className="sm:flex-row flex-col center w-full">
-                                                <Controller
-                                                    name="assessment_city"
-                                                    control={control}
-                                                    rules={{ required: 'Enter the Assessment code' }}
-                                                    render={({ field }) => (
-                                                        <Select
-                                                            id="assessment_city"
-                                                            className="Select input text-white-dark"
-                                                            {...register('assessment_city', { required: 'Select the Assessment City' })}
-                                                            value={options.find((option) => option.value === inputValues.assessment_city)}
-                                                            onChange={(selectedOption) => {
-                                                                handleCityChange(selectedOption, 'assessment_city');
-                                                                clearErrors('assessment_city');
-                                                                field.onChange(selectedOption);
-                                                            }}
-                                                            options={options}
-                                                            isClearable
-                                                            placeholder="--Select--"
-                                                            classNamePrefix="select"
-                                                            // message={formErrors.assessment_city}
-                                                            styles={selectStyles}
-                                                        />
-                                                    )}
-                                                />
-                                                {reqerrors.assessment_city && <div className="error sm:pl-[calc(-1%+0.5rem)] pl-0 ">{reqerrors.assessment_city}</div>}
-                                            </div>
-                                    </div>
-                                     )} 
+                                  
                                     <div className="flex flex-row items-center w-full gap-4 mt-5">
                                         <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                             Select Package<span>*</span>
