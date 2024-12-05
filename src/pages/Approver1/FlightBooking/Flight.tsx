@@ -1186,7 +1186,12 @@ const Flight : React.FC = () => {
                        Data: '',
                        Comment:'',
                      })
-    
+                     Swal.fire({
+                      title: 'Booking Rejected',
+                      text: 'The booking has been successfully rejected.',
+                      icon: 'success',
+                      customClass: 'sweet-alerts',
+                  });
                        // Update UI to reflect cancellation
                        setCancelledIds(prevIds => [...prevIds, id]);
                     } else {
@@ -1258,7 +1263,12 @@ const Flight : React.FC = () => {
                     const data = await response.json();
                     if (response.ok && data.success=='1') {
                       // Display success message
-                   
+                      Swal.fire({
+                        title: 'Booking Accepted',
+                        text: 'The booking has been successfully accept.',
+                        icon: 'success',
+                        customClass: 'sweet-alerts',
+                    });
             
                       // Set a timeout to transition from "Accepted" to hidden after 2 seconds
                       setTimeout(() => {
@@ -2774,19 +2784,19 @@ const Flight : React.FC = () => {
                                                               return formatDate(row.spoc_accept_time); // or return an empty string, or a different JSX element
                                                             }
                                                           },},
-                                                        { accessor: 'invoice_date', title: 'Approve', sortable: true, render: (row) => {
-                                                            const isMobileView = window.innerWidth <= 768;
-                                                            if (isMobileView) {
-                                                              return (
-                                                                <div className="table-row">
-                                                                  <span className="label">Approve</span>
-                                                                  <span className="data">{formatDate(row.invoice_date)}</span>
-                                                                </div>
-                                                              );
-                                                            } else {
-                                                              return formatDate(row.invoice_date); // or return an empty string, or a different JSX element
-                                                            }
-                                                          },},
+                                                        // { accessor: 'invoice_date', title: 'Approve', sortable: true, render: (row) => {
+                                                        //     const isMobileView = window.innerWidth <= 768;
+                                                        //     if (isMobileView) {
+                                                        //       return (
+                                                        //         <div className="table-row">
+                                                        //           <span className="label">Approve</span>
+                                                        //           <span className="data">{formatDate(row.invoice_date)}</span>
+                                                        //         </div>
+                                                        //       );
+                                                        //     } else {
+                                                        //       return formatDate(row.invoice_date); // or return an empty string, or a different JSX element
+                                                        //     }
+                                                        //   },},
                                                         { accessor: 'spoc_comment', title: 'Comment', sortable: true, render: (row) => {
                                                             const isMobileView = window.innerWidth <= 768;
                                                             if (isMobileView) {

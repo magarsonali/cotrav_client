@@ -413,9 +413,16 @@ setPieData2(pieData2);
                                 </div>  )}
                             </div>
                         </div>
+                      
                         <div className=" flex items-center justify-center width-adjustment p-6">
                             <div className="h-full w-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none">
                                 <h5 className="font-bold mt-2 text-sm text-center">Upcoming Booking </h5>
+                                  
+                        {loading ? ( // Display loader if loading state is true
+            <div className="loader custom-loader item-center justify-center">
+                <IconLoader className="w-full h-12 animate-[spin_2s_linear_infinite] inline-block align-middle ltr:ml-2 rtl:mr-2 shrink-0" />
+            </div>
+        ) : (
                                 <div className="mb-5">
                                     {pieData1 && pieData1.series.length > 0 ? (
                                         <ReactApexChart options={{ ...pieData1.options, chart: { ...pieData1.options.chart, type: 'pie' } }} series={pieData1.series} type="pie" height="250" />
@@ -426,11 +433,20 @@ setPieData2(pieData2);
                                     )}
                                     {/* <ReactApexChart series={pieData.series} options={pieData.options} className="rounded-lg bg-white dark:bg-black overflow-hidden" type="donut" height={300} /> */}
                                 </div>
+        )}
                             </div>
                         </div>
+       
+          
                         <div className=" flex items-center justify-center width-adjustment p-6">
                             <div className="h-full w-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none">
                                 <h5 className="font-bold mt-2 text-sm text-center">Pending Invoice </h5>
+                                  
+                        {loading ? ( // Display loader if loading state is true
+            <div className="loader custom-loader item-center justify-center">
+                <IconLoader className="w-full h-12 animate-[spin_2s_linear_infinite] inline-block align-middle ltr:ml-2 rtl:mr-2 shrink-0" />
+            </div>
+        ) : (
                                 <div className="mb-4">
                                     {pieData2 && pieData2.series.length > 0 ? (
                                         <ReactApexChart options={{ ...pieData2.options, chart: { ...pieData2.options.chart, type: 'pie' } }} series={pieData2.series} type="pie" height="250" />
@@ -441,8 +457,10 @@ setPieData2(pieData2);
                                     )}
                                     {/* <ReactApexChart series={pieData.series} options={pieData.options} className="rounded-lg bg-white dark:bg-black overflow-hidden" type="donut" height={300} /> */}
                                 </div>
+        )}
                             </div>
                         </div>
+        
                     </div>
                     </div>
                 </div>

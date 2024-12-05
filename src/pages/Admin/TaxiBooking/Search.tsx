@@ -124,11 +124,24 @@ const SerchTaxi: React.FC = () => {
         }
     }, [InputValues]);
     // console.log(access_token);
+   
+   
     const fetchData = async () => {
         try {
-            setLoading(true); // Set loading state to true while fetching data
-            if (access_token) {
-                const user = 'cadmin';
+            // Ensure access_token exists before proceeding
+            if (!access_token) {
+                Swal.fire({
+                    title: 'Authentication Error',
+                    text: 'Access token is missing or invalid.',
+                    customClass: 'sweet-alerts',
+                    confirmButtonText: 'OK',
+                });
+                return;
+            }
+    
+            setLoading(true); // Start loading state
+    
+            const user = 'cadmin';
                 const formData = new URLSearchParams();
                 formData.append('access_token', access_token);
                 formData.append('user', user);
@@ -146,45 +159,71 @@ const SerchTaxi: React.FC = () => {
                     body: formData.toString(),
                 });
 
-                if (!response.ok) {
-                    throw new Error('Network response was not ok');
-                }
-
-                const responseData = await response.json();
-                // console.log(responseData);
-                if (response.ok && responseData.success == '1') {
-                    const data = responseData.response.Bookings;
-                    // console.log(data);
-                    const bookings = data;
-
-                    if (Array.isArray(bookings)) {
-                        setInitialRecords(bookings);
-                        setRecordsData(bookings.slice(0, pageSize));
-                    } else {
-                        console.error('Error: Response data is not an array');
-                    }
-                    // setModal2(false);
-                    setLoading(false); // Set loading state to true while fetching data
+    
+            if (!response.ok) {
+                throw new Error('Network response was not ok');
+            }
+    
+            const responseData = await response.json();
+            console.log(responseData);
+            if (responseData.success === '1') {
+                const bookings = responseData.response.Bookings;
+    
+                if (Array.isArray(bookings)) {
+                    setInitialRecords(bookings); // Set all fetched records
+                    setRecordsData(bookings.slice(0, pageSize)); // Set data for the current page
                 } else {
-                    Swal.fire({
-                        title: 'No result found',
-                        // text: responseData.error || 'Something went wrong. Please try again later.',
-                        // icon: 'error',
-                        customClass: 'sweet-alerts',
-                        confirmButtonText: 'OK',
-                    });
+                    console.error('Error: Response data is not an array');
                 }
+            } else {
+                Swal.fire({
+                    title: 'No Results Found',
+                    text: responseData.error || 'No matching bookings found. Please try different criteria.',
+                    customClass: 'sweet-alerts',
+                    confirmButtonText: 'OK',
+                });
             }
         } catch (error) {
-            console.error('Error fetching data');
+            console.error('Error fetching data:', error);
+            Swal.fire({
+                title: 'Error',
+                text: 'An error occurred while fetching data. Please try again later.',
+                customClass: 'sweet-alerts',
+                confirmButtonText: 'OK',
+            });
+        } finally {
+            setLoading(false); // Ensure loading state is reset
         }
     };
+    
+// console.log(InputValues.reference_no2);
+const handleSearch = async () => {
+    try {
+        // Check if all fields are empty before making the API request
+        const { reference_no2, pickup_location2, date2 ,spoc_name2} = InputValues;
+        if (!reference_no2 && !pickup_location2 && !date2 &&!spoc_name2) {
+            Swal.fire({
+                title: 'Field Required',
+                text: 'Please fill in at least one field to proceed.',
+                customClass: 'sweet-alerts',
+                confirmButtonText: 'OK',
+            });
+            return; // Stop further execution
+        }
 
-    const handleSearch = async () => {
-        try {
-            setLoading(true); // Set loading state to true while fetching data
-            if (access_token) {
-                const user = 'cadmin';
+        if (!access_token) {
+            Swal.fire({
+                title: 'Authentication Error',
+                text: 'Access token is missing or invalid.',
+                customClass: 'sweet-alerts',
+                confirmButtonText: 'OK',
+            });
+            return;
+        }
+
+        setLoading(true); // Set loading state to true while fetching data
+
+        const user = 'cadmin';
                 const formData = new URLSearchParams();
                 formData.append('access_token', access_token);
                 formData.append('user', user);
@@ -202,40 +241,56 @@ const SerchTaxi: React.FC = () => {
                     body: formData.toString(),
                 });
 
-                if (!response.ok) {
-                    throw new Error('Network response was not ok');
-                }
-
-                const responseData = await response.json();
-                // console.log(responseData);
-                if (response.ok && responseData.success == '1') {
-                    const data = responseData.response.Bookings;
-                    // console.log(data);
-                    const bookings = data;
-
-                    if (Array.isArray(bookings)) {
-                        setInitialRecords(bookings);
-                        setRecordsData(bookings.slice(0, pageSize));
-                    } else {
-                        console.error('Error: Response data is not an array');
-                    }
-                    setModal2(false);
-                    setLoading(false); // Set loading state to true while fetching data
-                } else {
-                    Swal.fire({
-                        title: 'No result found',
-                        // text: responseData.error || 'Something went wrong. Please try again later.',
-                        // icon: 'error',
-                        customClass: 'sweet-alerts',
-                        confirmButtonText: 'OK',
-                    });
-                }
-            }
-        } catch (error) {
-            console.error('Error fetching data');
+        if (!response.ok) {
+            throw new Error('Network response was not ok');
         }
-    };
 
+        const responseData = await response.json();
+
+        if (response.ok && responseData.success === '1') {
+            const bookings = responseData.response.Bookings;
+
+            if (Array.isArray(bookings)) {
+                setInitialRecords(bookings);
+                setRecordsData(bookings.slice(0, pageSize)); // Adjust page size as needed
+            } else {
+                console.error('Error: Response data is not an array');
+            }
+
+            // Reset modal and input values after successful fetch
+            setModal2(false);
+            setInputValues({
+                reference_no: '',
+                pickup_datetime: '',
+                spoc_name: '',
+                pickup_location: '',
+                date: '',
+                reference_no2: '',
+                pickup_datetime2: '',
+                spoc_name2: '',
+                pickup_location2: '',
+                date2: '',
+            });
+        } else {
+            Swal.fire({
+                title: 'No result found',
+                text: responseData.error || 'Something went wrong. Please try again later.',
+                customClass: 'sweet-alerts',
+                confirmButtonText: 'OK',
+            });
+        }
+    } catch (error) {
+        console.error('Error fetching data:', error);
+        Swal.fire({
+            title: 'Error',
+            text: 'An error occurred while fetching data. Please try again later.',
+            customClass: 'sweet-alerts',
+            confirmButtonText: 'OK',
+        });
+    } finally {
+        setLoading(false); // Ensure loading is stopped in both success and error cases
+    }
+};
     useEffect(() => {
         setPage(1);
     }, [pageSize]);
@@ -286,6 +341,18 @@ const SerchTaxi: React.FC = () => {
     };
     const handleClear = () => {
         setModal2(false);
+        setInputValues({
+            reference_no: '',
+            pickup_datetime: '',
+            spoc_name: '',
+            pickup_location: '',
+            date: '',
+            reference_no2: '',
+            pickup_datetime2: '',
+            spoc_name2: '',
+            pickup_location2: '',
+            date2: '',
+        })
     };
     const handleSearchDeatils = (rowData: RowData) => {
         // Navigate to home page with data
@@ -471,15 +538,15 @@ const SerchTaxi: React.FC = () => {
                             { accessor: 'booking_date', title: 'Booking Date|Time', sortable: true, render: (rowData: RowData) => formatDate(rowData.booking_date) },
                             { accessor: 'pickup_datetime', title: 'Pickup Date|Time', sortable: true, render: (rowData: RowData) => formatDate(rowData.pickup_datetime) },
                             {
-                                accessor: 'status_company',
+                                accessor: 'status_auth1',
                                 title: 'Client Approval Status',
                                 sortable: true,
                                 render: (rowData: RowData) => {
-                                    if (rowData.status_user == '2') {
+                                    if (rowData.status_auth1 == '2') {
                                         return <span style={{ color: 'red' }}>Cancelled | SPOC</span>;
-                                    } else if (rowData.status_auth1 == '0' && rowData.status_auth2 == '0') {
+                                    } else if (rowData.status_auth1 == '0' && rowData.status_auth1 == '0') {
                                         return <span style={{ color: 'orange' }}>Pending | Approver</span>;
-                                    } else if (rowData.status_auth1 == '2' || rowData.status_auth2 == '2') {
+                                    } else if (rowData.status_auth1 == '2' || rowData.status_auth1 == '2') {
                                         return <span style={{ color: 'red' }}>Rejected | Approver</span>;
                                     } else {
                                         <span style={{ color: 'green' }}>Approved</span>;
@@ -488,7 +555,7 @@ const SerchTaxi: React.FC = () => {
                             },
                             {
                                 accessor: 'status_auth_taxivaxi',
-                                title: ' TaxiVaxi Status',
+                                title: ' Cotrav Status',
                                 sortable: true,
                                 render: (rowData: RowData) => {
                                     if (rowData.status_auth_taxivaxi === '0') {

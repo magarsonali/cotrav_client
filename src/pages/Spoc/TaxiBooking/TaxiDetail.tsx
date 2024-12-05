@@ -84,6 +84,7 @@ interface PackageData {
     approver2_contact: number;
     approver1_contact: number;
     booking_type: string;
+   
 }
 
 const Detail: React.FC = () => {
@@ -317,6 +318,7 @@ const Detail: React.FC = () => {
                     confirmButtonColor: '#d33',
                     cancelButtonColor: '#3085d6',
                     confirmButtonText: 'Yes!',
+                    customClass: 'sweet-alerts',
                 });
                 // console.log(formData.toString());
                 const response = await fetch(`${API_BASE_URL}/taxis/addTaxiFeedbackBooking`, {
@@ -702,7 +704,10 @@ const Detail: React.FC = () => {
                                                                                 : formatDate(rowData.approved_date)}
                                                                         </td>
                                                                     </tr>
-
+                                                                    <tr>
+                                                                        <td className="mb-5 mr-5 table-cell">Booking Status</td>
+                                                                        <td className={`mb-5 mr-5 table-cell ${getStatusClass(Data.booking_status)}`}>{Data.booking_status}</td>
+                                                                    </tr>
                                                                     <tr>
                                                                         <td className="mb-5 mr-5 table-cell">Booking Email</td>
                                                                         <td className="mb-5 mr-5 table-cell">
@@ -747,10 +752,7 @@ const Detail: React.FC = () => {
                                                                         <td className="mb-5 mr-5 table-cell">Pickup Date | Time</td>
                                                                         <td className="mb-5 mr-5 table-cell">{formatDate(rowData.pickup_datetime)}</td>
                                                                     </tr>
-                                                                    <tr>
-                                                                        <td className="mb-5 mr-5 table-cell">Booking Status</td>
-                                                                        <td className={`mb-5 mr-5 table-cell ${getStatusClass(Data.booking_status)}`}>{Data.booking_status}</td>
-                                                                    </tr>
+                                                                   
                                                                     {has_assessment_codes && (
                                                                         <tr>
                                                                             <td className="mb-5 mr-5 table-cell">Assessment Code</td>
@@ -821,11 +823,11 @@ const Detail: React.FC = () => {
                                                                     <tbody>
                                                                         <tr>
                                                                             <td className="mb-5 mr-5 table-cell">Name</td>
-                                                                            <td className="mb-5 mr-5 table-cell">{rowData.user_name}</td>
+                                                                            <td className="mb-5 mr-5 table-cell">{Data.user_name}</td>
                                                                         </tr>
                                                                         <tr>
                                                                             <td className="mb-5 mr-5 table-cell">Contact</td>
-                                                                            <td className="mb-5 mr-5 table-cell">{rowData.user_contact}</td>
+                                                                            <td className="mb-5 mr-5 table-cell">{Data.user_contact}</td>
                                                                         </tr>
                                                                         <tr>
                                                                             <td className="mb-5 mr-5 table-cell">Email</td>
@@ -937,7 +939,9 @@ const Detail: React.FC = () => {
                                         </div>
                                     </div>
                                 )}
-                                {Data.status == null && (
+                               {Data.status === null && (
+
+
                                     <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-3">
                                         <div>
                                             <div className="py-4 px-6  md:py-6 md:px-5 lg:py-8 lg:px-5 ">
@@ -961,6 +965,7 @@ const Detail: React.FC = () => {
                                                                         <td className="mb-5 mr-5 table-cell">Booking Date | Time</td>
                                                                         <td className="mb-5 mr-5 table-cell">{formatDate(rowData.booking_date)}</td>
                                                                     </tr>
+                                                                  
                                                                     <tr>
                                                                         <td className="mb-5 mr-5 table-cell">Approval Date | Time</td>
                                                                         <td className="mb-5 mr-5 table-cell">
@@ -969,7 +974,16 @@ const Detail: React.FC = () => {
                                                                                 : formatDate(rowData.approved_date)}
                                                                         </td>
                                                                     </tr>
-
+                                                                    <tr>
+                                                                        <td className="mb-5 mr-5 table-cell">Booking Status</td>
+                                                                        <td className={`mb-5 mr-5 table-cell ${getStatusClass(Data.booking_status)}`}>{Data.booking_status}</td>
+                                                                    </tr>
+                                                                    {Data.booking_status=='Rejected By Approver'&& (
+                                                                    <tr>
+                                                                        <td className="mb-5 mr-5 table-cell">Rejection Reason</td>
+                                                                        <td className="mb-5 mr-5 table-cell">{rowData.cancel_reason}</td>
+                                                                    </tr>
+                                                                    )}
                                                                     <tr>
                                                                         <td className="mb-5 mr-5 table-cell">Usage Type</td>
                                                                         <td className="mb-5 mr-5 table-cell">{Data.tour_type_name}</td>
@@ -1006,10 +1020,7 @@ const Detail: React.FC = () => {
                                                                         <td className="mb-5 mr-5 table-cell">Pickup Date | Time</td>
                                                                         <td className="mb-5 mr-5 table-cell">{formatDate(rowData.pickup_datetime)}</td>
                                                                     </tr>
-                                                                    <tr>
-                                                                        <td className="mb-5 mr-5 table-cell">Booking Status</td>
-                                                                        <td className={`mb-5 mr-5 table-cell ${getStatusClass(Data.booking_status)}`}>{Data.booking_status}</td>
-                                                                    </tr>
+                                                                   
                                                                     {has_assessment_codes && (
                                                                         <tr>
                                                                             <td className="mb-5 mr-5 table-cell">Assessment Code</td>
@@ -1020,6 +1031,7 @@ const Detail: React.FC = () => {
                                                                         <td className="mb-5 mr-5 table-cell"> Reason For Booking</td>
                                                                         <td className="mb-5 mr-5 table-cell">{rowData.reason_booking}</td>
                                                                     </tr>
+                                                                   
                                                                 </tbody>
                                                             </table>
                                                         </div>
@@ -1041,11 +1053,11 @@ const Detail: React.FC = () => {
                                                                     <tbody>
                                                                         <tr>
                                                                             <td className="mb-5 mr-5 table-cell">Name</td>
-                                                                            <td className="mb-5 mr-5 table-cell">{rowData.user_name}</td>
+                                                                            <td className="mb-5 mr-5 table-cell">{Data.user_name}</td>
                                                                         </tr>
                                                                         <tr>
                                                                             <td className="mb-5 mr-5 table-cell">Contact</td>
-                                                                            <td className="mb-5 mr-5 table-cell">{rowData.user_contact}</td>
+                                                                            <td className="mb-5 mr-5 table-cell">{Data.user_contact}</td>
                                                                         </tr>
                                                                         <tr>
                                                                             <td className="mb-5 mr-5 table-cell">Email</td>
@@ -1217,7 +1229,7 @@ const Detail: React.FC = () => {
                                         </div>
                                     </div>
                                 )}
-                                {Data.status == 'Cancelled' && (
+                                 {Data.status === 'Cancelled' && (
                                     <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-3">
                                         <div>
                                             <div className="py-4 px-6  md:py-6 md:px-5 lg:py-8 lg:px-5 ">
@@ -1249,12 +1261,21 @@ const Detail: React.FC = () => {
                                                                                 : formatDate(rowData.approved_date)}
                                                                         </td>
                                                                     </tr>
-
+                                                                    <tr>
+                                                                        <td className="mb-5 mr-5 table-cell">Booking Status</td>
+                                                                        <td className={`mb-5 mr-5 table-cell ${getStatusClass(Data.booking_status)}`}>{Data.booking_status}</td>
+                                                                    </tr>
+                                                                    {Data.booking_status=='Rejected By Approver'&& (
+                                                                    <tr>
+                                                                        <td className="mb-5 mr-5 table-cell">Rejection Reason</td>
+                                                                        <td className="mb-5 mr-5 table-cell">{rowData.cancel_reason}</td>
+                                                                    </tr>
+                                                                    )}
                                                                     <tr>
                                                                         <td className="mb-5 mr-5 table-cell">Usage Type</td>
-                                                                        <td className="mb-5 mr-5 table-cell">{rowData.tour_type_name}</td>
+                                                                        <td className="mb-5 mr-5 table-cell">{Data.tour_type_name}</td>
                                                                     </tr>
-                                                                  {(Package === 'Local' || Package === 'Outstation') && (
+                                                                    {(Package === 'Local' || Package === 'Outstation') && (
                                                                     <tr>
                                                                         <td className="mb-5 mr-5 table-cell">Taxi Type</td>
                                                                         <td className="mb-5 mr-5 table-cell">{rowData.taxi_type_name}</td>
@@ -1286,10 +1307,7 @@ const Detail: React.FC = () => {
                                                                         <td className="mb-5 mr-5 table-cell">Pickup Date | Time</td>
                                                                         <td className="mb-5 mr-5 table-cell">{formatDate(rowData.pickup_datetime)}</td>
                                                                     </tr>
-                                                                    <tr>
-                                                                        <td className="mb-5 mr-5 table-cell">Booking Status</td>
-                                                                        <td className={`mb-5 mr-5 table-cell ${getStatusClass(Data.booking_status)}`}>{Data.booking_status}</td>
-                                                                    </tr>
+                                                                   
                                                                     {has_assessment_codes && (
                                                                         <tr>
                                                                             <td className="mb-5 mr-5 table-cell">Assessment Code</td>
@@ -1300,6 +1318,7 @@ const Detail: React.FC = () => {
                                                                         <td className="mb-5 mr-5 table-cell"> Reason For Booking</td>
                                                                         <td className="mb-5 mr-5 table-cell">{rowData.reason_booking}</td>
                                                                     </tr>
+                                                                   
                                                                 </tbody>
                                                             </table>
                                                         </div>
@@ -1321,11 +1340,11 @@ const Detail: React.FC = () => {
                                                                     <tbody>
                                                                         <tr>
                                                                             <td className="mb-5 mr-5 table-cell">Name</td>
-                                                                            <td className="mb-5 mr-5 table-cell">{rowData.user_name}</td>
+                                                                            <td className="mb-5 mr-5 table-cell">{Data.user_name}</td>
                                                                         </tr>
                                                                         <tr>
                                                                             <td className="mb-5 mr-5 table-cell">Contact</td>
-                                                                            <td className="mb-5 mr-5 table-cell">{rowData.user_contact}</td>
+                                                                            <td className="mb-5 mr-5 table-cell">{Data.user_contact}</td>
                                                                         </tr>
                                                                         <tr>
                                                                             <td className="mb-5 mr-5 table-cell">Email</td>
@@ -1463,7 +1482,6 @@ const Detail: React.FC = () => {
                                                                                         Passenger {index + 1}
                                                                                     </td>
                                                                                 </tr>
-
                                                                                 <tr>
                                                                                     <td className="mb-5 mr-5 table-cell">Employee Id</td>
                                                                                     <td className="mb-5 mr-5 table-cell">{passenger.people_cid}</td>
@@ -1498,6 +1516,7 @@ const Detail: React.FC = () => {
                                         </div>
                                     </div>
                                 )}
+                              
                                 {Data.status == 'Active' && (
                                     <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-3">
                                         <div>
@@ -1530,7 +1549,10 @@ const Detail: React.FC = () => {
                                                                                 : formatDate(rowData.approved_date)}
                                                                         </td>
                                                                     </tr>
-
+                                                                    <tr>
+                                                                        <td className="mb-5 mr-5 table-cell">Booking Status</td>
+                                                                        <td className={`mb-5 mr-5 table-cell ${getStatusClass(Data.booking_status)}`}>{Data.booking_status}</td>
+                                                                    </tr>
                                                                     <tr>
                                                                         <td className="mb-5 mr-5 table-cell">Usage Type</td>
                                                                         <td className="mb-5 mr-5 table-cell">{rowData.tour_type_name}</td>
@@ -1567,10 +1589,7 @@ const Detail: React.FC = () => {
                                                                         <td className="mb-5 mr-5 table-cell">Pickup Date | Time</td>
                                                                         <td className="mb-5 mr-5 table-cell">{formatDate(rowData.pickup_datetime)}</td>
                                                                     </tr>
-                                                                    <tr>
-                                                                        <td className="mb-5 mr-5 table-cell">Booking Status</td>
-                                                                        <td className={`mb-5 mr-5 table-cell ${getStatusClass(Data.booking_status)}`}>{Data.booking_status}</td>
-                                                                    </tr>
+                                                                    
                                                                     {has_assessment_codes && (
                                                                         <tr>
                                                                             <td className="mb-5 mr-5 table-cell">Assessment Code</td>
@@ -1602,11 +1621,11 @@ const Detail: React.FC = () => {
                                                                     <tbody>
                                                                         <tr>
                                                                             <td className="mb-5 mr-5 table-cell">Name</td>
-                                                                            <td className="mb-5 mr-5 table-cell">{rowData.user_name}</td>
+                                                                            <td className="mb-5 mr-5 table-cell">{Data.user_name}</td>
                                                                         </tr>
                                                                         <tr>
                                                                             <td className="mb-5 mr-5 table-cell">Contact</td>
-                                                                            <td className="mb-5 mr-5 table-cell">{rowData.user_contact}</td>
+                                                                            <td className="mb-5 mr-5 table-cell">{Data.user_contact}</td>
                                                                         </tr>
                                                                         <tr>
                                                                             <td className="mb-5 mr-5 table-cell">Email</td>
@@ -1811,7 +1830,10 @@ const Detail: React.FC = () => {
                                                                                     : formatDate(rowData.approved_date)}
                                                                             </td>
                                                                         </tr>
-
+                                                                        <tr>
+                                                                        <td className="mb-5 mr-5 table-cell">Booking Status</td>
+                                                                        <td className={`mb-5 mr-5 table-cell ${getStatusClass(Data.booking_status)}`}>{Data.booking_status}</td>
+                                                                    </tr>
                                                                         <tr>
                                                                             <td className="mb-5 mr-5 table-cell">Usage Type</td>
                                                                             <td className="mb-5 mr-5 table-cell">{Data.tour_type_name} </td>
@@ -1845,10 +1867,7 @@ const Detail: React.FC = () => {
                                                                             <td className="mb-5 mr-5 table-cell">Pickup Date | Time</td>
                                                                             <td className="mb-5 mr-5 table-cell">{formatDate(Data.pickup_datetime)}</td>
                                                                         </tr>
-                                                                        <tr>
-                                                                            <td className="mb-5 mr-5 table-cell">Booking Status </td>
-                                                                            <td className={`mb-5 mr-5 table-cell ${getStatusClass(Data.booking_status)}`}>{Data.booking_status}</td>
-                                                                        </tr>
+                                                                        
                                                                         {has_assessment_codes && (
                                                                             <tr>
                                                                                 <td className="mb-5 mr-5 table-cell">Assessment Code / Project Code:</td>
@@ -2520,11 +2539,11 @@ const Detail: React.FC = () => {
                                                                         <tbody>
                                                                             <tr>
                                                                                 <td className="mb-5 mr-5 table-cell">Name</td>
-                                                                                <td className="mb-5 mr-5 table-cell">{rowData.user_name}</td>
+                                                                                <td className="mb-5 mr-5 table-cell">{Data.user_name}</td>
                                                                             </tr>
                                                                             <tr>
                                                                                 <td className="mb-5 mr-5 table-cell">Contact</td>
-                                                                                <td className="mb-5 mr-5 table-cell">{rowData.user_contact}</td>
+                                                                                <td className="mb-5 mr-5 table-cell">{Data.user_contact}</td>
                                                                             </tr>
                                                                             <tr>
                                                                                 <td className="mb-5 mr-5 table-cell">Email</td>
@@ -2749,7 +2768,10 @@ const Detail: React.FC = () => {
                                                                                 : formatDate(rowData.approved_date)}
                                                                         </td>
                                                                     </tr>
-
+                                                                    <tr>
+                                                                        <td className="mb-5 mr-5 table-cell">Booking Status</td>
+                                                                        <td className={`mb-5 mr-5 table-cell ${getStatusClass(Data.booking_status)}`}>{Data.booking_status}</td>
+                                                                    </tr>
                                                                     <tr>
                                                                         <td className="mb-5 mr-5 table-cell">Usage Type</td>
                                                                         <td className="mb-5 mr-5 table-cell">{Data.tour_type_name}</td>
@@ -2786,10 +2808,7 @@ const Detail: React.FC = () => {
                                                                         <td className="mb-5 mr-5 table-cell">Pickup Date | Time</td>
                                                                         <td className="mb-5 mr-5 table-cell">{formatDate(rowData.pickup_datetime)}</td>
                                                                     </tr>
-                                                                    <tr>
-                                                                        <td className="mb-5 mr-5 table-cell">Booking Status</td>
-                                                                        <td className={`mb-5 mr-5 table-cell ${getStatusClass(Data.booking_status)}`}>{Data.booking_status}</td>
-                                                                    </tr>
+                                                                 
                                                                     {has_assessment_codes && (
                                                                         <tr>
                                                                             <td className="mb-5 mr-5 table-cell">Assessment Code</td>
@@ -2842,11 +2861,11 @@ const Detail: React.FC = () => {
                                                                     <tbody>
                                                                         <tr>
                                                                             <td className="mb-5 mr-5 table-cell">Name</td>
-                                                                            <td className="mb-5 mr-5 table-cell">{rowData.user_name}</td>
+                                                                            <td className="mb-5 mr-5 table-cell">{Data.user_name}</td>
                                                                         </tr>
                                                                         <tr>
                                                                             <td className="mb-5 mr-5 table-cell">Contact</td>
-                                                                            <td className="mb-5 mr-5 table-cell">{rowData.user_contact}</td>
+                                                                            <td className="mb-5 mr-5 table-cell">{Data.user_contact}</td>
                                                                         </tr>
                                                                         <tr>
                                                                             <td className="mb-5 mr-5 table-cell">Email</td>

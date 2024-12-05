@@ -130,74 +130,111 @@ const serachFlight = () => {
     //         console.error('Error fetching data');
     //     }
     // };
+   
     useEffect(() => {
         if (InputValues.reference_no4 || InputValues.prn_no3 || InputValues.date4 || InputValues.spoc_name4 || InputValues.city3) {
             fetchData();
         }
     }, [InputValues]);
-    // console.log(access_token);
+    
     const fetchData = async () => {
         try {
-            setLoading(true); // Set loading state to true while fetching data
-            if (access_token) {
-                const user = 'spoc';
-                const formData = new URLSearchParams();
-                formData.append('access_token', access_token);
-                formData.append('user', user);
-                formData.append('booking_id', InputValues.reference_no4);
-                formData.append('pickup_date', InputValues.date4);
-                // formData.append('spoc_name', InputValues.spoc_name4);
-                formData.append('pnr_no', InputValues.prn_no3);
-                formData.append('city', InputValues.city3);
-
-                // console.log(formData.toString());
-                const response = await fetch(`${API_BASE_URL}/search/searchSpocFlightBookings `, {
-                    method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/x-www-form-urlencoded',
-                    },
-                    body: formData.toString(),
+            // Ensure access_token exists before proceeding
+            if (!access_token) {
+                Swal.fire({
+                    title: 'Authentication Error',
+                    text: 'Access token is missing or invalid.',
+                    customClass: 'sweet-alerts',
+                    confirmButtonText: 'OK',
                 });
+                return;
+            }
+    
+            setLoading(true); // Start loading state
+    
+            const user = 'spoc';
+            const formData = new URLSearchParams();
+            formData.append('access_token', access_token);
+            formData.append('user', user);
+            formData.append('booking_id', InputValues.reference_no4);
+            formData.append('pickup_date', InputValues.date4);
+            // formData.append('spoc_name', InputValues.spoc_name4);
+            formData.append('pnr_no', InputValues.prn_no3);
+            formData.append('city', InputValues.city3);
 
-                if (!response.ok) {
-                    throw new Error('Network response was not ok');
-                }
+            // console.log(formData.toString());
+            const response = await fetch(`${API_BASE_URL}/search/searchSpocFlightBookings `, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/x-www-form-urlencoded',
+                },
+                body: formData.toString(),
+            });
 
-                const responseData = await response.json();
-                if (response.ok && responseData.success == '1') {
-                    // console.log(responseData);
-                    const data = responseData.response.Bookings;
-                    // console.log(data);
-                    const bookings = data;
-
-                    if (Array.isArray(bookings)) {
-                        setInitialRecords(bookings);
-                        setRecordsData(bookings.slice(0, pageSize));
-                    } else {
-                        console.error('Error: Response data is not an array');
-                    }
-                    // setModal2(false);
-                    setLoading(false); // Set loading state to true while fetching data
+            if (!response.ok) {
+                throw new Error('Network response was not ok');
+            }
+    
+            const responseData = await response.json();
+    
+            if (responseData.success === '1') {
+                const bookings = responseData.response.Bookings;
+    
+                if (Array.isArray(bookings)) {
+                    setInitialRecords(bookings); // Set all fetched records
+                    setRecordsData(bookings.slice(0, pageSize)); // Set data for the current page
                 } else {
-                    // Swal.fire({
-                    //     title: 'No result found',
-                    //     // text: responseData.error || 'Something went wrong. Please try again later.',
-                    //     // icon: 'error',
-                    //     customClass: 'sweet-alerts',
-                    //     confirmButtonText: 'OK',
-                    // });
+                    console.error('Error: Response data is not an array');
                 }
+            } else {
+                Swal.fire({
+                    title: 'No Results Found',
+                    text: responseData.error || 'No matching bookings found. Please try different criteria.',
+                    customClass: 'sweet-alerts',
+                    confirmButtonText: 'OK',
+                });
             }
         } catch (error) {
-            console.error('Error fetching data');
+            console.error('Error fetching data:', error);
+            Swal.fire({
+                title: 'Error',
+                text: 'An error occurred while fetching data. Please try again later.',
+                customClass: 'sweet-alerts',
+                confirmButtonText: 'OK',
+            });
+        } finally {
+            setLoading(false); // Ensure loading state is reset
         }
     };
+    
+// console.log(InputValues.reference_no2);
+const handleSearch = async () => {
+    try {
+        // Check if all fields are empty before making the API request
+        const { reference_no, prn_no, date, city } = InputValues;
+        if (!reference_no && !prn_no && !date &&!city) {
+            Swal.fire({
+                title: 'Field Required',
+                text: 'Please fill in at least one field to proceed.',
+                customClass: 'sweet-alerts',
+                confirmButtonText: 'OK',
+            });
+            return; // Stop further execution
+        }
 
-    const handleSearch = async () => {
-        try {
-            setLoading(true); // Set loading state to true while fetching data
-            if (access_token) {
-                const user = 'spoc';
+        if (!access_token) {
+            Swal.fire({
+                title: 'Authentication Error',
+                text: 'Access token is missing or invalid.',
+                customClass: 'sweet-alerts',
+                confirmButtonText: 'OK',
+            });
+            return;
+        }
+
+        setLoading(true); // Set loading state to true while fetching data
+
+        const user = 'spoc';
                 const formData = new URLSearchParams();
                 formData.append('access_token', access_token);
                 formData.append('user', user);
@@ -216,39 +253,58 @@ const serachFlight = () => {
                     body: formData.toString(),
                 });
 
-                if (!response.ok) {
-                    throw new Error('Network response was not ok');
-                }
-
-                const responseData = await response.json();
-                if (response.ok && responseData.success == '1') {
-                    // console.log(responseData);
-                    const data = responseData.response.Bookings;
-                    // console.log(data);
-                    const bookings = data;
-
-                    if (Array.isArray(bookings)) {
-                        setInitialRecords(bookings);
-                        setRecordsData(bookings.slice(0, pageSize));
-                    } else {
-                        console.error('Error: Response data is not an array');
-                    }
-                    setModal2(false);
-                    setLoading(false); // Set loading state to true while fetching data
-                } else {
-                    Swal.fire({
-                        title: 'No result found',
-                        // text: responseData.error || 'Something went wrong. Please try again later.',
-                        // icon: 'error',
-                        customClass: 'sweet-alerts',
-                        confirmButtonText: 'OK',
-                    });
-                }
-            }
-        } catch (error) {
-            console.error('Error fetching data');
+        if (!response.ok) {
+            throw new Error('Network response was not ok');
         }
-    };
+
+        const responseData = await response.json();
+
+        if (response.ok && responseData.success === '1') {
+            const bookings = responseData.response.Bookings;
+
+            if (Array.isArray(bookings)) {
+                setInitialRecords(bookings);
+                setRecordsData(bookings.slice(0, pageSize)); // Adjust page size as needed
+            } else {
+                console.error('Error: Response data is not an array');
+            }
+
+            // Reset modal and input values after successful fetch
+            setModal2(false);
+            setInputValues({
+                reference_no4: '',
+                // pickup_datetime2: '',
+                spoc_name4: '',
+                city3: '',
+                prn_no3: '',
+                date4: '',
+                reference_no: '',
+                // pickup_datetime2: '',
+                spoc_name: '',
+                city: '',
+                prn_no: '',
+                date: '',
+            });
+        } else {
+            Swal.fire({
+                title: 'No result found',
+                text: responseData.error || 'Something went wrong. Please try again later.',
+                customClass: 'sweet-alerts',
+                confirmButtonText: 'OK',
+            });
+        }
+    } catch (error) {
+        // console.error('Error fetching data:', error);
+        Swal.fire({
+            title: 'Error',
+            text: 'An error occurred while fetching data. Please try again later.',
+            customClass: 'sweet-alerts',
+            confirmButtonText: 'OK',
+        });
+    } finally {
+        setLoading(false); // Ensure loading is stopped in both success and error cases
+    }
+};
 
     useEffect(() => {
         setPage(1);
@@ -298,6 +354,23 @@ const serachFlight = () => {
         // Navigate to home page with data
         navigate(`/Spoc/Flight/view/${rowData.id}`, { state: { rowData } });
     };
+    const handleClear = async()=>{
+        setModal2(false);
+        setInputValues({
+            reference_no4: '',
+        // pickup_datetime2: '',
+        spoc_name4: '',
+        city3: '',
+        prn_no3: '',
+        date4: '',
+        reference_no: '',
+        // pickup_datetime2: '',
+        spoc_name: '',
+        city: '',
+        prn_no: '',
+        date: '',
+        });
+        }
     return (
         <div>
             <div className="panel mt-6">
@@ -338,7 +411,7 @@ const serachFlight = () => {
                                     <Dialog.Panel as="div" className="panel my-8 w-full max-w-lg overflow-hidden rounded-lg border-0 p-0 text-black dark:text-white-dark">
                                         <div className="flex items-center justify-between bg-[#fbfbfb] px-5 py-3 dark:bg-[#121c2c]">
                                             <div className="text-sm font-bold">Search Hotel Booking</div>
-                                            <button type="button" className="text-white-dark hover:text-dark" style={{ color: 'red' }} onClick={() => setModal2(false)}>
+                                            <button type="button" className="text-white-dark hover:text-dark" style={{ color: 'red' }} onClick={handleClear}>
                                                 <IconX />
                                             </button>
                                         </div>
@@ -359,12 +432,12 @@ const serachFlight = () => {
                                     </div>
                                     <div className="flex sm:flex-row flex-col">
                                         <label htmlFor="flightprn" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                            PRN NO
+                                            PNR NO
                                         </label>
                                         <input
                                             id="flightprn"
                                             type="text"
-                                            placeholder="PRN"
+                                            placeholder="PNR"
                                             className="form-input text-white-dark"
                                             value={InputValues.prn_no}
                                             onChange={(e) => handleInputChange('prn_no', e.target.value)}

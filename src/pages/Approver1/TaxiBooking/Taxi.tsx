@@ -932,6 +932,13 @@ const Taxi: React.FC = () => {
                             Data: '',
                             Comment: '',
                         });
+                        Swal.fire({
+                            title: 'Booking Rejected',
+                            text: 'The booking has been successfully rejected.',
+                            icon: 'success',
+                            customClass: 'sweet-alerts',
+                        });
+                        
 
                         // Update UI to reflect cancellation
                         setCancelledIds((prevIds) => [...prevIds, id]);
@@ -1000,6 +1007,12 @@ const Taxi: React.FC = () => {
                     const data = await response.json();
                     // console.log(data);
                     if (response.ok && data.success === '1') {
+                        Swal.fire({
+                            title: 'Booking Accepted',
+                            text: 'The booking has been successfully accept.',
+                            icon: 'success',
+                            customClass: 'sweet-alerts',
+                        });
                         // Display success message
 // Immediately show "Accepted"
 setAcceptIds((prevIds) => [...prevIds, id]);
@@ -1047,7 +1060,7 @@ setAcceptIds((prevIds) => [...prevIds, id]);
         }
 
         return isAccepted ? (
-            <p style={{ color: 'green' }}>Approved</p>
+            <p style={{ color: 'blue' }}>Approved</p>
         ) : (
             <button className="btn btn-success datatable-icon success" onClick={() => handleAccept(rowData)}>
                 Approve

@@ -218,7 +218,7 @@ const LoginWithOTP = () => {
     const handleRoleSelection = (selectedRole: any) => {
         navigateToDashboard(selectedRole.name, selectedRole.data);
     };
-
+// console.log(validationCode);
     const navigateToDashboard = (roleName: string, roleData: any) => {
         switch (roleName) {
             case 'Employee':
@@ -235,6 +235,7 @@ const LoginWithOTP = () => {
                 localStorage.setItem('userRole', 'employee');
                 localStorage.setItem('employee_has_assessment_codes', roleData.has_assessment_codes);
                 localStorage.setItem('employee_has_auth_level', roleData.has_auth_level);
+                localStorage.setItem('employee_has_employee_booking_access', roleData.has_employee_booking_access);
     
                 navigate('/Employee/Dashboard', { replace: true });
                 break;
@@ -340,6 +341,7 @@ const LoginWithOTP = () => {
             if (responseData.success === '1') {
                 // OTP resent successfully
                 setValidationCode(responseData.response.Employee.validation_code);
+
                 setOtpExpiration(Date.now() + 3 * 60 * 1000); // Reset expiration time
                 setIsOtpSent(true);
                 setTimeLeft(60); // Reset timer

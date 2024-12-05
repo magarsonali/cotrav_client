@@ -36,6 +36,7 @@ interface PackageData {
     hour_rate: string;
     base_rate: string;
     user_email: string;
+    auth_reject_reason:string;
 }
 interface Invoice {
     total: string;
@@ -540,6 +541,10 @@ const ActiveUnassignedTrainDetail: React.FC = () => {
                                                                 </td>
                                                             </tr>
                                                             <tr>
+                                                                <td className="mb-5 mr-5 table-cell">Booking Status</td>
+                                                                <td className={`mb-5 mr-5 table-cell ${getStatusClass(Data.booking_status)}`}>{Data.booking_status}</td>
+                                                            </tr>
+                                                            <tr>
                                                                 <td className="mb-5 mr-5 table-cell">Coach Priority Requested </td>
                                                                 <td className="mb-5 mr-5 table-cell">
                                                                     {rowData.coach_type_priority_1}
@@ -566,10 +571,7 @@ const ActiveUnassignedTrainDetail: React.FC = () => {
                                                                 <td className="mb-5 mr-5 table-cell">Pickup Date|Time</td>
                                                                 <td className="mb-5 mr-5 table-cell"> {formatDateTime(rowData.time_range)}</td>
                                                             </tr>
-                                                            <tr>
-                                                                <td className="mb-5 mr-5 table-cell">Booking Status</td>
-                                                                <td className={`mb-5 mr-5 table-cell ${getStatusClass(Data.booking_status)}`}>{Data.booking_status}</td>
-                                                            </tr>
+                                                           
                                                             {has_assessment_codes && (
                                                                 <tr>
                                                                     <td className="mb-5 mr-5 table-cell">Assessment Code:</td>
@@ -690,6 +692,10 @@ const ActiveUnassignedTrainDetail: React.FC = () => {
                                                                 </td>
                                                             </tr>
                                                             <tr>
+                                                                <td className="mb-5 mr-5 table-cell">Booking Status</td>
+                                                                <td className={`mb-5 mr-5 table-cell ${getStatusClass(Data.booking_status)}`}>{Data.booking_status}</td>
+                                                            </tr>
+                                                            <tr>
                                                                 <td className="mb-5 mr-5 table-cell">Coach Priority Requested </td>
                                                                 <td className="mb-5 mr-5 table-cell">
                                                                     {rowData.coach_type_priority_1}
@@ -716,10 +722,7 @@ const ActiveUnassignedTrainDetail: React.FC = () => {
                                                                 <td className="mb-5 mr-5 table-cell">Pickup Date|Time</td>
                                                                 <td className="mb-5 mr-5 table-cell"> {formatDateTime(rowData.time_range)}</td>
                                                             </tr>
-                                                            <tr>
-                                                                <td className="mb-5 mr-5 table-cell">Booking Status</td>
-                                                                <td className={`mb-5 mr-5 table-cell ${getStatusClass(Data.booking_status)}`}>{Data.booking_status}</td>
-                                                            </tr>
+                                                           
                                                             {has_assessment_codes && (
                                                                 <tr>
                                                                     <td className="mb-5 mr-5 table-cell">Assessment Code:</td>
@@ -840,6 +843,10 @@ const ActiveUnassignedTrainDetail: React.FC = () => {
                                                                 </td>
                                                             </tr>
                                                             <tr>
+                                                                <td className="mb-5 mr-5 table-cell">Booking Status</td>
+                                                                <td className={`mb-5 mr-5 table-cell ${getStatusClass(Data.booking_status)}`}>{Data.booking_status}</td>
+                                                            </tr>
+                                                            <tr>
                                                                 <td className="mb-5 mr-5 table-cell">Coach Priority Requested </td>
                                                                 <td className="mb-5 mr-5 table-cell">
                                                                     {rowData.coach_type_priority_1}
@@ -866,10 +873,7 @@ const ActiveUnassignedTrainDetail: React.FC = () => {
                                                                 <td className="mb-5 mr-5 table-cell">Pickup Date|Time</td>
                                                                 <td className="mb-5 mr-5 table-cell"> {formatDateTime(rowData.time_range)}</td>
                                                             </tr>
-                                                            <tr>
-                                                                <td className="mb-5 mr-5 table-cell">Booking Status</td>
-                                                                <td className={`mb-5 mr-5 table-cell ${getStatusClass(Data.booking_status)}`}>{Data.booking_status}</td>
-                                                            </tr>
+                                                            
                                                             {has_assessment_codes && (
                                                                 <tr>
                                                                     <td className="mb-5 mr-5 table-cell">Assessment Code:</td>
@@ -990,6 +994,15 @@ const ActiveUnassignedTrainDetail: React.FC = () => {
                                                                 </td>
                                                             </tr>
                                                             <tr>
+                                                                <td className="mb-5 mr-5 table-cell">Booking Status</td>
+                                                                <td className={`mb-5 mr-5 table-cell ${getStatusClass(Data.booking_status)}`}>{Data.booking_status}</td>
+                                                            </tr>
+                                                            <tr>
+                                                            <td className="mb-5 mr-5 table-cell">Rejection Resaon</td>
+                                                            <td className="mb-5 mr-5 table-cell">{Data.auth_reject_reason}</td>
+                                                        </tr>
+                                                            
+                                                            <tr>
                                                                 <td className="mb-5 mr-5 table-cell">Coach Priority Requested </td>
                                                                 <td className="mb-5 mr-5 table-cell">
                                                                     {rowData.coach_type_priority_1}
@@ -1016,10 +1029,7 @@ const ActiveUnassignedTrainDetail: React.FC = () => {
                                                                 <td className="mb-5 mr-5 table-cell">Pickup Date|Time</td>
                                                                 <td className="mb-5 mr-5 table-cell"> {formatDateTime(rowData.time_range)}</td>
                                                             </tr>
-                                                            <tr>
-                                                                <td className="mb-5 mr-5 table-cell">Booking Status</td>
-                                                                <td className={`mb-5 mr-5 table-cell ${getStatusClass(Data.booking_status)}`}>{Data.booking_status}</td>
-                                                            </tr>
+                                                           
                                                             {has_assessment_codes && (
                                                                 <tr>
                                                                     <td className="mb-5 mr-5 table-cell">Assessment Code:</td>
@@ -1140,6 +1150,10 @@ const ActiveUnassignedTrainDetail: React.FC = () => {
                                                                 </td>
                                                             </tr>
                                                             <tr>
+                                                                <td className="mb-5 mr-5 table-cell">Booking Status</td>
+                                                                <td className={`mb-5 mr-5 table-cell ${getStatusClass(Data.booking_status)}`}>{Data.booking_status}</td>
+                                                            </tr>
+                                                            <tr>
                                                                 <td className="mb-5 mr-5 table-cell">Coach Priority Requested </td>
                                                                 <td className="mb-5 mr-5 table-cell">
                                                                     {rowData.coach_type_priority_1}
@@ -1166,10 +1180,7 @@ const ActiveUnassignedTrainDetail: React.FC = () => {
                                                                 <td className="mb-5 mr-5 table-cell">Pickup Date|Time</td>
                                                                 <td className="mb-5 mr-5 table-cell"> {formatDateTime(rowData.time_range)}</td>
                                                             </tr>
-                                                            <tr>
-                                                                <td className="mb-5 mr-5 table-cell">Booking Status</td>
-                                                                <td className={`mb-5 mr-5 table-cell ${getStatusClass(Data.booking_status)}`}>{Data.booking_status}</td>
-                                                            </tr>
+                                                            
                                                             {has_assessment_codes && (
                                                                 <tr>
                                                                     <td className="mb-5 mr-5 table-cell">Assessment Code:</td>
@@ -1286,6 +1297,10 @@ const ActiveUnassignedTrainDetail: React.FC = () => {
                                                                     <td className="mb-5 mr-5 table-cell">Approval Date | Time </td>
                                                                     <td className="mb-5 mr-5 table-cell">{formatDate(rowData.auth_accept_time)}</td>
                                                                 </tr>
+                                                                <tr>
+                                                                <td className="mb-5 mr-5 table-cell">Booking Status</td>
+                                                                <td className={`mb-5 mr-5 table-cell ${getStatusClass(Data.booking_status)}`}>{Data.booking_status}</td>
+                                                            </tr>
                                                                 {/* <tr>
                                             <td className="mb-5 mr-5 table-cell">Booking Email</td>
                                             <td className="mb-5 mr-5 table-cell" style={{color:'red'}}>Email Not Attached</td>
@@ -1329,10 +1344,7 @@ const ActiveUnassignedTrainDetail: React.FC = () => {
                                                                         </td>
                                                                     </tr>
                                                                 )}
-                                                                <tr>
-                                                                    <td className="mb-5 mr-5 table-cell">Booking Status</td>
-                                                                    <td className={`mb-5 mr-5 table-cell ${getStatusClass(Data.booking_status)}`}>{Data.booking_status}</td>
-                                                                </tr>
+                                                               
                                                                 {has_assessment_codes && (
                                                                     <tr>
                                                                         <td className="mb-5 mr-5 table-cell">Assessment Code:</td>
@@ -1568,6 +1580,10 @@ const ActiveUnassignedTrainDetail: React.FC = () => {
                                                                 </td>
                                                             </tr>
                                                             <tr>
+                                                                <td className="mb-5 mr-5 table-cell">Booking Status</td>
+                                                                <td className={`mb-5 mr-5 table-cell ${getStatusClass(Data.booking_status)}`}>{Data.booking_status}</td>
+                                                            </tr>
+                                                            <tr>
                                                                 <td className="mb-5 mr-5 table-cell">Coach Priority Requested </td>
                                                                 <td className="mb-5 mr-5 table-cell">
                                                                     {rowData.coach_type_priority_1}
@@ -1594,10 +1610,7 @@ const ActiveUnassignedTrainDetail: React.FC = () => {
                                                                 <td className="mb-5 mr-5 table-cell">Pickup Date|Time</td>
                                                                 <td className="mb-5 mr-5 table-cell"> {formatDateTime(rowData.time_range)}</td>
                                                             </tr>
-                                                            <tr>
-                                                                <td className="mb-5 mr-5 table-cell">Booking Status</td>
-                                                                <td className={`mb-5 mr-5 table-cell ${getStatusClass(Data.booking_status)}`}>{Data.booking_status}</td>
-                                                            </tr>
+                                                            
                                                             {has_assessment_codes && (
                                                                 <tr>
                                                                     <td className="mb-5 mr-5 table-cell">Assessment Code:</td>

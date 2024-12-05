@@ -119,122 +119,173 @@ const SerchTaxi: React.FC = () => {
     };
 
     useEffect(() => {
+        // Check if at least one input value is provided before calling fetchData
         if (InputValues.reference_no || InputValues.pickup_location || InputValues.date || InputValues.spoc_name) {
             fetchData();
         }
     }, [InputValues]);
-    // console.log(access_token);
+    
     const fetchData = async () => {
         try {
-            setLoading(true); // Set loading state to true while fetching data
-            if (access_token) {
-                const user = 'spoc';
-                const formData = new URLSearchParams();
-                formData.append('access_token', access_token);
-                formData.append('user', user);
-                formData.append('booking_id', InputValues.reference_no);
-                formData.append('pickup_date', InputValues.date);
-                // formData.append('spoc_name', InputValues.spoc_name);
-                formData.append('pickup_location', InputValues.pickup_location);
-
-                // console.log(formData.toString());
-                const response = await fetch(`${API_BASE_URL}/search/searchSpocTaxiBookings`, {
-                    method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/x-www-form-urlencoded',
-                    },
-                    body: formData.toString(),
+            // Ensure access_token exists before proceeding
+            if (!access_token) {
+                Swal.fire({
+                    title: 'Authentication Error',
+                    text: 'Access token is missing or invalid.',
+                    customClass: 'sweet-alerts',
+                    confirmButtonText: 'OK',
                 });
-
-                if (!response.ok) {
-                    throw new Error('Network response was not ok');
-                }
-
-                const responseData = await response.json();
-                // console.log(responseData);
-                if (response.ok && responseData.success == '1') {
-                    const data = responseData.response.Bookings;
-                    // console.log(data);
-                    const bookings = data;
-
-                    if (Array.isArray(bookings)) {
-                        setInitialRecords(bookings);
-                        setRecordsData(bookings.slice(0, pageSize));
-                    } else {
-                        console.error('Error: Response data is not an array');
-                    }
-                    // setModal2(false);
-                    setLoading(false); // Set loading state to true while fetching data
+                return;
+            }
+    
+            setLoading(true); // Start loading state
+    
+            const user = 'spoc';
+            const formData = new URLSearchParams();
+            formData.append('access_token', access_token);
+            formData.append('user', user);
+            formData.append('booking_id', InputValues.reference_no || '');
+            formData.append('pickup_date', InputValues.date || '');
+            formData.append('pickup_location', InputValues.pickup_location || '');
+    
+            const response = await fetch(`${API_BASE_URL}/search/searchSpocTaxiBookings`, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/x-www-form-urlencoded',
+                },
+                body: formData.toString(),
+            });
+    
+            if (!response.ok) {
+                throw new Error('Network response was not ok');
+            }
+    
+            const responseData = await response.json();
+    
+            if (responseData.success === '1') {
+                const bookings = responseData.response.Bookings;
+    
+                if (Array.isArray(bookings)) {
+                    setInitialRecords(bookings); // Set all fetched records
+                    setRecordsData(bookings.slice(0, pageSize)); // Set data for the current page
                 } else {
-                    Swal.fire({
-                        title: 'No result found',
-                        // text: responseData.error || 'Something went wrong. Please try again later.',
-                        // icon: 'error',
-                        customClass: 'sweet-alerts',
-                        confirmButtonText: 'OK',
-                    });
+                    console.error('Error: Response data is not an array');
                 }
+            } else {
+                Swal.fire({
+                    title: 'No Results Found',
+                    text: responseData.error || 'No matching bookings found. Please try different criteria.',
+                    customClass: 'sweet-alerts',
+                    confirmButtonText: 'OK',
+                });
             }
         } catch (error) {
-            console.error('Error fetching data');
+            console.error('Error fetching data:', error);
+            Swal.fire({
+                title: 'Error',
+                text: 'An error occurred while fetching data. Please try again later.',
+                customClass: 'sweet-alerts',
+                confirmButtonText: 'OK',
+            });
+        } finally {
+            setLoading(false); // Ensure loading state is reset
         }
     };
+    
+// console.log(InputValues.reference_no2);
+const handleSearch = async () => {
+    try {
+        // Check if all fields are empty before making the API request
+        const { reference_no2, pickup_location2, date2 } = InputValues;
+        if (!reference_no2 && !pickup_location2 && !date2) {
+            Swal.fire({
+                title: 'Field Required',
+                text: 'Please fill in at least one field to proceed.',
+                customClass: 'sweet-alerts',
+                confirmButtonText: 'OK',
+            });
+            return; // Stop further execution
+        }
 
-    const handleSearch = async () => {
-        try {
-            setLoading(true); // Set loading state to true while fetching data
-            if (access_token) {
-                const user = 'cadmin';
-                const formData = new URLSearchParams();
-                formData.append('access_token', access_token);
-                formData.append('user', user);
-                formData.append('booking_id', InputValues.reference_no2);
-                formData.append('pickup_date', InputValues.date2);
-                formData.append('spoc_name', InputValues.spoc_name2);
-                formData.append('pickup_location', InputValues.pickup_location2);
+        if (!access_token) {
+            Swal.fire({
+                title: 'Authentication Error',
+                text: 'Access token is missing or invalid.',
+                customClass: 'sweet-alerts',
+                confirmButtonText: 'OK',
+            });
+            return;
+        }
 
-                // console.log(formData.toString());
-                const response = await fetch(`${API_BASE_URL}/search/searchSpocTaxiBookings`, {
-                    method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/x-www-form-urlencoded',
-                    },
-                    body: formData.toString(),
-                });
+        setLoading(true); // Set loading state to true while fetching data
 
-                if (!response.ok) {
-                    throw new Error('Network response was not ok');
-                }
+        const user = 'spoc';
+        const formData = new URLSearchParams();
+        formData.append('access_token', access_token);
+        formData.append('user', user);
+        formData.append('booking_id', reference_no2 || '');
+        formData.append('pickup_date', date2 || '');
+        formData.append('pickup_location', pickup_location2 || '');
 
-                const responseData = await response.json();
-                // console.log(responseData);
-                if (response.ok && responseData.success == '1') {
-                    const data = responseData.response.Bookings;
-                    // console.log(data);
-                    const bookings = data;
+        const response = await fetch(`${API_BASE_URL}/search/searchSpocTaxiBookings`, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/x-www-form-urlencoded',
+            },
+            body: formData.toString(),
+        });
 
-                    if (Array.isArray(bookings)) {
-                        setInitialRecords(bookings);
-                        setRecordsData(bookings.slice(0, pageSize));
-                    } else {
-                        console.error('Error: Response data is not an array');
-                    }
-                    setModal2(false);
-                    setLoading(false); // Set loading state to true while fetching data
-                } else {
-                    Swal.fire({
-                        title: 'No result found',
-                        // text: responseData.error || 'Something went wrong. Please try again later.',
-                        // icon: 'error',
-                        customClass: 'sweet-alerts',
-                        confirmButtonText: 'OK',
-                    });
-                }
+        if (!response.ok) {
+            throw new Error('Network response was not ok');
+        }
+
+        const responseData = await response.json();
+
+        if (response.ok && responseData.success === '1') {
+            const bookings = responseData.response.Bookings;
+
+            if (Array.isArray(bookings)) {
+                setInitialRecords(bookings);
+                setRecordsData(bookings.slice(0, pageSize)); // Adjust page size as needed
+            } else {
+                console.error('Error: Response data is not an array');
             }
-        } catch (error) {
-            console.error('Error fetching data');
+
+            // Reset modal and input values after successful fetch
+            setModal2(false);
+            setInputValues({
+                reference_no: '',
+                pickup_datetime: '',
+                spoc_name: '',
+                pickup_location: '',
+                date: '',
+                reference_no2: '',
+                pickup_datetime2: '',
+                spoc_name2: '',
+                pickup_location2: '',
+                date2: '',
+            });
+        } else {
+            Swal.fire({
+                title: 'No result found',
+                text: responseData.error || 'Something went wrong. Please try again later.',
+                customClass: 'sweet-alerts',
+                confirmButtonText: 'OK',
+            });
         }
-    };
+    } catch (error) {
+        console.error('Error fetching data:', error);
+        Swal.fire({
+            title: 'Error',
+            text: 'An error occurred while fetching data. Please try again later.',
+            customClass: 'sweet-alerts',
+            confirmButtonText: 'OK',
+        });
+    } finally {
+        setLoading(false); // Ensure loading is stopped in both success and error cases
+    }
+};
+
 
     useEffect(() => {
         setPage(1);
@@ -286,6 +337,18 @@ const SerchTaxi: React.FC = () => {
     };
     const handleClear = () => {
         setModal2(false);
+        setInputValues({
+            reference_no: '',
+            pickup_datetime: '',
+            spoc_name: '',
+            pickup_location: '',
+            date: '',
+            reference_no2: '',
+            pickup_datetime2: '',
+            spoc_name2: '',
+            pickup_location2: '',
+            date2: '',
+        })
     };
     const handleSearchDeatils = (rowData: RowData) => {
         // Navigate to home page with data

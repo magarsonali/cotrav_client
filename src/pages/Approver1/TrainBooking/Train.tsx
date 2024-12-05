@@ -1291,7 +1291,12 @@ const handleActionClick9 = (rowData: RowData) => {
                    Data: '',
                    Comment:'',
                  })
-
+                 Swal.fire({
+                  title: 'Booking Rejected',
+                  text: 'The booking has been successfully rejected.',
+                  icon: 'success',
+                  customClass: 'sweet-alerts',
+              });
                    // Update UI to reflect cancellation
                    setCancelledIds(prevIds => [...prevIds, id]);
                 } else {
@@ -1363,6 +1368,12 @@ const handleActionClick9 = (rowData: RowData) => {
   
           const data = await response.json();
           if (response.ok && data.success=='1') {
+            Swal.fire({
+              title: 'Booking Accepted',
+              text: 'The booking has been successfully accept.',
+              icon: 'success',
+              customClass: 'sweet-alerts',
+          });
             // Display success message
          
   

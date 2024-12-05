@@ -57,6 +57,7 @@ interface PackageData {
     approver1_contact: number;
     is_assign: number;
     is_invoice: number;
+    auth_reject_reason:string;
 }
 interface Company {
     invoice_status_str: string;
@@ -496,6 +497,7 @@ const ActveUnassignBustDetail: React.FC = () => {
             case 'Rejected By TaxiVaxi':
             case 'Cancelled':
             case 'Cancelled By SPOC':
+                case 'Invoice Cancelled':
             case 'Rejected | Approver':
                 return 'text-red-500'; // red color class
             default:
@@ -619,6 +621,10 @@ const ActveUnassignBustDetail: React.FC = () => {
                                                                             {rowData.auth_accept_time === '0000-00-00 00:00:00' ? 'NA' : formatDate(rowData.auth_accept_time)}
                                                                         </td>
                                                                     </tr>
+                                                                    <tr>
+                                                                <td className="mb-5 mr-5 table-cell">Booking Status</td>
+                                                                <td className={`mb-5 mr-5 table-cell ${getStatusClass(Data.booking_status)}`}>{Data.booking_status}</td>
+                                                            </tr>
                                                                     {/* <tr>
                                         <td className="mb-5 mr-5 table-cell">Booking Email</td>
                                         <td className="mb-5 mr-5 table-cell" style={{color:'red'}}>Email Not Attached</td>
@@ -658,10 +664,7 @@ const ActveUnassignBustDetail: React.FC = () => {
                                                                         <td className="mb-5 mr-5 table-cell">Pickup Date | Time</td>
                                                                         <td className="mb-5 mr-5 table-cell">{formatDate(rowData.date_of_journey)}</td>
                                                                     </tr>
-                                                                    <tr>
-                                                                        <td className="mb-5 mr-5 table-cell">Booking Status</td>
-                                                                        <td className={`mb-5 mr-5 table-cell ${getStatusClass(Data.booking_status)}`}>{Data.booking_status}</td>
-                                                                    </tr>
+                                                                   
                                                                     <tr>
                                                                         <td className="mb-5 mr-5 table-cell">Preferred Bus</td>
                                                                         <td className="mb-5 mr-5 table-cell">{rowData.preferred_bus}</td>
@@ -875,7 +878,7 @@ const ActveUnassignBustDetail: React.FC = () => {
                                     </div>
                                 </div>
                             )}
-                            {Data.booking_status == 'Pending Approval' && (
+                                {Data.booking_status == 'Pending Approval' && Data.is_invoice == 0 &&(
                                 <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-3">
                                     <div className="py-4 px-6  md:py-6 md:px-5 lg:py-8 lg:px-5 ">
                                         <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
@@ -897,6 +900,10 @@ const ActveUnassignBustDetail: React.FC = () => {
                                                                 <td className="mb-5 mr-5 table-cell">
                                                                     {rowData.auth_accept_time === '0000-00-00 00:00:00' ? 'NA' : formatDate(rowData.auth_accept_time)}
                                                                 </td>
+                                                            </tr>
+                                                            <tr>
+                                                                <td className="mb-5 mr-5 table-cell">Booking Status</td>
+                                                                <td className={`mb-5 mr-5 table-cell ${getStatusClass(Data.booking_status)}`}>{Data.booking_status}</td>
                                                             </tr>
                                                             {/* <tr>
                                              <td className="mb-5 mr-5 table-cell">Booking Email</td>
@@ -936,10 +943,7 @@ const ActveUnassignBustDetail: React.FC = () => {
                                                                 <td className="mb-5 mr-5 table-cell">Pickup Date | Time</td>
                                                                 <td className="mb-5 mr-5 table-cell">{formatDate(rowData.date_of_journey)}</td>
                                                             </tr>
-                                                            <tr>
-                                                                <td className="mb-5 mr-5 table-cell">Booking Status</td>
-                                                                <td className={`mb-5 mr-5 table-cell ${getStatusClass(Data.booking_status)}`}>{Data.booking_status}</td>
-                                                            </tr>
+                                                         
                                                             {has_assessment_codes && (
                                                                 <tr>
                                                                     <td className="mb-5 mr-5 table-cell">Assessment Code / Project Code:</td>
@@ -1105,6 +1109,10 @@ const ActveUnassignBustDetail: React.FC = () => {
                                                                     {rowData.auth_accept_time === '0000-00-00 00:00:00' ? 'NA' : formatDate(rowData.auth_accept_time)}
                                                                 </td>
                                                             </tr>
+                                                            <tr>
+                                                                <td className="mb-5 mr-5 table-cell">Booking Status</td>
+                                                                <td className={`mb-5 mr-5 table-cell ${getStatusClass(Data.booking_status)}`}>{Data.booking_status}</td>
+                                                            </tr>
                                                             {/* <tr>
                                             <td className="mb-5 mr-5 table-cell">Booking Email</td>
                                             <td className="mb-5 mr-5 table-cell" style={{color:'red'}}>Email Not Attached</td>
@@ -1143,10 +1151,7 @@ const ActveUnassignBustDetail: React.FC = () => {
                                                                 <td className="mb-5 mr-5 table-cell">Pickup Date | Time</td>
                                                                 <td className="mb-5 mr-5 table-cell">{formatDate(rowData.date_of_journey)}</td>
                                                             </tr>
-                                                            <tr>
-                                                                <td className="mb-5 mr-5 table-cell">Booking Status</td>
-                                                                <td className={`mb-5 mr-5 table-cell ${getStatusClass(Data.booking_status)}`}>{Data.booking_status}</td>
-                                                            </tr>
+                                                           
                                                             {has_assessment_codes && (
                                                                 <tr>
                                                                     <td className="mb-5 mr-5 table-cell">Assessment Code / Project Code:</td>
@@ -1312,6 +1317,10 @@ const ActveUnassignBustDetail: React.FC = () => {
                                                                     {rowData.auth_accept_time === '0000-00-00 00:00:00' ? 'NA' : formatDate(rowData.auth_accept_time)}
                                                                 </td>
                                                             </tr>
+                                                            <tr>
+                                                                <td className="mb-5 mr-5 table-cell">Booking Status</td>
+                                                                <td className={`mb-5 mr-5 table-cell ${getStatusClass(Data.booking_status)}`}>{Data.booking_status}</td>
+                                                            </tr>
                                                             {/* <tr>
                                             <td className="mb-5 mr-5 table-cell">Booking Email</td>
                                             <td className="mb-5 mr-5 table-cell" style={{color:'red'}}>Email Not Attached</td>
@@ -1357,10 +1366,7 @@ const ActveUnassignBustDetail: React.FC = () => {
                                                                     <td className="mb-5 mr-5 table-cell">{rowData.assessment_code}</td>
                                                                 </tr>
                                                             )}
-                                                            <tr>
-                                                                <td className="mb-5 mr-5 table-cell">Booking Status</td>
-                                                                <td className={`mb-5 mr-5 table-cell ${getStatusClass(Data.booking_status)}`}>{Data.booking_status}</td>
-                                                            </tr>
+                                                           
                                                         </tbody>
                                                     </table>
                                                 </div>
@@ -1516,6 +1522,10 @@ const ActveUnassignBustDetail: React.FC = () => {
                                                                     {rowData.auth_accept_time === '0000-00-00 00:00:00' ? 'NA' : formatDate(rowData.auth_accept_time)}
                                                                 </td>
                                                             </tr>
+                                                            <tr>
+                                                                <td className="mb-5 mr-5 table-cell">Booking Status</td>
+                                                                <td className={`mb-5 mr-5 table-cell ${getStatusClass(Data.booking_status)}`}>{Data.booking_status}</td>
+                                                            </tr>
                                                             {/* <tr>
                                              <td className="mb-5 mr-5 table-cell">Booking Email</td>
                                              <td className="mb-5 mr-5 table-cell" style={{color:'red'}}>Email Not Attached</td>
@@ -1554,10 +1564,7 @@ const ActveUnassignBustDetail: React.FC = () => {
                                                                 <td className="mb-5 mr-5 table-cell">Pickup Date | Time</td>
                                                                 <td className="mb-5 mr-5 table-cell">{formatDate(rowData.date_of_journey)}</td>
                                                             </tr>
-                                                            <tr>
-                                                                <td className="mb-5 mr-5 table-cell">Booking Status</td>
-                                                                <td className={`mb-5 mr-5 table-cell ${getStatusClass(Data.booking_status)}`}>{Data.booking_status}</td>
-                                                            </tr>
+                                                            
                                                             {has_assessment_codes && (
                                                                 <tr>
                                                                     <td className="mb-5 mr-5 table-cell">Assessment Code / Project Code:</td>
@@ -1723,6 +1730,10 @@ const ActveUnassignBustDetail: React.FC = () => {
                                                                     {rowData.auth_accept_time === '0000-00-00 00:00:00' ? 'NA' : formatDate(rowData.auth_accept_time)}
                                                                 </td>
                                                             </tr>
+                                                            <tr>
+                                                                <td className="mb-5 mr-5 table-cell">Booking Status</td>
+                                                                <td className={`mb-5 mr-5 table-cell ${getStatusClass(Data.booking_status)}`}>{Data.booking_status}</td>
+                                                            </tr>
                                                             {/* <tr>
                                              <td className="mb-5 mr-5 table-cell">Booking Email</td>
                                              <td className="mb-5 mr-5 table-cell" style={{color:'red'}}>Email Not Attached</td>
@@ -1761,10 +1772,7 @@ const ActveUnassignBustDetail: React.FC = () => {
                                                                 <td className="mb-5 mr-5 table-cell">Pickup Date | Time</td>
                                                                 <td className="mb-5 mr-5 table-cell">{formatDate(rowData.date_of_journey)}</td>
                                                             </tr>
-                                                            <tr>
-                                                                <td className="mb-5 mr-5 table-cell">Booking Status</td>
-                                                                <td className={`mb-5 mr-5 table-cell ${getStatusClass(Data.booking_status)}`}>{Data.booking_status}</td>
-                                                            </tr>
+                                                           
                                                             {has_assessment_codes && (
                                                                 <tr>
                                                                     <td className="mb-5 mr-5 table-cell">Assessment Code / Project Code:</td>
@@ -1930,10 +1938,14 @@ const ActveUnassignBustDetail: React.FC = () => {
                                                                     {rowData.auth_accept_time === '0000-00-00 00:00:00' ? 'NA' : formatDate(rowData.auth_accept_time)}
                                                                 </td>
                                                             </tr>
-                                                            {/* <tr>
-                                             <td className="mb-5 mr-5 table-cell">Booking Email</td>
-                                             <td className="mb-5 mr-5 table-cell" style={{color:'red'}}>Email Not Attached</td>
-                                         </tr> */}
+                                                            <tr>
+                                                                <td className="mb-5 mr-5 table-cell">Booking Status</td>
+                                                                <td className={`mb-5 mr-5 table-cell ${getStatusClass(Data.booking_status)}`}>{Data.booking_status}</td>
+                                                            </tr>
+                                                            <tr>
+                                                                    <td className="mb-5 mr-5 table-cell">Rejection Reason</td>
+                                                                    <td className="mb-5 mr-5 table-cell">{Data.auth_reject_reason}</td>
+                                                                </tr>
                                                             <tr>
                                                                 <td className="mb-5 mr-5 table-cell">Bus Priority Requested</td>
                                                                 <td className="mb-5 mr-5 table-cell">
@@ -1978,10 +1990,7 @@ const ActveUnassignBustDetail: React.FC = () => {
                                                                     <td className="mb-5 mr-5 table-cell">{rowData.assessment_code}</td>
                                                                 </tr>
                                                             )}
-                                                            <tr>
-                                                                <td className="mb-5 mr-5 table-cell">Booking Status</td>
-                                                                <td className={`mb-5 mr-5 table-cell ${getStatusClass(Data.booking_status)}`}>{Data.booking_status}</td>
-                                                            </tr>
+                                                          
                                                         </tbody>
                                                     </table>
                                                 </div>
@@ -2141,6 +2150,10 @@ const ActveUnassignBustDetail: React.FC = () => {
                                                                     <td className="mb-5 mr-5 table-cell">{formatDate(Data.auth_accept_time)}</td>
                                                                 </tr>
                                                                 <tr>
+                                                                <td className="mb-5 mr-5 table-cell">Booking Status</td>
+                                                                <td className={`mb-5 mr-5 table-cell ${getStatusClass(Data.booking_status)}`}>{Data.booking_status}</td>
+                                                            </tr>
+                                                                <tr>
                                                                     <td className="mb-5 mr-5 table-cell">Bus Priority Requseted</td>
                                                                     <td className="mb-5 mr-5 table-cell">
                                                                         {Data.bus_type_priority_1}, {Data.bus_type_priority_2}, {Data.bus_type_priority_3}
@@ -2162,10 +2175,7 @@ const ActveUnassignBustDetail: React.FC = () => {
                                                                         </tr>
                                                                     </React.Fragment>
                                                                 ))}
-                                                                <tr>
-                                                                    <td className="mb-5 mr-5 table-cell">Booking Status</td>
-                                                                    <td className={`mb-5 mr-5 table-cell ${getStatusClass(Data.booking_status)}`}>{Data.booking_status}</td>
-                                                                </tr>
+                                                               
                                                                 {has_assessment_codes && (
                                                                     <tr>
                                                                         <td className="mb-5 mr-5 table-cell">Assessment Code</td>
@@ -2402,6 +2412,10 @@ const ActveUnassignBustDetail: React.FC = () => {
                                                                     <td className="mb-5 mr-5 table-cell">{formatDate(Data.auth_accept_time)}</td>
                                                                 </tr>
                                                                 <tr>
+                                                                <td className="mb-5 mr-5 table-cell">Booking Status</td>
+                                                                <td className={`mb-5 mr-5 table-cell ${getStatusClass(Data.booking_status)}`}>{Data.booking_status}</td>
+                                                            </tr>
+                                                                <tr>
                                                                     <td className="mb-5 mr-5 table-cell">Bus Priority Requseted</td>
                                                                     <td className="mb-5 mr-5 table-cell">
                                                                         {Data.bus_type_priority_1}, {Data.bus_type_priority_2}, {Data.bus_type_priority_3}
@@ -2423,10 +2437,7 @@ const ActveUnassignBustDetail: React.FC = () => {
                                                                         </tr>
                                                                     </React.Fragment>
                                                                 ))}
-                                                                <tr>
-                                                                    <td className="mb-5 mr-5 table-cell">Booking Status</td>
-                                                                    <td className={`mb-5 mr-5 table-cell ${getStatusClass(Data.booking_status)}`}>{Data.booking_status}</td>
-                                                                </tr>
+                                                               
                                                                 {has_assessment_codes && (
                                                                     <tr>
                                                                         <td className="mb-5 mr-5 table-cell">Assessment Code</td>

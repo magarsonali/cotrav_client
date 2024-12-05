@@ -1643,19 +1643,19 @@ const Hotel : React.FC = () => {
                                                           return row.days; // or return an empty string, or a different JSX element
                                                         }
                                                       },},
-                                                    { accessor: 'room_type_name', title: 'Room Type', sortable: true, render: (row) => {
-                                                        const isMobileView = window.innerWidth <= 768;
-                                                        if (isMobileView) {
-                                                          return (
-                                                            <div className="table-row">
-                                                              <span className="label">Room Type</span>
-                                                              <span className="data">{row.room_type_name}</span>
-                                                            </div>
-                                                          );
-                                                        } else {
-                                                          return row.room_type_name; // or return an empty string, or a different JSX element
-                                                        }
-                                                      }, },
+                                                    // { accessor: 'room_type_name', title: 'Room Type', sortable: true, render: (row) => {
+                                                    //     const isMobileView = window.innerWidth <= 768;
+                                                    //     if (isMobileView) {
+                                                    //       return (
+                                                    //         <div className="table-row">
+                                                    //           <span className="label">Room Type</span>
+                                                    //           <span className="data">{row.room_type_name}</span>
+                                                    //         </div>
+                                                    //       );
+                                                    //     } else {
+                                                    //       return row.room_type_name; // or return an empty string, or a different JSX element
+                                                    //     }
+                                                    //   }, },
 
                                                     {
                                                         accessor: 'status_company',
@@ -1855,19 +1855,20 @@ const Hotel : React.FC = () => {
                                                         }
                                                       }, },
                                                     { accessor: 'days', title: 'Room Night', sortable: true },
-                                                    { accessor: ('room_type_name'), title: 'Room Type', sortable: true , render: (row) => {
-                                                        const isMobileView = window.innerWidth <= 768;
-                                                        if (isMobileView) {
-                                                          return (
-                                                            <div className="table-row">
-                                                              <span className="label">Room Type</span>
-                                                              <span className="data">{row.room_type_name}</span>
-                                                            </div>
-                                                          );
-                                                        } else {
-                                                          return row.room_type_name; // or return an empty string, or a different JSX element
-                                                        }
-                                                      },},
+                                                    { accessor: 'assigned_room_type', title: 'Room Type ', sortable: true,
+                                                      render: (row) => {
+                                                          const isMobileView = window.innerWidth <= 768;
+                                                          if (isMobileView) {
+                                                            return (
+                                                              <div className="table-row">
+                                                                <span className="label">Booking Date | Time</span>
+                                                                <span className="data">{row.assigned_room_type}</span>
+                                                              </div>
+                                                            );
+                                                          } else {
+                                                            return `{row.assigned_room_type}`; // or return an empty string, or a different JSX element
+                                                          }
+                                                        },},
 
                                                     {
                                                         accessor: 'actions',
@@ -2038,19 +2039,19 @@ const Hotel : React.FC = () => {
                                                           return row.days; // or return an empty string, or a different JSX element
                                                         }
                                                       }, },
-                                                    { accessor: 'room_type_name', title: 'Room Type', sortable: true, render: (row) => {
-                                                        const isMobileView = window.innerWidth <= 768;
-                                                        if (isMobileView) {
-                                                          return (
-                                                            <div className="table-row">
-                                                              <span className="label">Room Type</span>
-                                                              <span className="data">{row.room_type_name}</span>
-                                                            </div>
-                                                          );
-                                                        } else {
-                                                          return row.room_type_name; // or return an empty string, or a different JSX element
-                                                        }
-                                                      }, },
+                                                    // { accessor: 'room_type_name', title: 'Room Type', sortable: true, render: (row) => {
+                                                    //     const isMobileView = window.innerWidth <= 768;
+                                                    //     if (isMobileView) {
+                                                    //       return (
+                                                    //         <div className="table-row">
+                                                    //           <span className="label">Room Type</span>
+                                                    //           <span className="data">{row.room_type_name}</span>
+                                                    //         </div>
+                                                    //       );
+                                                    //     } else {
+                                                    //       return row.room_type_name; // or return an empty string, or a different JSX element
+                                                    //     }
+                                                    //   }, },
 
                                                     {
                                                         accessor: 'status_company',
@@ -2261,19 +2262,19 @@ const Hotel : React.FC = () => {
                                                           return row.days; // or return an empty string, or a different JSX element
                                                         }
                                                       }, },
-                                                    { accessor: 'room_type_name', title: 'Room Type', sortable: true , render: (row) => {
-                                                        const isMobileView = window.innerWidth <= 768;
-                                                        if (isMobileView) {
-                                                          return (
-                                                            <div className="table-row">
-                                                              <span className="label">Room Type</span>
-                                                              <span className="data">{row.room_type_name}</span>
-                                                            </div>
-                                                          );
-                                                        } else {
-                                                          return row.room_type_name; // or return an empty string, or a different JSX element
-                                                        }
-                                                      },},
+                                                    // { accessor: 'room_type_name', title: 'Room Type', sortable: true , render: (row) => {
+                                                    //     const isMobileView = window.innerWidth <= 768;
+                                                    //     if (isMobileView) {
+                                                    //       return (
+                                                    //         <div className="table-row">
+                                                    //           <span className="label">Room Type</span>
+                                                    //           <span className="data">{row.room_type_name}</span>
+                                                    //         </div>
+                                                    //       );
+                                                    //     } else {
+                                                    //       return row.room_type_name; // or return an empty string, or a different JSX element
+                                                    //     }
+                                                    //   },},
 
                                                     {
                                                         accessor: 'status_company',
@@ -2570,19 +2571,20 @@ const Hotel : React.FC = () => {
                                                           return row.days; // or return an empty string, or a different JSX element
                                                         }
                                                       },},
-                                                    { accessor: 'room_type_name', title: 'Room Type', sortable: true, render: (row) => {
-                                                        const isMobileView = window.innerWidth <= 768;
-                                                        if (isMobileView) {
-                                                          return (
-                                                            <div className="table-row">
-                                                              <span className="label">Room Type</span>
-                                                              <span className="data">{row.room_type_name}</span>
-                                                            </div>
-                                                          );
-                                                        } else {
-                                                          return row.room_type_name; // or return an empty string, or a different JSX element
-                                                        }
-                                                      }, },
+                                                      { accessor: 'assigned_room_type', title: 'Room Type ', sortable: true,
+                                                        render: (row) => {
+                                                            const isMobileView = window.innerWidth <= 768;
+                                                            if (isMobileView) {
+                                                              return (
+                                                                <div className="table-row">
+                                                                  <span className="label">Booking Date | Time</span>
+                                                                  <span className="data">{row.assigned_room_type}</span>
+                                                                </div>
+                                                              );
+                                                            } else {
+                                                              return `{row.assigned_room_type}`; // or return an empty string, or a different JSX element
+                                                            }
+                                                          },},
                                                     { accessor: 'invoice_created', title: 'Invoice Date', sortable: true , render: (row) => {
                                                         const isMobileView = window.innerWidth <= 768;
                                                         if (isMobileView) {
@@ -2795,19 +2797,20 @@ const Hotel : React.FC = () => {
                                                           return row.days; // or return an empty string, or a different JSX element
                                                         }
                                                       },},
-                                                    { accessor: 'room_type_name', title: 'Room Type', sortable: true , render: (row) => {
-                                                        const isMobileView = window.innerWidth <= 768;
-                                                        if (isMobileView) {
-                                                          return (
-                                                            <div className="table-row">
-                                                              <span className="label">Room Type</span>
-                                                              <span className="data">{row.room_type_name}</span>
-                                                            </div>
-                                                          );
-                                                        } else {
-                                                          return row.room_type_name; // or return an empty string, or a different JSX element
-                                                        }
-                                                      },},
+                                                      { accessor: 'assigned_room_type', title: 'Room Type ', sortable: true,
+                                                        render: (row) => {
+                                                            const isMobileView = window.innerWidth <= 768;
+                                                            if (isMobileView) {
+                                                              return (
+                                                                <div className="table-row">
+                                                                  <span className="label">Booking Date | Time</span>
+                                                                  <span className="data">{row.assigned_room_type}</span>
+                                                                </div>
+                                                              );
+                                                            } else {
+                                                              return `{row.assigned_room_type}`; // or return an empty string, or a different JSX element
+                                                            }
+                                                          },},
                                                     { accessor: 'spoc_accept_time', title: 'SPOC Clearance Date|time', render: (row) => {
                                                         const isMobileView = window.innerWidth <= 768;
                                                         if (isMobileView) {
@@ -3126,19 +3129,20 @@ const Hotel : React.FC = () => {
                                                           return row.days; // or return an empty string, or a different JSX element
                                                         }
                                                       },},
-                                                    { accessor: 'room_type_name', title: 'Room Type', sortable: true, render: (row) => {
-                                                        const isMobileView = window.innerWidth <= 768;
-                                                        if (isMobileView) {
-                                                          return (
-                                                            <div className="table-row">
-                                                              <span className="label">Room Type</span>
-                                                              <span className="data">{row.room_type_name}</span>
-                                                            </div>
-                                                          );
-                                                        } else {
-                                                          return row.room_type_name; // or return an empty string, or a different JSX element
-                                                        }
-                                                      }, },
+                                                      { accessor: 'assigned_room_type', title: 'Room Type ', sortable: true,
+                                                        render: (row) => {
+                                                            const isMobileView = window.innerWidth <= 768;
+                                                            if (isMobileView) {
+                                                              return (
+                                                                <div className="table-row">
+                                                                  <span className="label">Booking Date | Time</span>
+                                                                  <span className="data">{row.assigned_room_type}</span>
+                                                                </div>
+                                                              );
+                                                            } else {
+                                                              return `{row.assigned_room_type}`; // or return an empty string, or a different JSX element
+                                                            }
+                                                          },},
                                                     { accessor: 'spoc_accept_time', title: 'SPOC Clearance Date|time	', sortable: true , render: (row) => {
                                                         const isMobileView = window.innerWidth <= 768;
                                                         if (isMobileView) {
@@ -3355,19 +3359,20 @@ const Hotel : React.FC = () => {
                                                           return row.days; // or return an empty string, or a different JSX element
                                                         }
                                                       },},
-                                                    { accessor: 'room_type_name', title: 'Room Type', sortable: true, render: (row) => {
-                                                        const isMobileView = window.innerWidth <= 768;
-                                                        if (isMobileView) {
-                                                          return (
-                                                            <div className="table-row">
-                                                              <span className="label">Room Type</span>
-                                                              <span className="data">{row.room_type_name}</span>
-                                                            </div>
-                                                          );
-                                                        } else {
-                                                          return row.room_type_name; // or return an empty string, or a different JSX element
-                                                        }
-                                                      }, },
+                                                      { accessor: 'assigned_room_type', title: 'Room Type ', sortable: true,
+                                                        render: (row) => {
+                                                            const isMobileView = window.innerWidth <= 768;
+                                                            if (isMobileView) {
+                                                              return (
+                                                                <div className="table-row">
+                                                                  <span className="label">Booking Date | Time</span>
+                                                                  <span className="data">{row.assigned_room_type}</span>
+                                                                </div>
+                                                              );
+                                                            } else {
+                                                              return `{row.assigned_room_type}`; // or return an empty string, or a different JSX element
+                                                            }
+                                                          },},
                                                     { accessor: 'invoice_created', title: 'Invoice Date', sortable: true , render: (row) => {
                                                         const isMobileView = window.innerWidth <= 768;
                                                         if (isMobileView) {
@@ -3609,19 +3614,20 @@ const Hotel : React.FC = () => {
                                                           return row.days; // or return an empty string, or a different JSX element
                                                         }
                                                       },},
-                                                    { accessor: 'room_type_name', title: 'Room Type', sortable: true, render: (row) => {
-                                                        const isMobileView = window.innerWidth <= 768;
-                                                        if (isMobileView) {
-                                                          return (
-                                                            <div className="table-row">
-                                                              <span className="label">Room Type</span>
-                                                              <span className="data">{row.room_type_name}</span>
-                                                            </div>
-                                                          );
-                                                        } else {
-                                                          return row.room_type_name; // or return an empty string, or a different JSX element
-                                                        }
-                                                      }, },
+                                                      { accessor: 'assigned_room_type', title: 'Room Type ', sortable: true,
+                                                        render: (row) => {
+                                                            const isMobileView = window.innerWidth <= 768;
+                                                            if (isMobileView) {
+                                                              return (
+                                                                <div className="table-row">
+                                                                  <span className="label">Booking Date | Time</span>
+                                                                  <span className="data">{row.assigned_room_type}</span>
+                                                                </div>
+                                                              );
+                                                            } else {
+                                                              return `{row.assigned_room_type}`; // or return an empty string, or a different JSX element
+                                                            }
+                                                          },},
                                                     { accessor: 'sub_total', title: 'Invoice Amount	', sortable: true , render: (row) => {
                                                         const isMobileView = window.innerWidth <= 768;
                                                         if (isMobileView) {
@@ -3824,19 +3830,20 @@ const Hotel : React.FC = () => {
                                                           return row.days; // or return an empty string, or a different JSX element
                                                         }
                                                       }, },
-                                                    { accessor: 'room_type_name', title: 'Room Type', sortable: true , render: (row) => {
-                                                        const isMobileView = window.innerWidth <= 768;
-                                                        if (isMobileView) {
-                                                          return (
-                                                            <div className="table-row">
-                                                              <span className="label">Room Type</span>
-                                                              <span className="data">{row.room_type_name}</span>
-                                                            </div>
-                                                          );
-                                                        } else {
-                                                          return row.room_type_name; // or return an empty string, or a different JSX element
-                                                        }
-                                                      },},
+                                                      { accessor: 'assigned_room_type', title: 'Room Type ', sortable: true,
+                                                        render: (row) => {
+                                                            const isMobileView = window.innerWidth <= 768;
+                                                            if (isMobileView) {
+                                                              return (
+                                                                <div className="table-row">
+                                                                  <span className="label">Booking Date | Time</span>
+                                                                  <span className="data">{row.assigned_room_type}</span>
+                                                                </div>
+                                                              );
+                                                            } else {
+                                                              return `{row.assigned_room_type}`; // or return an empty string, or a different JSX element
+                                                            }
+                                                          },},
                                                     { accessor: 'sub_total', title: 'Invoice Amount	', sortable: true, render: (row) => {
                                                         const isMobileView = window.innerWidth <= 768;
                                                         if (isMobileView) {

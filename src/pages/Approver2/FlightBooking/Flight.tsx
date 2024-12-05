@@ -1248,7 +1248,12 @@ const approver2_admin_id= localStorage.getItem('approver2_admin_id');
                           Data: '',
                           Comment:'',
                         })
-       
+                        Swal.fire({
+                          title: 'Booking Rejected',
+                          text: 'The booking has been successfully rejected.',
+                          icon: 'success',
+                          customClass: 'sweet-alerts',
+                      });
                           // Update UI to reflect cancellation
                           setCancelledIds(prevIds => [...prevIds, id]);
                        } else {
@@ -1302,6 +1307,12 @@ const approver2_admin_id= localStorage.getItem('approver2_admin_id');
   
                   if (confirmation.isConfirmed) {
                       // Immediately show "Accepted"
+                       Swal.fire({
+                            title: 'Booking Accepted',
+                            text: 'The booking has been successfully accept.',
+                            icon: 'success',
+                            customClass: 'sweet-alerts',
+                        });
                       setAcceptIds((prevIds) => [...prevIds, id]);
   
                       // Proceed with acceptance

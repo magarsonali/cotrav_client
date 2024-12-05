@@ -1232,7 +1232,12 @@ const Bus: React.FC = () => {
                        Data: '',
                        Comment:'',
                      })
-    
+                     Swal.fire({
+                        title: 'Booking Rejected',
+                        text: 'The booking has been successfully rejected.',
+                        icon: 'success',
+                        customClass: 'sweet-alerts',
+                    });
                        // Update UI to reflect cancellation
                        setCancelledIds(prevIds => [...prevIds, id]);
                     } else {
@@ -1299,7 +1304,12 @@ const Bus: React.FC = () => {
                     const data = await response.json();
                     if (response.ok && data.success=='1') {
                       // Display success message
-                   
+                      Swal.fire({
+                        title: 'Booking Accepted',
+                        text: 'The booking has been successfully accept.',
+                        icon: 'success',
+                        customClass: 'sweet-alerts',
+                    });
             
                       // Set a timeout to transition from "Accepted" to hidden after 2 seconds
                       setTimeout(() => {

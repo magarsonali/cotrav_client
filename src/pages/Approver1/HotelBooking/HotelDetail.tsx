@@ -44,6 +44,7 @@ interface PackageData {
     invoice_status_str: string;
     taxivaxi_tax_charge: string;
     voucher: string;
+    auth_reject_reason:string;
     status: string;
 }
 interface Invoice {
@@ -483,13 +484,17 @@ const ActiveUnassignedHotelDetail: React.FC = () => {
                                                             </td>
                                                         </tr>
                                                         <tr>
+                                                            <td className="mb-5 mr-5 table-cell">Booking Status</td>
+                                                            <td className={`mb-5 mr-5 table-cell ${getStatusClass(Data.status)}`}>{rowData.status}</td>
+                                                        </tr>
+                                                        {/* <tr>
                                                             <td className="mb-5 mr-5 table-cell">Room Type Requested</td>
                                                             <td className="mb-5 mr-5 table-cell">
                                                                 {rowData.room_type_name}
                                                                 <br />
                                                                 {Data.room_type_2_name}
                                                             </td>
-                                                        </tr>
+                                                        </tr> */}
                                                         <tr>
                                                             <td className="mb-5 mr-5 table-cell">Location</td>
                                                             <td className="mb-5 mr-5 table-cell">{rowData.city}</td>
@@ -511,10 +516,7 @@ const ActiveUnassignedHotelDetail: React.FC = () => {
                                                             <td className="mb-5 mr-5 table-cell">No. of Nights</td>
                                                             <td className="mb-5 mr-5 table-cell">{rowData.days}</td>
                                                         </tr>
-                                                        <tr>
-                                                            <td className="mb-5 mr-5 table-cell">Booking Status</td>
-                                                            <td className={`mb-5 mr-5 table-cell ${getStatusClass(rowData.status)}`}>{rowData.status}</td>
-                                                        </tr>
+                                                       
                                                         {has_assessment_codes && (
                                                             <tr>
                                                                 <td className="mb-5 mr-5 table-cell">Assessment Code:</td>
@@ -635,13 +637,17 @@ const ActiveUnassignedHotelDetail: React.FC = () => {
                                                             </td>
                                                         </tr>
                                                         <tr>
+                                                            <td className="mb-5 mr-5 table-cell">Booking Status</td>
+                                                            <td className={`mb-5 mr-5 table-cell ${getStatusClass(Data.status)}`}>{rowData.status}</td>
+                                                        </tr>
+                                                        {/* <tr>
                                                             <td className="mb-5 mr-5 table-cell">Room Type Requested</td>
                                                             <td className="mb-5 mr-5 table-cell">
                                                                 {rowData.room_type_name}
                                                                 <br />
                                                                 {Data.room_type_2_name}
                                                             </td>
-                                                        </tr>
+                                                        </tr> */}
                                                         <tr>
                                                             <td className="mb-5 mr-5 table-cell">Location</td>
                                                             <td className="mb-5 mr-5 table-cell">{rowData.city}</td>
@@ -663,10 +669,7 @@ const ActiveUnassignedHotelDetail: React.FC = () => {
                                                             <td className="mb-5 mr-5 table-cell">No. of Nights</td>
                                                             <td className="mb-5 mr-5 table-cell">{rowData.days}</td>
                                                         </tr>
-                                                        <tr>
-                                                            <td className="mb-5 mr-5 table-cell">Booking Status</td>
-                                                            <td className={`mb-5 mr-5 table-cell ${getStatusClass(rowData.status)}`}>{rowData.status}</td>
-                                                        </tr>
+                                                        
                                                         {has_assessment_codes && (
                                                             <tr>
                                                                 <td className="mb-5 mr-5 table-cell">Assessment Code:</td>
@@ -787,13 +790,17 @@ const ActiveUnassignedHotelDetail: React.FC = () => {
                                                             </td>
                                                         </tr>
                                                         <tr>
+                                                            <td className="mb-5 mr-5 table-cell">Booking Status</td>
+                                                            <td className={`mb-5 mr-5 table-cell ${getStatusClass(Data.status)}`}>{rowData.status}</td>
+                                                        </tr>
+                                                        {/* <tr>
                                                             <td className="mb-5 mr-5 table-cell">Room Type Requested</td>
                                                             <td className="mb-5 mr-5 table-cell">
                                                                 {rowData.room_type_name}
                                                                 <br />
                                                                 {Data.room_type_2_name}
                                                             </td>
-                                                        </tr>
+                                                        </tr> */}
                                                         <tr>
                                                             <td className="mb-5 mr-5 table-cell">Location</td>
                                                             <td className="mb-5 mr-5 table-cell">{rowData.city}</td>
@@ -814,10 +821,6 @@ const ActiveUnassignedHotelDetail: React.FC = () => {
                                                         <tr>
                                                             <td className="mb-5 mr-5 table-cell">No. of Nights</td>
                                                             <td className="mb-5 mr-5 table-cell">{rowData.days}</td>
-                                                        </tr>
-                                                        <tr>
-                                                            <td className="mb-5 mr-5 table-cell">Booking Status</td>
-                                                            <td className={`mb-5 mr-5 table-cell ${getStatusClass(rowData.status)}`}>{rowData.status}</td>
                                                         </tr>
                                                         {has_assessment_codes && (
                                                             <tr>
@@ -939,13 +942,17 @@ const ActiveUnassignedHotelDetail: React.FC = () => {
                                                             </td>
                                                         </tr>
                                                         <tr>
+                                                            <td className="mb-5 mr-5 table-cell">Booking Status</td>
+                                                            <td className={`mb-5 mr-5 table-cell ${getStatusClass(Data.status)}`}>{rowData.status}</td>
+                                                        </tr>
+                                                        {/* <tr>
                                                             <td className="mb-5 mr-5 table-cell">Room Type Requested</td>
                                                             <td className="mb-5 mr-5 table-cell">
                                                                 {rowData.room_type_name}
                                                                 <br />
                                                                 {Data.room_type_2_name}
                                                             </td>
-                                                        </tr>
+                                                        </tr> */}
                                                         <tr>
                                                             <td className="mb-5 mr-5 table-cell">Location</td>
                                                             <td className="mb-5 mr-5 table-cell">{rowData.city}</td>
@@ -966,10 +973,6 @@ const ActiveUnassignedHotelDetail: React.FC = () => {
                                                         <tr>
                                                             <td className="mb-5 mr-5 table-cell">No. of Nights</td>
                                                             <td className="mb-5 mr-5 table-cell">{rowData.days}</td>
-                                                        </tr>
-                                                        <tr>
-                                                            <td className="mb-5 mr-5 table-cell">Booking Status</td>
-                                                            <td className={`mb-5 mr-5 table-cell ${getStatusClass(rowData.status)}`}>{rowData.status}</td>
                                                         </tr>
                                                         {has_assessment_codes && (
                                                             <tr>
@@ -1091,13 +1094,17 @@ const ActiveUnassignedHotelDetail: React.FC = () => {
                                                             </td>
                                                         </tr>
                                                         <tr>
+                                                            <td className="mb-5 mr-5 table-cell">Booking Status</td>
+                                                            <td className={`mb-5 mr-5 table-cell ${getStatusClass(Data.status)}`}>{rowData.status}</td>
+                                                        </tr>
+                                                        {/* <tr>
                                                             <td className="mb-5 mr-5 table-cell">Room Type Requested</td>
                                                             <td className="mb-5 mr-5 table-cell">
                                                                 {rowData.room_type_name}
                                                                 <br />
                                                                 {Data.room_type_2_name}
                                                             </td>
-                                                        </tr>
+                                                        </tr> */}
                                                         <tr>
                                                             <td className="mb-5 mr-5 table-cell">Location</td>
                                                             <td className="mb-5 mr-5 table-cell">{rowData.city}</td>
@@ -1118,10 +1125,6 @@ const ActiveUnassignedHotelDetail: React.FC = () => {
                                                         <tr>
                                                             <td className="mb-5 mr-5 table-cell">No. of Nights</td>
                                                             <td className="mb-5 mr-5 table-cell">{rowData.days}</td>
-                                                        </tr>
-                                                        <tr>
-                                                            <td className="mb-5 mr-5 table-cell">Booking Status</td>
-                                                            <td className={`mb-5 mr-5 table-cell ${getStatusClass(rowData.status)}`}>{rowData.status}</td>
                                                         </tr>
                                                         {has_assessment_codes && (
                                                             <tr>
@@ -1243,13 +1246,21 @@ const ActiveUnassignedHotelDetail: React.FC = () => {
                                                             </td>
                                                         </tr>
                                                         <tr>
+                                                            <td className="mb-5 mr-5 table-cell">Booking Status</td>
+                                                            <td className={`mb-5 mr-5 table-cell ${getStatusClass(Data.status)}`}>{rowData.status}</td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td className="mb-5 mr-5 table-cell">Rejected Reason</td>
+                                                            <td className="mb-5 mr-5">{Data.auth_reject_reason}</td>
+                                                        </tr>
+                                                        {/* <tr>
                                                             <td className="mb-5 mr-5 table-cell">Room Type Requested</td>
                                                             <td className="mb-5 mr-5 table-cell">
                                                                 {rowData.room_type_name}
                                                                 <br />
                                                                 {Data.room_type_2_name}
                                                             </td>
-                                                        </tr>
+                                                        </tr> */}
                                                         <tr>
                                                             <td className="mb-5 mr-5 table-cell">Location</td>
                                                             <td className="mb-5 mr-5 table-cell">{rowData.city}</td>
@@ -1270,10 +1281,6 @@ const ActiveUnassignedHotelDetail: React.FC = () => {
                                                         <tr>
                                                             <td className="mb-5 mr-5 table-cell">No. of Nights</td>
                                                             <td className="mb-5 mr-5 table-cell">{rowData.days}</td>
-                                                        </tr>
-                                                        <tr>
-                                                            <td className="mb-5 mr-5 table-cell">Booking Status</td>
-                                                            <td className={`mb-5 mr-5 table-cell ${getStatusClass(rowData.status)}`}>{rowData.status}</td>
                                                         </tr>
                                                         {has_assessment_codes && (
                                                             <tr>
@@ -1395,13 +1402,17 @@ const ActiveUnassignedHotelDetail: React.FC = () => {
                                                             </td>
                                                         </tr>
                                                         <tr>
+                                                            <td className="mb-5 mr-5 table-cell">Booking Status</td>
+                                                            <td className={`mb-5 mr-5 table-cell ${getStatusClass(Data.status)}`}>{rowData.status}</td>
+                                                        </tr>
+                                                        {/* <tr>
                                                             <td className="mb-5 mr-5 table-cell">Room Type Requested</td>
                                                             <td className="mb-5 mr-5 table-cell">
                                                                 {rowData.room_type_name}
                                                                 <br />
                                                                 {Data.room_type_2_name}
                                                             </td>
-                                                        </tr>
+                                                        </tr> */}
                                                         <tr>
                                                             <td className="mb-5 mr-5 table-cell">Location</td>
                                                             <td className="mb-5 mr-5 table-cell">{rowData.city}</td>
@@ -1422,10 +1433,6 @@ const ActiveUnassignedHotelDetail: React.FC = () => {
                                                         <tr>
                                                             <td className="mb-5 mr-5 table-cell">No. of Nights</td>
                                                             <td className="mb-5 mr-5 table-cell">{rowData.days}</td>
-                                                        </tr>
-                                                        <tr>
-                                                            <td className="mb-5 mr-5 table-cell">Booking Status</td>
-                                                            <td className={`mb-5 mr-5 table-cell ${getStatusClass(rowData.status)}`}>{rowData.status}</td>
                                                         </tr>
                                                         {has_assessment_codes && (
                                                             <tr>
@@ -1589,14 +1596,14 @@ const ActiveUnassignedHotelDetail: React.FC = () => {
                                                                         : formatDate(rowData.auth_accept_time)}
                                                                 </td>
                                                             </tr>
-                                                            <tr>
+                                                            {/* <tr>
                                                                 <td className="mb-5 mr-5 table-cell">Room Type Requested</td>
                                                                 <td className="mb-5 mr-5 table-cell">
                                                                     {rowData.room_type_name}
                                                                     <br />
                                                                     {Data.room_type_2_name}
                                                                 </td>
-                                                            </tr>
+                                                            </tr> */}
                                                             <tr>
                                                                 <td className="mb-5 mr-5 table-cell">Location</td>
                                                                 <td className="mb-5 mr-5 table-cell">{rowData.city}</td>
@@ -1618,10 +1625,7 @@ const ActiveUnassignedHotelDetail: React.FC = () => {
                                                                 <td className="mb-5 mr-5 table-cell">No. of Nights</td>
                                                                 <td className="mb-5 mr-5 table-cell">{rowData.days}</td>
                                                             </tr>
-                                                            <tr>
-                                                                <td className="mb-5 mr-5 table-cell">Booking Status</td>
-                                                                <td className={`mb-5 mr-5 table-cell ${getStatusClass(rowData.status)}`}>{rowData.status}</td>
-                                                            </tr>
+                                                            
                                                             {has_assessment_codes && (
                                                                 <tr>
                                                                     <td className="mb-5 mr-5 table-cell">Assessment Code:</td>
@@ -1847,14 +1851,14 @@ const ActiveUnassignedHotelDetail: React.FC = () => {
                                                                         : formatDate(rowData.auth_accept_time)}
                                                                 </td>
                                                             </tr>
-                                                            <tr>
+                                                            {/* <tr>
                                                                 <td className="mb-5 mr-5 table-cell">Room Type Requested</td>
                                                                 <td className="mb-5 mr-5 table-cell">
                                                                     {rowData.room_type_name}
                                                                     <br />
                                                                     {Data.room_type_2_name}
                                                                 </td>
-                                                            </tr>
+                                                            </tr> */}
                                                             <tr>
                                                                 <td className="mb-5 mr-5 table-cell">Location</td>
                                                                 <td className="mb-5 mr-5 table-cell">{rowData.city}</td>
@@ -1876,10 +1880,7 @@ const ActiveUnassignedHotelDetail: React.FC = () => {
                                                                 <td className="mb-5 mr-5 table-cell">No. of Nights</td>
                                                                 <td className="mb-5 mr-5 table-cell">{rowData.days}</td>
                                                             </tr>
-                                                            <tr>
-                                                                <td className="mb-5 mr-5 table-cell">Booking Status</td>
-                                                                <td className={`mb-5 mr-5 table-cell ${getStatusClass(rowData.status)}`}>{rowData.status}</td>
-                                                            </tr>
+                                                            
                                                             {has_assessment_codes && (
                                                                 <tr>
                                                                     <td className="mb-5 mr-5 table-cell">Assessment Code:</td>
@@ -2103,13 +2104,17 @@ const ActiveUnassignedHotelDetail: React.FC = () => {
                                                             </td>
                                                         </tr>
                                                         <tr>
+                                                            <td className="mb-5 mr-5 table-cell">Booking Status</td>
+                                                            <td className={`mb-5 mr-5 table-cell ${getStatusClass(Data.status)}`}>{rowData.status}</td>
+                                                        </tr>
+                                                        {/* <tr>
                                                             <td className="mb-5 mr-5 table-cell">Room Type Requested</td>
                                                             <td className="mb-5 mr-5 table-cell">
                                                                 {rowData.room_type_name}
                                                                 <br />
                                                                 {Data.room_type_2_name}
                                                             </td>
-                                                        </tr>
+                                                        </tr> */}
                                                         <tr>
                                                             <td className="mb-5 mr-5 table-cell">Location</td>
                                                             <td className="mb-5 mr-5 table-cell">{rowData.city}</td>
@@ -2130,10 +2135,6 @@ const ActiveUnassignedHotelDetail: React.FC = () => {
                                                         <tr>
                                                             <td className="mb-5 mr-5 table-cell">No. of Nights</td>
                                                             <td className="mb-5 mr-5 table-cell">{rowData.days}</td>
-                                                        </tr>
-                                                        <tr>
-                                                            <td className="mb-5 mr-5 table-cell">Booking Status</td>
-                                                            <td className={`mb-5 mr-5 table-cell ${getStatusClass(rowData.status)}`}>{rowData.status}</td>
                                                         </tr>
                                                         {has_assessment_codes && (
                                                             <tr>
@@ -2255,13 +2256,17 @@ const ActiveUnassignedHotelDetail: React.FC = () => {
                                                             </td>
                                                         </tr>
                                                         <tr>
+                                                            <td className="mb-5 mr-5 table-cell">Booking Status</td>
+                                                            <td className={`mb-5 mr-5 table-cell ${getStatusClass(Data.status)}`}>{rowData.status}</td>
+                                                        </tr>
+                                                        {/* <tr>
                                                             <td className="mb-5 mr-5 table-cell">Room Type Requested</td>
                                                             <td className="mb-5 mr-5 table-cell">
                                                                 {rowData.room_type_name}
                                                                 <br />
                                                                 {Data.room_type_2_name}
                                                             </td>
-                                                        </tr>
+                                                        </tr> */}
                                                         <tr>
                                                             <td className="mb-5 mr-5 table-cell">Location</td>
                                                             <td className="mb-5 mr-5 table-cell">{rowData.city}</td>
@@ -2283,10 +2288,7 @@ const ActiveUnassignedHotelDetail: React.FC = () => {
                                                             <td className="mb-5 mr-5 table-cell">No. of Nights</td>
                                                             <td className="mb-5 mr-5 table-cell">{rowData.days}</td>
                                                         </tr>
-                                                        <tr>
-                                                            <td className="mb-5 mr-5 table-cell">Booking Status</td>
-                                                            <td className={`mb-5 mr-5 table-cell ${getStatusClass(rowData.status)}`}>{rowData.status}</td>
-                                                        </tr>
+                                                      
                                                         {has_assessment_codes && (
                                                             <tr>
                                                                 <td className="mb-5 mr-5 table-cell">Assessment Code:</td>

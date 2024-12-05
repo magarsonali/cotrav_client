@@ -972,6 +972,7 @@ const OrderSorting: React.FC = () => {
                             icon: 'success',
                             customClass: 'sweet-alerts',
                         });
+                        
 
                         // Update UI to reflect cancellation
                         setCancelledIds((prevIds) => [...prevIds, id]);

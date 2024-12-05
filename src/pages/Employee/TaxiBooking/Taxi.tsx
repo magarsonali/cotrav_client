@@ -68,6 +68,8 @@ const Taxi: React.FC = () => {
     const [fadeOut, setFadeOut] = useState(false);
     const [sortStatus, setSortStatus] = useState<DataTableSortStatus>({ columnAccessor: 'reference_no', direction: 'asc' });
     const access_token = localStorage.getItem('employee_access_token');
+    const employee_has_employee_booking_access = localStorage.getItem('employee_has_employee_booking_access');
+    const employee_admin_id = localStorage.getItem('employee_admin_id');
     const [loading, setloading] = useState(true);
     const handleIconClick = () => {
         // Optionally handle any logic with rowData
@@ -570,6 +572,7 @@ const Taxi: React.FC = () => {
                     {/* The rest of your component */}
                 </div>
                 <div className="mb-5">
+                {employee_admin_id =='76' && (
                     <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5 mt-6">
                         <div className="ltr:ml-auto rtl:mr-auto">
                             <button className="btn btn-success test2 mr-2 w-auto button_color" onClick={handleAdd}>
@@ -577,6 +580,7 @@ const Taxi: React.FC = () => {
                             </button>
                         </div>
                     </div>
+                )}
                     <Tab.Group>
                         <Tab.List className="font-bold mt-3 flex flex-wrap border-b border-white-light dark:border-[#191e3a] justify-center">
                             <Tab as={Fragment} key="current">

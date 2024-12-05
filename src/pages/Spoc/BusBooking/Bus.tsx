@@ -1424,7 +1424,7 @@ const handleClear= ()=>{
                                                     <input
                                                         id="horizontalPassword"
                                                         type="text"
-                                                        placeholder="PRN"
+                                                        placeholder="PNR"
                                                         className="form-input text-white-dark"
                                                         value={InputValues.prn_no}
                                                         onChange={(e) => handleInputChange('prn_no', e.target.value)}
