@@ -1807,7 +1807,7 @@ const ActiveUnassignFlightDetail: React.FC = () => {
                                     </div>
                                 </div>
                             )}
-                            {rowData.status == 'Invoice Created' && (
+                            {rowData.status == 'Invoice Created' && Data.invoice_status_str !== 'Cleared for Billing' && (
                                 <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-3">
                                     <div>
                                         <div className="py-4 px-6  md:py-6 md:px-5 lg:py-8 lg:px-5 ">

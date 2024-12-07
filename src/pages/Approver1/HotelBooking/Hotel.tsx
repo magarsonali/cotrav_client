@@ -964,7 +964,7 @@ const Hotel: React.FC = () => {
     
                 const responseData = await response.json();
                 const data = responseData.response;
-                const pendingBookings = data.Bookings.filter((booking: any) => booking.booking_type === 'pending_correactions');
+                const pendingBookings = data.Bookings.filter((booking: any) => booking.booking_type === 'pending_correction');
     
                 // console.log(pendingBookings);
                 if (Array.isArray(pendingBookings)) {
@@ -2805,7 +2805,7 @@ const handleClear= ()=>{
                                                             </div>
                                                           );
                                                         } else {
-                                                          return `{row.assigned_room_type}`; // or return an empty string, or a different JSX element
+                                                          return row.assigned_room_type; // or return an empty string, or a different JSX element
                                                         }
                                                       },},
                                                       { accessor: 'invoice_created', title: 'Invoice Date', sortable: true, render: (row) => {
@@ -2983,7 +2983,7 @@ const handleClear= ()=>{
                                                             </div>
                                                           );
                                                         } else {
-                                                          return `{row.assigned_room_type}`; // or return an empty string, or a different JSX element
+                                                          return row.assigned_room_type; // or return an empty string, or a different JSX element
                                                         }
                                                       },},
                                                       { accessor: 'invoice_created', title: 'Invoice Date', sortable: true, render: (row) => {
@@ -3006,11 +3006,11 @@ const handleClear= ()=>{
                                                           return (
                                                             <div className="table-row">
                                                               <span className="label">Spoc Clearance Date | Time</span>
-                                                              <span className="data">{formatDate(row.spoc_clearance)}</span>
+                                                              <span className="data">{formatDate(row.spoc_accept_time)}</span>
                                                             </div>
                                                           );
                                                         } else {
-                                                          return formatDate(row.spoc_clearance); // or return an empty string, or a different JSX element
+                                                          return formatDate(row.spoc_accept_time); // or return an empty string, or a different JSX element
                                                         }
                                                       },
                                                 },
@@ -3177,7 +3177,7 @@ const handleClear= ()=>{
                                                             </div>
                                                           );
                                                         } else {
-                                                          return `{row.assigned_room_type}`; // or return an empty string, or a different JSX element
+                                                          return row.assigned_room_type; // or return an empty string, or a different JSX element
                                                         }
                                                       },},
                                                       { accessor: 'invoice_created', title: 'Invoice Date', sortable: true, render: (row) => {
@@ -3382,7 +3382,7 @@ const handleClear= ()=>{
                                                             </div>
                                                           );
                                                         } else {
-                                                          return `{row.assigned_room_type}`; // or return an empty string, or a different JSX element
+                                                          return row.assigned_room_type; // or return an empty string, or a different JSX element
                                                         }
                                                       },},
                                                       { accessor: 'invoice_created', title: 'Invoice Date', sortable: true, render: (row) => {
@@ -3602,7 +3602,7 @@ const handleClear= ()=>{
                                                             </div>
                                                           );
                                                         } else {
-                                                          return `{row.assigned_room_type}`; // or return an empty string, or a different JSX element
+                                                          return row.assigned_room_type; // or return an empty string, or a different JSX element
                                                         }
                                                       },},
                                                 {
@@ -3783,7 +3783,7 @@ const handleClear= ()=>{
                                                             </div>
                                                           );
                                                         } else {
-                                                          return `{row.assigned_room_type}`; // or return an empty string, or a different JSX element
+                                                          return row.assigned_room_type; // or return an empty string, or a different JSX element
                                                         }
                                                       },},
                                                       { accessor: 'payment_date', title: 'Payment Date', sortable: true , render: (row) => {

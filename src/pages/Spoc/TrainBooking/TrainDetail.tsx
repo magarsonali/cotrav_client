@@ -799,6 +799,10 @@ const Detail: React.FC = () => {
                                                                     {rowData.auth_accept_time === '0000-00-00 00:00:00' || rowData.auth_accept_time === null ? 'NA' : formatDate(rowData.auth_accept_time)}
                                                                 </td>
                                                             </tr>
+                                                            <tr>
+                                                                <td className="mb-5 mr-5 table-cell">Booking Status</td>
+                                                                <td className={`mb-5 mr-5 table-cell ${getStatusClass(Data.booking_status)}`}>{Data.booking_status}</td>
+                                                            </tr>
                                                             {/* <tr>
                                         <td className="mb-5 mr-5 table-cell">Booking Email</td>
                                         <td className="mb-5 mr-5 table-cell" style={{color:'red'}}>Email Not Attached</td>
@@ -833,10 +837,7 @@ const Detail: React.FC = () => {
                                                                     </td>
                                                                 </tr>
                                                             )}
-                                                            <tr>
-                                                                <td className="mb-5 mr-5 table-cell">Booking Status</td>
-                                                                <td className={`mb-5 mr-5 table-cell ${getStatusClass(Data.booking_status)}`}>{Data.booking_status}</td>
-                                                            </tr>
+                                                           
                                                             {has_assessment_codes && (
                                                                 <tr>
                                                                     <td className="mb-5 mr-5 table-cell">Assessment Code / Project Code:</td>
@@ -1297,10 +1298,7 @@ const Detail: React.FC = () => {
                                                                 </td>
                                                             </tr>
                                                         )}
-                                                        <tr>
-                                                            <td className="mb-5 mr-5 table-cell">Booking Status</td>
-                                                            <td className={`mb-5 mr-5 table-cell ${getStatusClass(Data.booking_status)}`}>{Data.booking_status}</td>
-                                                        </tr>
+                                                      
                                                         {has_assessment_codes && (
                                                             <tr>
                                                                 <td className="mb-5 mr-5 table-cell">Assessment Code / Project Code:</td>
@@ -1477,10 +1475,7 @@ const Detail: React.FC = () => {
                                                                 </td>
                                                             </tr>
                                                         )}
-                                                        <tr>
-                                                            <td className="mb-5 mr-5 table-cell">Booking Status</td>
-                                                            <td className={`mb-5 mr-5 table-cell ${getStatusClass(Data.booking_status)}`}>{Data.booking_status}</td>
-                                                        </tr>
+                                                      
                                                         {has_assessment_codes && (
                                                             <tr>
                                                                 <td className="mb-5 mr-5 table-cell">Assessment Code / Project Code:</td>

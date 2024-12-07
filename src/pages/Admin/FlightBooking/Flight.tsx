@@ -400,6 +400,16 @@ const Flight: React.FC = () => {
                 } else {
                     // console.error('Error: Response data is not an array');
                 }
+                const Bookings = data.Bookings.filter((booking: any) => booking.booking_type === 'pending_correction');
+
+                // console.log(Bookings);
+                if (Array.isArray(Bookings)) {
+                    setCorreactionRecords(Bookings);
+                    setCorreactionRecordsData(Bookings.slice(0, pageSize));
+                } else {
+                    // console.error('Error: Response data is not an array');
+                }
+
                 setLoading(false); // Set loading state to false when data fetching is complete
             }
         } catch (error) {

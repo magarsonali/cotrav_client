@@ -911,7 +911,7 @@ const Hotel: React.FC = () => {
     
                 const responseData = await response.json();
                 const data = responseData.response;
-                const pendingBookings = data.Bookings.filter((booking: any) => booking.booking_type === 'pending_correactions');
+                const pendingBookings = data.Bookings.filter((booking: any) => booking.booking_type === 'pending_correction');
     
                 // console.log(pendingBookings);
                 if (Array.isArray(pendingBookings)) {
@@ -2087,7 +2087,7 @@ const Hotel: React.FC = () => {
                                                             </div>
                                                           );
                                                         } else {
-                                                          return `{row.assigned_room_type}`; // or return an empty string, or a different JSX element
+                                                          return row.assigned_room_type; // or return an empty string, or a different JSX element
                                                         }
                                                       },},
                                                 {
@@ -2746,7 +2746,7 @@ const Hotel: React.FC = () => {
                                                             </div>
                                                           );
                                                         } else {
-                                                          return `{row.assigned_room_type}`; // or return an empty string, or a different JSX element
+                                                          return row.assigned_room_type; // or return an empty string, or a different JSX element
                                                         }
                                                       },},
                                                 { accessor: 'invoice_created', title: 'Invoice Date', sortable: true, render: (row) => {
@@ -2925,7 +2925,7 @@ const Hotel: React.FC = () => {
                                                             </div>
                                                           );
                                                         } else {
-                                                          return `{row.assigned_room_type}`; // or return an empty string, or a different JSX element
+                                                          return row.assigned_room_type; // or return an empty string, or a different JSX element
                                                         }
                                                       },},
                                                 { accessor: 'invoice_created', title: 'Invoice Date ', sortable: true , render: (row) => {
@@ -2941,17 +2941,17 @@ const Hotel: React.FC = () => {
                                                       return formatDate(row.invoice_created); // or return an empty string, or a different JSX element
                                                     }
                                                   },},
-                                                { accessor: 'spoc_clearance', title: 'Spoc Clearance Date | Time', sortable: true, render: (row) => {
+                                                { accessor: 'spoc_accept_time', title: 'Spoc Clearance Date | Time', sortable: true, render: (row) => {
                                                     const isMobileView = window.innerWidth <= 768;
                                                     if (isMobileView) {
                                                       return (
                                                         <div className="table-row">
                                                           <span className="label">Spoc Clearance  Date | Time</span>
-                                                          <span className="data">{formatDate(row.spoc_clearance)}</span>
+                                                          <span className="data">{formatDate(row.spoc_accept_time)}</span>
                                                         </div>
                                                       );
                                                     } else {
-                                                      return formatDate(row.spoc_clearance); // or return an empty string, or a different JSX element
+                                                      return formatDate(row.spoc_accept_time); // or return an empty string, or a different JSX element
                                                     }
                                                   },},
                                                 {
@@ -3117,7 +3117,7 @@ const Hotel: React.FC = () => {
                                                             </div>
                                                           );
                                                         } else {
-                                                          return `{row.assigned_room_type}`; // or return an empty string, or a different JSX element
+                                                          return row.assigned_room_type; // or return an empty string, or a different JSX element
                                                         }
                                                       },},
                                                 { accessor: 'invoice_created', title: 'Invoice Date', sortable: true , render: (row) => {
@@ -3133,17 +3133,17 @@ const Hotel: React.FC = () => {
                                                       return formatDate(row.invoice_created); // or return an empty string, or a different JSX element
                                                     }
                                                   },},
-                                                { accessor: 'spoc_clearance', title: 'Spoc Clearance Date | Time', sortable: true , render: (row) => {
+                                                { accessor: 'spoc_accept_time', title: 'Spoc Clearance Date | Time', sortable: true , render: (row) => {
                                                     const isMobileView = window.innerWidth <= 768;
                                                     if (isMobileView) {
                                                       return (
                                                         <div className="table-row">
                                                           <span className="label">Spoc Clearance Date | Time</span>
-                                                          <span className="data">{formatDate(row.spoc_clearance)}</span>
+                                                          <span className="data">{formatDate(row.spoc_accept_time)}</span>
                                                         </div>
                                                       );
                                                     } else {
-                                                      return formatDate(row.spoc_clearance); // or return an empty string, or a different JSX element
+                                                      return formatDate(row.spoc_accept_time); // or return an empty string, or a different JSX element
                                                     }
                                                   },},
                                                 { accessor: 'admin_clearance', title: 'Admin Clearance Date | Time', sortable: true , render: (row) => {
@@ -3321,7 +3321,7 @@ const Hotel: React.FC = () => {
                                                             </div>
                                                           );
                                                         } else {
-                                                          return `{row.assigned_room_type}`; // or return an empty string, or a different JSX element
+                                                          return row.assigned_room_type; // or return an empty string, or a different JSX element
                                                         }
                                                       },},
                                                 { accessor: 'invoice_created', title: 'Invoice Date', sortable: true, render: (row) => {
@@ -3539,7 +3539,7 @@ const Hotel: React.FC = () => {
                                                             </div>
                                                           );
                                                         } else {
-                                                          return `{row.assigned_room_type}`; // or return an empty string, or a different JSX element
+                                                          return row.assigned_room_type; // or return an empty string, or a different JSX element
                                                         }
                                                       },},
                                                 {
@@ -3705,7 +3705,7 @@ const Hotel: React.FC = () => {
                                                             </div>
                                                           );
                                                         } else {
-                                                          return `{row.assigned_room_type}`; // or return an empty string, or a different JSX element
+                                                          return row.assigned_room_type; // or return an empty string, or a different JSX element
                                                         }
                                                       },},
                                                 { accessor: 'payment_date', title: 'Payment Date', sortable: true, render: (row) => {

@@ -1866,7 +1866,7 @@ const Hotel : React.FC = () => {
                                                               </div>
                                                             );
                                                           } else {
-                                                            return `{row.assigned_room_type}`; // or return an empty string, or a different JSX element
+                                                            return row.assigned_room_type; // or return an empty string, or a different JSX element
                                                           }
                                                         },},
 
@@ -2582,7 +2582,7 @@ const Hotel : React.FC = () => {
                                                                 </div>
                                                               );
                                                             } else {
-                                                              return `{row.assigned_room_type}`; // or return an empty string, or a different JSX element
+                                                              return row.assigned_room_type; // or return an empty string, or a different JSX element
                                                             }
                                                           },},
                                                     { accessor: 'invoice_created', title: 'Invoice Date', sortable: true , render: (row) => {
@@ -2808,7 +2808,7 @@ const Hotel : React.FC = () => {
                                                                 </div>
                                                               );
                                                             } else {
-                                                              return `{row.assigned_room_type}`; // or return an empty string, or a different JSX element
+                                                              return row.assigned_room_type; // or return an empty string, or a different JSX element
                                                             }
                                                           },},
                                                     { accessor: 'spoc_accept_time', title: 'SPOC Clearance Date|time', render: (row) => {
@@ -3140,7 +3140,7 @@ const Hotel : React.FC = () => {
                                                                 </div>
                                                               );
                                                             } else {
-                                                              return `{row.assigned_room_type}`; // or return an empty string, or a different JSX element
+                                                              return row.assigned_room_type; // or return an empty string, or a different JSX element
                                                             }
                                                           },},
                                                     { accessor: 'spoc_accept_time', title: 'SPOC Clearance Date|time	', sortable: true , render: (row) => {
@@ -3370,7 +3370,7 @@ const Hotel : React.FC = () => {
                                                                 </div>
                                                               );
                                                             } else {
-                                                              return `{row.assigned_room_type}`; // or return an empty string, or a different JSX element
+                                                              return row.assigned_room_type; // or return an empty string, or a different JSX element
                                                             }
                                                           },},
                                                     { accessor: 'invoice_created', title: 'Invoice Date', sortable: true , render: (row) => {
@@ -3625,7 +3625,7 @@ const Hotel : React.FC = () => {
                                                                 </div>
                                                               );
                                                             } else {
-                                                              return `{row.assigned_room_type}`; // or return an empty string, or a different JSX element
+                                                              return row.assigned_room_type; // or return an empty string, or a different JSX element
                                                             }
                                                           },},
                                                     { accessor: 'sub_total', title: 'Invoice Amount	', sortable: true , render: (row) => {
@@ -3841,7 +3841,7 @@ const Hotel : React.FC = () => {
                                                                 </div>
                                                               );
                                                             } else {
-                                                              return `{row.assigned_room_type}`; // or return an empty string, or a different JSX element
+                                                              return row.assigned_room_type; // or return an empty string, or a different JSX element
                                                             }
                                                           },},
                                                     { accessor: 'sub_total', title: 'Invoice Amount	', sortable: true, render: (row) => {

@@ -125,6 +125,7 @@ const ActiveUnassignHotelDetail: React.FC = () => {
                 const responseData = await response.json();
                 const data = responseData.response;
                 const pendingBookings = data.Bookings.filter((booking: any) => booking.booking_type === 'pending_admin_approval');
+                // console.log(pendingBookings);
                 // setBookingIds(pendingBookings);
                 if (Array.isArray(pendingBookings)) {
                     const bookingIds = pendingBookings.map((booking: any) => booking.id);
@@ -144,7 +145,7 @@ const ActiveUnassignHotelDetail: React.FC = () => {
         if (currentBookingIndex < bookingIds.length - 1) {
             const nextIndex = currentBookingIndex + 1;
             setCurrentBookingIndex(nextIndex);
-            // console.log(currentBookingIndex);
+            console.log(currentBookingIndex);
             setFetchBookingId(bookingIds[nextIndex]);
             navigate(`/Admin/Hotel/view/${bookingIds[nextIndex]}`, { state: { rowData } });
         }
@@ -161,11 +162,12 @@ const ActiveUnassignHotelDetail: React.FC = () => {
         }
     };
     const renderNavigationButtons = () => {
-        const data = bookingIds.length - 1;
-        // console.log(data);
+        const data2 = bookingIds.length-1;
+        const data = data2;
+        console.log(data);
         const isLastBooking = currentBookingIndex === data;
         // console.log(currentBookingIndex);
-        const isFirstBooking = currentBookingIndex === 0;
+        const isFirstBooking = currentBookingIndex == 0;
         // console.log(bookingIds.length);
 
         return (
@@ -2234,6 +2236,10 @@ const ActiveUnassignHotelDetail: React.FC = () => {
                                                                 <td className="mb-5 mr-5 table-cell">Approval Date | Time</td>
                                                                 <td className="mb-5 mr-5 table-cell">{formatDate(Data.auth_accept_time)}</td>
                                                             </tr>
+                                                            <tr>
+                                                            <td className="mb-5 mr-5 table-cell">Booking Status</td>
+                                                            <td className={`mb-5 mr-5 table-cell ${getStatusClass(Data.status)}`}>{rowData.status}</td>
+                                                        </tr>
                                                             {/* <tr>
                                         <td className="mb-5 mr-5 table-cell">Room Type Requested</td>
                                         <td className="mb-5 mr-5 table-cell">{rowData.room_type_name}<br/>{Data.room_type_2_name}</td>

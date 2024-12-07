@@ -1578,16 +1578,12 @@ const OrderSorting: React.FC = () => {
                                                         Download&nbsp;Booking&nbsp;Report
                                                     </button>
                                                 </div>
-                                               
-                                            </div>
-                                        </div>
-                                        <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5 mt-6">
-                                            <div className="ltr:ml-auto rtl:mr-auto flex gap-2">
                                                 <div>
                                                     <input type="text" className="form-input" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
                                                 </div>
                                             </div>
                                         </div>
+                                        
                                         {loading ? ( // Display loader if loading state is true
                                             <div className="loader custom-loader item-center justify-center">
                                                 <IconLoader className="w-full h-12 animate-[spin_2s_linear_infinite] inline-block align-middle ltr:ml-2 rtl:mr-2 shrink-0" />

@@ -1596,6 +1596,10 @@ const ActiveUnassignedHotelDetail: React.FC = () => {
                                                                         : formatDate(rowData.auth_accept_time)}
                                                                 </td>
                                                             </tr>
+                                                            <tr>
+                                                            <td className="mb-5 mr-5 table-cell">Booking Status</td>
+                                                            <td className={`mb-5 mr-5 table-cell ${getStatusClass(Data.status)}`}>{rowData.status}</td>
+                                                        </tr>
                                                             {/* <tr>
                                                                 <td className="mb-5 mr-5 table-cell">Room Type Requested</td>
                                                                 <td className="mb-5 mr-5 table-cell">

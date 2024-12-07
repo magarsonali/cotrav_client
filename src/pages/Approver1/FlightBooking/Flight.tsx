@@ -903,7 +903,7 @@ const Flight : React.FC = () => {
 
                 const responseData = await response.json();
                 const data = responseData.response;
-                const pendingBookings = data.Bookings.filter((booking: any) => booking.booking_type === 'pending_correactions');
+                const pendingBookings = data.Bookings.filter((booking: any) => booking.booking_type === 'pending_correction');
 
                 // console.log(pendingBookings);
                 if (Array.isArray(pendingBookings)) {

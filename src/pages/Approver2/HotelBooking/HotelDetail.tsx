@@ -1609,6 +1609,10 @@ const ActiveUnassignedHotelDetail: React.FC = () => {
                                                                     {Data.room_type_2_name}
                                                                 </td>
                                                             </tr> */}
+                                                              <tr>
+                                                            <td className="mb-5 mr-5 table-cell">Booking Status</td>
+                                                            <td className={`mb-5 mr-5 table-cell ${getStatusClass(Data.status)}`}>{rowData.status}</td>
+                                                        </tr>
                                                             <tr>
                                                                 <td className="mb-5 mr-5 table-cell">Location</td>
                                                                 <td className="mb-5 mr-5 table-cell">{rowData.city}</td>
