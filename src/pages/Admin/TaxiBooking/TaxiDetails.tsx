@@ -374,6 +374,14 @@ const Detail: React.FC = () => {
 
                     const data = await response.json();
                     if (response.ok && data.success === '1') {
+                        Swal.fire({
+                            title: 'Booking Accepted',
+                            html: `<span style="color: green;">The booking has been successfully accept</span><br/><span style="color:blue;">Booking ID: ${reference_no}</span>`,
+                            
+                            icon: 'success',
+                            customClass: 'sweet-alerts',
+                        });
+                
                         // const message = data.response.Message;
                         window.location.reload();
 
@@ -603,6 +611,13 @@ const Detail: React.FC = () => {
                                                                         <td className="mb-5 mr-5 table-cell">{rowData.cancel_reason}</td>
                                                                     </tr>
                                                                     )}
+                                                                {rowData.booking_status=='Rejected By TaxiVaxi' &&(
+                                                                    <tr>
+                                                                    <td className="mb-5 mr-5 table-cell"> Rejection  Reason</td>
+                                                                    <td className="mb-5 mr-5 table-cell">{rowData.cancel_reason}</td>
+                                                                </tr>
+                                                                )
+                                                                }
                                                                 <tr>
                                                                     <td className="mb-5 mr-5 table-cell">Booking Email</td>
                                                                     <td className="mb-5 mr-5 table-cell">
@@ -655,6 +670,7 @@ const Detail: React.FC = () => {
                                                                     <td className="mb-5 mr-5 table-cell"> Reason For Booking</td>
                                                                     <td className="mb-5 mr-5 table-cell">{rowData.reason_booking}</td>
                                                                 </tr>
+                                                               
                                                                 
                                                                
                                                             </tbody>

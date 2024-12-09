@@ -285,6 +285,13 @@ const ActiveUnassignHotelDetail: React.FC = () => {
 
                     const data = await response.json();
                     if (response.ok && data.success === '1') {
+                        Swal.fire({
+                            title: 'Booking Accepted',
+                            html: `<span style="color: green;">The booking has been successfully accept</span><br/><span style="color:blue;">Booking ID: ${reference_no}</span>`,
+                            
+                            icon: 'success',
+                            customClass: 'sweet-alerts',
+                        });
                         // const message = data.response.Message;
                         window.location.reload();
 
