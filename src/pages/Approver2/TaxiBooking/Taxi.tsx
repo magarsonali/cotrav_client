@@ -1293,8 +1293,9 @@ const [selectedBookingType, setSelectedBookingType] = useState([]);
                  })
                  Swal.fire({
                   title: 'Booking Rejected',
-                  text: 'The booking has been successfully rejected.',
-                  icon: 'success',
+                  html: `<span style="color: red;">The booking has been successfully rejected</span><br/><strong>Booking ID: ${id}</strong>`,
+                 
+                  icon: 'error',
                   customClass: 'sweet-alerts',
               });
                    // Update UI to reflect cancellation
@@ -1353,10 +1354,12 @@ const [selectedBookingType, setSelectedBookingType] = useState([]);
          // Immediately show "Accepted"
          Swal.fire({
           title: 'Booking Accepted',
-          text: 'The booking has been successfully accept.',
+          html: `<span style="color: green;">The booking has been successfully accept</span><br/><span style="color:blue;">Booking ID: ${id}</span>`,
+          
           icon: 'success',
           customClass: 'sweet-alerts',
       });
+
          setAcceptIds((prevIds) => [...prevIds, id]);
  
          // Proceed with acceptance

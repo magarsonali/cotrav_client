@@ -1292,11 +1292,13 @@ const handleActionClick9 = (rowData: RowData) => {
                    Comment:'',
                  })
                  Swal.fire({
-                  title: 'Booking Rejected',
-                  text: 'The booking has been successfully rejected.',
+                  title: 'Booking Accepted',
+                  html: `<span style="color: green;">The booking has been successfully accept</span><br/><span style="color:blue;">Booking ID: ${id}</span>`,
+                  
                   icon: 'success',
                   customClass: 'sweet-alerts',
               });
+      
                    // Update UI to reflect cancellation
                    setCancelledIds(prevIds => [...prevIds, id]);
                 } else {
@@ -1370,10 +1372,12 @@ const handleActionClick9 = (rowData: RowData) => {
           if (response.ok && data.success=='1') {
             Swal.fire({
               title: 'Booking Accepted',
-              text: 'The booking has been successfully accept.',
+              html: `<span style="color: green;">The booking has been successfully accept</span><br/><span style="color:blue;">Booking ID: ${id}</span>`,
+              
               icon: 'success',
               customClass: 'sweet-alerts',
           });
+  
             // Display success message
          
   
