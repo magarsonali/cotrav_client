@@ -389,7 +389,7 @@ const handleSearch = async () => {
                         <input type="text" className="form-input" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
                     </div>
                     <button className="btn btn-dark test2  btn-sm" onClick={() => setModal2(true)}>
-                        Advance Serach
+                        Advance Search
                     </button>
                 </div>
                 <div className="">
