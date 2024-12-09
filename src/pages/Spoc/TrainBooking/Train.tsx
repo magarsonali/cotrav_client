@@ -1344,10 +1344,10 @@ const OrderSorting: React.FC = () => {
                                             </div>
 
                                             <div className="mt-8 flex items-center justify-end">
-                                                <button type="button" className="btn btn-danger test2" onClick={() => handleClear()}>
+                                                <button type="button" className="btn btn-danger  danger test2" onClick={() => handleClear()}>
                                                     Close
                                                 </button>
-                                                <button type="submit" className="btn btn-primary test2 ltr:ml-4 rtl:mr-4" onClick={() => Reject(selectedRowData)}>
+                                                <button type="submit" className="btn btn-primary details-button test2 ltr:ml-4 rtl:mr-4" onClick={() => Reject(selectedRowData)}>
                                                     Submit
                                                 </button>
                                             </div>
@@ -1455,7 +1455,7 @@ const OrderSorting: React.FC = () => {
                                                 </div> */}
                                                 {error && <div className="text-red-500">{error}</div>}
                                                 <div className="mt-8 flex items-center justify-end">
-                                                    <button type="button" className="btn btn-danger test2" onClick={() => handleClear()}>
+                                                    <button type="button" className="btn btn-danger test2 danger" onClick={() => handleClear()}>
                                                         Close
                                                     </button>
                                                     <button
@@ -1497,7 +1497,7 @@ const OrderSorting: React.FC = () => {
                             Add Train Booking
                         </button>
                         <button className="btn btn-dark test2  btn-sm" onClick={() => setModal2(true)}>
-                            Advance Serach
+                            Advance Search
                         </button>
                     </div>
                 </div>
