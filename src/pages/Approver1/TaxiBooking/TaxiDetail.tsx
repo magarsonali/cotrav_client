@@ -855,7 +855,7 @@ const Detail: React.FC = () => {
                                                                 <td className="mb-5 mr-5 table-cell">Booking Status</td>
                                                                 <td className={`mb-5 mr-5 table-cell ${getStatusClass(Data.booking_status)}`}>{Data.booking_status}</td>
                                                             </tr>
-                                                            {Data.booking_status=='Rejected By Approver'&& (
+                                                            {Data.booking_status=='Rejected By Approver' || Data.booking_status=='Rejected By TaxiVaxi'&& (
                                                                     <tr>
                                                                         <td className="mb-5 mr-5 table-cell">Rejection Reason</td>
                                                                         <td className="mb-5 mr-5 table-cell">{rowData.cancel_reason}</td>
@@ -1613,7 +1613,13 @@ const Detail: React.FC = () => {
                                                         <tr>
                                                                 <td className="mb-5 mr-5 table-cell">Booking Status</td>
                                                                 <td className={`mb-5 mr-5 table-cell ${getStatusClass(Data.booking_status)}`}>{Data.booking_status}</td>
-                                                            </tr>
+                                                        </tr>
+                                                        {Data.booking_status=='Rejected By TaxiVaxi' &&(
+                                                        <tr>
+                                                            <td className="mb-5 mr-5 table-cell">Rejection Reason</td>
+                                                            <td className="mb-5 mr-5 table-cell">{rowData.cancel_reason}</td>
+                                                        </tr>
+                                                        )}
                                                         <tr>
                                                             <td className="mb-5 mr-5 table-cell">Usage Type</td>
                                                             <td className="mb-5 mr-5 table-cell">{Data.tour_type_name} </td>

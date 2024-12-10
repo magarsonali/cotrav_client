@@ -1794,6 +1794,10 @@ const Detail: React.FC = () => {
                                                             <td className={`mb-5 mr-5 table-cell ${getStatusClass(Data.booking_status)}`}>{Data.booking_status}</td>
                                                         </tr>
                                                         <tr>
+                                                            <td className="mb-5 mr-5 table-cell">Rejection Reason</td>
+                                                            <td className="mb-5 mr-5 table-cell">{rowData.taxivaxi_comment}</td>
+                                                        </tr>
+                                                        <tr>
                                                             <td className="mb-5 mr-5 table-cell">Coach Priority Requested </td>
                                                             <td className="mb-5 mr-5 table-cell">
                                                                 {rowData.coach_type_priority_1}<br />{rowData.coach_type_priority_2}<br />{rowData.coach_type_priority_3}
