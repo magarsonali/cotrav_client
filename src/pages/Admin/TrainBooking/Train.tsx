@@ -3132,12 +3132,12 @@ const formatDate = (dateString: string) => {
                                                     }
                                                   }, },
                                                 // { accessor: 't', title: 'Invoice Amount	', sortable: true },
-                                                { accessor: 'comment_client', title: 'Admin Comment', sortable: true , render: (rowData) => {
+                                                { accessor: 'comment_client', title: 'Client Comment', sortable: true , render: (rowData) => {
                                                     const isMobileView = window.innerWidth <= 768;
                                                     if (isMobileView) {
                                                       return (
                                                         <div className="table-row">
-                                                          <span className="label">Admin Comment </span>
+                                                          <span className="label">Client Comment </span>
                                                           <span className="data">{rowData.comment_client}</span>
                                                         </div>
                                                       );

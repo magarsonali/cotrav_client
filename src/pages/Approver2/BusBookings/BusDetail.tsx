@@ -914,7 +914,7 @@ const ActiveUnassignedBusDetails: React.FC = () => {
                                                             <table className=" w-full table-auto table-striped">
                                                                 <tbody>
                                                                     <tr>
-                                                                        <td className="mb-5 mr-5 table-cell">Company Comment</td>
+                                                                        <td className="mb-5 mr-5 table-cell">Client Comment</td>
                                                                         <td className="mb-5 mr-5 table-cell">{rowData.comment_client}</td>
                                                                     </tr>
                                                                     <tr>
@@ -1161,6 +1161,10 @@ const ActiveUnassignedBusDetails: React.FC = () => {
                                                                     <td className={`mb-5 mr-5 table-cell ${getStatusClass(Data.booking_status)}`}>{Data.booking_status}</td>
                                                                 </tr>
                                                                 <tr>
+                                                                    <td className="mb-5 mr-5 table-cell">Rejection Reason</td>
+                                                                    <td className="mb-5 mr-5 table-cell">{rowData.taxivaxi_comment}</td>
+                                                                </tr>
+                                                                <tr>
                                                                     <td className="mb-5 mr-5 table-cell">Bus Priority Requested</td>
                                                                     <td className="mb-5 mr-5 table-cell">
                                                                         {rowData.bus_type_priority_1}
@@ -1311,6 +1315,10 @@ const ActiveUnassignedBusDetails: React.FC = () => {
                                                                 <tr>
                                                                     <td className="mb-5 mr-5 table-cell">Booking Status</td>
                                                                     <td className={`mb-5 mr-5 table-cell ${getStatusClass(Data.booking_status)}`}>{Data.booking_status}</td>
+                                                                </tr>
+                                                                <tr>
+                                                                    <td className="mb-5 mr-5 table-cell">Rejection Reason</td>
+                                                                    <td className="mb-5 mr-5 table-cell">{rowData.taxivaxi_comment}</td>
                                                                 </tr>
                                                                 <tr>
                                                                     <td className="mb-5 mr-5 table-cell">Bus Priority Requested</td>
@@ -1489,7 +1497,7 @@ const ActiveUnassignedBusDetails: React.FC = () => {
                                                             <table className=" w-full table-auto table-striped">
                                                                 <tbody>
                                                                     <tr>
-                                                                        <td className="mb-5 mr-5 table-cell">Company Comment</td>
+                                                                        <td className="mb-5 mr-5 table-cell">Client Comment</td>
                                                                         <td className="mb-5 mr-5 table-cell">{rowData.comment_client}</td>
                                                                     </tr>
                                                                     <tr>
@@ -1625,7 +1633,7 @@ const ActiveUnassignedBusDetails: React.FC = () => {
                                                         <table className="w-full table-auto table-striped">
                                                             <tbody>
                                                                 <tr>
-                                                                    <td className="mb-5 mr-5 table-cell">Company Comment</td>
+                                                                    <td className="mb-5 mr-5 table-cell">Client Comment</td>
                                                                     <td className="mb-5 mr-5  table-cell">{rowData.comment_client}</td>
                                                                 </tr>
                                                                 <tr>
@@ -2021,6 +2029,12 @@ const ActiveUnassignedBusDetails: React.FC = () => {
                                                                         <td className="mb-5 mr-5 table-cell">Booking Status</td>
                                                                         <td className={`mb-5 mr-5 table-cell ${getStatusClass(Data.booking_status)}`}>{Data.booking_status}</td>
                                                                     </tr>
+                                                                    {Data.booking_status=='Rejected By TaxiVaxi' &&(
+                                                                        <tr>
+                                                                            <td className="mb-5 mr-5 table-cell">Rejection Reason</td>
+                                                                            <td className="mb-5 mr-5 table-cell">{rowData.taxivaxi_comment}</td>
+                                                                        </tr>
+                                                                    )}
                                                                     <tr>
                                                                         <td className="mb-5 mr-5 table-cell">Bus Prority Requested</td>
                                                                         <td className="mb-5 mr-5 table-cell">
@@ -2246,7 +2260,7 @@ const ActiveUnassignedBusDetails: React.FC = () => {
                                                             <table className=" w-full table-auto table-striped">
                                                                 <tbody>
                                                                     <tr>
-                                                                        <td className="mb-5 mr-5 table-cell">Company Comment</td>
+                                                                        <td className="mb-5 mr-5 table-cell">Client Comment</td>
                                                                         <td className="mb-5 mr-5 table-cell">{rowData.comment_client}</td>
                                                                     </tr>
                                                                     <tr>

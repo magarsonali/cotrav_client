@@ -3557,14 +3557,14 @@ const Flight: React.FC = () => {
                                                         },
                                                         {
                                                             accessor: 'comment_client',
-                                                            title: 'Admin Comment',
+                                                            title: 'Client Comment',
                                                             sortable: true,
                                                             render: (row) => {
                                                                 const isMobileView = window.innerWidth <= 768;
                                                                 if (isMobileView) {
                                                                     return (
                                                                         <div className="table-row">
-                                                                            <span className="label">Admin Comment </span>
+                                                                            <span className="label">Client Comment </span>
                                                                             <span className="data">{row.comment_client}</span>
                                                                         </div>
                                                                     );

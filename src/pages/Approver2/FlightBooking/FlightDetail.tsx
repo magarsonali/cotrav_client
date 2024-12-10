@@ -1191,7 +1191,7 @@ const ActiveUnassignedFlightDetail: React.FC = () => {
                                                 <table className="w-full table-auto table-striped">
                                                     <tbody>
                                                         <tr>
-                                                            <td className="mb-5 mr-5 table-cell">Company Comment</td>
+                                                            <td className="mb-5 mr-5 table-cell">Client Comment</td>
                                                             <td className="mb-5 mr-5 table-cell">{rowData.comment_client}</td>
                                                         </tr>
                                                         <tr>
@@ -1538,7 +1538,7 @@ const ActiveUnassignedFlightDetail: React.FC = () => {
                                                 <table className=" w-full table-auto table-striped">
                                                     <tbody>
                                                         <tr>
-                                                            <td className="mb-5 mr-5 table-cell">Company Comment</td>
+                                                            <td className="mb-5 mr-5 table-cell">Client Comment</td>
                                                             <td className="mb-5 mr-5 table-cell">{rowData.comment_client}</td>
                                                         </tr>
                                                         <tr>
@@ -1632,6 +1632,10 @@ const ActiveUnassignedFlightDetail: React.FC = () => {
                                                     <tr>
                                                         <td className="mb-5 mr-5 table-cell">Booking Status</td>
                                                         <td className={`mb-5 mr-5 table-cell ${getStatusClass(rowData.status)}`}>{rowData.status}</td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td className="mb-5 mr-5 table-cell">Rejection Reason</td>
+                                                        <td className="mb-5 mr-5 table-cell">{rowData.taxivaxi_comment}</td>
                                                     </tr>
                                                     <tr>
                                                         <td className="mb-5 mr-5 table-cell">Usage Type</td>
