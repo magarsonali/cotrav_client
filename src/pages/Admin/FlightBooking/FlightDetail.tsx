@@ -482,13 +482,13 @@ const ActiveUnassignFlightDetail: React.FC = () => {
             case 'Invoice Created':
                 return 'text-green-500'; // green color class
             case 'Active':
-            case 'Accepted By TaxiVaxi':
+            case 'Accepted By Cotrav':
                 return 'text-blue-500'; // blue color class
             case 'Pending for Approval':
             case 'Approved':
                 return 'text-orange-500'; // orange color class
             case 'Rejected By Approver':
-            case 'Rejected By TaxiVaxi':
+            case 'Rejected By Cotrav':
             case 'Cancelled':
 
             case 'Cancelled By SPOC':
@@ -1347,7 +1347,7 @@ const ActiveUnassignFlightDetail: React.FC = () => {
                                     </div>
                                 </div>
                             )}
-                            {rowData.status == 'Rejected By TaxiVaxi' && (
+                            {rowData.status == 'Rejected By Cotrav' && (
                                 <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-3">
                                     <div className="py-4 px-6  md:py-6 md:px-8 lg:py-8 lg:px-10 ">
                                         <div className=" w-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
@@ -1505,7 +1505,7 @@ const ActiveUnassignFlightDetail: React.FC = () => {
                                     </div>
                                 </div>
                             )}
-                            {rowData.status == 'Accepted By TaxiVaxi' && (
+                            {rowData.status == 'Accepted By Cotrav' && (
                                 <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-3">
                                     <div className="py-4 px-6  md:py-6 md:px-8 lg:py-8 lg:px-10 ">
                                         <div className=" w-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">

@@ -101,6 +101,7 @@ const Detail: React.FC = () => {
     const spoc_admin_id = localStorage.getItem('spoc_admin_id');
     const spoc_id = localStorage.getItem('spoc_id');
     const [isuueType, setIssueType] = useState<string>('--Select One--');
+    console.log(spoc_id);
 
     const [Comment, setComment] = useState('');
 
@@ -603,14 +604,14 @@ const Detail: React.FC = () => {
             case 'Invoice Created':
                 return 'text-green-500'; // green color class
             case 'Active':
-            case 'Accepted By TaxiVaxi':
+            case 'Accepted By Cotrav':
                 return 'text-blue-500'; // blue color class
             case 'Pending Approval':
             case 'Approved':
             case 'Pending for Approval':
                 return 'text-orange-500'; // orange color class
             case 'Rejected By Approver':
-            case 'Rejected By TaxiVaxi':
+            case 'Rejected By Cotrav':
             case 'Cancelled':
             case 'Cancelled By SPOC':
                 return 'text-red-500'; // red color class

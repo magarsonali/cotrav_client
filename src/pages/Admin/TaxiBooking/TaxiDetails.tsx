@@ -476,13 +476,13 @@ const Detail: React.FC = () => {
             case 'Assigned':
                 return 'text-green-500'; // green color class
             case 'Active':
-            case 'Accepted By TaxiVaxi':
+            case 'Accepted By Cotrav':
                 return 'text-blue-500'; // blue color class
             case 'Pending Approval':
             case 'Approved':
                 return 'text-orange-500'; // orange color class
             case 'Rejected By Approver':
-            case 'Rejected By TaxiVaxi':
+            case 'Rejected By Cotrav':
             case 'Cancelled':
 
             case 'Cancelled By SPOC':
@@ -618,7 +618,7 @@ const Detail: React.FC = () => {
                                                                         <td className="mb-5 mr-5 table-cell">{rowData.cancel_reason}</td>
                                                                     </tr>
                                                                     )}
-                                                                {rowData.booking_status=='Rejected By TaxiVaxi' &&(
+                                                                {rowData.booking_status=='Rejected By Cotrav' &&(
                                                                     <tr>
                                                                     <td className="mb-5 mr-5 table-cell"> Rejection  Reason</td>
                                                                     <td className="mb-5 mr-5 table-cell">{rowData.cancel_reason}</td>

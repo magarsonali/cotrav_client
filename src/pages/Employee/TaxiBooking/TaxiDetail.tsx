@@ -69,7 +69,7 @@ const ActiveUnassignedTaxiDetail: React.FC = () => {
     const has_assessment_codes = localStorage.getItem('employee_has_assessment_codes') == '1';
     const has_auth_level = localStorage.getItem('employee_has_auth_level') == '1';
     const Employee_admin_id = localStorage.getItem('employee_admin_id') == '1';
-    const employee_id = localStorage.getItem('emp_id');
+    const employee_id = localStorage.getItem('employee_emp_id');
     const [isuueType, setIssueType] = useState<string>('--Select One--');
     const [rating, setRating] = useState(0); // Track selected rating
     const [Comment, setComment] = useState('');
@@ -115,7 +115,7 @@ const ActiveUnassignedTaxiDetail: React.FC = () => {
             }
 
             const booking_id = rowData.id;
-            const user_type = 'spoc';
+            const user_type = 'employee';
 
             const formData = new URLSearchParams();
             formData.append('access_token', access_token);
@@ -125,7 +125,7 @@ const ActiveUnassignedTaxiDetail: React.FC = () => {
             formData.append('rating', rating.toString());
             formData.append('comment', Comment.toString());
             formData.append('issue_type', isuueType.toString());
-            // console.log(formData.toString());
+            console.log(formData.toString());
 
             const confirmation = await Swal.fire({
                 title: 'Submit Feedback?',
@@ -215,7 +215,7 @@ const ActiveUnassignedTaxiDetail: React.FC = () => {
                     const responseData = await response.json();
 
                     const data = responseData.response.BookingDetail;
-                    // console.log(data);
+                    console.log(data);
                     const Packages = data.tour_type_name;
                     setPackage(Packages);
                     const bookings = responseData.response.BookingDetail.People;
@@ -296,14 +296,14 @@ const ActiveUnassignedTaxiDetail: React.FC = () => {
             case 'Invoice Created':
                 return 'text-green-500'; // green color class
             case 'Active':
-            case 'Accepted By TaxiVaxi':
+            case 'Accepted By Cotrav':
                 return 'text-blue-500'; // blue color class
             case 'Pending Approval':
             case 'Approved':
             case 'Pending for Approval':
                 return 'text-orange-500'; // orange color class
             case 'Rejected By Approver':
-            case 'Rejected By TaxiVaxi':
+            case 'Rejected By Cotrav':
             case 'Cancelled':
             case 'Cancelled By SPOC':
             case 'Rejected | Approver':
@@ -590,7 +590,7 @@ const ActiveUnassignedTaxiDetail: React.FC = () => {
                                                                     <td className={`mb-5 mr-5 table-cell ${getStatusClass(Data.booking_status)}`}>{Data.booking_status}</td>
                                                                 </tr>
                                                                 {Data.booking_status == 'Rejected By Approver' ||
-                                                                    (Data.booking_status == 'Rejected By TaxiVaxi' && (
+                                                                    (Data.booking_status == 'Rejected By Cotrav' && (
                                                                         <tr>
                                                                             <td className="mb-5 mr-5 table-cell">Rejection Reason</td>
                                                                             <td className="mb-5 mr-5 table-cell">{rowData.cancel_reason}</td>
