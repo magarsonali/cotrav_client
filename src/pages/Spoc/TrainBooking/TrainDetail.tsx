@@ -135,7 +135,7 @@ const Detail: React.FC = () => {
             if (!Comment) {
                 Swal.fire({
                     title: 'Incomplete Feedback',
-                    text: 'Please provide a comment before submitting.',
+                    text: 'Please provide a remark before submitting.',
                     customClass: 'sweet-alerts',
                 });
                 return;
@@ -186,15 +186,19 @@ const Detail: React.FC = () => {
             const responseData = await response.json();
             console.log(responseData);
 
-            if (responseData.ok) {
+            if (responseData.success == '1') {
                 Swal.fire({
                     title: 'Feedback Submitted',
                     text: 'The feedback has been successfully submitted.',
                     icon: 'success',
                     customClass: 'sweet-alerts',
+                }).then((result) => {
+                    if (result.isConfirmed) {
+                        window.location.reload(); // Reload the page after the user clicks "OK"
+                    }
                 });
-                window.location.reload();
-            } else {
+            }
+             else {
                 Swal.fire({
                     icon: 'error',
                     title: 'Submission Failed',
@@ -1205,7 +1209,7 @@ const Detail: React.FC = () => {
                                                                             <td className="mb-5 mr-5 table-cell">
                                                                                 <textarea
                                                                                     id="horizontalPassword"
-                                                                                    placeholder="Comment"
+                                                                                    placeholder="remark"
                                                                                     className="textarea"
                                                                                     onChange={(e) => handlecomment(e.target.value)}
                                                                                 />

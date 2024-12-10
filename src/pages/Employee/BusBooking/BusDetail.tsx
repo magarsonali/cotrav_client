@@ -9,6 +9,8 @@ import sortBy from 'lodash/sortBy';
 import { setPageTitle } from '../../../store/themeConfigSlice';
 import useAuth from '../../UseAuth';
 import IconLoader from '../../../components/Icon/IconLoader';
+import Swal from 'sweetalert2';
+import { FaStar } from 'react-icons/fa';
 interface Passenger {
     seat_no: string;
     people_cid: string;
@@ -58,6 +60,9 @@ interface PackageData {
     approver2_contact: number;
     approver1_contact: number;
     auth_reject_reason:string;
+    rating: string;
+    issue_type: string;
+    feedback_comment: string;
 }
 interface Invoice {
     total: string;
@@ -76,7 +81,126 @@ const ActiveUnassignedBusDetails: React.FC = () => {
     const [loading, setLoading] = useState(true); // State to track loading
     const has_assessment_codes = localStorage.getItem('employee_has_assessment_codes') == '1';
     const has_auth_level = localStorage.getItem('employee_has_auth_level') == '1';
+    const employee_id = localStorage.getItem('emp_id');
+    const [isuueType, setIssueType] = useState<string>('--Select One--');
+    const [rating, setRating] = useState(0); // Track selected rating
+    const [Comment, setComment] = useState('');
+   
+    const issues = (e: any) => {
+        setIssueType(e);
+        // console.log(e);
+    };
+    const handleRatingChange = (e: any) => {
+        setRating(e);
+        // console.log(e);
+    };
+    const handlecomment = (e: any) => {
+        setComment(e);
+    };
+    const handlesubmit = async () => {
+        try {
+            if (!access_token || !employee_id) {
+                Swal.fire({
+                    icon: 'warning',
+                    title: 'Missing Details',
+                    text: 'Access token or user ID is missing. Please try again.',
+                    customClass: 'sweet-alerts',
+                });
+                return;
+            }
+ 
+            if (!rating) {
+                Swal.fire({
+                    title: 'Incomplete Feedback',
+                    text: 'Please provide a rating before submitting.',
+                    customClass: 'sweet-alerts',
+                });
+                return;
+            }
+            if (!Comment) {
+                Swal.fire({
+                    title: 'Incomplete Feedback',
+                    text: 'Please provide a remark before submitting.',
+                    customClass: 'sweet-alerts',
+                });
+                return;
+            }
+    
 
+            
+            const booking_id = rowData.id;
+            const user_type = 'spoc';
+
+            const formData = new URLSearchParams();
+            formData.append('access_token', access_token);
+            formData.append('booking_id', booking_id);
+            formData.append('user_type', user_type);
+            formData.append('user_id', employee_id);
+            formData.append('rating', rating.toString());
+            formData.append('comment', Comment.toString());
+            formData.append('issue_type', isuueType.toString());
+            // console.log(formData.toString());
+
+            const confirmation = await Swal.fire({
+                title: 'Submit Feedback?',
+                text: 'Do you want to proceed with submitting the feedback form? Once submitted, changes cannot be made.',
+                // icon: 'question',
+                showCancelButton: true,
+                confirmButtonColor: '#d33',
+                cancelButtonColor: '#3085d6',
+                confirmButtonText: 'Yes, Submit!',
+                customClass: 'sweet-alerts',
+            });
+
+            if (!confirmation.isConfirmed) {
+                return; // Exit if the user cancels the action
+            }
+
+            const response = await fetch(`${API_BASE_URL}/employee/addBusFeedbackBooking`, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/x-www-form-urlencoded',
+                },
+                body: formData.toString(),
+            });
+
+            if (!response.ok) {
+                throw new Error('Network response was not ok');
+            }
+
+            const responseData = await response.json();
+            // console.log(responseData);
+
+            if (responseData.success == '1') {
+                Swal.fire({
+                    title: 'Feedback Submitted',
+                    text: 'The feedback has been successfully submitted.',
+                    icon: 'success',
+                    customClass: 'sweet-alerts',
+                }).then((result) => {
+                    if (result.isConfirmed) {
+                        window.location.reload(); // Reload the page after the user clicks "OK"
+                    }
+                });
+            }
+             else {
+                Swal.fire({
+                    icon: 'error',
+                    title: 'Submission Failed',
+                    text: responseData.message || 'Something went wrong while submitting feedback.',
+                    customClass: 'sweet-alerts',
+                });
+            }
+        } catch (error) {
+            Swal.fire({
+                icon: 'error',
+                title: 'Error',
+                text: 'An unexpected error occurred.',
+                customClass: 'sweet-alerts',
+            });
+            // console.error('Error submitting feedback:', error);
+        }
+    };
     useEffect(() => {
         const fetchData = async () => {
             try {
@@ -686,6 +810,82 @@ const ActiveUnassignedBusDetails: React.FC = () => {
                                                 </div>
                                             </div>
                                         </div>
+                                        <div className="py-4 px-6  md:py-6 md:px-5 lg:py-8 lg:px-5 ">
+                                                <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
+                                                    <div className="py-7 px-6 cards-top-border">
+                                                        <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">FEEDBACK</h5>
+                                                        <div className="overflow-x-auto whitespace-nowrap table-bordered table-striped">
+                                                            <table className="w-full table-auto table-striped">
+                                                                <tbody>
+                                                                    {!Data.rating || Data.rating === 'null' ? (
+                                                                        <tr>
+                                                                            <td className="mb-5 mr-5 table-cell">Rating</td>
+                                                                            <td className="mb-5 mr-5 table-cell">
+                                                                                <div className="flex gap-2">
+                                                                                    {[1, 2, 3, 4, 5].map((starValue) => (
+                                                                                        <FaStar
+                                                                                            key={starValue}
+                                                                                            size={20}
+                                                                                            className="cursor-pointer"
+                                                                                            color={starValue <= rating ? '#FFD700' : '#C0C0C0'} // Gold for selected, Silver for unselected
+                                                                                            onClick={() => handleRatingChange(starValue)} // Update rating on click
+                                                                                        />
+                                                                                    ))}
+                                                                                </div>
+                                                                            </td>
+                                                                        </tr>
+                                                                    ) : (
+                                                                        <tr>
+                                                                            <td className="mb-5 mr-5 table-cell">Rating</td>
+                                                                            <td className="mb-5 mr-5 table-cell">
+                                                                                <div className="flex gap-2">
+                                                                                    {[1, 2, 3, 4, 5].map((starValue) => (
+                                                                                        <FaStar
+                                                                                            key={starValue}
+                                                                                            size={20}
+                                                                                            color={
+                                                                                                starValue <= Number(Data.rating) // Convert Data.rating to number
+                                                                                                    ? '#FFD700'
+                                                                                                    : '#C0C0C0'
+                                                                                            }
+                                                                                        />
+                                                                                    ))}
+                                                                                </div>
+                                                                            </td>
+                                                                        </tr>
+                                                                    )}
+                                                                   
+                                                                    {!Data.feedback_comment || Data.feedback_comment === 'null' ? (
+                                                                        <tr>
+                                                                            <td className="mb-5 mr-5 table-cell">Remark</td>
+                                                                            <td className="mb-5 mr-5 table-cell">
+                                                                                <textarea
+                                                                                    id="horizontalPassword"
+                                                                                    placeholder="remark"
+                                                                                    className="textarea"
+                                                                                    onChange={(e) => handlecomment(e.target.value)}
+                                                                                />
+                                                                            </td>
+                                                                        </tr>
+                                                                    ) : (
+                                                                        <tr>
+                                                                            <td className="mb-5 mr-5 table-cell">feedback comment</td>
+                                                                            <td className="mb-5 mr-5 table-cell">{Data.feedback_comment}</td>
+                                                                        </tr>
+                                                                    )}
+                                                                </tbody>
+                                                            </table>
+                                                            {(Data.issue_type == null || Data.feedback_comment == null || Data.rating == null) && (
+                                                                <div className="button-center item-center">
+                                                                    <button type="button" className="btn btn-primary mt-2" onClick={handlesubmit}>
+                                                                        Submit Feedback
+                                                                    </button>
+                                                                </div>
+                                                            )}
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
                                     </div>
                                     <div>
                                         <div className="py-4 px-6  md:py-6 md:px-8 lg:py-8 lg:px-10 ">

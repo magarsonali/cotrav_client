@@ -386,17 +386,21 @@ const Detail: React.FC = () => {
             }
     
             const responseData = await response.json();
-            console.log(responseData);
+            // console.log(responseData);
     
-            if (responseData.ok) {
+            if (responseData.success == '1') {
                 Swal.fire({
                     title: 'Feedback Submitted',
                     text: 'The feedback has been successfully submitted.',
                     icon: 'success',
                     customClass: 'sweet-alerts',
+                }).then((result) => {
+                    if (result.isConfirmed) {
+                        window.location.reload(); // Reload the page after the user clicks "OK"
+                    }
                 });
-                window.location.reload();
-            } else {
+            }
+             else {
                 Swal.fire({
                     icon: 'error',
                     title: 'Submission Failed',
