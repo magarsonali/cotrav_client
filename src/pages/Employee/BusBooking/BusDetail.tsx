@@ -128,8 +128,8 @@ const ActiveUnassignedBusDetails: React.FC = () => {
     
 
             
-            const booking_id = rowData.id;
-            const user_type = 'spoc';
+            const booking_id = rowData.booking_id;
+            const user_type = 'employee';
 
             const formData = new URLSearchParams();
             formData.append('access_token', access_token);
@@ -139,7 +139,7 @@ const ActiveUnassignedBusDetails: React.FC = () => {
             formData.append('rating', rating.toString());
             formData.append('comment', Comment.toString());
             formData.append('issue_type', isuueType.toString());
-            // console.log(formData.toString());
+            console.log(formData.toString());
 
             const confirmation = await Swal.fire({
                 title: 'Submit Feedback?',
@@ -169,7 +169,7 @@ const ActiveUnassignedBusDetails: React.FC = () => {
             }
 
             const responseData = await response.json();
-            // console.log(responseData);
+            console.log(responseData);
 
             if (responseData.success == '1') {
                 Swal.fire({

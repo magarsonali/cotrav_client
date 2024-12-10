@@ -153,7 +153,7 @@ const ActveUnassignHotelDetail: React.FC = () => {
             formData.append('rating', rating.toString());
             formData.append('comment', Comment.toString());
             formData.append('issue_type', isuueType.toString());
-            console.log(formData.toString());
+            // console.log(formData.toString());
 
             const confirmation = await Swal.fire({
                 title: 'Submit Feedback?',
@@ -338,7 +338,7 @@ const ActveUnassignHotelDetail: React.FC = () => {
                     const responseData = await response.json();
                     // console.log(responseData);
                     const data = responseData.response.BookingDetail;
-                    console.log(data);
+                    // console.log(data);
                     const ref = data.reference_no;
                     // console.log(ref);
                     setReference(ref);

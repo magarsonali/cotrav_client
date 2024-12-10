@@ -158,7 +158,7 @@ const ActveUnassignBustDetail: React.FC = () => {
             formData.append('rating', rating.toString());
             formData.append('comment', Comment.toString());
             formData.append('issue_type', isuueType.toString());
-            console.log(formData.toString());
+            // console.log(formData.toString());
 
             const confirmation = await Swal.fire({
                 title: 'Submit Feedback?',
