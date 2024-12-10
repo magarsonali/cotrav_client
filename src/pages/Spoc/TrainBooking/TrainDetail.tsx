@@ -84,9 +84,7 @@ const Detail: React.FC = () => {
     const [InputValues, setInputValues] = useState<InputState>({
         Comment: '',
     });
-    const [isuueType, setIssueType] = useState<string>('--Select One--');
-    const [rating, setRating] = useState(0); // Track selected rating
-    const [Comment, setComment] = useState('');
+
   
     const [currentBookingIndex, setCurrentBookingIndex] = useState(index);
     const [fetchBookingId, setFetchBookingId] = useState<number | null>(null); // Change to single number
@@ -97,6 +95,9 @@ const Detail: React.FC = () => {
         // Fetch data from API
         unbilliedData();
     }, []);
+    const [isuueType, setIssueType] = useState<string>('--Select One--');
+    const [rating, setRating] = useState(0); // Track selected rating
+    const [Comment, setComment] = useState('');
     const handleInputChange = (field: string, value: any) => {
         setInputValues((prevValues) => ({ ...prevValues, [field]: value }));
     };
@@ -1996,6 +1997,10 @@ const Detail: React.FC = () => {
                                                         <tr>
                                                             <td className="mb-5 mr-5 table-cell">Booking Status</td>
                                                             <td className={`mb-5 mr-5 table-cell ${getStatusClass(Data.booking_status)}`}>{Data.booking_status}</td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td className="mb-5 mr-5 table-cell">Rejection Reason</td>
+                                                            <td className="mb-5 mr-5 table-cell">{rowData.taxivaxi_comment}</td>
                                                         </tr>
                                                         <tr>
                                                             <td className="mb-5 mr-5 table-cell">Coach Priority Requested </td>

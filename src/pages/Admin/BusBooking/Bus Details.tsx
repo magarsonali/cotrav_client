@@ -75,6 +75,7 @@ const ActiveUnassignBusDetail: React.FC = () => {
     const [fetchBookingId, setFetchBookingId] = useState<number | null>(null); // Change to single number
     const [bookingIds, setBookingIds] = useState<number[]>([]); // Explicitly specify type here
     const [Ticket, setTicket] = useState('');
+    
     // const bookingIds = id;
     // console.log(bookingIds);
     useEffect(() => {
@@ -384,15 +385,7 @@ const ActiveUnassignBusDetail: React.FC = () => {
 
                     const data = await response.json();
                     if (response.ok && data.success === '1') {
-                        Swal.fire({
-                            title: 'Booking Accepted',
-                            html: `<span style="color: green;">The booking has been successfully accept</span><br/><span style="color:blue;">Booking ID: ${reference_no}</span>`,
-                            
-                            icon: 'success',
-                            customClass: 'sweet-alerts',
-                        });
-                
-                        // navigate('/Admin/Bus');
+                        navigate('/Admin/Bus');
                     } else {
                         const message2 = data.error;
                         alert(message2);
@@ -1268,6 +1261,10 @@ const ActiveUnassignBusDetail: React.FC = () => {
                                                                 <td className="mb-5 mr-5 table-cell">Booking Status</td>
                                                                 <td className={`mb-5 mr-5 table-cell ${getStatusClass(Data.booking_status)}`}>{Data.booking_status}</td>
                                                             </tr>
+                                                            <tr>
+                                                                    <td className="mb-5 mr-5 table-cell">Rejection Reason</td>
+                                                                    <td className="mb-5 mr-5 table-cell">{rowData.taxivaxi_comment}</td>
+                                                                </tr>
                                                             <tr>
                                                                 <td className="mb-5 mr-5 table-cell">Booking Email</td>
                                                                 <td className="mb-5 mr-5 table-cell">

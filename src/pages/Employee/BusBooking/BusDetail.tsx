@@ -21,6 +21,7 @@ interface Passenger {
 }
 
 interface PackageData {
+    taxivaxi_comment: string;
     created: string;
     booking_status: string;
     rate_name: string; // Add other properties as needed
@@ -995,6 +996,10 @@ const ActiveUnassignedBusDetails: React.FC = () => {
                                                                 <td className={`mb-5 mr-5 table-cell ${getStatusClass(Data.booking_status)}`}>{Data.booking_status}</td>
                                                             </tr>
                                                             <tr>
+                                                                <td className="mb-5 mr-5 table-cell">Rejection Reason</td>
+                                                                <td className="mb-5 mr-5 table-cell">{Data.taxivaxi_comment}</td>
+                                                            </tr>
+                                                            <tr>
                                                                 <td className="mb-5 mr-5 table-cell">Bus Priority Requested</td>
                                                                 <td className="mb-5 mr-5 table-cell">
                                                                     {Data.bus_type_priority_1}
@@ -1173,6 +1178,10 @@ const ActiveUnassignedBusDetails: React.FC = () => {
                                                             <tr>
                                                                 <td className="mb-5 mr-5 table-cell">Booking Status</td>
                                                                 <td className={`mb-5 mr-5 table-cell ${getStatusClass(Data.booking_status)}`}>{Data.booking_status}</td>
+                                                            </tr>
+                                                            <tr>
+                                                                <td className="mb-5 mr-5 table-cell">Rejection Reason</td>
+                                                                <td className="mb-5 mr-5 table-cell">{Data.taxivaxi_comment}</td>
                                                             </tr>
                                                             <tr>
                                                                 <td className="mb-5 mr-5 table-cell">Bus Priority Requested</td>

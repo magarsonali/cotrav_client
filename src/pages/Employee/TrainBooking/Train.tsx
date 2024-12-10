@@ -1250,6 +1250,9 @@ const Train : React.FC = () => {
                                                         }else if (rowData.status_tv === 'Pending') {
                                                             return <span style={{ color: 'orange' }}>Pending</span>;
                                                         }
+                                                        else if (rowData.status_tv === 'Rejected') {
+                                                          return <span style={{ color: 'Red' }}>Rejected</span>;
+                                                      }
                                                        
                                                         
                                                     }

@@ -769,9 +769,9 @@ const ActiveUnassignFlightDetail: React.FC = () => {
                                                                 <td className={`mb-5 mr-5 table-cell ${getStatusClass(Data.status)}`}>{Data.status}</td>
                                                             </tr>
                                                             <tr>
-                                                    <td className="mb-5 mr-5 table-cell">Rejection Reason</td>
-                                                    <td className="mb-5 mr-5 table-cell">{Data.auth_reject_reason}</td>
-                                                </tr>
+                                                                <td className="mb-5 mr-5 table-cell">Rejection Reason</td>
+                                                                <td className="mb-5 mr-5 table-cell">{Data.auth_reject_reason}</td>
+                                                            </tr>
                                                             <tr>
                                                                 <td className="mb-5 mr-5 table-cell">Booking Email</td>
                                                                 <td className="mb-5 mr-5 table-cell">
@@ -833,7 +833,7 @@ const ActiveUnassignFlightDetail: React.FC = () => {
                                             <div className=" w-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
                                                 <div className="py-7 px-6 cards-top-border">
                                                     <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">PASSENGER DETAILS</h5>
-                                                    <div className="w-full table-auto whitespace-nowrap table-bordered table-striped">
+                                                    <div className="overflow-x-auto whitespace-nowrap table-bordered table-striped">
                                                         <table className="w-full table-auto table-striped">
                                                             <tbody>
                                                                 {passengerData.map((passenger, index) => (
@@ -1375,6 +1375,10 @@ const ActiveUnassignFlightDetail: React.FC = () => {
                                                                 <td className={`mb-5 mr-5 table-cell ${getStatusClass(Data.status)}`}>{Data.status}</td>
                                                             </tr>
                                                             <tr>
+                                                                <td className="mb-5 mr-5 table-cell">Rejection Reason</td>
+                                                                <td className="mb-5 mr-5 table-cell">{rowData.taxivaxi_comment}</td>
+                                                            </tr>
+                                                            <tr>
                                                                 <td className="mb-5 mr-5 table-cell">Usage Type</td>
                                                                 <td className="mb-5 mr-5 table-cell">{rowData.usage_type}</td>
                                                             </tr>
@@ -1429,7 +1433,7 @@ const ActiveUnassignFlightDetail: React.FC = () => {
                                             <div className=" w-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
                                                 <div className="py-7 px-6 cards-top-border">
                                                     <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">PASSENGER DETAILS</h5>
-                                                    <div className="w-full table-auto whitespace-nowrap table-bordered table-striped">
+                                                    <div className="overflow-x-auto whitespace-nowrap table-bordered table-striped">
                                                         <table className="w-full table-auto table-striped">
                                                             <tbody>
                                                                 {passengerData.map((passenger, index) => (

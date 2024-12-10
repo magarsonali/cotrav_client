@@ -618,6 +618,13 @@ const Detail: React.FC = () => {
                                                                         <td className="mb-5 mr-5 table-cell">{rowData.cancel_reason}</td>
                                                                     </tr>
                                                                     )}
+                                                                {rowData.booking_status=='Rejected By TaxiVaxi' &&(
+                                                                    <tr>
+                                                                    <td className="mb-5 mr-5 table-cell"> Rejection  Reason</td>
+                                                                    <td className="mb-5 mr-5 table-cell">{rowData.cancel_reason}</td>
+                                                                </tr>
+                                                                )
+                                                                }
                                                                 <tr>
                                                                     <td className="mb-5 mr-5 table-cell">Booking Email</td>
                                                                     <td className="mb-5 mr-5 table-cell">
@@ -670,6 +677,7 @@ const Detail: React.FC = () => {
                                                                     <td className="mb-5 mr-5 table-cell"> Reason For Booking</td>
                                                                     <td className="mb-5 mr-5 table-cell">{rowData.reason_booking}</td>
                                                                 </tr>
+                                                               
                                                                 
                                                                
                                                             </tbody>
