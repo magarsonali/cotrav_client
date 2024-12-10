@@ -233,6 +233,7 @@ const LoginWithOTP = () => {
                 localStorage.setItem('employee_subgroup_id', roleData.subgroup_id);
                 localStorage.setItem('contact', roleData.employee_contact);
                 localStorage.setItem('userRole', 'employee');
+                localStorage.setItem('emp_id', 'emp_id');
                 localStorage.setItem('employee_has_assessment_codes', roleData.has_assessment_codes);
                 localStorage.setItem('employee_has_auth_level', roleData.has_auth_level);
                 localStorage.setItem('employee_has_employee_booking_access', roleData.has_employee_booking_access);
@@ -261,11 +262,12 @@ const LoginWithOTP = () => {
                 localStorage.setItem('spoc_is_frro', roleData.is_frro);
                 localStorage.setItem('spoc_budget', roleData.budget);
                 localStorage.setItem('userRole', 'spoc');
+                localStorage.setItem('spoc_id', roleData.id);
                 localStorage.setItem('currentRole', 'spoc');
                 localStorage.setItem('userName', roleData.user_name);
                 localStorage.setItem('userEmail', roleData.email);
                 localStorage.setItem('contact', roleData.user_contact);
-    
+    // console.log(roleData.id);
                 navigate('/Spoc/Dashboard', { replace: true });
                 break;
             case 'Approver1':

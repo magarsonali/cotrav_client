@@ -922,6 +922,13 @@ const handleAccept = async (rowData: RowData) => {
               });
               const data = await response.json();
               if (response.ok && data.success === '1') {
+                Swal.fire({
+                  title: 'Booking Accepted',
+                  html: `<span style="color: green;">The booking has been successfully accept</span><br/><span style="color:blue;">Booking ID: ${referenceNo}</span>`,
+                  
+                  icon: 'success',
+                  customClass: 'sweet-alerts',
+              });
                   // Update state or handle successful approval
                   // Swal.fire('Approved!', 'The booking has been approved.', 'success');
 
@@ -1137,8 +1144,16 @@ const Reject = async (rowData:any) => {
               const data = await response.json();
 
               if (response.ok && data.success === '1') {
+                Swal.fire({
+                  title: 'Booking Rejected',
+                  html: `<span style="color: red;">The booking has been successfully rejected</span><br/><strong>Booking ID: ${referenceNo}</strong>`,
+                 
+                  icon: 'error',
+                  customClass: 'sweet-alerts',
+              });
+              setModal5(false); // Open the modal
                   const message = data.response.Message;
-                  window.location.reload(); // Reload page upon successful rejection
+                  // window.location.reload(); // Reload page upon successful rejection
               } else {
                   const errorMessage = data.error;
                   alert(errorMessage);
