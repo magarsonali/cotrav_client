@@ -914,7 +914,7 @@ const ActiveUnassignedBusDetails: React.FC = () => {
                                                             <table className=" w-full table-auto table-striped">
                                                                 <tbody>
                                                                     <tr>
-                                                                        <td className="mb-5 mr-5 table-cell">Company Comment</td>
+                                                                        <td className="mb-5 mr-5 table-cell">Client Comment</td>
                                                                         <td className="mb-5 mr-5 table-cell">{rowData.comment_client}</td>
                                                                     </tr>
                                                                     <tr>
@@ -1100,7 +1100,7 @@ const ActiveUnassignedBusDetails: React.FC = () => {
                                                         <table className="w-full table-auto table-striped">
                                                             <tbody>
                                                                 <tr>
-                                                                    <td className="mb-5 mr-5 table-cell">Company Comment</td>
+                                                                    <td className="mb-5 mr-5 table-cell">Client Comment</td>
                                                                     <td className="mb-5 mr-5  table-cell">{rowData.comment_client}</td>
                                                                 </tr>
                                                                 <tr>
@@ -1675,7 +1675,7 @@ const ActiveUnassignedBusDetails: React.FC = () => {
                                                             <table className=" w-full table-auto table-striped">
                                                                 <tbody>
                                                                     <tr>
-                                                                        <td className="mb-5 mr-5 table-cell">Company Comment</td>
+                                                                        <td className="mb-5 mr-5 table-cell">Client Comment</td>
                                                                         <td className="mb-5 mr-5 table-cell">{rowData.comment_client}</td>
                                                                     </tr>
                                                                     <tr>
@@ -2250,7 +2250,7 @@ const ActiveUnassignedBusDetails: React.FC = () => {
                                                             <table className=" w-full table-auto table-striped">
                                                                 <tbody>
                                                                     <tr>
-                                                                        <td className="mb-5 mr-5 table-cell">Company Comment</td>
+                                                                        <td className="mb-5 mr-5 table-cell">Client Comment</td>
                                                                         <td className="mb-5 mr-5 table-cell">{rowData.comment_client}</td>
                                                                     </tr>
                                                                     <tr>
