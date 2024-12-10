@@ -1161,7 +1161,7 @@ const ActiveUnassignedBusDetails: React.FC = () => {
                                         </div>
                                     </div>
                                 </div>
-                            )}
+                                  )}
                                 {Data.booking_status == 'Accepted By TaxiVaxi' && (
                                     <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-3">
                                         <div className="py-4 px-6  md:py-6 md:px-8 lg:py-8 lg:px-10 ">
@@ -1341,6 +1341,10 @@ const ActiveUnassignedBusDetails: React.FC = () => {
                                                                 <tr>
                                                                     <td className="mb-5 mr-5 table-cell">Booking Status</td>
                                                                     <td className={`mb-5 mr-5 table-cell ${getStatusClass(Data.booking_status)}`}>{Data.booking_status}</td>
+                                                                </tr>
+                                                                <tr>
+                                                                    <td className="mb-5 mr-5 table-cell">Rejection Reason</td>
+                                                                    <td className="mb-5 mr-5 table-cell">{rowData.taxivaxi_comment}</td>
                                                                 </tr>
                                                                 <tr>
                                                                     <td className="mb-5 mr-5 table-cell">Bus Priority Requested</td>

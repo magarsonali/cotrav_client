@@ -3195,12 +3195,12 @@ const approver2_admin_id= localStorage.getItem('approver2_admin_id');
                                                       return row.sub_total; // or return an empty string, or a different JSX element
                                                     }
                                                   },},
-                                                { accessor: 'comment_client', title: 'Admin Comment', sortable: true, render: (row) => {
+                                                { accessor: 'comment_client', title: 'Client Comment', sortable: true, render: (row) => {
                                                     const isMobileView = window.innerWidth <= 768;
                                                     if (isMobileView) {
                                                       return (
                                                         <div className="table-row">
-                                                          <span className="label">Admim Comment </span>
+                                                          <span className="label">Client Comment </span>
                                                           <span className="data">{row.comment_client}</span>
                                                         </div>
                                                       );
