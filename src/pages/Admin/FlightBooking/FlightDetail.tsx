@@ -933,6 +933,10 @@ const ActiveUnassignFlightDetail: React.FC = () => {
                                                                 <td className={`mb-5 mr-5 table-cell ${getStatusClass(Data.status)}`}>{Data.status}</td>
                                                             </tr>
                                                             <tr>
+                                                                <td className="mb-5 mr-5 table-cell">Rejection Reason</td>
+                                                                <td className="mb-5 mr-5 table-cell">{rowData.spoc_cancel_reason||'NA'}</td>
+                                                            </tr>
+                                                            <tr>
                                                                 <td className="mb-5 mr-5 table-cell">Booking Email</td>
                                                                 <td className="mb-5 mr-5 table-cell">
                                                                     {rowData.booking_email ? rowData.booking_email : <span style={{ color: 'red' }}>Email not attached</span>}

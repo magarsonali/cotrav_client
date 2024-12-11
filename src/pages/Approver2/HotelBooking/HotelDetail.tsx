@@ -28,6 +28,7 @@ interface InputState {
 }
 
 interface PackageData {
+    spoc_cancel_reason: string;
     booking_status: string;
     rate_name: string; // Add other properties as needed
     kms: string; // Add other properties as needed
@@ -1109,6 +1110,10 @@ const ActiveUnassignedHotelDetail: React.FC = () => {
                                                             <td className="mb-5 mr-5 table-cell">Booking Status</td>
                                                             <td className={`mb-5 mr-5 table-cell ${getStatusClass(Data.status)}`}>{rowData.status}</td>
                                                         </tr>
+                                                        <tr>
+                                                                <td className="mb-5 mr-5 table-cell">Rejection Reason</td>
+                                                                <td className="mb-5 mr-5 table-cell">{Data.spoc_cancel_reason||'NA'}</td>
+                                                            </tr>
                                                         {/* <tr>
                                                             <td className="mb-5 mr-5 table-cell">Room Type Requested</td>
                                                             <td className="mb-5 mr-5 table-cell">

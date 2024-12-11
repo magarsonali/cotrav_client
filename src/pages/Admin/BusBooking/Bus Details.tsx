@@ -1632,6 +1632,10 @@ const ActiveUnassignBusDetail: React.FC = () => {
                                                                 <td className={`mb-5 mr-5 table-cell ${getStatusClass(Data.booking_status)}`}>{Data.booking_status}</td>
                                                             </tr>
                                                             <tr>
+                                                                <td className="mb-5 mr-5 table-cell">Rejection Reason</td>
+                                                                <td className="mb-5 mr-5 table-cell">{rowData.spoc_cancel_reason||'NA'}</td>
+                                                            </tr>
+                                                            <tr>
                                                                 <td className="mb-5 mr-5 table-cell">Booking Email</td>
                                                                 <td className="mb-5 mr-5 table-cell">
                                                                     {Data.booking_email ? (

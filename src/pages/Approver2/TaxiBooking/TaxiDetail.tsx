@@ -24,6 +24,7 @@ interface Passenger {
     // Add other properties if needed
 }
 interface PackageData {
+    spoc_cancel_reason: string;
     tour_type_name: string;
     booking_status: string;
     extra_hours_charge: string;
@@ -868,6 +869,12 @@ const Detail: React.FC = () => {
                                                                     <tr>
                                                                         <td className="mb-5 mr-5 table-cell">Rejection Reason</td>
                                                                         <td className="mb-5 mr-5 table-cell">{rowData.cancel_reason}</td>
+                                                                    </tr>
+                                                                    )}
+                                                                    {Data.booking_status == 'Cancelled By SPOC' &&(
+                                                                        <tr>
+                                                                        <td className="mb-5 mr-5 table-cell">Rejection Reason</td>
+                                                                        <td className="mb-5 mr-5 table-cell">{Data.spoc_cancel_reason||'NA'}</td>
                                                                     </tr>
                                                                     )}
                                                             <tr>
