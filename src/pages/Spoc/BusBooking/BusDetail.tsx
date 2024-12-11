@@ -1743,7 +1743,7 @@ const ActveUnassignBustDetail: React.FC = () => {
                                                             </tr>
                                                             <tr>
                                                                     <td className="mb-5 mr-5 table-cell">Rejection Reason</td>
-                                                                    <td className="mb-5 mr-5 table-cell">{rowData.spoc_cancel_reason||'NA'}</td>
+                                                                    <td className="mb-5 mr-5 table-cell">{Data.spoc_cancel_reason||'NA'}</td>
                                                                 </tr>
                                                             
                                                             {/* <tr>

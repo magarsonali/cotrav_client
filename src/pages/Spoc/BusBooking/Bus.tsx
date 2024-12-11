@@ -952,6 +952,7 @@ const handleCancel = async (rowData: RowData) => {
     try {
        
         if (access_token) {
+          const reference_no = rowData.reference_no;
             const id = rowData.id;
             const formData = new URLSearchParams();
             formData.append('access_token', access_token);
@@ -961,7 +962,7 @@ const handleCancel = async (rowData: RowData) => {
             // Show confirmation dialog
             const confirmation = await Swal.fire({
                 title: 'Confirm Cancellation',
-                html: `<span style="color: red;">Are you sure you want to cancel this bus booking?</span><br/><strong>Booking ID: ${id}</strong>`,
+                html: `<span style="color: red;">Are you sure you want to cancel this bus booking?</span><br/><strong>Booking ID: ${reference_no}</strong>`,
                 // icon: 'warning',
                 showCancelButton: true,
                 confirmButtonColor: '#d33',
@@ -989,7 +990,8 @@ const handleCancel = async (rowData: RowData) => {
                     setModal3(false);
                     Swal.fire({
                         title: 'Booking Cancelled',
-                        text: 'The booking has been successfully cancelled.',
+                        html: `<span style="color: red;">The booking has been successfully cancelled</span><br/><strong>Booking ID: ${reference_no}</strong>`,
+                        // text: 'The booking has been successfully cancelled.',
                         color: "#716add",
                         icon: 'success',
                         customClass:'sweet-alerts',

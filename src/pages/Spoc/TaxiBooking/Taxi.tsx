@@ -949,6 +949,7 @@ const OrderSorting: React.FC = () => {
     const handleCancel = async (rowData: RowData) => {
         try {
             if (access_token) {
+                const reference_no = rowData.reference_no;
                 const id = rowData.id;
                 const formData = new URLSearchParams();
                 formData.append('access_token', access_token);
@@ -958,7 +959,7 @@ const OrderSorting: React.FC = () => {
                 // Show confirmation dialog
                 const confirmation = await Swal.fire({
                     title: 'Confirm Cancellation',
-                    html: `<span style="color: red;">Are you sure you want to cancel this taxi booking?</span><br/><strong>Booking ID: ${id}</strong>`,
+                    html: `<span style="color: red;">Are you sure you want to cancel this taxi booking?</span><br/><strong>Booking ID: ${reference_no}</strong>`,
                     // icon: 'warning',
                     showCancelButton: true,
                     confirmButtonColor: '#d33',
@@ -985,7 +986,7 @@ const OrderSorting: React.FC = () => {
                         // Display success message
                         Swal.fire({
                             title: 'Booking Cancelled',
-                            text: 'The booking has been successfully cancelled.',
+                            html: `<span style="color: red;">The booking has been successfully cancelled</span><br/><strong>Booking ID: ${reference_no}</strong>`,
                             icon: 'success',
                             customClass: 'sweet-alerts',
                         });
