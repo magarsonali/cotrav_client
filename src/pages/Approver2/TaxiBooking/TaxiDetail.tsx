@@ -420,8 +420,17 @@ const Detail: React.FC = () => {
 
                     const data = await response.json();
                     if (response.ok && data.success === '1') {
-                        window.location.reload();
-
+                        Swal.fire({
+                            title: 'Booking Rejected',
+                            html: `<span style="color: red;">The booking has been successfully rejected</span><br/><strong>Booking ID: ${reference_no}</strong>`,
+                           
+                            icon: 'success',
+                            customClass: 'sweet-alerts',
+                        }).then((result) => {
+                            if (result.isConfirmed) {
+                                window.location.reload(); // Reload the page after the user clicks "OK"
+                            }
+                        });
                         // navigate('/Spoc/Bus');
                     } else {
                         // Handle error or display error message

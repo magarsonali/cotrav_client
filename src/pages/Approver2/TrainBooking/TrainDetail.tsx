@@ -314,9 +314,17 @@ const ActiveUnassignedTrainDetail: React.FC = () => {
 
                     const data = await response.json();
                     if (response.ok && data.success === '1') {
-                        window.location.reload();
-
-                        // navigate('/Spoc/Bus');
+                        Swal.fire({
+                            title: 'Booking Rejected',
+                            html: `<span style="color: red;">The booking has been successfully rejected</span><br/><strong>Booking ID: ${reference_no}</strong>`,
+                           
+                            icon: 'success',
+                            customClass: 'sweet-alerts',
+                        }).then((result) => {
+                            if (result.isConfirmed) {
+                                window.location.reload(); // Reload the page after the user clicks "OK"
+                            }
+                        });
                     } else {
                         // Handle error or display error message
                         Swal.fire({
