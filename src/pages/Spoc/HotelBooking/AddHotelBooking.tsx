@@ -71,7 +71,7 @@ interface codeOption {
     label: string;
 }
 interface CityOption {
-    key:string;
+    key: string;
     value: string;
     label: string;
 }
@@ -188,7 +188,7 @@ const AddHotelBookings: React.FC = () => {
         card: '',
         // Initialize other properties here...
     });
-    const [room, setRoom]= useState<boolean| null>(null);
+    const [room, setRoom] = useState<boolean | null>(null);
 
     //Employee Details
     useEffect(() => {
@@ -212,15 +212,11 @@ const AddHotelBookings: React.FC = () => {
                 const data2 = data.response.People;
                 // console.log(data2);
                 if (data2.length === 1) {
-                   
                     setRoom(true);
-
                 }
-                
+
                 setEmployee(data2); // Set the fetched employees to state
             }
-               
-            
         } catch (error) {
             console.error('Error fetching :', error);
         }
@@ -302,51 +298,55 @@ const AddHotelBookings: React.FC = () => {
     const minDateTo = inputValues.check_in ? new Date(moment(inputValues.check_in, 'DD-MM-YYYY HH:mm').toDate()) : new Date();
     minDateTo.setDate(minDateTo.getDate() + 0);
 
-    const handleInputChange = async (fieldName: string, value: string | Date) => {  // Marked as async
+    const handleInputChange = async (fieldName: string, value: string | Date) => {
+        // Marked as async
         let newInputValues = { ...inputValues, [fieldName]: value };
-    
+
         if (fieldName === 'check_in') {
             const newCheckInDate = moment(value, 'DD-MM-YYYY HH:mm').toDate();
             const newCheckOutDate = new Date(newCheckInDate);
             newCheckOutDate.setHours(newCheckOutDate.getHours() + 1);
             newInputValues.check_out = formatDate(newCheckOutDate);
         }
-    
+
         setInputValues(newInputValues);
         setHotelTime(newInputValues);
-    
+
         if (fieldName === 'room_occupancy') {
-            if (typeof value === 'string') {  // Ensure value is a string
+            if (typeof value === 'string') {
+                // Ensure value is a string
                 setInputValues((prevValues) => ({
                     ...prevValues,
-                    [fieldName]: value,  // Assign only if it's a string
+                    [fieldName]: value, // Assign only if it's a string
                 }));
-    
+
                 // Handle room occupancy changes
                 if (value === 'Double') {
-                    if (room === true) {  // Check if room indicates employee availability
+                    if (room === true) {
+                        // Check if room indicates employee availability
                         // Show alert for Double occupancy
-                        await Swal.fire({  // Now it can use await
+                        await Swal.fire({
+                            // Now it can use await
                             title: 'Employee Limit Alert',
                             html: '<span style="color: red;">It looks like you do not have that many employees available</span>',
                             confirmButtonColor: '#008000',
                             confirmButtonText: 'Cancel!',
                             customClass: 'sweet-alerts',
                         });
-                        
+
                         // Automatically set room occupancy to 'Single'
                         setInputValues((prevValues) => ({
                             ...prevValues,
-                            room_occupancy: 'Single',  // Change to 'Single'
+                            room_occupancy: 'Single', // Change to 'Single'
                         }));
-                        setNumberOfEmployees(1);  // Set employee count to 1
+                        setNumberOfEmployees(1); // Set employee count to 1
                     } else {
-                        setNumberOfEmployees(2);  // Set employee count for Double if room is available
+                        setNumberOfEmployees(2); // Set employee count for Double if room is available
                     }
                 } else if (value === 'Single') {
-                    setNumberOfEmployees(1);  // Set employee count for Single
+                    setNumberOfEmployees(1); // Set employee count for Single
                 }
-    
+
                 // Clear selected employees and reset employee details
                 setEmployeeDetails([]);
                 setSelectedEmployees(new Set());
@@ -360,9 +360,7 @@ const AddHotelBookings: React.FC = () => {
             }));
         }
     };
-    
-    
-    
+
     const optionsArray = Array.from({ length: employeeOptions }, (_, i) => i + 1);
 
     const handleSelect = (field: string, place: google.maps.places.PlaceResult) => {
@@ -533,8 +531,8 @@ const AddHotelBookings: React.FC = () => {
             setInputValues({ ...inputValues, assessment_city: '' });
         }
     };
-   
-    const [employeeDetails, setEmployeeDetails] = useState<Array<Employee | {}>>([]);
+
+    const [employeeDetails, setEmployeeDetails] = useState<Array<Employee | {} | null>>([]);
     const [selectedEmployees, setSelectedEmployees] = useState<Set<string>>(new Set());
     const [previousSelections, setPreviousSelections] = useState<Array<string | null>>([]);
     const [errorMessage, setErrorMessage] = useState<string | null>(null);
@@ -552,13 +550,21 @@ const AddHotelBookings: React.FC = () => {
             return updatedSelected;
         });
     };
-
     const handleEvent = (employeeIndex: number, people_name: string | null) => {
-        const selectedEmployee = employee.find((emp) => emp.people_name === people_name) || {};
+        const selectedEmployee = employee.find((emp) => emp.people_name === people_name) || null;
 
         setEmployeeDetails((prevDetails) => {
             const updatedDetails = [...prevDetails];
-            updatedDetails[employeeIndex] = { ...updatedDetails[employeeIndex], ...selectedEmployee };
+            if (selectedEmployee) {
+                // Merge selected employee details
+                updatedDetails[employeeIndex] = {
+                    ...updatedDetails[employeeIndex],
+                    ...selectedEmployee,
+                };
+            } else {
+                // Clear the entry when the value is null
+                updatedDetails[employeeIndex] = null;
+            }
             return updatedDetails;
         });
 
@@ -574,11 +580,13 @@ const AddHotelBookings: React.FC = () => {
                 updatedSelected.add(people_name);
             }
 
-            const updatedSelections = [...previousSelections];
-            updatedSelections[employeeIndex] = people_name;
-            setPreviousSelections(updatedSelections);
-
             return updatedSelected;
+        });
+
+        setPreviousSelections((prevSelections) => {
+            const updatedSelections = [...prevSelections];
+            updatedSelections[employeeIndex] = people_name; // Allow `null` to clear the selection
+            return updatedSelections;
         });
     };
 
@@ -628,7 +636,6 @@ const AddHotelBookings: React.FC = () => {
                     newErrors[employeeKey] = `Select Employee`;
                     valid = false;
                 }
-                
             }
         }
 
@@ -674,7 +681,7 @@ const AddHotelBookings: React.FC = () => {
                 if (access_token && admin_id_1 && subgroup_id && group_id && user_type) {
                     const NearbyLocationElement = document.getElementById('nearby_location') as HTMLInputElement;
                     const Nearby = NearbyLocationElement.value;
-                    
+
                     const admin_id_1 = '1';
                     const send_sms = '1';
                     const send_email = '1';
@@ -704,7 +711,7 @@ const AddHotelBookings: React.FC = () => {
                     formData.append('send_email', send_email);
                     formData.append('preferred_hotel', inputValues.Preferred);
                     formData.append('no_of_seats', numberOfEmployees.toString());
-                    formData.append('city_id', selectedCityId||'');
+                    formData.append('city_id', selectedCityId || '');
 
                     employeeDetails.forEach((emp, index) => {
                         if (emp) {
@@ -760,7 +767,7 @@ const AddHotelBookings: React.FC = () => {
                 } else if (access_token && admin_id && subgroup_id && group_id && user_type) {
                     const NearbyLocationElement = document.getElementById('nearby_location') as HTMLInputElement;
                     const Nearby = NearbyLocationElement.value;
-                    
+
                     // const admin_id_1= '1';
                     // const token ='f1f3402b6adbcf051f458ade9733abbd';
                     const send_sms = '1';
@@ -789,7 +796,7 @@ const AddHotelBookings: React.FC = () => {
                     formData.append('send_sms', send_sms);
                     formData.append('send_email', send_email);
                     formData.append('no_of_seats', numberOfEmployees.toString());
-                    formData.append('city_id', selectedCityId||'');
+                    formData.append('city_id', selectedCityId || '');
 
                     employeeDetails.forEach((emp, index) => {
                         if (emp) {
@@ -847,7 +854,7 @@ const AddHotelBookings: React.FC = () => {
                 if (access_token && admin_id && subgroup_id && group_id && user_type) {
                     const NearbyLocationElement = document.getElementById('nearby_location') as HTMLInputElement;
                     const Nearby = NearbyLocationElement.value;
-                    
+
                     const formData = new URLSearchParams();
                     const send_sms = '1';
                     const send_email = '1';
@@ -874,7 +881,7 @@ const AddHotelBookings: React.FC = () => {
                     formData.append('id_proof_no_1', '');
                     formData.append('send_sms', send_sms);
                     formData.append('send_email', send_email);
-                    formData.append('city_id', selectedCityId||'');
+                    formData.append('city_id', selectedCityId || '');
 
                     const confirmation = await Swal.fire({
                         title: 'Confirm Booking',
@@ -956,36 +963,36 @@ const AddHotelBookings: React.FC = () => {
             <form className="md:space-y-2 md:p-5 center " onSubmit={handleSubmit(OnSubmit)}>
                 <div className="grid lg:grid-cols-2 p-2 gap-5 Add_form">
                     <div className="lg:grid-rows-7">
-                    {admin_id_1 && (
+                        {admin_id_1 && (
                             <div className="flex flex-row items-center w-full gap-4 mt-5">
                                 <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                     From City<span>*</span>
                                 </label>
                                 <div className="sm:flex-row flex-col center w-full">
-                                <Controller
-                    name="From_city"
-                    control={control}
-                    rules={{ required: 'Select the City' }}
-                    render={({ field }) => (
-                        <Select
-                            id="From_city"
-                            className="Select input text-white-dark"
-                            value={cityoptions.find((option) => option.value === inputValues.From_city)}
-                            onChange={(selectedOption) => {
-                                handleCityChange2(selectedOption, 'From_city');
-                                clearErrors('From_city');
-                                field.onChange(selectedOption);
-                            }}
-                            options={cityoptions}
-                            isClearable
-                            placeholder="--Select--"
-                            classNamePrefix="select"
-                            styles={selectStyles}
-                        />
-                    )}
-                />
-                                {errors.From_city && <p style={{ color: 'red', fontSize: '10px' }}>{String(errors.From_city.message)}</p>}
-                                {/* <select
+                                    <Controller
+                                        name="From_city"
+                                        control={control}
+                                        rules={{ required: 'Select the City' }}
+                                        render={({ field }) => (
+                                            <Select
+                                                id="From_city"
+                                                className="Select input text-white-dark"
+                                                value={cityoptions.find((option) => option.value === inputValues.From_city)}
+                                                onChange={(selectedOption) => {
+                                                    handleCityChange2(selectedOption, 'From_city');
+                                                    clearErrors('From_city');
+                                                    field.onChange(selectedOption);
+                                                }}
+                                                options={cityoptions}
+                                                isClearable
+                                                placeholder="--Select--"
+                                                classNamePrefix="select"
+                                                styles={selectStyles}
+                                            />
+                                        )}
+                                    />
+                                    {errors.From_city && <p style={{ color: 'red', fontSize: '10px' }}>{String(errors.From_city.message)}</p>}
+                                    {/* <select
                                 id="ctnSelect1"
                                 className="form-select text-white-dark"
                                 onChange={(e) => handle('Location', e.target.value)}
@@ -1002,7 +1009,7 @@ const AddHotelBookings: React.FC = () => {
                                         </option>
                                     ))}
                             </select> */}
-                            </div>
+                                </div>
                             </div>
                         )}
                         <div className="flex flex-row items-center w-full gap-4 mt-5">
@@ -1011,27 +1018,27 @@ const AddHotelBookings: React.FC = () => {
                             </label>
                             <div className="sm:flex-row flex-col center w-full">
                                 <Controller
-                    name="Location"
-                    control={control}
-                    rules={{ required: 'Select the City' }}
-                    render={({ field }) => (
-                        <Select
-                            id="Location"
-                            className="Select input text-white-dark"
-                            value={cityoptions.find((option) => option.value === inputValues.Location)}
-                            onChange={(selectedOption) => {
-                                handleCityChange(selectedOption, 'Location');
-                                clearErrors('Location');
-                                field.onChange(selectedOption);
-                            }}
-                            options={cityoptions}
-                            isClearable
-                            placeholder="--Select--"
-                            classNamePrefix="select"
-                            styles={selectStyles}
-                        />
-                    )}
-                />
+                                    name="Location"
+                                    control={control}
+                                    rules={{ required: 'Select the City' }}
+                                    render={({ field }) => (
+                                        <Select
+                                            id="Location"
+                                            className="Select input text-white-dark"
+                                            value={cityoptions.find((option) => option.value === inputValues.Location)}
+                                            onChange={(selectedOption) => {
+                                                handleCityChange(selectedOption, 'Location');
+                                                clearErrors('Location');
+                                                field.onChange(selectedOption);
+                                            }}
+                                            options={cityoptions}
+                                            isClearable
+                                            placeholder="--Select--"
+                                            classNamePrefix="select"
+                                            styles={selectStyles}
+                                        />
+                                    )}
+                                />
                                 {errors.Location && <p style={{ color: 'red', fontSize: '10px' }}>{String(errors.Location.message)}</p>}
                                 {/* <select
                                 id="ctnSelect1"
@@ -1097,7 +1104,6 @@ const AddHotelBookings: React.FC = () => {
                                     name="check_out"
                                     control={control}
                                     defaultValue={defaultCheckOut}
-                                   
                                     render={({ field }) => (
                                         <Flatpickr
                                             data-enable-time
@@ -1120,7 +1126,7 @@ const AddHotelBookings: React.FC = () => {
                                             }}
                                         />
                                     )}
-                                     rules={{
+                                    rules={{
                                         required: 'Choose the Check Out Date',
                                         validate: (value) => {
                                             const checkOutTimeToDate = moment(inputValues.check_out, 'DD-MM-YYYY HH:mm');
@@ -1168,9 +1174,9 @@ const AddHotelBookings: React.FC = () => {
                                 </div>
                             </div>
                         )}
-                      
+
                         {admin_id_1 && (
-                         <div className="flex flex-row items-center w-full gap-4 mt-5">
+                            <div className="flex flex-row items-center w-full gap-4 mt-5">
                                 <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                     Room Type 2<span>*</span>
                                 </label>
@@ -1388,61 +1394,59 @@ const AddHotelBookings: React.FC = () => {
                     {numberOfEmployees > 0 && (
                         <>
                             <div>
-                            <h5 className="heading_text font-bold dark:text-white-light ml-2 text-center">Employee Details</h5>
+                                <h5 className="heading_text font-bold dark:text-white-light ml-2 text-center">Employee Details</h5>
                             </div>
                             {/* {errorMessage && (
                         <div style={{ color: 'red', fontSize: '14px', textAlign: 'center' }}>{errorMessage}</div>
                     )} */}
                             <br />
                             <div className="grid lg:grid-cols-1 p-2 Add_form space-y-2">
-                            {[...Array(numberOfEmployees)].map((_, index) => {
-                                  const employeeKey = `employee${index + 1}` as keyof InputState;
-                    // Filter options to exclude already selected employees
-                    const availableOptions = employee
-                        .filter(
-                            (emp) =>
-                                !selectedEmployees.has(emp.people_name) || 
-                                emp.people_name === previousSelections[index]
-                        )
-                        .map((emp) => ({
-                            value: emp.people_name,
-                            label: `${emp.people_name} | ${emp.people_cid}`,
-                        }));
+                                {[...Array(numberOfEmployees)].map((_, index) => {
+                                    const employeeKey = `employee${index + 1}` as keyof InputState;
+                                    // Filter options to exclude already selected employees
+                                    const availableOptions = employee
+                                        .filter((emp) => !selectedEmployees.has(emp.people_name) || emp.people_name === previousSelections[index])
+                                        .map((emp) => ({
+                                            value: emp.people_name,
+                                            label: `${emp.people_name} | ${emp.people_cid}`,
+                                        }));
 
-                    return (
-                        <div key={index} className="flex flex-row w-full gap-4">
-                            <label htmlFor={`employee${index + 1}`} className="mb-0 mt-3 label_width_employee sm:ltr:mr-2 rtl:ml-2">
-                                Employee {index + 1} <span>*</span>
-                            </label>
-                            <div className="grid lg:grid-cols-6 mt-3 w-full">
-                                <div className="mb-3">
-                                    <Select
-                                        id={`employee${index + 1}`}
-                                        className='Select2'
-                                        options={availableOptions}
-                                        value={
-                                            employeeDetails[index] && (employeeDetails[index] as Employee).people_name
-                                                ? {
-                                                      value: (employeeDetails[index] as Employee).people_name,
-                                                      label: `${(employeeDetails[index] as Employee).people_name} | ${(employeeDetails[index] as Employee).people_cid}`,
-                                                  }
-                                                : null
-                                        }
-                                        onChange={(selectedOption) => {
-                                            handleEvent(index, selectedOption?.value || null);clearAllErrors(index);
-                                        }}
-                                        isSearchable
-                                        isClearable
-                                    />
-                                      {reqerrors[employeeKey] && <div className="error">{reqerrors[employeeKey]}</div>}
-                                </div>
+                                    return (
+                                        <div key={index} className="flex flex-row w-full gap-4">
+                                            <label htmlFor={`employee${index + 1}`} className="mb-0 mt-3 label_width_employee sm:ltr:mr-2 rtl:ml-2">
+                                                Employee {index + 1} <span>*</span>
+                                            </label>
+                                            <div className="grid lg:grid-cols-4 mt-3 w-full">
+                                                <div className="mb-3">
+                                                    <Select
+                                                        id={`employee${index + 1}`}
+                                                        className="Select2"
+                                                        options={availableOptions}
+                                                        value={
+                                                            employeeDetails[index] && (employeeDetails[index] as Employee).people_name
+                                                                ? {
+                                                                      value: (employeeDetails[index] as Employee).people_name,
+                                                                      label: `${(employeeDetails[index] as Employee).people_name} | ${(employeeDetails[index] as Employee).people_cid}`,
+                                                                  }
+                                                                : null // Ensure `null` is used to clear the value
+                                                        }
+                                                        onChange={(selectedOption) => {
+                                                            const value = selectedOption?.value || null; // Get the selected value or null when cleared
+                                                            handleEvent(index, value); // Pass `null` to the handler when cleared
+                                                            clearAllErrors(index); // Clear any errors
+                                                        }}
+                                                        isSearchable
+                                                        isClearable
+                                                    />
+                                                    {reqerrors[employeeKey] && <div className="error">{reqerrors[employeeKey]}</div>}
+                                                </div>
                                                 <div className="sm:flex-row flex-col mb-3 center w-full">
                                                     <input
                                                         id={`contact_number${index + 1}`}
                                                         type="text"
                                                         placeholder="Contact Number"
                                                         className="form-input"
-                                                        value={(employeeDetails[index] as Employee)?.people_contact || ''}
+                                                        value={(employeeDetails[index] as Employee)?.people_contact || 'NA'}
                                                         // {...register(`employeeDetails[${index}].people_contact`, { required: 'Enter the Contact No.', })}
                                                         onChange={(e) => {
                                                             handleChange(index, 'people_contact', e.target.value);
@@ -1461,7 +1465,7 @@ const AddHotelBookings: React.FC = () => {
                                                         type="text"
                                                         placeholder="Age Of Passenger"
                                                         className="form-input"
-                                                        value={(employeeDetails[index] as Employee)?.age || ''}
+                                                        value={(employeeDetails[index] as Employee)?.age || 'NA'}
                                                         // {...register(`employeeDetails[${index}].age`, { required: 'Enter the Age' })}
                                                         onChange={(e) => {
                                                             handleChange(index, 'age', e.target.value);
@@ -1492,7 +1496,7 @@ const AddHotelBookings: React.FC = () => {
                                                         className="form-input text-white-dark"
                                                         style={{ color: 'grey' }}
                                                         readOnly
-                                                        value={(employeeDetails[index] as Employee)?.gender || ''}
+                                                        value={(employeeDetails[index] as Employee)?.gender || 'NA'}
                                                         // {...register(`employeeDetails[${index}].gender`, { required: 'Select the Gender' })}
                                                         onChange={(e) => {
                                                             handleChange(index, 'gender', e.target.value);
@@ -1500,36 +1504,6 @@ const AddHotelBookings: React.FC = () => {
                                                     />
 
                                                     {/* {reqerrors[genderKey] && <div className="error">{reqerrors[genderKey]}</div>} */}
-                                                </div>
-                                                <div className="sm:flex-row flex-col mb-3 center w-full">
-                                                    <input
-                                                        id={`idProofType${index + 1}`}
-                                                          className="form-input text-white-dark"
-                                                        placeholder="Id Proof Type"
-                                                        value={(employeeDetails[index] as Employee)?.id_proof_type || ''}
-                                                        // {...register(`employeeDetails[${index}].id_proof_type`, { required: 'Select the Id Proof' })}
-                                                        // onChange={(e) => {handleChange(index, 'id_proof_type', e.target.value)}}
-                                                        style={{ color: 'grey' }}
-                                                        readOnly
-                                                    />
-                                                </div>
-                                                <div className=" sm:flex-row flex-col mb-3 center w-full">
-                                                    <div className="grid sm:grid-rows-2">
-                                                        <input
-                                                            id={`idCardNumber${index + 1}`}
-                                                            type="text"
-                                                            placeholder="ID Card Number"
-                                                             className="form-input text-white-dark"
-                                                            value={(employeeDetails[index] as Employee)?.id_proof_no || ''}
-                                                            // {...register(`employeeDetails[${index}].id_proof_no`, { required: 'Enter the Id No.' })}
-                                                            onChange={(e) => {
-                                                                handleChange(index, 'id_proof_no', e.target.value);
-                                                            }}
-                                                            style={{ color: 'grey' }}
-                                                            readOnly
-                                                        />
-                                                        <div></div>
-                                                    </div>
                                                 </div>
                                             </div>
                                         </div>

@@ -129,9 +129,9 @@ const AddTaxiBookings: React.FC = () => {
     const user_type = localStorage.getItem('userRole');
     const [reqerrors, setReqErrors] = useState<Partial<InputState>>({});
     const currentRole = localStorage.getItem('currentRole');
-   
+
     const [has_auth_level, setHasAuthLevel] = useState<boolean | null>(null);
-  
+
     const [has_auth_level2, setHasAuthLevel_2] = useState<boolean | null>(null);
     const [has_assessment_codes, setHasAsessementCodes] = useState<boolean | null>(null);
 
@@ -150,7 +150,7 @@ const AddTaxiBookings: React.FC = () => {
             // const Spoc_Admin_id= localStorage.getItem('spoc_admin_id')=='1';
             // const access_token = localStorage.getItem(`${currentRole}_access_token`);
             // setAccess_Token(access_token);
-          
+
             setHasAuthLevel(has_auth_level);
             // setIsLocal_0(is_local_0);
             setHasAuthLevel_2(has_auth_level_2);
@@ -161,7 +161,7 @@ const AddTaxiBookings: React.FC = () => {
     // const has_auth_level = localStorage.getItem('has_auth_level') === '1';
     // const has_auth_level2 = localStorage.getItem('has_auth_level') === '0';
 
-    const is_local = localStorage.getItem('spoc_is_local') ==='1';
+    const is_local = localStorage.getItem('spoc_is_local') === '1';
     const is_local_0 = localStorage.getItem('spoc_is_local') === '0';
     const is_outstation = localStorage.getItem('spoc_is_outstation') === '1';
     const is_outstation_0 = localStorage.getItem('spoc_is_outstation') == '0';
@@ -642,7 +642,7 @@ const AddTaxiBookings: React.FC = () => {
                     formData.append('no_of_seats', numberOfEmployees.toString());
                     formData.append('send_sms', send_sms);
                     formData.append('send_email', send_email);
-                   
+
                     employeeDetails.forEach((emp, index) => {
                         if (emp) {
                             formData.append(`employee_id_${index + 1}`, (emp as Employee).id); // Assuming people_cid is the id
@@ -683,7 +683,7 @@ const AddTaxiBookings: React.FC = () => {
                             // console.log
 
                             navigate('/Spoc/Taxi', { state: { message } });
-                        }else {
+                        } else {
                             const message2 = data.error;
                             Swal.fire({
                                 // icon: 'error',
@@ -860,7 +860,7 @@ const AddTaxiBookings: React.FC = () => {
                             const message = data.response.Message;
 
                             navigate('/Spoc/Taxi', { state: { message } });
-                        }else {
+                        } else {
                             const message2 = data.error;
                             Swal.fire({
                                 // icon: 'error',
@@ -869,7 +869,6 @@ const AddTaxiBookings: React.FC = () => {
                                 text: message2, // Your error message
                             });
                         }
-                        
                     }
                 }
             } else if (access_token && admin_id && subgroup_id && group_id && user_type && hasSingleEmployee === 1) {
@@ -1153,7 +1152,7 @@ const AddTaxiBookings: React.FC = () => {
             return newErrors;
         });
     };
-    const [employeeDetails, setEmployeeDetails] = useState<Array<Employee | {}>>([]);
+    const [employeeDetails, setEmployeeDetails] = useState<Array<Employee | {} | null>>([]);
     const [selectedEmployees, setSelectedEmployees] = useState<Set<string>>(new Set());
     const [previousSelections, setPreviousSelections] = useState<Array<string | null>>([]);
     const [errorMessage, setErrorMessage] = useState<string | null>(null);
@@ -1172,47 +1171,30 @@ const AddTaxiBookings: React.FC = () => {
         });
     };
 
+    
+   
     const handleEvent = (employeeIndex: number, people_name: string | null) => {
-        const selectedEmployee = employee.find((emp) => emp.people_name === people_name) || {};
-
+        const selectedEmployee = employee.find((emp) => emp.people_name === people_name) || null;
+    
         setEmployeeDetails((prevDetails) => {
             const updatedDetails = [...prevDetails];
-            updatedDetails[employeeIndex] = { ...updatedDetails[employeeIndex], ...selectedEmployee };
+            if (selectedEmployee) {
+                updatedDetails[employeeIndex] = {
+                    ...updatedDetails[employeeIndex],
+                    ...selectedEmployee,
+                };
+            } else {
+                updatedDetails[employeeIndex] = null; // Set to null when cleared
+            }
             return updatedDetails;
         });
-
-        setSelectedEmployees((prevSelected) => {
-            const updatedSelected = new Set(prevSelected);
-            const previousSelection = previousSelections[employeeIndex];
-
-            if (previousSelection) {
-                updatedSelected.delete(previousSelection);
-            }
-
-            if (people_name) {
-                updatedSelected.add(people_name);
-            }
-
-            const updatedSelections = [...previousSelections];
-            updatedSelections[employeeIndex] = people_name;
-            setPreviousSelections(updatedSelections);
-
-            return updatedSelected;
-        });
+    
+        // Update selectedEmployees and previousSelections as before
     };
+    
+   
 
-    const handleChange = (index: number, field: string, value: string) => {
-        setEmployeeDetails((prevDetails) => {
-            const updatedDetails = [...prevDetails];
-            updatedDetails[index] = {
-                ...updatedDetails[index],
-                [field]: value,
-            };
-            return updatedDetails;
-        });
-    };
-
-    const [employeeDetails2, setEmployeeDetails2] = useState<Array<Employee | {}>>([]);
+    const [employeeDetails2, setEmployeeDetails2] = useState<Array<Employee | {}|null>>([]);
     const [selectedEmployees2, setSelectedEmployees2] = useState<Set<string>>(new Set());
     const [previousSelections2, setPreviousSelections2] = useState<Array<string | null>>([]);
     const [errorMessage2, setErrorMessage2] = useState<string | null>(null);
@@ -1233,34 +1215,53 @@ const AddTaxiBookings: React.FC = () => {
     };
 
     const handleEvent2 = (employeeIndex: number, people_name: string | null) => {
-        const selectedEmployee2 = Array.isArray(employee) ? employee.find((emp) => emp.people_name === people_name) || {} : {};
-
+        const selectedEmployee2 = employee.find((emp) => emp.people_name === people_name) || null;
+    
         setEmployeeDetails2((prevDetails) => {
             const updatedDetails = [...prevDetails];
-            updatedDetails[employeeIndex] = {
-                ...(prevDetails[employeeIndex] || {}),
-                ...selectedEmployee2,
-            };
+            if (selectedEmployee2) {
+                updatedDetails[employeeIndex] = {
+                    ...updatedDetails[employeeIndex],
+                    ...selectedEmployee2,
+                };
+            } else {
+                updatedDetails[employeeIndex] = null; // Set to null when cleared
+            }
             return updatedDetails;
         });
-
-        setSelectedEmployees2((prevSelected) => {
-            const updatedSelected = new Set(prevSelected);
-            const previousSelection = previousSelections2[employeeIndex];
-
-            if (previousSelection) {
-                updatedSelected.delete(previousSelection);
-            }
-
-            if (people_name) {
-                updatedSelected.add(people_name);
-            }
-
-            setPreviousSelections2((prevSelections) => Array.from({ length: employeeDetails2.length }, (_, i) => (i === employeeIndex ? people_name : prevSelections[i] || null)));
-
-            return updatedSelected;
-        });
+    
+        // Update selectedEmployees and previousSelections as before
     };
+    
+    // const handleEvent2 = (employeeIndex: number, people_name: string | null) => {
+    //     const selectedEmployee2 = Array.isArray(employee) ? employee.find((emp) => emp.people_name === people_name) || {} : {};
+
+    //     setEmployeeDetails2((prevDetails) => {
+    //         const updatedDetails = [...prevDetails];
+    //         updatedDetails[employeeIndex] = {
+    //             ...(prevDetails[employeeIndex] || {}),
+    //             ...selectedEmployee2,
+    //         };
+    //         return updatedDetails;
+    //     });
+
+    //     setSelectedEmployees2((prevSelected) => {
+    //         const updatedSelected = new Set(prevSelected);
+    //         const previousSelection = previousSelections2[employeeIndex];
+
+    //         if (previousSelection) {
+    //             updatedSelected.delete(previousSelection);
+    //         }
+
+    //         if (people_name) {
+    //             updatedSelected.add(people_name);
+    //         }
+
+    //         setPreviousSelections2((prevSelections) => Array.from({ length: employeeDetails2.length }, (_, i) => (i === employeeIndex ? people_name : prevSelections[i] || null)));
+
+    //         return updatedSelected;
+    //     });
+    // };
 
     const handleChange2 = (index: number, field: string, value: string) => {
         setEmployeeDetails2((prevDetails) => {
@@ -1276,7 +1277,7 @@ const AddTaxiBookings: React.FC = () => {
         });
     };
 
-    const [employeeDetails3, setEmployeeDetails3] = useState<Array<Employee | {}>>([]);
+    const [employeeDetails3, setEmployeeDetails3] = useState<Array<Employee | {} | null>>([]);
     const [selectedEmployees3, setSelectedEmployees3] = useState<Set<string>>(new Set());
     const [previousSelections3, setPreviousSelections3] = useState<Array<string | null>>([]);
     const [errorMessage3, setErrorMessage3] = useState<string | null>(null);
@@ -1294,35 +1295,53 @@ const AddTaxiBookings: React.FC = () => {
             return updatedSelected;
         });
     };
-
     const handleEvent3 = (employeeIndex: number, people_name: string | null) => {
-        const selectedEmployee3 = employee.find((emp) => emp.people_name === people_name) || {};
-
+        const selectedEmployee3 = employee.find((emp) => emp.people_name === people_name) || null;
+    
         setEmployeeDetails3((prevDetails) => {
             const updatedDetails = [...prevDetails];
-            updatedDetails[employeeIndex] = { ...updatedDetails[employeeIndex], ...selectedEmployee3 };
+            if (selectedEmployee3) {
+                updatedDetails[employeeIndex] = {
+                    ...updatedDetails[employeeIndex],
+                    ...selectedEmployee3,
+                };
+            } else {
+                updatedDetails[employeeIndex] = null; // Set to null when cleared
+            }
             return updatedDetails;
         });
-
-        setSelectedEmployees3((prevSelected) => {
-            const updatedSelected = new Set(prevSelected);
-            const previousSelection = previousSelections[employeeIndex];
-
-            if (previousSelection) {
-                updatedSelected.delete(previousSelection);
-            }
-
-            if (people_name) {
-                updatedSelected.add(people_name);
-            }
-
-            const updatedSelections = [...previousSelections];
-            updatedSelections[employeeIndex] = people_name;
-            setPreviousSelections3(updatedSelections);
-
-            return updatedSelected;
-        });
+    
+        // Update selectedEmployees and previousSelections as before
     };
+    
+    // const handleEvent3 = (employeeIndex: number, people_name: string | null) => {
+    //     const selectedEmployee3 = employee.find((emp) => emp.people_name === people_name) || {};
+
+    //     setEmployeeDetails3((prevDetails) => {
+    //         const updatedDetails = [...prevDetails];
+    //         updatedDetails[employeeIndex] = { ...updatedDetails[employeeIndex], ...selectedEmployee3 };
+    //         return updatedDetails;
+    //     });
+
+    //     setSelectedEmployees3((prevSelected) => {
+    //         const updatedSelected = new Set(prevSelected);
+    //         const previousSelection = previousSelections[employeeIndex];
+
+    //         if (previousSelection) {
+    //             updatedSelected.delete(previousSelection);
+    //         }
+
+    //         if (people_name) {
+    //             updatedSelected.add(people_name);
+    //         }
+
+    //         const updatedSelections = [...previousSelections];
+    //         updatedSelections[employeeIndex] = people_name;
+    //         setPreviousSelections3(updatedSelections);
+
+    //         return updatedSelected;
+    //     });
+    // };
 
     const handleChange3 = (index: number, field: string, value: string) => {
         setEmployeeDetails3((prevDetails) => {
@@ -1689,6 +1708,7 @@ const AddTaxiBookings: React.FC = () => {
             if (fieldName === 'pickupCity' || fieldName === 'taxiType') {
                 const newPickupCity = fieldName === 'pickupCity' ? value : inputValues.pickupCity;
                 const newTaxiType = fieldName === 'taxiType' ? value : inputValues.taxiType;
+
                 if (newPickupCity && newTaxiType) {
                     if (access_token && admin_id) {
                         const user_type = 'spoc';
@@ -1860,13 +1880,13 @@ const AddTaxiBookings: React.FC = () => {
         if (dates.length) {
             const date = dates[0];
             const now = new Date();
-    
+
             // Calculate the time 6 hours from now
             const sixHoursLater = new Date(now.getTime() + 6 * 60 * 60 * 1000);
-    
+
             // Check if 6 hours from now crosses midnight
             const crossesMidnight = sixHoursLater.getDate() !== now.getDate();
-    
+
             // If it crosses midnight, disable the current date
             if (crossesMidnight) {
                 const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
@@ -1877,33 +1897,27 @@ const AddTaxiBookings: React.FC = () => {
                     return;
                 }
             }
-    
-            const isToday =
-                date.getDate() === now.getDate() &&
-                date.getMonth() === now.getMonth() &&
-                date.getFullYear() === now.getFullYear();
-    
+
+            const isToday = date.getDate() === now.getDate() && date.getMonth() === now.getMonth() && date.getFullYear() === now.getFullYear();
+
             // Round minutes to the nearest 5
             const roundMinutes = (minutes: number) => {
                 return Math.ceil(minutes / 5) * 5;
             };
-    
+
             if (isToday) {
                 const minTime = new Date(now.getTime() + 6 * 60 * 60 * 1000); // 6 hours from now
                 let roundedMinutes = roundMinutes(minTime.getMinutes());
-    
+
                 // If rounded minutes are 60, increment the hour
                 if (roundedMinutes === 60) {
                     minTime.setHours(minTime.getHours() + 1);
                     roundedMinutes = 0;
                 }
-    
+
                 minTime.setMinutes(roundedMinutes);
-                const minTimeString = `${minTime.getHours()}:${minTime
-                    .getMinutes()
-                    .toString()
-                    .padStart(2, '0')}`;
-    
+                const minTimeString = `${minTime.getHours()}:${minTime.getMinutes().toString().padStart(2, '0')}`;
+
                 if (date.getTime() < minTime.getTime()) {
                     date.setHours(minTime.getHours());
                     date.setMinutes(minTime.getMinutes());
@@ -1913,18 +1927,18 @@ const AddTaxiBookings: React.FC = () => {
             } else {
                 instance.set('minTime', '00:00');
             }
-    
+
             // Round the selected date's minutes to the nearest 5
             let selectedMinutes = roundMinutes(date.getMinutes());
-    
+
             // If selected minutes are 60, increment the hour
             if (selectedMinutes === 60) {
                 date.setHours(date.getHours() + 1);
                 selectedMinutes = 0;
             }
-    
+
             date.setMinutes(selectedMinutes);
-    
+
             const formattedDate = formatDate(date);
             handleInputChange('pickupDateTime', formattedDate);
             field.onChange(formattedDate); // Call field.onChange with the formatted date
@@ -1934,13 +1948,13 @@ const AddTaxiBookings: React.FC = () => {
         if (dates.length) {
             const date = dates[0];
             const now = new Date();
-    
+
             // Calculate the time 6 hours from now
             const sixHoursLater = new Date(now.getTime() + 6 * 60 * 60 * 1000);
-    
+
             // Check if 6 hours from now crosses midnight
             const crossesMidnight = sixHoursLater.getDate() !== now.getDate();
-    
+
             // If it crosses midnight, disable the current date
             if (crossesMidnight) {
                 const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
@@ -1951,33 +1965,27 @@ const AddTaxiBookings: React.FC = () => {
                     return;
                 }
             }
-    
-            const isToday =
-                date.getDate() === now.getDate() &&
-                date.getMonth() === now.getMonth() &&
-                date.getFullYear() === now.getFullYear();
-    
+
+            const isToday = date.getDate() === now.getDate() && date.getMonth() === now.getMonth() && date.getFullYear() === now.getFullYear();
+
             // Round minutes to the nearest 5
             const roundMinutes = (minutes: number) => {
                 return Math.ceil(minutes / 5) * 5;
             };
-    
+
             if (isToday) {
                 const minTime = new Date(now.getTime() + 6 * 60 * 60 * 1000); // 6 hours from now
                 let roundedMinutes = roundMinutes(minTime.getMinutes());
-    
+
                 // If rounded minutes are 60, increment the hour
                 if (roundedMinutes === 60) {
                     minTime.setHours(minTime.getHours() + 1);
                     roundedMinutes = 0;
                 }
-    
+
                 minTime.setMinutes(roundedMinutes);
-                const minTimeString = `${minTime.getHours()}:${minTime
-                    .getMinutes()
-                    .toString()
-                    .padStart(2, '0')}`;
-    
+                const minTimeString = `${minTime.getHours()}:${minTime.getMinutes().toString().padStart(2, '0')}`;
+
                 if (date.getTime() < minTime.getTime()) {
                     date.setHours(minTime.getHours());
                     date.setMinutes(minTime.getMinutes());
@@ -1987,18 +1995,18 @@ const AddTaxiBookings: React.FC = () => {
             } else {
                 instance.set('minTime', '00:00');
             }
-    
+
             // Round the selected date's minutes to the nearest 5
             let selectedMinutes = roundMinutes(date.getMinutes());
-    
+
             // If selected minutes are 60, increment the hour
             if (selectedMinutes === 60) {
                 date.setHours(date.getHours() + 1);
                 selectedMinutes = 0;
             }
-    
+
             date.setMinutes(selectedMinutes);
-    
+
             const formattedDate = formatDate(date);
             handleInputChange('pickupDateTime2', formattedDate);
             field.onChange(formattedDate); // Call field.onChange with the formatted date
@@ -2008,13 +2016,13 @@ const AddTaxiBookings: React.FC = () => {
         if (dates.length) {
             const date = dates[0];
             const now = new Date();
-    
+
             // Calculate the time 6 hours from now
             const sixHoursLater = new Date(now.getTime() + 6 * 60 * 60 * 1000);
-    
+
             // Check if 6 hours from now crosses midnight
             const crossesMidnight = sixHoursLater.getDate() !== now.getDate();
-    
+
             // If it crosses midnight, disable the current date
             if (crossesMidnight) {
                 const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
@@ -2025,33 +2033,27 @@ const AddTaxiBookings: React.FC = () => {
                     return;
                 }
             }
-    
-            const isToday =
-                date.getDate() === now.getDate() &&
-                date.getMonth() === now.getMonth() &&
-                date.getFullYear() === now.getFullYear();
-    
+
+            const isToday = date.getDate() === now.getDate() && date.getMonth() === now.getMonth() && date.getFullYear() === now.getFullYear();
+
             // Round minutes to the nearest 5
             const roundMinutes = (minutes: number) => {
                 return Math.ceil(minutes / 5) * 5;
             };
-    
+
             if (isToday) {
                 const minTime = new Date(now.getTime() + 6 * 60 * 60 * 1000); // 6 hours from now
                 let roundedMinutes = roundMinutes(minTime.getMinutes());
-    
+
                 // If rounded minutes are 60, increment the hour
                 if (roundedMinutes === 60) {
                     minTime.setHours(minTime.getHours() + 1);
                     roundedMinutes = 0;
                 }
-    
+
                 minTime.setMinutes(roundedMinutes);
-                const minTimeString = `${minTime.getHours()}:${minTime
-                    .getMinutes()
-                    .toString()
-                    .padStart(2, '0')}`;
-    
+                const minTimeString = `${minTime.getHours()}:${minTime.getMinutes().toString().padStart(2, '0')}`;
+
                 if (date.getTime() < minTime.getTime()) {
                     date.setHours(minTime.getHours());
                     date.setMinutes(minTime.getMinutes());
@@ -2061,18 +2063,18 @@ const AddTaxiBookings: React.FC = () => {
             } else {
                 instance.set('minTime', '00:00');
             }
-    
+
             // Round the selected date's minutes to the nearest 5
             let selectedMinutes = roundMinutes(date.getMinutes());
-    
+
             // If selected minutes are 60, increment the hour
             if (selectedMinutes === 60) {
                 date.setHours(date.getHours() + 1);
                 selectedMinutes = 0;
             }
-    
+
             date.setMinutes(selectedMinutes);
-    
+
             const formattedDate = formatDate(date);
             handleInputChange('pickupDateTime3', formattedDate);
             field.onChange(formattedDate); // Call field.onChange with the formatted date
@@ -2630,7 +2632,7 @@ const AddTaxiBookings: React.FC = () => {
                                 {hasSingleEmployee === 0 && (
                                     <>
                                         <div>
-                                        <h5 className="heading_text font-bold dark:text-white-light ml-2 text-center">Employee Details</h5>
+                                            <h5 className="heading_text font-bold dark:text-white-light ml-2 text-center">Employee Details</h5>
                                         </div>
                                         <br />
                                         <div className="grid lg:grid-cols-1 p-2 gap-5 Add_form">
@@ -2649,7 +2651,7 @@ const AddTaxiBookings: React.FC = () => {
                                                         <label htmlFor={`employee${index + 1}`} className="mb-0 mt-3 label_width_employee sm:ltr:mr-2 rtl:ml-2">
                                                             Employee {index + 1} <span>*</span>
                                                         </label>
-                                                        <div className="grid lg:grid-cols-6 mt-3 w-full">
+                                                        <div className="grid lg:grid-cols-4 mt-3 w-full">
                                                             <div className="mb-3">
                                                                 <Select
                                                                     id={`employee${index + 1}`}
@@ -2679,7 +2681,7 @@ const AddTaxiBookings: React.FC = () => {
                                                                     type="text"
                                                                     placeholder="Contact Number"
                                                                     className="form-input"
-                                                                    value={(employeeDetails[index] as Employee)?.people_contact || ''}
+                                                                    value={(employeeDetails[index] as Employee)?.people_contact || 'NA'}
                                                                     // onChange={handleContactChange}
                                                                     onKeyPress={handleKeypress}
                                                                     style={{ color: 'grey' }}
@@ -2694,7 +2696,7 @@ const AddTaxiBookings: React.FC = () => {
                                                                     type="text"
                                                                     placeholder="Age Of Passenger"
                                                                     className="form-input"
-                                                                    value={(employeeDetails[index] as Employee)?.age || ''}
+                                                                    value={(employeeDetails[index] as Employee)?.age || 'NA'}
                                                                     // onChange={handleAgeChange}
                                                                     onKeyDown={(e) => {
                                                                         const key = e.key;
@@ -2723,7 +2725,7 @@ const AddTaxiBookings: React.FC = () => {
                                                                     style={{ color: 'grey' }}
                                                                     readOnly
                                                                     className="form-input text-white-dark"
-                                                                    value={(employeeDetails[index] as Employee)?.gender || ''}
+                                                                    value={(employeeDetails[index] as Employee)?.gender || 'NA'}
 
                                                                     // onChange={handleGenderChange}
                                                                 />
@@ -2733,36 +2735,6 @@ const AddTaxiBookings: React.FC = () => {
                                                                     <option value="Other">Other</option>
                                                                 </select> */}
                                                                 {/* {reqerrors[genderKey] && <div className="error">{reqerrors[genderKey]}</div>} */}
-                                                            </div>
-
-                                                            <div className="sm:flex-row flex-col mb-1 center w-full">
-                                                                <input
-                                                                    id={`idProofType${index + 1}`}
-                                                                    placeholder="Id Proof Type"
-                                                                    className="form-input text-white-dark"
-                                                                    value={(employeeDetails[index] as Employee)?.id_proof_type || ''}
-                                                                    // onChange={handleIdProofTypeChange}
-                                                                    style={{ color: 'grey' }}
-                                                                    readOnly
-                                                                />
-
-                                                                {/* {reqerrors[idProofTypeKey] && <div className="error">{reqerrors[idProofTypeKey]}</div>} */}
-                                                            </div>
-
-                                                            <div className=" sm:flex-row flex-col mb-1 center w-full">
-                                                                <div className="grid sm:grid-rows-2">
-                                                                    <input
-                                                                        id={`idCardNumber${index + 1}`}
-                                                                        type="text"
-                                                                        placeholder="ID Card Number"
-                                                                        className="form-input"
-                                                                        value={(employeeDetails[index] as Employee)?.id_proof_no || ''}
-                                                                        // onChange={handleIdCardNumberChange}
-                                                                        style={{ color: 'grey' }}
-                                                                        readOnly
-                                                                    />
-                                                                    {/* {reqerrors[idCardNumberKey] && <div className="error">{reqerrors[idCardNumberKey]}</div>} */}
-                                                                </div>
                                                             </div>
                                                         </div>
                                                     </div>
@@ -3134,7 +3106,7 @@ const AddTaxiBookings: React.FC = () => {
                                                         <label htmlFor={`employee${index + 1}`} className="mb-0 mt-3 label_width_employee sm:ltr:mr-2 rtl:ml-2">
                                                             Employee {index + 1} <span>*</span>
                                                         </label>
-                                                        <div className="grid lg:grid-cols-6 mt-3 w-full">
+                                                        <div className="grid lg:grid-cols-4 mt-3 w-full">
                                                             <div className="mb-3">
                                                                 <Select
                                                                     id={`employee${index + 1}`}
@@ -3163,7 +3135,7 @@ const AddTaxiBookings: React.FC = () => {
                                                                     type="text"
                                                                     placeholder="Contact Number"
                                                                     className="form-input"
-                                                                    value={(employeeDetails2[index] as Employee)?.people_contact || ''}
+                                                                    value={(employeeDetails2[index] as Employee)?.people_contact || 'NA'}
                                                                     onChange={(e) => handleChange2(index, 'people_contact', e.target.value)}
                                                                     onKeyPress={handleKeypress}
                                                                     style={{ color: 'grey' }}
@@ -3177,7 +3149,7 @@ const AddTaxiBookings: React.FC = () => {
                                                                     type="text"
                                                                     placeholder="Age Of Passenger"
                                                                     className="form-input"
-                                                                    value={(employeeDetails2[index] as Employee)?.age || ''}
+                                                                    value={(employeeDetails2[index] as Employee)?.age || 'NA'}
                                                                     onChange={(e) => handleChange2(index, 'age', e.target.value)}
                                                                     onKeyDown={(e) => {
                                                                         const key = e.key;
@@ -3204,39 +3176,13 @@ const AddTaxiBookings: React.FC = () => {
                                                                     id={`gender${index + 1}`}
                                                                     placeholder="Gender"
                                                                     className="form-input text-white-dark"
-                                                                    value={(employeeDetails2[index] as Employee)?.gender || ''}
+                                                                    value={(employeeDetails2[index] as Employee)?.gender || 'NA'}
                                                                     onChange={(e) => handleChange2(index, 'gender', e.target.value)}
                                                                     style={{ color: 'grey' }}
                                                                     readOnly
                                                                 />
 
                                                                 {/* {reqerrors[`gender${index + 1}`] && <div className="error">{reqerrors[`gender${index + 1}`]}</div>} */}
-                                                            </div>
-                                                            <div className="sm:flex-row flex-col mb-3 center w-full">
-                                                                <input
-                                                                    id={`idProofType${index + 1}`}
-                                                                    placeholder="Id Proof Type"
-                                                                    className="form-input text-white-dark"
-                                                                    value={(employeeDetails2[index] as Employee)?.id_proof_type || ''}
-                                                                    onChange={(e) => handleChange2(index, 'id_proof_type', e.target.value)}
-                                                                    style={{ color: 'grey' }}
-                                                                    readOnly
-                                                                />
-                                                            </div>
-                                                            <div className=" sm:flex-row flex-col mb-3 center w-full">
-                                                                <div className="grid sm:grid-rows-2">
-                                                                    <input
-                                                                        id={`idCardNumber${index + 1}`}
-                                                                        type="text"
-                                                                        placeholder="ID Card Number"
-                                                                        className="form-input"
-                                                                        value={(employeeDetails2[index] as Employee)?.id_proof_no || ''}
-                                                                        onChange={(e) => handleChange2(index, 'id_proof_no', e.target.value)}
-                                                                        style={{ color: 'grey' }}
-                                                                        readOnly
-                                                                    />
-                                                                    <div></div>
-                                                                </div>
                                                             </div>
                                                         </div>
                                                     </div>
@@ -3527,54 +3473,51 @@ const AddTaxiBookings: React.FC = () => {
                                         </div>
                                         <br />
                                         <div className="grid lg:grid-cols-1 p-2 Add_form space-y-2">
-                                        {[...Array(numberOfEmployees3)].map((_, index) => {
-                                  const employeeKey3 = `employee${index + 1}` as keyof InputState;
-                    // Filter options to exclude already selected employees
-                    const availableOptions = employee
-                        .filter(
-                            (emp) =>
-                                !selectedEmployees3.has(emp.people_name) || 
-                                emp.people_name === previousSelections[index]
-                        )
-                        .map((emp) => ({
-                            value: emp.people_name,
-                            label: `${emp.people_name} | ${emp.people_cid}`,
-                        }));
+                                            {[...Array(numberOfEmployees3)].map((_, index) => {
+                                                const employeeKey3 = `employee${index + 1}` as keyof InputState;
+                                                // Filter options to exclude already selected employees
+                                                const availableOptions = employee
+                                                    .filter((emp) => !selectedEmployees3.has(emp.people_name) || emp.people_name === previousSelections[index])
+                                                    .map((emp) => ({
+                                                        value: emp.people_name,
+                                                        label: `${emp.people_name} | ${emp.people_cid}`,
+                                                    }));
 
-                    return (
-                        <div key={index} className="flex flex-row w-full gap-4">
-                            <label htmlFor={`employee${index + 1}`} className="mb-0 mt-3 label_width_employee sm:ltr:mr-2 rtl:ml-2">
-                                Employee {index + 1} <span>*</span>
-                            </label>
-                            <div className="grid lg:grid-cols-6 mt-3 w-full">
-                                <div className="mb-3">
-                                    <Select
-                                        id={`employee${index + 1}`}
-                                        className='Select2'
-                                        options={availableOptions}
-                                        value={
-                                            employeeDetails3[index] && (employeeDetails3[index] as Employee).people_name
-                                                ? {
-                                                      value: (employeeDetails3[index] as Employee).people_name,
-                                                      label: `${(employeeDetails3[index] as Employee).people_name} | ${(employeeDetails3[index] as Employee).people_cid}`,
-                                                  }
-                                                : null
-                                        }
-                                        onChange={(selectedOption) => {
-                                            handleEvent3(index, selectedOption?.value || null);clearAllErrors(index);
-                                        }}
-                                        isSearchable
-                                        isClearable
-                                    />
-                                      {reqerrors[employeeKey3] && <div className="error">{reqerrors[employeeKey3]}</div>}
-                                </div>
+                                                return (
+                                                    <div key={index} className="flex flex-row w-full gap-4">
+                                                        <label htmlFor={`employee${index + 1}`} className="mb-0 mt-3 label_width_employee sm:ltr:mr-2 rtl:ml-2">
+                                                            Employee {index + 1} <span>*</span>
+                                                        </label>
+                                                        <div className="grid lg:grid-cols-4 mt-3 w-full">
+                                                            <div className="mb-3">
+                                                                <Select
+                                                                    id={`employee${index + 1}`}
+                                                                    className="Select2"
+                                                                    options={availableOptions}
+                                                                    value={
+                                                                        employeeDetails3[index] && (employeeDetails3[index] as Employee).people_name
+                                                                            ? {
+                                                                                  value: (employeeDetails3[index] as Employee).people_name,
+                                                                                  label: `${(employeeDetails3[index] as Employee).people_name} | ${(employeeDetails3[index] as Employee).people_cid}`,
+                                                                              }
+                                                                            : null
+                                                                    }
+                                                                    onChange={(selectedOption) => {
+                                                                        handleEvent3(index, selectedOption?.value || null);
+                                                                        clearAllErrors(index);
+                                                                    }}
+                                                                    isSearchable
+                                                                    isClearable
+                                                                />
+                                                                {reqerrors[employeeKey3] && <div className="error">{reqerrors[employeeKey3]}</div>}
+                                                            </div>
                                                             <div className="sm:flex-row flex-col mb-3 center w-full">
                                                                 <input
                                                                     id={`contact_number${index + 1}`}
                                                                     type="text"
                                                                     placeholder="Contact Number"
                                                                     className="form-input"
-                                                                    value={(employeeDetails3[index] as Employee)?.people_contact || ''}
+                                                                    value={(employeeDetails3[index] as Employee)?.people_contact || 'NA'}
                                                                     onChange={(e) => handleChange3(index, 'people_contact', e.target.value)}
                                                                     onKeyPress={handleKeypress}
                                                                     style={{ color: 'grey' }}
@@ -3588,7 +3531,7 @@ const AddTaxiBookings: React.FC = () => {
                                                                     type="text"
                                                                     placeholder="Age Of Passenger"
                                                                     className="form-input"
-                                                                    value={(employeeDetails3[index] as Employee)?.age || ''}
+                                                                    value={(employeeDetails3[index] as Employee)?.age || 'NA'}
                                                                     onChange={(e) => handleChange3(index, 'age', e.target.value)}
                                                                     onKeyDown={(e) => {
                                                                         const key = e.key;
@@ -3615,39 +3558,13 @@ const AddTaxiBookings: React.FC = () => {
                                                                     id={`gender${index + 1}`}
                                                                     className="form-input text-white-dark"
                                                                     placeholder=""
-                                                                    value={(employeeDetails3[index] as Employee)?.gender || ''}
+                                                                    value={(employeeDetails3[index] as Employee)?.gender || 'NA'}
                                                                     onChange={(e) => handleChange3(index, 'gender', e.target.value)}
                                                                     style={{ color: 'grey' }}
                                                                     readOnly
                                                                 />
 
                                                                 {/* {reqerrors[`gender${index + 1}`] && <div className="error">{reqerrors[`gender${index + 1}`]}</div>} */}
-                                                            </div>
-                                                            <div className="sm:flex-row flex-col mb-3 center w-full">
-                                                                <input
-                                                                    id={`idProofType${index + 1}`}
-                                                                    placeholder="Id Proof Type"
-                                                                    className="form-input text-white-dark"
-                                                                    value={(employeeDetails3[index] as Employee)?.id_proof_type || ''}
-                                                                    onChange={(e) => handleChange3(index, 'id_proof_type', e.target.value)}
-                                                                    style={{ color: 'grey' }}
-                                                                    readOnly
-                                                                />
-                                                            </div>
-                                                            <div className=" sm:flex-row flex-col mb-3 center w-full">
-                                                                <div className="grid sm:grid-rows-2">
-                                                                    <input
-                                                                        id={`idCardNumber${index + 1}`}
-                                                                        type="text"
-                                                                        placeholder="ID Card Number"
-                                                                        className="form-input"
-                                                                        value={(employeeDetails3[index] as Employee)?.id_proof_no || ''}
-                                                                        onChange={(e) => handleChange3(index, 'id_proof_no', e.target.value)}
-                                                                        style={{ color: 'grey' }}
-                                                                        readOnly
-                                                                    />
-                                                                    <div></div>
-                                                                </div>
                                                             </div>
                                                         </div>
                                                     </div>

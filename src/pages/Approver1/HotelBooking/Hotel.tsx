@@ -1208,6 +1208,7 @@ const Hotel: React.FC = () => {
         
            
             if (access_token) {
+              const reference_no = rowData.reference_no;
                 const id = rowData.id;
                 const formData = new URLSearchParams();
                 const send_sms='1';
@@ -1221,7 +1222,7 @@ const Hotel: React.FC = () => {
                 // Show confirmation dialog
                 const confirmation = await Swal.fire({
                   title: 'Reject Booking',
-                  html: `<span style="color: red;">Are you sure you want to reject this hotel booking?</span><br/><strong>Booking ID: ${id}</strong>`,
+                  html: `<span style="color: red;">Are you sure you want to reject this hotel booking?</span><br/><strong>Booking ID: ${reference_no}</strong>`,
                   // icon: 'warning',
                   showCancelButton: true,
                   confirmButtonColor: '#d33',
@@ -1256,7 +1257,7 @@ const Hotel: React.FC = () => {
                      })
                      Swal.fire({
                       title: 'Booking Rejected',
-                      html: `<span style="color: red;">The booking has been successfully rejected</span><br/><strong>Booking ID: ${id}</strong>`,
+                      html: `<span style="color: red;">The booking has been successfully rejected</span><br/><strong>Booking ID: ${reference_no}</strong>`,
                      
                       icon: 'error',
                       customClass: 'sweet-alerts',
@@ -1296,6 +1297,7 @@ const Hotel: React.FC = () => {
       const handleAccept = async (rowData: RowData) => {
         try {
           if (access_token) {
+            const reference_no = rowData.reference_no;
             const id = rowData.id;
             const formData = new URLSearchParams();
             const send_sms='1';
@@ -1309,7 +1311,7 @@ const Hotel: React.FC = () => {
             const confirmation = await Swal.fire({
               title: 'Approve Booking',
               // text: 'Are you sure you want to approve this taxi booking?',
-              html: `<span style="color: green;">Are you sure you want to approve this hotel booking?</span><br/><span style="color:blue;">Booking ID: ${id}</span>`,
+              html: `<span style="color: green;">Are you sure you want to approve this hotel booking?</span><br/><span style="color:blue;">Booking ID: ${reference_no}</span>`,
               showCancelButton: true,
               confirmButtonColor: '#008000',
               cancelButtonColor: '#3085d6',
@@ -1321,7 +1323,7 @@ const Hotel: React.FC = () => {
             if (confirmation.isConfirmed) {
               Swal.fire({
                 title: 'Booking Accepted',
-                html: `<span style="color: green;">The booking has been successfully accept</span><br/><span style="color:blue;">Booking ID: ${id}</span>`,
+                html: `<span style="color: green;">The booking has been successfully accept</span><br/><span style="color:blue;">Booking ID: ${reference_no}</span>`,
                 
                 icon: 'success',
                 customClass: 'sweet-alerts',
