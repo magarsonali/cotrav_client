@@ -332,7 +332,7 @@ const AddTaxiBookings: React.FC = () => {
             console.error('Error fetching :', error);
         }
     };
-    const [employeeDetails, setEmployeeDetails] = useState<Array<Employee | {}>>([]);
+    const [employeeDetails, setEmployeeDetails] = useState<Array<Employee | {}| null>>([]);
     const [selectedEmployees, setSelectedEmployees] = useState<Set<string>>(new Set());
     const [previousSelections, setPreviousSelections] = useState<Array<string | null>>([]);
     const [errorMessage, setErrorMessage] = useState<string | null>(null);
@@ -352,11 +352,20 @@ const AddTaxiBookings: React.FC = () => {
     };
 
     const handleEvent = (employeeIndex: number, people_name: string | null) => {
-        const selectedEmployee = employee.find((emp) => emp.people_name === people_name) || {};
+        const selectedEmployee = employee.find((emp) => emp.people_name === people_name) || null;
 
         setEmployeeDetails((prevDetails) => {
             const updatedDetails = [...prevDetails];
-            updatedDetails[employeeIndex] = { ...updatedDetails[employeeIndex], ...selectedEmployee };
+            if (selectedEmployee) {
+                // Merge selected employee details
+                updatedDetails[employeeIndex] = {
+                    ...updatedDetails[employeeIndex],
+                    ...selectedEmployee,
+                };
+            } else {
+                // Clear the entry when the value is null
+                updatedDetails[employeeIndex] = null;
+            }
             return updatedDetails;
         });
 
@@ -372,11 +381,13 @@ const AddTaxiBookings: React.FC = () => {
                 updatedSelected.add(people_name);
             }
 
-            const updatedSelections = [...previousSelections];
-            updatedSelections[employeeIndex] = people_name;
-            setPreviousSelections(updatedSelections);
-
             return updatedSelected;
+        });
+
+        setPreviousSelections((prevSelections) => {
+            const updatedSelections = [...prevSelections];
+            updatedSelections[employeeIndex] = people_name; // Allow `null` to clear the selection
+            return updatedSelections;
         });
     };
 
@@ -1395,7 +1406,7 @@ const AddTaxiBookings: React.FC = () => {
                             <label htmlFor={`employee${index + 1}`} className="mb-0 mt-3 label_width_employee sm:ltr:mr-2 rtl:ml-2">
                                 Employee {index + 1} <span>*</span>
                             </label>
-                            <div className="grid lg:grid-cols-6 mt-3 w-full">
+                            <div className="grid lg:grid-cols-4 mt-3 w-full">
                                 <div className="mb-3">
                                     <Select
                                         id={`employee${index + 1}`}
@@ -1424,7 +1435,7 @@ const AddTaxiBookings: React.FC = () => {
                                                             placeholder="Contact Number"
                                                             className="form-input text-white-dark"
                                                             style={{ color: 'grey' }}
-                                                            value={(employeeDetails[index] as Employee)?.people_contact || ''}
+                                                            value={(employeeDetails[index] as Employee)?.people_contact || 'NA'}
                                                             // {...register(`employeeDetails[${index}].people_contact`, { required: 'Enter the Contact No.', })}
                                                             onChange={(e) => {
                                                                 handleChange(index, 'people_contact', e.target.value);
@@ -1447,7 +1458,7 @@ const AddTaxiBookings: React.FC = () => {
                                                             type="text"
                                                             placeholder="Age Of Passenger"
                                                             className="form-input text-white-dark"
-                                                            value={(employeeDetails[index] as Employee)?.age || ''}
+                                                            value={(employeeDetails[index] as Employee)?.age || 'NA'}
                                                             // {...register(`employeeDetails[${index}].age`, { required: 'Enter the Age' })}
                                                             onChange={(e) => {
                                                                 handleChange(index, 'age', e.target.value);
@@ -1484,7 +1495,7 @@ const AddTaxiBookings: React.FC = () => {
                                                             id={`gender${index + 1}`}
                                                             className="form-input text-white-dark"
                                                             placeholder="Gender"
-                                                            value={(employeeDetails[index] as Employee)?.gender || ''}
+                                                            value={(employeeDetails[index] as Employee)?.gender || 'NA'}
                                                             // {...register(`employeeDetails[${index}].gender`, { required: 'Select the Gender' })}
                                                             onChange={(e) => {
                                                                 handleChange(index, 'gender', e.target.value);
@@ -1502,38 +1513,7 @@ const AddTaxiBookings: React.FC = () => {
                                         )} */}
                                                         {/* {reqerrors[genderKey] && <div className="error">{reqerrors[genderKey]}</div>} */}
                                                     </div>
-                                                    <div className="sm:flex-row flex-col mb-3 center w-full">
-                                                        <input
-                                                            id={`idProofType${index + 1}`}
-                                                            placeholder="Id Proof Type"
-                                                            className="form-input text-white-dark"
-                                                            value={(employeeDetails[index] as Employee)?.id_proof_type || ''}
-                                                            // {...register(`employeeDetails[${index}].id_proof_type`, { required: 'Select the Id Proof' })}
-                                                            onChange={(e) => {
-                                                                handleChange(index, 'id_proof_type', e.target.value);
-                                                            }}
-                                                            style={{ color: 'grey' }}
-                                                            readOnly
-                                                        />
-                                                    </div>
-                                                    <div className=" sm:flex-row flex-col mb-3 center w-full">
-                                                        <div className="grid sm:grid-rows-2">
-                                                            <input
-                                                                id={`idCardNumber${index + 1}`}
-                                                                type="text"
-                                                                placeholder="ID Card Number"
-                                                                className="form-input text-white-dark"
-                                                                value={(employeeDetails[index] as Employee)?.id_proof_no || ''}
-                                                                // {...register(`employeeDetails[${index}].id_proof_no`, { required: 'Enter the Id No.' })}
-                                                                onChange={(e) => {
-                                                                    handleChange(index, 'id_proof_no', e.target.value);
-                                                                }}
-                                                                style={{ color: 'grey' }}
-                                                                readOnly
-                                                            />
-                                                            <div></div>
-                                                        </div>
-                                                    </div>
+                                                   
                                                 </div>
                                             </div>
                                         );

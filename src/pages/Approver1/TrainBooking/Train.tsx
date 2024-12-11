@@ -1246,6 +1246,7 @@ const handleActionClick9 = (rowData: RowData) => {
     try {
        
         if (access_token) {
+          const reference_no = rowData.reference_no;
             const id = rowData.id;
             const formData = new URLSearchParams();
             const send_sms='1';
@@ -1259,7 +1260,7 @@ const handleActionClick9 = (rowData: RowData) => {
             // console.log(formData.toString());
             const confirmation = await Swal.fire({
               title: 'Reject Booking',
-              html: `<span style="color: red;">Are you sure you want to reject this train booking?</span><br/><strong>Booking ID: ${id}</strong>`,
+              html: `<span style="color: red;">Are you sure you want to reject this train booking?</span><br/><strong>Booking ID: ${reference_no}</strong>`,
               // icon: 'warning',
               showCancelButton: true,
               confirmButtonColor: '#d33',
@@ -1293,7 +1294,7 @@ const handleActionClick9 = (rowData: RowData) => {
                  })
                  Swal.fire({
                   title: 'Booking Accepted',
-                  html: `<span style="color: green;">The booking has been successfully accept</span><br/><span style="color:blue;">Booking ID: ${id}</span>`,
+                  html: `<span style="color: green;">The booking has been successfully accept</span><br/><span style="color:blue;">Booking ID: ${reference_no}</span>`,
                   
                   icon: 'success',
                   customClass: 'sweet-alerts',
@@ -1333,6 +1334,7 @@ const handleActionClick9 = (rowData: RowData) => {
   const handleAccept = async (rowData: RowData) => {
     try {
       if (access_token) {
+        const reference_no = rowData.reference_no;
         const id = rowData.id;
         const formData = new URLSearchParams();
         const send_sms='1';
@@ -1346,7 +1348,7 @@ const handleActionClick9 = (rowData: RowData) => {
         const confirmation = await Swal.fire({
           title: 'Approve Booking',
           // text: 'Are you sure you want to approve this taxi booking?',
-          html: `<span style="color: green;">Are you sure you want to approve this train booking?</span><br/><span style="color:blue;">Booking ID: ${id}</span>`,
+          html: `<span style="color: green;">Are you sure you want to approve this train booking?</span><br/><span style="color:blue;">Booking ID: ${reference_no}</span>`,
           showCancelButton: true,
           confirmButtonColor: '#008000',
           cancelButtonColor: '#3085d6',
@@ -1372,7 +1374,7 @@ const handleActionClick9 = (rowData: RowData) => {
           if (response.ok && data.success=='1') {
             Swal.fire({
               title: 'Booking Accepted',
-              html: `<span style="color: green;">The booking has been successfully accept</span><br/><span style="color:blue;">Booking ID: ${id}</span>`,
+              html: `<span style="color: green;">The booking has been successfully accept</span><br/><span style="color:blue;">Booking ID: ${reference_no}</span>`,
               
               icon: 'success',
               customClass: 'sweet-alerts',
