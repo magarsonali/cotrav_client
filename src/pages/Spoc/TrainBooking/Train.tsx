@@ -53,7 +53,7 @@ interface InputState {
     Data: string;
     Comment: string;
     reference_no2: string;
-
+    Comment1:string;
     spoc_name2: string;
     prn_no1: string;
     city1: string;
@@ -131,6 +131,7 @@ const OrderSorting: React.FC = () => {
         prn_no1: '',
         city1: '',
         date2: '',
+        Comment1:'',
     });
 
     const [minDate, setMinDate] = useState<string>('');
@@ -838,6 +839,12 @@ const OrderSorting: React.FC = () => {
     //     navigate(`/admin/bus-bookings/archived/view/${rowData.id}`, { state: { rowData } });
     // };
     const [cancelledIds, setCancelledIds] = useState<string[]>([]);
+    const [modal3, setModal3] = useState(false);
+    const [selectedRowData1, setSelectedRowData1] = useState<RowData | null>(null);
+    const handleCancelspoc = (rowData: RowData) => {
+        setSelectedRowData1(rowData); // Store the rowData in state
+        setModal3(true); // Open the modal
+    };
     // Function to handle cancellation request
     const handleCancel = async (rowData: RowData) => {
         try {
@@ -846,6 +853,7 @@ const OrderSorting: React.FC = () => {
                 const formData = new URLSearchParams();
                 formData.append('access_token', access_token);
                 formData.append('booking_id', id);
+                formData.append('reason_cancel',InputValues.Comment1)
                 // console.log(formData.toString());
                 // Show confirmation dialog
                 const confirmation = await Swal.fire({
@@ -873,6 +881,7 @@ const OrderSorting: React.FC = () => {
                     const data = await response.json();
                     // console.log(data);
                     if (response.ok) {
+                        setModal3(false);
                         // Display success message
                         Swal.fire({
                             title: 'Booking Cancelled',
@@ -1155,6 +1164,7 @@ const OrderSorting: React.FC = () => {
         setModal5(false);
         setModal1(false);
         setModal2(false);
+        setModal3(false);
         setInputValues({
             fromdate: '',
             todate: '',
@@ -1168,6 +1178,7 @@ const OrderSorting: React.FC = () => {
             prn_no1: '',
             city1: '',
             date2: '',
+            Comment1:'',
         });
     };
     return (
@@ -1363,6 +1374,75 @@ const OrderSorting: React.FC = () => {
                                                     Close
                                                 </button>
                                                 <button type="submit" className="btn btn-primary details-button test2 ltr:ml-4 rtl:mr-4" onClick={() => Reject(selectedRowData)}>
+                                                    Submit
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </Dialog.Panel>
+                                </Transition.Child>
+                            </div>
+                        </div>
+                    </Dialog>
+                </Transition>
+            </div>
+            <div className="mb-5">
+                <Transition appear show={modal3} as={Fragment}>
+                    <Dialog as="div" open={modal3} onClose={() => setModal3(true)}>
+                        <Transition.Child
+                            as={Fragment}
+                            enter="ease-out duration-300"
+                            enterFrom="opacity-0"
+                            enterTo="opacity-100"
+                            leave="ease-in duration-200"
+                            leaveFrom="opacity-100"
+                            leaveTo="opacity-0"
+                        >
+                            <div className="fixed inset-0" />
+                        </Transition.Child>
+
+                        <div className="fixed inset-0 z-[999] overflow-y-auto bg-[black]/60">
+                            <div className="testste flex min-h-screen items-start justify-center px-4" style={{ width: '30%', margin: 'auto' }}>
+                                <Transition.Child
+                                    as={Fragment}
+                                    enter="ease-out duration-300"
+                                    enterFrom="opacity-0 scale-95"
+                                    enterTo="opacity-100 scale-100"
+                                    leave="ease-in duration-200"
+                                    leaveFrom="opacity-100 scale-100"
+                                    leaveTo="opacity-0 scale-95"
+                                >
+                                    <Dialog.Panel as="div" className="panel my-8 w-full max-w-lg overflow-hidden rounded-lg border-0 p-0 text-black dark:text-white-dark">
+                                        <div className="flex items-center justify-between bg-[#fbfbfb] px-5 py-3 dark:bg-[#121c2c]">
+                                            <div className="text-sm font-bold">Reason</div>
+                                            <button type="button" className="text-white-dark hover:text-dark" style={{ color: 'red' }} onClick={() => handleClear()}>
+                                                <IconX />
+                                            </button>
+                                        </div>
+
+                                        <div className="p-5">
+                                            <div className="flex sm:flex-row flex-col">
+                                                <label htmlFor="horizontalAssessmentCode" className="mb-0 sm:w-1/2 sm:ltr:mr-2 rtl:ml-2">
+                                                    Cancellation Reason
+                                                </label>
+                                                <textarea
+                                                    id="horizontalAssessmentCode"
+                                                    // type="text"
+                                                    placeholder="Enter the cancellation reason"
+                                                    value={InputValues.Comment1}
+                                                    onChange={(e) => handleInputChange('Comment1', e.target.value)}
+                                                    className="textarea"
+                                                    required
+                                                />
+                                            </div>
+
+                                            <div className="mt-8 flex items-center justify-end">
+                                                <button type="button" className="btn btn-danger  danger test2" onClick={() => handleClear()}>
+                                                    Close
+                                                </button>
+                                                <button type="submit" className="btn btn-primary details-button test2 ltr:ml-4 rtl:mr-4" onClick={() => {if (selectedRowData1) {
+                                                        handleCancel(selectedRowData1);
+                                                    }
+                                                    }}>
                                                     Submit
                                                 </button>
                                             </div>
@@ -1817,7 +1897,7 @@ const OrderSorting: React.FC = () => {
                                                                     return isCancelled ? (
                                                                         <p style={{ color: 'red' }}>Cancel</p>
                                                                     ) : (
-                                                                        <button className="btn btn-danger datatable-icon danger" onClick={() => handleCancel(rowData)}>
+                                                                        <button className="btn btn-danger datatable-icon danger" onClick={() => handleCancelspoc(rowData)}>
                                                                             Cancel
                                                                         </button>
                                                                     );

@@ -50,7 +50,7 @@ interface InputState {
   Data: string;
   Comment: string;
   reference_no1: string;
-
+  Comment1:string;
   spoc_name1: string;
   prn_no: string;
   city: string;
@@ -130,6 +130,7 @@ const Bus : React.FC = () => {
         date1: '',
         city: '',
         prn_no: '',
+        Comment1:'',
     });
 
     const [minDate, setMinDate] = useState<string>('');
@@ -939,9 +940,15 @@ const Bus : React.FC = () => {
  //canncel Booking
  const [cancelledIds, setCancelledIds] = useState<string[]>([]);
  
-
+ const [modal3, setModal3] = useState(false);
+    const [selectedRowData1, setSelectedRowData1] = useState<RowData | null>(null);
+    const handleCancelspoc = (rowData: RowData) => {
+        setSelectedRowData1(rowData); // Store the rowData in state
+        setModal3(true); // Open the modal
+    };
 // Function to handle cancellation request
 const handleCancel = async (rowData: RowData) => {
+  const { reference_no: referenceNo} = rowData;
     try {
        
         if (access_token) {
@@ -949,6 +956,7 @@ const handleCancel = async (rowData: RowData) => {
             const formData = new URLSearchParams();
             formData.append('access_token', access_token);
             formData.append('booking_id', id);
+            formData.append('reason_cancel',InputValues.Comment1)
 // console.log(formData.toString());
             // Show confirmation dialog
             const confirmation = await Swal.fire({
@@ -978,6 +986,7 @@ const handleCancel = async (rowData: RowData) => {
                 // console.log(data);
                 if (data.success=='1') {
                     // Display success message
+                    setModal3(false);
                     Swal.fire({
                         title: 'Booking Cancelled',
                         text: 'The booking has been successfully cancelled.',
@@ -1079,11 +1088,20 @@ const handleComment = async (rowData: RowData) => {
                 // console.log(data);
                 
                     if (response.ok && data.success === '1') {
-                        window.location.reload();
-                        navigate('/Spoc/Bus');
+                        setModal3(false);
+                        Swal.fire({
+                          title: 'Booking Cancelled',
+                          text: 'The booking has been successfully cancelled.',
+                          icon: 'success',
+                          customClass: 'sweet-alerts',
+                      });
                     } else {
-                        const message2 = data.error;
-                        alert(message2);
+                      Swal.fire({
+                        title: 'Cancellation Denied',
+                        text: 'You are not allowed to cancel this booking.',
+                        icon: 'error',
+                        customClass: 'sweet-alerts',
+                    });
                         //  navigate('/Spoc/Hotel', { state: { message2 } });
                     }
                 }
@@ -1167,6 +1185,7 @@ const handleClear= ()=>{
   setModal5(false);
   setModal2(false);
   setModal1(false);
+  setModal3(false);
   setInputValues({
     fromdate: '',
     todate: '',
@@ -1180,11 +1199,99 @@ const handleClear= ()=>{
     date1: '',
     city: '',
     prn_no: '',
+    Comment1:''
   })
 }
 
     return (
         <div>
+          <div className="mb-5">
+        <Transition appear show={modal3} as={Fragment}>
+            <Dialog as="div" open={modal3} onClose={() => setModal3(false)}>
+                <Transition.Child
+                    as={Fragment}
+                    enter="ease-out duration-300"
+                    enterFrom="opacity-0"
+                    enterTo="opacity-100"
+                    leave="ease-in duration-200"
+                    leaveFrom="opacity-100"
+                    leaveTo="opacity-0"
+                >
+                    <div className="fixed inset-0" />
+                </Transition.Child>
+
+                <div className="fixed inset-0 z-[999] overflow-y-auto bg-[black]/60">
+                <div className="testste flex min-h-screen items-start justify-center px-4" style={{ width: "30%", margin: "auto" }}>
+                        <Transition.Child
+                            as={Fragment}
+                            enter="ease-out duration-300"
+                            enterFrom="opacity-0 scale-95"
+                            enterTo="opacity-100 scale-100"
+                            leave="ease-in duration-200"
+                            leaveFrom="opacity-100 scale-100"
+                            leaveTo="opacity-0 scale-95"
+                        >
+                            <Dialog.Panel
+                                as="div"
+                                className="panel my-8 w-full max-w-lg overflow-hidden rounded-lg border-0 p-0 text-black dark:text-white-dark"
+                            >
+                                <div className="flex items-center justify-between bg-[#fbfbfb] px-5 py-3 dark:bg-[#121c2c]">
+                                    <div className="text-sm font-bold">Reason</div>
+                                    <button
+                                        type="button"
+                                        className="text-white-dark hover:text-dark"
+                                        style={{ color: 'red' }}
+                                        onClick={() => handleClear()}
+                                    >
+                                        <IconX />
+                                    </button>
+                                </div>
+
+                                <div className="p-5">
+                                    <div className="flex sm:flex-row flex-col">
+                                        <label
+                                            htmlFor="horizontalAssessmentCode"
+                                            className="mb-0 sm:w-1/2 sm:ltr:mr-2 rtl:ml-2"
+                                        >
+                                            Cancellation Reason
+                                        </label>
+                                        <textarea
+                                            id="horizontalAssessmentCode"
+                                            // type="text"
+                                               placeholder="Enter the cancellation reason"
+                                            value={InputValues.Comment1}
+                                            onChange={(e) => handleInputChange('Comment1', e.target.value)}
+                                            className="textarea"
+                                            required
+                                        />
+                                    </div>
+
+                                    <div className="mt-8 flex items-center justify-end">
+                                        <button
+                                            type="button"
+                                            className="btn btn-danger danger test2"
+                                            onClick={() => handleClear()}
+                                        >
+                                            Close
+                                        </button>
+                                        <button
+                                            type="submit"
+                                            className="btn btn-primary details-button test2 ltr:ml-4 rtl:mr-4"
+                                            onClick={() => {if (selectedRowData1) {
+                                              handleCancel(selectedRowData1);
+                                            }}}
+                                        >
+                                            Submit
+                                        </button>
+                                    </div>
+                                </div>
+                            </Dialog.Panel>
+                        </Transition.Child>
+                    </div>
+                </div>
+            </Dialog>
+        </Transition>
+    </div>
            <div className="mb-5">
         <Transition appear show={modal5} as={Fragment}>
             <Dialog as="div" open={modal5} onClose={() => setModal5(false)}>
@@ -1791,7 +1898,7 @@ const handleClear= ()=>{
                                                                       </p>
                                                                       
                                                                   ) : (
-                                                                    <button className="btn btn-danger datatable-icon danger" onClick={() => handleCancel(rowData)}>
+                                                                    <button className="btn btn-danger datatable-icon danger" onClick={() => handleCancelspoc(rowData)}>
                                                                     Cancel
                                                                 </button>
                                                                   )

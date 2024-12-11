@@ -20,6 +20,7 @@ interface Passenger {
     // Add other properties if needed
 }
 interface PackageData {
+    spoc_cancel_reason: string;
     requested_to_time: string;
     requested_from_time: string;
     rate_name: string; // Add other properties as needed
@@ -1828,6 +1829,11 @@ const Detail: React.FC = () => {
                                                             <td className="mb-5 mr-5 table-cell">Booking Status</td>
                                                             <td className={`mb-5 mr-5 table-cell ${getStatusClass(Data.booking_status)}`}>{Data.booking_status}</td>
                                                         </tr>
+                                                        <tr>
+                                                            <td className="mb-5 mr-5 table-cell">Rejection Reason</td>
+                                                            <td className="mb-5 mr-5 table-cell">{Data.spoc_cancel_reason||'NA'}</td>
+                                                        </tr>
+                                                    
                                                         <tr>
                                                             <td className="mb-5 mr-5 table-cell">Coach Priority Requested </td>
                                                             <td className="mb-5 mr-5 table-cell">
