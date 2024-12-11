@@ -905,6 +905,11 @@ const ActiveUnassignedFlightDetail: React.FC = () => {
                                                     <td className={`mb-5 mr-5 table-cell ${getStatusClass(rowData.status)}`}>{rowData.status}</td>
                                                 </tr>
                                                 <tr>
+                                                    <td className="mb-5 mr-5 table-cell">Rejection Reason</td>
+                                                    <td className="mb-5 mr-5 table-cell">{rowData.spoc_cancel_reason||'NA'}</td>
+                                                </tr>
+                                                            
+                                                <tr>
                                                     <td className="mb-5 mr-5 table-cell">Usage Type</td>
                                                     <td className="mb-5 mr-5 table-cell">{rowData.usage_type}</td>
                                                 </tr>

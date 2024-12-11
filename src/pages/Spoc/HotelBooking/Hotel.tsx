@@ -50,7 +50,7 @@ interface InputState {
   Data: string;
   Comment:string;
   reference_no3: string;
-  
+  Comment1:string;
   spoc_name3: string;
   prn_no2: string;
   city2: string;
@@ -125,6 +125,7 @@ const Hotel : React.FC = () => {
       Data: '',
       Comment:'',
       reference_no3: '',
+      Comment1:'',
       // pickup_location2: string;
       // pickup_datetime2: string;
       spoc_name3: '',
@@ -496,6 +497,12 @@ const Hotel : React.FC = () => {
 
     //canncel Booking
     const [cancelledIds, setCancelledIds] = useState<string[]>([]);
+    const [modal3, setModal3] = useState(false);
+    const [selectedRowData1, setSelectedRowData1] = useState<RowData | null>(null);
+    const handleCancelspoc = (rowData: RowData) => {
+        setSelectedRowData1(rowData); // Store the rowData in state
+        setModal3(true); // Open the modal
+    };
     const handleCancel = async (rowData: RowData) => {
         try {
            
@@ -504,7 +511,7 @@ const Hotel : React.FC = () => {
                 const formData = new URLSearchParams();
                 formData.append('access_token', access_token);
                 formData.append('booking_id', id);
-    
+                formData.append('reason_cancel',InputValues.Comment1)
                 // Show confirmation dialog
                 const confirmation = await Swal.fire({
                     title: 'Confirm Cancellation',
@@ -531,6 +538,7 @@ const Hotel : React.FC = () => {
                     const data = await response.json();
                     if (response.ok) {
                         // Display success message
+                        setModal3(false);
                         Swal.fire({
                             title: 'Booking Cancelled',
                             text: 'The booking has been successfully cancelled.',
@@ -1181,8 +1189,9 @@ const Hotel : React.FC = () => {
   
   const handleClear= ()=>{
     setModal5(false);
-setModal1(false);
-setModal2(false);
+    setModal1(false);
+    setModal2(false);
+    setModal3(false);
     setInputValues({
       fromdate: '',
         todate: '',
@@ -1198,6 +1207,7 @@ setModal2(false);
         prn_no2: '',
         city2: '',
         date3: '',
+        Comment1:'',
     })
   }
  
@@ -1293,6 +1303,94 @@ const handleSearch = () => {
                                             type="submit"
                                             className="btn btn-primary details-button  test2 ltr:ml-4 rtl:mr-4"
                                             onClick={() => Reject(selectedRowData)}
+                                        >
+                                            Submit
+                                        </button>
+                                    </div>
+                                </div>
+                            </Dialog.Panel>
+                        </Transition.Child>
+                    </div>
+                </div>
+            </Dialog>
+        </Transition>
+    </div>
+    <div className="mb-5">
+        <Transition appear show={modal3} as={Fragment}>
+            <Dialog as="div" open={modal3} onClose={() => setModal3(true)}>
+                <Transition.Child
+                    as={Fragment}
+                    enter="ease-out duration-300"
+                    enterFrom="opacity-0"
+                    enterTo="opacity-100"
+                    leave="ease-in duration-200"
+                    leaveFrom="opacity-100"
+                    leaveTo="opacity-0"
+                >
+                    <div className="fixed inset-0" />
+                </Transition.Child>
+
+                <div className="fixed inset-0 z-[999] overflow-y-auto bg-[black]/60">
+                <div className="testste flex min-h-screen items-start justify-center px-4" style={{ width: "30%", margin: "auto" }}>
+                        <Transition.Child
+                            as={Fragment}
+                            enter="ease-out duration-300"
+                            enterFrom="opacity-0 scale-95"
+                            enterTo="opacity-100 scale-100"
+                            leave="ease-in duration-200"
+                            leaveFrom="opacity-100 scale-100"
+                            leaveTo="opacity-0 scale-95"
+                        >
+                            <Dialog.Panel
+                                as="div"
+                                className="panel my-8 w-full max-w-lg overflow-hidden rounded-lg border-0 p-0 text-black dark:text-white-dark"
+                            >
+                                <div className="flex items-center justify-between bg-[#fbfbfb] px-5 py-3 dark:bg-[#121c2c]">
+                                    <div className="text-sm font-bold">Reason</div>
+                                    <button
+                                        type="button"
+                                        className="text-white-dark hover:text-dark"
+                                        style={{ color: 'red' }}
+                                        onClick={() => handleClear()}
+                                    >
+                                        <IconX />
+                                    </button>
+                                </div>
+
+                                <div className="p-5">
+                                    <div className="flex sm:flex-row flex-col">
+                                        <label
+                                            htmlFor="horizontalAssessmentCode"
+                                            className="mb-0 sm:w-1/2 sm:ltr:mr-2 rtl:ml-2"
+                                        >
+                                            Cancellation Reason
+                                        </label>
+                                        <textarea
+                                            id="horizontalAssessmentCode"
+                                            // type="text"
+                                              placeholder="Enter the cancellation reason"
+                                            value={InputValues.Comment1}
+                                            onChange={(e) => handleInputChange('Comment1', e.target.value)}
+                                            className="textarea"
+                                            required
+                                        />
+                                    </div>
+
+                                    <div className="mt-8 flex items-center justify-end">
+                                        <button
+                                            type="button"
+                                            className="btn btn-danger danger test2"
+                                            onClick={() => handleClear()}
+                                        >
+                                            Close
+                                        </button>
+                                        <button
+                                            type="submit"
+                                            className="btn btn-primary details-button  test2 ltr:ml-4 rtl:mr-4"
+                                           
+                                            onClick={() => {if (selectedRowData1) {
+                                              handleCancel(selectedRowData1);
+                                            }}}
                                         >
                                             Submit
                                         </button>
@@ -1863,7 +1961,7 @@ const handleSearch = () => {
                                                                             </p>
                                                                             
                                                                         ) : (
-                                                                            <button className="btn btn-danger datatable-icon danger"  onClick={() => handleCancel(rowData)}>
+                                                                            <button className="btn btn-danger datatable-icon danger"  onClick={() => handleCancelspoc(rowData)}>
                                                                                 Cancel
                                                                             </button>
                                                                         )
