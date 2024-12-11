@@ -62,6 +62,7 @@ interface PackageData {
     rating: string;
     issue_type: string;
     feedback_comment: string;
+    spoc_cancel_reason:string;
 }
 interface Company {
     invoice_status_str: string;
@@ -1747,7 +1748,7 @@ const ActveUnassignBustDetail: React.FC = () => {
                                                                 </tr>
                                                             
                                                             {/* <tr>
-                                             <td className="mb-5 mr-5 table-cell">Booking Email</td>
+                                             <td className="mb-5 mr-5 table-cell">Booking Email</td
                                              <td className="mb-5 mr-5 table-cell" style={{color:'red'}}>Email Not Attached</td>
                                          </tr> */}
                                                             <tr>
