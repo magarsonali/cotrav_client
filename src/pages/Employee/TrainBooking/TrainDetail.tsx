@@ -63,7 +63,7 @@ const ActiveUnassignedTrainDetail: React.FC = () => {
     const access_token = localStorage.getItem('employee_access_token');
     const has_assessment_codes = localStorage.getItem('employee_has_assessment_codes') == '1';
     const has_auth_level = localStorage.getItem('employee_has_auth_level') == '1';
-    const employee_id = localStorage.getItem('emp_id');
+    const employee_id = localStorage.getItem('employee_emp_id');
     const [isuueType, setIssueType] = useState<string>('--Select One--');
     const [rating, setRating] = useState(0); // Track selected rating
     const [Comment, setComment] = useState('');
@@ -111,7 +111,7 @@ const ActiveUnassignedTrainDetail: React.FC = () => {
 
             
             const booking_id = rowData.id;
-            const user_type = 'spoc';
+            const user_type = 'employee';
 
             const formData = new URLSearchParams();
             formData.append('access_token', access_token);
@@ -354,14 +354,14 @@ const ActiveUnassignedTrainDetail: React.FC = () => {
             case 'Invoice Created':
                 return 'text-green-500'; // green color class
             case 'Active':
-            case 'Accepted By TaxiVaxi':
+            case 'Accepted By Cotrav':
                 return 'text-blue-500'; // blue color class
             case 'Pending Approval':
             case 'Approved':
             case 'Pending for Approval':
                 return 'text-orange-500'; // orange color class
             case 'Rejected By Approver':
-            case 'Rejected By TaxiVaxi':
+            case 'Rejected By Cotrav':
             case 'Cancelled':
             case 'Cancelled By SPOC':
             case 'Rejected | Approver':
@@ -738,7 +738,7 @@ const ActiveUnassignedTrainDetail: React.FC = () => {
                                     </div>
                                 </div>
                             )}
-                            {Data.booking_status == 'Accepted By TaxiVaxi' && (
+                            {Data.booking_status == 'Accepted By Cotrav' && (
                                 <div className="grid md:grid-cols-3 lg:grid-cols-3">
                                     <div className=" py-4 px-6  md:py-6 md:px-5 lg:py-8 lg:px-5  ">
                                         <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
@@ -1655,7 +1655,7 @@ const ActiveUnassignedTrainDetail: React.FC = () => {
                                     </div>
                                 </div>
                             )}
-                            {Data.booking_status == 'Rejected By TaxiVaxi' && (
+                            {Data.booking_status == 'Rejected By Cotrav' && (
                                 <div className="grid md:grid-cols-3 lg:grid-cols-3">
                                     <div className=" py-4 px-6  md:py-6 md:px-5 lg:py-8 lg:px-5  ">
                                         <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">

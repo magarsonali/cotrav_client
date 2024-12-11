@@ -127,6 +127,8 @@ const Header: React.FC = () => {
             localStorage.setItem('userRole', newRole.toLowerCase());
             // console.log(currentRole);
             localStorage.setItem(`${newRole.toLowerCase()}_access_token`, roleData.data.access_token);
+            localStorage.setItem(`${newRole.toLowerCase()}_emp_id`, roleData.data.emp_id);
+            localStorage.setItem(`${newRole.toLowerCase()}_id`, roleData.data.id);
             localStorage.setItem(`${newRole.toLowerCase()}_is_local`, roleData.data.is_local);
             localStorage.setItem(`${newRole.toLowerCase()}_has_assessment_codes`, roleData.data.has_assessment_codes);
             localStorage.setItem(`${newRole.toLowerCase()}_has_auth_level`, roleData.data.has_auth_level);
@@ -140,6 +142,7 @@ const Header: React.FC = () => {
             localStorage.setItem(`${newRole.toLowerCase()}_admin_id`, roleData.data.admin_id);
             localStorage.setItem(`${newRole.toLowerCase()}_subgroup_id`, roleData.data.subgroup_id);
             localStorage.setItem(`${newRole.toLowerCase()}_group_id`, roleData.data.group_id);
+         
             setSelectedRole(newRole);
             const path = `/${newRole.charAt(0).toUpperCase() + newRole.slice(1)}/Dashboard`;
             // console.log('Navigating to:', path);

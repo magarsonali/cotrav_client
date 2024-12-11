@@ -101,6 +101,7 @@ const Detail: React.FC = () => {
     const spoc_admin_id = localStorage.getItem('spoc_admin_id');
     const spoc_id = localStorage.getItem('spoc_id');
     const [isuueType, setIssueType] = useState<string>('--Select One--');
+    console.log(spoc_id);
 
     const [Comment, setComment] = useState('');
 
@@ -603,14 +604,14 @@ const Detail: React.FC = () => {
             case 'Invoice Created':
                 return 'text-green-500'; // green color class
             case 'Active':
-            case 'Accepted By TaxiVaxi':
+            case 'Accepted By Cotrav':
                 return 'text-blue-500'; // blue color class
             case 'Pending Approval':
             case 'Approved':
             case 'Pending for Approval':
                 return 'text-orange-500'; // orange color class
             case 'Rejected By Approver':
-            case 'Rejected By TaxiVaxi':
+            case 'Rejected By Cotrav':
             case 'Cancelled':
             case 'Cancelled By SPOC':
                 return 'text-red-500'; // red color class
@@ -1689,36 +1690,36 @@ const Detail: React.FC = () => {
                         )}
 
                         {/* Conditionally Show Issue Type */}
-                        {rating < 5 && (
-                            <>
-                                {!Data.issue_type || Data.issue_type === 'null' ? (
-                                    <tr>
-                                        <td className="mb-5 mr-5 table-cell">Issue Type</td>
-                                        <td className="mb-5 mr-5 table-cell">
-                                            <select
-                                                id="ctnSelect1"
-                                                className="form-select text-white-dark"
-                                                onChange={(e) => issues(e.target.value)}
-                                                required
-                                            >
-                                                <option>--Select One--</option>
-                                                <option value="Reporting Time">Reporting Time</option>
-                                                <option value="Cab Quality">Cab Quality</option>
-                                                <option value="Driver Quality">Driver Quality</option>
-                                                <option value="Travel Experience">Travel Experience</option>
-                                                <option value="Duty Slip Properly Filled">Duty Slip Properly Filled</option>
-                                                <option value="Others">Others</option>
-                                            </select>
-                                        </td>
-                                    </tr>
-                                ) : (
-                                    <tr>
-                                        <td className="mb-5 mr-5 table-cell">Issue Type</td>
-                                        <td className="mb-5 mr-5 table-cell">{Data.issue_type}</td>
-                                    </tr>
-                                )}
-                            </>
-                        )}
+                        {rating < 5 && Data.issue_type !== '--Select One--' && (
+    <>
+        {!Data.issue_type || Data.issue_type === 'null' || Data.issue_type === '' ? (
+            <tr>
+                <td className="mb-5 mr-5 table-cell">Issue Type</td>
+                <td className="mb-5 mr-5 table-cell">
+                    <select
+                        id="ctnSelect1"
+                        className="form-select text-white-dark"
+                        onChange={(e) => issues(e.target.value)}
+                        required
+                    >
+                        <option value="">--Select One--</option>
+                        <option value="Reporting Time">Reporting Time</option>
+                        <option value="Cab Quality">Cab Quality</option>
+                        <option value="Driver Quality">Driver Quality</option>
+                        <option value="Travel Experience">Travel Experience</option>
+                        <option value="Duty Slip Properly Filled">Duty Slip Properly Filled</option>
+                        <option value="Others">Others</option>
+                    </select>
+                </td>
+            </tr>
+        ) : (
+            <tr>
+                <td className="mb-5 mr-5 table-cell">Issue Type</td>
+                <td className="mb-5 mr-5 table-cell">{Data.issue_type}</td>
+            </tr>
+        )}
+    </>
+)}
 
                         {/* Comment Section */}
                         {!Data.feedback_comment || Data.feedback_comment === 'null' ? (
@@ -2709,36 +2710,36 @@ const Detail: React.FC = () => {
                         )}
 
                         {/* Conditionally Show Issue Type */}
-                        {rating < 5 && (
-                            <>
-                                {!Data.issue_type || Data.issue_type === 'null' ? (
-                                    <tr>
-                                        <td className="mb-5 mr-5 table-cell">Issue Type</td>
-                                        <td className="mb-5 mr-5 table-cell">
-                                            <select
-                                                id="ctnSelect1"
-                                                className="form-select text-white-dark"
-                                                onChange={(e) => issues(e.target.value)}
-                                                required
-                                            >
-                                                <option>--Select One--</option>
-                                                <option value="Reporting Time">Reporting Time</option>
-                                                <option value="Cab Quality">Cab Quality</option>
-                                                <option value="Driver Quality">Driver Quality</option>
-                                                <option value="Travel Experience">Travel Experience</option>
-                                                <option value="Duty Slip Properly Filled">Duty Slip Properly Filled</option>
-                                                <option value="Others">Others</option>
-                                            </select>
-                                        </td>
-                                    </tr>
-                                ) : (
-                                    <tr>
-                                        <td className="mb-5 mr-5 table-cell">Issue Type</td>
-                                        <td className="mb-5 mr-5 table-cell">{Data.issue_type}</td>
-                                    </tr>
-                                )}
-                            </>
-                        )}
+                        {rating < 5 && Data.issue_type !== '--Select One--' && (
+    <>
+        {!Data.issue_type || Data.issue_type === 'null' || Data.issue_type === '' ? (
+            <tr>
+                <td className="mb-5 mr-5 table-cell">Issue Type</td>
+                <td className="mb-5 mr-5 table-cell">
+                    <select
+                        id="ctnSelect1"
+                        className="form-select text-white-dark"
+                        onChange={(e) => issues(e.target.value)}
+                        required
+                    >
+                        <option value="">--Select One--</option>
+                        <option value="Reporting Time">Reporting Time</option>
+                        <option value="Cab Quality">Cab Quality</option>
+                        <option value="Driver Quality">Driver Quality</option>
+                        <option value="Travel Experience">Travel Experience</option>
+                        <option value="Duty Slip Properly Filled">Duty Slip Properly Filled</option>
+                        <option value="Others">Others</option>
+                    </select>
+                </td>
+            </tr>
+        ) : (
+            <tr>
+                <td className="mb-5 mr-5 table-cell">Issue Type</td>
+                <td className="mb-5 mr-5 table-cell">{Data.issue_type}</td>
+            </tr>
+        )}
+    </>
+)}
 
                         {/* Comment Section */}
                         {!Data.feedback_comment || Data.feedback_comment === 'null' ? (
@@ -3056,36 +3057,36 @@ const Detail: React.FC = () => {
                         )}
 
                         {/* Conditionally Show Issue Type */}
-                        {rating < 5 && (
-                            <>
-                                {!Data.issue_type || Data.issue_type === 'null' ? (
-                                    <tr>
-                                        <td className="mb-5 mr-5 table-cell">Issue Type</td>
-                                        <td className="mb-5 mr-5 table-cell">
-                                            <select
-                                                id="ctnSelect1"
-                                                className="form-select text-white-dark"
-                                                onChange={(e) => issues(e.target.value)}
-                                                required
-                                            >
-                                                <option>--Select One--</option>
-                                                <option value="Reporting Time">Reporting Time</option>
-                                                <option value="Cab Quality">Cab Quality</option>
-                                                <option value="Driver Quality">Driver Quality</option>
-                                                <option value="Travel Experience">Travel Experience</option>
-                                                <option value="Duty Slip Properly Filled">Duty Slip Properly Filled</option>
-                                                <option value="Others">Others</option>
-                                            </select>
-                                        </td>
-                                    </tr>
-                                ) : (
-                                    <tr>
-                                        <td className="mb-5 mr-5 table-cell">Issue Type</td>
-                                        <td className="mb-5 mr-5 table-cell">{Data.issue_type}</td>
-                                    </tr>
-                                )}
-                            </>
-                        )}
+                        {rating < 5 && Data.issue_type !== '--Select One--' && (
+    <>
+        {!Data.issue_type || Data.issue_type === 'null' || Data.issue_type === '' ? (
+            <tr>
+                <td className="mb-5 mr-5 table-cell">Issue Type</td>
+                <td className="mb-5 mr-5 table-cell">
+                    <select
+                        id="ctnSelect1"
+                        className="form-select text-white-dark"
+                        onChange={(e) => issues(e.target.value)}
+                        required
+                    >
+                        <option value="">--Select One--</option>
+                        <option value="Reporting Time">Reporting Time</option>
+                        <option value="Cab Quality">Cab Quality</option>
+                        <option value="Driver Quality">Driver Quality</option>
+                        <option value="Travel Experience">Travel Experience</option>
+                        <option value="Duty Slip Properly Filled">Duty Slip Properly Filled</option>
+                        <option value="Others">Others</option>
+                    </select>
+                </td>
+            </tr>
+        ) : (
+            <tr>
+                <td className="mb-5 mr-5 table-cell">Issue Type</td>
+                <td className="mb-5 mr-5 table-cell">{Data.issue_type}</td>
+            </tr>
+        )}
+    </>
+)}
 
                         {/* Comment Section */}
                         {!Data.feedback_comment || Data.feedback_comment === 'null' ? (

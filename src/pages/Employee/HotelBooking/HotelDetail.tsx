@@ -67,11 +67,11 @@ const ActiveUnassignedHotelDetail: React.FC = () => {
     const [InvoiceData, setInvoiceData] = useState<Invoice[]>([]);
     const has_assessment_codes = localStorage.getItem('employee_has_assessment_codes') == '1';
     const has_auth_level = localStorage.getItem('employee_has_auth_level') == '1';
-    const employee_id = localStorage.getItem('emp_id');
+    const emp_id = localStorage.getItem('employee_emp_id');
     const [isuueType, setIssueType] = useState<string>('--Select One--');
     const [rating, setRating] = useState(0); // Track selected rating
     const [Comment, setComment] = useState('');
-   
+//    console.log(emp_id);
     const issues = (e: any) => {
         setIssueType(e);
         // console.log(e);
@@ -85,7 +85,7 @@ const ActiveUnassignedHotelDetail: React.FC = () => {
     };
     const handlesubmit = async () => {
         try {
-            if (!access_token || !employee_id) {
+            if (!access_token || !emp_id) {
                 Swal.fire({
                     icon: 'warning',
                     title: 'Missing Details',
@@ -115,13 +115,13 @@ const ActiveUnassignedHotelDetail: React.FC = () => {
 
             
             const booking_id = rowData.id;
-            const user_type = 'spoc';
+            const user_type = 'employee';
 
             const formData = new URLSearchParams();
             formData.append('access_token', access_token);
             formData.append('booking_id', booking_id);
             formData.append('user_type', user_type);
-            formData.append('user_id', employee_id);
+            formData.append('user_id', emp_id);
             formData.append('rating', rating.toString());
             formData.append('comment', Comment.toString());
             formData.append('issue_type', isuueType.toString());
@@ -213,7 +213,7 @@ const ActiveUnassignedHotelDetail: React.FC = () => {
 
                     const responseData = await response.json();
                     const data = responseData.response.BookingDetail;
-                    console.log(data);
+                    // console.log(data);
                     const bookings = responseData.response.BookingDetail.People;
                     const Invoice = responseData.response.BookingDetail.InvoiceDetail;
                     // console.log(Invoice);
@@ -295,7 +295,7 @@ const ActiveUnassignedHotelDetail: React.FC = () => {
             case 'Assigned and Invoice Created':
                 return 'text-green-500'; // green color class
             case 'Active':
-            case 'Accepted By TaxiVaxi':
+            case 'Accepted By Cotrav':
                 return 'text-blue-500'; // blue color class
             case 'Pending Approval':
             case 'Pending for Bucket Approval':
@@ -303,7 +303,7 @@ const ActiveUnassignedHotelDetail: React.FC = () => {
                 case 'Booking Requested':
                 return 'text-orange-500'; // orange color class
             case 'Rejected By Approver':
-            case 'Rejected By TaxiVaxi':
+            case 'Rejected By Cotrav':
             case 'Booking Cancelled':
             case 'Cancelled By SPOC':
             case 'Rejected | Approver':
@@ -1033,7 +1033,7 @@ const ActiveUnassignedHotelDetail: React.FC = () => {
                             </div>
                         </div>
                     )}
-                    {rowData.status == 'Accepted By TaxiVaxi' && (
+                    {rowData.status == 'Accepted By Cotrav' && (
                         <div className="grid md:grid-cols-3 lg:grid-cols-3">
                             <div className=" py-4 px-6  md:py-6 md:px-5 lg:py-8 lg:px-5  ">
                                 <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
@@ -2230,7 +2230,7 @@ const ActiveUnassignedHotelDetail: React.FC = () => {
                             </div>
                         </div>
                     )}
-                    {rowData.status == 'Rejected By TaxiVaxi' && (
+                    {rowData.status == 'Rejected By Cotrav' && (
                         <div className="grid md:grid-cols-3 lg:grid-cols-3">
                             <div className=" py-4 px-6  md:py-6 md:px-5 lg:py-8 lg:px-5  ">
                                 <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">

@@ -282,14 +282,14 @@ const Detail: React.FC = () => {
             case 'Invoice Created':
                 return 'text-green-500'; // green color class
             case 'Active':
-            case 'Accepted By TaxiVaxi':
+            case 'Accepted By Cotrav':
                 return 'text-blue-500'; // blue color class
             case 'Pending Approval':
             case 'Approved':
             case 'Pending for Approval':
                 return 'text-orange-500'; // orange color class
             case 'Rejected By Approver':
-            case 'Rejected By TaxiVaxi':
+            case 'Rejected By Cotrav':
             case 'Cancelled':
 
             case 'Cancelled By SPOC':
@@ -855,7 +855,7 @@ const Detail: React.FC = () => {
                                                                 <td className="mb-5 mr-5 table-cell">Booking Status</td>
                                                                 <td className={`mb-5 mr-5 table-cell ${getStatusClass(Data.booking_status)}`}>{Data.booking_status}</td>
                                                             </tr>
-                                                            {Data.booking_status=='Rejected By Approver' || Data.booking_status=='Rejected By TaxiVaxi'&& (
+                                                            {Data.booking_status=='Rejected By Approver' || Data.booking_status=='Rejected By Cotrav'&& (
                                                                     <tr>
                                                                         <td className="mb-5 mr-5 table-cell">Rejection Reason</td>
                                                                         <td className="mb-5 mr-5 table-cell">{rowData.cancel_reason}</td>
@@ -1614,7 +1614,7 @@ const Detail: React.FC = () => {
                                                                 <td className="mb-5 mr-5 table-cell">Booking Status</td>
                                                                 <td className={`mb-5 mr-5 table-cell ${getStatusClass(Data.booking_status)}`}>{Data.booking_status}</td>
                                                         </tr>
-                                                        {Data.booking_status=='Rejected By TaxiVaxi' &&(
+                                                        {Data.booking_status=='Rejected By Cotrav' &&(
                                                         <tr>
                                                             <td className="mb-5 mr-5 table-cell">Rejection Reason</td>
                                                             <td className="mb-5 mr-5 table-cell">{rowData.cancel_reason}</td>

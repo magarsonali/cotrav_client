@@ -502,13 +502,13 @@ const ActiveUnassignTrainDetail: React.FC = () => {
             case 'Assigned':
                 return 'text-green-500'; // green color class
             case 'Active':
-            case 'Accepted By TaxiVaxi':
+            case 'Accepted By Cotrav':
                 return 'text-blue-500'; // blue color class
             case 'Pending Approval':
             case 'Approved':
                 return 'text-orange-500'; // orange color class
             case 'Rejected By Approver':
-            case 'Rejected By TaxiVaxi':
+            case 'Rejected By Cotrav':
             case 'Cancelled':
 
             case 'Cancelled By SPOC':
@@ -655,6 +655,10 @@ const ActiveUnassignTrainDetail: React.FC = () => {
                                                                     <td className="mb-5 mr-5 table-cell">{formatDate(Data.auth_accept_time)}</td>
                                                                 </tr>
                                                                 <tr>
+                                                                    <td className="mb-5 mr-5 table-cell">Booking Status</td>
+                                                                    <td className={`mb-5 mr-5 table-cell ${getStatusClass(Data.booking_status)}`}>{Data.booking_status}</td>
+                                                                </tr>
+                                                                <tr>
                                                                     <td className="mb-5 mr-5 table-cell">Booking Email</td>
                                                                     <td className="mb-5 mr-5 table-cell" style={{ color: 'red' }}>
                                                                         Email Not Attached
@@ -695,10 +699,7 @@ const ActiveUnassignTrainDetail: React.FC = () => {
                                                                         </td>
                                                                     </tr>
                                                                 )}
-                                                                <tr>
-                                                                    <td className="mb-5 mr-5 table-cell">Booking Status</td>
-                                                                    <td className={`mb-5 mr-5 table-cell ${getStatusClass(Data.booking_status)}`}>{Data.booking_status}</td>
-                                                                </tr>
+                                                               
                                                                 {has_assessment_codes && (
                                                                     <tr>
                                                                         <td className="mb-5 mr-5 table-cell">Assessment Code:</td>
@@ -1102,7 +1103,7 @@ const ActiveUnassignTrainDetail: React.FC = () => {
                                     </div>
                                 </div>
                             )}
-                            {Data.booking_status == 'Accepted By TaxiVaxi' && (
+                            {Data.booking_status == 'Accepted By Cotrav' && (
                                 <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-3">
                                     <div className="py-4 px-6  md:py-6 md:px-8 lg:py-8 lg:px-10 ">
                                         <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
@@ -1781,7 +1782,7 @@ const ActiveUnassignTrainDetail: React.FC = () => {
                                     </div>
                                 </div>
                             )}
-                            {Data.booking_status == 'Rejected By TaxiVaxi' && (
+                            {Data.booking_status == 'Rejected By Cotrav' && (
                                 <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-3">
                                     <div className="py-4 px-6  md:py-6 md:px-8 lg:py-8 lg:px-10 ">
                                         <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">

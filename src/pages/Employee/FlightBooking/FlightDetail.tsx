@@ -80,7 +80,7 @@ const ActiveUnassignedFlightDetail: React.FC = () => {
     const [returnFlight, setReturnFlight] = useState<any[]>([]); // Define state for return flight
     const [Flight, setFlight] = useState<any[]>([]); // Define state for return flight
     const [Ticket, setTicket] = useState<any[]>([]);
-    const employee_id = localStorage.getItem('emp_id');
+    const employee_id = localStorage.getItem('employee_emp_id');
     const [isuueType, setIssueType] = useState<string>('--Select One--');
     const [rating, setRating] = useState(0); // Track selected rating
     const [Comment, setComment] = useState('');
@@ -128,7 +128,7 @@ const ActiveUnassignedFlightDetail: React.FC = () => {
 
             
             const booking_id = rowData.id;
-            const user_type = 'spoc';
+            const user_type = 'employee';
 
             const formData = new URLSearchParams();
             formData.append('access_token', access_token);
@@ -314,14 +314,14 @@ const ActiveUnassignedFlightDetail: React.FC = () => {
             case 'Invoice Created':
                 return 'text-green-500'; // green color class
             case 'Active':
-            case 'Accepted By TaxiVaxi':
+            case 'Accepted By Cotrav':
                 return 'text-blue-500'; // blue color class
             case 'Pending Approval':
             case 'Approved':
             case 'Pending for Approval':
                 return 'text-orange-500'; // orange color class
             case 'Rejected By Approver':
-            case 'Rejected By TaxiVaxi':
+            case 'Rejected By Cotrav':
             case 'Cancelled':
             case 'Cancelled By SPOC':
             case 'Rejected | Approver':
@@ -1512,7 +1512,7 @@ const ActiveUnassignedFlightDetail: React.FC = () => {
                             </div>
                         </div>
                     )}
-                    {rowData.status == 'Rejected By TaxiVaxi' && (
+                    {rowData.status == 'Rejected By Cotrav' && (
                         <div className="grid md:grid-cols-3 lg:grid-cols-3">
                             <div className=" py-4 px-6  md:py-6 md:px-5 lg:py-8 lg:px-5  ">
                                 <div className=" w-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
@@ -1697,7 +1697,7 @@ const ActiveUnassignedFlightDetail: React.FC = () => {
                             </div>
                         </div>
                     )}
-                    {rowData.status == 'Accepted By TaxiVaxi' && (
+                    {rowData.status == 'Accepted By Cotrav' && (
                         <div className="grid md:grid-cols-3 lg:grid-cols-3">
                             <div className=" py-4 px-6  md:py-6 md:px-5 lg:py-8 lg:px-5  ">
                                 <div className=" w-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">

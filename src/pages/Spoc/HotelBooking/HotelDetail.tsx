@@ -95,6 +95,7 @@ const ActveUnassignHotelDetail: React.FC = () => {
         Comment: '',
     });
     const spoc_id = localStorage.getItem('spoc_id');
+    // console.log(spoc_id);
     const [isuueType, setIssueType] = useState<string>('--Select One--');
     const [rating, setRating] = useState(0); // Track selected rating
     const [Comment, setComment] = useState('');
@@ -152,7 +153,7 @@ const ActveUnassignHotelDetail: React.FC = () => {
             formData.append('rating', rating.toString());
             formData.append('comment', Comment.toString());
             formData.append('issue_type', isuueType.toString());
-            console.log(formData.toString());
+            // console.log(formData.toString());
 
             const confirmation = await Swal.fire({
                 title: 'Submit Feedback?',
@@ -337,7 +338,7 @@ const ActveUnassignHotelDetail: React.FC = () => {
                     const responseData = await response.json();
                     // console.log(responseData);
                     const data = responseData.response.BookingDetail;
-                    console.log(data);
+                    // console.log(data);
                     const ref = data.reference_no;
                     // console.log(ref);
                     setReference(ref);
@@ -559,7 +560,7 @@ const ActveUnassignHotelDetail: React.FC = () => {
             case 'Assigned and Invoice Created':
                 return 'text-green-500'; // green color class
             case 'Active':
-            case 'Accepted By TaxiVaxi':
+            case 'Accepted By Cotrav':
                 return 'text-blue-500'; // blue color class
             case 'Pending Approval':
             case 'Approved':
@@ -567,7 +568,7 @@ const ActveUnassignHotelDetail: React.FC = () => {
             case 'Booking Requested':
                 return 'text-orange-500'; // orange color class
             case 'Rejected By Approver':
-            case 'Rejected By TaxiVaxi':
+            case 'Rejected By Cotrav':
             case 'Cancelled':
             case 'Cancelled By SPOC':
                 return 'text-red-500'; // red color class
@@ -1212,7 +1213,7 @@ const ActveUnassignHotelDetail: React.FC = () => {
                             </div>
                         </div>
                     )}
-                    {rowData.status == 'Accepted By TaxiVaxi' && (
+                    {rowData.status == 'Accepted By Cotrav' && (
                         <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-3">
                             <div className="py-4 px-6  md:py-6 md:px-5 lg:py-8 lg:px-5 ">
                                 <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
@@ -2337,7 +2338,7 @@ const ActveUnassignHotelDetail: React.FC = () => {
                             </div>
                         </div>
                     )}
-                    {rowData.status == 'Rejected By TaxiVaxi' && (
+                    {rowData.status == 'Rejected By Cotrav' && (
                         <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-3">
                             <div className="py-4 px-6  md:py-6 md:px-5 lg:py-8 lg:px-5 ">
                                 <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">

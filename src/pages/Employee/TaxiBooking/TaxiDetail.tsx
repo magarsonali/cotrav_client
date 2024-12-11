@@ -69,7 +69,7 @@ const ActiveUnassignedTaxiDetail: React.FC = () => {
     const has_assessment_codes = localStorage.getItem('employee_has_assessment_codes') == '1';
     const has_auth_level = localStorage.getItem('employee_has_auth_level') == '1';
     const Employee_admin_id = localStorage.getItem('employee_admin_id') == '1';
-    const employee_id = localStorage.getItem('emp_id');
+    const employee_id = localStorage.getItem('employee_emp_id');
     const [isuueType, setIssueType] = useState<string>('--Select One--');
     const [rating, setRating] = useState(0); // Track selected rating
     const [Comment, setComment] = useState('');
@@ -114,8 +114,8 @@ const ActiveUnassignedTaxiDetail: React.FC = () => {
                 return;
             }
 
-            const booking_id = rowData.id;
-            const user_type = 'spoc';
+            const booking_id = rowData.booking_id;
+            const user_type = 'employee';
 
             const formData = new URLSearchParams();
             formData.append('access_token', access_token);
@@ -215,7 +215,7 @@ const ActiveUnassignedTaxiDetail: React.FC = () => {
                     const responseData = await response.json();
 
                     const data = responseData.response.BookingDetail;
-                    // console.log(data);
+                    console.log(data);
                     const Packages = data.tour_type_name;
                     setPackage(Packages);
                     const bookings = responseData.response.BookingDetail.People;
@@ -296,14 +296,14 @@ const ActiveUnassignedTaxiDetail: React.FC = () => {
             case 'Invoice Created':
                 return 'text-green-500'; // green color class
             case 'Active':
-            case 'Accepted By TaxiVaxi':
+            case 'Accepted By Cotrav':
                 return 'text-blue-500'; // blue color class
             case 'Pending Approval':
             case 'Approved':
             case 'Pending for Approval':
                 return 'text-orange-500'; // orange color class
             case 'Rejected By Approver':
-            case 'Rejected By TaxiVaxi':
+            case 'Rejected By Cotrav':
             case 'Cancelled':
             case 'Cancelled By SPOC':
             case 'Rejected | Approver':
@@ -590,7 +590,7 @@ const ActiveUnassignedTaxiDetail: React.FC = () => {
                                                                     <td className={`mb-5 mr-5 table-cell ${getStatusClass(Data.booking_status)}`}>{Data.booking_status}</td>
                                                                 </tr>
                                                                 {Data.booking_status == 'Rejected By Approver' ||
-                                                                    (Data.booking_status == 'Rejected By TaxiVaxi' && (
+                                                                    (Data.booking_status == 'Rejected By Cotrav' && (
                                                                         <tr>
                                                                             <td className="mb-5 mr-5 table-cell">Rejection Reason</td>
                                                                             <td className="mb-5 mr-5 table-cell">{rowData.cancel_reason}</td>
@@ -1376,7 +1376,7 @@ const ActiveUnassignedTaxiDetail: React.FC = () => {
                                                         <table className="w-full table-auto table-striped">
                                                             <tbody>
                                                                 {/* Rating Section */}
-                                                                {!Data.rating || Data.rating === 'null' ? (
+                                                                {!Data.rating || Data.rating === 'null' || '' ? (
                                                                     <tr>
                                                                         <td className="mb-5 mr-5 table-cell">Rating</td>
                                                                         <td className="mb-5 mr-5 table-cell">
@@ -1415,31 +1415,37 @@ const ActiveUnassignedTaxiDetail: React.FC = () => {
                                                                 )}
 
                                                                 {/* Conditionally Show Issue Type */}
-                                                                {rating < 5 && (
-                                                                    <>
-                                                                        {!Data.issue_type || Data.issue_type === 'null' ? (
-                                                                            <tr>
-                                                                                <td className="mb-5 mr-5 table-cell">Issue Type</td>
-                                                                                <td className="mb-5 mr-5 table-cell">
-                                                                                    <select id="ctnSelect1" className="form-select text-white-dark" onChange={(e) => issues(e.target.value)} required>
-                                                                                        <option>--Select One--</option>
-                                                                                        <option value="Reporting Time">Reporting Time</option>
-                                                                                        <option value="Cab Quality">Cab Quality</option>
-                                                                                        <option value="Driver Quality">Driver Quality</option>
-                                                                                        <option value="Travel Experience">Travel Experience</option>
-                                                                                        <option value="Duty Slip Properly Filled">Duty Slip Properly Filled</option>
-                                                                                        <option value="Others">Others</option>
-                                                                                    </select>
-                                                                                </td>
-                                                                            </tr>
-                                                                        ) : (
-                                                                            <tr>
-                                                                                <td className="mb-5 mr-5 table-cell">Issue Type</td>
-                                                                                <td className="mb-5 mr-5 table-cell">{Data.issue_type}</td>
-                                                                            </tr>
-                                                                        )}
-                                                                    </>
-                                                                )}
+                                                                {rating < 5 && Data.issue_type !== '--Select One--' && (
+    <>
+        {!Data.issue_type || Data.issue_type === 'null' || Data.issue_type === '' ? (
+            <tr>
+                <td className="mb-5 mr-5 table-cell">Issue Type</td>
+                <td className="mb-5 mr-5 table-cell">
+                    <select
+                        id="ctnSelect1"
+                        className="form-select text-white-dark"
+                        onChange={(e) => issues(e.target.value)}
+                        required
+                    >
+                        <option value="">--Select One--</option>
+                        <option value="Reporting Time">Reporting Time</option>
+                        <option value="Cab Quality">Cab Quality</option>
+                        <option value="Driver Quality">Driver Quality</option>
+                        <option value="Travel Experience">Travel Experience</option>
+                        <option value="Duty Slip Properly Filled">Duty Slip Properly Filled</option>
+                        <option value="Others">Others</option>
+                    </select>
+                </td>
+            </tr>
+        ) : (
+            <tr>
+                <td className="mb-5 mr-5 table-cell">Issue Type</td>
+                <td className="mb-5 mr-5 table-cell">{Data.issue_type}</td>
+            </tr>
+        )}
+    </>
+)}
+
 
                                                                 {/* Comment Section */}
                                                                 {!Data.feedback_comment || Data.feedback_comment === 'null' ? (

@@ -166,7 +166,7 @@ const Profile: React.FC = () => {
 
         // Get available roles from session storage
         const storedRoles = localStorage.getItem('availableRoles');
-        console.log(storedRoles);
+        // console.log(storedRoles);
         if (storedRoles) {
             setAvailableRoles(JSON.parse(storedRoles));
         }
