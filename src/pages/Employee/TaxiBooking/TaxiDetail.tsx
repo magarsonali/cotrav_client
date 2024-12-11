@@ -23,6 +23,7 @@ interface Passenger {
 }
 
 interface PackageData {
+    spoc_cancel_reason: string;
     booking_date: string;
     pickup_datetime: string;
     city: string;
@@ -596,6 +597,12 @@ const ActiveUnassignedTaxiDetail: React.FC = () => {
                                                                             <td className="mb-5 mr-5 table-cell">{rowData.cancel_reason}</td>
                                                                         </tr>
                                                                     ))}
+                                                                    {Data.booking_status == 'Cancelled By SPOC' &&(
+                                                                        <tr>
+                                                                        <td className="mb-5 mr-5 table-cell">Rejection Reason</td>
+                                                                        <td className="mb-5 mr-5 table-cell">{Data.spoc_cancel_reason||'NA'}</td>
+                                                                    </tr>
+                                                                    )}
                                                                 <tr>
                                                                     <td className="mb-5 mr-5 table-cell">Usage Type</td>
                                                                     <td className="mb-5 mr-5 table-cell">{rowData.tour_type}</td>
