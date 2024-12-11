@@ -1253,7 +1253,7 @@ const approver2_admin_id= localStorage.getItem('approver2_admin_id');
                           title: 'Booking Rejected',
                           html: `<span style="color: red;">The booking has been successfully rejected</span><br/><strong>Booking ID: ${reference_no}</strong>`,
                          
-                          icon: 'error',
+                          icon: 'success',
                           customClass: 'sweet-alerts',
                       });
                           // Update UI to reflect cancellation

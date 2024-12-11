@@ -316,7 +316,7 @@ const Detail: React.FC = () => {
                 });
                 return;
             }
-    
+
             // Check if rating is not provided
             if (!rating) {
                 Swal.fire({
@@ -326,7 +326,7 @@ const Detail: React.FC = () => {
                 });
                 return;
             }
-    
+
             // If the rating is less than 5, validate issueType
             if (rating < 5 && (!isuueType || isuueType === '--Select One--')) {
                 Swal.fire({
@@ -336,7 +336,7 @@ const Detail: React.FC = () => {
                 });
                 return;
             }
-    
+
             // Validate comment
             if (!Comment) {
                 Swal.fire({
@@ -346,10 +346,10 @@ const Detail: React.FC = () => {
                 });
                 return;
             }
-    
+
             const booking_id = rowData.id;
             const user_type = 'spoc';
-    
+
             const formData = new URLSearchParams();
             formData.append('access_token', access_token);
             formData.append('booking_id', booking_id);
@@ -359,7 +359,7 @@ const Detail: React.FC = () => {
             formData.append('comment', Comment.toString());
             formData.append('issue_type', isuueType?.toString() || ''); // Use empty string if issueType is not provided
             console.log(formData.toString());
-    
+
             const confirmation = await Swal.fire({
                 title: 'Submit Feedback?',
                 text: 'Do you want to proceed with submitting the feedback form? Once submitted, changes cannot be made.',
@@ -369,11 +369,11 @@ const Detail: React.FC = () => {
                 confirmButtonText: 'Yes, Submit!',
                 customClass: 'sweet-alerts',
             });
-    
+
             if (!confirmation.isConfirmed) {
                 return; // Exit if the user cancels the action
             }
-    
+
             const response = await fetch(`${API_BASE_URL}/taxis/addTaxiFeedbackBooking`, {
                 method: 'POST',
                 headers: {
@@ -381,14 +381,14 @@ const Detail: React.FC = () => {
                 },
                 body: formData.toString(),
             });
-    
+
             if (!response.ok) {
                 throw new Error('Network response was not ok');
             }
-    
+
             const responseData = await response.json();
             // console.log(responseData);
-    
+
             if (responseData.success == '1') {
                 Swal.fire({
                     title: 'Feedback Submitted',
@@ -400,8 +400,7 @@ const Detail: React.FC = () => {
                         window.location.reload(); // Reload the page after the user clicks "OK"
                     }
                 });
-            }
-             else {
+            } else {
                 Swal.fire({
                     icon: 'error',
                     title: 'Submission Failed',
@@ -419,7 +418,7 @@ const Detail: React.FC = () => {
             console.error('Error submitting feedback:', error);
         }
     };
-    
+
     const formatDate = (dateString: string) => {
         const date = new Date(dateString);
 
@@ -1055,17 +1054,18 @@ const Detail: React.FC = () => {
                                                                         <td className="mb-5 mr-5 table-cell">Booking Status</td>
                                                                         <td className={`mb-5 mr-5 table-cell ${getStatusClass(Data.booking_status)}`}>{Data.booking_status}</td>
                                                                     </tr>
-                                                                    {Data.booking_status=='Rejected By Approver'  || Data.booking_status=='Rejected By Cotrav' && (
-                                                                    <tr>
-                                                                        <td className="mb-5 mr-5 table-cell">Rejection Reason</td>
-                                                                        <td className="mb-5 mr-5 table-cell">{rowData.cancel_reason||'NA'}</td>
-                                                                    </tr>
-                                                                    )}
-                                                                     {Data.booking_status=='Cancelled By SPOC'  && (
-                                                                    <tr>
-                                                                        <td className="mb-5 mr-5 table-cell">Rejection Reason</td>
-                                                                        <td className="mb-5 mr-5 table-cell">{rowData.spoc_cancel_reason||'NA'}</td>
-                                                                    </tr>
+                                                                    {Data.booking_status == 'Rejected By Approver' ||
+                                                                        (Data.booking_status == 'Rejected By Cotrav' && (
+                                                                            <tr>
+                                                                                <td className="mb-5 mr-5 table-cell">Rejection Reason</td>
+                                                                                <td className="mb-5 mr-5 table-cell">{rowData.cancel_reason || 'NA'}</td>
+                                                                            </tr>
+                                                                        ))}
+                                                                    {Data.booking_status == 'Cancelled By SPOC' && (
+                                                                        <tr>
+                                                                            <td className="mb-5 mr-5 table-cell">Rejection Reason</td>
+                                                                            <td className="mb-5 mr-5 table-cell">{rowData.spoc_cancel_reason || 'NA'}</td>
+                                                                        </tr>
                                                                     )}
                                                                     <tr>
                                                                         <td className="mb-5 mr-5 table-cell">Usage Type</td>
@@ -1650,120 +1650,121 @@ const Detail: React.FC = () => {
                                                 </div>
                                             </div>
                                             <div className="py-4 px-6  md:py-6 md:px-5 lg:py-8 lg:px-5 ">
-    <div className="w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
-        <div className="py-7 px-6 cards-top-border">
-            <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">FEEDBACK</h5>
-            <div className="overflow-x-auto whitespace-nowrap table-bordered table-striped">
-                <table className="w-full table-auto table-striped">
-                    <tbody>
-                        {/* Rating Section */}
-                        {!Data.rating || Data.rating === 'null' ? (
-                            <tr>
-                                <td className="mb-5 mr-5 table-cell">Rating</td>
-                                <td className="mb-5 mr-5 table-cell">
-                                    <div className="flex gap-2">
-                                        {[1, 2, 3, 4, 5].map((starValue) => (
-                                            <FaStar
-                                                key={starValue}
-                                                size={20}
-                                                className="cursor-pointer"
-                                                color={starValue <= rating ? '#FFD700' : '#C0C0C0'} // Gold for selected, Silver for unselected
-                                                onClick={() => handleRatingChange(starValue)} // Update rating on click
-                                            />
-                                        ))}
-                                    </div>
-                                </td>
-                            </tr>
-                        ) : (
-                            <tr>
-                                <td className="mb-5 mr-5 table-cell">Rating</td>
-                                <td className="mb-5 mr-5 table-cell">
-                                    <div className="flex gap-2">
-                                        {[1, 2, 3, 4, 5].map((starValue) => (
-                                            <FaStar
-                                                key={starValue}
-                                                size={20}
-                                                color={
-                                                    starValue <= Number(Data.rating) // Convert Data.rating to number
-                                                        ? '#FFD700'
-                                                        : '#C0C0C0'
-                                                }
-                                            />
-                                        ))}
-                                    </div>
-                                </td>
-                            </tr>
-                        )}
+                                                <div className="w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
+                                                    <div className="py-7 px-6 cards-top-border">
+                                                        <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">FEEDBACK</h5>
+                                                        <div className="overflow-x-auto whitespace-nowrap table-bordered table-striped">
+                                                            <table className="w-full table-auto table-striped">
+                                                                <tbody>
+                                                                    {/* Rating Section */}
+                                                                    {!Data.rating || Data.rating === 'null' ? (
+                                                                        <tr>
+                                                                            <td className="mb-5 mr-5 table-cell">Rating</td>
+                                                                            <td className="mb-5 mr-5 table-cell">
+                                                                                <div className="flex gap-2">
+                                                                                    {[1, 2, 3, 4, 5].map((starValue) => (
+                                                                                        <FaStar
+                                                                                            key={starValue}
+                                                                                            size={20}
+                                                                                            className="cursor-pointer"
+                                                                                            color={starValue <= rating ? '#FFD700' : '#C0C0C0'} // Gold for selected, Silver for unselected
+                                                                                            onClick={() => handleRatingChange(starValue)} // Update rating on click
+                                                                                        />
+                                                                                    ))}
+                                                                                </div>
+                                                                            </td>
+                                                                        </tr>
+                                                                    ) : (
+                                                                        <tr>
+                                                                            <td className="mb-5 mr-5 table-cell">Rating</td>
+                                                                            <td className="mb-5 mr-5 table-cell">
+                                                                                <div className="flex gap-2">
+                                                                                    {[1, 2, 3, 4, 5].map((starValue) => (
+                                                                                        <FaStar
+                                                                                            key={starValue}
+                                                                                            size={20}
+                                                                                            color={
+                                                                                                starValue <= Number(Data.rating) // Convert Data.rating to number
+                                                                                                    ? '#FFD700'
+                                                                                                    : '#C0C0C0'
+                                                                                            }
+                                                                                        />
+                                                                                    ))}
+                                                                                </div>
+                                                                            </td>
+                                                                        </tr>
+                                                                    )}
 
-                        {/* Conditionally Show Issue Type */}
-                        {rating < 5 && Data.issue_type !== '--Select One--' && (
-    <>
-        {!Data.issue_type || Data.issue_type === 'null' || Data.issue_type === '' ? (
-            <tr>
-                <td className="mb-5 mr-5 table-cell">Issue Type</td>
-                <td className="mb-5 mr-5 table-cell">
-                    <select
-                        id="ctnSelect1"
-                        className="form-select text-white-dark"
-                        onChange={(e) => issues(e.target.value)}
-                        required
-                    >
-                        <option value="">--Select One--</option>
-                        <option value="Reporting Time">Reporting Time</option>
-                        <option value="Cab Quality">Cab Quality</option>
-                        <option value="Driver Quality">Driver Quality</option>
-                        <option value="Travel Experience">Travel Experience</option>
-                        <option value="Duty Slip Properly Filled">Duty Slip Properly Filled</option>
-                        <option value="Others">Others</option>
-                    </select>
-                </td>
-            </tr>
-        ) : (
-            <tr>
-                <td className="mb-5 mr-5 table-cell">Issue Type</td>
-                <td className="mb-5 mr-5 table-cell">{Data.issue_type}</td>
-            </tr>
-        )}
-    </>
-)}
+                                                                    {/* Conditionally Show Issue Type */}
+                                                                    {rating < 5 && Data.issue_type !== '--Select One--' && (
+                                                                        <>
+                                                                            {!Data.issue_type || Data.issue_type === 'null' || Data.issue_type === '' ? (
+                                                                                <tr>
+                                                                                    <td className="mb-5 mr-5 table-cell">Issue Type</td>
+                                                                                    <td className="mb-5 mr-5 table-cell">
+                                                                                        <select
+                                                                                            id="ctnSelect1"
+                                                                                            className="form-select text-white-dark"
+                                                                                            onChange={(e) => issues(e.target.value)}
+                                                                                            required
+                                                                                        >
+                                                                                            <option value="">--Select One--</option>
+                                                                                            <option value="Reporting Time">Reporting Time</option>
+                                                                                            <option value="Cab Quality">Cab Quality</option>
+                                                                                            <option value="Driver Quality">Driver Quality</option>
+                                                                                            <option value="Travel Experience">Travel Experience</option>
+                                                                                            <option value="Duty Slip Properly Filled">Duty Slip Properly Filled</option>
+                                                                                            <option value="Others">Others</option>
+                                                                                        </select>
+                                                                                    </td>
+                                                                                </tr>
+                                                                            ) : (
+                                                                                <tr>
+                                                                                    <td className="mb-5 mr-5 table-cell">Issue Type</td>
+                                                                                    <td className="mb-5 mr-5 table-cell">{Data.issue_type}</td>
+                                                                                </tr>
+                                                                            )}
+                                                                        </>
+                                                                    )}
 
-                        {/* Comment Section */}
-                        {!Data.feedback_comment || Data.feedback_comment === 'null' ? (
-                            <tr>
-                                <td className="mb-5 mr-5 table-cell">Comment</td>
-                                <td className="mb-5 mr-5 table-cell">
-                                    <textarea
-                                        id="horizontalPassword"
-                                        placeholder="Comment"
-                                        className="textarea"
-                                        onChange={(e) => handlecomment(e.target.value)}
-                                    />
-                                </td>
-                            </tr>
-                        ) : (
-                            <tr>
-                                <td className="mb-5 mr-5 table-cell">Feedback Comment</td>
-                                <td className="mb-5 mr-5 table-cell">{Data.feedback_comment}</td>
-                            </tr>
-                        )}
-                    </tbody>
-                </table>
+                                                                    {/* Comment Section */}
+                                                                    {!Data.feedback_comment || Data.feedback_comment === 'null' ? (
+                                                                        <tr>
+                                                                            <td className="mb-5 mr-5 table-cell">Comment</td>
+                                                                            <td className="mb-5 mr-5 table-cell">
+                                                                                <textarea
+                                                                                    id="horizontalPassword"
+                                                                                    placeholder="Comment"
+                                                                                    className="textarea"
+                                                                                    onChange={(e) => handlecomment(e.target.value)}
+                                                                                />
+                                                                            </td>
+                                                                        </tr>
+                                                                    ) : (
+                                                                        <tr>
+                                                                            <td className="mb-5 mr-5 table-cell">Feedback Comment</td>
+                                                                            <td className="mb-5 mr-5 table-cell">{Data.feedback_comment}</td>
+                                                                        </tr>
+                                                                    )}
+                                                                </tbody>
+                                                            </table>
 
-                {/* Submit Button */}
-                {((!Data.issue_type || Data.issue_type === 'null') && rating < 5) ||
-                (!Data.feedback_comment || Data.feedback_comment === 'null') ||
-                (!Data.rating || Data.rating === 'null') ? (
-                    <div className="button-center item-center">
-                        <button type="button" className="btn btn-primary mt-2" onClick={handlesubmit}>
-                            Submit Feedback
-                        </button>
-                    </div>
-                ) : null}
-            </div>
-        </div>
-    </div>
-</div>
-
+                                                            {/* Submit Button */}
+                                                            {((!Data.issue_type || Data.issue_type === 'null') && rating < 5) ||
+                                                            !Data.feedback_comment ||
+                                                            Data.feedback_comment === 'null' ||
+                                                            !Data.rating ||
+                                                            Data.rating === 'null' ? (
+                                                                <div className="button-center item-center">
+                                                                    <button type="button" className="btn btn-primary mt-2" onClick={handlesubmit}>
+                                                                        Submit Feedback
+                                                                    </button>
+                                                                </div>
+                                                            ) : null}
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
                                         </div>
 
                                         <div>
@@ -2670,120 +2671,121 @@ const Detail: React.FC = () => {
                                                     </div>
                                                 </div>
                                                 <div className="py-4 px-6  md:py-6 md:px-5 lg:py-8 lg:px-5 ">
-    <div className="w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
-        <div className="py-7 px-6 cards-top-border">
-            <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">FEEDBACK</h5>
-            <div className="overflow-x-auto whitespace-nowrap table-bordered table-striped">
-                <table className="w-full table-auto table-striped">
-                    <tbody>
-                        {/* Rating Section */}
-                        {!Data.rating || Data.rating === 'null' ? (
-                            <tr>
-                                <td className="mb-5 mr-5 table-cell">Rating</td>
-                                <td className="mb-5 mr-5 table-cell">
-                                    <div className="flex gap-2">
-                                        {[1, 2, 3, 4, 5].map((starValue) => (
-                                            <FaStar
-                                                key={starValue}
-                                                size={20}
-                                                className="cursor-pointer"
-                                                color={starValue <= rating ? '#FFD700' : '#C0C0C0'} // Gold for selected, Silver for unselected
-                                                onClick={() => handleRatingChange(starValue)} // Update rating on click
-                                            />
-                                        ))}
-                                    </div>
-                                </td>
-                            </tr>
-                        ) : (
-                            <tr>
-                                <td className="mb-5 mr-5 table-cell">Rating</td>
-                                <td className="mb-5 mr-5 table-cell">
-                                    <div className="flex gap-2">
-                                        {[1, 2, 3, 4, 5].map((starValue) => (
-                                            <FaStar
-                                                key={starValue}
-                                                size={20}
-                                                color={
-                                                    starValue <= Number(Data.rating) // Convert Data.rating to number
-                                                        ? '#FFD700'
-                                                        : '#C0C0C0'
-                                                }
-                                            />
-                                        ))}
-                                    </div>
-                                </td>
-                            </tr>
-                        )}
+                                                    <div className="w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
+                                                        <div className="py-7 px-6 cards-top-border">
+                                                            <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">FEEDBACK</h5>
+                                                            <div className="overflow-x-auto whitespace-nowrap table-bordered table-striped">
+                                                                <table className="w-full table-auto table-striped">
+                                                                    <tbody>
+                                                                        {/* Rating Section */}
+                                                                        {!Data.rating || Data.rating === 'null' ? (
+                                                                            <tr>
+                                                                                <td className="mb-5 mr-5 table-cell">Rating</td>
+                                                                                <td className="mb-5 mr-5 table-cell">
+                                                                                    <div className="flex gap-2">
+                                                                                        {[1, 2, 3, 4, 5].map((starValue) => (
+                                                                                            <FaStar
+                                                                                                key={starValue}
+                                                                                                size={20}
+                                                                                                className="cursor-pointer"
+                                                                                                color={starValue <= rating ? '#FFD700' : '#C0C0C0'} // Gold for selected, Silver for unselected
+                                                                                                onClick={() => handleRatingChange(starValue)} // Update rating on click
+                                                                                            />
+                                                                                        ))}
+                                                                                    </div>
+                                                                                </td>
+                                                                            </tr>
+                                                                        ) : (
+                                                                            <tr>
+                                                                                <td className="mb-5 mr-5 table-cell">Rating</td>
+                                                                                <td className="mb-5 mr-5 table-cell">
+                                                                                    <div className="flex gap-2">
+                                                                                        {[1, 2, 3, 4, 5].map((starValue) => (
+                                                                                            <FaStar
+                                                                                                key={starValue}
+                                                                                                size={20}
+                                                                                                color={
+                                                                                                    starValue <= Number(Data.rating) // Convert Data.rating to number
+                                                                                                        ? '#FFD700'
+                                                                                                        : '#C0C0C0'
+                                                                                                }
+                                                                                            />
+                                                                                        ))}
+                                                                                    </div>
+                                                                                </td>
+                                                                            </tr>
+                                                                        )}
 
-                        {/* Conditionally Show Issue Type */}
-                        {rating < 5 && Data.issue_type !== '--Select One--' && (
-    <>
-        {!Data.issue_type || Data.issue_type === 'null' || Data.issue_type === '' ? (
-            <tr>
-                <td className="mb-5 mr-5 table-cell">Issue Type</td>
-                <td className="mb-5 mr-5 table-cell">
-                    <select
-                        id="ctnSelect1"
-                        className="form-select text-white-dark"
-                        onChange={(e) => issues(e.target.value)}
-                        required
-                    >
-                        <option value="">--Select One--</option>
-                        <option value="Reporting Time">Reporting Time</option>
-                        <option value="Cab Quality">Cab Quality</option>
-                        <option value="Driver Quality">Driver Quality</option>
-                        <option value="Travel Experience">Travel Experience</option>
-                        <option value="Duty Slip Properly Filled">Duty Slip Properly Filled</option>
-                        <option value="Others">Others</option>
-                    </select>
-                </td>
-            </tr>
-        ) : (
-            <tr>
-                <td className="mb-5 mr-5 table-cell">Issue Type</td>
-                <td className="mb-5 mr-5 table-cell">{Data.issue_type}</td>
-            </tr>
-        )}
-    </>
-)}
+                                                                        {/* Conditionally Show Issue Type */}
+                                                                        {rating < 5 && Data.issue_type !== '--Select One--' && (
+                                                                            <>
+                                                                                {!Data.issue_type || Data.issue_type === 'null' || Data.issue_type === '' ? (
+                                                                                    <tr>
+                                                                                        <td className="mb-5 mr-5 table-cell">Issue Type</td>
+                                                                                        <td className="mb-5 mr-5 table-cell">
+                                                                                            <select
+                                                                                                id="ctnSelect1"
+                                                                                                className="form-select text-white-dark"
+                                                                                                onChange={(e) => issues(e.target.value)}
+                                                                                                required
+                                                                                            >
+                                                                                                <option value="">--Select One--</option>
+                                                                                                <option value="Reporting Time">Reporting Time</option>
+                                                                                                <option value="Cab Quality">Cab Quality</option>
+                                                                                                <option value="Driver Quality">Driver Quality</option>
+                                                                                                <option value="Travel Experience">Travel Experience</option>
+                                                                                                <option value="Duty Slip Properly Filled">Duty Slip Properly Filled</option>
+                                                                                                <option value="Others">Others</option>
+                                                                                            </select>
+                                                                                        </td>
+                                                                                    </tr>
+                                                                                ) : (
+                                                                                    <tr>
+                                                                                        <td className="mb-5 mr-5 table-cell">Issue Type</td>
+                                                                                        <td className="mb-5 mr-5 table-cell">{Data.issue_type}</td>
+                                                                                    </tr>
+                                                                                )}
+                                                                            </>
+                                                                        )}
 
-                        {/* Comment Section */}
-                        {!Data.feedback_comment || Data.feedback_comment === 'null' ? (
-                            <tr>
-                                <td className="mb-5 mr-5 table-cell">Comment</td>
-                                <td className="mb-5 mr-5 table-cell">
-                                    <textarea
-                                        id="horizontalPassword"
-                                        placeholder="Comment"
-                                        className="textarea"
-                                        onChange={(e) => handlecomment(e.target.value)}
-                                    />
-                                </td>
-                            </tr>
-                        ) : (
-                            <tr>
-                                <td className="mb-5 mr-5 table-cell">Feedback Comment</td>
-                                <td className="mb-5 mr-5 table-cell">{Data.feedback_comment}</td>
-                            </tr>
-                        )}
-                    </tbody>
-                </table>
+                                                                        {/* Comment Section */}
+                                                                        {!Data.feedback_comment || Data.feedback_comment === 'null' ? (
+                                                                            <tr>
+                                                                                <td className="mb-5 mr-5 table-cell">Comment</td>
+                                                                                <td className="mb-5 mr-5 table-cell">
+                                                                                    <textarea
+                                                                                        id="horizontalPassword"
+                                                                                        placeholder="Comment"
+                                                                                        className="textarea"
+                                                                                        onChange={(e) => handlecomment(e.target.value)}
+                                                                                    />
+                                                                                </td>
+                                                                            </tr>
+                                                                        ) : (
+                                                                            <tr>
+                                                                                <td className="mb-5 mr-5 table-cell">Feedback Comment</td>
+                                                                                <td className="mb-5 mr-5 table-cell">{Data.feedback_comment}</td>
+                                                                            </tr>
+                                                                        )}
+                                                                    </tbody>
+                                                                </table>
 
-                {/* Submit Button */}
-                {((!Data.issue_type || Data.issue_type === 'null') && rating < 5) ||
-                (!Data.feedback_comment || Data.feedback_comment === 'null') ||
-                (!Data.rating || Data.rating === 'null') ? (
-                    <div className="button-center item-center">
-                        <button type="button" className="btn btn-primary mt-2" onClick={handlesubmit}>
-                            Submit Feedback
-                        </button>
-                    </div>
-                ) : null}
-            </div>
-        </div>
-    </div>
-</div>
-
+                                                                {/* Submit Button */}
+                                                                {((!Data.issue_type || Data.issue_type === 'null') && rating < 5) ||
+                                                                !Data.feedback_comment ||
+                                                                Data.feedback_comment === 'null' ||
+                                                                !Data.rating ||
+                                                                Data.rating === 'null' ? (
+                                                                    <div className="button-center item-center">
+                                                                        <button type="button" className="btn btn-primary mt-2" onClick={handlesubmit}>
+                                                                            Submit Feedback
+                                                                        </button>
+                                                                    </div>
+                                                                ) : null}
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
                                             </div>
                                         </div>
 
@@ -3017,120 +3019,121 @@ const Detail: React.FC = () => {
                                             </div>
 
                                             <div className="py-4 px-6  md:py-6 md:px-5 lg:py-8 lg:px-5 ">
-    <div className="w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
-        <div className="py-7 px-6 cards-top-border">
-            <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">FEEDBACK</h5>
-            <div className="overflow-x-auto whitespace-nowrap table-bordered table-striped">
-                <table className="w-full table-auto table-striped">
-                    <tbody>
-                        {/* Rating Section */}
-                        {!Data.rating || Data.rating === 'null' ? (
-                            <tr>
-                                <td className="mb-5 mr-5 table-cell">Rating</td>
-                                <td className="mb-5 mr-5 table-cell">
-                                    <div className="flex gap-2">
-                                        {[1, 2, 3, 4, 5].map((starValue) => (
-                                            <FaStar
-                                                key={starValue}
-                                                size={20}
-                                                className="cursor-pointer"
-                                                color={starValue <= rating ? '#FFD700' : '#C0C0C0'} // Gold for selected, Silver for unselected
-                                                onClick={() => handleRatingChange(starValue)} // Update rating on click
-                                            />
-                                        ))}
-                                    </div>
-                                </td>
-                            </tr>
-                        ) : (
-                            <tr>
-                                <td className="mb-5 mr-5 table-cell">Rating</td>
-                                <td className="mb-5 mr-5 table-cell">
-                                    <div className="flex gap-2">
-                                        {[1, 2, 3, 4, 5].map((starValue) => (
-                                            <FaStar
-                                                key={starValue}
-                                                size={20}
-                                                color={
-                                                    starValue <= Number(Data.rating) // Convert Data.rating to number
-                                                        ? '#FFD700'
-                                                        : '#C0C0C0'
-                                                }
-                                            />
-                                        ))}
-                                    </div>
-                                </td>
-                            </tr>
-                        )}
+                                                <div className="w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
+                                                    <div className="py-7 px-6 cards-top-border">
+                                                        <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">FEEDBACK</h5>
+                                                        <div className="overflow-x-auto whitespace-nowrap table-bordered table-striped">
+                                                            <table className="w-full table-auto table-striped">
+                                                                <tbody>
+                                                                    {/* Rating Section */}
+                                                                    {!Data.rating || Data.rating === 'null' ? (
+                                                                        <tr>
+                                                                            <td className="mb-5 mr-5 table-cell">Rating</td>
+                                                                            <td className="mb-5 mr-5 table-cell">
+                                                                                <div className="flex gap-2">
+                                                                                    {[1, 2, 3, 4, 5].map((starValue) => (
+                                                                                        <FaStar
+                                                                                            key={starValue}
+                                                                                            size={20}
+                                                                                            className="cursor-pointer"
+                                                                                            color={starValue <= rating ? '#FFD700' : '#C0C0C0'} // Gold for selected, Silver for unselected
+                                                                                            onClick={() => handleRatingChange(starValue)} // Update rating on click
+                                                                                        />
+                                                                                    ))}
+                                                                                </div>
+                                                                            </td>
+                                                                        </tr>
+                                                                    ) : (
+                                                                        <tr>
+                                                                            <td className="mb-5 mr-5 table-cell">Rating</td>
+                                                                            <td className="mb-5 mr-5 table-cell">
+                                                                                <div className="flex gap-2">
+                                                                                    {[1, 2, 3, 4, 5].map((starValue) => (
+                                                                                        <FaStar
+                                                                                            key={starValue}
+                                                                                            size={20}
+                                                                                            color={
+                                                                                                starValue <= Number(Data.rating) // Convert Data.rating to number
+                                                                                                    ? '#FFD700'
+                                                                                                    : '#C0C0C0'
+                                                                                            }
+                                                                                        />
+                                                                                    ))}
+                                                                                </div>
+                                                                            </td>
+                                                                        </tr>
+                                                                    )}
 
-                        {/* Conditionally Show Issue Type */}
-                        {rating < 5 && Data.issue_type !== '--Select One--' && (
-    <>
-        {!Data.issue_type || Data.issue_type === 'null' || Data.issue_type === '' ? (
-            <tr>
-                <td className="mb-5 mr-5 table-cell">Issue Type</td>
-                <td className="mb-5 mr-5 table-cell">
-                    <select
-                        id="ctnSelect1"
-                        className="form-select text-white-dark"
-                        onChange={(e) => issues(e.target.value)}
-                        required
-                    >
-                        <option value="">--Select One--</option>
-                        <option value="Reporting Time">Reporting Time</option>
-                        <option value="Cab Quality">Cab Quality</option>
-                        <option value="Driver Quality">Driver Quality</option>
-                        <option value="Travel Experience">Travel Experience</option>
-                        <option value="Duty Slip Properly Filled">Duty Slip Properly Filled</option>
-                        <option value="Others">Others</option>
-                    </select>
-                </td>
-            </tr>
-        ) : (
-            <tr>
-                <td className="mb-5 mr-5 table-cell">Issue Type</td>
-                <td className="mb-5 mr-5 table-cell">{Data.issue_type}</td>
-            </tr>
-        )}
-    </>
-)}
+                                                                    {/* Conditionally Show Issue Type */}
+                                                                    {rating < 5 && Data.issue_type !== '--Select One--' && (
+                                                                        <>
+                                                                            {!Data.issue_type || Data.issue_type === 'null' || Data.issue_type === '' ? (
+                                                                                <tr>
+                                                                                    <td className="mb-5 mr-5 table-cell">Issue Type</td>
+                                                                                    <td className="mb-5 mr-5 table-cell">
+                                                                                        <select
+                                                                                            id="ctnSelect1"
+                                                                                            className="form-select text-white-dark"
+                                                                                            onChange={(e) => issues(e.target.value)}
+                                                                                            required
+                                                                                        >
+                                                                                            <option value="">--Select One--</option>
+                                                                                            <option value="Reporting Time">Reporting Time</option>
+                                                                                            <option value="Cab Quality">Cab Quality</option>
+                                                                                            <option value="Driver Quality">Driver Quality</option>
+                                                                                            <option value="Travel Experience">Travel Experience</option>
+                                                                                            <option value="Duty Slip Properly Filled">Duty Slip Properly Filled</option>
+                                                                                            <option value="Others">Others</option>
+                                                                                        </select>
+                                                                                    </td>
+                                                                                </tr>
+                                                                            ) : (
+                                                                                <tr>
+                                                                                    <td className="mb-5 mr-5 table-cell">Issue Type</td>
+                                                                                    <td className="mb-5 mr-5 table-cell">{Data.issue_type}</td>
+                                                                                </tr>
+                                                                            )}
+                                                                        </>
+                                                                    )}
 
-                        {/* Comment Section */}
-                        {!Data.feedback_comment || Data.feedback_comment === 'null' ? (
-                            <tr>
-                                <td className="mb-5 mr-5 table-cell">Comment</td>
-                                <td className="mb-5 mr-5 table-cell">
-                                    <textarea
-                                        id="horizontalPassword"
-                                        placeholder="Comment"
-                                        className="textarea"
-                                        onChange={(e) => handlecomment(e.target.value)}
-                                    />
-                                </td>
-                            </tr>
-                        ) : (
-                            <tr>
-                                <td className="mb-5 mr-5 table-cell">Feedback Comment</td>
-                                <td className="mb-5 mr-5 table-cell">{Data.feedback_comment}</td>
-                            </tr>
-                        )}
-                    </tbody>
-                </table>
+                                                                    {/* Comment Section */}
+                                                                    {!Data.feedback_comment || Data.feedback_comment === 'null' ? (
+                                                                        <tr>
+                                                                            <td className="mb-5 mr-5 table-cell">Comment</td>
+                                                                            <td className="mb-5 mr-5 table-cell">
+                                                                                <textarea
+                                                                                    id="horizontalPassword"
+                                                                                    placeholder="Comment"
+                                                                                    className="textarea"
+                                                                                    onChange={(e) => handlecomment(e.target.value)}
+                                                                                />
+                                                                            </td>
+                                                                        </tr>
+                                                                    ) : (
+                                                                        <tr>
+                                                                            <td className="mb-5 mr-5 table-cell">Feedback Comment</td>
+                                                                            <td className="mb-5 mr-5 table-cell">{Data.feedback_comment}</td>
+                                                                        </tr>
+                                                                    )}
+                                                                </tbody>
+                                                            </table>
 
-                {/* Submit Button */}
-                {((!Data.issue_type || Data.issue_type === 'null') && rating < 5) ||
-                (!Data.feedback_comment || Data.feedback_comment === 'null') ||
-                (!Data.rating || Data.rating === 'null') ? (
-                    <div className="button-center item-center">
-                        <button type="button" className="btn btn-primary mt-2" onClick={handlesubmit}>
-                            Submit Feedback
-                        </button>
-                    </div>
-                ) : null}
-            </div>
-        </div>
-    </div>
-</div>
-
+                                                            {/* Submit Button */}
+                                                            {((!Data.issue_type || Data.issue_type === 'null') && rating < 5) ||
+                                                            !Data.feedback_comment ||
+                                                            Data.feedback_comment === 'null' ||
+                                                            !Data.rating ||
+                                                            Data.rating === 'null' ? (
+                                                                <div className="button-center item-center">
+                                                                    <button type="button" className="btn btn-primary mt-2" onClick={handlesubmit}>
+                                                                        Submit Feedback
+                                                                    </button>
+                                                                </div>
+                                                            ) : null}
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
                                         </div>
 
                                         <div>

@@ -1217,7 +1217,7 @@ const Hotel: React.FC = () => {
                           title: 'Time Limit Exceeded',
     
                           text: 'You can no longer reject the booking as the time limit has passed..',
-                          icon: 'error',
+                          icon: 'success',
                           customClass: 'sweet-alerts',
                       });
                     }

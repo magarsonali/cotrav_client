@@ -1170,28 +1170,49 @@ const AddTaxiBookings: React.FC = () => {
             return updatedSelected;
         });
     };
-
-    
-   
     const handleEvent = (employeeIndex: number, people_name: string | null) => {
         const selectedEmployee = employee.find((emp) => emp.people_name === people_name) || null;
-    
+
         setEmployeeDetails((prevDetails) => {
             const updatedDetails = [...prevDetails];
             if (selectedEmployee) {
+                // Merge selected employee details
                 updatedDetails[employeeIndex] = {
                     ...updatedDetails[employeeIndex],
                     ...selectedEmployee,
                 };
             } else {
-                updatedDetails[employeeIndex] = null; // Set to null when cleared
+                // Clear the entry when the value is null
+                updatedDetails[employeeIndex] = null;
             }
             return updatedDetails;
         });
-    
-        // Update selectedEmployees and previousSelections as before
+
+        setSelectedEmployees((prevSelected) => {
+            const updatedSelected = new Set(prevSelected);
+            const previousSelection = previousSelections[employeeIndex];
+
+            if (previousSelection) {
+                updatedSelected.delete(previousSelection);
+            }
+
+            if (people_name) {
+                updatedSelected.add(people_name);
+            }
+
+            return updatedSelected;
+        });
+
+        setPreviousSelections((prevSelections) => {
+            const updatedSelections = [...prevSelections];
+            updatedSelections[employeeIndex] = people_name; // Allow `null` to clear the selection
+            return updatedSelections;
+        });
     };
+
     
+   
+   
    
 
     const [employeeDetails2, setEmployeeDetails2] = useState<Array<Employee | {}|null>>([]);
@@ -1220,48 +1241,42 @@ const AddTaxiBookings: React.FC = () => {
         setEmployeeDetails2((prevDetails) => {
             const updatedDetails = [...prevDetails];
             if (selectedEmployee2) {
+                // Merge selected employee details
                 updatedDetails[employeeIndex] = {
                     ...updatedDetails[employeeIndex],
                     ...selectedEmployee2,
                 };
             } else {
-                updatedDetails[employeeIndex] = null; // Set to null when cleared
+                // Clear the entry when the value is null
+                updatedDetails[employeeIndex] = null;
             }
             return updatedDetails;
         });
     
-        // Update selectedEmployees and previousSelections as before
+        setSelectedEmployees2((prevSelected) => {
+            const updatedSelected = new Set(prevSelected);
+            const previousSelection = previousSelections2[employeeIndex];
+    
+            if (previousSelection) {
+                updatedSelected.delete(previousSelection);
+            }
+    
+            if (people_name) {
+                updatedSelected.add(people_name);
+            }
+    
+            return updatedSelected;
+        });
+    
+        setPreviousSelections2((prevSelections) => {
+            const updatedSelections = [...prevSelections];
+            updatedSelections[employeeIndex] = people_name; // Allow `null` to clear the selection
+            return updatedSelections;
+        });
     };
     
-    // const handleEvent2 = (employeeIndex: number, people_name: string | null) => {
-    //     const selectedEmployee2 = Array.isArray(employee) ? employee.find((emp) => emp.people_name === people_name) || {} : {};
-
-    //     setEmployeeDetails2((prevDetails) => {
-    //         const updatedDetails = [...prevDetails];
-    //         updatedDetails[employeeIndex] = {
-    //             ...(prevDetails[employeeIndex] || {}),
-    //             ...selectedEmployee2,
-    //         };
-    //         return updatedDetails;
-    //     });
-
-    //     setSelectedEmployees2((prevSelected) => {
-    //         const updatedSelected = new Set(prevSelected);
-    //         const previousSelection = previousSelections2[employeeIndex];
-
-    //         if (previousSelection) {
-    //             updatedSelected.delete(previousSelection);
-    //         }
-
-    //         if (people_name) {
-    //             updatedSelected.add(people_name);
-    //         }
-
-    //         setPreviousSelections2((prevSelections) => Array.from({ length: employeeDetails2.length }, (_, i) => (i === employeeIndex ? people_name : prevSelections[i] || null)));
-
-    //         return updatedSelected;
-    //     });
-    // };
+   
+    
 
     const handleChange2 = (index: number, field: string, value: string) => {
         setEmployeeDetails2((prevDetails) => {
@@ -1295,53 +1310,48 @@ const AddTaxiBookings: React.FC = () => {
             return updatedSelected;
         });
     };
+    
     const handleEvent3 = (employeeIndex: number, people_name: string | null) => {
         const selectedEmployee3 = employee.find((emp) => emp.people_name === people_name) || null;
     
         setEmployeeDetails3((prevDetails) => {
             const updatedDetails = [...prevDetails];
             if (selectedEmployee3) {
+                // Merge selected employee details
                 updatedDetails[employeeIndex] = {
                     ...updatedDetails[employeeIndex],
                     ...selectedEmployee3,
                 };
             } else {
-                updatedDetails[employeeIndex] = null; // Set to null when cleared
+                // Clear the entry when the value is null
+                updatedDetails[employeeIndex] = null;
             }
             return updatedDetails;
         });
     
-        // Update selectedEmployees and previousSelections as before
+        setSelectedEmployees3((prevSelected) => {
+            const updatedSelected = new Set(prevSelected);
+            const previousSelection = previousSelections3[employeeIndex];
+    
+            if (previousSelection) {
+                updatedSelected.delete(previousSelection);
+            }
+    
+            if (people_name) {
+                updatedSelected.add(people_name);
+            }
+    
+            return updatedSelected;
+        });
+    
+        setPreviousSelections3((prevSelections) => {
+            const updatedSelections = [...prevSelections];
+            updatedSelections[employeeIndex] = people_name; // Allow `null` to clear the selection
+            return updatedSelections;
+        });
     };
     
-    // const handleEvent3 = (employeeIndex: number, people_name: string | null) => {
-    //     const selectedEmployee3 = employee.find((emp) => emp.people_name === people_name) || {};
-
-    //     setEmployeeDetails3((prevDetails) => {
-    //         const updatedDetails = [...prevDetails];
-    //         updatedDetails[employeeIndex] = { ...updatedDetails[employeeIndex], ...selectedEmployee3 };
-    //         return updatedDetails;
-    //     });
-
-    //     setSelectedEmployees3((prevSelected) => {
-    //         const updatedSelected = new Set(prevSelected);
-    //         const previousSelection = previousSelections[employeeIndex];
-
-    //         if (previousSelection) {
-    //             updatedSelected.delete(previousSelection);
-    //         }
-
-    //         if (people_name) {
-    //             updatedSelected.add(people_name);
-    //         }
-
-    //         const updatedSelections = [...previousSelections];
-    //         updatedSelections[employeeIndex] = people_name;
-    //         setPreviousSelections3(updatedSelections);
-
-    //         return updatedSelected;
-    //     });
-    // };
+    
 
     const handleChange3 = (index: number, field: string, value: string) => {
         setEmployeeDetails3((prevDetails) => {
@@ -2255,7 +2265,7 @@ const AddTaxiBookings: React.FC = () => {
                                 </button>
                             )}
                         </Tab>
-                        {spoc_admin_id && (
+                        {/* {spoc_admin_id && ( */}
                             <Tab as={Fragment}>
                                 {({ selected }) => (
                                     <button
@@ -2267,7 +2277,7 @@ const AddTaxiBookings: React.FC = () => {
                                     </button>
                                 )}
                             </Tab>
-                        )}
+                        {/* )} */}
                     </Tab.List>
                     <Tab.Panels>
                         <Tab.Panel>

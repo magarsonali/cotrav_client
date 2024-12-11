@@ -1283,7 +1283,7 @@ const Hotel: React.FC = () => {
             Swal.fire({
                 title: 'Error',
                 text: 'An error occurred while processing your request. Please try again later.',
-                icon: 'error',
+                icon: 'success',
                 customClass:'sweet-alerts',
             });
         }
