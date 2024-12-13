@@ -38,6 +38,7 @@ interface InputState {
     gender: string;
     id_proof_type: string;
     id_proof_no: string;
+    Flight_Type: string;
     // employeeDetails: Employee[];
 }
 interface Airport {
@@ -190,6 +191,7 @@ const AddTaxiBookings: React.FC = () => {
         assessment_code: '',
         card: '',
         Trip_Type: '',
+        Flight_Type: '',
     });
 
     const [Return, setReturn] = useState(false);
@@ -332,7 +334,7 @@ const AddTaxiBookings: React.FC = () => {
             console.error('Error fetching :', error);
         }
     };
-    const [employeeDetails, setEmployeeDetails] = useState<Array<Employee | {}| null>>([]);
+    const [employeeDetails, setEmployeeDetails] = useState<Array<Employee | {} | null>>([]);
     const [selectedEmployees, setSelectedEmployees] = useState<Set<string>>(new Set());
     const [previousSelections, setPreviousSelections] = useState<Array<string | null>>([]);
     const [errorMessage, setErrorMessage] = useState<string | null>(null);
@@ -519,6 +521,7 @@ const AddTaxiBookings: React.FC = () => {
                     formData.append('ass_code', inputValues.assessment_code);
                     formData.append('assessment_city', inputValues.assessment_city);
                     formData.append('trip_type', inputValues.Trip_Type);
+                    formData.append('flight_type', inputValues.Flight_Type);
                     formData.append('seat_type', selectClass);
                     formData.append('return_date', inputValues.Return_DateTime);
                     formData.append('send_sms', send_sms);
@@ -599,6 +602,7 @@ const AddTaxiBookings: React.FC = () => {
                     formData.append('ass_code', inputValues.assessment_code);
                     formData.append('assessment_city', inputValues.assessment_city);
                     formData.append('trip_type', inputValues.Trip_Type);
+                    formData.append('flight_type', inputValues.Flight_Type);
                     formData.append('seat_type', selectClass);
                     formData.append('return_date', inputValues.Return_DateTime);
                     formData.append('send_sms', send_sms);
@@ -677,6 +681,7 @@ const AddTaxiBookings: React.FC = () => {
                     key: station.id,
                     value: `${station.airport_municipality} - ${station.airport_name} (${station.airport_iata_code})`,
                     label: `${station.airport_municipality} - ${station.airport_name} (${station.airport_iata_code})`,
+                    isoCountry: station.airport_iso_country, // Include ISO country
                 }));
 
                 setRowAirport(airportData); // Set the array of airport data
@@ -708,6 +713,8 @@ const AddTaxiBookings: React.FC = () => {
             setInputValues({ ...inputValues, to_city: '' });
         }
     };
+    const [fromCityIsoCountry, setFromCityIsoCountry] = useState(''); // Add this state for ISO country
+    const [ToCityIsoCountry, setToCityIsoCountry] = useState(''); // Add this state for ISO country
 
     const SortAirport = (searchQuery: string, setFromCity: (value: string) => void) => {
         const autocompleteList = document.getElementById('autocomplete-list');
@@ -755,8 +762,12 @@ const AddTaxiBookings: React.FC = () => {
             // Add click event to select the option
             optionDiv.addEventListener('click', function () {
                 const selectedText = optionDiv.textContent || '';
+                const selectedIsoCountry = airport.airport_iso_country; // Capture the airport_iso_country
+
                 (searchInput as HTMLInputElement).value = selectedText; // Set input value
                 setFromCity(selectedText); // Update state with the selected airport
+                setFromCityIsoCountry(selectedIsoCountry); // Update state with the selected airport's ISO country
+
                 autocompleteList.innerHTML = ''; // Clear the list after selection
             });
 
@@ -809,8 +820,12 @@ const AddTaxiBookings: React.FC = () => {
             // Add click event to select the option
             optionDiv.addEventListener('click', function () {
                 const selectedText = optionDiv.textContent || '';
+                const selectedIsoCountry = airport.airport_iso_country; // Capture the airport_iso_country
+
                 (searchInput2 as HTMLInputElement).value = selectedText; // Set input value
                 setToCity(selectedText); // Update state with the selected airport
+                setToCityIsoCountry(selectedIsoCountry); // Update state with the selected airport's ISO country
+
                 autocompleteList2.innerHTML = ''; // Clear the list after selection
             });
 
@@ -889,13 +904,13 @@ const AddTaxiBookings: React.FC = () => {
     //     if (dates.length) {
     //         const date = dates[0];
     //         const now = new Date();
-    
+
     //         // Calculate the time 6 hours from now
     //         const sixHoursLater = new Date(now.getTime() + 6 * 60 * 60 * 1000);
-    
+
     //         // Check if 6 hours from now crosses midnight
     //         const crossesMidnight = sixHoursLater.getDate() !== now.getDate();
-    
+
     //         // If it crosses midnight, disable the current date
     //         if (crossesMidnight) {
     //             const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
@@ -906,33 +921,33 @@ const AddTaxiBookings: React.FC = () => {
     //                 return;
     //             }
     //         }
-    
+
     //         const isToday =
     //             date.getDate() === now.getDate() &&
     //             date.getMonth() === now.getMonth() &&
     //             date.getFullYear() === now.getFullYear();
-    
+
     //         // Round minutes to the nearest 5
     //         const roundMinutes = (minutes: number) => {
     //             return Math.ceil(minutes / 5) * 5;
     //         };
-    
+
     //         if (isToday) {
     //             const minTime = new Date(now.getTime() + 6 * 60 * 60 * 1000); // 6 hours from now
     //             let roundedMinutes = roundMinutes(minTime.getMinutes());
-    
+
     //             // If rounded minutes are 60, increment the hour
     //             if (roundedMinutes === 60) {
     //                 minTime.setHours(minTime.getHours() + 1);
     //                 roundedMinutes = 0;
     //             }
-    
+
     //             minTime.setMinutes(roundedMinutes);
     //             const minTimeString = `${minTime.getHours()}:${minTime
     //                 .getMinutes()
     //                 .toString()
     //                 .padStart(2, '0')}`;
-    
+
     //             if (date.getTime() < minTime.getTime()) {
     //                 date.setHours(minTime.getHours());
     //                 date.setMinutes(minTime.getMinutes());
@@ -942,18 +957,18 @@ const AddTaxiBookings: React.FC = () => {
     //         } else {
     //             instance.set('minTime', '00:00');
     //         }
-    
+
     //         // Round the selected date's minutes to the nearest 5
     //         let selectedMinutes = roundMinutes(date.getMinutes());
-    
+
     //         // If selected minutes are 60, increment the hour
     //         if (selectedMinutes === 60) {
     //             date.setHours(date.getHours() + 1);
     //             selectedMinutes = 0;
     //         }
-    
+
     //         date.setMinutes(selectedMinutes);
-    
+
     //         const formattedDate = formatDate(date);
     //         handleInputChange('departure_date', formattedDate);
     //         field.onChange(formattedDate); // Call field.onChange with the formatted date
@@ -1173,6 +1188,31 @@ const AddTaxiBookings: React.FC = () => {
                                         </div>
                                     </div>
                                 )}
+                                <div className="flex flex-row items-center w-full gap-4 mt-5">
+                                    <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                        Flight Type<span>*</span>
+                                    </label>
+                                    <div className="sm:flex-row flex-col center w-full">
+                                        <select
+                                            id="Flight_Type"
+                                            className="form-select text-white-dark"
+                                            {...register('Flight_Type', { required: 'Select the Trip type' })}
+                                            onChange={(e) => {
+                                                handleInputChange('Flight_Type', e.target.value);
+                                                clearErrors('Flight_Type');
+                                            }}
+                                        >
+                                            <option value="">--Select--</option>
+                                            {fromCityIsoCountry === 'IN' && ToCityIsoCountry === 'IN' ? (
+                                                <option value="Domestic">Domestic</option>
+                                            ) : (
+                                                <option value="International">International</option>
+                                            )}
+                                        </select>
+                                        {errors.Flight_Type && <p style={{ color: 'red', fontSize: '10px' }}>{String(errors.Flight_Type.message)}</p>}
+                                    </div>
+                                </div>
+
                                 {hasSingleEmployee === 0 && (
                                     <div className="flex flex-row items-center w-full gap-4 mt-5">
                                         <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
@@ -1383,51 +1423,48 @@ const AddTaxiBookings: React.FC = () => {
                         {hasSingleEmployee === 0 && numberOfEmployees > 0 && (
                             <>
                                 <div>
-                                <h5 className="heading_text font-bold dark:text-white-light ml-2 text-center">Employee Details</h5>
+                                    <h5 className="heading_text font-bold dark:text-white-light ml-2 text-center">Employee Details</h5>
                                 </div>
                                 <br />
                                 <div className="grid lg:grid-cols-1 p-2 Add_form space-y-2 ">
-                                {[...Array(numberOfEmployees)].map((_, index) => {
-                                  const employeeKey = `employee${index + 1}` as keyof InputState;
-                    // Filter options to exclude already selected employees
-                    const availableOptions = employee
-                        .filter(
-                            (emp) =>
-                                !selectedEmployees.has(emp.people_name) || 
-                                emp.people_name === previousSelections[index]
-                        )
-                        .map((emp) => ({
-                            value: emp.people_name,
-                            label: `${emp.people_name} | ${emp.people_cid}`,
-                        }));
+                                    {[...Array(numberOfEmployees)].map((_, index) => {
+                                        const employeeKey = `employee${index + 1}` as keyof InputState;
+                                        // Filter options to exclude already selected employees
+                                        const availableOptions = employee
+                                            .filter((emp) => !selectedEmployees.has(emp.people_name) || emp.people_name === previousSelections[index])
+                                            .map((emp) => ({
+                                                value: emp.people_name,
+                                                label: `${emp.people_name} | ${emp.people_cid}`,
+                                            }));
 
-                    return (
-                        <div key={index} className="flex flex-row w-full gap-4">
-                            <label htmlFor={`employee${index + 1}`} className="mb-0 mt-3 label_width_employee sm:ltr:mr-2 rtl:ml-2">
-                                Employee {index + 1} <span>*</span>
-                            </label>
-                            <div className="grid lg:grid-cols-4 mt-3 w-full">
-                                <div className="mb-3">
-                                    <Select
-                                        id={`employee${index + 1}`}
-                                        className='Select2'
-                                        options={availableOptions}
-                                        value={
-                                            employeeDetails[index] && (employeeDetails[index] as Employee).people_name
-                                                ? {
-                                                      value: (employeeDetails[index] as Employee).people_name,
-                                                      label: `${(employeeDetails[index] as Employee).people_name} | ${(employeeDetails[index] as Employee).people_cid}`,
-                                                  }
-                                                : null
-                                        }
-                                        onChange={(selectedOption) => {
-                                            handleEvent(index, selectedOption?.value || null);clearAllErrors(index);
-                                        }}
-                                        isSearchable
-                                        isClearable
-                                    />
-                                      {reqerrors[employeeKey] && <div className="error">{reqerrors[employeeKey]}</div>}
-                                </div>
+                                        return (
+                                            <div key={index} className="flex flex-row w-full gap-4">
+                                                <label htmlFor={`employee${index + 1}`} className="mb-0 mt-3 label_width_employee sm:ltr:mr-2 rtl:ml-2">
+                                                    Employee {index + 1} <span>*</span>
+                                                </label>
+                                                <div className="grid lg:grid-cols-4 mt-3 w-full">
+                                                    <div className="mb-3">
+                                                        <Select
+                                                            id={`employee${index + 1}`}
+                                                            className="Select2"
+                                                            options={availableOptions}
+                                                            value={
+                                                                employeeDetails[index] && (employeeDetails[index] as Employee).people_name
+                                                                    ? {
+                                                                          value: (employeeDetails[index] as Employee).people_name,
+                                                                          label: `${(employeeDetails[index] as Employee).people_name} | ${(employeeDetails[index] as Employee).people_cid}`,
+                                                                      }
+                                                                    : null
+                                                            }
+                                                            onChange={(selectedOption) => {
+                                                                handleEvent(index, selectedOption?.value || null);
+                                                                clearAllErrors(index);
+                                                            }}
+                                                            isSearchable
+                                                            isClearable
+                                                        />
+                                                        {reqerrors[employeeKey] && <div className="error">{reqerrors[employeeKey]}</div>}
+                                                    </div>
                                                     <div className="sm:flex-row flex-col mb-3 center w-full">
                                                         <input
                                                             id={`contact_number${index + 1}`}
@@ -1513,7 +1550,6 @@ const AddTaxiBookings: React.FC = () => {
                                         )} */}
                                                         {/* {reqerrors[genderKey] && <div className="error">{reqerrors[genderKey]}</div>} */}
                                                     </div>
-                                                   
                                                 </div>
                                             </div>
                                         );
