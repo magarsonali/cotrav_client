@@ -120,7 +120,10 @@
     background: transparent;
     --tw-ring-color: transparent;
 }
-
+.flatpickr-time {
+    height: 28px !important;
+    border-top: 1px solid #e6e6e6;
+}
 .dark .flatpickr-calendar .flatpickr-time input:hover,
 .dark .flatpickr-calendar .flatpickr-time .flatpickr-am-pm:hover {
     background-color: #0e1726;
@@ -197,7 +200,7 @@
     color: White !important;
 }
 .flatpickr-day{
-    height: 30px !important;
+    height: 25px !important;
     line-height: 30px !important;
     font-size: 12px !important;
 }

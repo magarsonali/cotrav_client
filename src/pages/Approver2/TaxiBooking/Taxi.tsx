@@ -1355,8 +1355,8 @@ const [selectedBookingType, setSelectedBookingType] = useState([]);
        if (confirmation.isConfirmed) {
          // Immediately show "Accepted"
          Swal.fire({
-          title: 'Booking Accepted',
-          html: `<span style="color: green;">The booking has been successfully accept</span><br/><span style="color:blue;">Booking ID: ${reference_no}</span>`,
+          title: 'Booking Approved',
+          html: `<span style="color: green;">The booking has been successfully approved</span><br/><span style="color:blue;">Booking ID: ${reference_no}</span>`,
           
           icon: 'success',
           customClass: 'sweet-alerts',
