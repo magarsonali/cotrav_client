@@ -19,6 +19,9 @@ interface Passenger {
     // Add other properties if needed
 }
 interface PackageData {
+    feedback_detail: null;
+    issue_types: string;
+    booking_status: string;
     rate_name: string; // Add other properties as needed
     kms: string; // Add other properties as needed
     hours: string;
@@ -63,7 +66,7 @@ interface PackageData {
     approver2_name: string;
     approver2_contact: number;
     approver1_contact: number;
-    auth_reject_reason:string;
+    auth_reject_reason: string;
     rating: string;
     issue_type: string;
     feedback_comment: string;
@@ -71,7 +74,14 @@ interface PackageData {
 interface InputState {
     Comment: string;
 }
-
+type FeedbackType = {
+    id: string;
+    type: string;
+};
+interface FeedbackDetails {
+    id: string;
+    feedback_detail: string;
+}
 const ActveUnassignHotelDetail: React.FC = () => {
     useAuth();
 
@@ -96,10 +106,16 @@ const ActveUnassignHotelDetail: React.FC = () => {
     });
     const spoc_id = localStorage.getItem('spoc_id');
     // console.log(spoc_id);
+     const [modal3, setModal3] = useState(false);
+        const [booking_ids, setBooking_id] = useState('');
+        const [feedbackTypes, setFeedbackTypes] = useState<FeedbackType[]>([]);
+        const [feedbackDetails, setFeedbackDetails] = useState<FeedbackDetails[]>([]);
+        const [selectedFeedback, setSelectedFeedback] = useState<string | null>(null);
+        const [selectedFeedbackDetails, setSelectedFeedbackDetails] = useState<string | null>(null);
     const [isuueType, setIssueType] = useState<string>('--Select One--');
     const [rating, setRating] = useState(0); // Track selected rating
     const [Comment, setComment] = useState('');
-  
+
     const issues = (e: any) => {
         setIssueType(e);
         // console.log(e);
@@ -112,109 +128,169 @@ const ActveUnassignHotelDetail: React.FC = () => {
         setComment(e);
     };
     const handlesubmit = async () => {
-        try {
-            if (!access_token || !spoc_id) {
-                Swal.fire({
-                    icon: 'warning',
-                    title: 'Missing Details',
-                    text: 'Access token or user ID is missing. Please try again.',
-                    customClass: 'sweet-alerts',
-                });
-                return;
-            }
- 
-            if (!rating) {
-                Swal.fire({
-                    title: 'Incomplete Feedback',
-                    text: 'Please provide a rating before submitting.',
-                    customClass: 'sweet-alerts',
-                });
-                return;
-            }
-            if (!Comment) {
-                Swal.fire({
-                    title: 'Incomplete Feedback',
-                    text: 'Please provide a remark before submitting.',
-                    customClass: 'sweet-alerts',
-                });
-                return;
-            }
+            try {
+                if (!access_token || !spoc_id) {
+                    Swal.fire({
+                        icon: 'warning',
+                        title: 'Missing Details',
+                        text: 'Access token or user ID is missing. Please try again.',
+                        customClass: 'sweet-alerts',
+                    });
+                    return;
+                }
     
-
-            
-            const booking_id = rowData.id;
-            const user_type = 'spoc';
-
-            const formData = new URLSearchParams();
-            formData.append('access_token', access_token);
-            formData.append('booking_id', booking_id);
-            formData.append('user_type', user_type);
-            formData.append('user_id', spoc_id);
-            formData.append('rating', rating.toString());
-            formData.append('comment', Comment.toString());
-            formData.append('issue_type', isuueType.toString());
-            // console.log(formData.toString());
-
-            const confirmation = await Swal.fire({
-                title: 'Submit Feedback?',
-                text: 'Do you want to proceed with submitting the feedback form? Once submitted, changes cannot be made.',
-                // icon: 'question',
-                showCancelButton: true,
-                confirmButtonColor: '#d33',
-                cancelButtonColor: '#3085d6',
-                confirmButtonText: 'Yes, Submit!',
-                customClass: 'sweet-alerts',
-            });
-
-            if (!confirmation.isConfirmed) {
-                return; // Exit if the user cancels the action
-            }
-
-            const response = await fetch(`${API_BASE_URL}/hotels/addHotelFeedbackBooking`, {
-                method: 'POST',
-                headers: {
-                    'Content-Type': 'application/x-www-form-urlencoded',
-                },
-                body: formData.toString(),
-            });
-
-            if (!response.ok) {
-                throw new Error('Network response was not ok');
-            }
-
-            const responseData = await response.json();
-            // console.log(responseData);
-
-            if (responseData.success == '1') {
-                Swal.fire({
-                    title: 'Feedback Submitted',
-                    text: 'The feedback has been successfully submitted.',
-                    icon: 'success',
+                // Check if rating is not provided
+                if (!rating) {
+                    Swal.fire({
+                        title: 'Incomplete Feedback',
+                        text: 'Please provide a rating before submitting.',
+                        customClass: 'sweet-alerts',
+                    });
+                    return;
+                }
+    
+                // If the rating is less than 5, validate issueType
+                if (rating < 5 && (!selectedFeedback || selectedFeedback === '--Select One--')) {
+                    Swal.fire({
+                        title: 'Incomplete Feedback',
+                        text: 'Please select the issue type before submitting',
+                        customClass: 'sweet-alerts',
+                    });
+                    return;
+                }
+                // If the rating is less than 5, validate issueType
+                if (rating < 5 && (!selectedFeedbackDetails || selectedFeedbackDetails === '--Select One--')) {
+                    Swal.fire({
+                        title: 'Incomplete Feedback',
+                        text: 'Please select the reason before submitting',
+                        customClass: 'sweet-alerts',
+                    });
+                    return;
+                }
+    
+                // Validate comment
+                if (!Comment) {
+                    Swal.fire({
+                        title: 'Incomplete Feedback',
+                        text: 'Please provide a comment before submitting.',
+                        customClass: 'sweet-alerts',
+                    });
+                    return;
+                }
+                const reference_no = reference;
+                const booking_id = booking_ids;
+                const user_type = 'spoc';
+    
+                const formData = new URLSearchParams();
+                formData.append('access_token', access_token);
+                formData.append('booking_id', booking_id);
+                formData.append('user_type', user_type);
+                formData.append('user_id', spoc_id);
+                formData.append('issue_detail', selectedFeedbackDetails?.toString() ?? 'null');
+                formData.append('issue_type', selectedFeedback?.toString() ?? '');
+    
+                formData.append('rating', rating.toString());
+                formData.append('comment', Comment.toString());
+    
+                console.log(formData.toString());
+    
+                const confirmation = await Swal.fire({
+                    title: 'Submit Feedback?',
+                    text: 'Do you want to proceed with submitting the feedback form? Once submitted, changes cannot be made.',
+                    showCancelButton: true,
+                    confirmButtonColor: '#d33',
+                    cancelButtonColor: '#3085d6',
+                    confirmButtonText: 'Yes, Submit!',
                     customClass: 'sweet-alerts',
-                }).then((result) => {
-                    if (result.isConfirmed) {
-                        window.location.reload(); // Reload the page after the user clicks "OK"
-                    }
                 });
-            }
-            else {
+    
+                if (!confirmation.isConfirmed) {
+                    return; // Exit if the user cancels the action
+                }
+    
+                const response = await fetch(`${API_BASE_URL}/hotels/addHotelFeedbackBooking`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/x-www-form-urlencoded',
+                    },
+                    body: formData.toString(),
+                });
+    
+                if (!response.ok) {
+                    throw new Error('Network response was not ok');
+                }
+    
+                const responseData = await response.json();
+                console.log(responseData);
+    
+                if (responseData.success == '1') {
+                    Swal.fire({
+                        title: 'Feedback Submitted',
+                        html: `<span style="color: green;">The feedback has been successfully submitted.</span><br/><span style="color:blue;">Booking ID: ${reference_no}</span>`,
+                        // text: 'The feedback has been successfully submitted.',
+                        icon: 'success',
+                        customClass: 'sweet-alerts',
+                    }).then((result) => {
+                        if (result.isConfirmed) {
+                            window.location.reload(); // Reload the page after the user clicks "OK"
+                        }
+                    });
+                } else {
+                    Swal.fire({
+                        icon: 'error',
+                        title: 'Submission Failed',
+                        text: responseData.message || 'Something went wrong while submitting feedback.',
+                        customClass: 'sweet-alerts',
+                    });
+                }
+            } catch (error) {
                 Swal.fire({
                     icon: 'error',
-                    title: 'Submission Failed',
-                    text: responseData.message || 'Something went wrong while submitting feedback.',
+                    title: 'Error',
+                    text: 'An unexpected error occurred.',
                     customClass: 'sweet-alerts',
                 });
+                console.error('Error submitting feedback:', error);
             }
-        } catch (error) {
-            Swal.fire({
-                icon: 'error',
-                title: 'Error',
-                text: 'An unexpected error occurred.',
-                customClass: 'sweet-alerts',
-            });
-            // console.error('Error submitting feedback:', error);
-        }
-    };
+        };
+        useEffect(() => {
+            const timer = setTimeout(() => {
+                if (selectedFeedback && access_token) {
+                    const sendFeedbackToAPI = async () => {
+                        try {
+                            const formData = new URLSearchParams();
+                            formData.append('access_token', access_token);
+                            formData.append('type_id', selectedFeedback);
+    
+                            const response = await fetch(`${API_BASE_URL}/getFeedbackDetails`, {
+                                method: 'POST',
+                                headers: {
+                                    'Content-Type': 'application/x-www-form-urlencoded',
+                                },
+                                body: formData.toString(),
+                            });
+    
+                            if (!response.ok) {
+                                throw new Error('Network response was not ok');
+                            }
+    
+                            const responseData = await response.json();
+                            // console.log(responseData);
+                            const feedback = responseData.result;
+                            setFeedbackDetails(feedback);
+                            // console.log(feedback);
+                            // console.log('Feedback submitted successfully:', responseData);
+                        } catch (error) {
+                            console.error('Error submitting feedback:', error);
+                        }
+                    };
+    
+                    sendFeedbackToAPI();
+                }
+            }, 500); // Delay by 500ms
+    
+            return () => clearTimeout(timer); // Cleanup the timer
+        }, [selectedFeedback]);
     const [currentBookingIndex, setCurrentBookingIndex] = useState(index);
     const [fetchBookingId, setFetchBookingId] = useState<number | null>(null); // Change to single number
     const [bookingIds, setBookingIds] = useState<number[]>([]); // Explicitly specify type here
@@ -281,7 +357,6 @@ const ActveUnassignHotelDetail: React.FC = () => {
         }
     };
     const renderNavigationButtons = () => {
-      
         const data = bookingIds.length - 1;
         // console.log(data);
         const isLastBooking = currentBookingIndex === data;
@@ -297,7 +372,7 @@ const ActveUnassignHotelDetail: React.FC = () => {
                     </div>
                 )}
 
-<button type="submit" className="btn btn-outline-success"  onClick={() => Approve({ reference_no: reference, invoice_id })}>
+                <button type="submit" className="btn btn-outline-success" onClick={() => Approve({ reference_no: reference, invoice_id })}>
                     Approve
                 </button>
                 <button type="submit" className="btn btn-outline-danger" onClick={() => setModal1(true)}>
@@ -339,6 +414,9 @@ const ActveUnassignHotelDetail: React.FC = () => {
                     // console.log(responseData);
                     const data = responseData.response.BookingDetail;
                     // console.log(data);
+                    const data2 = data.Feedback_type; // Feedback types array
+                    setFeedbackTypes(data2);
+                    setBooking_id(data.id);
                     const ref = data.reference_no;
                     // console.log(ref);
                     setReference(ref);
@@ -406,7 +484,7 @@ const ActveUnassignHotelDetail: React.FC = () => {
                         Swal.fire({
                             title: 'Booking Accepted',
                             html: `<span style="color: green;">The booking has been successfully accept</span><br/><span style="color:blue;">Booking ID: ${reference_no}</span>`,
-                            
+
                             icon: 'success',
                             customClass: 'sweet-alerts',
                         });
@@ -479,7 +557,7 @@ const ActveUnassignHotelDetail: React.FC = () => {
                         Swal.fire({
                             title: 'Booking Rejected',
                             html: `<span style="color: red;">The booking has been successfully rejected</span><br/><strong>Booking ID: ${reference_no}</strong>`,
-                           
+
                             icon: 'error',
                             customClass: 'sweet-alerts',
                         });
@@ -605,6 +683,7 @@ const ActveUnassignHotelDetail: React.FC = () => {
         checkFile();
     }, [Ticket]);
     const handleClear = () => {
+        setModal3(false);
         setModal1(false);
         setInputValues({
             Comment: '',
@@ -613,6 +692,149 @@ const ActveUnassignHotelDetail: React.FC = () => {
     return (
         <div className="panel">
             {status === '1' && renderNavigationButtons()}
+            {Data && (
+                <div className="mb-5">
+                    <Transition appear show={modal3} as={Fragment}>
+                        <Dialog as="div" open={modal3} onClose={() => setModal3(false)}>
+                            <Transition.Child
+                                as={Fragment}
+                                enter="ease-out duration-300"
+                                enterFrom="opacity-0"
+                                enterTo="opacity-100"
+                                leave="ease-in duration-200"
+                                leaveFrom="opacity-100"
+                                leaveTo="opacity-0"
+                            >
+                                <div className="fixed inset-0" />
+                            </Transition.Child>
+
+                            <div className="fixed inset-0 z-[999] overflow-y-auto bg-[black]/60">
+                                <div className="flex min-h-screen items-start justify-center px-4" style={{ width: '30%', margin: 'auto' }}>
+                                    <Transition.Child
+                                        as={Fragment}
+                                        enter="ease-out duration-300"
+                                        enterFrom="opacity-0 scale-95"
+                                        enterTo="opacity-100 scale-100"
+                                        leave="ease-in duration-200"
+                                        leaveFrom="opacity-100 scale-100"
+                                        leaveTo="opacity-0 scale-95"
+                                    >
+                                        <Dialog.Panel as="div" className="panel my-8 w-full max-w-lg overflow-hidden rounded-lg border-0 p-0 text-black dark:text-white-dark">
+                                            <div className="flex items-center justify-between bg-[#fbfbfb] px-5 py-3 dark:bg-[#121c2c]">
+                                                <div className="text-sm font-bold">Feedback Form</div>
+                                                <button type="button" className="text-white-dark hover:text-dark" style={{ color: 'red' }} onClick={() => handleClear()}>
+                                                    <IconX />
+                                                </button>
+                                            </div>
+
+                                            <div className="p-5 space-y-5 ">
+                                                {/* Rating */}
+
+                                                <table className="table-auto w-full">
+                                                    <tbody className="table_border">
+                                                        {/* Rating */}
+                                                        <tr>
+                                                            <td className="text-xs">Rating</td>
+                                                            <td className="text-xs">
+                                                                {!Data.rating || Data.rating === 'null' ? (
+                                                                    <div className="flex gap-4">
+                                                                        {[1, 2, 3, 4, 5].map((starValue) => (
+                                                                            <FaStar
+                                                                                key={starValue}
+                                                                                size={23}
+                                                                                className="cursor-pointer"
+                                                                                color={starValue <= rating ? '#FFD700' : '#C0C0C0'}
+                                                                                onClick={() => handleRatingChange(starValue)}
+                                                                            />
+                                                                        ))}
+                                                                    </div>
+                                                                ) : (
+                                                                    <div className="flex gap-3">
+                                                                        {[1, 2, 3, 4, 5].map((starValue) => (
+                                                                            <FaStar key={starValue} size={20} color={starValue <= Number(Data.rating) ? '#FFD700' : '#C0C0C0'} />
+                                                                        ))}
+                                                                    </div>
+                                                                )}
+                                                            </td>
+                                                        </tr>
+
+                                                        {/* Issue Type */}
+                                                        {rating < 5 && Data.rating !== '5' && (
+                                                            <tr>
+                                                                <td className="text-xs">Issue Type</td>
+                                                                <td className="text-xs">
+                                                                    {Data.issue_types === null || Data.issue_types === 'null' ? (
+                                                                        <select id="ctnSelect1" className="form-select text-white-dark" onChange={(e) => setSelectedFeedback(e.target.value)}>
+                                                                            <option value="">--Select One--</option>
+                                                                            {feedbackTypes.map((feedback, index) => (
+                                                                                <option key={index} value={feedback.id}>
+                                                                                    {feedback.type}
+                                                                                </option>
+                                                                            ))}
+                                                                        </select>
+                                                                    ) : (
+                                                                        <div className="text-xs">{Data.issue_types}</div>
+                                                                    )}
+                                                                </td>
+                                                            </tr>
+                                                        )}
+
+                                                        {/* Feedback Reason */}
+                                                        {rating < 5 && Data.rating !== '5' && (
+                                                            <tr>
+                                                                <td className="text-xs">selected Reason</td>
+                                                                <td className="text-xs">
+                                                                    {Data.feedback_detail === null || Data.feedback_detail === 'null' ? (
+                                                                        <select id="ctnSelect2" className="form-select text-white-dark" onChange={(e) => setSelectedFeedbackDetails(e.target.value)}>
+                                                                            <option value="">--Select One--</option>
+                                                                            {feedbackDetails.map((detail, index) => (
+                                                                                <option key={index} value={detail.id}>
+                                                                                    {detail.feedback_detail}
+                                                                                </option>
+                                                                            ))}
+                                                                        </select>
+                                                                    ) : (
+                                                                        <div className="text-xs">{Data.feedback_detail}</div>
+                                                                    )}
+                                                                </td>
+                                                            </tr>
+                                                        )}
+
+                                                        {/* Comments */}
+                                                        <tr>
+                                                            <td className="text-xs">Remark</td>
+                                                            <td className="text-xs">
+                                                                {!Data.feedback_comment || Data.feedback_comment === 'null' ? (
+                                                                    <textarea id="comment" placeholder="Enter your remark" className="textarea" onChange={(e) => handlecomment(e.target.value)} />
+                                                                ) : (
+                                                                    <div className="text-xs">{Data.feedback_comment}</div>
+                                                                )}
+                                                            </td>
+                                                        </tr>
+                                                    </tbody>
+                                                </table>
+
+                                                {(Data.rating === null || Data.rating === 'null') && (
+                                                    <div className="mt-8 flex items-center justify-end">
+                                                        <button type="button" className="btn btn-danger" onClick={() => handleClear()}>
+                                                            Close
+                                                        </button>
+                                                        <button type="submit" className="btn btn-primary ltr:ml-4 rtl:mr-4" onClick={handlesubmit}>
+                                                            Submit
+                                                        </button>
+                                                    </div>
+                                                )}
+                                            </div>
+
+                                            {/* Submit and Close Buttons */}
+                                        </Dialog.Panel>
+                                    </Transition.Child>
+                                </div>
+                            </div>
+                        </Dialog>
+                    </Transition>
+                </div>
+            )}
             <div className="mb-5">
                 <Transition appear show={modal1} as={Fragment}>
                     <Dialog as="div" open={modal1} onClose={() => setModal1(true)}>
@@ -681,7 +903,47 @@ const ActveUnassignHotelDetail: React.FC = () => {
                     <IconLoader className="w-full h-12 animate-[spin_2s_linear_infinite] inline-block align-middle ltr:ml-2 rtl:mr-2 shrink-0" />
                 </div>
             ) : (
+                <div>
+                    {Data && (
+                 <div>
+                    {Data.arrival_datetime && Data.status && new Date() > new Date(Data.arrival_datetime.toString()) && (
+                                                    <div>
+                                                        <div className="flex md:items-center md:flex-row flex-col">
+                                                            <div className="ltr:ml-auto rtl:mr-auto flex gap-2">
+                                                                {/* Check if rating is null or not, and display feedback button if necessary */}
+                                                                {(Data.rating === null || Data.rating === 'null') && (
+                                                                    <button className="btn button_color btn-success test2" onClick={() => setModal3(true)}>
+                                                                        FeedBack
+                                                                    </button>
+                                                                )}
+                                                                {/* If rating is assigned, show the star rating */}
+                                                                {Data.rating !== null && Data.rating !== 'null' && (
+                                                                    <div className="flex" onClick={() => setModal3(true)}>
+                                                                        <label htmlFor="horizontalPassword" className="mb-0 sm:w-1/2 sm:ltr:mr-2 rtl:ml-2 text-xs">
+                                                                            User Rating
+                                                                        </label>
+                                                                        {[1, 2, 3, 4, 5].map((starValue) => (
+                                                                            <FaStar
+                                                                                key={starValue}
+                                                                                size={15}
+                                                                                color={
+                                                                                    starValue <= Number(Data.rating) // Convert Data.rating to number
+                                                                                        ? '#FFD700'
+                                                                                        : '#C0C0C0'
+                                                                                }
+                                                                            />
+                                                                        ))}
+                                                                    </div>
+                                                                )}
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                )}
+                                                </div>
+                    )}
+                                        
                 <div className="flex flex-wrap justify-center ">
+
                     {rowData.status == 'Approved' && (
                         <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-3">
                             <div className="py-4 px-6  md:py-6 md:px-5 lg:py-8 lg:px-5 ">
@@ -736,7 +998,7 @@ const ActveUnassignHotelDetail: React.FC = () => {
                                                             <td className="mb-5 mr-5 table-cell">No. of Nights</td>
                                                             <td className="mb-5 mr-5 table-cell">{rowData.days}</td>
                                                         </tr>
-                                                   
+
                                                         {has_assessment_codes && (
                                                             <tr>
                                                                 <td className="mb-5 mr-5 table-cell">Assessment Code / Project Code:</td>
@@ -808,22 +1070,22 @@ const ActveUnassignHotelDetail: React.FC = () => {
                                             <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">SPOC DETAILS</h5>
                                             <div className=" overflow-x-auto whitespace-nowrap table-bordered table-striped">
                                                 <table className="w-full table-auto table-striped">
-                                                    {Data &&(
-                                    <tbody>
-                                        <tr>
-                                            <td className="mb-5 mr-5 table-cell">Name</td>
-                                            <td className="mb-5 mr-5 table-cell">{Data.user_name}</td>
-                                        </tr>
-                                        <tr>
-                                            <td className="mb-5 mr-5 table-cell">Contact</td>
-                                            <td className="mb-5 mr-5 table-cell">{Data.user_contact}</td>
-                                        </tr>
-                                        <tr>
-                                            <td className="mb-5 mr-5 table-cell">Email</td>
-                                            <td className="mb-5 mr-5 table-cell">{Data.user_email}</td>
-                                        </tr>
-                                    </tbody>
-                                )}
+                                                    {Data && (
+                                                        <tbody>
+                                                            <tr>
+                                                                <td className="mb-5 mr-5 table-cell">Name</td>
+                                                                <td className="mb-5 mr-5 table-cell">{Data.user_name}</td>
+                                                            </tr>
+                                                            <tr>
+                                                                <td className="mb-5 mr-5 table-cell">Contact</td>
+                                                                <td className="mb-5 mr-5 table-cell">{Data.user_contact}</td>
+                                                            </tr>
+                                                            <tr>
+                                                                <td className="mb-5 mr-5 table-cell">Email</td>
+                                                                <td className="mb-5 mr-5 table-cell">{Data.user_email}</td>
+                                                            </tr>
+                                                        </tbody>
+                                                    )}
                                                 </table>
                                             </div>
                                         </div>
@@ -913,7 +1175,7 @@ const ActveUnassignHotelDetail: React.FC = () => {
                                                             <td className="mb-5 mr-5 table-cell">No. of Nights</td>
                                                             <td className="mb-5 mr-5 table-cell">{rowData.days}</td>
                                                         </tr>
-                                                     
+
                                                         {has_assessment_codes && (
                                                             <tr>
                                                                 <td className="mb-5 mr-5 table-cell">Assessment Code / Project Code:</td>
@@ -985,22 +1247,22 @@ const ActveUnassignHotelDetail: React.FC = () => {
                                             <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">SPOC DETAILS</h5>
                                             <div className=" overflow-x-auto whitespace-nowrap table-bordered table-striped">
                                                 <table className="w-full table-auto table-striped">
-                                                    {Data &&(
-                                    <tbody>
-                                        <tr>
-                                            <td className="mb-5 mr-5 table-cell">Name</td>
-                                            <td className="mb-5 mr-5 table-cell">{Data.user_name}</td>
-                                        </tr>
-                                        <tr>
-                                            <td className="mb-5 mr-5 table-cell">Contact</td>
-                                            <td className="mb-5 mr-5 table-cell">{Data.user_contact}</td>
-                                        </tr>
-                                        <tr>
-                                            <td className="mb-5 mr-5 table-cell">Email</td>
-                                            <td className="mb-5 mr-5 table-cell">{Data.user_email}</td>
-                                        </tr>
-                                    </tbody>
-                                )}
+                                                    {Data && (
+                                                        <tbody>
+                                                            <tr>
+                                                                <td className="mb-5 mr-5 table-cell">Name</td>
+                                                                <td className="mb-5 mr-5 table-cell">{Data.user_name}</td>
+                                                            </tr>
+                                                            <tr>
+                                                                <td className="mb-5 mr-5 table-cell">Contact</td>
+                                                                <td className="mb-5 mr-5 table-cell">{Data.user_contact}</td>
+                                                            </tr>
+                                                            <tr>
+                                                                <td className="mb-5 mr-5 table-cell">Email</td>
+                                                                <td className="mb-5 mr-5 table-cell">{Data.user_email}</td>
+                                                            </tr>
+                                                        </tbody>
+                                                    )}
                                                 </table>
                                             </div>
                                         </div>
@@ -1090,7 +1352,7 @@ const ActveUnassignHotelDetail: React.FC = () => {
                                                             <td className="mb-5 mr-5 table-cell">No. of Nights</td>
                                                             <td className="mb-5 mr-5 table-cell">{rowData.days}</td>
                                                         </tr>
-                                                        
+
                                                         {has_assessment_codes && (
                                                             <tr>
                                                                 <td className="mb-5 mr-5 table-cell">Assessment Code / Project Code:</td>
@@ -1162,22 +1424,22 @@ const ActveUnassignHotelDetail: React.FC = () => {
                                             <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">SPOC DETAILS</h5>
                                             <div className=" overflow-x-auto whitespace-nowrap table-bordered table-striped">
                                                 <table className="w-full table-auto table-striped">
-                                                    {Data &&(
-                                    <tbody>
-                                        <tr>
-                                            <td className="mb-5 mr-5 table-cell">Name</td>
-                                            <td className="mb-5 mr-5 table-cell">{Data.user_name}</td>
-                                        </tr>
-                                        <tr>
-                                            <td className="mb-5 mr-5 table-cell">Contact</td>
-                                            <td className="mb-5 mr-5 table-cell">{Data.user_contact}</td>
-                                        </tr>
-                                        <tr>
-                                            <td className="mb-5 mr-5 table-cell">Email</td>
-                                            <td className="mb-5 mr-5 table-cell">{Data.user_email}</td>
-                                        </tr>
-                                    </tbody>
-                                )}
+                                                    {Data && (
+                                                        <tbody>
+                                                            <tr>
+                                                                <td className="mb-5 mr-5 table-cell">Name</td>
+                                                                <td className="mb-5 mr-5 table-cell">{Data.user_name}</td>
+                                                            </tr>
+                                                            <tr>
+                                                                <td className="mb-5 mr-5 table-cell">Contact</td>
+                                                                <td className="mb-5 mr-5 table-cell">{Data.user_contact}</td>
+                                                            </tr>
+                                                            <tr>
+                                                                <td className="mb-5 mr-5 table-cell">Email</td>
+                                                                <td className="mb-5 mr-5 table-cell">{Data.user_email}</td>
+                                                            </tr>
+                                                        </tbody>
+                                                    )}
                                                 </table>
                                             </div>
                                         </div>
@@ -1267,7 +1529,7 @@ const ActveUnassignHotelDetail: React.FC = () => {
                                                             <td className="mb-5 mr-5 table-cell">No. of Nights</td>
                                                             <td className="mb-5 mr-5 table-cell">{rowData.days}</td>
                                                         </tr>
-                                                        
+
                                                         {has_assessment_codes && (
                                                             <tr>
                                                                 <td className="mb-5 mr-5 table-cell">Assessment Code / Project Code:</td>
@@ -1339,22 +1601,22 @@ const ActveUnassignHotelDetail: React.FC = () => {
                                             <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">SPOC DETAILS</h5>
                                             <div className=" overflow-x-auto whitespace-nowrap table-bordered table-striped">
                                                 <table className="w-full table-auto table-striped">
-                                                    {Data &&(
-                                    <tbody>
-                                        <tr>
-                                            <td className="mb-5 mr-5 table-cell">Name</td>
-                                            <td className="mb-5 mr-5 table-cell">{Data.user_name}</td>
-                                        </tr>
-                                        <tr>
-                                            <td className="mb-5 mr-5 table-cell">Contact</td>
-                                            <td className="mb-5 mr-5 table-cell">{Data.user_contact}</td>
-                                        </tr>
-                                        <tr>
-                                            <td className="mb-5 mr-5 table-cell">Email</td>
-                                            <td className="mb-5 mr-5 table-cell">{Data.user_email}</td>
-                                        </tr>
-                                    </tbody>
-                                )}
+                                                    {Data && (
+                                                        <tbody>
+                                                            <tr>
+                                                                <td className="mb-5 mr-5 table-cell">Name</td>
+                                                                <td className="mb-5 mr-5 table-cell">{Data.user_name}</td>
+                                                            </tr>
+                                                            <tr>
+                                                                <td className="mb-5 mr-5 table-cell">Contact</td>
+                                                                <td className="mb-5 mr-5 table-cell">{Data.user_contact}</td>
+                                                            </tr>
+                                                            <tr>
+                                                                <td className="mb-5 mr-5 table-cell">Email</td>
+                                                                <td className="mb-5 mr-5 table-cell">{Data.user_email}</td>
+                                                            </tr>
+                                                        </tbody>
+                                                    )}
                                                 </table>
                                             </div>
                                         </div>
@@ -1420,9 +1682,9 @@ const ActveUnassignHotelDetail: React.FC = () => {
                                                         </tr>
                                                         <tr>
                                                             <td className="mb-5 mr-5 table-cell">Rejection Reason</td>
-                                                            <td className="mb-5 mr-5 table-cell">{rowData.spoc_cancel_reason||'NA'}</td>
+                                                            <td className="mb-5 mr-5 table-cell">{rowData.spoc_cancel_reason || 'NA'}</td>
                                                         </tr>
-                                                            
+
                                                         {/* <tr>
                                         <td className="mb-5 mr-5 table-cell">Room Type Requested</td>
                                         <td className="mb-5 mr-5 table-cell">{rowData.room_type_name}<br/>{Data.room_type_2_name}</td>
@@ -1448,7 +1710,7 @@ const ActveUnassignHotelDetail: React.FC = () => {
                                                             <td className="mb-5 mr-5 table-cell">No. of Nights</td>
                                                             <td className="mb-5 mr-5 table-cell">{rowData.days}</td>
                                                         </tr>
-                                                      
+
                                                         {has_assessment_codes && (
                                                             <tr>
                                                                 <td className="mb-5 mr-5 table-cell">Assessment Code / Project Code:</td>
@@ -1520,22 +1782,22 @@ const ActveUnassignHotelDetail: React.FC = () => {
                                             <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">SPOC DETAILS</h5>
                                             <div className=" overflow-x-auto whitespace-nowrap table-bordered table-striped">
                                                 <table className="w-full table-auto table-striped">
-                                                    {Data &&(
-                                    <tbody>
-                                        <tr>
-                                            <td className="mb-5 mr-5 table-cell">Name</td>
-                                            <td className="mb-5 mr-5 table-cell">{Data.user_name}</td>
-                                        </tr>
-                                        <tr>
-                                            <td className="mb-5 mr-5 table-cell">Contact</td>
-                                            <td className="mb-5 mr-5 table-cell">{Data.user_contact}</td>
-                                        </tr>
-                                        <tr>
-                                            <td className="mb-5 mr-5 table-cell">Email</td>
-                                            <td className="mb-5 mr-5 table-cell">{Data.user_email}</td>
-                                        </tr>
-                                    </tbody>
-                                )}
+                                                    {Data && (
+                                                        <tbody>
+                                                            <tr>
+                                                                <td className="mb-5 mr-5 table-cell">Name</td>
+                                                                <td className="mb-5 mr-5 table-cell">{Data.user_name}</td>
+                                                            </tr>
+                                                            <tr>
+                                                                <td className="mb-5 mr-5 table-cell">Contact</td>
+                                                                <td className="mb-5 mr-5 table-cell">{Data.user_contact}</td>
+                                                            </tr>
+                                                            <tr>
+                                                                <td className="mb-5 mr-5 table-cell">Email</td>
+                                                                <td className="mb-5 mr-5 table-cell">{Data.user_email}</td>
+                                                            </tr>
+                                                        </tbody>
+                                                    )}
                                                 </table>
                                             </div>
                                         </div>
@@ -1629,7 +1891,7 @@ const ActveUnassignHotelDetail: React.FC = () => {
                                                             <td className="mb-5 mr-5 table-cell">No. of Nights</td>
                                                             <td className="mb-5 mr-5 table-cell">{rowData.days}</td>
                                                         </tr>
-                                                     
+
                                                         {has_assessment_codes && (
                                                             <tr>
                                                                 <td className="mb-5 mr-5 table-cell">Assessment Code / Project Code:</td>
@@ -1701,22 +1963,22 @@ const ActveUnassignHotelDetail: React.FC = () => {
                                             <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">SPOC DETAILS</h5>
                                             <div className=" overflow-x-auto whitespace-nowrap table-bordered table-striped">
                                                 <table className="w-full table-auto table-striped">
-                                                    {Data &&(
-                                    <tbody>
-                                        <tr>
-                                            <td className="mb-5 mr-5 table-cell">Name</td>
-                                            <td className="mb-5 mr-5 table-cell">{Data.user_name}</td>
-                                        </tr>
-                                        <tr>
-                                            <td className="mb-5 mr-5 table-cell">Contact</td>
-                                            <td className="mb-5 mr-5 table-cell">{Data.user_contact}</td>
-                                        </tr>
-                                        <tr>
-                                            <td className="mb-5 mr-5 table-cell">Email</td>
-                                            <td className="mb-5 mr-5 table-cell">{Data.user_email}</td>
-                                        </tr>
-                                    </tbody>
-                                )}
+                                                    {Data && (
+                                                        <tbody>
+                                                            <tr>
+                                                                <td className="mb-5 mr-5 table-cell">Name</td>
+                                                                <td className="mb-5 mr-5 table-cell">{Data.user_name}</td>
+                                                            </tr>
+                                                            <tr>
+                                                                <td className="mb-5 mr-5 table-cell">Contact</td>
+                                                                <td className="mb-5 mr-5 table-cell">{Data.user_contact}</td>
+                                                            </tr>
+                                                            <tr>
+                                                                <td className="mb-5 mr-5 table-cell">Email</td>
+                                                                <td className="mb-5 mr-5 table-cell">{Data.user_email}</td>
+                                                            </tr>
+                                                        </tbody>
+                                                    )}
                                                 </table>
                                             </div>
                                         </div>
@@ -1806,7 +2068,7 @@ const ActveUnassignHotelDetail: React.FC = () => {
                                                             <td className="mb-5 mr-5 table-cell">No. of Nights</td>
                                                             <td className="mb-5 mr-5 table-cell">{rowData.days}</td>
                                                         </tr>
-                                                  
+
                                                         {has_assessment_codes && (
                                                             <tr>
                                                                 <td className="mb-5 mr-5 table-cell">Assessment Code / Project Code:</td>
@@ -1872,22 +2134,22 @@ const ActveUnassignHotelDetail: React.FC = () => {
                                             <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">SPOC DETAILS</h5>
                                             <div className=" overflow-x-auto whitespace-nowrap table-bordered table-striped">
                                                 <table className="w-full table-auto table-striped">
-                                                    {Data &&(
-                                    <tbody>
-                                        <tr>
-                                            <td className="mb-5 mr-5 table-cell">Name</td>
-                                            <td className="mb-5 mr-5 table-cell">{Data.user_name}</td>
-                                        </tr>
-                                        <tr>
-                                            <td className="mb-5 mr-5 table-cell">Contact</td>
-                                            <td className="mb-5 mr-5 table-cell">{Data.user_contact}</td>
-                                        </tr>
-                                        <tr>
-                                            <td className="mb-5 mr-5 table-cell">Email</td>
-                                            <td className="mb-5 mr-5 table-cell">{Data.user_email}</td>
-                                        </tr>
-                                    </tbody>
-                                )}
+                                                    {Data && (
+                                                        <tbody>
+                                                            <tr>
+                                                                <td className="mb-5 mr-5 table-cell">Name</td>
+                                                                <td className="mb-5 mr-5 table-cell">{Data.user_name}</td>
+                                                            </tr>
+                                                            <tr>
+                                                                <td className="mb-5 mr-5 table-cell">Contact</td>
+                                                                <td className="mb-5 mr-5 table-cell">{Data.user_contact}</td>
+                                                            </tr>
+                                                            <tr>
+                                                                <td className="mb-5 mr-5 table-cell">Email</td>
+                                                                <td className="mb-5 mr-5 table-cell">{Data.user_email}</td>
+                                                            </tr>
+                                                        </tbody>
+                                                    )}
                                                 </table>
                                             </div>
                                         </div>
@@ -1996,10 +2258,10 @@ const ActveUnassignHotelDetail: React.FC = () => {
                                         <td className="mb-5 mr-5 table-cell">Room Type Requested</td>
                                         <td className="mb-5 mr-5 table-cell">{rowData.room_type_name}<br/>{Data.room_type_2_name}</td>
                                     </tr> */}
-                                      <tr>
-                                                            <td className="mb-5 mr-5 table-cell">Booking Status</td>
-                                                            <td className={`mb-5 mr-5 table-cell ${getStatusClass(Data.status)}`}>{rowData.status}</td>
-                                                        </tr>
+                                                            <tr>
+                                                                <td className="mb-5 mr-5 table-cell">Booking Status</td>
+                                                                <td className={`mb-5 mr-5 table-cell ${getStatusClass(Data.status)}`}>{rowData.status}</td>
+                                                            </tr>
                                                             <tr>
                                                                 <td className="mb-5 mr-5 table-cell">Location</td>
                                                                 <td className="mb-5 mr-5 table-cell">{Data.city}</td>
@@ -2021,7 +2283,7 @@ const ActveUnassignHotelDetail: React.FC = () => {
                                                                 <td className="mb-5 mr-5 table-cell">No. of Nights</td>
                                                                 <td className="mb-5 mr-5 table-cell">{Data.days}</td>
                                                             </tr>
-                                                            
+
                                                             {has_assessment_codes && (
                                                                 <tr>
                                                                     <td className="mb-5 mr-5 table-cell">Assessment Code / Project Code:</td>
@@ -2162,83 +2424,78 @@ const ActveUnassignHotelDetail: React.FC = () => {
                                     </div>
                                 </div>
                                 <div className="py-4 px-6  md:py-6 md:px-5 lg:py-8 lg:px-5 ">
-                                                <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
-                                                    <div className="py-7 px-6 cards-top-border">
-                                                        <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">FEEDBACK</h5>
-                                                        {Data && (
-                                                        <div className="overflow-x-auto whitespace-nowrap table-bordered table-striped">
-                                                            <table className="w-full table-auto table-striped">
-                                                                <tbody>
-                                                                    {!Data.rating || Data.rating === 'null' ? (
-                                                                        <tr>
-                                                                            <td className="mb-5 mr-5 table-cell">Rating</td>
-                                                                            <td className="mb-5 mr-5 table-cell">
-                                                                                <div className="flex gap-2">
-                                                                                    {[1, 2, 3, 4, 5].map((starValue) => (
-                                                                                        <FaStar
-                                                                                            key={starValue}
-                                                                                            size={20}
-                                                                                            className="cursor-pointer"
-                                                                                            color={starValue <= rating ? '#FFD700' : '#C0C0C0'} // Gold for selected, Silver for unselected
-                                                                                            onClick={() => handleRatingChange(starValue)} // Update rating on click
-                                                                                        />
-                                                                                    ))}
-                                                                                </div>
-                                                                            </td>
-                                                                        </tr>
-                                                                    ) : (
-                                                                        <tr>
-                                                                            <td className="mb-5 mr-5 table-cell">Rating</td>
-                                                                            <td className="mb-5 mr-5 table-cell">
-                                                                                <div className="flex gap-2">
-                                                                                    {[1, 2, 3, 4, 5].map((starValue) => (
-                                                                                        <FaStar
-                                                                                            key={starValue}
-                                                                                            size={20}
-                                                                                            color={
-                                                                                                starValue <= Number(Data.rating) // Convert Data.rating to number
-                                                                                                    ? '#FFD700'
-                                                                                                    : '#C0C0C0'
-                                                                                            }
-                                                                                        />
-                                                                                    ))}
-                                                                                </div>
-                                                                            </td>
-                                                                        </tr>
-                                                                    )}
-                                                                   
-                                                                    {!Data.feedback_comment || Data.feedback_comment === 'null' ? (
-                                                                        <tr>
-                                                                            <td className="mb-5 mr-5 table-cell">Remark</td>
-                                                                            <td className="mb-5 mr-5 table-cell">
-                                                                                <textarea
-                                                                                    id="horizontalPassword"
-                                                                                    placeholder="remark"
-                                                                                    className="textarea"
-                                                                                    onChange={(e) => handlecomment(e.target.value)}
+                                    <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
+                                        <div className="py-7 px-6 cards-top-border">
+                                            <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">FEEDBACK</h5>
+                                            {Data && (
+                                                <div className="overflow-x-auto whitespace-nowrap table-bordered table-striped">
+                                                    <table className="w-full table-auto table-striped">
+                                                        <tbody>
+                                                            {!Data.rating || Data.rating === 'null' ? (
+                                                                <tr>
+                                                                    <td className="mb-5 mr-5 table-cell">Rating</td>
+                                                                    <td className="mb-5 mr-5 table-cell">
+                                                                        <div className="flex gap-2">
+                                                                            {[1, 2, 3, 4, 5].map((starValue) => (
+                                                                                <FaStar
+                                                                                    key={starValue}
+                                                                                    size={20}
+                                                                                    className="cursor-pointer"
+                                                                                    color={starValue <= rating ? '#FFD700' : '#C0C0C0'} // Gold for selected, Silver for unselected
+                                                                                    onClick={() => handleRatingChange(starValue)} // Update rating on click
                                                                                 />
-                                                                            </td>
-                                                                        </tr>
-                                                                    ) : (
-                                                                        <tr>
-                                                                            <td className="mb-5 mr-5 table-cell">feedback comment</td>
-                                                                            <td className="mb-5 mr-5 table-cell">{Data.feedback_comment}</td>
-                                                                        </tr>
-                                                                    )}
-                                                                </tbody>
-                                                            </table>
-                                                            {(Data.issue_type == null || Data.feedback_comment == null || Data.rating == null) && (
-                                                                <div className="button-center item-center">
-                                                                    <button type="button" className="btn btn-primary mt-2" onClick={handlesubmit}>
-                                                                        Submit Feedback
-                                                                    </button>
-                                                                </div>
+                                                                            ))}
+                                                                        </div>
+                                                                    </td>
+                                                                </tr>
+                                                            ) : (
+                                                                <tr>
+                                                                    <td className="mb-5 mr-5 table-cell">Rating</td>
+                                                                    <td className="mb-5 mr-5 table-cell">
+                                                                        <div className="flex gap-2">
+                                                                            {[1, 2, 3, 4, 5].map((starValue) => (
+                                                                                <FaStar
+                                                                                    key={starValue}
+                                                                                    size={20}
+                                                                                    color={
+                                                                                        starValue <= Number(Data.rating) // Convert Data.rating to number
+                                                                                            ? '#FFD700'
+                                                                                            : '#C0C0C0'
+                                                                                    }
+                                                                                />
+                                                                            ))}
+                                                                        </div>
+                                                                    </td>
+                                                                </tr>
                                                             )}
+
+                                                            {!Data.feedback_comment || Data.feedback_comment === 'null' ? (
+                                                                <tr>
+                                                                    <td className="mb-5 mr-5 table-cell">Remark</td>
+                                                                    <td className="mb-5 mr-5 table-cell">
+                                                                        <textarea id="horizontalPassword" placeholder="remark" className="textarea" onChange={(e) => handlecomment(e.target.value)} />
+                                                                    </td>
+                                                                </tr>
+                                                            ) : (
+                                                                <tr>
+                                                                    <td className="mb-5 mr-5 table-cell">feedback comment</td>
+                                                                    <td className="mb-5 mr-5 table-cell">{Data.feedback_comment}</td>
+                                                                </tr>
+                                                            )}
+                                                        </tbody>
+                                                    </table>
+                                                    {(Data.issue_type == null || Data.feedback_comment == null || Data.rating == null) && (
+                                                        <div className="button-center item-center">
+                                                            <button type="button" className="btn btn-primary mt-2" onClick={handlesubmit}>
+                                                                Submit Feedback
+                                                            </button>
                                                         </div>
-                                                        )}
-                                                    </div>
+                                                    )}
                                                 </div>
-                                            </div>
+                                            )}
+                                        </div>
+                                    </div>
+                                </div>
                             </div>
                             <div>
                                 <div className="py-4 px-6  md:py-6 md:px-5 lg:py-8 lg:px-5 ">
@@ -2247,22 +2504,22 @@ const ActveUnassignHotelDetail: React.FC = () => {
                                             <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">SPOC DETAILS</h5>
                                             <div className=" overflow-x-auto whitespace-nowrap table-bordered table-striped">
                                                 <table className="w-full table-auto table-striped">
-                                                {Data &&(
-                                    <tbody>
-                                        <tr>
-                                            <td className="mb-5 mr-5 table-cell">Name</td>
-                                            <td className="mb-5 mr-5 table-cell">{Data.user_name}</td>
-                                        </tr>
-                                        <tr>
-                                            <td className="mb-5 mr-5 table-cell">Contact</td>
-                                            <td className="mb-5 mr-5 table-cell">{Data.user_contact}</td>
-                                        </tr>
-                                        <tr>
-                                            <td className="mb-5 mr-5 table-cell">Email</td>
-                                            <td className="mb-5 mr-5 table-cell">{Data.user_email}</td>
-                                        </tr>
-                                    </tbody>
-                                )}
+                                                    {Data && (
+                                                        <tbody>
+                                                            <tr>
+                                                                <td className="mb-5 mr-5 table-cell">Name</td>
+                                                                <td className="mb-5 mr-5 table-cell">{Data.user_name}</td>
+                                                            </tr>
+                                                            <tr>
+                                                                <td className="mb-5 mr-5 table-cell">Contact</td>
+                                                                <td className="mb-5 mr-5 table-cell">{Data.user_contact}</td>
+                                                            </tr>
+                                                            <tr>
+                                                                <td className="mb-5 mr-5 table-cell">Email</td>
+                                                                <td className="mb-5 mr-5 table-cell">{Data.user_email}</td>
+                                                            </tr>
+                                                        </tbody>
+                                                    )}
                                                 </table>
                                             </div>
                                         </div>
@@ -2399,7 +2656,7 @@ const ActveUnassignHotelDetail: React.FC = () => {
                                                             <td className="mb-5 mr-5 table-cell">No. of Nights</td>
                                                             <td className="mb-5 mr-5 table-cell">{rowData.days}</td>
                                                         </tr>
-                                                       
+
                                                         {has_assessment_codes && (
                                                             <tr>
                                                                 <td className="mb-5 mr-5 table-cell">Assessment Code / Project Code:</td>
@@ -2471,22 +2728,22 @@ const ActveUnassignHotelDetail: React.FC = () => {
                                             <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">SPOC DETAILS</h5>
                                             <div className=" overflow-x-auto whitespace-nowrap table-bordered table-striped">
                                                 <table className="w-full table-auto table-striped">
-                                                    {Data &&(
-                                    <tbody>
-                                        <tr>
-                                            <td className="mb-5 mr-5 table-cell">Name</td>
-                                            <td className="mb-5 mr-5 table-cell">{Data.user_name}</td>
-                                        </tr>
-                                        <tr>
-                                            <td className="mb-5 mr-5 table-cell">Contact</td>
-                                            <td className="mb-5 mr-5 table-cell">{Data.user_contact}</td>
-                                        </tr>
-                                        <tr>
-                                            <td className="mb-5 mr-5 table-cell">Email</td>
-                                            <td className="mb-5 mr-5 table-cell">{Data.user_email}</td>
-                                        </tr>
-                                    </tbody>
-                                )}
+                                                    {Data && (
+                                                        <tbody>
+                                                            <tr>
+                                                                <td className="mb-5 mr-5 table-cell">Name</td>
+                                                                <td className="mb-5 mr-5 table-cell">{Data.user_name}</td>
+                                                            </tr>
+                                                            <tr>
+                                                                <td className="mb-5 mr-5 table-cell">Contact</td>
+                                                                <td className="mb-5 mr-5 table-cell">{Data.user_contact}</td>
+                                                            </tr>
+                                                            <tr>
+                                                                <td className="mb-5 mr-5 table-cell">Email</td>
+                                                                <td className="mb-5 mr-5 table-cell">{Data.user_email}</td>
+                                                            </tr>
+                                                        </tbody>
+                                                    )}
                                                 </table>
                                             </div>
                                         </div>
@@ -2572,7 +2829,7 @@ const ActveUnassignHotelDetail: React.FC = () => {
                                                             <td className="mb-5 mr-5 table-cell">No. of Nights</td>
                                                             <td className="mb-5 mr-5 table-cell">{rowData.days}</td>
                                                         </tr>
-                                                      
+
                                                         {has_assessment_codes && (
                                                             <tr>
                                                                 <td className="mb-5 mr-5 table-cell">Assessment Code / Project Code:</td>
@@ -2644,22 +2901,22 @@ const ActveUnassignHotelDetail: React.FC = () => {
                                             <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">SPOC DETAILS</h5>
                                             <div className=" overflow-x-auto whitespace-nowrap table-bordered table-striped">
                                                 <table className="w-full table-auto table-striped">
-                                                    {Data &&(
-                                    <tbody>
-                                        <tr>
-                                            <td className="mb-5 mr-5 table-cell">Name</td>
-                                            <td className="mb-5 mr-5 table-cell">{Data.user_name}</td>
-                                        </tr>
-                                        <tr>
-                                            <td className="mb-5 mr-5 table-cell">Contact</td>
-                                            <td className="mb-5 mr-5 table-cell">{Data.user_contact}</td>
-                                        </tr>
-                                        <tr>
-                                            <td className="mb-5 mr-5 table-cell">Email</td>
-                                            <td className="mb-5 mr-5 table-cell">{Data.user_email}</td>
-                                        </tr>
-                                    </tbody>
-                                )}
+                                                    {Data && (
+                                                        <tbody>
+                                                            <tr>
+                                                                <td className="mb-5 mr-5 table-cell">Name</td>
+                                                                <td className="mb-5 mr-5 table-cell">{Data.user_name}</td>
+                                                            </tr>
+                                                            <tr>
+                                                                <td className="mb-5 mr-5 table-cell">Contact</td>
+                                                                <td className="mb-5 mr-5 table-cell">{Data.user_contact}</td>
+                                                            </tr>
+                                                            <tr>
+                                                                <td className="mb-5 mr-5 table-cell">Email</td>
+                                                                <td className="mb-5 mr-5 table-cell">{Data.user_email}</td>
+                                                            </tr>
+                                                        </tbody>
+                                                    )}
                                                 </table>
                                             </div>
                                         </div>
@@ -2695,6 +2952,7 @@ const ActveUnassignHotelDetail: React.FC = () => {
                             </div>
                         </div>
                     )}
+                </div>
                 </div>
             )}
         </div>
