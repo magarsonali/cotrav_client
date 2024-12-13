@@ -1399,10 +1399,10 @@ const AddTaxiBookings: React.FC = () => {
     };
     const handlePickupChange = (selectedOption: SingleValue<codeOption>, fieldName: string) => {
         if (selectedOption) {
-            setInputValues({ ...inputValues, pickupCity: selectedOption.value });
+            setInputValues({ ...inputValues, pickupCity: selectedOption.value ,taxiType: '' });
         } else {
             // Handle the case when the selection is cleared
-            setInputValues({ ...inputValues, pickupCity: '' });
+            setInputValues({ ...inputValues, pickupCity: '' ,taxiType: ''});
         }
         if (selectedOption) {
             clearErrors(fieldName);
@@ -1415,10 +1415,10 @@ const AddTaxiBookings: React.FC = () => {
 
     const handlePickupChange1 = (selectedOption: SingleValue<codeOption>, fieldName: string) => {
         if (selectedOption) {
-            setInputValues({ ...inputValues, pickupCity2: selectedOption.value });
+            setInputValues({ ...inputValues, pickupCity2: selectedOption.value ,taxiType2: ''});
         } else {
             // Handle the case when the selection is cleared
-            setInputValues({ ...inputValues, pickupCity2: '' });
+            setInputValues({ ...inputValues, pickupCity2: '' ,taxiType2: ''});
         }
         if (selectedOption) {
             clearErrors(fieldName);
@@ -1430,10 +1430,10 @@ const AddTaxiBookings: React.FC = () => {
     };
     const handlePickupChange3 = (selectedOption: SingleValue<codeOption>, fieldName: string) => {
         if (selectedOption) {
-            setInputValues({ ...inputValues, pickupCity3: selectedOption.value });
+            setInputValues({ ...inputValues, pickupCity3: selectedOption.value ,taxiType3: '' });
         } else {
             // Handle the case when the selection is cleared
-            setInputValues({ ...inputValues, pickupCity3: '' });
+            setInputValues({ ...inputValues, pickupCity3: '' ,taxiType3: ''});
         }
         if (selectedOption) {
             clearErrors(fieldName);
@@ -2338,7 +2338,13 @@ const AddTaxiBookings: React.FC = () => {
                                                             onChange={(selectedOption) => {
                                                                 handlePickupChange(selectedOption, 'pickupCity');
                                                                 field.onChange(selectedOption);
+                                                             
                                                                 clearErrors('pickupCity');
+                                                            
+                                                                if (!selectedOption) {
+                                                                    handleInputChange('taxiType', '');
+                                                                }
+                                                            
                                                             }}
                                                             options={Pickupoptions}
                                                             isClearable
