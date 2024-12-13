@@ -714,8 +714,3 @@ margin-left: auto;
 }
 
 
-.Select2__menu {
-height: 100px; /* Same as inline styles */
-    overflow-y: auto;
-    z-index: 9999; /* Ensure dropdown is on top */
-}

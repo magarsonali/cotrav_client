@@ -17,7 +17,7 @@ import IconMenuMore from '../../components/Icon/Menu/IconMenuMore';
 import IconPlus from '../../components/Icon/IconPlus';
 import { API_BASE_URL } from '../API';
 import { saveAs } from 'file-saver';
-import Select from 'react-select';
+import Select, { StylesConfig } from 'react-select';
 import * as XLSX from 'xlsx';
 import IconUser from '../../components/Icon/IconUser';
 import useAuth from '../UseAuth';
@@ -698,6 +698,13 @@ const Employee: React.FC = () => {
             subgroup_name:'',
         });
     };
+    const customStyles: StylesConfig = {
+        menu: (provided : any) => ({
+            ...provided,
+            maxHeight: '150px', // Set max height
+            overflowY: 'auto',     // Ensure scroll appears when content overflows
+        }),
+    };
     return (
         <div>
             <div className="mb-5">
@@ -902,7 +909,10 @@ const Employee: React.FC = () => {
                                                         options={spocOptions}
                                                         onChange={(selectedOption) => handleInputChange('spoc_id', selectedOption?.value || inputValues.spoc_id)}
                                                         defaultInputValue={`${inputValues.spoc_name} (${inputValues.subgroup_name})`}
-
+                                                        isClearable
+                                                        
+                                                        // menuPortalTarget={document.body}
+                                                        menuPlacement='auto'
                                                         // value={spocOptions.find((option) => option.value.toString() === inputValues.spoc_name)}
                                                         // placeholder="Select Spoc"
                                                         required
@@ -1064,6 +1074,9 @@ const Employee: React.FC = () => {
 
                                                         value={spocOptions.find((option) => option.value.toString() === inputValues.spoc_name)}
                                                         // placeholder="Select Spoc"
+                                                        // menuPortalTarget={document.body}
+                                                        menuPlacement='auto'
+                                                        isClearable
                                                         required
                                                     />
                                                        
@@ -1083,6 +1096,9 @@ const Employee: React.FC = () => {
                                                             options={PickupOptions}
                                                             isSearchable={true} // Makes the dropdown searchable
                                                             placeholder="Select Base Location City"
+                                                            // menuPlacement='auto'
+                                                            styles={customStyles}
+                                                         
                                                         />
                                                     
                                                 </div>
