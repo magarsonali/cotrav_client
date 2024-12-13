@@ -38,6 +38,7 @@ interface InputState {
     gender: string;
     id_proof_type: string;
     id_proof_no: string;
+    Flight_Type:string;
     // employeeDetails: Employee[];
 }
 interface StationOption {
@@ -197,6 +198,7 @@ const AddTaxiBookings: React.FC = () => {
         assessment_code: '',
         card: '',
         Trip_Type: '',
+        Flight_Type:'',
     });
 
     const [Return, setReturn] = useState(false);
@@ -379,6 +381,7 @@ const AddTaxiBookings: React.FC = () => {
                 formData.append('ass_code', inputValues.assessment_code);
                 formData.append('assessment_city', inputValues.assessment_city);
                 formData.append('trip_type', inputValues.Trip_Type);
+                formData.append('flight_type', inputValues.Flight_Type);
                 formData.append('seat_type', selectClass);
                 formData.append('return_date', inputValues.Return_DateTime);
                 formData.append('send_sms', send_sms);
@@ -584,7 +587,8 @@ const AddTaxiBookings: React.FC = () => {
             setInputValues({ ...inputValues, to_city: '' });
         }
     };
-
+ const [fromCityIsoCountry, setFromCityIsoCountry] = useState(''); // Add this state for ISO country
+    const [ToCityIsoCountry, setToCityIsoCountry] = useState(''); // Add this state for ISO country
     const SortAirport = (searchQuery: string, setFromCity: (value: string) => void) => {
         const autocompleteList = document.getElementById('autocomplete-list');
         const searchInput = document.getElementById('searchInput');
@@ -623,19 +627,22 @@ const AddTaxiBookings: React.FC = () => {
             return;
         }
     
-        // Populate the dropdown with filtered data
         filteredData.forEach((airport: any) => {
             const optionDiv = document.createElement('div');
             optionDiv.textContent = `${airport.airport_municipality} - ${airport.airport_name} (${airport.airport_iata_code})`;
-    
+
             // Add click event to select the option
             optionDiv.addEventListener('click', function () {
                 const selectedText = optionDiv.textContent || '';
+                const selectedIsoCountry = airport.airport_iso_country; // Capture the airport_iso_country
+
                 (searchInput as HTMLInputElement).value = selectedText; // Set input value
                 setFromCity(selectedText); // Update state with the selected airport
+                setFromCityIsoCountry(selectedIsoCountry); // Update state with the selected airport's ISO country
+
                 autocompleteList.innerHTML = ''; // Clear the list after selection
             });
-    
+
             autocompleteList.appendChild(optionDiv); // Add the option to the list
         });
     };
@@ -681,15 +688,19 @@ const AddTaxiBookings: React.FC = () => {
         filteredData.forEach((airport: any) => {
             const optionDiv = document.createElement('div');
             optionDiv.textContent = `${airport.airport_municipality} - ${airport.airport_name} (${airport.airport_iata_code})`;
-    
+
             // Add click event to select the option
             optionDiv.addEventListener('click', function () {
                 const selectedText = optionDiv.textContent || '';
+                const selectedIsoCountry = airport.airport_iso_country; // Capture the airport_iso_country
+
                 (searchInput2 as HTMLInputElement).value = selectedText; // Set input value
                 setToCity(selectedText); // Update state with the selected airport
+                setToCityIsoCountry(selectedIsoCountry); // Update state with the selected airport's ISO country
+
                 autocompleteList2.innerHTML = ''; // Clear the list after selection
             });
-    
+
             autocompleteList2.appendChild(optionDiv); // Add the option to the list
         });
     };
@@ -846,6 +857,30 @@ const AddTaxiBookings: React.FC = () => {
                                         /> */}
                                         {errors.to_city && <p style={{ color: 'red', fontSize: '10px' }}>{String(errors.to_city.message)}</p>}
                                         {/* <div className="error test2 text-danger">{errors.to_city}</div> */}
+                                    </div>
+                                </div>
+                                <div className="flex flex-row items-center w-full gap-4 mt-5">
+                                    <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                        Flight Type<span>*</span>
+                                    </label>
+                                    <div className="sm:flex-row flex-col center w-full">
+                                        <select
+                                            id="Flight_Type"
+                                            className="form-select text-white-dark"
+                                            {...register('Flight_Type', { required: 'Select the Trip type' })}
+                                            onChange={(e) => {
+                                                handleInputChange('Flight_Type', e.target.value);
+                                                clearErrors('Flight_Type');
+                                            }}
+                                        >
+                                            <option value="">--Select--</option>
+                                            {fromCityIsoCountry === 'IN' && ToCityIsoCountry === 'IN' ? (
+                                                <option value="Domestic">Domestic</option>
+                                            ) : (
+                                                <option value="International">International</option>
+                                            )}
+                                        </select>
+                                        {errors.Flight_Type && <p style={{ color: 'red', fontSize: '10px' }}>{String(errors.Flight_Type.message)}</p>}
                                     </div>
                                 </div>
                                 {has_assessment_codes && (
