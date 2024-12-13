@@ -1191,7 +1191,7 @@ const Flight : React.FC = () => {
                       title: 'Booking Rejected',
                       html: `<span style="color: red;">The booking has been successfully rejected</span><br/><strong>Booking ID: ${reference_no}</strong>`,
                      
-                      icon: 'success',
+                      icon: 'error',
                       customClass: 'sweet-alerts',
                   });
                        // Update UI to reflect cancellation
@@ -1267,8 +1267,8 @@ const Flight : React.FC = () => {
                     if (response.ok && data.success=='1') {
                       // Display success message
                       Swal.fire({
-                        title: 'Booking Accepted',
-                        html: `<span style="color: green;">The booking has been successfully accept</span><br/><span style="color:blue;">Booking ID: ${reference_no}</span>`,
+                        title: 'Booking Approved',
+                        html: `<span style="color: green;">The booking has been successfully approved</span><br/><span style="color:blue;">Booking ID: ${reference_no}</span>`,
                         
                         icon: 'success',
                         customClass: 'sweet-alerts',

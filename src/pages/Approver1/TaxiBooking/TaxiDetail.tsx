@@ -869,7 +869,13 @@ const Detail: React.FC = () => {
                                                                     <td className="mb-5 mr-5 table-cell">{rowData.spoc_cancel_reason||'NA'}</td>
                                                                 </tr>
                                                                     )}
-                                                            {Data.booking_status=='Rejected By Approver' || Data.booking_status=='Rejected By Cotrav'&& (
+                                                            {Data.booking_status=='Rejected By Approver' &&(
+                                                                    <tr>
+                                                                        <td className="mb-5 mr-5 table-cell">Rejection Reason</td>
+                                                                        <td className="mb-5 mr-5 table-cell">{rowData.cancel_reason}</td>
+                                                                    </tr>
+                                                                    )}
+                                                                    { Data.booking_status=='Rejected By Cotrav' &&(
                                                                     <tr>
                                                                         <td className="mb-5 mr-5 table-cell">Rejection Reason</td>
                                                                         <td className="mb-5 mr-5 table-cell">{rowData.cancel_reason}</td>
