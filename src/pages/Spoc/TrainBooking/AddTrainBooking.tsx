@@ -948,10 +948,17 @@ const AddTrainBookings: React.FC = () => {
             color: 'black', // Change text color of selected option in input box
         }),
     };
-    //   const getErrorMessage = (index: number, field: keyof Employee) => {
-    //     const fieldError = (errors.employeeDetails as FieldErrors<Employee>[] | undefined)?.[index]?.[field];
-    //     return fieldError ? (fieldError.message as string) : null;
-    // };
+    const customStyles = {
+        option: (provided :any , state :any) => ({
+          ...provided,
+          fontSize: '10px', // Adjust font size
+          padding: '10px',  // Optional: Adjust padding
+          backgroundColor: state.isFocused ? '#f0f0f0' : 'white', // Highlight on hover
+          color: state.isFocused ? '#333' : '#000',               // Change text color
+          cursor: 'pointer',    
+        }),
+      };
+    
     return (
         <div className="panel" id="justify_pills">
             <div className="text-center">
@@ -1404,6 +1411,9 @@ const AddTrainBookings: React.FC = () => {
                                                         }}
                                                         isSearchable
                                                         isClearable
+                                                        menuPortalTarget={document.body}
+                                                        menuPlacement='auto'
+                                                        styles={customStyles}
                                                     />
                                                     {reqerrors[employeeKey] && <div className="error">{reqerrors[employeeKey]}</div>}
                                                 </div>

@@ -121,7 +121,7 @@
     --tw-ring-color: transparent;
 }
 .flatpickr-time {
-    height: 28px !important;
+    height: 35px !important;
     border-top: 1px solid #e6e6e6;
 }
 .dark .flatpickr-calendar .flatpickr-time input:hover,
