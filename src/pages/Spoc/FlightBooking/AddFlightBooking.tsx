@@ -1001,7 +1001,16 @@ const AddTaxiBookings: React.FC = () => {
         const minutes = String(date.getMinutes()).padStart(2, '0');
         return `${year}-${month}-${day} ${hours}:${minutes}`;
     };
-
+    const customStyles = {
+        option: (provided :any , state :any) => ({
+          ...provided,
+          fontSize: '10px', // Adjust font size
+          padding: '10px',  // Optional: Adjust padding
+          backgroundColor: state.isFocused ? '#f0f0f0' : 'white', // Highlight on hover
+          color: state.isFocused ? '#333' : '#000',               // Change text color
+          cursor: 'pointer',    
+        }),
+      };
     return (
         <div className="panel" id="justify_pills">
             {loading ? ( // Display loader if loading state is true
@@ -1462,6 +1471,9 @@ const AddTaxiBookings: React.FC = () => {
                                                             }}
                                                             isSearchable
                                                             isClearable
+                                                            menuPortalTarget={document.body}
+                                                            menuPlacement='auto'
+                                                            styles={customStyles}
                                                         />
                                                         {reqerrors[employeeKey] && <div className="error">{reqerrors[employeeKey]}</div>}
                                                     </div>
