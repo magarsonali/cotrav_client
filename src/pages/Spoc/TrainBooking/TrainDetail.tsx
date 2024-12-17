@@ -1147,11 +1147,11 @@ const Detail: React.FC = () => {
                                                             <tbody>
                                                                 <tr>
                                                                     <td className="mb-5 mr-5 table-cell">Client Comment</td>
-                                                                    <td className="mb-5 mr-5 table-cell">{rowData.comment_client}</td>
+                                                                    <td className="mb-5 mr-5 table-cell">{rowData.comment_client || 'NA'}</td>
                                                                 </tr>
                                                                 <tr>
                                                                     <td className="mb-5 mr-5 table-cell">TaxiVaxi Reply</td>
-                                                                    <td className="mb-5 mr-5 table-cell">{rowData.taxivaxi_comment}</td>
+                                                                    <td className="mb-5 mr-5 table-cell">{rowData.taxivaxi_comment || 'NA'}</td>
                                                                 </tr>
                                                             </tbody>
                                                         </table>

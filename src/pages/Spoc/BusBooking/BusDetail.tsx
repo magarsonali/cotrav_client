@@ -1004,11 +1004,11 @@ const ActveUnassignBustDetail: React.FC = () => {
                                                                 <tbody>
                                                                     <tr>
                                                                         <td className="mb-5 mr-5 table-cell">Client Comment</td>
-                                                                        <td className="mb-5 mr-5  table-cell">{rowData.comment_client}</td>
+                                                                        <td className="mb-5 mr-5  table-cell">{rowData.comment_client || 'NA'}</td>
                                                                     </tr>
                                                                     <tr>
                                                                         <td className="mb-5 mr-5 table-cell">Cotrav Reply</td>
-                                                                        <td className="mb-5 mr-5 table-cell">{rowData.taxi_model_name}</td>
+                                                                        <td className="mb-5 mr-5 table-cell">{rowData.taxi_model_name || 'NA'}</td>
                                                                     </tr>
                                                                 </tbody>
                                                             </table>
@@ -1358,11 +1358,11 @@ const ActveUnassignBustDetail: React.FC = () => {
                                                             <tbody>
                                                                 <tr>
                                                                     <td className="mb-5 mr-5 table-cell">Client Comment</td>
-                                                                    <td className="mb-5 mr-5  table-cell">{rowData.comment_client}</td>
+                                                                    <td className="mb-5 mr-5  table-cell">{rowData.comment_client || 'NA'}</td>
                                                                 </tr>
                                                                 <tr>
                                                                     <td className="mb-5 mr-5 table-cell">Cotrav Reply</td>
-                                                                    <td className="mb-5 mr-5 table-cell">{rowData.taxi_model_name}</td>
+                                                                    <td className="mb-5 mr-5 table-cell">{rowData.taxi_model_name || 'NA'}</td>
                                                                 </tr>
                                                             </tbody>
                                                         </table>
@@ -1567,11 +1567,11 @@ const ActveUnassignBustDetail: React.FC = () => {
                                                             <tbody>
                                                                 <tr>
                                                                     <td className="mb-5 mr-5 table-cell">Client Comment</td>
-                                                                    <td className="mb-5 mr-5  table-cell">{rowData.comment_client}</td>
+                                                                    <td className="mb-5 mr-5  table-cell">{rowData.comment_client || 'NA'}</td>
                                                                 </tr>
                                                                 <tr>
                                                                     <td className="mb-5 mr-5 table-cell">Cotrav Reply</td>
-                                                                    <td className="mb-5 mr-5 table-cell">{rowData.taxi_model_name}</td>
+                                                                    <td className="mb-5 mr-5 table-cell">{rowData.taxi_model_name || 'NA'}</td>
                                                                 </tr>
                                                             </tbody>
                                                         </table>
@@ -1700,6 +1700,10 @@ const ActveUnassignBustDetail: React.FC = () => {
                                                                     <td className="mb-5 mr-5 table-cell">{rowData.assessment_code}</td>
                                                                 </tr>
                                                             )}
+                                                             <tr>
+                                                                <td className="mb-5 mr-5 table-cell">Booking Reason</td>
+                                                                <td className="mb-5 mr-5 table-cell">{rowData.reason_of_booking}</td>
+                                                            </tr>
                                                            
                                                         </tbody>
                                                     </table>
@@ -1771,11 +1775,11 @@ const ActveUnassignBustDetail: React.FC = () => {
                                                             <tbody>
                                                                 <tr>
                                                                     <td className="mb-5 mr-5 table-cell">Client Comment</td>
-                                                                    <td className="mb-5 mr-5  table-cell">{rowData.comment_client}</td>
+                                                                    <td className="mb-5 mr-5  table-cell">{rowData.comment_client || 'NA'}</td>
                                                                 </tr>
                                                                 <tr>
                                                                     <td className="mb-5 mr-5 table-cell">Cotrav Reply</td>
-                                                                    <td className="mb-5 mr-5 table-cell">{rowData.taxi_model_name}</td>
+                                                                    <td className="mb-5 mr-5 table-cell">{rowData.taxi_model_name || 'NA'}</td>
                                                                 </tr>
                                                             </tbody>
                                                         </table>
@@ -1985,11 +1989,11 @@ const ActveUnassignBustDetail: React.FC = () => {
                                                             <tbody>
                                                                 <tr>
                                                                     <td className="mb-5 mr-5 table-cell">Client Comment</td>
-                                                                    <td className="mb-5 mr-5  table-cell">{rowData.comment_client}</td>
+                                                                    <td className="mb-5 mr-5  table-cell">{rowData.comment_client || 'NA'}</td>
                                                                 </tr>
                                                                 <tr>
                                                                     <td className="mb-5 mr-5 table-cell">Cotrav Reply</td>
-                                                                    <td className="mb-5 mr-5 table-cell">{rowData.taxi_model_name}</td>
+                                                                    <td className="mb-5 mr-5 table-cell">{rowData.taxi_model_name || 'NA'}</td>
                                                                 </tr>
                                                             </tbody>
                                                         </table>
@@ -2198,11 +2202,11 @@ const ActveUnassignBustDetail: React.FC = () => {
                                                             <tbody>
                                                                 <tr>
                                                                     <td className="mb-5 mr-5 table-cell">Client Comment</td>
-                                                                    <td className="mb-5 mr-5  table-cell">{rowData.comment_client}</td>
+                                                                    <td className="mb-5 mr-5  table-cell">{rowData.comment_client || 'NA'}</td>
                                                                 </tr>
                                                                 <tr>
                                                                     <td className="mb-5 mr-5 table-cell">Cotrav Reply</td>
-                                                                    <td className="mb-5 mr-5 table-cell">{rowData.taxi_model_name}</td>
+                                                                    <td className="mb-5 mr-5 table-cell">{rowData.taxi_model_name || 'NA'}</td>
                                                                 </tr>
                                                             </tbody>
                                                         </table>
@@ -2406,11 +2410,11 @@ const ActveUnassignBustDetail: React.FC = () => {
                                                             <tbody>
                                                                 <tr>
                                                                     <td className="mb-5 mr-5 table-cell">Client Comment</td>
-                                                                    <td className="mb-5 mr-5  table-cell">{rowData.comment_client}</td>
+                                                                    <td className="mb-5 mr-5  table-cell">{rowData.comment_client || 'NA'}</td>
                                                                 </tr>
                                                                 <tr>
                                                                     <td className="mb-5 mr-5 table-cell">Cotrav Reply</td>
-                                                                    <td className="mb-5 mr-5 table-cell">{rowData.taxi_model_name}</td>
+                                                                    <td className="mb-5 mr-5 table-cell">{rowData.taxi_model_name || 'NA'}</td>
                                                                 </tr>
                                                             </tbody>
                                                         </table>
@@ -2719,11 +2723,11 @@ const ActveUnassignBustDetail: React.FC = () => {
                                                             <tbody>
                                                                 <tr>
                                                                     <td className="mb-5 mr-5 table-cell">Client Comment</td>
-                                                                    <td className="mb-5 mr-5 table-cell">{rowData.comment_client}</td>
+                                                                    <td className="mb-5 mr-5 table-cell">{rowData.comment_client || 'NA'}</td>
                                                                 </tr>
                                                                 <tr>
                                                                     <td className="mb-5 mr-5 table-cell">Cotrav Reply</td>
-                                                                    <td className="mb-5 mr-5 table-cell">{rowData.taxivaxi_comment}</td>
+                                                                    <td className="mb-5 mr-5 table-cell">{rowData.taxivaxi_comment || 'NA'}</td>
                                                                 </tr>
                                                             </tbody>
                                                         </table>
@@ -3037,11 +3041,11 @@ const ActveUnassignBustDetail: React.FC = () => {
                                                             <tbody>
                                                                 <tr>
                                                                     <td className="mb-5 mr-5 table-cell">Client Comment</td>
-                                                                    <td className="mb-5 mr-5 table-cell">{rowData.comment_client}</td>
+                                                                    <td className="mb-5 mr-5 table-cell">{rowData.comment_client || 'NA'}</td>
                                                                 </tr>
                                                                 <tr>
                                                                     <td className="mb-5 mr-5 table-cell">Cotrav Reply</td>
-                                                                    <td className="mb-5 mr-5 table-cell">{rowData.taxivaxi_comment}</td>
+                                                                    <td className="mb-5 mr-5 table-cell">{rowData.taxivaxi_comment || 'NA'}</td>
                                                                 </tr>
                                                             </tbody>
                                                         </table>
