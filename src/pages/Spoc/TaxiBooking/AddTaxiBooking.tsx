@@ -2345,6 +2345,7 @@ const AddTaxiBookings: React.FC = () => {
                                                                     handleInputChange('taxiType', '');
                                                                 }
                                                             
+
                                                             }}
                                                             options={Pickupoptions}
                                                             isClearable

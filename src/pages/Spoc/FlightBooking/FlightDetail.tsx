@@ -1900,11 +1900,11 @@ const ActiveUnassignedFlightDetail: React.FC = () => {
                                                     <tbody>
                                                         <tr>
                                                             <td className="mb-5 mr-5 table-cell">Client Comment</td>
-                                                            <td className="mb-5 mr-5 table-cell">{Data.comment_client}</td>
+                                                            <td className="mb-5 mr-5 table-cell">{Data.comment_client || 'NA'}</td>
                                                         </tr>
                                                         <tr>
                                                             <td className="mb-5 mr-5 table-cell">Cotrav Reply</td>
-                                                            <td className="mb-5 mr-5 table-cell">{Data.taxivaxi_comment}</td>
+                                                            <td className="mb-5 mr-5 table-cell">{Data.taxivaxi_comment || 'NA'}</td>
                                                         </tr>
                                                     </tbody>
                                                 )}
@@ -2285,11 +2285,11 @@ const ActiveUnassignedFlightDetail: React.FC = () => {
                                                     <tbody>
                                                         <tr>
                                                             <td className="mb-5 mr-5 table-cell">Client Comment</td>
-                                                            <td className="mb-5 mr-5 table-cell">{Data.comment_client}</td>
+                                                            <td className="mb-5 mr-5 table-cell">{Data.comment_client || 'NA'}</td>
                                                         </tr>
                                                         <tr>
                                                             <td className="mb-5 mr-5 table-cell">Cotrav Reply</td>
-                                                            <td className="mb-5 mr-5 table-cell">{Data.taxivaxi_comment}</td>
+                                                            <td className="mb-5 mr-5 table-cell">{Data.taxivaxi_comment || 'NA'}</td>
                                                         </tr>
                                                     </tbody>
                                                 )}
