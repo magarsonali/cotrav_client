@@ -679,6 +679,11 @@ const ActiveUnassignedFlightDetail: React.FC = () => {
                                                                 <td className="mb-5 mr-5 table-cell">Rejection Reason</td>
                                                                 <td className="mb-5 mr-5 table-cell">{Data.spoc_cancel_reason||'NA'}</td>
                                                             </tr>
+                                                            <tr>
+                                                                    <td className="mb-5 mr-5 table-cell">Rejection Date | Time</td>
+                                                                    <td className="mb-5 mr-5 table-cell">{formatDate(rowData.spoc_cancel_date)}</td>
+                                                                </tr>
+                                                            
                                                         <tr>
                                                             <td className="mb-5 mr-5 table-cell">Booking Email</td>
                                                             <td className="mb-5 mr-5 table-cell">
@@ -839,10 +844,14 @@ const ActiveUnassignedFlightDetail: React.FC = () => {
                                                         <td className={`mb-5 mr-5 table-cell ${getStatusClass(rowData.status)}`}>{rowData.status}</td>
                                                     </tr>
                                                     {Data && (
-                                                    <tr>
-                                                    <td className="mb-5 mr-5 table-cell">Rejection Reason</td>
-                                                    <td className="mb-5 mr-5 table-cell">{Data.auth_reject_reason}</td>
-                                                </tr>
+                                                    <><tr>
+                                                                                <td className="mb-5 mr-5 table-cell">Rejection Reason</td>
+                                                                                <td className="mb-5 mr-5 table-cell">{Data.auth_reject_reason}</td>
+                                                                            </tr><tr>
+                                                                                    <td className="mb-5 mr-5 table-cell">Rejection Date | Time</td>
+                                                                                    <td className="mb-5 mr-5 table-cell">{formatDate(rowData.auth_reject_time)}</td>
+                                                                                </tr></>
+                                           
                                                     )}
                                                     <tr>
                                                         <td className="mb-5 mr-5 table-cell">Usage Type</td>
@@ -1650,6 +1659,10 @@ const ActiveUnassignedFlightDetail: React.FC = () => {
                                                         <td className="mb-5 mr-5 table-cell">Rejection Reason</td>
                                                         <td className="mb-5 mr-5 table-cell">{rowData.taxivaxi_comment}</td>
                                                     </tr>
+                                                    <tr>
+                                                                    <td className="mb-5 mr-5 table-cell">Rejection Date | Time</td>
+                                                                    <td className="mb-5 mr-5 table-cell">{formatDate(rowData.taxivaxi_reject_time)}</td>
+                                                                </tr>
                                                     <tr>
                                                         <td className="mb-5 mr-5 table-cell">Usage Type</td>
                                                         <td className="mb-5 mr-5 table-cell">{rowData.usage_type}</td>

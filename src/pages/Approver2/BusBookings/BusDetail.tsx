@@ -37,6 +37,9 @@ interface Company {
     status: string;
 }
 interface PackageData {
+    taxivaxi_reject_time: string;
+    last_reject_date: string;
+    auth_reject_time: string;
     spoc_cancel_reason: string;
     taxivaxi_assign_time: string;
     rate_name: string; // Add other properties as needed
@@ -672,7 +675,7 @@ const ActiveUnassignedBusDetails: React.FC = () => {
                                                                             <tr>
                                                                                 <td className="mb-5 mr-5 table-cell">Govt. ID Type | Number</td>
                                                                                 <td className="mb-5 mr-5 table-cell">
-                                                                                    {passenger.id_proof_type} |{passenger.id_proof_no}
+                                                                                    {passenger.id_proof_type || 'NA'} |{passenger.id_proof_no || 'NA'}
                                                                                 </td>
                                                                             </tr>
                                                                         </tbody>
@@ -924,11 +927,11 @@ const ActiveUnassignedBusDetails: React.FC = () => {
                                                                 <tbody>
                                                                     <tr>
                                                                         <td className="mb-5 mr-5 table-cell">Client Comment</td>
-                                                                        <td className="mb-5 mr-5 table-cell">{rowData.comment_client}</td>
+                                                                        <td className="mb-5 mr-5 table-cell">{rowData.comment_client || 'NA'}</td>
                                                                     </tr>
                                                                     <tr>
                                                                         <td className="mb-5 mr-5 table-cell">Cotrav Reply</td>
-                                                                        <td className="mb-5 mr-5 table-cell">{rowData.comment_taxivaxi}</td>
+                                                                        <td className="mb-5 mr-5 table-cell">{rowData.comment_taxivaxi || 'NA'}</td>
                                                                     </tr>
                                                                 </tbody>
                                                             </table>
@@ -971,7 +974,7 @@ const ActiveUnassignedBusDetails: React.FC = () => {
                                                                             <tr>
                                                                                 <td className="mb-5 mr-5 table-cell">Govt. ID Type | Number</td>
                                                                                 <td className="mb-5 mr-5 table-cell">
-                                                                                    {passenger.id_proof_type} |{passenger.id_proof_no}
+                                                                                    {passenger.id_proof_type || 'NA'} |{passenger.id_proof_no || 'NA'}
                                                                                 </td>
                                                                             </tr>
                                                                             <tr>
@@ -1124,7 +1127,7 @@ const ActiveUnassignedBusDetails: React.FC = () => {
                                                                             <tr>
                                                                                 <td className="mb-5 mr-5 table-cell">Govt. ID Type | Number</td>
                                                                                 <td className="mb-5 mr-5 table-cell">
-                                                                                    {passenger.id_proof_type} |{passenger.id_proof_no}
+                                                                                    {passenger.id_proof_type || 'NA'} |{passenger.id_proof_no || 'NA'}
                                                                                 </td>
                                                                             </tr>
                                                                             <tr>
@@ -1255,7 +1258,7 @@ const ActiveUnassignedBusDetails: React.FC = () => {
                                                                             <tr>
                                                                                 <td className="mb-5 mr-5 table-cell">Govt. ID Type | Number</td>
                                                                                 <td className="mb-5 mr-5 table-cell">
-                                                                                    {passenger.id_proof_type} |{passenger.id_proof_no}
+                                                                                    {passenger.id_proof_type || 'NA'} |{passenger.id_proof_no || 'NA'}
                                                                                 </td>
                                                                             </tr>
                                                                         </tbody>
@@ -1411,7 +1414,7 @@ const ActiveUnassignedBusDetails: React.FC = () => {
                                                                             <tr>
                                                                                 <td className="mb-5 mr-5 table-cell">Govt. ID Type | Number</td>
                                                                                 <td className="mb-5 mr-5 table-cell">
-                                                                                    {passenger.id_proof_type} |{passenger.id_proof_no}
+                                                                                    {passenger.id_proof_type || 'NA'} |{passenger.id_proof_no || 'NA'}
                                                                                 </td>
                                                                             </tr>
                                                                         </tbody>
@@ -1507,11 +1510,11 @@ const ActiveUnassignedBusDetails: React.FC = () => {
                                                                 <tbody>
                                                                     <tr>
                                                                         <td className="mb-5 mr-5 table-cell">Client Comment</td>
-                                                                        <td className="mb-5 mr-5 table-cell">{rowData.comment_client}</td>
+                                                                        <td className="mb-5 mr-5 table-cell">{rowData.comment_client || 'NA'}</td>
                                                                     </tr>
                                                                     <tr>
                                                                         <td className="mb-5 mr-5 table-cell">Cotrav Reply</td>
-                                                                        <td className="mb-5 mr-5 table-cell">{rowData.comment_taxivaxi}</td>
+                                                                        <td className="mb-5 mr-5 table-cell">{rowData.comment_taxivaxi || 'NA'}</td>
                                                                     </tr>
                                                                 </tbody>
                                                             </table>
@@ -1553,6 +1556,10 @@ const ActiveUnassignedBusDetails: React.FC = () => {
                                                                 <td className="mb-5 mr-5 table-cell">Rejection Reason</td>
                                                                 <td className="mb-5 mr-5 table-cell">{Data.spoc_cancel_reason||'NA'}</td>
                                                             </tr>
+                                                            <tr>
+                                                                    <td className="mb-5 mr-5 table-cell">Rejection Date | Time</td>
+                                                                    <td className="mb-5 mr-5 table-cell">{formatDate(Data.last_reject_date)}</td>
+                                                                </tr>
                                                             {/* <tr>
                                              <td className="mb-5 mr-5 table-cell">Booking Email</td>
                                              <td className="mb-5 mr-5 table-cell" style={{color:'red'}}>Email Not Attached</td>
@@ -1647,11 +1654,11 @@ const ActiveUnassignedBusDetails: React.FC = () => {
                                                             <tbody>
                                                                 <tr>
                                                                     <td className="mb-5 mr-5 table-cell">Client Comment</td>
-                                                                    <td className="mb-5 mr-5  table-cell">{rowData.comment_client}</td>
+                                                                    <td className="mb-5 mr-5  table-cell">{rowData.comment_client || 'NA'}</td>
                                                                 </tr>
                                                                 <tr>
                                                                     <td className="mb-5 mr-5 table-cell">Cotrav Reply</td>
-                                                                    <td className="mb-5 mr-5 table-cell">{rowData.taxi_model_name}</td>
+                                                                    <td className="mb-5 mr-5 table-cell">{rowData.taxi_model_name || 'NA'}</td>
                                                                 </tr>
                                                             </tbody>
                                                         </table>
@@ -1694,7 +1701,7 @@ const ActiveUnassignedBusDetails: React.FC = () => {
                                                                         <tr>
                                                                             <td className="mb-5 mr-5 table-cell">Govt. ID Type | Number</td>
                                                                             <td className="mb-5 mr-5 table-cell">
-                                                                                {passenger.id_proof_type} | {passenger.id_proof_no}
+                                                                                {passenger.id_proof_type || 'NA'} | {passenger.id_proof_no || 'NA'}
                                                                             </td>
                                                                         </tr>
                                                                     </React.Fragment>
@@ -1738,6 +1745,10 @@ const ActiveUnassignedBusDetails: React.FC = () => {
                                                                 <tr>
                                                                     <td className="mb-5 mr-5 table-cell">Rejection Reason</td>
                                                                     <td className="mb-5 mr-5 table-cell">{Data.auth_reject_reason}</td>
+                                                                </tr>
+                                                                <tr>
+                                                                    <td className="mb-5 mr-5 table-cell">Rejection Date | Time</td>
+                                                                    <td className="mb-5 mr-5 table-cell">{formatDate(Data.auth_reject_time)}</td>
                                                                 </tr>
                                                                 <tr>
                                                                     <td className="mb-5 mr-5 table-cell">Bus Priority Requested</td>
@@ -1821,7 +1832,7 @@ const ActiveUnassignedBusDetails: React.FC = () => {
                                                                             <tr>
                                                                                 <td className="mb-5 mr-5 table-cell">Govt. ID Type | Number</td>
                                                                                 <td className="mb-5 mr-5 table-cell">
-                                                                                    {passenger.id_proof_type} |{passenger.id_proof_no}
+                                                                                    {passenger.id_proof_type || 'NA'} |{passenger.id_proof_no || 'NA'}
                                                                                 </td>
                                                                             </tr>
                                                                         </tbody>
@@ -1973,7 +1984,7 @@ const ActiveUnassignedBusDetails: React.FC = () => {
                                                                             <tr>
                                                                                 <td className="mb-5 mr-5 table-cell">Govt. ID Type | Number</td>
                                                                                 <td className="mb-5 mr-5 table-cell">
-                                                                                    {passenger.id_proof_type} |{passenger.id_proof_no}
+                                                                                    {passenger.id_proof_type || 'NA'} |{passenger.id_proof_no || 'NA'}
                                                                                 </td>
                                                                             </tr>
                                                                         </tbody>
@@ -2048,6 +2059,10 @@ const ActiveUnassignedBusDetails: React.FC = () => {
                                                                             <td className="mb-5 mr-5 table-cell">{rowData.taxivaxi_comment}</td>
                                                                         </tr>
                                                                     )}
+                                                                     <tr>
+                                                                    <td className="mb-5 mr-5 table-cell">Rejection Date | Time</td>
+                                                                    <td className="mb-5 mr-5 table-cell">{formatDate(Data.taxivaxi_reject_time)}</td>
+                                                                </tr>
                                                                     <tr>
                                                                         <td className="mb-5 mr-5 table-cell">Bus Prority Requested</td>
                                                                         <td className="mb-5 mr-5 table-cell">
@@ -2250,7 +2265,7 @@ const ActiveUnassignedBusDetails: React.FC = () => {
                                                                             <tr>
                                                                                 <td className="mb-5 mr-5 table-cell">Govt. ID Type | Number</td>
                                                                                 <td className="mb-5 mr-5 table-cell">
-                                                                                    {passenger.id_proof_type} |{passenger.id_proof_no}
+                                                                                    {passenger.id_proof_type || 'NA'} |{passenger.id_proof_no || 'NA'}
                                                                                 </td>
                                                                             </tr>
                                                                             <tr>
@@ -2274,11 +2289,11 @@ const ActiveUnassignedBusDetails: React.FC = () => {
                                                                 <tbody>
                                                                     <tr>
                                                                         <td className="mb-5 mr-5 table-cell">Client Comment</td>
-                                                                        <td className="mb-5 mr-5 table-cell">{rowData.comment_client}</td>
+                                                                        <td className="mb-5 mr-5 table-cell">{rowData.comment_client || 'NA'}</td>
                                                                     </tr>
                                                                     <tr>
                                                                         <td className="mb-5 mr-5 table-cell">Cotrav Reply</td>
-                                                                        <td className="mb-5 mr-5 table-cell">{rowData.comment_taxivaxi}</td>
+                                                                        <td className="mb-5 mr-5 table-cell">{rowData.comment_taxivaxi || 'NA'}</td>
                                                                     </tr>
                                                                 </tbody>
                                                             </table>

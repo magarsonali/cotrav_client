@@ -513,6 +513,7 @@ const Hotel : React.FC = () => {
                 formData.append('access_token', access_token);
                 formData.append('booking_id', id);
                 formData.append('reason_cancel',InputValues.Comment1)
+                // console.log(formData.toString());
                 // Show confirmation dialog
                 const confirmation = await Swal.fire({
                     title: 'Confirm Cancellation',

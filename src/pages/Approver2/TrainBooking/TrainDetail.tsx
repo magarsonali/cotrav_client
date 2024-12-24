@@ -25,6 +25,9 @@ interface InputState {
     Comment: string;
 }
 interface PackageData {
+    taxivaxi_reject_time: string;
+    auth_reject_time: string;
+    spoc_cancel_date: string;
     spoc_cancel_reason: string;
     booking_datetime: string;
     requested_from_time: string;
@@ -1008,6 +1011,10 @@ const ActiveUnassignedTrainDetail: React.FC = () => {
                                                             <td className="mb-5 mr-5 table-cell">Rejection Resaon</td>
                                                             <td className="mb-5 mr-5 table-cell">{Data.auth_reject_reason}</td>
                                                         </tr>
+                                                        <tr>
+                                                                    <td className="mb-5 mr-5 table-cell">Rejection Date | Time</td>
+                                                                    <td className="mb-5 mr-5 table-cell">{formatDate(Data.auth_reject_time)}</td>
+                                                                </tr>
                                                             <tr>
                                                                 <td className="mb-5 mr-5 table-cell">Coach Priority Requested </td>
                                                                 <td className="mb-5 mr-5 table-cell">
@@ -1163,6 +1170,10 @@ const ActiveUnassignedTrainDetail: React.FC = () => {
                                                                 <td className="mb-5 mr-5 table-cell">Rejection Reason</td>
                                                                 <td className="mb-5 mr-5 table-cell">{Data.spoc_cancel_reason||'NA'}</td>
                                                             </tr>
+                                                            <tr>
+                                                                    <td className="mb-5 mr-5 table-cell">Rejection Date | Time</td>
+                                                                    <td className="mb-5 mr-5 table-cell">{formatDate(Data.spoc_cancel_date)}</td>
+                                                                </tr>
                                                             <tr>
                                                                 <td className="mb-5 mr-5 table-cell">Coach Priority Requested </td>
                                                                 <td className="mb-5 mr-5 table-cell">
@@ -1597,6 +1608,10 @@ const ActiveUnassignedTrainDetail: React.FC = () => {
                                                                 <td className="mb-5 mr-5 table-cell">Rejection Reason</td>
                                                                 <td className="mb-5 mr-5 table-cell">{rowData.taxivaxi_comment}</td>
                                                             </tr>
+                                                            <tr>
+                                                                    <td className="mb-5 mr-5 table-cell">Rejection Date | Time</td>
+                                                                    <td className="mb-5 mr-5 table-cell">{formatDate(Data.taxivaxi_reject_time)}</td>
+                                                                </tr>
                                                             <tr>
                                                                 <td className="mb-5 mr-5 table-cell">Coach Priority Requested </td>
                                                                 <td className="mb-5 mr-5 table-cell">

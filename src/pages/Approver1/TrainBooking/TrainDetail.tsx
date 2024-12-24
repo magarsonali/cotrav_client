@@ -25,6 +25,9 @@ interface InputState {
     Comment: string;
 }
 interface PackageData {
+    taxivaxi_reject_time: string;
+    auth_reject_time: string;
+    spoc_cancel_date: string;
     booking_datetime: string;
     requested_from_time: string;
     requested_to_time: string;
@@ -631,7 +634,7 @@ const ActiveUnassignedTrainDetail: React.FC = () => {
                                                                         <tr>
                                                                             <td className="mb-5 mr-5 table-cell">Govt. ID Type | Number</td>
                                                                             <td className="mb-5 mr-5 table-cell">
-                                                                                {passenger.id_proof_type} |{passenger.id_proof_no}
+                                                                                {passenger.id_proof_type || 'NA'} |{passenger.id_proof_no || 'NA'}
                                                                             </td>
                                                                         </tr>
                                                                     </tbody>
@@ -782,7 +785,7 @@ const ActiveUnassignedTrainDetail: React.FC = () => {
                                                                         <tr>
                                                                             <td className="mb-5 mr-5 table-cell">Govt. ID Type | Number</td>
                                                                             <td className="mb-5 mr-5 table-cell">
-                                                                                {passenger.id_proof_type} |{passenger.id_proof_no}
+                                                                                {passenger.id_proof_type || 'NA'} |{passenger.id_proof_no || 'NA'}
                                                                             </td>
                                                                         </tr>
                                                                     </tbody>
@@ -933,7 +936,7 @@ const ActiveUnassignedTrainDetail: React.FC = () => {
                                                                         <tr>
                                                                             <td className="mb-5 mr-5 table-cell">Govt. ID Type | Number</td>
                                                                             <td className="mb-5 mr-5 table-cell">
-                                                                                {passenger.id_proof_type} |{passenger.id_proof_no}
+                                                                                {passenger.id_proof_type || 'NA'} |{passenger.id_proof_no || 'NA'}
                                                                             </td>
                                                                         </tr>
                                                                     </tbody>
@@ -1009,6 +1012,10 @@ const ActiveUnassignedTrainDetail: React.FC = () => {
                                                             <td className="mb-5 mr-5 table-cell">Rejection Resaon</td>
                                                             <td className="mb-5 mr-5 table-cell">{Data.auth_reject_reason}</td>
                                                         </tr>
+                                                        <tr>
+                                                                    <td className="mb-5 mr-5 table-cell">Rejection Date | Time</td>
+                                                                    <td className="mb-5 mr-5 table-cell">{formatDate(Data.auth_reject_time)}</td>
+                                                                </tr>
                                                             
                                                             <tr>
                                                                 <td className="mb-5 mr-5 table-cell">Coach Priority Requested </td>
@@ -1089,7 +1096,7 @@ const ActiveUnassignedTrainDetail: React.FC = () => {
                                                                         <tr>
                                                                             <td className="mb-5 mr-5 table-cell">Govt. ID Type | Number</td>
                                                                             <td className="mb-5 mr-5 table-cell">
-                                                                                {passenger.id_proof_type} |{passenger.id_proof_no}
+                                                                                {passenger.id_proof_type || 'NA'} |{passenger.id_proof_no || 'NA'}
                                                                             </td>
                                                                         </tr>
                                                                     </tbody>
@@ -1164,6 +1171,14 @@ const ActiveUnassignedTrainDetail: React.FC = () => {
                                                             <tr>
                                                                     <td className="mb-5 mr-5 table-cell">Rejection Reason</td>
                                                                     <td className="mb-5 mr-5 table-cell">{rowData.spoc_cancel_reason||'NA'}</td>
+                                                                </tr>
+                                                                <tr>
+                                                                    <td className="mb-5 mr-5 table-cell">Rejection Date | Time</td>
+                                                                    <td className="mb-5 mr-5 table-cell">{formatDate(Data.auth_reject_time)}</td>
+                                                                </tr>
+                                                                <tr>
+                                                                    <td className="mb-5 mr-5 table-cell">Rejection Date | Time</td>
+                                                                    <td className="mb-5 mr-5 table-cell">{formatDate(Data.spoc_cancel_date)}</td>
                                                                 </tr>
                                                             <tr>
                                                                 <td className="mb-5 mr-5 table-cell">Coach Priority Requested </td>
@@ -1244,7 +1259,7 @@ const ActiveUnassignedTrainDetail: React.FC = () => {
                                                                         <tr>
                                                                             <td className="mb-5 mr-5 table-cell">Govt. ID Type | Number</td>
                                                                             <td className="mb-5 mr-5 table-cell">
-                                                                                {passenger.id_proof_type} |{passenger.id_proof_no}
+                                                                                {passenger.id_proof_type || 'NA'} |{passenger.id_proof_no || 'NA'}
                                                                             </td>
                                                                         </tr>
                                                                     </tbody>
@@ -1505,11 +1520,11 @@ const ActiveUnassignedTrainDetail: React.FC = () => {
                                                             <tbody>
                                                                 <tr>
                                                                     <td className="mb-5 mr-5 table-cell">Client Comment</td>
-                                                                    <td className="mb-5 mr-5 table-cell">{rowData.comment_client}</td>
+                                                                    <td className="mb-5 mr-5 table-cell">{rowData.comment_client || 'NA'}</td>
                                                                 </tr>
                                                                 <tr>
                                                                     <td className="mb-5 mr-5 table-cell">Cotrav Reply</td>
-                                                                    <td className="mb-5 mr-5 table-cell">{rowData.comment_taxivaxi}</td>
+                                                                    <td className="mb-5 mr-5 table-cell">{rowData.comment_taxivaxi || 'NA'}</td>
                                                                 </tr>
                                                             </tbody>
                                                         </table>
@@ -1552,7 +1567,7 @@ const ActiveUnassignedTrainDetail: React.FC = () => {
                                                                         <tr>
                                                                             <td className="mb-5 mr-5 table-cell">Govt. ID Type | Number</td>
                                                                             <td className="mb-5 mr-5 table-cell">
-                                                                                {passenger.id_proof_type} | {passenger.id_proof_no}
+                                                                                {passenger.id_proof_type || 'NA'} | {passenger.id_proof_no || 'NA'}
                                                                             </td>
                                                                         </tr>
                                                                     </React.Fragment>
@@ -1599,6 +1614,10 @@ const ActiveUnassignedTrainDetail: React.FC = () => {
                                                                 <td className="mb-5 mr-5 table-cell">Rejection Reason</td>
                                                                 <td className="mb-5 mr-5 table-cell">{rowData.taxivaxi_comment}</td>
                                                             </tr>
+                                                            <tr>
+                                                                    <td className="mb-5 mr-5 table-cell">Rejection Date | Time</td>
+                                                                    <td className="mb-5 mr-5 table-cell">{formatDate(Data.taxivaxi_reject_time)}</td>
+                                                                </tr>
                                                             <tr>
                                                                 <td className="mb-5 mr-5 table-cell">Coach Priority Requested </td>
                                                                 <td className="mb-5 mr-5 table-cell">
@@ -1678,7 +1697,7 @@ const ActiveUnassignedTrainDetail: React.FC = () => {
                                                                         <tr>
                                                                             <td className="mb-5 mr-5 table-cell">Govt. ID Type | Number</td>
                                                                             <td className="mb-5 mr-5 table-cell">
-                                                                                {passenger.id_proof_type} |{passenger.id_proof_no}
+                                                                                {passenger.id_proof_type || 'NA'} |{passenger.id_proof_no || 'NA'}
                                                                             </td>
                                                                         </tr>
                                                                     </tbody>

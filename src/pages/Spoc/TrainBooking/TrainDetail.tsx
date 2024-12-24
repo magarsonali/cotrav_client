@@ -20,6 +20,9 @@ interface Passenger {
     // Add other properties if needed
 }
 interface PackageData {
+    taxivaxi_reject_time: string;
+    auth_reject_time: string;
+    spoc_cancel_date: string;
     booking_status: string;
     rate_name: string; // Add other properties as needed
     kms: string; // Add other properties as needed
@@ -69,6 +72,8 @@ interface PackageData {
     issue_types: string;
     feedback_detail: string;
     feedback_comment: string;
+    Feedback_Details: FeedbackDetails[];
+
 }
 
 interface Company {
@@ -90,9 +95,22 @@ type FeedbackType = {
     id: string;
     type: string;
 };
-interface FeedbackDetails {
+type FeedbackDetails = {
     id: string;
-    feedback_detail: string;
+    booking_id: string;
+    user_id: string;
+    rating: string;
+    issue_type: string;
+    issue_detail: string;
+    comment: string;
+    created: string;
+    modified: string;
+    issue_types: string;
+    // feedback_detail: string;
+    feedback_comment: string;
+    feedback_detail: string
+    user_name: string;
+    average_rating: string;
 }
 
 const Detail: React.FC = () => {
@@ -139,6 +157,7 @@ const Detail: React.FC = () => {
     const [isuueType, setIssueType] = useState<string>('--Select One--');
     const [rating, setRating] = useState(0); // Track selected rating
     const [Comment, setComment] = useState('');
+    const [userFeedback, setUserfeedback] = useState<FeedbackDetails[]>([])
     const handleInputChange = (field: string, value: any) => {
         setInputValues((prevValues) => ({ ...prevValues, [field]: value }));
     };
@@ -155,118 +174,118 @@ const Detail: React.FC = () => {
     };
     const handlesubmit = async () => {
         try {
-          if (!access_token || !spoc_id) {
-            Swal.fire({
-              icon: 'warning',
-              title: 'Missing Details',
-              text: 'Access token or user ID is missing. Please try again.',
-              customClass: 'sweet-alerts',
+            if (!access_token || !spoc_id) {
+                Swal.fire({
+                    icon: 'warning',
+                    title: 'Missing Details',
+                    text: 'Access token or user ID is missing. Please try again.',
+                    customClass: 'sweet-alerts',
+                });
+                return;
+            }
+
+            if (!rating) {
+                Swal.fire({
+                    title: 'Incomplete Feedback',
+                    text: 'Please provide a rating before submitting.',
+                    customClass: 'sweet-alerts',
+                });
+                return;
+            }
+
+            if (rating < 5 && (!selectedFeedback || selectedFeedback === '--Select One--')) {
+                Swal.fire({
+                    title: 'Incomplete Feedback',
+                    text: 'Please select the issue type before submitting',
+                    customClass: 'sweet-alerts',
+                });
+                return;
+            }
+
+            if (rating < 5 && (!selectedFeedbackDetails || selectedFeedbackDetails === '--Select One--')) {
+                Swal.fire({
+                    title: 'Incomplete Feedback',
+                    text: 'Please select the reason before submitting',
+                    customClass: 'sweet-alerts',
+                });
+                return;
+            }
+
+            if (!Comment) {
+                Swal.fire({
+                    title: 'Incomplete Feedback',
+                    text: 'Please provide a comment before submitting.',
+                    customClass: 'sweet-alerts',
+                });
+                return;
+            }
+
+            const booking_id = booking_ids;
+            const reference_no = reference;
+            const user_type = 'spoc';
+
+            const formData = new URLSearchParams();
+            formData.append('access_token', access_token);
+            formData.append('booking_id', booking_id);
+            formData.append('user_type', user_type);
+            formData.append('user_id', spoc_id);
+            formData.append('issue_detail', selectedFeedbackDetails?.toString() ?? 'null');
+            formData.append('issue_type', selectedFeedback?.toString() ?? '');
+            formData.append('rating', rating.toString());
+            formData.append('comment', Comment.toString());
+
+            const confirmation = await Swal.fire({
+                title: 'Submit Feedback?',
+                text: 'Do you want to proceed with submitting the feedback form? Once submitted, changes cannot be made.',
+                showCancelButton: true,
+                confirmButtonColor: '#d33',
+                cancelButtonColor: '#3085d6',
+                confirmButtonText: 'Yes, Submit!',
+                customClass: 'sweet-alerts',
             });
-            return;
-          }
-    
-          if (!rating) {
-            Swal.fire({
-              title: 'Incomplete Feedback',
-              text: 'Please provide a rating before submitting.',
-              customClass: 'sweet-alerts',
+
+            if (!confirmation.isConfirmed) return;
+
+            const response = await fetch(`${API_BASE_URL}/trains/addTrainFeedbackBooking`, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/x-www-form-urlencoded',
+                },
+                body: formData.toString(),
             });
-            return;
-          }
-    
-          if (rating < 5 && (!selectedFeedback || selectedFeedback === '--Select One--')) {
-            Swal.fire({
-              title: 'Incomplete Feedback',
-              text: 'Please select the issue type before submitting',
-              customClass: 'sweet-alerts',
-            });
-            return;
-          }
-    
-          if (rating < 5 && (!selectedFeedbackDetails || selectedFeedbackDetails === '--Select One--')) {
-            Swal.fire({
-              title: 'Incomplete Feedback',
-              text: 'Please select the reason before submitting',
-              customClass: 'sweet-alerts',
-            });
-            return;
-          }
-    
-          if (!Comment) {
-            Swal.fire({
-              title: 'Incomplete Feedback',
-              text: 'Please provide a comment before submitting.',
-              customClass: 'sweet-alerts',
-            });
-            return;
-          }
-    
-          const booking_id = booking_ids;
-          const reference_no = reference;
-          const user_type = 'spoc';
-    
-          const formData = new URLSearchParams();
-          formData.append('access_token', access_token);
-          formData.append('booking_id', booking_id);
-          formData.append('user_type', user_type);
-          formData.append('user_id', spoc_id);
-          formData.append('issue_detail', selectedFeedbackDetails?.toString() ?? 'null');
-          formData.append('issue_type', selectedFeedback?.toString() ?? '');
-          formData.append('rating', rating.toString());
-          formData.append('comment', Comment.toString());
-    
-          const confirmation = await Swal.fire({
-            title: 'Submit Feedback?',
-            text: 'Do you want to proceed with submitting the feedback form? Once submitted, changes cannot be made.',
-            showCancelButton: true,
-            confirmButtonColor: '#d33',
-            cancelButtonColor: '#3085d6',
-            confirmButtonText: 'Yes, Submit!',
-            customClass: 'sweet-alerts',
-          });
-    
-          if (!confirmation.isConfirmed) return;
-    
-          const response = await fetch(`${API_BASE_URL}/trains/addTrainFeedbackBooking`, {
-            method: 'POST',
-            headers: {
-              'Content-Type': 'application/x-www-form-urlencoded',
-            },
-            body: formData.toString(),
-          });
-    
-          if (!response.ok) throw new Error('Network response was not ok');
-    
-          const responseData = await response.json();
-    
-          if (responseData.success === '1') {
-            Swal.fire({
-              title: 'Feedback Submitted',
-              html: `<span style="color: green;">The feedback has been successfully submitted.</span><br/><span style="color:blue;">Booking ID: ${reference_no}</span>`,
-              icon: 'success',
-              customClass: 'sweet-alerts',
-            }).then((result) => {
-              if (result.isConfirmed) window.location.reload();
-            });
-          } else {
-            Swal.fire({
-              icon: 'error',
-              title: 'Submission Failed',
-              text: responseData.message || 'Something went wrong while submitting feedback.',
-              customClass: 'sweet-alerts',
-            });
-          }
+
+            if (!response.ok) throw new Error('Network response was not ok');
+
+            const responseData = await response.json();
+
+            if (responseData.success === '1') {
+                Swal.fire({
+                    title: 'Feedback Submitted',
+                    html: `<span style="color: green;">The feedback has been successfully submitted.</span><br/><span style="color:blue;">Booking ID: ${reference_no}</span>`,
+                    icon: 'success',
+                    customClass: 'sweet-alerts',
+                }).then((result) => {
+                    if (result.isConfirmed) window.location.reload();
+                });
+            } else {
+                Swal.fire({
+                    icon: 'error',
+                    title: 'Submission Failed',
+                    text: responseData.message || 'Something went wrong while submitting feedback.',
+                    customClass: 'sweet-alerts',
+                });
+            }
         } catch (error) {
-          Swal.fire({
-            icon: 'error',
-            title: 'Error',
-            text: 'An unexpected error occurred.',
-            customClass: 'sweet-alerts',
-          });
-          console.error('Error submitting feedback:', error);
+            Swal.fire({
+                icon: 'error',
+                title: 'Error',
+                text: 'An unexpected error occurred.',
+                customClass: 'sweet-alerts',
+            });
+            console.error('Error submitting feedback:', error);
         }
-      };
-    
+    };
+
     useEffect(() => {
         const timer = setTimeout(() => {
             if (selectedFeedback && access_token) {
@@ -395,48 +414,51 @@ const Detail: React.FC = () => {
     };
     useEffect(() => {
         const fetchData = async () => {
-          try {
-            setLoading(true);
-            if (access_token && paramsId?.id) {
-              const booking_id = paramsId.id;
-    
-              const formData = new URLSearchParams();
-              formData.append('access_token', access_token);
-              formData.append('booking_id', booking_id);
-    
-              const response = await fetch(`${API_BASE_URL}/trains/viewTrainBookingTaxivaxi`, {
-                method: 'POST',
-                headers: {
-                  'Content-Type': 'application/x-www-form-urlencoded',
-                },
-                body: formData.toString(),
-              });
-    
-              if (!response.ok) throw new Error('Network response was not ok');
-    
-              const responseData = await response.json();
-              const data = responseData.response.BookingDetail;
-    
-              setData(data);
-              setBooking_id(data.id || []);
-              setReference(data.reference_no);
-              setFeedbackTypes(data.Feedback_type || []);
-              setPassengerData(data.People || []);
-              const company = data.InvoiceDetail || [];
-              setCompanyData(company);
-              setStatus(company[0]?.status || '');
-              setTicket(company[0]?.ticket || '');
-              setLoading(false);
+            try {
+                setLoading(true);
+                if (access_token && paramsId?.id) {
+                    const booking_id = paramsId.id;
+
+                    const formData = new URLSearchParams();
+                    formData.append('access_token', access_token);
+                    formData.append('booking_id', booking_id);
+
+                    const response = await fetch(`${API_BASE_URL}/trains/viewTrainBookingTaxivaxi`, {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/x-www-form-urlencoded',
+                        },
+                        body: formData.toString(),
+                    });
+
+                    if (!response.ok) throw new Error('Network response was not ok');
+
+                    const responseData = await response.json();
+                    const data = responseData.response.BookingDetail;
+
+                    setData(data);
+                    setBooking_id(data.id || []);
+                    setReference(data.reference_no);
+                    setFeedbackTypes(data.Feedback_type || []);
+                    setPassengerData(data.People || []);
+                    const company = data.InvoiceDetail || [];
+                    setCompanyData(company);
+                    setStatus(company[0]?.status || '');
+                    setTicket(company[0]?.ticket || '');
+                    const userfeedback = data.Feedback_details;
+                    console.log(userfeedback)
+                    setUserfeedback(userfeedback);
+                    setLoading(false);
+                }
+            } catch (error) {
+                console.error('Error fetching data:', error);
+                setLoading(false);
             }
-          } catch (error) {
-            console.error('Error fetching data:', error);
-            setLoading(false);
-          }
         };
-    
+
         if (paramsId?.id) fetchData();
-      }, [paramsId, access_token, API_BASE_URL]);
-    
+    }, [paramsId, access_token, API_BASE_URL]);
+
     const formatDate = (dateString: string) => {
         const date = new Date(dateString);
 
@@ -724,6 +746,7 @@ const Detail: React.FC = () => {
             Comment: '',
         });
     };
+
     return (
         <div className="panel">
             {status === '1' && renderNavigationButtons()}
@@ -769,9 +792,9 @@ const Detail: React.FC = () => {
                                                     <tbody className="table_border">
                                                         {/* Rating */}
                                                         <tr>
-                                                            <td className="text-xs">Rating</td>
+                                                            <td className="text-sm">Rating</td>
                                                             <td className="text-xs">
-                                                                {!Data.rating || Data.rating === 'null' ? (
+                                                                {userFeedback.some((feedback) => feedback.user_id !== spoc_id) || userFeedback.length === 0 ? (
                                                                     <div className="flex gap-4">
                                                                         {[1, 2, 3, 4, 5].map((starValue) => (
                                                                             <FaStar
@@ -784,11 +807,18 @@ const Detail: React.FC = () => {
                                                                         ))}
                                                                     </div>
                                                                 ) : (
-                                                                    <div className="flex gap-3">
-                                                                        {[1, 2, 3, 4, 5].map((starValue) => (
-                                                                            <FaStar key={starValue} size={20} color={starValue <= Number(Data.rating) ? '#FFD700' : '#C0C0C0'} />
-                                                                        ))}
-                                                                    </div>
+                                                                    userFeedback.filter((feedback: any) => feedback.user_id === spoc_id)
+                                                                        .map((feedback: any) => (
+                                                                            <div key={feedback.user_id} className="flex gap-3">
+                                                                                {[1, 2, 3, 4, 5].map((starValue) => (
+                                                                                    <FaStar
+                                                                                        key={starValue}
+                                                                                        size={23}
+                                                                                        color={starValue <= feedback.rating ? '#FFD700' : '#C0C0C0'}
+                                                                                    />
+                                                                                ))}
+                                                                            </div>
+                                                                        ))
                                                                 )}
                                                             </td>
                                                         </tr>
@@ -796,9 +826,9 @@ const Detail: React.FC = () => {
                                                         {/* Issue Type */}
                                                         {rating < 5 && Data.rating !== '5' && (
                                                             <tr>
-                                                                <td className="text-xs">Issue Type</td>
+                                                                <td className="text-sm">Issue Type</td>
                                                                 <td className="text-xs">
-                                                                    {Data.issue_types === null || Data.issue_types === 'null' ? (
+                                                                    {userFeedback.some((feedback) => feedback.user_id !== spoc_id) || userFeedback.length === 0 ? (
                                                                         <select id="ctnSelect1" className="form-select text-white-dark" onChange={(e) => setSelectedFeedback(e.target.value)}>
                                                                             <option value="">--Select One--</option>
                                                                             {feedbackTypes.map((feedback, index) => (
@@ -808,7 +838,10 @@ const Detail: React.FC = () => {
                                                                             ))}
                                                                         </select>
                                                                     ) : (
-                                                                        <div className="text-xs">{Data.issue_types}</div>
+                                                                        userFeedback.filter((feedback: any) => feedback.user_id === spoc_id)
+                                                                            .map((feedback: any) => (
+                                                                                <div key={feedback.user_id} className="text-xs">{feedback.issue_types}</div>
+                                                                            ))
                                                                     )}
                                                                 </td>
                                                             </tr>
@@ -817,9 +850,9 @@ const Detail: React.FC = () => {
                                                         {/* Feedback Reason */}
                                                         {rating < 5 && Data.rating !== '5' && (
                                                             <tr>
-                                                                <td className="text-xs">selected Reason</td>
+                                                                <td className="text-sm">selected Reason</td>
                                                                 <td className="text-xs">
-                                                                    {Data.feedback_detail === null || Data.feedback_detail === 'null' ? (
+                                                                    {userFeedback.some((feedback) => feedback.user_id !== spoc_id) || userFeedback.length === 0 ? (
                                                                         <select id="ctnSelect2" className="form-select text-white-dark" onChange={(e) => setSelectedFeedbackDetails(e.target.value)}>
                                                                             <option value="">--Select One--</option>
                                                                             {feedbackDetails.map((detail, index) => (
@@ -829,7 +862,10 @@ const Detail: React.FC = () => {
                                                                             ))}
                                                                         </select>
                                                                     ) : (
-                                                                        <div className="text-xs">{Data.feedback_detail}</div>
+                                                                        userFeedback.filter((feedback: any) => feedback.user_id === spoc_id)
+                                                                            .map((feedback: any) => (
+                                                                                <div key={feedback.user_id} className="text-xs">{feedback.feedback_detail}</div>
+                                                                            ))
                                                                     )}
                                                                 </td>
                                                             </tr>
@@ -837,19 +873,22 @@ const Detail: React.FC = () => {
 
                                                         {/* Comments */}
                                                         <tr>
-                                                            <td className="text-xs">Remark</td>
+                                                            <td className="text-sm">Remark</td>
                                                             <td className="text-xs">
-                                                                {!Data.feedback_comment || Data.feedback_comment === 'null' ? (
+                                                                {userFeedback.every((feedback) => feedback.user_id !== spoc_id) || userFeedback.length === 0 ? (
                                                                     <textarea id="comment" placeholder="Enter your remark" className="textarea" onChange={(e) => handlecomment(e.target.value)} />
                                                                 ) : (
-                                                                    <div className="text-xs">{Data.feedback_comment}</div>
+                                                                    userFeedback.filter((feedback: any) => feedback.user_id === spoc_id)
+                                                                        .map((feedback: any) => (
+                                                                            <div key={feedback.user_id} className="text-xs">{feedback.comment}</div>
+                                                                        ))
                                                                 )}
                                                             </td>
                                                         </tr>
                                                     </tbody>
                                                 </table>
 
-                                                {(Data.rating === null || Data.rating === 'null') && (
+                                                {userFeedback.some((feedback) => feedback.user_id !== spoc_id) || userFeedback.length === 0 && (
                                                     <div className="mt-8 flex items-center justify-end">
                                                         <button type="button" className="btn btn-danger" onClick={() => handleClear()}>
                                                             Close
@@ -946,14 +985,11 @@ const Detail: React.FC = () => {
                                 <div>
                                     <div className="flex md:items-center md:flex-row flex-col">
                                         <div className="ltr:ml-auto rtl:mr-auto flex gap-2">
-                                            {/* Check if rating is null or not, and display feedback button if necessary */}
-                                            {(Data.rating === null || Data.rating === 'null') && (
+                                            {userFeedback.every((feedback) => feedback.user_id !== spoc_id) || userFeedback.length === 0 ? (
                                                 <button className="btn button_color btn-success test2" onClick={() => setModal3(true)}>
-                                                    FeedBack
+                                                    Share Your Feedback
                                                 </button>
-                                            )}
-                                            {/* If rating is assigned, show the star rating */}
-                                            {Data.rating !== null && Data.rating !== 'null' && (
+                                            ) : (
                                                 <div className="flex" onClick={() => setModal3(true)}>
                                                     <label htmlFor="horizontalPassword" className="mb-0 sm:w-1/2 sm:ltr:mr-2 rtl:ml-2 text-xs">
                                                         User Rating
@@ -962,20 +998,18 @@ const Detail: React.FC = () => {
                                                         <FaStar
                                                             key={starValue}
                                                             size={15}
-                                                            color={
-                                                                starValue <= Number(Data.rating) // Convert Data.rating to number
-                                                                    ? '#FFD700'
-                                                                    : '#C0C0C0'
-                                                            }
+                                                            color={starValue <= Number(userFeedback.filter((feedback: any) => feedback.user_id === spoc_id).map((feedback: any) => feedback.rating)[0]) ? '#FFD700' : '#C0C0C0'}
                                                         />
                                                     ))}
                                                 </div>
                                             )}
+
                                         </div>
                                     </div>
                                 </div>
                             )}
                             <div className="flex flex-wrap justify-center ">
+
                                 {Data.booking_status == 'Pending Approval' && (
                                     <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-3">
                                         <div className="py-4 px-6  md:py-6 md:px-5 lg:py-8 lg:px-5 ">
@@ -1382,89 +1416,159 @@ const Detail: React.FC = () => {
                                                                                     </td>
                                                                                 </tr>
 
-                                                                                <tr>
-                                                                                    <td className="mb-5 mr-5 table-cell">Invoice Status</td>
-                                                                                    <td className="mb-5 mr-5 table-cell">{Company.invoice_status_str}</td>
-                                                                                </tr>
-                                                                            </React.Fragment>
-                                                                        ))}
-                                                                    </tbody>
-                                                                </table>
-                                                            </div>
-                                                        </div>
-                                                    </div>
-                                                </div>
-                                                <div className="py-4 px-6  md:py-6 md:px-5 lg:py-8 lg:px-5 ">
-                                                    <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
-                                                        <div className="py-7 px-6 cards-top-border">
-                                                            <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">COMMENTS</h5>
-                                                            <div className="overflow-x-auto whitespace-nowrap table-bordered table-striped">
-                                                                <table className="w-full table-auto table-striped">
-                                                                    <tbody>
                                                                         <tr>
-                                                                            <td className="mb-5 mr-5 table-cell">Client Comment</td>
-                                                                            <td className="mb-5 mr-5 table-cell">{Data.comment_client}</td>
+                                                                            <td className="mb-5 mr-5 table-cell">Invoice Status</td>
+                                                                            <td className="mb-5 mr-5 table-cell">{Company.invoice_status_str}</td>
                                                                         </tr>
-                                                                        <tr>
-                                                                            <td className="mb-5 mr-5 table-cell">TaxiVaxi Reply</td>
-                                                                            <td className="mb-5 mr-5 table-cell">{Data.taxivaxi_comment}</td>
-                                                                        </tr>
-                                                                    </tbody>
-                                                                </table>
-                                                            </div>
-                                                        </div>
+                                                                    </React.Fragment>
+                                                                ))}
+                                                            </tbody>
+                                                        </table>
                                                     </div>
                                                 </div>
                                             </div>
                                         </div>
-                                        <div>
-                                            <div className="py-4 px-6  md:py-6 md:px-5 lg:py-8 lg:px-5 ">
+                                        <div className="py-4 px-6  md:py-6 md:px-5 lg:py-8 lg:px-5 ">
+                                            <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
+                                                <div className="py-7 px-6 cards-top-border">
+                                                    <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">COMMENTS</h5>
+                                                    <div className="overflow-x-auto whitespace-nowrap table-bordered table-striped">
+                                                        <table className="w-full table-auto table-striped">
+                                                            <tbody>
+                                                                <tr>
+                                                                    <td className="mb-5 mr-5 table-cell">Client Comment</td>
+                                                                    <td className="mb-5 mr-5 table-cell">{rowData.comment_client}</td>
+                                                                </tr>
+                                                                <tr>
+                                                                    <td className="mb-5 mr-5 table-cell">TaxiVaxi Reply</td>
+                                                                    <td className="mb-5 mr-5 table-cell">{rowData.taxivaxi_comment}</td>
+                                                                </tr>
+                                                            </tbody>
+                                                        </table>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div className="py-4 px-6  md:py-6 md:px-5 lg:py-8 lg:px-5 ">
                                                 <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
                                                     <div className="py-7 px-6 cards-top-border">
-                                                        <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">PASSENGER DETAILS</h5>
+                                                        <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">FEEDBACK</h5>
                                                         <div className="overflow-x-auto whitespace-nowrap table-bordered table-striped">
                                                             <table className="w-full table-auto table-striped">
                                                                 <tbody>
-                                                                    {passengerData.map((passenger, index) => (
-                                                                        <React.Fragment key={index}>
-                                                                            <tr>
-                                                                                <td colSpan={2} className="mb-5 mt-5 nav-color2 w-5 h-8" style={{ textAlign: 'center' }}>
-                                                                                    Passenger {index + 1}
-                                                                                </td>
-                                                                            </tr>
-                                                                            <tr>
-                                                                                <td className="mb-5 mr-5 table-cell">Employee Id</td>
-                                                                                <td className="mb-5 mr-5 table-cell">{passenger.people_cid}</td>
-                                                                            </tr>
-                                                                            <tr>
-                                                                                <td className="mb-5 mr-5 table-cell">Name</td>
-                                                                                <td className="mb-5 mr-5 table-cell">{passenger.people_name}</td>
-                                                                            </tr>
-                                                                            <tr>
-                                                                                <td className="mb-5 mr-5 table-cell">Email</td>
-                                                                                <td className="mb-5 mr-5 table-cell">{passenger.people_email}</td>
-                                                                            </tr>
-                                                                            <tr>
-                                                                                <td className="mb-5 mr-5 table-cell">Contact Number</td>
-                                                                                <td className="mb-5 mr-5 table-cell">{passenger.people_contact}</td>
-                                                                            </tr>
-                                                                            <tr>
-                                                                                <td className="mb-5 mr-5 table-cell">Govt. ID Type | Number</td>
-                                                                                <td className="mb-5 mr-5 table-cell">
-                                                                                    {passenger.id_proof_type} | {passenger.id_proof_no}
-                                                                                </td>
-                                                                            </tr>
-                                                                        </React.Fragment>
-                                                                    ))}
+                                                                    {!Data.rating || Data.rating === 'null' ? (
+                                                                        <tr>
+                                                                            <td className="mb-5 mr-5 table-cell">Rating</td>
+                                                                            <td className="mb-5 mr-5 table-cell">
+                                                                                <div className="flex gap-2">
+                                                                                    {[1, 2, 3, 4, 5].map((starValue) => (
+                                                                                        <FaStar
+                                                                                            key={starValue}
+                                                                                            size={20}
+                                                                                            className="cursor-pointer"
+                                                                                            color={starValue <= rating ? '#FFD700' : '#C0C0C0'} // Gold for selected, Silver for unselected
+                                                                                            onClick={() => handleRatingChange(starValue)} // Update rating on click
+                                                                                        />
+                                                                                    ))}
+                                                                                </div>
+                                                                            </td>
+                                                                        </tr>
+                                                                    ) : (
+                                                                        <tr>
+                                                                            <td className="mb-5 mr-5 table-cell">Rating</td>
+                                                                            <td className="mb-5 mr-5 table-cell">
+                                                                                <div className="flex gap-2">
+                                                                                    {[1, 2, 3, 4, 5].map((starValue) => (
+                                                                                        <FaStar
+                                                                                            key={starValue}
+                                                                                            size={20}
+                                                                                            color={
+                                                                                                starValue <= Number(Data.rating) // Convert Data.rating to number
+                                                                                                    ? '#FFD700'
+                                                                                                    : '#C0C0C0'
+                                                                                            }
+                                                                                        />
+                                                                                    ))}
+                                                                                </div>
+                                                                            </td>
+                                                                        </tr>
+                                                                    )}
+                                                                   
+                                                                    {!Data.feedback_comment || Data.feedback_comment === 'null' ? (
+                                                                        <tr>
+                                                                            <td className="mb-5 mr-5 table-cell">Remark</td>
+                                                                            <td className="mb-5 mr-5 table-cell">
+                                                                                <textarea
+                                                                                    id="horizontalPassword"
+                                                                                    placeholder="remark"
+                                                                                    className="textarea"
+                                                                                    onChange={(e) => handlecomment(e.target.value)}
+                                                                                />
+                                                                            </td>
+                                                                        </tr>
+                                                                    ) : (
+                                                                        <tr>
+                                                                            <td className="mb-5 mr-5 table-cell">feedback comment</td>
+                                                                            <td className="mb-5 mr-5 table-cell">{Data.feedback_comment}</td>
+                                                                        </tr>
+                                                                    )}
                                                                 </tbody>
                                                             </table>
+                                                            {(Data.issue_type == null || Data.feedback_comment == null || Data.rating == null) && (
+                                                                <div className="button-center item-center">
+                                                                    <button type="button" className="btn btn-primary mt-2" onClick={handlesubmit}>
+                                                                        Submit Feedback
+                                                                    </button>
+                                                                </div>
+                                                            )}
                                                         </div>
                                                     </div>
+                                                </div>
+                                            </div>
+                                    </div>
+                                </div>
+                                <div>
+                                    <div className="py-4 px-6  md:py-6 md:px-5 lg:py-8 lg:px-5 ">
+                                        <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
+                                            <div className="py-7 px-6 cards-top-border">
+                                                <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">PASSENGER DETAILS</h5>
+                                                <div className="overflow-x-auto whitespace-nowrap table-bordered table-striped">
+                                                    <table className="w-full table-auto table-striped">
+                                                        <tbody>
+                                                            {passengerData.map((passenger, index) => (
+                                                                <React.Fragment key={index}>
+                                                                    <tr><td colSpan={2} className="mb-5 mt-5 nav-color2 w-5 h-8" style={{ textAlign: 'center' }} >Passenger {index + 1}</td></tr><tr>
+                                                                        <td className="mb-5 mr-5 table-cell">Employee Id</td>
+                                                                        <td className="mb-5 mr-5 table-cell">{passenger.people_cid}</td>
+                                                                    </tr>
+                                                                    <tr>
+                                                                        <td className="mb-5 mr-5 table-cell">Name</td>
+                                                                        <td className="mb-5 mr-5 table-cell">{passenger.people_name}</td>
+                                                                    </tr>
+                                                                    <tr>
+                                                                        <td className="mb-5 mr-5 table-cell">Email</td>
+                                                                        <td className="mb-5 mr-5 table-cell">{passenger.people_email}</td>
+                                                                    </tr>
+                                                                    <tr>
+                                                                        <td className="mb-5 mr-5 table-cell">Contact Number</td>
+                                                                        <td className="mb-5 mr-5 table-cell">{passenger.people_contact}</td>
+                                                                    </tr>
+                                                                    <tr>
+                                                                        <td className="mb-5 mr-5 table-cell">Govt. ID Type | Number</td>
+                                                                        <td className="mb-5 mr-5 table-cell">{passenger.id_proof_type} | {passenger.id_proof_no}</td>
+                                                                    </tr>
+                                                                </React.Fragment>
+                                                            ))}
+                                                        </tbody>
+                                                    </table>
                                                 </div>
                                             </div>
                                         </div>
                                     </div>
-                                )}
+                                </div>
+
+                            </div>
+                        )}
 
                                 {Data.booking_status == 'Approved' && (
                                     <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-3">
@@ -1868,6 +1972,10 @@ const Detail: React.FC = () => {
                                                                     <td className="mb-5 mr-5 table-cell">Rejection Resaon</td>
                                                                     <td className="mb-5 mr-5 table-cell">{Data.auth_reject_reason}</td>
                                                                 </tr>
+                                                                <tr>
+                                                                    <td className="mb-5 mr-5 table-cell">Rejection Date | Time</td>
+                                                                    <td className="mb-5 mr-5 table-cell">{formatDate(Data.auth_reject_time)}</td>
+                                                                </tr>
 
                                                                 <tr>
                                                                     <td className="mb-5 mr-5 table-cell">Coach Priority Requested </td>
@@ -2057,6 +2165,10 @@ const Detail: React.FC = () => {
                                                                     <td className="mb-5 mr-5 table-cell">Rejection Reason</td>
                                                                     <td className="mb-5 mr-5 table-cell">{Data.spoc_cancel_reason || 'NA'}</td>
                                                                 </tr>
+                                                                <tr>
+                                                                    <td className="mb-5 mr-5 table-cell">Rejection Date | Time</td>
+                                                                    <td className="mb-5 mr-5 table-cell">{formatDate(Data.spoc_cancel_date)}</td>
+                                                                </tr>
 
                                                                 <tr>
                                                                     <td className="mb-5 mr-5 table-cell">Coach Priority Requested </td>
@@ -2245,7 +2357,11 @@ const Detail: React.FC = () => {
                                                                 </tr>
                                                                 <tr>
                                                                     <td className="mb-5 mr-5 table-cell">Rejection Reason</td>
-                                                                    <td className="mb-5 mr-5 table-cell">{rowData.taxivaxi_comment}</td>
+                                                                    <td className="mb-5 mr-5 table-cell">{Data.taxivaxi_comment}</td>
+                                                                </tr>
+                                                                <tr>
+                                                                    <td className="mb-5 mr-5 table-cell">Rejection Date | Time</td>
+                                                                    <td className="mb-5 mr-5 table-cell">{formatDate(Data.taxivaxi_reject_time)}</td>
                                                                 </tr>
                                                                 <tr>
                                                                     <td className="mb-5 mr-5 table-cell">Coach Priority Requested </td>
