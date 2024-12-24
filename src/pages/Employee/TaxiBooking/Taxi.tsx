@@ -730,8 +730,8 @@ const Taxi: React.FC = () => {
                                                                 const companyStatus = () => {
                                                                     if (rowData.status_company === 'Approved') {
                                                                         return <span style={{ color: 'green' }}>Approved</span>;
-                                                                    } else if (rowData.status_company === 'Cancelled | Approver') {
-                                                                        return <span style={{ color: 'red' }}>Cancelled|Approver</span>;
+                                                                    } else if (rowData.status_company === 'Rejected | Approver') {
+                                                                        return <span style={{ color: 'red' }}>Rejected | Approver</span>;
                                                                     } else if (rowData.status_company === 'Cancelled | SPOC') {
                                                                         return <span style={{ color: 'red' }}>Cancelled | SPOC</span>;
                                                                     } else if (rowData.status_company === 'NA') {
@@ -1182,38 +1182,7 @@ const Taxi: React.FC = () => {
                                                                 }
                                                             },
                                                         },
-                                                        // {
-                                                        //     accessor: 'FeedBack',
-                                                        //     title: 'Add FeedBack',
-                                                        //     sortable: false,
-                                                        //     render: (rowData) => {
-                                                        //         const isMobileView = window.innerWidth <= 768;
-                                                        //         const isDisabled = rowData.status_tv === 'Pending'; // Check if the status is 'Pending'
-                                                        
-                                                        //         const buttonContent = (
-                                                        //             <button
-                                                        //                 className="btn btn-primary button_color datatable-icon"
-                                                        //                 onClick={() => handleIconClick()}
-                                                        //                 disabled={isDisabled} // Disable button if status is 'Pending'
-                                                        //                 style={{ cursor: isDisabled ? 'not-allowed' : 'pointer' }} // Change cursor for disabled state
-                                                        //             >
-                                                        //                 <IconPlus />
-                                                        //             </button>
-                                                        //         );
-                                                        
-                                                        //         if (isMobileView) {
-                                                        //             return (
-                                                        //                 <div className="table-row">
-                                                        //                     <span className="label">Add FeedBack </span>
-                                                        //                     <span className="data">{buttonContent}</span>
-                                                        //                 </div>
-                                                        //             );
-                                                        //         } else {
-                                                        //             return buttonContent;
-                                                        //         }
-                                                        //     },
-                                                        // },
-                                                        
+                                                    
 
                                                         {
                                                             accessor: 'details',
@@ -1369,12 +1338,12 @@ const Taxi: React.FC = () => {
                                                                 const companyStatus = () => {
                                                                     if (rowData.status_company === 'Approved') {
                                                                         return <span style={{ color: 'green' }}>Approved</span>;
-                                                                    } else if (rowData.status_company === 'Cancelled | Approver') {
-                                                                        return <span style={{ color: 'red' }}>Cancelled|Approver</span>;
+                                                                    } else if (rowData.status_company === 'Rejected | Approver') {
+                                                                        return <span style={{ color: 'red' }}>Rejected | Approver</span>;
                                                                     } else if (rowData.status_company === 'Cancelled | SPOC') {
                                                                         return <span style={{ color: 'red' }}>Cancelled | SPOC</span>;
                                                                     } else if (rowData.status_company === 'NA') {
-                                                                        return <span style={{ color: 'black' }}>Cancelled | SPOC</span>;
+                                                                        return <span style={{ color: 'black' }}>NA</span>;
                                                                     }
                                                                 };
                                                                 if (isMobileView) {
@@ -1398,8 +1367,8 @@ const Taxi: React.FC = () => {
                                                                 const cotravStatus = () => {
                                                                     if (rowData.status_tv === 'Assigned') {
                                                                         return <span style={{ color: 'green' }}>Assigned</span>;
-                                                                    } else if (rowData.status_tv === 'Cancelled | TaxiVaxi') {
-                                                                        return <span style={{ color: 'Red' }}>Cancelled | TaxiVaxi</span>;
+                                                                    } else if (rowData.status_tv === 'Rejected') {
+                                                                        return <span style={{ color: 'Red' }}>Rejected</span>;
                                                                     } else if (rowData.status_tv === 'NA') {
                                                                         return <span style={{ color: 'Black' }}>NA</span>;
                                                                     }

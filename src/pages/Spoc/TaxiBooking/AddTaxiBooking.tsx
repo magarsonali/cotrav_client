@@ -1837,55 +1837,7 @@ const AddTaxiBookings: React.FC = () => {
         return new Date().toISOString(); // Assuming you want the current date and time in ISO format
     };
 
-    // const onDateChange = (dates: any, dateStr: any, instance: any, field: any) => {
-    //     if (dates.length) {
-    //         const date = dates[0];
-    //         const now = new Date();
-    //         const isToday = date.getDate() === now.getDate() && date.getMonth() === now.getMonth() && date.getFullYear() === now.getFullYear();
-
-    //         // Round minutes to the nearest 5
-    //         const roundMinutes = (minutes: number) => Math.ceil(minutes / 5) * 5;
-
-    //         if (isToday) {
-    //             const minTime = new Date(now.getTime() + 6 * 60 * 60 * 1000); // 6 hours from now
-    //             let roundedMinutes = roundMinutes(minTime.getMinutes());
-
-    //             if (roundedMinutes === 60) {
-    //                 minTime.setHours(minTime.getHours() + 1);
-    //                 roundedMinutes = 0;
-    //             }
-
-    //             minTime.setMinutes(roundedMinutes);
-    //             const minTimeString = `${minTime.getHours()}:${minTime.getMinutes().toString().padStart(2, '0')}`;
-
-    //             if (date.getTime() < minTime.getTime()) {
-    //                 date.setHours(minTime.getHours());
-    //                 date.setMinutes(minTime.getMinutes());
-    //                 instance.setDate(date, false);
-    //             }
-
-    //             instance.set('minTime', minTimeString);
-    //         } else {
-    //             instance.set('minTime', '00:00');
-    //         }
-
-    //         let selectedMinutes = roundMinutes(date.getMinutes());
-
-    //         if (selectedMinutes === 60) {
-    //             date.setHours(date.getHours() + 1);
-    //             selectedMinutes = 0;
-    //         }
-
-    //         date.setMinutes(selectedMinutes);
-
-    //         const formattedDate = formatDate(date);
-    //         handleInputChange('pickupDateTime', formattedDate);
-    //         field.onChange(formattedDate);
-
-    //         // Clear the pickupDateTime error when a valid date is selected
-    //         setReqErrors((prevErrors) => ({ ...prevErrors, pickupDateTime: '' }));
-    //     }
-    // };
+   
     const onDateChange = (dates: any, dateStr: any, instance: any, field: any) => {
         if (dates.length) {
             const date = dates[0];

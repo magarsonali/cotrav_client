@@ -825,7 +825,7 @@ const AddTaxiBookings: React.FC = () => {
                 (searchInput2 as HTMLInputElement).value = selectedText; // Set input value
                 setToCity(selectedText); // Update state with the selected airport
                 setToCityIsoCountry(selectedIsoCountry); // Update state with the selected airport's ISO country
-
+                console.log(ToCityIsoCountry)
                 autocompleteList2.innerHTML = ''; // Clear the list after selection
             });
 
@@ -1492,13 +1492,7 @@ const AddTaxiBookings: React.FC = () => {
                                                             onKeyPress={handleKeypress}
                                                             readOnly
                                                         />
-                                                        {/* {reqerrors[contactKey] && (
-                                    <div className="error">
-                                        {Array.isArray(reqerrors[contactKey])
-                                        ? reqerrors[contactKey].map((employee) => employee.name).join(', ')  // Adjust this based on your Employee type
-                                        : reqerrors[contactKey]}
-                                    </div>
-                                    )} */}
+                                                      
                                                         {/* {reqerrors[contactKey] && <div className="error">{reqerrors[contactKey]}</div>} */}
                                                     </div>
                                                     <div className="sm:flex-row flex-col mb-3 center w-full">
@@ -1530,13 +1524,7 @@ const AddTaxiBookings: React.FC = () => {
                                                             style={{ color: 'grey' }}
                                                             readOnly
                                                         />
-                                                        {/* {reqerrors[ageKey] && (
-                                        <div className="error">
-                                            {Array.isArray(reqerrors[ageKey])
-                                            ? reqerrors[ageKey].map((employee) => employee.name).join(', ')  // Adjust this based on your Employee type
-                                            : reqerrors[ageKey]}
-                                        </div>
-                                        )} */}
+                                                      
                                                         {/* {reqerrors[ageKey] && <div className="error">{reqerrors[ageKey]}</div>} */}
                                                     </div>
                                                     <div className="sm:flex-row flex-col mb-3 center w-full">
@@ -1553,13 +1541,7 @@ const AddTaxiBookings: React.FC = () => {
                                                             readOnly
                                                         />
 
-                                                        {/* {reqerrors[genderKey] && (
-                                        <div className="error">
-                                            {Array.isArray(reqerrors[genderKey])
-                                            ? reqerrors[genderKey].map((employee) => employee.name).join(', ')  // Adjust this based on your Employee type
-                                            : reqerrors[genderKey]}
-                                        </div>
-                                        )} */}
+                                               
                                                         {/* {reqerrors[genderKey] && <div className="error">{reqerrors[genderKey]}</div>} */}
                                                     </div>
                                                 </div>

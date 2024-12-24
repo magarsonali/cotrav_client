@@ -2238,11 +2238,11 @@ const handleClear= ()=>{
                                                           return (
                                                             <div className="table-row">
                                                               <span className="label">Cotrav Status </span>
-                                                              <span className="data"  style={{ color: rowData.status_company_color }}>{(rowData.status_taxivaxi)}</span>
+                                                              <span className="data"  style={{ color: rowData.status_taxivaxi_color }}>{(rowData.status_taxivaxi)}</span>
                                                             </div>
                                                           );
                                                         } else {
-                                                          return <span style={{ color: rowData.status_company_color }}>
+                                                          return <span style={{ color: rowData.status_taxivaxi_color }}>
                                                           {rowData.status_taxivaxi}
                                                       </span>; // or return an empty string, or a different JSX element
                                                         }
