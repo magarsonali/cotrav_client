@@ -715,14 +715,32 @@ const AddBusBookings: React.FC = () => {
     const [selectedDate, setSelectedDate] = useState(inputValues.pickup_time_from ? new Date(inputValues.pickup_time_from) : null);
 
     const getCurrentDateTime = () => {
+        
         return new Date().toISOString(); // Assuming you want the current date and time in ISO format
     };
+    // const configureDatePicker = (instance: any) => {
+    //     const now = new Date();
+    //     const currentHour = now.getHours();
+    
+    //     // Disable today's date if the time is after 6:00 PM
+    //     const disableTodayAfterSix = (date: Date) => {
+    //         const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    //         if (currentHour >= 18) {
+    //             return date.getTime() === today.getTime();
+    //         }
+    //         return false;
+    //     };
+    
+    //     instance.set('disable', [
+    //         disableTodayAfterSix, // Disable today's date after 6 PM
+    //     ]);
+    // };
 
     const onDateChange = (dates: any, dateStr: any, instance: any, field: any) => {
         if (dates.length) {
             const date = dates[0];
             const now = new Date();
-
+            const currentHour = now.getHours();
             // Calculate the time 6 hours from now
             const sixHoursLater = new Date(now.getTime() + 6 * 60 * 60 * 1000);
 
@@ -730,15 +748,26 @@ const AddBusBookings: React.FC = () => {
             const crossesMidnight = sixHoursLater.getDate() !== now.getDate();
 
             // If it crosses midnight, disable the current date
-            if (crossesMidnight) {
+            // if (crossesMidnight) {
+            //     const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+            //     if (date.getTime() === today.getTime()) {
+            //         // If the selected date is today, prevent it
+            //         instance.set(); // Clear the date selection
+            //         alert("You cannot select today's date as the time exceeds midnight.");
+            //         return;
+            //     }
+            // }
+            const disableTodayAfterSix = (date: Date) => {
                 const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-                if (date.getTime() === today.getTime()) {
-                    // If the selected date is today, prevent it
-                    instance.clear(); // Clear the date selection
-                    alert("You cannot select today's date as the time exceeds midnight.");
-                    return;
+                if (currentHour >= 18) {
+                    return date.getTime() === today.getTime();
                 }
-            }
+                return false;
+            };
+        
+            instance.set('disable', [
+                disableTodayAfterSix, // Disable today's date after 6 PM
+            ]);
 
             const isToday = date.getDate() === now.getDate() && date.getMonth() === now.getMonth() && date.getFullYear() === now.getFullYear();
 
@@ -941,7 +970,7 @@ const AddBusBookings: React.FC = () => {
                                                     time_24hr: false, // Use 12-hour format with AM/PM
                                                     position: isRtl ? 'auto right' : 'auto left',
                                                     minDate: getCurrentDateTime(),
-                                                    onChange: (dates, dateStr, instance) => onDateChange(dates, dateStr, instance, field),
+                                                    onChange: (dates, dateStr, instance) =>{onDateChange(dates, dateStr, instance, field) },
                                                 }}
                                                 value={value || inputValues.pickup_time_from} // Set value once
                                                 placeholder="DD-MM-YYYY"

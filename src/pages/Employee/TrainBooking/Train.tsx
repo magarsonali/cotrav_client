@@ -1062,7 +1062,10 @@ const Train : React.FC = () => {
                                                         if (rowData.status_tv === 'Assigned') {
                                                             return <span style={{ color: 'green' }}>Assigned</span>;
                                                         
-                                                        }else if (rowData.status_tv === 'Pending') {
+                                                        }
+                                                        else if (rowData.status_tv === 'Accepted') {
+                                                          return <span style={{ color: 'Blue' }}>Accepted</span>;
+                                                      } else if (rowData.status_tv === 'Pending') {
                                                             return <span style={{ color: 'orange' }}>Pending</span>;
                                                         } else if (rowData.status_tv === 'NA') {
                                                             return <span style={{ color: 'Black' }}>NA</span>;

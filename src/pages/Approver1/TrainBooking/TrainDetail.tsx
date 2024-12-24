@@ -631,7 +631,7 @@ const ActiveUnassignedTrainDetail: React.FC = () => {
                                                                         <tr>
                                                                             <td className="mb-5 mr-5 table-cell">Govt. ID Type | Number</td>
                                                                             <td className="mb-5 mr-5 table-cell">
-                                                                                {passenger.id_proof_type} |{passenger.id_proof_no}
+                                                                                {passenger.id_proof_type || 'NA'} |{passenger.id_proof_no || 'NA'}
                                                                             </td>
                                                                         </tr>
                                                                     </tbody>
@@ -782,7 +782,7 @@ const ActiveUnassignedTrainDetail: React.FC = () => {
                                                                         <tr>
                                                                             <td className="mb-5 mr-5 table-cell">Govt. ID Type | Number</td>
                                                                             <td className="mb-5 mr-5 table-cell">
-                                                                                {passenger.id_proof_type} |{passenger.id_proof_no}
+                                                                                {passenger.id_proof_type || 'NA'} |{passenger.id_proof_no || 'NA'}
                                                                             </td>
                                                                         </tr>
                                                                     </tbody>
@@ -933,7 +933,7 @@ const ActiveUnassignedTrainDetail: React.FC = () => {
                                                                         <tr>
                                                                             <td className="mb-5 mr-5 table-cell">Govt. ID Type | Number</td>
                                                                             <td className="mb-5 mr-5 table-cell">
-                                                                                {passenger.id_proof_type} |{passenger.id_proof_no}
+                                                                                {passenger.id_proof_type || 'NA'} |{passenger.id_proof_no || 'NA'}
                                                                             </td>
                                                                         </tr>
                                                                     </tbody>
@@ -1089,7 +1089,7 @@ const ActiveUnassignedTrainDetail: React.FC = () => {
                                                                         <tr>
                                                                             <td className="mb-5 mr-5 table-cell">Govt. ID Type | Number</td>
                                                                             <td className="mb-5 mr-5 table-cell">
-                                                                                {passenger.id_proof_type} |{passenger.id_proof_no}
+                                                                                {passenger.id_proof_type || 'NA'} |{passenger.id_proof_no || 'NA'}
                                                                             </td>
                                                                         </tr>
                                                                     </tbody>
@@ -1244,7 +1244,7 @@ const ActiveUnassignedTrainDetail: React.FC = () => {
                                                                         <tr>
                                                                             <td className="mb-5 mr-5 table-cell">Govt. ID Type | Number</td>
                                                                             <td className="mb-5 mr-5 table-cell">
-                                                                                {passenger.id_proof_type} |{passenger.id_proof_no}
+                                                                                {passenger.id_proof_type || 'NA'} |{passenger.id_proof_no || 'NA'}
                                                                             </td>
                                                                         </tr>
                                                                     </tbody>
@@ -1505,11 +1505,11 @@ const ActiveUnassignedTrainDetail: React.FC = () => {
                                                             <tbody>
                                                                 <tr>
                                                                     <td className="mb-5 mr-5 table-cell">Client Comment</td>
-                                                                    <td className="mb-5 mr-5 table-cell">{rowData.comment_client}</td>
+                                                                    <td className="mb-5 mr-5 table-cell">{rowData.comment_client || 'NA'}</td>
                                                                 </tr>
                                                                 <tr>
                                                                     <td className="mb-5 mr-5 table-cell">Cotrav Reply</td>
-                                                                    <td className="mb-5 mr-5 table-cell">{rowData.comment_taxivaxi}</td>
+                                                                    <td className="mb-5 mr-5 table-cell">{rowData.comment_taxivaxi || 'NA'}</td>
                                                                 </tr>
                                                             </tbody>
                                                         </table>
@@ -1552,7 +1552,7 @@ const ActiveUnassignedTrainDetail: React.FC = () => {
                                                                         <tr>
                                                                             <td className="mb-5 mr-5 table-cell">Govt. ID Type | Number</td>
                                                                             <td className="mb-5 mr-5 table-cell">
-                                                                                {passenger.id_proof_type} | {passenger.id_proof_no}
+                                                                                {passenger.id_proof_type || 'NA'} | {passenger.id_proof_no || 'NA'}
                                                                             </td>
                                                                         </tr>
                                                                     </React.Fragment>
@@ -1678,7 +1678,7 @@ const ActiveUnassignedTrainDetail: React.FC = () => {
                                                                         <tr>
                                                                             <td className="mb-5 mr-5 table-cell">Govt. ID Type | Number</td>
                                                                             <td className="mb-5 mr-5 table-cell">
-                                                                                {passenger.id_proof_type} |{passenger.id_proof_no}
+                                                                                {passenger.id_proof_type || 'NA'} |{passenger.id_proof_no || 'NA'}
                                                                             </td>
                                                                         </tr>
                                                                     </tbody>

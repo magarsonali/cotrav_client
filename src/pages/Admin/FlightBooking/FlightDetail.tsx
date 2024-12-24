@@ -8,6 +8,7 @@ import { faArrowLeft, faArrowRight } from '@fortawesome/free-solid-svg-icons';
 import Swal from 'sweetalert2';
 import { Dialog, Transition } from '@headlessui/react';
 import IconX from '../../../components/Icon/IconX';
+import { FaStar } from 'react-icons/fa';
 interface Passenger {
     people_cid: string;
     people_name: string;
@@ -61,9 +62,28 @@ interface PackageData {
     ticket_number: string;
     departure_datetime_taxivaxi: string;
     auth_reject_reason:string;
+    Feedback_Details: FeedbackDetails[];
 }
 interface InputState {
     Comment: string;
+}
+type FeedbackDetails = {
+    user_type:string;
+    id: string;
+    booking_id: string;
+    user_id: string;
+    rating: string;
+    issue_type: string;
+    issue_detail: string;
+    comment: string;
+    created: string;
+    modified: string;
+    issue_types: string;
+    // feedback_detail: string;
+    feedback_comment: string;
+    feedback_detail: string
+    user_name: string;
+    average_rating: string;
 }
 const ActiveUnassignFlightDetail: React.FC = () => {
     useAuth();
@@ -90,8 +110,9 @@ const ActiveUnassignFlightDetail: React.FC = () => {
     const [Package, setPackage] = useState('');
     const navigate = useNavigate();
     const [modal1, setModal1] = useState(false);
+    const [modal2, setModal2] = useState(false);
     const has_assessment_codes = localStorage.getItem('admin_has_assessment_codes') == '1';
-
+    const [userFeedback,setuserfeedback]= useState<FeedbackDetails[]>([]);
     const [InputValues, setInputValues] = useState<InputState>({
         Comment: '',
     });
@@ -258,7 +279,8 @@ const ActiveUnassignFlightDetail: React.FC = () => {
                     setData(data);
                     // console.log(id)
                     setPassengerData(bookings);
-
+                    const userfeedback=data.Feedback_details;
+                    setuserfeedback(userfeedback);
                     setData(data);
                     setPassengerData(bookings);
 
@@ -499,6 +521,7 @@ const ActiveUnassignFlightDetail: React.FC = () => {
     };
     const handleClear = async () => {
         setModal1(false);
+        setModal2(false);
         setInputValues({
             Comment: '',
         });
@@ -571,6 +594,104 @@ const ActiveUnassignFlightDetail: React.FC = () => {
                     </Dialog>
                 </Transition>
             </div>
+            <div>
+                {Data && (
+                    <div className="mb-5">
+                        <Transition appear show={modal2} as={Fragment}>
+                            <Dialog as="div" open={modal2} onClose={() => setModal2(true)}>
+                                <Transition.Child
+                                    as={Fragment}
+                                    enter="ease-out duration-300"
+                                    enterFrom="opacity-0"
+                                    enterTo="opacity-100"
+                                    leave="ease-in duration-200"
+                                    leaveFrom="opacity-100"
+                                    leaveTo="opacity-0"
+                                >
+                                    <div className="fixed inset-0" />
+                                </Transition.Child>
+                                <div className="fixed inset-0 z-[999] overflow-y-auto bg-[black]/60">
+                                    <div className="testste flex min-h-screen items-start justify-center px-4" style={{ width: '100%', margin: 'auto' }}>
+                                        <Transition.Child
+                                            as={Fragment}
+                                            enter="ease-out duration-300"
+                                            enterFrom="opacity-0 scale-95"
+                                            enterTo="opacity-100 scale-100"
+                                            leave="ease-in duration-200"
+                                            leaveFrom="opacity-100 scale-100"
+                                            leaveTo="opacity-0 scale-95"
+                                        >
+                                            <Dialog.Panel as="div" className="panel my-8 w-full max-w-2xl overflow-hidden rounded-lg border-0 p-0 text-black dark:text-white-dark">
+                                                <div className="flex items-center justify-between bg-[#fbfbfb] px-5 py-3 dark:bg-[#121c2c]">
+                                                    <div className="text-sm font-bold">User Feedback </div>
+                                                    <button type="button" className="text-white-dark hover:text-dark" style={{ color: 'red' }} onClick={() => handleClear()}>
+                                                        <IconX />
+                                                    </button>
+                                                </div>
+                                                <div className="p-5 space-y-5">
+                                                    <div className="overflow-x-auto">
+                                                        <table className="table-auto w-full border-collapse border border-gray-300">
+                                                            {/* Table Header */}
+                                                            <thead>
+                                                                <tr className="bg-gray-100">
+                                                                    <th className="border border-gray-300 text-xs px-4 py-2">User Type</th>
+                                                                    <th className="border border-gray-300 text-xs px-4 py-2">User Name</th>
+                                                                    <th className="border border-gray-300 text-xs px-4 py-2">User ID</th>
+                                                                    <th className="border border-gray-300 text-xs px-4 py-2">Rating</th>
+                                                                    <th className="border border-gray-300 text-xs px-4 py-2">Issue Type</th>
+                                                                    <th className="border border-gray-300 text-xs px-4 py-2">Selected Reason</th>
+                                                                    <th className="border border-gray-300 text-xs px-4 py-2">Remark</th>
+                                                                </tr>
+                                                            </thead>
+                                                            {/* Table Body */}
+                                                            <tbody>
+                                                                {userFeedback.map((feedback, index) => (
+                                                                    <tr key={index} className="hover:bg-gray-50">
+                                                                        <td className="border border-gray-300 text-xs px-4 py-2">{feedback.user_type}</td>
+                                                                        <td className="border border-gray-300 text-xs px-4 py-2">{feedback.user_name}</td>
+                                                                        <td className="border border-gray-300 text-xs px-4 py-2">{feedback.user_id}</td>
+                                                                        <td className="border border-gray-300 text-xs px-4 py-2">
+                                                                            <div className="flex gap-1 justify-center">
+                                                                                {[1, 2, 3, 4, 5].map((starValue) => (
+                                                                                    <FaStar
+                                                                                        key={starValue}
+                                                                                        size={16}
+                                                                                        color={starValue <= Number(feedback.rating) ? '#FFD700' : '#C0C0C0'}
+                                                                                    />
+                                                                                ))}
+                                                                            </div>
+                                                                        </td>
+                                                                        <td className="border border-gray-300 text-xs px-4 py-2">
+                                                                            {feedback.rating !== '5' ? feedback.issue_types : 'N/A'}
+                                                                        </td>
+                                                                        <td className="border border-gray-300 text-xs px-4 py-2">
+                                                                            {feedback.rating !== '5' ? feedback.feedback_detail : 'N/A'}
+                                                                        </td>
+                                                                        <td className="border border-gray-300 text-xs px-4 py-2">{feedback.comment}</td>
+                                                                    </tr>
+                                                                ))}
+                                                            </tbody>
+                                                        </table>
+                                                    </div>
+                                                    {/* Close Button */}
+
+                                                    <div className="mt-8 flex items-center justify-end">
+                                                        <button type="button" className="btn btn-danger" onClick={handleClear}>
+                                                            Close
+                                                        </button>
+                                                    </div>
+
+                                                </div>
+
+                                            </Dialog.Panel>
+                                        </Transition.Child>
+                                    </div>
+                                </div>
+                            </Dialog>
+                        </Transition>
+                    </div>
+                )}
+            </div>
             {Data && (
                 <div>
                     {loading ? ( // Display loader if loading state is true
@@ -578,6 +699,40 @@ const ActiveUnassignFlightDetail: React.FC = () => {
                             <IconLoader className="w-full h-12 animate-[spin_2s_linear_infinite] inline-block align-middle ltr:ml-2 rtl:mr-2 shrink-0" />
                         </div>
                     ) : (
+                        <div>
+                             {Data.departure_date && Data.status && new Date() > new Date(Data.departure_date.toString()) && (
+                                <div>
+                                    <div className="flex md:items-center md:flex-row flex-col">
+                                        <div className="ltr:ml-auto rtl:mr-auto flex gap-2">
+
+                                            {userFeedback.length === 0 ? (
+                                                <button className="btn button_color btn-success test2" onClick={() => setModal2(false)}>
+                                                    No Feedback Available
+                                                </button>
+
+
+                                            ) : (
+                                                <div className="flex" onClick={() => setModal2(true)}>
+                                                    <label htmlFor="horizontalPassword" className="mb-0 sm:w-1/2 sm:ltr:mr-2 rtl:ml-2 text-xs">
+                                                        User Rating
+                                                    </label>
+                                                    {[1, 2, 3, 4, 5].map((starValue) => (
+                                                        <FaStar
+                                                            key={starValue}
+                                                            size={20}
+                                                            color={
+                                                                starValue <= Number(userFeedback.filter((feedback: any) => feedback.user_id[0]).map((feedback: any) => feedback.average_rating)[0]) // Convert Data.rating to number
+                                                                    ? '#FFD700'
+                                                                    : '#C0C0C0'
+                                                            }
+                                                        />
+                                                    ))}
+                                                </div>
+                                            )}
+                                        </div>
+                                    </div>
+                                </div>
+                            )}
                         <div className="flex flex-wrap justify-center ">
                             {rowData.status == 'Approved' && (
                                 <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-3">
@@ -667,7 +822,7 @@ const ActiveUnassignFlightDetail: React.FC = () => {
                                             <div className=" w-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
                                                 <div className="py-7 px-6 cards-top-border">
                                                     <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">PASSENGER DETAILS</h5>
-                                                    <div className="w-full table-auto whitespace-nowrap table-bordered table-striped">
+                                                    <div className="overflow-x-auto whitespace-nowrap table-bordered table-striped">
                                                         <table className="w-full table-auto table-striped">
                                                             <tbody>
                                                                 {passengerData.map((passenger, index) => (
@@ -1300,7 +1455,7 @@ const ActiveUnassignFlightDetail: React.FC = () => {
                                             <div className=" w-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
                                                 <div className="py-7 px-6 cards-top-border">
                                                     <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">PASSENGER DETAILS</h5>
-                                                    <div className="w-full table-auto whitespace-nowrap table-bordered table-striped">
+                                                    <div className="overflow-x-auto whitespace-nowrap table-bordered table-striped">
                                                         <table className="w-full table-auto table-striped">
                                                             <tbody>
                                                                 {passengerData.map((passenger, index) => (
@@ -1597,7 +1752,7 @@ const ActiveUnassignFlightDetail: React.FC = () => {
                                             <div className=" w-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
                                                 <div className="py-7 px-6 cards-top-border">
                                                     <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">PASSENGER DETAILS</h5>
-                                                    <div className="w-full table-auto whitespace-nowrap table-bordered table-striped">
+                                                    <div className="overflow-x-auto whitespace-nowrap table-bordered table-striped">
                                                         <table className="w-full table-auto table-striped">
                                                             <tbody>
                                                                 {passengerData.map((passenger, index) => (
@@ -1757,7 +1912,7 @@ const ActiveUnassignFlightDetail: React.FC = () => {
                                             <div className=" w-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
                                                 <div className="py-7 px-6 cards-top-border">
                                                     <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">PASSENGER DETAILS</h5>
-                                                    <div className="w-full table-auto whitespace-nowrap table-bordered table-striped">
+                                                    <div className="overflow-x-auto whitespace-nowrap table-bordered table-striped">
                                                         <table className="w-full table-auto table-striped">
                                                             <tbody>
                                                                 {passengerData.map((passenger, index) => (
@@ -1922,11 +2077,11 @@ const ActiveUnassignFlightDetail: React.FC = () => {
                                                             <tbody>
                                                                 <tr>
                                                                     <td className="mb-5 mr-5 table-cell">Client Comment</td>
-                                                                    <td className="mb-5 mr-5 table-cell">{Data.comment_client}</td>
+                                                                    <td className="mb-5 mr-5 table-cell">{Data.comment_client || 'NA'}</td>
                                                                 </tr>
                                                                 <tr>
                                                                     <td className="mb-5 mr-5 table-cell">Cotrav Reply</td>
-                                                                    <td className="mb-5 mr-5 table-cell">{Data.taxivaxi_comment}</td>
+                                                                    <td className="mb-5 mr-5 table-cell">{Data.taxivaxi_comment || 'NA'}</td>
                                                                 </tr>
                                                             </tbody>
                                                         </table>
@@ -2133,7 +2288,7 @@ const ActiveUnassignFlightDetail: React.FC = () => {
                                             <div className=" w-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
                                                 <div className="py-7 px-6 cards-top-border">
                                                     <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">PASSENGER DETAILS</h5>
-                                                    <div className="w-full table-auto whitespace-nowrap table-bordered table-striped">
+                                                    <div className="overflow-x-auto whitespace-nowrap table-bordered table-striped">
                                                         <table className="w-full table-auto table-striped">
                                                             <tbody>
                                                                 {passengerData.map((passenger, index) => (
@@ -2471,11 +2626,11 @@ const ActiveUnassignFlightDetail: React.FC = () => {
                                                                         <tbody>
                                                                             <tr>
                                                                                 <td className="mb-5 mr-5 table-cell">Client Comment</td>
-                                                                                <td className="mb-5 mr-5 table-cell">{rowData.comment_client}</td>
+                                                                                <td className="mb-5 mr-5 table-cell">{rowData.comment_client || 'NA'}</td>
                                                                             </tr>
                                                                             <tr>
                                                                                 <td className="mb-5 mr-5 table-cell">Cotrav Reply</td>
-                                                                                <td className="mb-5 mr-5 table-cell">{rowData.taxivaxi_comment}</td>
+                                                                                <td className="mb-5 mr-5 table-cell">{rowData.taxivaxi_comment || 'NA'}</td>
                                                                             </tr>
                                                                         </tbody>
                                                                     </table>
@@ -2536,6 +2691,7 @@ const ActiveUnassignFlightDetail: React.FC = () => {
                                     </div>
                                 </div>
                             )}
+                        </div>
                         </div>
                     )}
                 </div>

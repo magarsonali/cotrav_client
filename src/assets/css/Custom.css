@@ -713,4 +713,18 @@ margin-left: auto;
     background-color: #cf1d27 !important;
 }
 
+.buttonmargin{
+    margin-right: 18px !important;
+}
+.theme{
+    color: #785eff !important;
+    font-weight: 900 !important;
+}
 
+.title{
+    font-weight: 600 !important;
+}
+.card_shadow{
+    box-shadow: 2px 2px 4px rgba(95, 94, 94, 0.1); /* Adjust the opacity (0.1) for a lighter shadow */
+    /* border-radius: 8px; */
+}

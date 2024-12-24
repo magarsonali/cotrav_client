@@ -979,7 +979,9 @@ const Bus : React.FC = () => {
                                                         
                                                         }else if (rowData.status_tv === 'Pending') {
                                                             return <span style={{ color: 'orange' }}>Pending</span>;
-                                                        }  else if (rowData.status_tv === 'NA') {
+                                                        }  else if (rowData.status_tv === 'Accepted') {
+                                                          return <span style={{ color: 'blue' }}>Accepted</span>;
+                                                      }else if (rowData.status_tv === 'NA') {
                                                             return <span style={{ color: 'Black' }}>NA</span>;
                                                         } 
                                                         
@@ -1116,8 +1118,8 @@ const Bus : React.FC = () => {
                                                         if (rowData.status_company === 'Approved') {
                                                             return <span style={{ color: 'green' }}>Approved</span>;
                                                         
-                                                        } else if (rowData.status_company === 'Cancelled | Approver') {
-                                                            return <span style={{ color: 'red' }}>Cancelled|Approver</span>;
+                                                        } else if (rowData.status_company === 'Rejected | Approver') {
+                                                            return <span style={{ color: 'red' }}>Rejected | Approver</span>;
                                                         } else if (rowData.status_company === 'Cancelled | SPOC') {
                                                             return <span style={{ color: 'red' }}>Cancelled | SPOC</span>;
                                                         } 
@@ -1143,8 +1145,8 @@ const Bus : React.FC = () => {
                                                         if (rowData.status_tv === 'Assigned') {
                                                             return <span style={{ color: 'green' }}>Assigned</span>;
                                                         
-                                                        } else if (rowData.status_tv === "Cancelled | TaxiVaxi") {
-                                                            return <span style={{ color: 'Red' }}>Cancelled | TaxiVaxi</span>;
+                                                        } else if (rowData.status_tv === "Rejected") {
+                                                            return <span style={{ color: 'Red' }}>Rejected</span>;
                                                         } 
                                                         return 'NA';
                                                         
