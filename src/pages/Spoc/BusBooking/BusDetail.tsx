@@ -2879,7 +2879,7 @@ const ActveUnassignBustDetail: React.FC = () => {
                             <div className="grid grid-cols-1 md:grid-cols-12 lg:grid-cols-12  ">
                                 {Data.booking_status == 'Invoice Cancelled' && Data.is_invoice == 1 && (
                                     <div className=" sm:col-span-1  md:col-span-4 lg:col-span-4 grid-rows-7 ">
->>>>>>>>> Temporary merge branch 2
+
                                         <div className="py-4 px-6  md:py-6 md:px-5 lg:py-8 lg:px-5 ">
                                             <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
                                                 <div className="py-7 px-6 cards-top-border">
@@ -3185,8 +3185,9 @@ const ActveUnassignBustDetail: React.FC = () => {
                                                                             <td className="mb-5 mr-5 table-cell">Email</td>
                                                                             <td className="mb-5 mr-5 table-cell">{Data.user_email}</td>
                                                                         </tr>
-                                                                    )}
+                                                                    
                                                                 </tbody>
+                                                                )}
                                                             </table>
                                                         </div>
                                                     </div>
@@ -3528,9 +3529,9 @@ const ActveUnassignBustDetail: React.FC = () => {
                                                     </div>
                                                 </div>
                                             </div>
-<<<<<<<<< Temporary merge branch 1
-=========
-                                        )}
+
+
+                                        
 
                                         <div className="py-4 px-6  md:py-6 md:px-5 lg:py-8 lg:px-5 ">
                                             <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
@@ -3552,9 +3553,9 @@ const ActveUnassignBustDetail: React.FC = () => {
                                                     </div>
                                                 </div>
                                             </div>
->>>>>>>>> Temporary merge branch 2
+
                                         </div>
-                                    )}
+                                    
 
                                     {Data.is_invoice == 1 && Data.booking_status !== 'Invoice Cancelled' && (
                                         <div className=" sm:col-span-1  md:col-span-4 lg:col-span-4 grid-rows-7 ">
@@ -3805,9 +3806,9 @@ const ActveUnassignBustDetail: React.FC = () => {
                                                 </div>
                                             </div>
 
-<<<<<<<<< Temporary merge branch 1
+
                                             <div className="py-4 px-6  md:py-6 md:px-5 lg:py-8 lg:px-5 ">
-=========
+
                                         <div className="py-4 px-6  md:py-6 md:px-5 lg:py-8 lg:px-5 ">
                                             <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
                                                 <div className="py-7 px-6 cards-top-border">
@@ -3830,7 +3831,7 @@ const ActveUnassignBustDetail: React.FC = () => {
                                             </div>
                                         </div>
                                         <div className="py-4 px-6  md:py-6 md:px-5 lg:py-8 lg:px-5 ">
->>>>>>>>> Temporary merge branch 2
+
                                                 <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
                                                     <div className="py-7 px-6 cards-top-border">
                                                         <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">SPOC DETAILS</h5>
@@ -3907,7 +3908,7 @@ const ActveUnassignBustDetail: React.FC = () => {
                                                 </div>
                                             </div>
                                         </div>
-                                    )}
+                                    
                                     {/* <div className="grid grid-rows-1"> */}
                                     <div className=" md:col-span-8 py-4 px-6  md:py-6 md:px-5 lg:py-8 lg:px-5">
                                         {Company.map((CompanyData, index) => (
@@ -3930,13 +3931,19 @@ const ActveUnassignBustDetail: React.FC = () => {
                                         ))}
                                     </div>
                                 </div>
-                                {/* </div> */}
+                                    )}
                             </div>
-                        </div>
+                    
                     )}
                 </div>
-            )}
+        
         </div>
+                            </div>
+                         </div>
+                     )}
+                </div>
+                )}
+                </div>
     );
 };
 

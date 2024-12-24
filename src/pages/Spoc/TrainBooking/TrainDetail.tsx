@@ -978,7 +978,7 @@ const Detail: React.FC = () => {
                         </div>
                     ) : (
                         <div>
-                            {rowData.pickup_datetime_taxivaxi && Data.booking_status == 'Assigned' && new Date() > new Date(rowData.pickup_datetime_taxivaxi.toString()) && (
+                            {Data.pickup_datetime_taxivaxi && Data.booking_status && new Date() > new Date(Data.pickup_datetime_taxivaxi.toString()) && (
                                 <div>
                                     <div className="flex md:items-center md:flex-row flex-col">
                                         <div className="ltr:ml-auto rtl:mr-auto flex gap-2">
