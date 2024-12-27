@@ -22,7 +22,7 @@ interface Passenger {
     // Add other properties if needed
 }
 interface PackageData {
-    spoc_cancel_reason:string;
+    spoc_cancel_reason: string;
     cancel_reason: string;
     pickup_datetime: any;
     feedback_detail: string;
@@ -64,9 +64,9 @@ interface PackageData {
     booking_status: string;
     extra_hours: string;
     reason_booking: string;
-    rejected_date:string;
+    rejected_date: string;
     Feedback_Details: FeedbackDetails[];
-    user_cancel_date:string;
+    user_cancel_date: string;
 }
 interface InputState {
     Comment: string;
@@ -429,14 +429,14 @@ const Detail: React.FC = () => {
         }
     };
     const handleNoFeedback = () => {
-            Swal.fire({
-                // icon: 'info',
-                title: 'No Feedback Available',
-                text: 'There is no feedback available for this user at the moment.',
-                confirmButtonText: 'OK',
-                customClass: 'sweet-alerts',
-            });
-        };
+        Swal.fire({
+            // icon: 'info',
+            title: 'No Feedback Available',
+            text: 'There is no feedback available for this user at the moment.',
+            confirmButtonText: 'OK',
+            customClass: 'sweet-alerts',
+        });
+    };
     const Reject = async ({ reference_no }: { reference_no: string }) => {
         if (!InputValues.Comment.trim()) {
             Swal.fire({
@@ -565,7 +565,7 @@ const Detail: React.FC = () => {
         <div className="panel">
             {status === '2' && renderNavigationButtons()}
 
-            <div className="mb-5">
+            <div className="mb-1">
                 <Transition appear show={modal1} as={Fragment}>
                     <Dialog as="div" open={modal1} onClose={() => setModal1(true)}>
                         <Transition.Child
@@ -630,7 +630,7 @@ const Detail: React.FC = () => {
             </div>
             <div>
                 {Data && (
-                    <div className="mb-5">
+                    <div className="mb-1">
                         <Transition appear show={modal2} as={Fragment}>
                             <Dialog as="div" open={modal2} onClose={() => setModal2(true)}>
                                 <Transition.Child
@@ -739,27 +739,27 @@ const Detail: React.FC = () => {
                                     <div className="flex md:items-center md:flex-row flex-col">
                                         <div className="ltr:ml-auto rtl:mr-auto flex gap-2">
 
-                                             {userFeedback.length === 0 ? ( 
-                                                                                            <div className="flex" onClick={handleNoFeedback}>
-                                                                                          <label htmlFor="horizontalPassword" className="mb-0 sm:w-1/2 sm:ltr:mr-2 rtl:ml-2 text-xs">
-                                                                                              User Rating
-                                                                                          </label>
-                                                                                          {[1, 2, 3, 4, 5].map((starValue) => (
-                                                                                              <FaStar
-                                                                                                  key={starValue}
-                                                                                                  size={20}
-                                                                                                  color={
-                                                                                                      starValue <= Number(userFeedback.filter((feedback: any) => feedback.user_id[0]).map((feedback: any) => feedback.average_rating)[0]) // Convert Data.rating to number
-                                                                                                          ? '#FFD700'
-                                                                                                          : '#C0C0C0'
-                                                                                                  }
-                                                                                              />
-                                                                                          ))}
-                                                                                      </div>
+                                            {userFeedback.length === 0 ? (
+                                                <div className="flex buttonmargin" onClick={handleNoFeedback}>
+                                                    <label htmlFor="horizontalPassword" className="mb-0 sm:w-1/2 sm:ltr:mr-2 rtl:ml-2 text-xs">
+                                                        User Rating
+                                                    </label>
+                                                    {[1, 2, 3, 4, 5].map((starValue) => (
+                                                        <FaStar
+                                                            key={starValue}
+                                                            size={20}
+                                                            color={
+                                                                starValue <= Number(userFeedback.filter((feedback: any) => feedback.user_id[0]).map((feedback: any) => feedback.average_rating)[0]) // Convert Data.rating to number
+                                                                    ? '#FFD700'
+                                                                    : '#C0C0C0'
+                                                            }
+                                                        />
+                                                    ))}
+                                                </div>
 
 
                                             ) : (
-                                                <div className="flex" onClick={() => setModal2(true)}>
+                                                <div className="flex buttonmargin" onClick={() => setModal2(true)}>
                                                     <label htmlFor="horizontalPassword" className="mb-0 sm:w-1/2 sm:ltr:mr-2 rtl:ml-2 text-xs">
                                                         User Rating
                                                     </label>
@@ -786,15 +786,15 @@ const Detail: React.FC = () => {
                                         {Data.status == null && (
                                             <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-3">
                                                 <div>
-                                                    <div className="py-4 px-6  md:py-6 md:px-8 lg:py-8 lg:px-10 ">
-                                                        <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
+                                                    <div className="py-4 px-6  md:py-6 md:px-5 lg:py-4 lg:px-5 ">
+                                                        <div className="w-full bg-white card_shadow  rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none">
                                                             <div className="py-7 px-6 cards-top-border">
-                                                                <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">BOOKING DETAILS</h5>
+                                                                <h5 className="theme text-[#3b3f5c] text-sm  mb-4 dark:text-white-light">BOOKING DETAILS</h5>
                                                                 <div className="overflow-x-auto whitespace-nowrap table-bordered table-striped">
                                                                     <table className="w-full table-auto table-striped">
                                                                         <tbody>
                                                                             <tr>
-                                                                                <td className="mb-5 mr-5 table-cell">Booking ID</td>
+                                                                                <td className="mb-5 mr-5 table-cell title">Booking ID</td>
                                                                                 <td className="mb-5 mr-5 table-cell">{rowData.reference_no}</td>
                                                                             </tr>
                                                                             {/* <tr>
@@ -802,96 +802,97 @@ const Detail: React.FC = () => {
                                                 <td className="mb-5 mr-5 table-cell">{rowData.booking_type}</td>
                                             </tr> */}
                                                                             <tr>
-                                                                                <td className="mb-5 mr-5 table-cell">Booking Date | Time</td>
+                                                                                <td className="mb-5 mr-5 table-cell title">Booking Date | Time</td>
                                                                                 <td className="mb-5 mr-5 table-cell">{formatDate(rowData.booking_date)}</td>
                                                                             </tr>
                                                                             <tr>
-                                                                                <td className="mb-5 mr-5 table-cell">Approval Date | Time</td>
+                                                                                <td className="mb-5 mr-5 table-cell title">Approval Date | Time</td>
                                                                                 <td className="mb-5 mr-5 table-cell">
                                                                                     {rowData.approved_date === '0000-00-00 00:00:00' || rowData.approved_date === null ? 'NA' : formatDate(rowData.approved_date)}
                                                                                 </td>
                                                                             </tr>
                                                                             <tr>
-                                                                                <td className="mb-5 mr-5 table-cell">Booking Status</td>
-                                                                                <td className={`mb-5 mr-5 table-cell ${getStatusClass(Data.booking_status)}`}>{Data.booking_status}</td>
+                                                                                <td className="mb-5 mr-5 table-cell title">Booking Status</td>
+                                                                                <td className={`mb-5 mr-5 table-cell title ${getStatusClass(Data.booking_status)}`}>{Data.booking_status}</td>
                                                                             </tr>
-                                                                            {Data.booking_status=='Cancelled By SPOC'&& (
-                                                                    <><tr>
-                                                                    <td className="mb-5 mr-5 table-cell">Rejection Reason</td>
-                                                                    <td className="mb-5 mr-5 table-cell">{Data.spoc_cancel_reason}</td>
-                                                                </tr><tr>
-                                                                        <td className="mb-5 mr-5 table-cell">Rejection Date | Time</td>
-                                                                        <td className="mb-5 mr-5 table-cell">{formatDate(Data.user_cancel_date)}</td>
-                                                                    </tr></>
-                                                                    )}
-                                                            {Data.booking_status=='Rejected By Approver' &&(
-                                                                    <><tr>
-                                                                        <td className="mb-5 mr-5 table-cell">Rejection Reason</td>
-                                                                        <td className="mb-5 mr-5 table-cell">{Data.cancel_reason}</td>
-                                                                    </tr><tr>
-                                                                            <td className="mb-5 mr-5 table-cell">Rejection Date | Time</td>
-                                                                            <td className="mb-5 mr-5 table-cell">{formatDate(Data.rejected_date)}</td>
-                                                                        </tr></>
-                                                                    )}
-                                                                    { Data.booking_status=='Rejected By Cotrav' &&(
-                                                                    <><tr>
-                                                                    <td className="mb-5 mr-5 table-cell">Rejection Reason</td>
-                                                                    <td className="mb-5 mr-5 table-cell">{Data.cancel_reason}</td>
-                                                                </tr><tr>
-                                                                        <td className="mb-5 mr-5 table-cell">Rejection Date | Time</td>
-                                                                        <td className="mb-5 mr-5 table-cell">{formatDate(Data.rejected_date)}</td>
-                                                                    </tr></>
-                                                                    )}
+                                                                            {Data.booking_status == 'Cancelled By SPOC' && (
+                                                                                <><tr>
+                                                                                    <td className="mb-5 mr-5 table-cell title">Rejection Reason</td>
+                                                                                    <td className="mb-5 mr-5 table-cell">{Data.spoc_cancel_reason}</td>
+                                                                                </tr><tr>
+                                                                                        <td className="mb-5 mr-5 table-cell title">Rejection Date | Time</td>
+                                                                                        <td className="mb-5 mr-5 table-cell">{formatDate(Data.user_cancel_date)}</td>
+                                                                                    </tr></>
+                                                                            )}
+                                                                            {Data.booking_status == 'Rejected By Approver' && (
+                                                                                <><tr>
+                                                                                    <td className="mb-5 mr-5 table-cell title">Rejection Reason</td>
+                                                                                    <td className="mb-5 mr-5 table-cell">{Data.cancel_reason}</td>
+                                                                                </tr>
+                                                                                <tr>
+                                                                                        <td className="mb-5 mr-5 table-cell title">Rejection Date | Time</td>
+                                                                                        <td className="mb-5 mr-5 table-cell">{formatDate(Data.rejected_date)}</td>
+                                                                                    </tr></>
+                                                                            )}
+                                                                            {Data.booking_status == 'Rejected By Cotrav' && (
+                                                                                <><tr>
+                                                                                    <td className="mb-5 mr-5 table-cell title">Rejection Reason</td>
+                                                                                    <td className="mb-5 mr-5 table-cell">{Data.cancel_reason}</td>
+                                                                                </tr><tr>
+                                                                                        <td className="mb-5 mr-5 table-cell title">Rejection Date | Time</td>
+                                                                                        <td className="mb-5 mr-5 table-cell">{formatDate(Data.rejected_date)}</td>
+                                                                                    </tr></>
+                                                                            )}
                                                                             <tr>
-                                                                                <td className="mb-5 mr-5 table-cell">Booking Email</td>
-                                                                                <td className="mb-5 mr-5 table-cell">
+                                                                                <td className="mb-5 mr-5 table-cell title">Booking Email</td>
+                                                                                <td className="mb-5 mr-5 table-cell title">
                                                                                     {rowData.booking_email ? rowData.booking_email : <span style={{ color: 'red' }}>Email not attached</span>}
                                                                                 </td>
                                                                             </tr>
                                                                             <tr>
-                                                                                <td className="mb-5 mr-5 table-cell">Usage Type</td>
+                                                                                <td className="mb-5 mr-5 table-cell title">Usage Type</td>
                                                                                 <td className="mb-5 mr-5 table-cell">{rowData.tour_type_name}</td>
                                                                             </tr>
 
                                                                             {(Package === 'Local' || Package === 'Outstation') && (
                                                                                 <tr>
-                                                                                    <td className="mb-5 mr-5 table-cell">Taxi Type</td>
+                                                                                    <td className="mb-5 mr-5 table-cell title">Taxi Type</td>
                                                                                     <td className="mb-5 mr-5 table-cell">{rowData.taxi_type_name}</td>
                                                                                 </tr>
                                                                             )}
                                                                             {Package === 'Local' && (
                                                                                 <tr>
-                                                                                    <td className="mb-5 mr-5 table-cell">Package</td>
+                                                                                    <td className="mb-5 mr-5 table-cell title">Package</td>
                                                                                     <td className="mb-5 mr-5 table-cell">{Data.rate_name}</td>
                                                                                 </tr>
                                                                             )}
 
                                                                             <tr>
-                                                                                <td className="mb-5 mr-5 table-cell">City</td>
+                                                                                <td className="mb-5 mr-5 table-cell title">City</td>
                                                                                 <td className="mb-5 mr-5 table-cell">{Data.city}</td>
                                                                             </tr>
 
                                                                             <tr>
-                                                                                <td className="mb-5 mr-5 table-cell">Pickup Location</td>
+                                                                                <td className="mb-5 mr-5 table-cell title">Pickup Location</td>
                                                                                 <td className="mb-5 mr-5 table-cell">{rowData.pickup_location}</td>
                                                                             </tr>
                                                                             <tr>
-                                                                                <td className="mb-5 mr-5 table-cell">Drop Location</td>
+                                                                                <td className="mb-5 mr-5 table-cell title">Drop Location</td>
                                                                                 <td className="mb-5 mr-5 table-cell">{rowData.drop_location || 'NA'}</td>
                                                                             </tr>
                                                                             <tr>
-                                                                                <td className="mb-5 mr-5 table-cell">Pickup Date | Time</td>
+                                                                                <td className="mb-5 mr-5 table-cell title">Pickup Date | Time</td>
                                                                                 <td className="mb-5 mr-5 table-cell">{formatDate(rowData.pickup_datetime)}</td>
                                                                             </tr>
 
                                                                             {has_assessment_codes && (
                                                                                 <tr>
-                                                                                    <td className="mb-5 mr-5 table-cell">Assessment Code</td>
+                                                                                    <td className="mb-5 mr-5 table-cell title">Assessment Code</td>
                                                                                     <td className="mb-5 mr-5 table-cell">{rowData.ass_code}</td>
                                                                                 </tr>
                                                                             )}
                                                                             <tr>
-                                                                                <td className="mb-5 mr-5 table-cell"> Reason For Booking</td>
+                                                                                <td className="mb-5 mr-5 table-cell title">Booking Reason</td>
                                                                                 <td className="mb-5 mr-5 table-cell">{rowData.reason_booking}</td>
                                                                             </tr>
 
@@ -908,10 +909,10 @@ const Detail: React.FC = () => {
                                                 {/* // <div className=" grid-rows-2"> */}
 
                                                 {/* <div>
-                                        <div className="py-4 px-6  md:py-6 md:px-8 lg:py-8 lg:px-10 ">
-                                            <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
+                                        <div className="py-4 px-6  md:py-6 md:px-5 lg:py-4 lg:px-5 ">
+                                            <div className="w-full bg-white card_shadow  rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none">
                                                 <div className="py-7 px-6 cards-top-border">
-                                                    <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">PACKAGE DETAILS</h5>
+                                                    <h5 className="theme text-[#3b3f5c] text-sm  mb-4 dark:text-white-light">PACKAGE DETAILS</h5>
                                                     <div className="overflow-x-auto whitespace-nowrap table-bordered table-striped">
                                                         <table className="w-full table-auto table-striped">
                                                             {Data && (
@@ -947,10 +948,10 @@ const Detail: React.FC = () => {
                                                 </div>
                                             </div>
                                         </div>
-                                        <div className="py-4 px-6  md:py-6 md:px-8 lg:py-8 lg:px-10 ">
-                                            <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
+                                        <div className="py-4 px-6  md:py-6 md:px-5 lg:py-4 lg:px-5 ">
+                                            <div className="w-full bg-white card_shadow  rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none">
                                                 <div className="py-7 px-6 cards-top-border">
-                                                    <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">SPOC DETAILS</h5>
+                                                    <h5 className="theme text-[#3b3f5c] text-sm  mb-4 dark:text-white-light">SPOC DETAILS</h5>
                                                     <div className="overflow-x-auto whitespace-nowrap table-bordered table-striped">
                                                         <table className="w-full table-auto table-striped">
                                                             <tbody>
@@ -974,10 +975,10 @@ const Detail: React.FC = () => {
                                                 </div>
                                             </div>
                                         </div>
-                                        <div className="py-4 px-6  md:py-6 md:px-8 lg:py-8 lg:px-10 ">
-                                            <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
+                                        <div className="py-4 px-6  md:py-6 md:px-5 lg:py-4 lg:px-5 ">
+                                            <div className="w-full bg-white card_shadow  rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none">
                                                 <div className="py-7 px-6 cards-top-border">
-                                                    <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">COMMENTS</h5>
+                                                    <h5 className="theme text-[#3b3f5c] text-sm  mb-4 dark:text-white-light">COMMENTS</h5>
                                                     <div className="overflow-x-auto whitespace-nowrap table-bordered table-striped">
                                                         <table className="w-full table-auto table-striped">
                                                             <tbody>
@@ -998,38 +999,38 @@ const Detail: React.FC = () => {
                                     </div> */}
                                                 <div>
                                                     {Data && (
-                                                        <div className="py-4 px-6  md:py-6 md:px-8 lg:py-8 lg:px-10 ">
-                                                            <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
+                                                        <div className="py-4 px-6  md:py-6 md:px-5 lg:py-4 lg:px-5 ">
+                                                            <div className="w-full bg-white card_shadow  rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none">
                                                                 <div className="py-7 px-6 cards-top-border">
-                                                                    <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">PASSENGER DETAILS</h5>
+                                                                    <h5 className="theme text-[#3b3f5c] text-sm  mb-4 dark:text-white-light">PASSENGER DETAILS</h5>
                                                                     <div className="overflow-x-auto whitespace-nowrap table-bordered table-striped">
                                                                         <table className="w-full table-auto table-striped">
                                                                             <tbody>
                                                                                 {passengerData.map((passenger, index) => (
                                                                                     <React.Fragment key={index}>
                                                                                         <tr>
-                                                                                            <td colSpan={2} className="mb-5 mt-5 nav-color2 w-5 h-8">
+                                                                                        <th  colSpan={2} className=" nav-color2 p-2 ">
                                                                                                 Passenger {index + 1}
-                                                                                            </td>
+                                                                                            </th>
                                                                                         </tr>
                                                                                         <tr>
-                                                                                            <td className="mb-5 mr-5 table-cell">Employee Id</td>
+                                                                                            <td className="mb-5 mr-5 table-cell title">Employee Id</td>
                                                                                             <td className="mb-5 mr-5 table-cell">{passenger.people_cid}</td>
                                                                                         </tr>
                                                                                         <tr>
-                                                                                            <td className="mb-5 mr-5 table-cell">Name</td>
+                                                                                            <td className="mb-5 mr-5 table-cell title">Name</td>
                                                                                             <td className="mb-5 mr-5 table-cell">{passenger.people_name}</td>
                                                                                         </tr>
                                                                                         <tr>
-                                                                                            <td className="mb-5 mr-5 table-cell">Email</td>
+                                                                                            <td className="mb-5 mr-5 table-cell title">Email</td>
                                                                                             <td className="mb-5 mr-5 table-cell">{passenger.people_email}</td>
                                                                                         </tr>
                                                                                         <tr>
-                                                                                            <td className="mb-5 mr-5 table-cell">Contact Number</td>
+                                                                                            <td className="mb-5 mr-5 table-cell title">Contact Number</td>
                                                                                             <td className="mb-5 mr-5 table-cell">{passenger.people_contact}</td>
                                                                                         </tr>
                                                                                         <tr>
-                                                                                            <td className="mb-5 mr-5 table-cell">Govt. ID Type | Number</td>
+                                                                                            <td className="mb-5 mr-5 table-cell title">Govt. ID Type | Number</td>
                                                                                             <td className="mb-5 mr-5 table-cell">
                                                                                                 {passenger.id_proof_type || 'NA'} | {passenger.id_proof_no || 'NA'}
                                                                                             </td>
@@ -1045,24 +1046,24 @@ const Detail: React.FC = () => {
                                                     )}
                                                 </div>
                                                 <div>
-                                                    <div className="py-4 px-6  md:py-6 md:px-8 lg:py-8 lg:px-10 ">
-                                                        <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
+                                                    <div className="py-4 px-6  md:py-6 md:px-5 lg:py-4 lg:px-5 ">
+                                                        <div className="w-full bg-white card_shadow  rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none">
                                                             <div className="py-7 px-6 cards-top-border">
-                                                                <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">SPOC DETAILS</h5>
+                                                                <h5 className="theme text-[#3b3f5c] text-sm  mb-4 dark:text-white-light">SPOC DETAILS</h5>
                                                                 <div className="overflow-x-auto whitespace-nowrap table-bordered table-striped">
                                                                     <table className="w-full table-auto table-striped">
                                                                         <tbody>
                                                                             <tr>
-                                                                                <td className="mb-5 mr-5 table-cell">Name</td>
+                                                                                <td className="mb-5 mr-5 table-cell title">Name</td>
                                                                                 <td className="mb-5 mr-5 table-cell">{rowData.user_name}</td>
                                                                             </tr>
                                                                             <tr>
-                                                                                <td className="mb-5 mr-5 table-cell">Contact</td>
+                                                                                <td className="mb-5 mr-5 table-cell title">Contact</td>
                                                                                 <td className="mb-5 mr-5 table-cell">{rowData.user_contact}</td>
                                                                             </tr>
                                                                             {Data && (
                                                                                 <tr>
-                                                                                    <td className="mb-5 mr-5 table-cell">Email</td>
+                                                                                    <td className="mb-5 mr-5 table-cell title">Email</td>
                                                                                     <td className="mb-5 mr-5 table-cell">{Data.user_email}</td>
                                                                                 </tr>
                                                                             )}
@@ -1078,15 +1079,15 @@ const Detail: React.FC = () => {
                                         {Data.status == 'Cancelled' && (
                                             <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-3">
                                                 <div>
-                                                    <div className="py-4 px-6  md:py-6 md:px-8 lg:py-8 lg:px-10 ">
-                                                        <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
+                                                    <div className="py-4 px-6  md:py-6 md:px-5 lg:py-4 lg:px-5 ">
+                                                        <div className="w-full bg-white card_shadow  rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none">
                                                             <div className="py-7 px-6 cards-top-border">
-                                                                <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">BOOKING DETAILS</h5>
+                                                                <h5 className="theme text-[#3b3f5c] text-sm  mb-4 dark:text-white-light">BOOKING DETAILS</h5>
                                                                 <div className="overflow-x-auto whitespace-nowrap table-bordered table-striped">
                                                                     <table className="w-full table-auto table-striped">
                                                                         <tbody>
                                                                             <tr>
-                                                                                <td className="mb-5 mr-5 table-cell">Booking ID</td>
+                                                                                <td className="mb-5 mr-5 table-cell title">Booking ID</td>
                                                                                 <td className="mb-5 mr-5 table-cell">{rowData.reference_no}</td>
                                                                             </tr>
                                                                             {/* <tr>
@@ -1094,74 +1095,74 @@ const Detail: React.FC = () => {
                                                 <td className="mb-5 mr-5 table-cell">{rowData.booking_type}</td>
                                             </tr> */}
                                                                             <tr>
-                                                                                <td className="mb-5 mr-5 table-cell">Booking Date | Time</td>
+                                                                                <td className="mb-5 mr-5 table-cell title">Booking Date | Time</td>
                                                                                 <td className="mb-5 mr-5 table-cell">{formatDate(rowData.booking_date)}</td>
                                                                             </tr>
                                                                             <tr>
-                                                                                <td className="mb-5 mr-5 table-cell">Approval Date | Time</td>
+                                                                                <td className="mb-5 mr-5 table-cell title">Approval Date | Time</td>
                                                                                 <td className="mb-5 mr-5 table-cell">
                                                                                     {rowData.approved_date === '0000-00-00 00:00:00' || rowData.approved_date === null ? 'NA' : formatDate(rowData.approved_date)}
                                                                                 </td>
                                                                             </tr>
                                                                             <tr>
-                                                                                <td className="mb-5 mr-5 table-cell">Booking Status</td>
-                                                                                <td className={`mb-5 mr-5 table-cell ${getStatusClass(Data.booking_status)}`}>{Data.booking_status}</td>
+                                                                                <td className="mb-5 mr-5 table-cell title">Booking Status</td>
+                                                                                <td className={`mb-5 mr-5 table-cell title ${getStatusClass(Data.booking_status)}`}>{Data.booking_status}</td>
                                                                             </tr>
                                                                             {Data.booking_status == 'Rejected By Approver' && (
                                                                                 <tr>
-                                                                                    <td className="mb-5 mr-5 table-cell">Rejection Reason</td>
+                                                                                    <td className="mb-5 mr-5 table-cell title">Rejection Reason</td>
                                                                                     <td className="mb-5 mr-5 table-cell">{rowData.cancel_reason}</td>
                                                                                 </tr>
                                                                             )}
                                                                             <tr>
-                                                                                <td className="mb-5 mr-5 table-cell">Booking Email</td>
-                                                                                <td className="mb-5 mr-5 table-cell">
+                                                                                <td className="mb-5 mr-5 table-cell title">Booking Email</td>
+                                                                                <td className="mb-5 mr-5 table-cell title">
                                                                                     {rowData.booking_email ? rowData.booking_email : <span style={{ color: 'red' }}>Email not attached</span>}
                                                                                 </td>
                                                                             </tr>
                                                                             <tr>
-                                                                                <td className="mb-5 mr-5 table-cell">Usage Type</td>
+                                                                                <td className="mb-5 mr-5 table-cell title">Usage Type</td>
                                                                                 <td className="mb-5 mr-5 table-cell">{rowData.tour_type_name}</td>
                                                                             </tr>
                                                                             {(Package === 'Local' || Package === 'Outstation') && (
                                                                                 <tr>
-                                                                                    <td className="mb-5 mr-5 table-cell">Taxi Type</td>
+                                                                                    <td className="mb-5 mr-5 table-cell title">Taxi Type</td>
                                                                                     <td className="mb-5 mr-5 table-cell">{rowData.taxi_type_name}</td>
                                                                                 </tr>
                                                                             )}
                                                                             {Package === 'Local' && (
                                                                                 <tr>
-                                                                                    <td className="mb-5 mr-5 table-cell">Package</td>
+                                                                                    <td className="mb-5 mr-5 table-cell title">Package</td>
                                                                                     <td className="mb-5 mr-5 table-cell">{Data.rate_name}</td>
                                                                                 </tr>
                                                                             )}
 
                                                                             <tr>
-                                                                                <td className="mb-5 mr-5 table-cell">City</td>
+                                                                                <td className="mb-5 mr-5 table-cell title">City</td>
                                                                                 <td className="mb-5 mr-5 table-cell">{Data.city}</td>
                                                                             </tr>
 
                                                                             <tr>
-                                                                                <td className="mb-5 mr-5 table-cell">Pickup Location</td>
+                                                                                <td className="mb-5 mr-5 table-cell title">Pickup Location</td>
                                                                                 <td className="mb-5 mr-5 table-cell">{rowData.pickup_location}</td>
                                                                             </tr>
                                                                             <tr>
-                                                                                <td className="mb-5 mr-5 table-cell">Drop Location</td>
+                                                                                <td className="mb-5 mr-5 table-cell title">Drop Location</td>
                                                                                 <td className="mb-5 mr-5 table-cell">{rowData.drop_location || 'NA'}</td>
                                                                             </tr>
                                                                             <tr>
-                                                                                <td className="mb-5 mr-5 table-cell">Pickup Date | Time</td>
+                                                                                <td className="mb-5 mr-5 table-cell title">Pickup Date | Time</td>
                                                                                 <td className="mb-5 mr-5 table-cell">{formatDate(rowData.pickup_datetime)}</td>
                                                                             </tr>
 
                                                                             {has_assessment_codes && (
                                                                                 <tr>
-                                                                                    <td className="mb-5 mr-5 table-cell">Assessment Code</td>
+                                                                                    <td className="mb-5 mr-5 table-cell title">Assessment Code</td>
                                                                                     <td className="mb-5 mr-5 table-cell">{rowData.ass_code}</td>
                                                                                 </tr>
                                                                             )}
                                                                             <tr>
-                                                                                <td className="mb-5 mr-5 table-cell"> Reason For Booking</td>
+                                                                                <td className="mb-5 mr-5 table-cell title">Booking Reason</td>
                                                                                 <td className="mb-5 mr-5 table-cell">{rowData.reason_booking}</td>
                                                                             </tr>
                                                                         </tbody>
@@ -1177,36 +1178,36 @@ const Detail: React.FC = () => {
                                                 <div>
                                                     {Package == 'Local' || Package == 'outstation' && (
 
-                                                        <div className="py-4 px-6  md:py-6 md:px-8 lg:py-8 lg:px-10 ">
-                                                            <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
+                                                        <div className="py-4 px-6  md:py-6 md:px-5 lg:py-4 lg:px-5 ">
+                                                            <div className="w-full bg-white card_shadow  rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none">
                                                                 <div className="py-7 px-6 cards-top-border">
-                                                                    <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">PACKAGE DETAILS</h5>
+                                                                    <h5 className="theme text-[#3b3f5c] text-sm  mb-4 dark:text-white-light">PACKAGE DETAILS</h5>
                                                                     <div className="overflow-x-auto whitespace-nowrap table-bordered table-striped">
                                                                         <table className="w-full table-auto table-striped">
                                                                             {Data && (
                                                                                 <tbody>
                                                                                     <tr>
-                                                                                        <td className="mb-5 mr-5 table-cell">Package Name</td>
+                                                                                        <td className="mb-5 mr-5 table-cell title">Package Name</td>
                                                                                         <td className="mb-5 mr-5 table-cell">{Data.rate_name}</td>
                                                                                     </tr>
                                                                                     <tr>
-                                                                                        <td className="mb-5 mr-5 table-cell">Kms Included</td>
+                                                                                        <td className="mb-5 mr-5 table-cell title">Kms Included</td>
                                                                                         <td className="mb-5 mr-5 table-cell">{Data.kms}</td>
                                                                                     </tr>
                                                                                     <tr>
-                                                                                        <td className="mb-5 mr-5 table-cell">Hours Included</td>
+                                                                                        <td className="mb-5 mr-5 table-cell title">Hours Included</td>
                                                                                         <td className="mb-5 mr-5 table-cell">{Data.hours}</td>
                                                                                     </tr>
                                                                                     <tr>
-                                                                                        <td className="mb-5 mr-5 table-cell">Extra Km Rate(Rs)</td>
+                                                                                        <td className="mb-5 mr-5 table-cell title">Extra Km Rate(Rs)</td>
                                                                                         <td className="mb-5 mr-5 table-cell">{Data.km_rate}</td>
                                                                                     </tr>
                                                                                     <tr>
-                                                                                        <td className="mb-5 mr-5 table-cell">Extra Hour Rate(Rs)</td>
+                                                                                        <td className="mb-5 mr-5 table-cell title">Extra Hour Rate(Rs)</td>
                                                                                         <td className="mb-5 mr-5 table-cell">{Data.hour_rate}</td>
                                                                                     </tr>
                                                                                     <tr>
-                                                                                        <td className="mb-5 mr-5 table-cell">Base Rate(Rs)</td>
+                                                                                        <td className="mb-5 mr-5 table-cell title">Base Rate(Rs)</td>
                                                                                         <td className="mb-5 mr-5 table-cell">{Data.base_rate}</td>
                                                                                     </tr>
                                                                                 </tbody>
@@ -1217,24 +1218,24 @@ const Detail: React.FC = () => {
                                                             </div>
                                                         </div>
                                                     )}
-                                                    <div className="py-4 px-6  md:py-6 md:px-8 lg:py-8 lg:px-10 ">
-                                                        <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
+                                                    <div className="py-4 px-6  md:py-6 md:px-5 lg:py-4 lg:px-5 ">
+                                                        <div className="w-full bg-white card_shadow  rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none">
                                                             <div className="py-7 px-6 cards-top-border">
-                                                                <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">SPOC DETAILS</h5>
+                                                                <h5 className="theme text-[#3b3f5c] text-sm  mb-4 dark:text-white-light">SPOC DETAILS</h5>
                                                                 <div className="overflow-x-auto whitespace-nowrap table-bordered table-striped">
                                                                     <table className="w-full table-auto table-striped">
                                                                         <tbody>
                                                                             <tr>
-                                                                                <td className="mb-5 mr-5 table-cell">Name</td>
+                                                                                <td className="mb-5 mr-5 table-cell title">Name</td>
                                                                                 <td className="mb-5 mr-5 table-cell">{rowData.user_name}</td>
                                                                             </tr>
                                                                             <tr>
-                                                                                <td className="mb-5 mr-5 table-cell">Contact</td>
+                                                                                <td className="mb-5 mr-5 table-cell title">Contact</td>
                                                                                 <td className="mb-5 mr-5 table-cell">{rowData.user_contact}</td>
                                                                             </tr>
                                                                             {Data && (
                                                                                 <tr>
-                                                                                    <td className="mb-5 mr-5 table-cell">Email</td>
+                                                                                    <td className="mb-5 mr-5 table-cell title">Email</td>
                                                                                     <td className="mb-5 mr-5 table-cell">{Data.user_email}</td>
                                                                                 </tr>
                                                                             )}
@@ -1244,19 +1245,19 @@ const Detail: React.FC = () => {
                                                             </div>
                                                         </div>
                                                     </div>
-                                                    <div className="py-4 px-6  md:py-6 md:px-8 lg:py-8 lg:px-10 ">
-                                                        <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
+                                                    <div className="py-4 px-6  md:py-6 md:px-5 lg:py-4 lg:px-5 ">
+                                                        <div className="w-full bg-white card_shadow  rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none">
                                                             <div className="py-7 px-6 cards-top-border">
-                                                                <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">COMMENTS</h5>
+                                                                <h5 className="theme text-[#3b3f5c] text-sm  mb-4 dark:text-white-light">COMMENTS</h5>
                                                                 <div className="overflow-x-auto whitespace-nowrap table-bordered table-striped">
                                                                     <table className="w-full table-auto table-striped">
                                                                         <tbody>
                                                                             <tr>
-                                                                                <td className="mb-5 mr-5 table-cell">Client Comment</td>
+                                                                                <td className="mb-5 mr-5 table-cell title">Client Comment</td>
                                                                                 <td className="mb-5 mr-5 table-cell">{rowData.comment_client || 'NA'}</td>
                                                                             </tr>
                                                                             <tr>
-                                                                                <td className="mb-5 mr-5 table-cell">Cotrav Reply</td>
+                                                                                <td className="mb-5 mr-5 table-cell title">Cotrav Reply</td>
                                                                                 <td className="mb-5 mr-5 table-cell">{rowData.taxivaxi_comment || 'NA'}</td>
                                                                             </tr>
                                                                         </tbody>
@@ -1268,38 +1269,38 @@ const Detail: React.FC = () => {
                                                 </div>
                                                 <div>
                                                     {Data && (
-                                                        <div className="py-4 px-6  md:py-6 md:px-8 lg:py-8 lg:px-10 ">
-                                                            <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
+                                                        <div className="py-4 px-6  md:py-6 md:px-5 lg:py-4 lg:px-5 ">
+                                                            <div className="w-full bg-white card_shadow  rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none">
                                                                 <div className="py-7 px-6 cards-top-border">
-                                                                    <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">PASSENGER DETAILS</h5>
+                                                                    <h5 className="theme text-[#3b3f5c] text-sm  mb-4 dark:text-white-light">PASSENGER DETAILS</h5>
                                                                     <div className="overflow-x-auto whitespace-nowrap table-bordered table-striped">
                                                                         <table className="w-full table-auto table-striped">
                                                                             <tbody>
                                                                                 {passengerData.map((passenger, index) => (
                                                                                     <React.Fragment key={index}>
                                                                                         <tr>
-                                                                                            <td colSpan={2} className="mb-5 mt-5 nav-color2 w-5 h-8">
+                                                                                        <th  colSpan={2} className=" nav-color2 p-2 ">
                                                                                                 Passenger {index + 1}
-                                                                                            </td>
+                                                                                            </th>
                                                                                         </tr>
                                                                                         <tr>
-                                                                                            <td className="mb-5 mr-5 table-cell">Employee Id</td>
+                                                                                            <td className="mb-5 mr-5 table-cell title">Employee Id</td>
                                                                                             <td className="mb-5 mr-5 table-cell">{passenger.people_cid}</td>
                                                                                         </tr>
                                                                                         <tr>
-                                                                                            <td className="mb-5 mr-5 table-cell">Name</td>
+                                                                                            <td className="mb-5 mr-5 table-cell title">Name</td>
                                                                                             <td className="mb-5 mr-5 table-cell">{passenger.people_name}</td>
                                                                                         </tr>
                                                                                         <tr>
-                                                                                            <td className="mb-5 mr-5 table-cell">Email</td>
+                                                                                            <td className="mb-5 mr-5 table-cell title">Email</td>
                                                                                             <td className="mb-5 mr-5 table-cell">{passenger.people_email}</td>
                                                                                         </tr>
                                                                                         <tr>
-                                                                                            <td className="mb-5 mr-5 table-cell">Contact Number</td>
+                                                                                            <td className="mb-5 mr-5 table-cell title">Contact Number</td>
                                                                                             <td className="mb-5 mr-5 table-cell">{passenger.people_contact}</td>
                                                                                         </tr>
                                                                                         <tr>
-                                                                                            <td className="mb-5 mr-5 table-cell">Govt. ID Type | Number</td>
+                                                                                            <td className="mb-5 mr-5 table-cell title">Govt. ID Type | Number</td>
                                                                                             <td className="mb-5 mr-5 table-cell">
                                                                                                 {passenger.id_proof_type || 'NA'} | {passenger.id_proof_no || 'NA'}
                                                                                             </td>
@@ -1319,15 +1320,15 @@ const Detail: React.FC = () => {
                                         {rowData.status == 'Cancelled By TaxiVaxi' && (
                                             <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-3">
                                                 <div>
-                                                    <div className="py-4 px-6  md:py-6 md:px-8 lg:py-8 lg:px-10 ">
-                                                        <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
+                                                    <div className="py-4 px-6  md:py-6 md:px-5 lg:py-4 lg:px-5 ">
+                                                        <div className="w-full bg-white card_shadow  rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none">
                                                             <div className="py-7 px-6 cards-top-border">
-                                                                <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">BOOKING DETAILS</h5>
+                                                                <h5 className="theme text-[#3b3f5c] text-sm  mb-4 dark:text-white-light">BOOKING DETAILS</h5>
                                                                 <div className="overflow-x-auto whitespace-nowrap table-bordered table-striped">
                                                                     <table className="w-full table-auto table-striped">
                                                                         <tbody>
                                                                             <tr>
-                                                                                <td className="mb-5 mr-5 table-cell">Booking ID</td>
+                                                                                <td className="mb-5 mr-5 table-cell title">Booking ID</td>
                                                                                 <td className="mb-5 mr-5 table-cell">{rowData.reference_no}</td>
                                                                             </tr>
                                                                             {/* <tr>
@@ -1335,68 +1336,68 @@ const Detail: React.FC = () => {
                                                 <td className="mb-5 mr-5 table-cell">{rowData.booking_type}</td>
                                             </tr> */}
                                                                             <tr>
-                                                                                <td className="mb-5 mr-5 table-cell">Booking Date | Time</td>
+                                                                                <td className="mb-5 mr-5 table-cell title">Booking Date | Time</td>
                                                                                 <td className="mb-5 mr-5 table-cell">{formatDate(rowData.booking_date)}</td>
                                                                             </tr>
                                                                             <tr>
-                                                                                <td className="mb-5 mr-5 table-cell">Approval Date | Time</td>
+                                                                                <td className="mb-5 mr-5 table-cell title">Approval Date | Time</td>
                                                                                 <td className="mb-5 mr-5 table-cell">
                                                                                     {rowData.approved_date === '0000-00-00 00:00:00' || rowData.approved_date === null ? 'NA' : formatDate(rowData.approved_date)}
                                                                                 </td>
                                                                             </tr>
                                                                             <tr>
-                                                                                <td className="mb-5 mr-5 table-cell">Booking Status</td>
-                                                                                <td className={`mb-5 mr-5 table-cell ${getStatusClass(Data.booking_status)}`}>{Data.booking_status}</td>
+                                                                                <td className="mb-5 mr-5 table-cell title">Booking Status</td>
+                                                                                <td className={`mb-5 mr-5 table-cell title ${getStatusClass(Data.booking_status)}`}>{Data.booking_status}</td>
                                                                             </tr>
                                                                             <tr>
-                                                                                <td className="mb-5 mr-5 table-cell">Booking Email</td>
-                                                                                <td className="mb-5 mr-5 table-cell">
+                                                                                <td className="mb-5 mr-5 table-cell title">Booking Email</td>
+                                                                                <td className="mb-5 mr-5 table-cell title">
                                                                                     {rowData.booking_email ? rowData.booking_email : <span style={{ color: 'red' }}>Email not attached</span>}
                                                                                 </td>
                                                                             </tr>
                                                                             <tr>
-                                                                                <td className="mb-5 mr-5 table-cell">Usage Type</td>
+                                                                                <td className="mb-5 mr-5 table-cell title">Usage Type</td>
                                                                                 <td className="mb-5 mr-5 table-cell">{rowData.tour_type_name}</td>
                                                                             </tr>
                                                                             {(Package === 'Local' || Package === 'Outstation') && (
                                                                                 <tr>
-                                                                                    <td className="mb-5 mr-5 table-cell">Taxi Type</td>
+                                                                                    <td className="mb-5 mr-5 table-cell title">Taxi Type</td>
                                                                                     <td className="mb-5 mr-5 table-cell">{rowData.taxi_type_name}</td>
                                                                                 </tr>
                                                                             )}
                                                                             {Package === 'Local' && (
                                                                                 <tr>
-                                                                                    <td className="mb-5 mr-5 table-cell">Package</td>
+                                                                                    <td className="mb-5 mr-5 table-cell title">Package</td>
                                                                                     <td className="mb-5 mr-5 table-cell">{Data.rate_name}</td>
                                                                                 </tr>
                                                                             )}
 
                                                                             <tr>
-                                                                                <td className="mb-5 mr-5 table-cell">City</td>
+                                                                                <td className="mb-5 mr-5 table-cell title">City</td>
                                                                                 <td className="mb-5 mr-5 table-cell">{Data.city}</td>
                                                                             </tr>
 
                                                                             <tr>
-                                                                                <td className="mb-5 mr-5 table-cell">Pickup Location</td>
+                                                                                <td className="mb-5 mr-5 table-cell title">Pickup Location</td>
                                                                                 <td className="mb-5 mr-5 table-cell">{rowData.pickup_location}</td>
                                                                             </tr>
                                                                             <tr>
-                                                                                <td className="mb-5 mr-5 table-cell">Drop Location</td>
+                                                                                <td className="mb-5 mr-5 table-cell title">Drop Location</td>
                                                                                 <td className="mb-5 mr-5 table-cell">{rowData.drop_location || 'NA'}</td>
                                                                             </tr>
                                                                             <tr>
-                                                                                <td className="mb-5 mr-5 table-cell">Pickup Date | Time</td>
+                                                                                <td className="mb-5 mr-5 table-cell title">Pickup Date | Time</td>
                                                                                 <td className="mb-5 mr-5 table-cell">{formatDate(rowData.pickup_datetime)}</td>
                                                                             </tr>
 
                                                                             {has_assessment_codes && (
                                                                                 <tr>
-                                                                                    <td className="mb-5 mr-5 table-cell">Assessment Code</td>
+                                                                                    <td className="mb-5 mr-5 table-cell title">Assessment Code</td>
                                                                                     <td className="mb-5 mr-5 table-cell">{rowData.ass_code}</td>
                                                                                 </tr>
                                                                             )}
                                                                             <tr>
-                                                                                <td className="mb-5 mr-5 table-cell"> Reason For Booking</td>
+                                                                                <td className="mb-5 mr-5 table-cell title">Booking Reason</td>
                                                                                 <td className="mb-5 mr-5 table-cell">{rowData.reason_booking}</td>
                                                                             </tr>
                                                                         </tbody>
@@ -1412,36 +1413,36 @@ const Detail: React.FC = () => {
                                                 <div>
                                                     {Package == 'Local' || Package == 'outstation' && (
 
-                                                        <div className="py-4 px-6  md:py-6 md:px-8 lg:py-8 lg:px-10 ">
-                                                            <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
+                                                        <div className="py-4 px-6  md:py-6 md:px-5 lg:py-4 lg:px-5 ">
+                                                            <div className="w-full bg-white card_shadow  rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none">
                                                                 <div className="py-7 px-6 cards-top-border">
-                                                                    <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">PACKAGE DETAILS</h5>
+                                                                    <h5 className="theme text-[#3b3f5c] text-sm  mb-4 dark:text-white-light">PACKAGE DETAILS</h5>
                                                                     <div className="overflow-x-auto whitespace-nowrap table-bordered table-striped">
                                                                         <table className="w-full table-auto table-striped">
                                                                             {Data && (
                                                                                 <tbody>
                                                                                     <tr>
-                                                                                        <td className="mb-5 mr-5 table-cell">Package Name</td>
+                                                                                        <td className="mb-5 mr-5 table-cell title">Package Name</td>
                                                                                         <td className="mb-5 mr-5 table-cell">{Data.rate_name}</td>
                                                                                     </tr>
                                                                                     <tr>
-                                                                                        <td className="mb-5 mr-5 table-cell">Kms Included</td>
+                                                                                        <td className="mb-5 mr-5 table-cell title">Kms Included</td>
                                                                                         <td className="mb-5 mr-5 table-cell">{Data.kms}</td>
                                                                                     </tr>
                                                                                     <tr>
-                                                                                        <td className="mb-5 mr-5 table-cell">Hours Included</td>
+                                                                                        <td className="mb-5 mr-5 table-cell title">Hours Included</td>
                                                                                         <td className="mb-5 mr-5 table-cell">{Data.hours}</td>
                                                                                     </tr>
                                                                                     <tr>
-                                                                                        <td className="mb-5 mr-5 table-cell">Extra Km Rate(Rs)</td>
+                                                                                        <td className="mb-5 mr-5 table-cell title">Extra Km Rate(Rs)</td>
                                                                                         <td className="mb-5 mr-5 table-cell">{Data.km_rate}</td>
                                                                                     </tr>
                                                                                     <tr>
-                                                                                        <td className="mb-5 mr-5 table-cell">Extra Hour Rate(Rs)</td>
+                                                                                        <td className="mb-5 mr-5 table-cell title ">Extra Hour Rate(Rs)</td>
                                                                                         <td className="mb-5 mr-5 table-cell">{Data.hour_rate}</td>
                                                                                     </tr>
                                                                                     <tr>
-                                                                                        <td className="mb-5 mr-5 table-cell">Base Rate(Rs)</td>
+                                                                                        <td className="mb-5 mr-5 table-cell title">Base Rate(Rs)</td>
                                                                                         <td className="mb-5 mr-5 table-cell">{Data.base_rate}</td>
                                                                                     </tr>
                                                                                 </tbody>
@@ -1452,24 +1453,24 @@ const Detail: React.FC = () => {
                                                             </div>
                                                         </div>
                                                     )}
-                                                    <div className="py-4 px-6  md:py-6 md:px-8 lg:py-8 lg:px-10 ">
-                                                        <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
+                                                    <div className="py-4 px-6  md:py-6 md:px-5 lg:py-4 lg:px-5 ">
+                                                        <div className="w-full bg-white card_shadow  rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none">
                                                             <div className="py-7 px-6 cards-top-border">
-                                                                <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">SPOC DETAILS</h5>
+                                                                <h5 className="theme text-[#3b3f5c] text-sm  mb-4 dark:text-white-light">SPOC DETAILS</h5>
                                                                 <div className="overflow-x-auto whitespace-nowrap table-bordered table-striped">
                                                                     <table className="w-full table-auto table-striped">
                                                                         <tbody>
                                                                             <tr>
-                                                                                <td className="mb-5 mr-5 table-cell">Name</td>
+                                                                                <td className="mb-5 mr-5 table-cell title">Name</td>
                                                                                 <td className="mb-5 mr-5 table-cell">{rowData.user_name}</td>
                                                                             </tr>
                                                                             <tr>
-                                                                                <td className="mb-5 mr-5 table-cell">Contact</td>
+                                                                                <td className="mb-5 mr-5 table-cell title">Contact</td>
                                                                                 <td className="mb-5 mr-5 table-cell">{rowData.user_contact}</td>
                                                                             </tr>
                                                                             {Data && (
                                                                                 <tr>
-                                                                                    <td className="mb-5 mr-5 table-cell">Email</td>
+                                                                                    <td className="mb-5 mr-5 table-cell title">Email</td>
                                                                                     <td className="mb-5 mr-5 table-cell">{Data.user_email}</td>
                                                                                 </tr>
                                                                             )}
@@ -1479,19 +1480,19 @@ const Detail: React.FC = () => {
                                                             </div>
                                                         </div>
                                                     </div>
-                                                    <div className="py-4 px-6  md:py-6 md:px-8 lg:py-8 lg:px-10 ">
-                                                        <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
+                                                    <div className="py-4 px-6  md:py-6 md:px-5 lg:py-4 lg:px-5 ">
+                                                        <div className="w-full bg-white card_shadow  rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none">
                                                             <div className="py-7 px-6 cards-top-border">
-                                                                <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">COMMENTS</h5>
+                                                                <h5 className="theme text-[#3b3f5c] text-sm  mb-4 dark:text-white-light">COMMENTS</h5>
                                                                 <div className="overflow-x-auto whitespace-nowrap table-bordered table-striped">
                                                                     <table className="w-full table-auto table-striped">
                                                                         <tbody>
                                                                             <tr>
-                                                                                <td className="mb-5 mr-5 table-cell">Client Comment</td>
+                                                                                <td className="mb-5 mr-5 table-cell title">Client Comment</td>
                                                                                 <td className="mb-5 mr-5 table-cell">{rowData.comment_client || 'NA'}</td>
                                                                             </tr>
                                                                             <tr>
-                                                                                <td className="mb-5 mr-5 table-cell">Cotrav Reply</td>
+                                                                                <td className="mb-5 mr-5 table-cell title">Cotrav Reply</td>
                                                                                 <td className="mb-5 mr-5 table-cell">{rowData.taxivaxi_comment || 'NA'}</td>
                                                                             </tr>
                                                                         </tbody>
@@ -1503,38 +1504,38 @@ const Detail: React.FC = () => {
                                                 </div>
                                                 <div>
                                                     {Data && (
-                                                        <div className="py-4 px-6  md:py-6 md:px-8 lg:py-8 lg:px-10 ">
-                                                            <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
+                                                        <div className="py-4 px-6  md:py-6 md:px-5 lg:py-4 lg:px-5 ">
+                                                            <div className="w-full bg-white card_shadow  rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none">
                                                                 <div className="py-7 px-6 cards-top-border">
-                                                                    <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">PASSENGER DETAILS</h5>
+                                                                    <h5 className="theme text-[#3b3f5c] text-sm  mb-4 dark:text-white-light">PASSENGER DETAILS</h5>
                                                                     <div className="overflow-x-auto whitespace-nowrap table-bordered table-striped">
                                                                         <table className="w-full table-auto table-striped">
                                                                             <tbody>
                                                                                 {passengerData.map((passenger, index) => (
                                                                                     <React.Fragment key={index}>
                                                                                         <tr>
-                                                                                            <th colSpan={2} className="mb-5 mt-5 nav-color2 w-5 h-8">
+                                                                                        <th  colSpan={2} className=" nav-color2 p-2 ">
                                                                                                 Passenger {index + 1}
                                                                                             </th>
                                                                                         </tr>
                                                                                         <tr>
-                                                                                            <td className="mb-5 mr-5 table-cell">Employee Id</td>
+                                                                                            <td className="mb-5 mr-5 table-cell title">Employee Id</td>
                                                                                             <td className="mb-5 mr-5 table-cell">{passenger.people_cid}</td>
                                                                                         </tr>
                                                                                         <tr>
-                                                                                            <td className="mb-5 mr-5 table-cell">Name</td>
+                                                                                            <td className="mb-5 mr-5 table-cell title">Name</td>
                                                                                             <td className="mb-5 mr-5 table-cell">{passenger.people_name}</td>
                                                                                         </tr>
                                                                                         <tr>
-                                                                                            <td className="mb-5 mr-5 table-cell">Email</td>
+                                                                                            <td className="mb-5 mr-5 table-cell title">Email</td>
                                                                                             <td className="mb-5 mr-5 table-cell">{passenger.people_email}</td>
                                                                                         </tr>
                                                                                         <tr>
-                                                                                            <td className="mb-5 mr-5 table-cell">Contact Number</td>
+                                                                                            <td className="mb-5 mr-5 table-cell title">Contact Number</td>
                                                                                             <td className="mb-5 mr-5 table-cell">{passenger.people_contact}</td>
                                                                                         </tr>
                                                                                         <tr>
-                                                                                            <td className="mb-5 mr-5 table-cell">Govt. ID Type | Number</td>
+                                                                                            <td className="mb-5 mr-5 table-cell title">Govt. ID Type | Number</td>
                                                                                             <td className="mb-5 mr-5 table-cell">
                                                                                                 {passenger.id_proof_type || 'NA'} | {passenger.id_proof_no || 'NA'}
                                                                                             </td>
@@ -1554,84 +1555,84 @@ const Detail: React.FC = () => {
                                         {Data.status == 'Active' && (
                                             <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-3">
                                                 <div>
-                                                    <div className="py-4 px-6  md:py-6 md:px-8 lg:py-8 lg:px-10 ">
-                                                        <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
+                                                    <div className="py-4 px-6  md:py-6 md:px-5 lg:py-4 lg:px-5 ">
+                                                        <div className="w-full bg-white card_shadow  rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none">
                                                             <div className="py-7 px-6 cards-top-border">
-                                                                <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">BOOKING DETAILS</h5>
+                                                                <h5 className="theme text-[#3b3f5c] text-sm  mb-4 dark:text-white-light">BOOKING DETAILS</h5>
                                                                 <div className="overflow-x-auto whitespace-nowrap table-bordered table-striped">
                                                                     <table className="w-full table-auto table-striped">
                                                                         <tbody>
                                                                             <tr>
-                                                                                <td className="mb-5 mr-5 table-cell">Booking ID</td>
+                                                                                <td className="mb-5 mr-5 table-cell title">Booking ID</td>
                                                                                 <td className="mb-5 mr-5 table-cell">{rowData.reference_no}</td>
                                                                             </tr>
                                                                             <tr>
-                                                                                <td className="mb-5 mr-5 table-cell">Booking Reason</td>
+                                                                                <td className="mb-5 mr-5 table-cell title">Booking Reason</td>
                                                                                 <td className="mb-5 mr-5 table-cell">{rowData.booking_type}</td>
                                                                             </tr>
                                                                             <tr>
-                                                                                <td className="mb-5 mr-5 table-cell">Booking Date | Time</td>
+                                                                                <td className="mb-5 mr-5 table-cell title">Booking Date | Time</td>
                                                                                 <td className="mb-5 mr-5 table-cell">{formatDate(rowData.booking_date)}</td>
                                                                             </tr>
                                                                             <tr>
-                                                                                <td className="mb-5 mr-5 table-cell">Approval Date | Time</td>
+                                                                                <td className="mb-5 mr-5 table-cell title">Approval Date | Time</td>
                                                                                 <td className="mb-5 mr-5 table-cell">
                                                                                     {rowData.approved_date === '0000-00-00 00:00:00' || rowData.approved_date === null ? 'NA' : formatDate(rowData.approved_date)}
                                                                                 </td>
                                                                             </tr>
                                                                             <tr>
-                                                                                <td className="mb-5 mr-5 table-cell">Booking Status</td>
-                                                                                <td className={`mb-5 mr-5 table-cell ${getStatusClass(Data.booking_status)}`}>{Data.booking_status}</td>
+                                                                                <td className="mb-5 mr-5 table-cell title">Booking Status</td>
+                                                                                <td className={`mb-5 mr-5 table-cell title ${getStatusClass(Data.booking_status)}`}>{Data.booking_status}</td>
                                                                             </tr>
                                                                             <tr>
-                                                                                <td className="mb-5 mr-5 table-cell">Booking Email</td>
-                                                                                <td className="mb-5 mr-5 table-cell">
+                                                                                <td className="mb-5 mr-5 table-cell title">Booking Email</td>
+                                                                                <td className="mb-5 mr-5 table-cell title">
                                                                                     {rowData.booking_email ? rowData.booking_email : <span style={{ color: 'red' }}>Email not attached</span>}
                                                                                 </td>
                                                                             </tr>
                                                                             <tr>
-                                                                                <td className="mb-5 mr-5 table-cell">Usage Type</td>
+                                                                                <td className="mb-5 mr-5 table-cell title">Usage Type</td>
                                                                                 <td className="mb-5 mr-5 table-cell">{rowData.tour_type_name}</td>
                                                                             </tr>
                                                                             {(Package === 'Local' || Package === 'Outstation') && (
                                                                                 <tr>
-                                                                                    <td className="mb-5 mr-5 table-cell">Taxi Type</td>
+                                                                                    <td className="mb-5 mr-5 table-cell title">Taxi Type</td>
                                                                                     <td className="mb-5 mr-5 table-cell">{rowData.taxi_type_name}</td>
                                                                                 </tr>
                                                                             )}
                                                                             {Package === 'Local' && (
                                                                                 <tr>
-                                                                                    <td className="mb-5 mr-5 table-cell">Package</td>
+                                                                                    <td className="mb-5 mr-5 table-cell title">Package</td>
                                                                                     <td className="mb-5 mr-5 table-cell">{Data.rate_name}</td>
                                                                                 </tr>
                                                                             )}
 
                                                                             <tr>
-                                                                                <td className="mb-5 mr-5 table-cell">City</td>
+                                                                                <td className="mb-5 mr-5 table-cell title">City</td>
                                                                                 <td className="mb-5 mr-5 table-cell">{Data.city}</td>
                                                                             </tr>
 
                                                                             <tr>
-                                                                                <td className="mb-5 mr-5 table-cell">Pickup Location</td>
+                                                                                <td className="mb-5 mr-5 table-cell title">Pickup Location</td>
                                                                                 <td className="mb-5 mr-5 table-cell">{rowData.pickup_location}</td>
                                                                             </tr>
                                                                             <tr>
-                                                                                <td className="mb-5 mr-5 table-cell">Drop Location</td>
+                                                                                <td className="mb-5 mr-5 table-cell title">Drop Location</td>
                                                                                 <td className="mb-5 mr-5 table-cell">{rowData.drop_location || 'NA'}</td>
                                                                             </tr>
                                                                             <tr>
-                                                                                <td className="mb-5 mr-5 table-cell">Pickup Date | Time</td>
+                                                                                <td className="mb-5 mr-5 table-cell title">Pickup Date | Time</td>
                                                                                 <td className="mb-5 mr-5 table-cell">{formatDate(rowData.pickup_datetime)}</td>
                                                                             </tr>
 
                                                                             {has_assessment_codes && (
                                                                                 <tr>
-                                                                                    <td className="mb-5 mr-5 table-cell">Assessment Code</td>
+                                                                                    <td className="mb-5 mr-5 table-cell title">Assessment Code</td>
                                                                                     <td className="mb-5 mr-5 table-cell">{rowData.ass_code}</td>
                                                                                 </tr>
                                                                             )}
                                                                             <tr>
-                                                                                <td className="mb-5 mr-5 table-cell"> Reason For Booking</td>
+                                                                                <td className="mb-5 mr-5 table-cell title">Booking Reason</td>
                                                                                 <td className="mb-5 mr-5 table-cell">{rowData.reason_booking}</td>
                                                                             </tr>
                                                                         </tbody>
@@ -1647,36 +1648,36 @@ const Detail: React.FC = () => {
                                                 <div>
                                                     {Package == 'Local' || Package == 'outstation' && (
 
-                                                        <div className="py-4 px-6  md:py-6 md:px-8 lg:py-8 lg:px-10 ">
-                                                            <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
+                                                        <div className="py-4 px-6  md:py-6 md:px-5 lg:py-4 lg:px-5 ">
+                                                            <div className="w-full bg-white card_shadow  rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none">
                                                                 <div className="py-7 px-6 cards-top-border">
-                                                                    <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">PACKAGE DETAILS</h5>
+                                                                    <h5 className="theme text-[#3b3f5c] text-sm  mb-4 dark:text-white-light">PACKAGE DETAILS</h5>
                                                                     <div className="overflow-x-auto whitespace-nowrap table-bordered table-striped">
                                                                         <table className="w-full table-auto table-striped">
                                                                             {Data && (
                                                                                 <tbody>
                                                                                     <tr>
-                                                                                        <td className="mb-5 mr-5 table-cell">Package Name</td>
+                                                                                        <td className="mb-5 mr-5 table-cell title">Package Name</td>
                                                                                         <td className="mb-5 mr-5 table-cell">{Data.rate_name}</td>
                                                                                     </tr>
                                                                                     <tr>
-                                                                                        <td className="mb-5 mr-5 table-cell">Kms Included</td>
+                                                                                        <td className="mb-5 mr-5 table-cell title">Kms Included</td>
                                                                                         <td className="mb-5 mr-5 table-cell">{Data.kms}</td>
                                                                                     </tr>
                                                                                     <tr>
-                                                                                        <td className="mb-5 mr-5 table-cell">Hours Included</td>
+                                                                                        <td className="mb-5 mr-5 table-cell title">Hours Included</td>
                                                                                         <td className="mb-5 mr-5 table-cell">{Data.hours}</td>
                                                                                     </tr>
                                                                                     <tr>
-                                                                                        <td className="mb-5 mr-5 table-cell">Extra Km Rate(Rs)</td>
+                                                                                        <td className="mb-5 mr-5 table-cell title">Extra Km Rate(Rs)</td>
                                                                                         <td className="mb-5 mr-5 table-cell">{Data.km_rate}</td>
                                                                                     </tr>
                                                                                     <tr>
-                                                                                        <td className="mb-5 mr-5 table-cell">Extra Hour Rate(Rs)</td>
+                                                                                        <td className="mb-5 mr-5 table-cell title">Extra Hour Rate(Rs)</td>
                                                                                         <td className="mb-5 mr-5 table-cell">{Data.hour_rate}</td>
                                                                                     </tr>
                                                                                     <tr>
-                                                                                        <td className="mb-5 mr-5 table-cell">Base Rate(Rs)</td>
+                                                                                        <td className="mb-5 mr-5 table-cell title">Base Rate(Rs)</td>
                                                                                         <td className="mb-5 mr-5 table-cell">{Data.base_rate}</td>
                                                                                     </tr>
                                                                                 </tbody>
@@ -1687,24 +1688,24 @@ const Detail: React.FC = () => {
                                                             </div>
                                                         </div>
                                                     )}
-                                                    <div className="py-4 px-6  md:py-6 md:px-8 lg:py-8 lg:px-10 ">
-                                                        <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
+                                                    <div className="py-4 px-6  md:py-6 md:px-5 lg:py-4 lg:px-5 ">
+                                                        <div className="w-full bg-white card_shadow  rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none">
                                                             <div className="py-7 px-6 cards-top-border">
-                                                                <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">SPOC DETAILS</h5>
+                                                                <h5 className="theme text-[#3b3f5c] text-sm  mb-4 dark:text-white-light">SPOC DETAILS</h5>
                                                                 <div className="overflow-x-auto whitespace-nowrap table-bordered table-striped">
                                                                     <table className="w-full table-auto table-striped">
                                                                         <tbody>
                                                                             <tr>
-                                                                                <td className="mb-5 mr-5 table-cell">Name</td>
+                                                                                <td className="mb-5 mr-5 table-cell title">Name</td>
                                                                                 <td className="mb-5 mr-5 table-cell">{rowData.user_name}</td>
                                                                             </tr>
                                                                             <tr>
-                                                                                <td className="mb-5 mr-5 table-cell">Contact</td>
+                                                                                <td className="mb-5 mr-5 table-cell title">Contact</td>
                                                                                 <td className="mb-5 mr-5 table-cell">{rowData.user_contact}</td>
                                                                             </tr>
                                                                             {Data && (
                                                                                 <tr>
-                                                                                    <td className="mb-5 mr-5 table-cell">Email</td>
+                                                                                    <td className="mb-5 mr-5 table-cell title">Email</td>
                                                                                     <td className="mb-5 mr-5 table-cell">{Data.user_email}</td>
                                                                                 </tr>
                                                                             )}
@@ -1714,19 +1715,19 @@ const Detail: React.FC = () => {
                                                             </div>
                                                         </div>
                                                     </div>
-                                                    <div className="py-4 px-6  md:py-6 md:px-8 lg:py-8 lg:px-10 ">
-                                                        <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
+                                                    <div className="py-4 px-6  md:py-6 md:px-5 lg:py-4 lg:px-5 ">
+                                                        <div className="w-full bg-white card_shadow  rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none">
                                                             <div className="py-7 px-6 cards-top-border">
-                                                                <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">COMMENTS</h5>
+                                                                <h5 className="theme text-[#3b3f5c] text-sm  mb-4 dark:text-white-light">COMMENTS</h5>
                                                                 <div className="overflow-x-auto whitespace-nowrap table-bordered table-striped">
                                                                     <table className="w-full table-auto table-striped">
                                                                         <tbody>
                                                                             <tr>
-                                                                                <td className="mb-5 mr-5 table-cell">Client Comment</td>
+                                                                                <td className="mb-5 mr-5 table-cell title">Client Comment</td>
                                                                                 <td className="mb-5 mr-5 table-cell">{rowData.comment_client || 'NA'}</td>
                                                                             </tr>
                                                                             <tr>
-                                                                                <td className="mb-5 mr-5 table-cell">Cotrav Reply</td>
+                                                                                <td className="mb-5 mr-5 table-cell title">Cotrav Reply</td>
                                                                                 <td className="mb-5 mr-5 table-cell">{rowData.taxivaxi_comment}</td>
                                                                             </tr>
                                                                         </tbody>
@@ -1738,38 +1739,38 @@ const Detail: React.FC = () => {
                                                 </div>
                                                 <div>
                                                     {Data && (
-                                                        <div className="py-4 px-6  md:py-6 md:px-8 lg:py-8 lg:px-10 ">
-                                                            <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
+                                                        <div className="py-4 px-6  md:py-6 md:px-5 lg:py-4 lg:px-5 ">
+                                                            <div className="w-full bg-white card_shadow  rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none">
                                                                 <div className="py-7 px-6 cards-top-border">
-                                                                    <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">PASSENGER DETAILS</h5>
+                                                                    <h5 className="theme text-[#3b3f5c] text-sm  mb-4 dark:text-white-light">PASSENGER DETAILS</h5>
                                                                     <div className="overflow-x-auto whitespace-nowrap table-bordered table-striped">
                                                                         <table className="w-full table-auto table-striped">
                                                                             <tbody>
                                                                                 {passengerData.map((passenger, index) => (
                                                                                     <React.Fragment key={index}>
                                                                                         <tr>
-                                                                                            <td colSpan={2} className="mb-5 mt-5 nav-color2 w-5 h-8">
+                                                                                        <th  colSpan={2} className=" nav-color2 p-2 ">
                                                                                                 Passenger {index + 1}
-                                                                                            </td>
+                                                                                            </th>
                                                                                         </tr>
                                                                                         <tr>
-                                                                                            <td className="mb-5 mr-5 table-cell">Employee Id</td>
+                                                                                            <td className="mb-5 mr-5 table-cell title">Employee Id</td>
                                                                                             <td className="mb-5 mr-5 table-cell">{passenger.people_cid}</td>
                                                                                         </tr>
                                                                                         <tr>
-                                                                                            <td className="mb-5 mr-5 table-cell">Name</td>
+                                                                                            <td className="mb-5 mr-5 table-cell title">Name</td>
                                                                                             <td className="mb-5 mr-5 table-cell">{passenger.people_name}</td>
                                                                                         </tr>
                                                                                         <tr>
-                                                                                            <td className="mb-5 mr-5 table-cell">Email</td>
+                                                                                            <td className="mb-5 mr-5 table-cell title">Email</td>
                                                                                             <td className="mb-5 mr-5 table-cell">{passenger.people_email}</td>
                                                                                         </tr>
                                                                                         <tr>
-                                                                                            <td className="mb-5 mr-5 table-cell">Contact Number</td>
+                                                                                            <td className="mb-5 mr-5 table-cell title">Contact Number</td>
                                                                                             <td className="mb-5 mr-5 table-cell">{passenger.people_contact}</td>
                                                                                         </tr>
                                                                                         <tr>
-                                                                                            <td className="mb-5 mr-5 table-cell">Govt. ID Type | Number</td>
+                                                                                            <td className="mb-5 mr-5 table-cell title">Govt. ID Type | Number</td>
                                                                                             <td className="mb-5 mr-5 table-cell">
                                                                                                 {passenger.id_proof_type || 'NA'} | {passenger.id_proof_no || 'NA'}
                                                                                             </td>
@@ -1793,16 +1794,16 @@ const Detail: React.FC = () => {
                                         {rowData.status == 'Assigned' && (
                                             <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-3">
                                                 <div>
-                                                    <div className="py-4 px-6  md:py-6 md:px-8 lg:py-8 lg:px-10 ">
-                                                        <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
+                                                    <div className="py-4 px-6  md:py-6 md:px-5 lg:py-4 lg:px-5 ">
+                                                        <div className="w-full bg-white card_shadow  rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none">
                                                             <div className="py-7 px-6 cards-top-border">
-                                                                <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">BOOKING DETAILS</h5>
+                                                                <h5 className="theme text-[#3b3f5c] text-sm  mb-4 dark:text-white-light">BOOKING DETAILS</h5>
                                                                 <div className="overflow-x-auto whitespace-nowrap table-bordered table-striped">
                                                                     <table className="w-full table-auto table-striped">
                                                                         {Data && (
                                                                             <tbody>
                                                                                 <tr>
-                                                                                    <td className="mb-5 mr-5 table-cell">Booking ID</td>
+                                                                                    <td className="mb-5 mr-5 table-cell title">Booking ID</td>
                                                                                     <td className="mb-5 mr-5 table-cell">{rowData.reference_no}</td>
                                                                                 </tr>
                                                                                 {/* <tr>
@@ -1810,11 +1811,11 @@ const Detail: React.FC = () => {
                                                     <td className="mb-5 mr-5 table-cell">{rowData.booking_type}</td>
                                                 </tr> */}
                                                                                 <tr>
-                                                                                    <td className="mb-5 mr-5 table-cell">Booking Date | Time</td>
+                                                                                    <td className="mb-5 mr-5 table-cell title">Booking Date | Time</td>
                                                                                     <td className="mb-5 mr-5 table-cell">{formatDate(rowData.booking_date)}</td>
                                                                                 </tr>
                                                                                 <tr>
-                                                                                    <td className="mb-5 mr-5 table-cell">Approval Date | Time</td>
+                                                                                    <td className="mb-5 mr-5 table-cell title">Approval Date | Time</td>
                                                                                     <td className="mb-5 mr-5 table-cell">
                                                                                         {rowData.approved_date === '0000-00-00 00:00:00' || rowData.approved_date === null
                                                                                             ? 'NA'
@@ -1822,56 +1823,56 @@ const Detail: React.FC = () => {
                                                                                     </td>
                                                                                 </tr>
                                                                                 <tr>
-                                                                                    <td className="mb-5 mr-5 table-cell">Booking Status</td>
-                                                                                    <td className={`mb-5 mr-5 table-cell ${getStatusClass(Data.booking_status)}`}>{Data.booking_status}</td>
+                                                                                    <td className="mb-5 mr-5 table-cell title">Booking Status</td>
+                                                                                    <td className={`mb-5 mr-5 table-cell title  ${getStatusClass(Data.booking_status)}`}>{Data.booking_status}</td>
                                                                                 </tr>
                                                                                 <tr>
-                                                                                    <td className="mb-5 mr-5 table-cell">Booking Email</td>
-                                                                                    <td className="mb-5 mr-5 table-cell">
+                                                                                    <td className="mb-5 mr-5 table-cell title">Booking Email</td>
+                                                                                    <td className="mb-5 mr-5 table-cell title">
                                                                                         {rowData.booking_email ? rowData.booking_email : <span style={{ color: 'red' }}>Email not attached</span>}
                                                                                     </td>
                                                                                 </tr>
                                                                                 <tr>
-                                                                                    <td className="mb-5 mr-5 table-cell">Usage Type</td>
+                                                                                    <td className="mb-5 mr-5 table-cell title">Usage Type</td>
                                                                                     <td className="mb-5 mr-5 table-cell">{rowData.tour_type_name}</td>
                                                                                 </tr>
                                                                                 <tr>
-                                                                                    <td className="mb-5 mr-5 table-cell">Taxi Type</td>
+                                                                                    <td className="mb-5 mr-5 table-cell title">Taxi Type</td>
                                                                                     <td className="mb-5 mr-5 table-cell">{rowData.taxi_type_name}</td>
                                                                                 </tr>
                                                                                 {Package === 'Local' && (
                                                                                     <tr>
-                                                                                        <td className="mb-5 mr-5 table-cell">Package</td>
+                                                                                        <td className="mb-5 mr-5 table-cell title">Package</td>
                                                                                         <td className="mb-5 mr-5 table-cell">{Data.rate_name}</td>
                                                                                     </tr>
                                                                                 )}
 
                                                                                 <tr>
-                                                                                    <td className="mb-5 mr-5 table-cell">City</td>
+                                                                                    <td className="mb-5 mr-5 table-cell title">City</td>
                                                                                     <td className="mb-5 mr-5 table-cell">{Data.city}</td>
                                                                                 </tr>
 
                                                                                 <tr>
-                                                                                    <td className="mb-5 mr-5 table-cell">Pickup Location</td>
+                                                                                    <td className="mb-5 mr-5 table-cell title">Pickup Location</td>
                                                                                     <td className="mb-5 mr-5 table-cell">{rowData.pickup_location}</td>
                                                                                 </tr>
                                                                                 <tr>
-                                                                                    <td className="mb-5 mr-5 table-cell">Drop Location</td>
+                                                                                    <td className="mb-5 mr-5 table-cell title ">Drop Location</td>
                                                                                     <td className="mb-5 mr-5 table-cell">{rowData.drop_location || 'NA'}</td>
                                                                                 </tr>
                                                                                 <tr>
-                                                                                    <td className="mb-5 mr-5 table-cell">Pickup Date | Time</td>
+                                                                                    <td className="mb-5 mr-5 table-cell title">Pickup Date | Time</td>
                                                                                     <td className="mb-5 mr-5 table-cell">{formatDate(rowData.pickup_datetime)}</td>
                                                                                 </tr>
 
                                                                                 {has_assessment_codes && (
                                                                                     <tr>
-                                                                                        <td className="mb-5 mr-5 table-cell">Assessment Code</td>
+                                                                                        <td className="mb-5 mr-5 table-cell title">Assessment Code</td>
                                                                                         <td className="mb-5 mr-5 table-cell">{rowData.ass_code}</td>
                                                                                     </tr>
                                                                                 )}
                                                                                 <tr>
-                                                                                    <td className="mb-5 mr-5 table-cell"> Reason For Booking</td>
+                                                                                    <td className="mb-5 mr-5 table-cell title"> Reason For Booking</td>
                                                                                     <td className="mb-5 mr-5 table-cell">{rowData.reason_booking}</td>
                                                                                 </tr>
                                                                             </tbody>
@@ -1881,19 +1882,19 @@ const Detail: React.FC = () => {
                                                             </div>
                                                         </div>
                                                     </div>
-                                                    <div className="py-4 px-6  md:py-6 md:px-8 lg:py-8 lg:px-10 ">
-                                                        <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
+                                                    <div className="py-4 px-6  md:py-6 md:px-5 lg:py-4 lg:px-5 ">
+                                                        <div className="w-full bg-white card_shadow  rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none">
                                                             <div className="py-7 px-6 cards-top-border">
-                                                                <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">COMMENTS</h5>
+                                                                <h5 className="theme text-[#3b3f5c] text-sm  mb-4 dark:text-white-light">COMMENTS</h5>
                                                                 <div className="overflow-x-auto whitespace-nowrap table-bordered table-striped">
                                                                     <table className="w-full table-auto table-striped">
                                                                         <tbody>
                                                                             <tr>
-                                                                                <td className="mb-5 mr-5 table-cell">Client Comment</td>
+                                                                                <td className="mb-5 mr-5 table-cell title">Client Comment</td>
                                                                                 <td className="mb-5 mr-5 table-cell">{rowData.comment_client || 'NA'}</td>
                                                                             </tr>
                                                                             <tr>
-                                                                                <td className="mb-5 mr-5 table-cell">Cotrav Reply</td>
+                                                                                <td className="mb-5 mr-5 table-cell title">Cotrav Reply</td>
                                                                                 <td className="mb-5 mr-5 table-cell">{rowData.taxivaxi_comment || 'NA'}</td>
                                                                             </tr>
                                                                         </tbody>
@@ -1910,36 +1911,36 @@ const Detail: React.FC = () => {
                                                 <div>
                                                     {Package == 'Local' || Package == 'outstation' && (
 
-                                                        <div className="py-4 px-6  md:py-6 md:px-8 lg:py-8 lg:px-10 ">
-                                                            <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
+                                                        <div className="py-4 px-6  md:py-6 md:px-5 lg:py-4 lg:px-5 ">
+                                                            <div className="w-full bg-white card_shadow  rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none">
                                                                 <div className="py-7 px-6 cards-top-border">
-                                                                    <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">PACKAGE DETAILS</h5>
+                                                                    <h5 className="theme text-[#3b3f5c] text-sm  mb-4 dark:text-white-light">PACKAGE DETAILS</h5>
                                                                     <div className="overflow-x-auto whitespace-nowrap table-bordered table-striped">
                                                                         <table className="w-full table-auto table-striped">
                                                                             {Data && (
                                                                                 <tbody>
                                                                                     <tr>
-                                                                                        <td className="mb-5 mr-5 table-cell">Package Name</td>
+                                                                                        <td className="mb-5 mr-5 table-cell title">Package Name</td>
                                                                                         <td className="mb-5 mr-5 table-cell">{Data.rate_name}</td>
                                                                                     </tr>
                                                                                     <tr>
-                                                                                        <td className="mb-5 mr-5 table-cell">Kms Included</td>
+                                                                                        <td className="mb-5 mr-5 table-cell title">Kms Included</td>
                                                                                         <td className="mb-5 mr-5 table-cell">{Data.kms}</td>
                                                                                     </tr>
                                                                                     <tr>
-                                                                                        <td className="mb-5 mr-5 table-cell">Hours Included</td>
+                                                                                        <td className="mb-5 mr-5 table-cell title">Hours Included</td>
                                                                                         <td className="mb-5 mr-5 table-cell">{Data.hours}</td>
                                                                                     </tr>
                                                                                     <tr>
-                                                                                        <td className="mb-5 mr-5 table-cell">Extra Km Rate(Rs)</td>
+                                                                                        <td className="mb-5 mr-5 table-cell title">Extra Km Rate(Rs)</td>
                                                                                         <td className="mb-5 mr-5 table-cell">{Data.km_rate}</td>
                                                                                     </tr>
                                                                                     <tr>
-                                                                                        <td className="mb-5 mr-5 table-cell">Extra Hour Rate(Rs)</td>
+                                                                                        <td className="mb-5 mr-5 table-cell title">Extra Hour Rate(Rs)</td>
                                                                                         <td className="mb-5 mr-5 table-cell">{Data.hour_rate}</td>
                                                                                     </tr>
                                                                                     <tr>
-                                                                                        <td className="mb-5 mr-5 table-cell">Base Rate(Rs)</td>
+                                                                                        <td className="mb-5 mr-5 table-cell title">Base Rate(Rs)</td>
                                                                                         <td className="mb-5 mr-5 table-cell">{Data.base_rate}</td>
                                                                                     </tr>
                                                                                 </tbody>
@@ -1950,24 +1951,24 @@ const Detail: React.FC = () => {
                                                             </div>
                                                         </div>
                                                     )}
-                                                    <div className="py-4 px-6  md:py-6 md:px-8 lg:py-8 lg:px-10 ">
-                                                        <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
+                                                    <div className="py-4 px-6  md:py-6 md:px-5 lg:py-4 lg:px-5 ">
+                                                        <div className="w-full bg-white card_shadow  rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none">
                                                             <div className="py-7 px-6 cards-top-border">
-                                                                <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">SPOC DETAILS</h5>
+                                                                <h5 className="theme text-[#3b3f5c] text-sm  mb-4 dark:text-white-light">SPOC DETAILS</h5>
                                                                 <div className="overflow-x-auto whitespace-nowrap table-bordered table-striped">
                                                                     <table className="w-full table-auto table-striped">
                                                                         <tbody>
                                                                             <tr>
-                                                                                <td className="mb-5 mr-5 table-cell">Name</td>
+                                                                                <td className="mb-5 mr-5 table-cell title">Name</td>
                                                                                 <td className="mb-5 mr-5 table-cell">{rowData.user_name}</td>
                                                                             </tr>
                                                                             <tr>
-                                                                                <td className="mb-5 mr-5 table-cell">Contact</td>
+                                                                                <td className="mb-5 mr-5 table-cell title">Contact</td>
                                                                                 <td className="mb-5 mr-5 table-cell">{rowData.user_contact}</td>
                                                                             </tr>
                                                                             {Data && (
                                                                                 <tr>
-                                                                                    <td className="mb-5 mr-5 table-cell">Email</td>
+                                                                                    <td className="mb-5 mr-5 table-cell title">Email</td>
                                                                                     <td className="mb-5 mr-5 table-cell">{Data.user_email}</td>
                                                                                 </tr>
                                                                             )}
@@ -1977,33 +1978,33 @@ const Detail: React.FC = () => {
                                                             </div>
                                                         </div>
                                                     </div>
-                                                    <div className="py-4 px-6  md:py-6 md:px-8 lg:py-8 lg:px-10 ">
-                                                        <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
+                                                    <div className="py-4 px-6  md:py-6 md:px-5 lg:py-4 lg:px-5 ">
+                                                        <div className="w-full bg-white card_shadow  rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none">
                                                             <div className="py-7 px-6 cards-top-border">
-                                                                <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">ASSIGNED VEHICLE DETAILS</h5>
+                                                                <h5 className="theme text-[#3b3f5c] text-sm  mb-4 dark:text-white-light">ASSIGNED VEHICLE DETAILS</h5>
                                                                 <div className="overflow-x-auto whitespace-nowrap table-bordered table-striped">
                                                                     <table className="w-full table-auto table-striped">
                                                                         <tbody>
                                                                             <tr>
-                                                                                <td className="mb-5 mr-5 table-cell">Assign Date | Time</td>
+                                                                                <td className="mb-5 mr-5 table-cell title">Assign Date | Time</td>
                                                                                 <td className="mb-5 mr-5 table-cell">{formatDate(rowData.assign_date)}</td>
                                                                             </tr>
                                                                             {Data && (
                                                                                 <tr>
-                                                                                    <td className="mb-5 mr-5 table-cell">Model Type</td>
+                                                                                    <td className="mb-5 mr-5 table-cell title">Model Type</td>
                                                                                     <td className="mb-5 mr-5 table-cell">{Data.taxi_model_name_o}</td>
                                                                                 </tr>
                                                                             )}
                                                                             <tr>
-                                                                                <td className="mb-5 mr-5 table-cell">Registration Number</td>
+                                                                                <td className="mb-5 mr-5 table-cell title">Registration Number</td>
                                                                                 <td className="mb-5 mr-5 table-cell">{rowData.taxi_reg_no}</td>
                                                                             </tr>
                                                                             <tr>
-                                                                                <td className="mb-5 mr-5 table-cell">Driver Name</td>
+                                                                                <td className="mb-5 mr-5 table-cell title">Driver Name</td>
                                                                                 <td className="mb-5 mr-5 table-cell">{rowData.driver_name}</td>
                                                                             </tr>
                                                                             <tr>
-                                                                                <td className="mb-5 mr-5 table-cell">Driver Mobile </td>
+                                                                                <td className="mb-5 mr-5 table-cell title">Driver Mobile </td>
                                                                                 <td className="mb-5 mr-5 table-cell">{rowData.driver_contact}</td>
                                                                             </tr>
                                                                         </tbody>
@@ -2016,38 +2017,38 @@ const Detail: React.FC = () => {
 
                                                 <div>
                                                     {Data && (
-                                                        <div className="py-4 px-6  md:py-6 md:px-8 lg:py-8 lg:px-10 ">
-                                                            <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
+                                                        <div className="py-4 px-6  md:py-6 md:px-5 lg:py-4 lg:px-5 ">
+                                                            <div className="w-full bg-white card_shadow  rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none">
                                                                 <div className="py-7 px-6 cards-top-border">
-                                                                    <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">PASSENGER DETAILS</h5>
+                                                                    <h5 className="theme text-[#3b3f5c] text-sm  mb-4 dark:text-white-light">PASSENGER DETAILS</h5>
                                                                     <div className="overflow-x-auto whitespace-nowrap table-bordered table-striped">
                                                                         <table className="w-full table-auto table-striped">
                                                                             <tbody>
                                                                                 {passengerData.map((passenger, index) => (
                                                                                     <React.Fragment key={index}>
                                                                                         <tr>
-                                                                                            <td colSpan={2} className="mb-5 mt-5 nav-color2 w-5 h-8">
+                                                                                        <th  colSpan={2} className=" nav-color2 p-2 ">
                                                                                                 Passenger {index + 1}
-                                                                                            </td>
+                                                                                            </th>
                                                                                         </tr>
                                                                                         <tr>
-                                                                                            <td className="mb-5 mr-5 table-cell">Employee Id</td>
+                                                                                            <td className="mb-5 mr-5 table-cell title">Employee Id</td>
                                                                                             <td className="mb-5 mr-5 table-cell">{passenger.people_cid}</td>
                                                                                         </tr>
                                                                                         <tr>
-                                                                                            <td className="mb-5 mr-5 table-cell">Name</td>
+                                                                                            <td className="mb-5 mr-5 table-cell title">Name</td>
                                                                                             <td className="mb-5 mr-5 table-cell">{passenger.people_name}</td>
                                                                                         </tr>
                                                                                         <tr>
-                                                                                            <td className="mb-5 mr-5 table-cell">Email</td>
+                                                                                            <td className="mb-5 mr-5 table-cell title">Email</td>
                                                                                             <td className="mb-5 mr-5 table-cell">{passenger.people_email}</td>
                                                                                         </tr>
                                                                                         <tr>
-                                                                                            <td className="mb-5 mr-5 table-cell">Contact Number</td>
+                                                                                            <td className="mb-5 mr-5 table-cell title">Contact Number</td>
                                                                                             <td className="mb-5 mr-5 table-cell">{passenger.people_contact}</td>
                                                                                         </tr>
                                                                                         <tr>
-                                                                                            <td className="mb-5 mr-5 table-cell">Govt. ID Type | Number</td>
+                                                                                            <td className="mb-5 mr-5 table-cell title">Govt. ID Type | Number</td>
                                                                                             <td className="mb-5 mr-5 table-cell">
                                                                                                 {passenger.id_proof_type || 'NA'} | {passenger.id_proof_no || 'NA'}
                                                                                             </td>
@@ -2071,15 +2072,15 @@ const Detail: React.FC = () => {
                                         {Data && (
                                             <div className="grid grid-cols-1 md:grid-cols-12 lg:grid-cols-12 ">
                                                 <div className="sm:col-span-1  md:col-span-4 lg:col-span-4 grid-rows-7   ">
-                                                    <div className="py-4 px-6  md:py-6 md:px-8 lg:py-8 lg:px-10 ">
-                                                        <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
+                                                    <div className="py-4 px-6  md:py-6 md:px-5 lg:py-4 lg:px-5 ">
+                                                        <div className="w-full bg-white card_shadow  rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none">
                                                             <div className="py-7 px-6 cards-top-border">
-                                                                <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">BOOKING DETAILS</h5>
+                                                                <h5 className="theme text-[#3b3f5c] text-sm  mb-4 dark:text-white-light">BOOKING DETAILS</h5>
                                                                 <div className="overflow-x-auto whitespace-nowrap table-bordered table-striped">
                                                                     <table className="w-full table-auto table-striped">
                                                                         <tbody>
                                                                             <tr>
-                                                                                <td className="mb-5 mr-5 table-cell">Booking ID</td>
+                                                                                <td className="mb-5 mr-5 table-cell title">Booking ID</td>
                                                                                 <td className="mb-5 mr-5 table-cell">{rowData.reference_no}</td>
                                                                             </tr>
                                                                             {/* <tr>
@@ -2087,68 +2088,68 @@ const Detail: React.FC = () => {
                                                     <td className="mb-5 mr-5 table-cell">{rowData.booking_type}</td>
                                                 </tr> */}
                                                                             <tr>
-                                                                                <td className="mb-5 mr-5 table-cell">Booking Date | Time</td>
+                                                                                <td className="mb-5 mr-5 table-cell title">Booking Date | Time</td>
                                                                                 <td className="mb-5 mr-5 table-cell">{formatDate(rowData.booking_date)}</td>
                                                                             </tr>
                                                                             <tr>
-                                                                                <td className="mb-5 mr-5 table-cell">Approval Date | Time</td>
+                                                                                <td className="mb-5 mr-5 table-cell title">Approval Date | Time</td>
                                                                                 <td className="mb-5 mr-5 table-cell">
                                                                                     {rowData.approved_date === '0000-00-00 00:00:00' || rowData.approved_date === null ? 'NA' : formatDate(rowData.approved_date)}
                                                                                 </td>
                                                                             </tr>
                                                                             <tr>
-                                                                                <td className="mb-5 mr-5 table-cell">Booking Status</td>
-                                                                                <td className={`mb-5 mr-5 table-cell ${getStatusClass(Data.booking_status)}`}>{Data.booking_status}</td>
+                                                                                <td className="mb-5 mr-5 table-cell title">Booking Status</td>
+                                                                                <td className={`mb-5 mr-5 table-cell  title ${getStatusClass(Data.booking_status)}`}>{Data.booking_status}</td>
                                                                             </tr>
                                                                             <tr>
-                                                                                <td className="mb-5 mr-5 table-cell">Booking Email</td>
-                                                                                <td className="mb-5 mr-5 table-cell">
+                                                                                <td className="mb-5 mr-5 table-cell title">Booking Email</td>
+                                                                                <td className="mb-5 mr-5 table-cell title">
                                                                                     {rowData.booking_email ? rowData.booking_email : <span style={{ color: 'red' }}>Email not attached</span>}
                                                                                 </td>
                                                                             </tr>
                                                                             <tr>
-                                                                                <td className="mb-5 mr-5 table-cell">Usage Type</td>
-                                                                                <td className="mb-5 mr-5 table-cell">{rowData.tour_type_name}</td>
+                                                                                <td className="mb-5 mr-5 table-cell title">Usage Type</td>
+                                                                                <td className="mb-5 mr-5 table-cell ">{rowData.tour_type_name}</td>
                                                                             </tr>
                                                                             {(Package === 'Local' || Package === 'Outstation') && (
                                                                                 <tr>
-                                                                                    <td className="mb-5 mr-5 table-cell">Taxi Type</td>
+                                                                                    <td className="mb-5 mr-5 table-cell title">Taxi Type</td>
                                                                                     <td className="mb-5 mr-5 table-cell">{rowData.taxi_type_name}</td>
                                                                                 </tr>
                                                                             )}
                                                                             {Package === 'Local' && (
                                                                                 <tr>
-                                                                                    <td className="mb-5 mr-5 table-cell">Package</td>
+                                                                                    <td className="mb-5 mr-5 table-cell title">Package</td>
                                                                                     <td className="mb-5 mr-5 table-cell">{Data.rate_name}</td>
                                                                                 </tr>
                                                                             )}
                                                                             <tr>
-                                                                                <td className="mb-5 mr-5 table-cell">City</td>
+                                                                                <td className="mb-5 mr-5 table-cell title">City</td>
                                                                                 <td className="mb-5 mr-5 table-cell">{Data.city}</td>
                                                                             </tr>
                                                                             <tr>
-                                                                                <td className="mb-5 mr-5 table-cell">Pickup Location</td>
+                                                                                <td className="mb-5 mr-5 table-cell title">Pickup Location</td>
                                                                                 <td className="mb-5 mr-5 table-cell">{rowData.pickup_location}</td>
                                                                             </tr>
                                                                             <tr>
-                                                                                <td className="mb-5 mr-5 table-cell">Drop Location</td>
+                                                                                <td className="mb-5 mr-5 table-cell title">Drop Location</td>
                                                                                 <td className="mb-5 mr-5 table-cell">{rowData.drop_location || 'NA'}</td>
                                                                             </tr>
 
                                                                             <tr>
-                                                                                <td className="mb-5 mr-5 table-cell">Pickup Date | Time</td>
+                                                                                <td className="mb-5 mr-5 table-cell title">Pickup Date | Time</td>
                                                                                 <td className="mb-5 mr-5 table-cell">{formatDate(rowData.pickup_datetime)}</td>
                                                                             </tr>
 
 
                                                                             {has_assessment_codes && (
                                                                                 <tr>
-                                                                                    <td className="mb-5 mr-5 table-cell">Assessment Code</td>
+                                                                                    <td className="mb-5 mr-5 table-cell title">Assessment Code</td>
                                                                                     <td className="mb-5 mr-5 table-cell">{rowData.ass_code}</td>
                                                                                 </tr>
                                                                             )}
                                                                             <tr>
-                                                                                <td className="mb-5 mr-5 table-cell">Reason For Booking</td>
+                                                                                <td className="mb-5 mr-5 table-cell title">Booking Reason</td>
                                                                                 <td className="mb-5 mr-5 table-cell">{rowData.reason_booking}</td>
                                                                             </tr>
                                                                         </tbody>
@@ -2157,31 +2158,31 @@ const Detail: React.FC = () => {
                                                             </div>
                                                         </div>
                                                     </div>
-                                                    <div className="py-4 px-6  md:py-6 md:px-8 lg:py-8 lg:px-10 ">
-                                                        <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
+                                                    <div className="py-4 px-6  md:py-6 md:px-5 lg:py-4 lg:px-5 ">
+                                                        <div className="w-full bg-white card_shadow  rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none">
                                                             <div className="py-7 px-6 cards-top-border">
-                                                                <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">ASSIGNED VEHICLE DETAILS</h5>
+                                                                <h5 className="theme text-[#3b3f5c] text-sm  mb-4 dark:text-white-light">ASSIGNED VEHICLE DETAILS</h5>
                                                                 <div className="overflow-x-auto whitespace-nowrap table-bordered table-striped">
                                                                     <table className="w-full table-auto table-striped">
                                                                         <tbody>
                                                                             <tr>
-                                                                                <td className="mb-5 mr-5 table-cell">Assign Date | Time</td>
+                                                                                <td className="mb-5 mr-5 table-cell title">Assign Date | Time</td>
                                                                                 <td className="mb-5 mr-5 table-cell">{formatDate(rowData.assign_date)}</td>
                                                                             </tr>
                                                                             <tr>
-                                                                                <td className="mb-5 mr-5 table-cell">Model Type</td>
+                                                                                <td className="mb-5 mr-5 table-cell title">Model Type</td>
                                                                                 <td className="mb-5 mr-5 table-cell">{Data.taxi_model_name_o}</td>
                                                                             </tr>
                                                                             <tr>
-                                                                                <td className="mb-5 mr-5 table-cell">Registration Number</td>
+                                                                                <td className="mb-5 mr-5 table-cell title">Registration Number</td>
                                                                                 <td className="mb-5 mr-5 table-cell">{rowData.taxi_reg_no}</td>
                                                                             </tr>
                                                                             <tr>
-                                                                                <td className="mb-5 mr-5 table-cell">Driver Name</td>
+                                                                                <td className="mb-5 mr-5 table-cell title">Driver Name</td>
                                                                                 <td className="mb-5 mr-5 table-cell">{rowData.driver_name}</td>
                                                                             </tr>
                                                                             <tr>
-                                                                                <td className="mb-5 mr-5 table-cell">Driver Mobile </td>
+                                                                                <td className="mb-5 mr-5 table-cell title">Driver Mobile </td>
                                                                                 <td className="mb-5 mr-5 table-cell">{rowData.driver_contact}</td>
                                                                             </tr>
                                                                         </tbody>
@@ -2192,104 +2193,104 @@ const Detail: React.FC = () => {
                                                     </div>
                                                     {Data.invoice_status_str == 'Unbilled' && (
                                                         <div>
-                                                            <div className="py-4 px-6  md:py-6 md:px-8 lg:py-8 lg:px-10 ">
-                                                                <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
+                                                            <div className="py-4 px-6  md:py-6 md:px-5 lg:py-4 lg:px-5 ">
+                                                                <div className="w-full bg-white card_shadow  rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none">
                                                                     <div className="py-7 px-6 cards-top-border">
-                                                                        <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">COMPANY BILLING DETAILS</h5>
+                                                                        <h5 className="theme text-[#3b3f5c] text-sm  mb-4 dark:text-white-light">COMPANY BILLING DETAILS</h5>
                                                                         <div className="overflow-x-auto whitespace-nowrap table-bordered table-striped">
                                                                             <table className="w-full table-auto table-striped">
                                                                                 <tbody>
                                                                                     <tr>
-                                                                                        <td className="mb-5 mr-5 table-cell">Invoice Date</td>
+                                                                                        <td className="mb-5 mr-5 table-cell title">Invoice Date</td>
                                                                                         <td className="mb-5 mr-5 table-cell">{formatDate(rowData.invoice_created)}</td>
                                                                                     </tr>
                                                                                     <tr>
-                                                                                        <td className="mb-5 mr-5 table-cell">Start Km</td>
+                                                                                        <td className="mb-5 mr-5 table-cell title">Start Km</td>
                                                                                         <td className="mb-5 mr-5 table-cell">{Data.start_km}</td>
                                                                                     </tr>
                                                                                     <tr>
-                                                                                        <td className="mb-5 mr-5 table-cell">End Km</td>
+                                                                                        <td className="mb-5 mr-5 table-cell title">End Km</td>
                                                                                         <td className="mb-5 mr-5 table-cell">{Data.end_km}</td>
                                                                                     </tr>
                                                                                     <tr>
-                                                                                        <td className="mb-5 mr-5 table-cell">Total Km</td>
+                                                                                        <td className="mb-5 mr-5 table-cell title">Total Km</td>
                                                                                         <td className="mb-5 mr-5 table-cell">{Data.kms_done}</td>
                                                                                     </tr>
                                                                                     <tr>
-                                                                                        <td className="mb-5 mr-5 table-cell">Extra Km</td>
+                                                                                        <td className="mb-5 mr-5 table-cell title">Extra Km</td>
                                                                                         <td className="mb-5 mr-5 table-cell">{Data.extra_kms}</td>
                                                                                     </tr>
 
                                                                                     <tr>
-                                                                                        <td className="mb-5 mr-5 table-cell">Pickup Time</td>
+                                                                                        <td className="mb-5 mr-5 table-cell title">Pickup Time</td>
                                                                                         <td className="mb-5 mr-5 table-cell">
                                                                                             {formatDate2(Data.pickup_date)} | {Data.pickup_time}
                                                                                         </td>
                                                                                     </tr>
                                                                                     <tr>
-                                                                                        <td className="mb-5 mr-5 table-cell">Drop Time</td>
+                                                                                        <td className="mb-5 mr-5 table-cell title">Drop Time</td>
                                                                                         <td className="mb-5 mr-5 table-cell">
                                                                                             {formatDate2(Data.drop_date)} | {Data.drop_time}
                                                                                         </td>
                                                                                     </tr>
 
                                                                                     <tr>
-                                                                                        <td className="mb-5 mr-5 table-cell">Hour Done</td>
+                                                                                        <td className="mb-5 mr-5 table-cell title">Hour Done</td>
                                                                                         <td className="mb-5 mr-5 table-cell">{Data.hours_done}</td>
                                                                                     </tr>
                                                                                     <tr>
-                                                                                        <td className="mb-5 mr-5 table-cell">Extra Hours</td>
+                                                                                        <td className="mb-5 mr-5 table-cell title">Extra Hours</td>
                                                                                         <td className="mb-5 mr-5 table-cell">{Data.extra_hours}</td>
                                                                                     </tr>
                                                                                     <tr>
-                                                                                        <td className="mb-5 mr-5 table-cell">Base Rate</td>
+                                                                                        <td className="mb-5 mr-5 table-cell title">Base Rate</td>
                                                                                         <td className="mb-5 mr-5 table-cell">{Data.base_rate}</td>
                                                                                     </tr>
                                                                                     <tr>
-                                                                                        <td className="mb-5 mr-5 table-cell">Extra Km Charge</td>
+                                                                                        <td className="mb-5 mr-5 table-cell title">Extra Km Charge</td>
                                                                                         <td className="mb-5 mr-5 table-cell">{Data.extra_kms_charge}</td>
                                                                                     </tr>
                                                                                     <tr>
-                                                                                        <td className="mb-5 mr-5 table-cell">Extra Hour Charges</td>
+                                                                                        <td className="mb-5 mr-5 table-cell title">Extra Hour Charges</td>
                                                                                         <td className="mb-5 mr-5 table-cell">{Data.extra_hours_charge}</td>
                                                                                     </tr>
                                                                                     <tr>
-                                                                                        <td className="mb-5 mr-5 table-cell">Driver Charge</td>
+                                                                                        <td className="mb-5 mr-5 table-cell title">Driver Charge</td>
                                                                                         <td className="mb-5 mr-5 table-cell">{Data.driver}</td>
                                                                                     </tr>
                                                                                     <tr>
-                                                                                        <td className="mb-5 mr-5 table-cell">Others(Parking, Toll, etc)</td>
+                                                                                        <td className="mb-5 mr-5 table-cell title">Others(Parking, Toll, etc)</td>
                                                                                         <td className="mb-5 mr-5 table-cell">{Data.extras}</td>
                                                                                     </tr>
                                                                                     <tr>
-                                                                                        <td className="mb-5 mr-5 table-cell">Reimbursement Tax</td>
+                                                                                        <td className="mb-5 mr-5 table-cell title">Reimbursement Tax</td>
                                                                                         <td className="mb-5 mr-5 table-cell">{Data.tax}</td>
                                                                                     </tr>
                                                                                     <tr>
-                                                                                        <td className="mb-5 mr-5 table-cell">Reimbursement Of Expense</td>
+                                                                                        <td className="mb-5 mr-5 table-cell title">Reimbursement Of Expense</td>
                                                                                         <td className="mb-5 mr-5 table-cell">{Data.total}</td>
                                                                                     </tr>
                                                                                     <tr>
-                                                                                        <td className="mb-5 mr-5 table-cell">Management Fee</td>
+                                                                                        <td className="mb-5 mr-5 table-cell title">Management Fee</td>
                                                                                         <td className="mb-5 mr-5 table-cell">{Data.taxi_mgmt_fee}</td>
                                                                                     </tr>
                                                                                     <tr>
-                                                                                        <td className="mb-5 mr-5 table-cell">GST</td>
+                                                                                        <td className="mb-5 mr-5 table-cell title">GST</td>
                                                                                         <td className="mb-5 mr-5 table-cell">{Data.taxivaxi_tax_charge}</td>
                                                                                     </tr>
                                                                                     <tr>
-                                                                                        <td className="mb-5 mr-5 table-cell">Invoice Amount</td>
+                                                                                        <td className="mb-5 mr-5 table-cell title ">Invoice Amount</td>
                                                                                         <td className="mb-5 mr-5 table-cell">{Data.sub_total}</td>
                                                                                     </tr>
                                                                                     <tr>
-                                                                                        <td className="mb-5 mr-5 table-cell">Approval / Booking Email</td>
-                                                                                        <td className="mb-5 mr-5 table-cell">
+                                                                                        <td className="mb-5 mr-5 table-cell title">Approval / Booking Email</td>
+                                                                                        <td className="mb-5 mr-5 table-cell title">
                                                                                             {rowData.booking_email ? rowData.booking_email : <span style={{ color: 'red' }}>No Email attached</span>}
                                                                                         </td>
                                                                                     </tr>
                                                                                     <tr>
-                                                                                        <td className="mb-5 mr-5 table-cell">Duty Slip</td>
-                                                                                        <td className="mb-5 mr-5 table-cell">
+                                                                                        <td className="mb-5 mr-5 table-cell title">Duty Slip</td>
+                                                                                        <td className="mb-5 mr-5 table-cell title">
                                                                                             {isFileAvailable ? (
                                                                                                 <a href={rowData.duty_slip} target="blank" style={{ color: 'blue' }}>
                                                                                                     {' '}
@@ -2301,7 +2302,7 @@ const Detail: React.FC = () => {
                                                                                         </td>
                                                                                     </tr>
                                                                                     <tr>
-                                                                                        <td className="mb-5 mr-5 table-cell">Invoice Status</td>
+                                                                                        <td className="mb-5 mr-5 table-cell title">Invoice Status</td>
                                                                                         <td className="mb-5 mr-5 table-cell">{Data.invoice_status_str}</td>
                                                                                     </tr>
                                                                                 </tbody>
@@ -2312,35 +2313,35 @@ const Detail: React.FC = () => {
                                                             </div>
                                                             {Package == 'Local' || Package == 'outstation' && (
 
-                                                                <div className="py-4 px-6  md:py-6 md:px-8 lg:py-8 lg:px-10 ">
-                                                                    <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
+                                                                <div className="py-4 px-6  md:py-6 md:px-5 lg:py-4 lg:px-5 ">
+                                                                    <div className="w-full bg-white card_shadow  rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none">
                                                                         <div className="py-7 px-6 cards-top-border">
-                                                                            <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">PACKAGE DETAILS</h5>
+                                                                            <h5 className="theme text-[#3b3f5c] text-sm  mb-4 dark:text-white-light">PACKAGE DETAILS</h5>
                                                                             <div className="overflow-x-auto whitespace-nowrap table-bordered table-striped">
                                                                                 <table className="w-full table-auto table-striped">
                                                                                     <tbody>
                                                                                         <tr>
-                                                                                            <td className="mb-5 mr-5 table-cell">Package Name</td>
+                                                                                            <td className="mb-5 mr-5 table-cell title">Package Name</td>
                                                                                             <td className="mb-5 mr-5 table-cell">{Data.rate_name}</td>
                                                                                         </tr>
                                                                                         <tr>
-                                                                                            <td className="mb-5 mr-5 table-cell">Kms Included</td>
+                                                                                            <td className="mb-5 mr-5 table-cell title">Kms Included</td>
                                                                                             <td className="mb-5 mr-5 table-cell">{Data.kms}</td>
                                                                                         </tr>
                                                                                         <tr>
-                                                                                            <td className="mb-5 mr-5 table-cell">Hours Included</td>
+                                                                                            <td className="mb-5 mr-5 table-cell title">Hours Included</td>
                                                                                             <td className="mb-5 mr-5 table-cell">{Data.hours}</td>
                                                                                         </tr>
                                                                                         <tr>
-                                                                                            <td className="mb-5 mr-5 table-cell">Extra Km Rate(Rs)</td>
+                                                                                            <td className="mb-5 mr-5 table-cell title">Extra Km Rate(Rs)</td>
                                                                                             <td className="mb-5 mr-5 table-cell">{Data.km_rate}</td>
                                                                                         </tr>
                                                                                         <tr>
-                                                                                            <td className="mb-5 mr-5 table-cell">Extra Hour Rate(Rs)</td>
+                                                                                            <td className="mb-5 mr-5 table-cell title">Extra Hour Rate(Rs)</td>
                                                                                             <td className="mb-5 mr-5 table-cell">{Data.hour_rate}</td>
                                                                                         </tr>
                                                                                         <tr>
-                                                                                            <td className="mb-5 mr-5 table-cell">Base Rate(Rs)</td>
+                                                                                            <td className="mb-5 mr-5 table-cell title">Base Rate(Rs)</td>
                                                                                             <td className="mb-5 mr-5 table-cell">{Data.base_rate}</td>
                                                                                         </tr>
                                                                                     </tbody>
@@ -2355,31 +2356,31 @@ const Detail: React.FC = () => {
                                                     )}
                                                     {Data.invoice_status_str == 'Cleared by SPOC' && (
                                                         <div>
-                                                            <div className="py-4 px-6  md:py-6 md:px-8 lg:py-8 lg:px-10 ">
-                                                                <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
+                                                            <div className="py-4 px-6  md:py-6 md:px-5 lg:py-4 lg:px-5 ">
+                                                                <div className="w-full bg-white card_shadow  rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none">
                                                                     <div className="py-7 px-6 cards-top-border">
-                                                                        <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">COMPANY BILLING DETAILS</h5>
+                                                                        <h5 className="theme text-[#3b3f5c] text-sm  mb-4 dark:text-white-light">COMPANY BILLING DETAILS</h5>
                                                                         <div className="overflow-x-auto whitespace-nowrap table-bordered table-striped">
                                                                             <table className="w-full table-auto table-striped">
                                                                                 <tbody>
                                                                                     <tr>
-                                                                                        <td className="mb-5 mr-5 table-cell">Invoice Date</td>
+                                                                                        <td className="mb-5 mr-5 table-cell title">Invoice Date</td>
                                                                                         <td className="mb-5 mr-5 table-cell">{formatDate(rowData.invoice_created)}</td>
                                                                                     </tr>
                                                                                     <tr>
-                                                                                        <td className="mb-5 mr-5 table-cell">Start Km</td>
+                                                                                        <td className="mb-5 mr-5 table-cell title">Start Km</td>
                                                                                         <td className="mb-5 mr-5 table-cell">{Data.start_km}</td>
                                                                                     </tr>
                                                                                     <tr>
-                                                                                        <td className="mb-5 mr-5 table-cell">End Km</td>
+                                                                                        <td className="mb-5 mr-5 table-cell title">End Km</td>
                                                                                         <td className="mb-5 mr-5 table-cell">{Data.end_km}</td>
                                                                                     </tr>
                                                                                     <tr>
-                                                                                        <td className="mb-5 mr-5 table-cell">Total Km</td>
+                                                                                        <td className="mb-5 mr-5 table-cell title">Total Km</td>
                                                                                         <td className="mb-5 mr-5 table-cell">{Data.kms_done}</td>
                                                                                     </tr>
                                                                                     <tr>
-                                                                                        <td className="mb-5 mr-5 table-cell">Extra Km</td>
+                                                                                        <td className="mb-5 mr-5 table-cell title">Extra Km</td>
                                                                                         <td className="mb-5 mr-5 table-cell">{Data.extra_kms}</td>
                                                                                     </tr>
 
@@ -2397,7 +2398,7 @@ const Detail: React.FC = () => {
                                                                         </tr> */}
 
                                                                                     <tr>
-                                                                                        <td className="mb-5 mr-5 table-cell">Days Done</td>
+                                                                                        <td className="mb-5 mr-5 table-cell title">Days Done</td>
                                                                                         <td className="mb-5 mr-5 table-cell">{Data.hours_done}</td>
                                                                                     </tr>
                                                                                     {/* <tr>
@@ -2405,50 +2406,50 @@ const Detail: React.FC = () => {
                                                     <td className="mb-5 mr-5 table-cell">{Data.extra_hours}</td>
                                                 </tr> */}
                                                                                     <tr>
-                                                                                        <td className="mb-5 mr-5 table-cell">Base Rate</td>
+                                                                                        <td className="mb-5 mr-5 table-cell title">Base Rate</td>
                                                                                         <td className="mb-5 mr-5 table-cell">{Data.base_rate}</td>
                                                                                     </tr>
                                                                                     <tr>
-                                                                                        <td className="mb-5 mr-5 table-cell">Extra Km Charge</td>
+                                                                                        <td className="mb-5 mr-5 table-cell title ">Extra Km Charge</td>
                                                                                         <td className="mb-5 mr-5 table-cell">{Data.extra_kms_charge}</td>
                                                                                     </tr>
                                                                                     <tr>
-                                                                                        <td className="mb-5 mr-5 table-cell">Driver Charge</td>
+                                                                                        <td className="mb-5 mr-5 table-cell title">Driver Charge</td>
                                                                                         <td className="mb-5 mr-5 table-cell">{Data.driver}</td>
                                                                                     </tr>
                                                                                     <tr>
-                                                                                        <td className="mb-5 mr-5 table-cell">Others(Parking, Toll, etc)</td>
+                                                                                        <td className="mb-5 mr-5 table-cell title">Others(Parking, Toll, etc)</td>
                                                                                         <td className="mb-5 mr-5 table-cell">{Data.extras}</td>
                                                                                     </tr>
                                                                                     <tr>
-                                                                                        <td className="mb-5 mr-5 table-cell">Reimbursement Tax</td>
+                                                                                        <td className="mb-5 mr-5 table-cell title">Reimbursement Tax</td>
                                                                                         <td className="mb-5 mr-5 table-cell">{Data.tax}</td>
                                                                                     </tr>
                                                                                     <tr>
-                                                                                        <td className="mb-5 mr-5 table-cell">Reimbursement Of Expense</td>
+                                                                                        <td className="mb-5 mr-5 table-cell title">Reimbursement Of Expense</td>
                                                                                         <td className="mb-5 mr-5 table-cell">{Data.total}</td>
                                                                                     </tr>
                                                                                     <tr>
-                                                                                        <td className="mb-5 mr-5 table-cell">Management Fee</td>
+                                                                                        <td className="mb-5 mr-5 table-cell title">Management Fee</td>
                                                                                         <td className="mb-5 mr-5 table-cell">{Data.taxi_mgmt_fee}</td>
                                                                                     </tr>
                                                                                     <tr>
-                                                                                        <td className="mb-5 mr-5 table-cell">GST</td>
+                                                                                        <td className="mb-5 mr-5 table-cell title">GST</td>
                                                                                         <td className="mb-5 mr-5 table-cell">{Data.taxivaxi_tax_charge}</td>
                                                                                     </tr>
                                                                                     <tr>
-                                                                                        <td className="mb-5 mr-5 table-cell">Invoice Amount</td>
+                                                                                        <td className="mb-5 mr-5 table- title">Invoice Amount</td>
                                                                                         <td className="mb-5 mr-5 table-cell">{Data.sub_total}</td>
                                                                                     </tr>
                                                                                     <tr>
-                                                                                        <td className="mb-5 mr-5 table-cell">Approval / Booking Email</td>
-                                                                                        <td className="mb-5 mr-5 table-cell">
+                                                                                        <td className="mb-5 mr-5 table-cell title">Approval / Booking Email</td>
+                                                                                        <td className="mb-5 mr-5 table-cell title">
                                                                                             {rowData.booking_email ? rowData.booking_email : <span style={{ color: 'red' }}>No Email attached</span>}
                                                                                         </td>
                                                                                     </tr>
                                                                                     <tr>
-                                                                                        <td className="mb-5 mr-5 table-cell">Duty Slip</td>
-                                                                                        <td className="mb-5 mr-5 table-cell">
+                                                                                        <td className="mb-5 mr-5 table-cell title">Duty Slip</td>
+                                                                                        <td className="mb-5 mr-5 table-cell title">
                                                                                             {isFileAvailable ? (
                                                                                                 <a href={rowData.duty_slip} target="blank" style={{ color: 'blue' }}>
                                                                                                     {' '}
@@ -2460,7 +2461,7 @@ const Detail: React.FC = () => {
                                                                                         </td>
                                                                                     </tr>
                                                                                     <tr>
-                                                                                        <td className="mb-5 mr-5 table-cell">Invoice Status</td>
+                                                                                        <td className="mb-5 mr-5 table-cell title">Invoice Status</td>
                                                                                         <td className="mb-5 mr-5 table-cell">{Data.invoice_status_str}</td>
                                                                                     </tr>
                                                                                 </tbody>
@@ -2471,35 +2472,35 @@ const Detail: React.FC = () => {
                                                             </div>
                                                             {Package == 'Local' || Package == 'outstation' && (
 
-                                                                <div className="py-4 px-6  md:py-6 md:px-8 lg:py-8 lg:px-10 ">
-                                                                    <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
+                                                                <div className="py-4 px-6  md:py-6 md:px-5 lg:py-4 lg:px-5 ">
+                                                                    <div className="w-full bg-white card_shadow  rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none">
                                                                         <div className="py-7 px-6 cards-top-border">
-                                                                            <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">PACKAGE DETAILS</h5>
+                                                                            <h5 className="theme text-[#3b3f5c] text-sm  mb-4 dark:text-white-light">PACKAGE DETAILS</h5>
                                                                             <div className="overflow-x-auto whitespace-nowrap table-bordered table-striped">
                                                                                 <table className="w-full table-auto table-striped">
                                                                                     <tbody>
                                                                                         <tr>
-                                                                                            <td className="mb-5 mr-5 table-cell">Package Name</td>
+                                                                                            <td className="mb-5 mr-5 table-cell title">Package Name</td>
                                                                                             <td className="mb-5 mr-5 table-cell">{Data.rate_name}</td>
                                                                                         </tr>
                                                                                         <tr>
-                                                                                            <td className="mb-5 mr-5 table-cell">Kms Included</td>
+                                                                                            <td className="mb-5 mr-5 table-cell title">Kms Included</td>
                                                                                             <td className="mb-5 mr-5 table-cell">{Data.kms}</td>
                                                                                         </tr>
                                                                                         <tr>
-                                                                                            <td className="mb-5 mr-5 table-cell">Hours Included</td>
+                                                                                            <td className="mb-5 mr-5 table-cell title">Hours Included</td>
                                                                                             <td className="mb-5 mr-5 table-cell">{Data.hours}</td>
                                                                                         </tr>
                                                                                         <tr>
-                                                                                            <td className="mb-5 mr-5 table-cell">Extra Km Rate(Rs)</td>
+                                                                                            <td className="mb-5 mr-5 table-cell title">Extra Km Rate(Rs)</td>
                                                                                             <td className="mb-5 mr-5 table-cell">{Data.km_rate}</td>
                                                                                         </tr>
                                                                                         <tr>
-                                                                                            <td className="mb-5 mr-5 table-cell">Extra Hour Rate(Rs)</td>
+                                                                                            <td className="mb-5 mr-5 table-cell title">Extra Hour Rate(Rs)</td>
                                                                                             <td className="mb-5 mr-5 table-cell">{Data.hour_rate}</td>
                                                                                         </tr>
                                                                                         <tr>
-                                                                                            <td className="mb-5 mr-5 table-cell">Base Rate(Rs)</td>
+                                                                                            <td className="mb-5 mr-5 table-cell title">Base Rate(Rs)</td>
                                                                                             <td className="mb-5 mr-5 table-cell">{Data.base_rate}</td>
                                                                                         </tr>
 
@@ -2517,31 +2518,31 @@ const Detail: React.FC = () => {
                                                     {Data.invoice_status_str == 'Cleared for Billing' && (
                                                         <>
                                                             {' '}
-                                                            <div className="py-4 px-6  md:py-6 md:px-8 lg:py-8 lg:px-10 ">
-                                                                <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
+                                                            <div className="py-4 px-6  md:py-6 md:px-5 lg:py-4 lg:px-5 ">
+                                                                <div className="w-full bg-white card_shadow  rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none">
                                                                     <div className="py-7 px-6 cards-top-border">
-                                                                        <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">COMPANY BILLING DETAILS</h5>
+                                                                        <h5 className="theme text-[#3b3f5c] text-sm  mb-4 dark:text-white-light">COMPANY BILLING DETAILS</h5>
                                                                         <div className="overflow-x-auto whitespace-nowrap table-bordered table-striped">
                                                                             <table className="w-full table-auto table-striped">
                                                                                 <tbody>
                                                                                     <tr>
-                                                                                        <td className="mb-5 mr-5 table-cell">Invoice Date</td>
+                                                                                        <td className="mb-5 mr-5 table-cell title">Invoice Date</td>
                                                                                         <td className="mb-5 mr-5 table-cell">{formatDate(rowData.invoice_created)}</td>
                                                                                     </tr>
                                                                                     <tr>
-                                                                                        <td className="mb-5 mr-5 table-cell">Start Km</td>
+                                                                                        <td className="mb-5 mr-5 table-cell title">Start Km</td>
                                                                                         <td className="mb-5 mr-5 table-cell">{Data.start_km}</td>
                                                                                     </tr>
                                                                                     <tr>
-                                                                                        <td className="mb-5 mr-5 table-cell">End Km</td>
+                                                                                        <td className="mb-5 mr-5 table-cell title">End Km</td>
                                                                                         <td className="mb-5 mr-5 table-cell">{Data.end_km}</td>
                                                                                     </tr>
                                                                                     <tr>
-                                                                                        <td className="mb-5 mr-5 table-cell">Total Km</td>
+                                                                                        <td className="mb-5 mr-5 table-cell title">Total Km</td>
                                                                                         <td className="mb-5 mr-5 table-cell">{Data.kms_done}</td>
                                                                                     </tr>
                                                                                     <tr>
-                                                                                        <td className="mb-5 mr-5 table-cell">Extra Km</td>
+                                                                                        <td className="mb-5 mr-5 table-cell title">Extra Km</td>
                                                                                         <td className="mb-5 mr-5 table-cell">{Data.extra_kms}</td>
                                                                                     </tr>
 
@@ -2559,59 +2560,59 @@ const Detail: React.FC = () => {
                                                                         </tr> */}
 
                                                                                     <tr>
-                                                                                        <td className="mb-5 mr-5 table-cell">Days Done</td>
+                                                                                        <td className="mb-5 mr-5 table-cell title">Days Done</td>
                                                                                         <td className="mb-5 mr-5 table-cell">{Data.hours_done}</td>
                                                                                     </tr>
 
                                                                                     <tr>
-                                                                                        <td className="mb-5 mr-5 table-cell">Base Rate</td>
+                                                                                        <td className="mb-5 mr-5 table-cell title">Base Rate</td>
                                                                                         <td className="mb-5 mr-5 table-cell">{Data.base_rate}</td>
                                                                                     </tr>
                                                                                     <tr>
-                                                                                        <td className="mb-5 mr-5 table-cell">Extra Km Charge</td>
+                                                                                        <td className="mb-5 mr-5 table-cell title">Extra Km Charge</td>
                                                                                         <td className="mb-5 mr-5 table-cell">{Data.extra_kms_charge}</td>
                                                                                     </tr>
                                                                                     <tr>
-                                                                                        <td className="mb-5 mr-5 table-cell">Extra Hours Charge</td>
+                                                                                        <td className="mb-5 mr-5 table-cell title">Extra Hours Charge</td>
                                                                                         <td className="mb-5 mr-5 table-cell">{Data.extra_hours_charge}</td>
                                                                                     </tr>
                                                                                     <tr>
-                                                                                        <td className="mb-5 mr-5 table-cell">Driver Charge</td>
+                                                                                        <td className="mb-5 mr-5 table-cell title">Driver Charge</td>
                                                                                         <td className="mb-5 mr-5 table-cell">{Data.driver}</td>
                                                                                     </tr>
                                                                                     <tr>
-                                                                                        <td className="mb-5 mr-5 table-cell">Others(Parking, Toll, etc)</td>
+                                                                                        <td className="mb-5 mr-5 table-cell title">Others(Parking, Toll, etc)</td>
                                                                                         <td className="mb-5 mr-5 table-cell">{Data.extras}</td>
                                                                                     </tr>
                                                                                     <tr>
-                                                                                        <td className="mb-5 mr-5 table-cell">Reimbursement Tax</td>
+                                                                                        <td className="mb-5 mr-5 table-cell title">Reimbursement Tax</td>
                                                                                         <td className="mb-5 mr-5 table-cell">{Data.tax}</td>
                                                                                     </tr>
                                                                                     <tr>
-                                                                                        <td className="mb-5 mr-5 table-cell">Reimbursement Of Expense</td>
+                                                                                        <td className="mb-5 mr-5 table-cell title">Reimbursement Of Expense</td>
                                                                                         <td className="mb-5 mr-5 table-cell">{Data.total}</td>
                                                                                     </tr>
                                                                                     <tr>
-                                                                                        <td className="mb-5 mr-5 table-cell">Management Fee</td>
+                                                                                        <td className="mb-5 mr-5 table-cell title">Management Fee</td>
                                                                                         <td className="mb-5 mr-5 table-cell">{Data.taxi_mgmt_fee}</td>
                                                                                     </tr>
                                                                                     <tr>
-                                                                                        <td className="mb-5 mr-5 table-cell">GST</td>
+                                                                                        <td className="mb-5 mr-5 table-cell title">GST</td>
                                                                                         <td className="mb-5 mr-5 table-cell">{Data.taxivaxi_tax_charge}</td>
                                                                                     </tr>
                                                                                     <tr>
-                                                                                        <td className="mb-5 mr-5 table-cell">Invoice Amount</td>
+                                                                                        <td className="mb-5 mr-5 table-cell title">Invoice Amount</td>
                                                                                         <td className="mb-5 mr-5 table-cell">{Data.sub_total}</td>
                                                                                     </tr>
                                                                                     <tr>
-                                                                                        <td className="mb-5 mr-5 table-cell">Approval / Booking Email</td>
-                                                                                        <td className="mb-5 mr-5 table-cell">
+                                                                                        <td className="mb-5 mr-5 table-cell title">Approval / Booking Email</td>
+                                                                                        <td className="mb-5 mr-5 table-cell title">
                                                                                             {rowData.booking_email ? rowData.booking_email : <span style={{ color: 'red' }}>No Email attached</span>}
                                                                                         </td>
                                                                                     </tr>
                                                                                     <tr>
-                                                                                        <td className="mb-5 mr-5 table-cell">Duty Slip</td>
-                                                                                        <td className="mb-5 mr-5 table-cell">
+                                                                                        <td className="mb-5 mr-5 table-cell title">Duty Slip</td>
+                                                                                        <td className="mb-5 mr-5 table-cell title">
                                                                                             {isFileAvailable ? (
                                                                                                 <a href={rowData.duty_slip} target="blank" style={{ color: 'blue' }}>
                                                                                                     {' '}
@@ -2623,7 +2624,7 @@ const Detail: React.FC = () => {
                                                                                         </td>
                                                                                     </tr>
                                                                                     <tr>
-                                                                                        <td className="mb-5 mr-5 table-cell">Invoice Status</td>
+                                                                                        <td className="mb-5 mr-5 table-cell title">Invoice Status</td>
                                                                                         <td className="mb-5 mr-5 table-cell">{Data.invoice_status_str}</td>
                                                                                     </tr>
                                                                                 </tbody>
@@ -2634,35 +2635,35 @@ const Detail: React.FC = () => {
                                                             </div>{' '}
                                                             {Package == 'Local' || Package == 'outstation' && (
 
-                                                                <div className="py-4 px-6  md:py-6 md:px-8 lg:py-8 lg:px-10 ">
-                                                                    <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
+                                                                <div className="py-4 px-6  md:py-6 md:px-5 lg:py-4 lg:px-5 ">
+                                                                    <div className="w-full bg-white card_shadow  rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none">
                                                                         <div className="py-7 px-6 cards-top-border">
-                                                                            <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">PACKAGE DETAILS</h5>
+                                                                            <h5 className="theme text-[#3b3f5c] text-sm  mb-4 dark:text-white-light">PACKAGE DETAILS</h5>
                                                                             <div className="overflow-x-auto whitespace-nowrap table-bordered table-striped">
                                                                                 <table className="w-full table-auto table-striped">
                                                                                     <tbody>
                                                                                         <tr>
-                                                                                            <td className="mb-5 mr-5 table-cell">Package Name</td>
+                                                                                            <td className="mb-5 mr-5 table-cell title">Package Name</td>
                                                                                             <td className="mb-5 mr-5 table-cell">{Data.rate_name}</td>
                                                                                         </tr>
                                                                                         <tr>
-                                                                                            <td className="mb-5 mr-5 table-cell">Kms Included</td>
+                                                                                            <td className="mb-5 mr-5 table-cell title">Kms Included</td>
                                                                                             <td className="mb-5 mr-5 table-cell">{Data.kms}</td>
                                                                                         </tr>
                                                                                         <tr>
-                                                                                            <td className="mb-5 mr-5 table-cell">Hours Included</td>
+                                                                                            <td className="mb-5 mr-5 table-cell title">Hours Included</td>
                                                                                             <td className="mb-5 mr-5 table-cell">{Data.hours}</td>
                                                                                         </tr>
                                                                                         <tr>
-                                                                                            <td className="mb-5 mr-5 table-cell">Extra Km Rate(Rs)</td>
+                                                                                            <td className="mb-5 mr-5 table-cell title">Extra Km Rate(Rs)</td>
                                                                                             <td className="mb-5 mr-5 table-cell">{Data.km_rate}</td>
                                                                                         </tr>
                                                                                         <tr>
-                                                                                            <td className="mb-5 mr-5 table-cell">Extra Hour Rate(Rs)</td>
+                                                                                            <td className="mb-5 mr-5 table-cell title">Extra Hour Rate(Rs)</td>
                                                                                             <td className="mb-5 mr-5 table-cell">{Data.hour_rate}</td>
                                                                                         </tr>
                                                                                         <tr>
-                                                                                            <td className="mb-5 mr-5 table-cell">Base Rate(Rs)</td>
+                                                                                            <td className="mb-5 mr-5 table-cell title">Base Rate(Rs)</td>
                                                                                             <td className="mb-5 mr-5 table-cell">{Data.base_rate}</td>
                                                                                         </tr>
                                                                                     </tbody>
@@ -2676,42 +2677,42 @@ const Detail: React.FC = () => {
                                                         </>
                                                     )}
                                                     {Data.invoice_status_str == 'Corection Needed' && (
-                                                        <div className="py-4 px-6  md:py-6 md:px-8 lg:py-8 lg:px-10 ">
-                                                            <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
+                                                        <div className="py-4 px-6  md:py-6 md:px-5 lg:py-4 lg:px-5 ">
+                                                            <div className="w-full bg-white card_shadow  rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none">
                                                                 <div className="py-7 px-6 cards-top-border">
-                                                                    <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">COMPANY BILLING DETAILS</h5>
+                                                                    <h5 className="theme text-[#3b3f5c] text-sm  mb-4 dark:text-white-light">COMPANY BILLING DETAILS</h5>
                                                                     <div className="overflow-x-auto whitespace-nowrap table-bordered table-striped">
                                                                         <table className="w-full table-auto table-striped">
                                                                             <tbody>
                                                                                 <tr>
-                                                                                    <td className="mb-5 mr-5 table-cell">Invoice Date</td>
+                                                                                    <td className="mb-5 mr-5 table-cell title">Invoice Date</td>
                                                                                     <td className="mb-5 mr-5 table-cell">{formatDate(rowData.invoice_created)}</td>
                                                                                 </tr>
                                                                                 <tr>
-                                                                                    <td className="mb-5 mr-5 table-cell">Reimbursement Of Expense</td>
+                                                                                    <td className="mb-5 mr-5 table-cell title">Reimbursement Of Expense</td>
                                                                                     <td className="mb-5 mr-5 table-cell">{Data.total}</td>
                                                                                 </tr>
                                                                                 <tr>
-                                                                                    <td className="mb-5 mr-5 table-cell">Management Fee</td>
+                                                                                    <td className="mb-5 mr-5 table-cell title">Management Fee</td>
                                                                                     <td className="mb-5 mr-5 table-cell">{Data.taxi_mgmt_fee}</td>
                                                                                 </tr>
                                                                                 <tr>
-                                                                                    <td className="mb-5 mr-5 table-cell">GST</td>
+                                                                                    <td className="mb-5 mr-5 table-cell title">GST</td>
                                                                                     <td className="mb-5 mr-5 table-cell">{Data.taxivaxi_tax_charge}</td>
                                                                                 </tr>
                                                                                 <tr>
-                                                                                    <td className="mb-5 mr-5 table-cell">Invoice Amount</td>
+                                                                                    <td className="mb-5 mr-5 table-cell title">Invoice Amount</td>
                                                                                     <td className="mb-5 mr-5 table-cell">{Data.sub_total}</td>
                                                                                 </tr>
                                                                                 <tr>
-                                                                                    <td className="mb-5 mr-5 table-cell">Approval / Booking Email</td>
-                                                                                    <td className="mb-5 mr-5 table-cell">
+                                                                                    <td className="mb-5 mr-5 table-cell title">Approval / Booking Email</td>
+                                                                                    <td className="mb-5 mr-5 table-cell title">
                                                                                         {rowData.booking_email ? rowData.booking_email : <span style={{ color: 'red' }}>No Email attached</span>}
                                                                                     </td>
                                                                                 </tr>
                                                                                 <tr>
-                                                                                    <td className="mb-5 mr-5 table-cell">Duty Slip</td>
-                                                                                    <td className="mb-5 mr-5 table-cell">
+                                                                                    <td className="mb-5 mr-5 table-cell title">Duty Slip</td>
+                                                                                    <td className="mb-5 mr-5 table-cell title">
                                                                                         {isFileAvailable ? (
                                                                                             <a href={rowData.duty_slip} target="blank" style={{ color: 'blue' }}>
                                                                                                 {' '}
@@ -2723,7 +2724,7 @@ const Detail: React.FC = () => {
                                                                                     </td>
                                                                                 </tr>
                                                                                 <tr>
-                                                                                    <td className="mb-5 mr-5 table-cell">Invoice Status</td>
+                                                                                    <td className="mb-5 mr-5 table-cell title">Invoice Status</td>
                                                                                     <td className="mb-5 mr-5 table-cell">{Data.invoice_status_str}</td>
                                                                                 </tr>
                                                                             </tbody>
@@ -2734,42 +2735,42 @@ const Detail: React.FC = () => {
                                                         </div>
                                                     )}
                                                     {Data.invoice_status_str == 'Billed' && (
-                                                        <div className="py-4 px-6  md:py-6 md:px-8 lg:py-8 lg:px-10 ">
-                                                            <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
+                                                        <div className="py-4 px-6  md:py-6 md:px-5 lg:py-4 lg:px-5 ">
+                                                            <div className="w-full bg-white card_shadow  rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none">
                                                                 <div className="py-7 px-6 cards-top-border">
-                                                                    <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">COMPANY BILLING DETAILS</h5>
+                                                                    <h5 className="theme text-[#3b3f5c] text-sm  mb-4 dark:text-white-light">COMPANY BILLING DETAILS</h5>
                                                                     <div className="overflow-x-auto whitespace-nowrap table-bordered table-striped">
                                                                         <table className="w-full table-auto table-striped">
                                                                             <tbody>
                                                                                 <tr>
-                                                                                    <td className="mb-5 mr-5 table-cell">Invoice Date</td>
+                                                                                    <td className="mb-5 mr-5 table-cell title">Invoice Date</td>
                                                                                     <td className="mb-5 mr-5 table-cell">{formatDate(rowData.invoice_created)}</td>
                                                                                 </tr>
                                                                                 <tr>
-                                                                                    <td className="mb-5 mr-5 table-cell">Reimbursement Of Expense</td>
+                                                                                    <td className="mb-5 mr-5 table-cell title">Reimbursement Of Expense</td>
                                                                                     <td className="mb-5 mr-5 table-cell">{Data.total}</td>
                                                                                 </tr>
                                                                                 <tr>
-                                                                                    <td className="mb-5 mr-5 table-cell">Management Fee</td>
+                                                                                    <td className="mb-5 mr-5 table-cell title">Management Fee</td>
                                                                                     <td className="mb-5 mr-5 table-cell">{Data.taxi_mgmt_fee}</td>
                                                                                 </tr>
                                                                                 <tr>
-                                                                                    <td className="mb-5 mr-5 table-cell">GST</td>
+                                                                                    <td className="mb-5 mr-5 table-cell title">GST</td>
                                                                                     <td className="mb-5 mr-5 table-cell">{Data.taxivaxi_tax_charge}</td>
                                                                                 </tr>
                                                                                 <tr>
-                                                                                    <td className="mb-5 mr-5 table-cell">Invoice Amount</td>
+                                                                                    <td className="mb-5 mr-5 table-cell title">Invoice Amount</td>
                                                                                     <td className="mb-5 mr-5 table-cell">{Data.sub_total}</td>
                                                                                 </tr>
                                                                                 <tr>
-                                                                                    <td className="mb-5 mr-5 table-cell">Approval / Booking Email</td>
-                                                                                    <td className="mb-5 mr-5 table-cell">
+                                                                                    <td className="mb-5 mr-5 table-cell title">Approval / Booking Email</td>
+                                                                                    <td className="mb-5 mr-5 table-cell title">
                                                                                         {rowData.booking_email ? rowData.booking_email : <span style={{ color: 'red' }}>no Email attached</span>}
                                                                                     </td>
                                                                                 </tr>
                                                                                 <tr>
-                                                                                    <td className="mb-5 mr-5 table-cell">Duty Slip</td>
-                                                                                    <td className="mb-5 mr-5 table-cell">
+                                                                                    <td className="mb-5 mr-5 table-cell title">Duty Slip</td>
+                                                                                    <td className="mb-5 mr-5 table-cell title">
                                                                                         {rowData.duty_slip ? (
                                                                                             <a href={rowData.duty_slip} target="blank" style={{ color: 'blue' }}>
                                                                                                 {' '}
@@ -2781,15 +2782,15 @@ const Detail: React.FC = () => {
                                                                                     </td>
                                                                                 </tr>
                                                                                 <tr>
-                                                                                    <td className="mb-5 mr-5 table-cell">Invoice Status</td>
+                                                                                    <td className="mb-5 mr-5 table-cell title">Invoice Status</td>
                                                                                     <td className="mb-5 mr-5 table-cell">{Data.invoice_status_str}</td>
                                                                                 </tr>
                                                                                 <tr>
-                                                                                    <td className="mb-5 mr-5 table-cell">Bill Number</td>
+                                                                                    <td className="mb-5 mr-5 table-cell title">Bill Number</td>
                                                                                     <td className="mb-5 mr-5 table-cell">{rowData.bill_reference_no}</td>
                                                                                 </tr>
                                                                                 <tr>
-                                                                                    <td className="mb-5 mr-5 table-cell">Bill Date</td>
+                                                                                    <td className="mb-5 mr-5 table-cell title">Bill Date</td>
                                                                                     <td className="mb-5 mr-5 table-cell">{formatDate(Data.bill_created)}</td>
                                                                                 </tr>
                                                                             </tbody>
@@ -2800,42 +2801,42 @@ const Detail: React.FC = () => {
                                                         </div>
                                                     )}
                                                     {Data.invoice_status_str == 'Paid' && (
-                                                        <div className="py-4 px-6  md:py-6 md:px-8 lg:py-8 lg:px-10 ">
-                                                            <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
+                                                        <div className="py-4 px-6  md:py-6 md:px-5 lg:py-4 lg:px-5 ">
+                                                            <div className="w-full bg-white card_shadow  rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none">
                                                                 <div className="py-7 px-6 cards-top-border">
-                                                                    <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">COMPANY BILLING DETAILS</h5>
+                                                                    <h5 className="theme text-[#3b3f5c] text-sm  mb-4 dark:text-white-light">COMPANY BILLING DETAILS</h5>
                                                                     <div className="overflow-x-auto whitespace-nowrap table-bordered table-striped">
                                                                         <table className="w-full table-auto table-striped">
                                                                             <tbody>
                                                                                 <tr>
-                                                                                    <td className="mb-5 mr-5 table-cell">Invoice Date</td>
+                                                                                    <td className="mb-5 mr-5 table-cell title">Invoice Date</td>
                                                                                     <td className="mb-5 mr-5 table-cell">{formatDate(rowData.invoice_created)}</td>
                                                                                 </tr>
                                                                                 <tr>
-                                                                                    <td className="mb-5 mr-5 table-cell">Reimbursement Of Expense</td>
+                                                                                    <td className="mb-5 mr-5 table-cell title">Reimbursement Of Expense</td>
                                                                                     <td className="mb-5 mr-5 table-cell">{Data.total}</td>
                                                                                 </tr>
                                                                                 <tr>
-                                                                                    <td className="mb-5 mr-5 table-cell">Management Fee</td>
+                                                                                    <td className="mb-5 mr-5 table-cell title">Management Fee</td>
                                                                                     <td className="mb-5 mr-5 table-cell">{Data.taxi_mgmt_fee}</td>
                                                                                 </tr>
                                                                                 <tr>
-                                                                                    <td className="mb-5 mr-5 table-cell">GST</td>
+                                                                                    <td className="mb-5 mr-5 table-cell title">GST</td>
                                                                                     <td className="mb-5 mr-5 table-cell">{Data.taxivaxi_tax_charge}</td>
                                                                                 </tr>
                                                                                 <tr>
-                                                                                    <td className="mb-5 mr-5 table-cell">Invoice Amount</td>
+                                                                                    <td className="mb-5 mr-5 table-cell title">Invoice Amount</td>
                                                                                     <td className="mb-5 mr-5 table-cell">{Data.sub_total}</td>
                                                                                 </tr>
                                                                                 <tr>
-                                                                                    <td className="mb-5 mr-5 table-cell">Approval / Booking Email</td>
-                                                                                    <td className="mb-5 mr-5 table-cell">
+                                                                                    <td className="mb-5 mr-5 table-cell title">Approval / Booking Email</td>
+                                                                                    <td className="mb-5 mr-5 table-cell title">
                                                                                         {rowData.booking_email ? rowData.booking_email : <span style={{ color: 'red' }}>no Email attached</span>}
                                                                                     </td>
                                                                                 </tr>
                                                                                 <tr>
-                                                                                    <td className="mb-5 mr-5 table-cell">Duty Slip</td>
-                                                                                    <td className="mb-5 mr-5 table-cell">
+                                                                                    <td className="mb-5 mr-5 table-cell title">Duty Slip</td>
+                                                                                    <td className="mb-5 mr-5 table-cell title">
                                                                                         {isFileAvailable ? (
                                                                                             <a href={rowData.duty_slip} target="blank" style={{ color: 'blue' }}>
                                                                                                 {' '}
@@ -2847,15 +2848,15 @@ const Detail: React.FC = () => {
                                                                                     </td>
                                                                                 </tr>
                                                                                 <tr>
-                                                                                    <td className="mb-5 mr-5 table-cell">Invoice Status</td>
+                                                                                    <td className="mb-5 mr-5 table-cell title">Invoice Status</td>
                                                                                     <td className="mb-5 mr-5 table-cell">{Data.invoice_status_str}</td>
                                                                                 </tr>
                                                                                 <tr>
-                                                                                    <td className="mb-5 mr-5 table-cell">Bill Number</td>
+                                                                                    <td className="mb-5 mr-5 table-cell title">Bill Number</td>
                                                                                     <td className="mb-5 mr-5 table-cell">{rowData.bill_reference_no}</td>
                                                                                 </tr>
                                                                                 <tr>
-                                                                                    <td className="mb-5 mr-5 table-cell">Bill Date</td>
+                                                                                    <td className="mb-5 mr-5 table-cell title">Bill Date</td>
                                                                                     <td className="mb-5 mr-5 table-cell">{formatDate(Data.bill_created)}</td>
                                                                                 </tr>
                                                                             </tbody>
@@ -2866,24 +2867,24 @@ const Detail: React.FC = () => {
                                                         </div>
                                                     )}
 
-                                                    <div className="py-4 px-6  md:py-6 md:px-8 lg:py-8 lg:px-10 ">
-                                                        <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
+                                                    <div className="py-4 px-6  md:py-6 md:px-5 lg:py-4 lg:px-5 ">
+                                                        <div className="w-full bg-white card_shadow  rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none">
                                                             <div className="py-7 px-6 cards-top-border">
-                                                                <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">SPOC DETAILS</h5>
+                                                                <h5 className="theme text-[#3b3f5c] text-sm  mb-4 dark:text-white-light">SPOC DETAILS</h5>
                                                                 <div className="overflow-x-auto whitespace-nowrap table-bordered table-striped">
                                                                     <table className="w-full table-auto table-striped">
                                                                         <tbody>
                                                                             <tr>
-                                                                                <td className="mb-5 mr-5 table-cell">Name</td>
+                                                                                <td className="mb-5 mr-5 table-cell title">Name</td>
                                                                                 <td className="mb-5 mr-5 table-cell">{rowData.user_name}</td>
                                                                             </tr>
                                                                             <tr>
-                                                                                <td className="mb-5 mr-5 table-cell">Contact</td>
+                                                                                <td className="mb-5 mr-5 table-cell title">Contact</td>
                                                                                 <td className="mb-5 mr-5 table-cell">{rowData.user_contact}</td>
                                                                             </tr>
                                                                             {Data && (
                                                                                 <tr>
-                                                                                    <td className="mb-5 mr-5 table-cell">Email</td>
+                                                                                    <td className="mb-5 mr-5 table-cell title">Email</td>
                                                                                     <td className="mb-5 mr-5 table-cell">{Data.user_email}</td>
                                                                                 </tr>
                                                                             )}
@@ -2893,10 +2894,10 @@ const Detail: React.FC = () => {
                                                             </div>
                                                         </div>
                                                     </div>
-                                                    <div className="py-4 px-6  md:py-6 md:px-8 lg:py-8 lg:px-10 ">
-                                                        <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
+                                                    <div className="py-4 px-6  md:py-6 md:px-5 lg:py-4 lg:px-5 ">
+                                                        <div className="w-full bg-white card_shadow  rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none">
                                                             <div className="py-7 px-6 cards-top-border">
-                                                                <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">PASSENGER DETALS</h5>
+                                                                <h5 className="theme text-[#3b3f5c] text-sm  mb-4 dark:text-white-light">PASSENGER DETALS</h5>
                                                                 <div className="overflow-x-auto whitespace-nowrap table-bordered table-striped">
                                                                     <table className="w-full table-auto table-striped">
                                                                         <tbody>
@@ -2908,23 +2909,23 @@ const Detail: React.FC = () => {
                                                                                         </td>
                                                                                     </tr>
                                                                                     <tr>
-                                                                                        <td className="mb-5 mr-5 table-cell">Employee Id</td>
+                                                                                        <td className="mb-5 mr-5 table-cell title">Employee Id</td>
                                                                                         <td className="mb-5 mr-5 table-cell">{passenger.people_cid}</td>
                                                                                     </tr>
                                                                                     <tr>
-                                                                                        <td className="mb-5 mr-5 table-cell">Name</td>
+                                                                                        <td className="mb-5 mr-5 table-cell title">Name</td>
                                                                                         <td className="mb-5 mr-5 table-cell">{passenger.people_name}</td>
                                                                                     </tr>
                                                                                     <tr>
-                                                                                        <td className="mb-5 mr-5 table-cell">Email</td>
+                                                                                        <td className="mb-5 mr-5 table-cell title">Email</td>
                                                                                         <td className="mb-5 mr-5 table-cell">{passenger.people_email}</td>
                                                                                     </tr>
                                                                                     <tr>
-                                                                                        <td className="mb-5 mr-5 table-cell">Contact Number</td>
+                                                                                        <td className="mb-5 mr-5 table-cell title">Contact Number</td>
                                                                                         <td className="mb-5 mr-5 table-cell">{passenger.people_contact}</td>
                                                                                     </tr>
                                                                                     <tr>
-                                                                                        <td className="mb-5 mr-5 table-cell">Govt. ID Type | Number</td>
+                                                                                        <td className="mb-5 mr-5 table-cell title">Govt. ID Type | Number</td>
                                                                                         <td className="mb-5 mr-5 table-cell">
                                                                                             {passenger.id_proof_type || 'NA'} | {passenger.id_proof_no || 'NA'}
                                                                                         </td>
@@ -2938,19 +2939,19 @@ const Detail: React.FC = () => {
                                                         </div>
                                                     </div>
 
-                                                    <div className="py-4 px-6  md:py-6 md:px-8 lg:py-8 lg:px-10 ">
-                                                        <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
+                                                    <div className="py-4 px-6  md:py-6 md:px-5 lg:py-4 lg:px-5 ">
+                                                        <div className="w-full bg-white card_shadow  rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none">
                                                             <div className="py-7 px-6 cards-top-border">
-                                                                <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">COMMENTS</h5>
+                                                                <h5 className="theme text-[#3b3f5c] text-sm  mb-4 dark:text-white-light">COMMENTS</h5>
                                                                 <div className="overflow-x-auto whitespace-nowrap table-bordered table-striped">
                                                                     <table className="w-full table-auto table-striped">
                                                                         <tbody>
                                                                             <tr>
-                                                                                <td className="mb-5 mr-5 table-cell">Client Comment</td>
+                                                                                <td className="mb-5 mr-5 table-cell title">Client Comment</td>
                                                                                 <td className="mb-5 mr-5 table-cell">{rowData.comment_client || 'NA'}</td>
                                                                             </tr>
                                                                             <tr>
-                                                                                <td className="mb-5 mr-5 table-cell">Cotrav Reply</td>
+                                                                                <td className="mb-5 mr-5 table-cell title">Cotrav Reply</td>
                                                                                 <td className="mb-5 mr-5 table-cell">{rowData.taxivaxi_comment || 'NA'}</td>
                                                                             </tr>
                                                                         </tbody>
@@ -2962,7 +2963,7 @@ const Detail: React.FC = () => {
                                                 </div>
 
                                                 {/* <div className="grid grid-rows-1"> */}
-                                                <div className=" md:col-span-8 py-4 px-6  md:py-6 md:px-8 lg:py-8 lg:px-10 ">
+                                                <div className=" md:col-span-8 py-4 px-6  md:py-6 md:px-5 lg:py-4 lg:px-5 ">
                                                     <div className="Height-adjustments w-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none">
                                                         {rowData.duty_slip ? (
                                                             <>
