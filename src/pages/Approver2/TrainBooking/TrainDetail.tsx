@@ -361,7 +361,7 @@ const ActiveUnassignedTrainDetail: React.FC = () => {
             <div className='flex justify-center gap-2'>
                 {Data && (
                     <>
-                    {Data.booking_status == 'Pending Approval' &&(
+                    {Data.booking_status == 'Pending for Approval' &&(
                     <>
                        <button type='submit' className='btn btn-outline-success' onClick={Approve}>
                              Approve
@@ -414,7 +414,7 @@ const ActiveUnassignedTrainDetail: React.FC = () => {
             case 'Active':
             case 'Accepted By Cotrav':
                 return 'text-blue-500'; // blue color class
-            case 'Pending Approval':
+            case 'Pending for Approval':
             case 'Approved':
             case 'Pending for Approval':
                 return 'text-orange-500'; // orange color class
@@ -525,7 +525,7 @@ const ActiveUnassignedTrainDetail: React.FC = () => {
                         </div>
                     ) : (
                         <div className="flex flex-wrap justify-center ">
-                            {Data.booking_status == 'Pending Approval' && (
+                            {Data.booking_status == 'Pending for Approval' && (
                                 <div className="grid lg:grid-cols-3">
                                     <div className="py-4 px-6 ">
                                         <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">

@@ -435,7 +435,7 @@ useEffect(() => {
             case 'Active':
             case 'Accepted By Cotrav':
                 return 'text-blue-500'; // blue color class
-            case 'Pending Approval':
+            case 'Pending for Approval':
             case 'Approved':
             case 'Pending for Approval':
                 return 'text-orange-500'; // orange color class
@@ -649,7 +649,7 @@ useEffect(() => {
                                                                 </div>
                                                             )}
                             <div className="flex flex-wrap justify-center ">
-                                {Data.booking_status == 'Pending Approval' && (
+                                {Data.booking_status == 'Pending for Approval' && (
                                     <div className="grid md:grid-cols-3 lg:grid-cols-3">
                                         <div className=" py-4 px-6  md:py-6 md:px-5 lg:py-8 lg:px-5  ">
                                             <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
