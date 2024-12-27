@@ -475,6 +475,15 @@ const ActiveUnassignBusDetail: React.FC = () => {
 
         checkFile();
     }, [Ticket]);
+    const handleNoFeedback = () => {
+        Swal.fire({
+            // icon: 'info',
+            title: 'No Feedback Available',
+            text: 'There is no feedback available for this user at the moment.',
+            confirmButtonText: 'OK',
+            customClass: 'sweet-alerts',
+        });
+    };
     //   console.log(Company.length);
     return (
         <div className="panel">
@@ -653,10 +662,23 @@ const ActiveUnassignBusDetail: React.FC = () => {
                                                                 <div className="flex md:items-center md:flex-row flex-col">
                                                                     <div className="ltr:ml-auto rtl:mr-auto flex gap-2">
                             
-                                                                        {userFeedback.length === 0 ? (
-                                                                            <button className="btn button_color btn-success test2" onClick={() => setModal2(false)}>
-                                                                                No Feedback Available
-                                                                            </button>
+                                                                       {userFeedback.length === 0 ? ( 
+                                                                                                                      <div className="flex" onClick={handleNoFeedback}>
+                                                                                                                    <label htmlFor="horizontalPassword" className="mb-0 sm:w-1/2 sm:ltr:mr-2 rtl:ml-2 text-xs">
+                                                                                                                        User Rating
+                                                                                                                    </label>
+                                                                                                                    {[1, 2, 3, 4, 5].map((starValue) => (
+                                                                                                                        <FaStar
+                                                                                                                            key={starValue}
+                                                                                                                            size={20}
+                                                                                                                            color={
+                                                                                                                                starValue <= Number(userFeedback.filter((feedback: any) => feedback.user_id[0]).map((feedback: any) => feedback.average_rating)[0]) // Convert Data.rating to number
+                                                                                                                                    ? '#FFD700'
+                                                                                                                                    : '#C0C0C0'
+                                                                                                                            }
+                                                                                                                        />
+                                                                                                                    ))}
+                                                                                                                </div>
                             
                             
                                                                         ) : (

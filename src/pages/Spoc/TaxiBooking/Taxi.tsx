@@ -311,40 +311,7 @@ const OrderSorting: React.FC = () => {
 
    navigate('/Spoc/Taxi/Search', { state: { InputValues } });
 };
-    // useEffect(() => {
-    //     EmployeeData();
-    // }, []);
-    // const EmployeeData = async () => {
-    //     try {
-    //         if (access_token) {
-    //             const user = 'cadmin';
-    //             const formData = new URLSearchParams();
-    //             formData.append('access_token', access_token);
-    //             formData.append('user', user);
-    //             // Fetch data from API
-
-    //             const response = await fetch(`${API_BASE_URL}/getAllPeople`, {
-    //                 method: 'POST',
-    //                 headers: {
-    //                     'Content-Type': 'application/x-www-form-urlencoded',
-    //                 },
-    //                 body: formData.toString(),
-    //             });
-
-    //             if (!response.ok) {
-    //                 throw new Error('Network response was not ok');
-    //             }
-
-    //             const responseData = await response.json();
-    //             const data = responseData.response.People;
-    //             // console.log(data);
-    //             setEmployee(data);
-    //             // console.log(data);
-    //         }
-    //     } catch (error) {
-    //         console.error('Error fetching data');
-    //     }
-    // };
+   
 
     useEffect(() => {
         if (location.state && location.state.message) {
