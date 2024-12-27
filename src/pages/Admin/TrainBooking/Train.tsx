@@ -2315,7 +2315,7 @@ const formatDate = (dateString: string) => {
                                                         className="btn btn-success button_color test2 ltr:ml-4 rtl:mr-4 "
                                                         disabled={buttonDisabled} // Disable button based on state
                                                     >
-                                                         Download&nbsp;Booking&nbsp;Report
+                                                         Download&nbsp;Invoice&nbsp;Report
                                                     </button>
                                                 </form>
 
@@ -2497,7 +2497,7 @@ const formatDate = (dateString: string) => {
                                                         className="btn btn-success button_color test2 ltr:ml-4 rtl:mr-4 "
                                                         disabled={buttonDisabled} // Disable button based on state
                                                     >
-                                                           Download&nbsp;Booking&nbsp;Report
+                                                           Download&nbsp;Invoice&nbsp;Report
                                                     </button>
                                                 </form>
 
@@ -2824,7 +2824,7 @@ const formatDate = (dateString: string) => {
                                                         className="btn btn-success button_color test2 ltr:ml-4 rtl:mr-4 "
                                                         disabled={buttonDisabled} // Disable button based on state
                                                     >
-                                                         Download&nbsp;Booking&nbsp;Report
+                                                         Download&nbsp;Invoice&nbsp;Report
                                                     </button>
                                                 </form>
 
@@ -3020,7 +3020,7 @@ const formatDate = (dateString: string) => {
                                                         className="btn btn-success button_color test2 ltr:ml-4 rtl:mr-4 "
                                                         disabled={buttonDisabled} // Disable button based on state
                                                     >
-                                                           Download&nbsp;Booking&nbsp;Report
+                                                           Download&nbsp;Invoice&nbsp;Report
                                                     </button>
                                                 </form>
 
@@ -3205,7 +3205,7 @@ const formatDate = (dateString: string) => {
                                                         className="btn btn-success button_color test2 ltr:ml-4 rtl:mr-4 "
                                                         disabled={buttonDisabled} // Disable button based on state
                                                     >
-                                                          Download&nbsp;Booking&nbsp;Report
+                                                          Download&nbsp;Invoice&nbsp;Report
                                                     </button>
                                                 </form>
 
@@ -3375,7 +3375,7 @@ const formatDate = (dateString: string) => {
                                                         className="btn btn-success button_color test2 ltr:ml-4 rtl:mr-4 "
                                                         disabled={buttonDisabled} // Disable button based on state
                                                     >
-                                                          Download&nbsp;Booking&nbsp;Report
+                                                          Download&nbsp;Invoice&nbsp;Report
                                                     </button>
                                                 </form>
 
