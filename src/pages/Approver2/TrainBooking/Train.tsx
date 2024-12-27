@@ -411,7 +411,7 @@ useEffect(() => {
     
 
     const filteredData = assignedRecords.filter((item) =>{
-        return Object.values(item).some((value) => value?.toString().toLowerCase().includes(search.toLowerCase()));
+      return Object.values(item).some((value) => value?.toString().toLowerCase().includes(search.toLowerCase()));
       });
     setAssignedRecordsData(filteredData.slice(0, pageSize));
     setPage(1);
