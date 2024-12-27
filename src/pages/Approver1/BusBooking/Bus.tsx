@@ -1188,9 +1188,20 @@ const [selectedRowData, setSelectedRowData] = useState<RowData | null>(null);
                  Swal.fire({
                   title: 'Booking Rejected',
                   html: `<span style="color: red;">The booking has been successfully rejected</span><br/><strong>Booking ID: ${reference_no}</strong>`,
-                 
-                  icon: 'error',
-                  customClass: 'sweet-alerts',
+                  iconHtml: '<i class="fa fa-check" style="font-size: 2rem; color: red;"></i>', // Custom check icon in red
+                  customClass: {
+                      popup: 'sweet-alerts',
+                      icon: 'no-circle', // Custom class for further styling
+                  },
+                  didOpen: () => {
+                      // This will target the icon container (not the icon itself) if necessary
+                      const iconElement = document.querySelector('.swal2-icon.no-circle') as HTMLElement;
+                      if (iconElement) {
+                          iconElement.style.borderColor = 'red'; // Set the border color of the icon
+                         
+                      }
+                  },
+              
               });
 
                    // Update UI to reflect cancellation

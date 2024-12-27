@@ -993,8 +993,24 @@ const handleCancel = async (rowData: RowData) => {
                         html: `<span style="color: red;">The booking has been successfully cancelled</span><br/><strong>Booking ID: ${reference_no}</strong>`,
                         // text: 'The booking has been successfully cancelled.',
                         color: "#716add",
-                        icon: 'success',
-                        customClass:'sweet-alerts',
+                        iconHtml: '<i class="fa fa-check" style="font-size: 2rem; color: red;"></i>', // Custom check icon in red
+                        customClass: {
+                            popup: 'sweet-alerts',
+                            icon: 'no-circle', // Custom class for further styling
+                        },
+                        didOpen: () => {
+                            // This will target the icon container (not the icon itself) if necessary
+                            const iconElement = document.querySelector('.swal2-icon.no-circle') as HTMLElement;
+                            if (iconElement) {
+                                iconElement.style.borderColor = 'red'; // Set the border color of the icon
+                               
+                            }
+                        },
+                  
+                    }).then((result) => {
+                        if (result.isConfirmed) {
+                            window.location.reload(); // Reload the page after the user clicks "OK"
+                        }
                     });
 
                     // Update UI to reflect cancellation
@@ -1166,9 +1182,24 @@ const Reject = async (rowData:any) => {
                 Swal.fire({
                   title: 'Booking Rejected',
                   html: `<span style="color: red;">The booking has been successfully rejected</span><br/><strong>Booking ID: ${referenceNo}</strong>`,
-                 
-                  icon: 'error',
-                  customClass: 'sweet-alerts',
+                  iconHtml: '<i class="fa fa-check" style="font-size: 2rem; color: red;"></i>', // Custom check icon in red
+                  customClass: {
+                      popup: 'sweet-alerts',
+                      icon: 'no-circle', // Custom class for further styling
+                  },
+                  didOpen: () => {
+                      // This will target the icon container (not the icon itself) if necessary
+                      const iconElement = document.querySelector('.swal2-icon.no-circle') as HTMLElement;
+                      if (iconElement) {
+                          iconElement.style.borderColor = 'red'; // Set the border color of the icon
+                         
+                      }
+                  },
+            
+              }).then((result) => {
+                  if (result.isConfirmed) {
+                      window.location.reload(); // Reload the page after the user clicks "OK"
+                  }
               });
               setModal5(false); // Open the modal
                   const message = data.response.Message;

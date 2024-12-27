@@ -281,17 +281,28 @@ const ActiveUnassignedHotelDetail: React.FC = () => {
 
                     const data = await response.json();
                     if (response.ok && data.success === '1') {
-                        Swal.fire({
-                            title: 'Booking Rejected',
-                            html: `<span style="color: red;">The booking has been successfully rejected</span><br/><strong>Booking ID: ${reference_no}</strong>`,
-                           
-                            icon: 'success',
-                            customClass: 'sweet-alerts',
-                        }).then((result) => {
-                            if (result.isConfirmed) {
-                                window.location.reload(); // Reload the page after the user clicks "OK"
-                            }
-                        });
+                      Swal.fire({
+                                                 title: 'Booking Rejected',
+                                                 html: `<span style="color: red;">The booking has been successfully rejected</span><br/><strong>Booking ID: ${reference_no}</strong>`,
+                                                 iconHtml: '<i class="fa fa-check" style="font-size: 2rem; color: red;"></i>', // Custom check icon in red
+                                                 customClass: {
+                                                     popup: 'sweet-alerts',
+                                                     icon: 'no-circle', // Custom class for further styling
+                                                 },
+                                                 didOpen: () => {
+                                                     // This will target the icon container (not the icon itself) if necessary
+                                                     const iconElement = document.querySelector('.swal2-icon.no-circle') as HTMLElement;
+                                                     if (iconElement) {
+                                                         iconElement.style.borderColor = 'red'; // Set the border color of the icon
+                                                        
+                                                     }
+                                                 },
+                                           
+                                             }).then((result) => {
+                                                 if (result.isConfirmed) {
+                                                     window.location.reload(); // Reload the page after the user clicks "OK"
+                                                 }
+                                             });
                     } else {
                         // Handle error or display error message
                         Swal.fire({

@@ -1042,27 +1042,6 @@ const Taxi: React.FC = () => {
         }
     };
 
-    // // Function to render accept button with proper status
-    // const renderAcceptButton = (rowData: RowData) => {
-    //   const id = rowData.id;
-    //   const isAccepted = acceptIds.includes(id);
-    //   const isHidden = hiddenIds.includes(id);
-    //   const isApproved = rowData.status_company === 'Approved';
-
-    //   if (isHidden || isApproved) {
-    //       return null; // Render nothing if ID is in hiddenIds or status_company is 'approved'
-    //   }
-
-    //   return (
-    //     isAccepted ? (
-    //       <p style={{ color: 'green' }}>Accepted</p>
-    //     ) : (
-    //       <button className="btn btn-success" onClick={() => handleAccept(rowData)}>
-    //         Accept
-    //       </button>
-    //     )
-    //   );
-    // };
 
     useEffect(() => {
         // Retrieve hidden IDs from local storage on initial load
@@ -1162,9 +1141,24 @@ const Taxi: React.FC = () => {
                         Swal.fire({
                             title: 'Booking Rejected',
                             html: `<span style="color: red;">The booking has been successfully rejected</span><br/><strong>Booking ID: ${referenceNo}</strong>`,
-                           
-                            icon: 'error',
-                            customClass: 'sweet-alerts',
+                            iconHtml: '<i class="fa fa-check" style="font-size: 2rem; color: red;"></i>', // Custom check icon in red
+                            customClass: {
+                                popup: 'sweet-alerts',
+                                icon: 'no-circle', // Custom class for further styling
+                            },
+                            didOpen: () => {
+                                // This will target the icon container (not the icon itself) if necessary
+                                const iconElement = document.querySelector('.swal2-icon.no-circle') as HTMLElement;
+                                if (iconElement) {
+                                    iconElement.style.borderColor = 'red'; // Set the border color of the icon
+                                   
+                                }
+                            },
+                      
+                        }).then((result) => {
+                            if (result.isConfirmed) {
+                                window.location.reload(); // Reload the page after the user clicks "OK"
+                            }
                         });
                         setModal5(false);
                         const message = data.response.Message;

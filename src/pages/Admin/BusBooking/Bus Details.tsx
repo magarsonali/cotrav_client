@@ -385,11 +385,11 @@ const ActiveUnassignBusDetail: React.FC = () => {
 
                 // console.log('Form Data:', formData.toString());
                 const confirmation = await Swal.fire({
-                    title: 'Approve Booking',
+                    title: 'Reject Booking',
                     // text: 'Are you sure you want to approve this taxi booking?',
                     html: `<span style="color: red;">Are you sure you want to reject this bus booking?</span><br/><strong>Booking ID: ${reference_no}</strong>`,
                     showCancelButton: true,
-                    confirmButtonColor: '#008000',
+                    confirmButtonColor: '#d33',
                     cancelButtonColor: '#3085d6',
                     confirmButtonText: 'Yes!',
                     customClass: 'sweet-alerts',
@@ -414,7 +414,29 @@ const ActiveUnassignBusDetail: React.FC = () => {
 
                     const data = await response.json();
                     if (response.ok && data.success === '1') {
-                        navigate('/Admin/Bus');
+                        Swal.fire({
+                            title: 'Booking Rejected',
+                            html: `<span style="color: red;">The booking has been successfully rejected</span><br/><strong>Booking ID: ${reference_no}</strong>`,
+                            iconHtml: '<i class="fa fa-check" style="font-size: 2rem; color: red;"></i>', // Custom check icon in red
+                            customClass: {
+                                popup: 'sweet-alerts',
+                                icon: 'no-circle', // Custom class for further styling
+                            },
+                            didOpen: () => {
+                                // This will target the icon container (not the icon itself) if necessary
+                                const iconElement = document.querySelector('.swal2-icon.no-circle') as HTMLElement;
+                                if (iconElement) {
+                                    iconElement.style.borderColor = 'red'; // Set the border color of the icon
+                                   
+                                }
+                            },
+                      
+                        }).then((result) => {
+                            if (result.isConfirmed) {
+                                window.location.reload(); // Reload the page after the user clicks "OK"
+                            }
+                        });
+                        
                     } else {
                         const message2 = data.error;
                         alert(message2);

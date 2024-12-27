@@ -503,9 +503,24 @@ const ActiveUnassignTrainDetail: React.FC = () => {
                         Swal.fire({
                             title: 'Booking Rejected',
                             html: `<span style="color: red;">The booking has been successfully rejected</span><br/><strong>Booking ID: ${reference_no}</strong>`,
-                           
-                            icon: 'error',
-                            customClass: 'sweet-alerts',
+                            iconHtml: '<i class="fa fa-check" style="font-size: 2rem; color: red;"></i>', // Custom check icon in red
+                            customClass: {
+                                popup: 'sweet-alerts',
+                                icon: 'no-circle', // Custom class for further styling
+                            },
+                            didOpen: () => {
+                                // This will target the icon container (not the icon itself) if necessary
+                                const iconElement = document.querySelector('.swal2-icon.no-circle') as HTMLElement;
+                                if (iconElement) {
+                                    iconElement.style.borderColor = 'red'; // Set the border color of the icon
+                                   
+                                }
+                            },
+                      
+                        }).then((result) => {
+                            if (result.isConfirmed) {
+                                window.location.reload(); // Reload the page after the user clicks "OK"
+                            }
                         });
                         const message = data.response.Message;
                         // window.location.reload();
@@ -620,7 +635,7 @@ const ActiveUnassignTrainDetail: React.FC = () => {
                                 >
                                     <Dialog.Panel as="div" className="panel my-8 w-full max-w-lg overflow-hidden rounded-lg border-0 p-0 text-black dark:text-white-dark">
                                         <div className="flex items-center justify-between bg-[#fbfbfb] px-5 py-3 dark:bg-[#121c2c]">
-                                            <div className="text-lg font-bold">Reason</div>
+                                        <div className="text-sm font-bold">Reason</div>
                                             <button type="button" className="text-white-dark hover:text-dark" style={{color:'red'}}onClick={() => handleClear()}>
                                                 <IconX />
                                             </button>

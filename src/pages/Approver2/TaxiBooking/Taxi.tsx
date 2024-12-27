@@ -1304,11 +1304,22 @@ const [selectedBookingType, setSelectedBookingType] = useState([]);
                 } else {
                     // Handle error or display error message
                     Swal.fire({
-                      title: 'Time Limit Exceeded',
-
-                      text: 'You can no longer reject the booking as the time limit has passed..',
-                      icon: 'error',
-                      customClass: 'sweet-alerts',
+                      title: 'Booking Rejected',
+                      html: `<span style="color: red;">The booking has been successfully rejected</span><br/><strong>Booking ID: ${reference_no}</strong>`,
+                      iconHtml: '<i class="fa fa-check" style="font-size: 2rem; color: red;"></i>', // Custom check icon in red
+                      customClass: {
+                          popup: 'sweet-alerts',
+                          icon: 'no-circle', // Custom class for further styling
+                      },
+                      didOpen: () => {
+                          // This will target the icon container (not the icon itself) if necessary
+                          const iconElement = document.querySelector('.swal2-icon.no-circle') as HTMLElement;
+                          if (iconElement) {
+                              iconElement.style.borderColor = 'red'; // Set the border color of the icon
+                             
+                          }
+                      },
+                  
                   });
                 }
             }

@@ -120,6 +120,10 @@
     padding-right: 0px !important;
     margin-left: 10px !important;
 }
+.swal2-icon.swal2-success svg {
+    fill: red !important;
+    stroke: red !important;
+}
 
 
 
@@ -681,6 +685,14 @@ margin-left: auto;
 
     
 }
+.swal2-icon.no-circle {
+    width: 80px !important;
+    height: 80px !important;
+    border-color: red !important;
+    margin: 0.25em auto 0.875em !important;
+    box-shadow: none !important;
+}
+
 .autocomplete-items {
     /* border: 1px solid #d4d4d400; */
     max-height: 200px;
