@@ -2561,7 +2561,7 @@ const handleClear= ()=>{
                                                         className="btn btn-success test2 button_color ltr:ml-4 rtl:mr-4 "
                                                         disabled={buttonDisabled} // Disable button based on state
                                                     >
-                                                         Download&nbsp;Booking&nbsp;Report
+                                                         Download&nbsp;Invoice&nbsp;Report
                                                     </button>
                                                 </form>
 
@@ -2871,7 +2871,7 @@ const handleClear= ()=>{
                                                         className="btn btn-success button_color  test2 ltr:ml-4 rtl:mr-4 "
                                                         disabled={buttonDisabled} // Disable button based on state
                                                     >
-                                                         Download&nbsp;Booking&nbsp;Report
+                                                         Download&nbsp;Invoice&nbsp;Report
                                                     </button>
                                                 </form>
 
@@ -3044,7 +3044,7 @@ const handleClear= ()=>{
                                                         className="btn btn-success button_color test2 ltr:ml-4 rtl:mr-4 "
                                                         disabled={buttonDisabled} // Disable button based on state
                                                     >
-                                                         Download&nbsp;Booking&nbsp;Report
+                                                         Download&nbsp;Invoice&nbsp;Report
                                                     </button>
                                                 </form>
 
@@ -3228,7 +3228,7 @@ const handleClear= ()=>{
                                                         className="btn btn-success button_color test2 ltr:ml-4 rtl:mr-4 "
                                                         disabled={buttonDisabled} // Disable button based on state
                                                     >
-                                                         Download&nbsp;Booking&nbsp;Report
+                                                         Download&nbsp;Invoice&nbsp;Report
                                                     </button>
                                                 </form>
 
@@ -3414,7 +3414,7 @@ const handleClear= ()=>{
                                                         className="btn btn-success button_color test2 ltr:ml-4 rtl:mr-4 "
                                                         disabled={buttonDisabled} // Disable button based on state
                                                     >
-                                                         Download&nbsp;Booking&nbsp;Report
+                                                         Download&nbsp;Invoice&nbsp;Report
                                                     </button>
                                                 </form>
 
@@ -3573,7 +3573,7 @@ const handleClear= ()=>{
                                                         className="btn btn-success button_color test2 ltr:ml-4 rtl:mr-4 "
                                                         disabled={buttonDisabled} // Disable button based on state
                                                     >
-                                                         Download&nbsp;Booking&nbsp;Report
+                                                         Download&nbsp;Invoice&nbsp;Report
                                                     </button>
                                                 </form>
 

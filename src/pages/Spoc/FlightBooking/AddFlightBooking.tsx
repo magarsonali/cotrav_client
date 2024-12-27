@@ -493,16 +493,61 @@ const AddTaxiBookings: React.FC = () => {
 
     const [buttonDisabled, setButtonDisabled] = useState(false); // State to manage button disabled state
 
+// Function to check booking availability
+async function checkBookingAvailability(departureDate: string, employeeIds: string[]): Promise<boolean> {
+    try {
+        const response = await fetch(`${API_BASE_URL}/flights/isBookingAvailableCotrav`, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/x-www-form-urlencoded',
+            },
+            body: JSON.stringify({}),
+        });
+
+        const data = await response.json();
+
+        if (data.success === 0) {
+            // Show error message in a popup
+            const confirmation = await Swal.fire({
+                title: 'Booking Error',
+                text: data.error || 'An error occurred during booking.',
+                icon: 'error',
+                showCancelButton: true,
+                confirmButtonColor: '#3085d6',
+                cancelButtonColor: '#d33',
+                confirmButtonText: 'Proceed Anyway',
+                cancelButtonText: 'Cancel Booking',
+            });
+
+            if (confirmation.isConfirmed) {
+                return true; // Proceed despite the error
+            } else {
+                return false; // Cancel the booking
+            }
+        } else if (data.success === 1) {
+            return true; // Booking is available
+        } else {
+            throw new Error('Unexpected response from the server.');
+        }
+    } catch (error) {
+        console.error('Error checking booking availability:', error);
+        Swal.fire({
+            title: 'Error',
+            text: 'Unable to check booking availability. Please try again later.',
+            icon: 'error',
+        });
+        return false;
+    }
+}
+
     const OnSubmit = async () => {
         if (!validateForm(employeeDetails)) return false;
         try {
             setButtonDisabled(true); // Disable the button
-            if (hasSingleEmployee === 0) {
+            
+            if (hasSingleEmployee === 0) { 
                 if (access_token && admin_id && subgroup_id && group_id && user_type) {
-                    // console.log(access_token);
-                    // const token ='f1f3402b6adbcf051f458ade9733abbd';
-
-                    // const user_type  ='userRole';
+                 
                     const send_sms = '1';
                     const send_email = '1';
                     const formData = new URLSearchParams();
@@ -540,44 +585,113 @@ const AddTaxiBookings: React.FC = () => {
                     });
                     // console.log('Form Data:', formData.toString());
                     // console.log(inputValues.pickupDateTime);
-
-                    const confirmation = await Swal.fire({
-                        title: 'Confirm Booking',
-                        html: '<span style="color: green;">Are you sure you want to add the flight booking?</span>',
-                        // text: 'Are you sure you want to add the flight booking?',
-                        // icon: 'warning',
+                    
+                  
+                   
+                    const selectedEmployeeIds = employeeDetails
+                    .filter(emp => emp) // Filter out null/undefined employee objects
+                    .map(emp => (emp as Employee).id); // Extract employee IDs as array
+                    const departureDate = inputValues.departure_date.split(' ')[0]; 
+                const formDataForCheck = new URLSearchParams();
+                formDataForCheck.append('departure_date', departureDate);
+                formDataForCheck.append('employees', JSON.stringify(selectedEmployeeIds)); // Convert array to JSON format
+            
+                // Call the /flights/isBookingAvailableCotrav API
+                const responseCheck = await fetch(`${API_BASE_URL}/flights/isBookingAvailableCotrav`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/x-www-form-urlencoded',
+                    },
+                    body: formDataForCheck.toString(),
+                });
+            
+                const checkData = await responseCheck.json();
+                console.log(checkData)
+                if (checkData.success === '0') {
+                    Swal.fire({
+                        title: 'Booking Already Exists',
+                        text: checkData.error,
+                        icon: 'warning',
                         showCancelButton: true,
                         confirmButtonColor: '#008000',
                         cancelButtonColor: '#d33',
-                        cancelButtonText: 'No, cancel!',
-                        confirmButtonText: 'Yes, confirm!',
+                        confirmButtonText: 'Yes, proceed',
+                        cancelButtonText: 'No, cancel',
                         customClass: 'sweet-alerts',
-                    });
-
-                    if (confirmation.isConfirmed) {
-                        // console.log(inputValues.pickupDateTime);
-                        const response = await fetch(`${API_BASE_URL}/flights/addFlightBooking`, {
-                            method: 'POST',
-                            headers: {
-                                'Content-Type': 'application/x-www-form-urlencoded',
-                            },
-                            body: formData.toString(),
-                        });
-
-                        const data = await response.json();
-                        // console.log(data);
-                        if (response.ok && data.success === '1') {
-                            const message = data.response.Message;
-
-                            navigate('/Spoc/Flight', { state: { message } });
-                        } else {
-                            const message2 = data.error;
-                            navigate('/Spoc/Flight', { state: { message2 } });
+                    }).then(async (confirmation) => {
+                        if (confirmation.isConfirmed) {
+                            // Proceed with booking
+                            const confirmationBooking = await Swal.fire({
+                                title: 'Confirm Booking',
+                                html: '<span style="color: green;">Are you sure you want to add the flight booking?</span>',
+                                showCancelButton: true,
+                                confirmButtonColor: '#008000',
+                                cancelButtonColor: '#d33',
+                                cancelButtonText: 'No, cancel!',
+                                confirmButtonText: 'Yes, confirm!',
+                                customClass: 'sweet-alerts',
+                            });
+            
+                            if (confirmationBooking.isConfirmed) {
+                                const response = await fetch(`${API_BASE_URL}/flights/addFlightBooking`, {
+                                    method: 'POST',
+                                    headers: {
+                                        'Content-Type': 'application/x-www-form-urlencoded',
+                                    },
+                                    body: formData.toString(),
+                                });
+            
+                                const data = await response.json();
+            
+                                if (response.ok && data.success === '0') {
+                                    alert(data.error);
+                                } else if (response.ok && data.success === '1') {
+                                    const message = data.response.Message;
+                                    navigate('/Spoc/Flight', { state: { message } });
+                                } else {
+                                    const message2 = data.error;
+                                    navigate('/Spoc/Flight', { state: { message2 } });
+                                }
+                            }
                         }
-                        //   console.log(data);
-                    }
-                }
+                    });
+                } else {
+                           // If no existing booking, proceed with the regular booking flow
+        const confirmation = await Swal.fire({
+            title: 'Confirm Booking',
+            html: '<span style="color: green;">Are you sure you want to add the flight booking?</span>',
+            showCancelButton: true,
+            confirmButtonColor: '#008000',
+            cancelButtonColor: '#d33',
+            cancelButtonText: 'No, cancel!',
+            confirmButtonText: 'Yes, confirm!',
+            customClass: 'sweet-alerts',
+        });
+
+        if (confirmation.isConfirmed) {
+            const response = await fetch(`${API_BASE_URL}/flights/addFlightBooking`, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/x-www-form-urlencoded',
+                },
+                body: formData.toString(),
+            });
+
+            const data = await response.json();
+
+            if (response.ok && data.success === '0') {
+                alert(data.error);
+            } else if (response.ok && data.success === '1') {
+                const message = data.response.Message;
+                navigate('/Spoc/Flight', { state: { message } });
+            } else {
+                const message2 = data.error;
+                navigate('/Spoc/Flight', { state: { message2 } });
             }
+        }
+    }
+}
+}
             if (hasSingleEmployee === 1) {
                 if (access_token && admin_id && subgroup_id && group_id && user_type) {
                     // console.log(access_token);
@@ -645,11 +759,13 @@ const AddTaxiBookings: React.FC = () => {
                     } //   console.log(data);
                 }
             }
+            
         } catch (error) {
             // console.error('Error adding booking:', error);
         } finally {
             setButtonDisabled(false); // Re-enable the button once the action is complete
         }
+    
     };
 
     useEffect(() => {
