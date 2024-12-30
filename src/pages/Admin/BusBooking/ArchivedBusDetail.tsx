@@ -85,7 +85,7 @@ const ArchivedBusDetail = () => {
         <div className="panel">
             <div className="flex flex-wrap justify-center ">
             <div className='grid grid-cols-3'>
-            <div className="py-4 px-6  md:py-6 md:px-8 lg:py-8 lg:px-10 ">
+            <div className="py-4 px-6  md:py-6 md:px-5 lg:py-4 lg:px-5 ">
                     <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
                         <div className="py-7 px-6 cards-top-border">
                             <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">BOOKING DETAILS</h5>
@@ -145,7 +145,7 @@ const ArchivedBusDetail = () => {
                         </div>
                     </div>
                 </div>
-                <div className="py-4 px-6  md:py-6 md:px-8 lg:py-8 lg:px-10 ">
+                <div className="py-4 px-6  md:py-6 md:px-5 lg:py-4 lg:px-5 ">
                     <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
                         <div className="py-7 px-6 cards-top-border">
                             <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">PASSENGER DETAILS</h5>
@@ -186,7 +186,7 @@ const ArchivedBusDetail = () => {
                     </div>
                 </div>
                 <div>
-                <div className="py-4 px-6  md:py-6 md:px-8 lg:py-8 lg:px-10 ">
+                <div className="py-4 px-6  md:py-6 md:px-5 lg:py-4 lg:px-5 ">
                     <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
                         <div className="py-7 px-6 cards-top-border">
                             <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">SPOC DETAILS</h5>
@@ -215,7 +215,7 @@ const ArchivedBusDetail = () => {
                     </div>
                 </div>
                 
-                <div className="py-4 px-6  md:py-6 md:px-8 lg:py-8 lg:px-10 ">
+                <div className="py-4 px-6  md:py-6 md:px-5 lg:py-4 lg:px-5 ">
                     <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
                         <div className="py-7 px-6 cards-top-border">
                             <h5 className="text-[#3b3f5c] text-sm font-semibold mb-4 dark:text-white-light">COMMENTS</h5>
