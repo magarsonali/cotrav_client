@@ -205,8 +205,8 @@ const Approver1_AssignedFlight = lazy(() => import('../pages/Approver1/FlightBoo
 const Approver1_FlightDetail = lazy(() => import('../pages/Approver1/FlightBooking/FlightDetail'));
 // const Approver1_ArchivedFlight = lazy(() => import('../pages/Approver1/FlightBooking/ArchivedFlightDetails'));
 // const Approver1_CancelFlight = lazy(() => import('../pages/Approver1/FlightBooking/CancelFlightDetails'));
-const Approver1_adminApproverFlight = lazy(() => import('../pages/Approver1/FlightBooking/AdminApprovedFlightDetails'));
-const Approver1_FlightInvoiceDetail = lazy(() => import('../pages/Approver1/FlightBooking/FlightInvoiceDetail'));
+
+
 const Approver1_UndercorrelationFlight = lazy(() => import('../pages/Approver1/FlightBooking/UndercorreationFlightDetails'));
 const Approver1_ClearedForBillingFlight = lazy(() => import('../pages/Approver1/FlightBooking/ClearedForBillingFlightDetails'));
 const Approver1_UnpaidFlight = lazy(() => import('../pages/Approver1/FlightBooking/UnpaidFlightDetails'));
@@ -1211,14 +1211,7 @@ const routes = [
     //     path: '/Approver_1/Flight/Cancelled/view/:id',
     //     element: <Approver1_CancelFlight />,
     // },
-    {
-        path: '/Approver_1/Flight/Pending_Admin/view/:id',
-        element: <Approver1_adminApproverFlight />,
-    },
-    {
-        path: '/Approver_1/Flight/Invoice/view/:id',
-        element: <Approver1_FlightInvoiceDetail />,
-    },
+   
     {
         path: '/Approver_1/Flight/Undercorrelation/view/:id',
         element: <Approver1_UndercorrelationFlight />,

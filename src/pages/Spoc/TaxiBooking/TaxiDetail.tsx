@@ -1725,7 +1725,7 @@ const Detail: React.FC = () => {
                                                                     </div>
                                                                 </div>
                                                             </div>
-                                                            {Data.invoice_status_str == 'Unbilled' && (
+                                                            {Data.invoice_status_str == 'Pending SPOC Approval' && (
                                                                 <div>
                                                                     <div className="py-4 px-6  md:py-6 md:px-5 lg:py-4 lg:px-5 ">
                                                                         <div className="w-full bg-white card_shadow  rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none">
@@ -1785,7 +1785,7 @@ const Detail: React.FC = () => {
                                                                     </div>
                                                                 </div>
                                                             )}
-                                                            {Data.invoice_status_str == 'Cleared by SPOC' && (
+                                                            {Data.invoice_status_str == 'Pending Admin Approval' && (
                                                                 <>
                                                                     <div className="py-4 px-6  md:py-6 md:px-5 lg:py-4 lg:px-5 ">
                                                                         <div className=" w-full bg-white card_shadow  rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none">
@@ -1993,7 +1993,7 @@ const Detail: React.FC = () => {
                                                                     </div>
                                                                 </>
                                                             )}
-                                                            {Data.invoice_status_str == 'Corection Needed' && (
+                                                            {Data.invoice_status_str == 'Comment By Client' && (
                                                                 <div className="py-4 px-6  md:py-6 md:px-5 lg:py-4 lg:px-5 ">
                                                                     <div className="  w-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
                                                                         <div className="py-5 px-6 cards-top-border">
