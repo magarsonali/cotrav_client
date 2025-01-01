@@ -646,7 +646,7 @@ const ActiveUnassignHotelDetail: React.FC = () => {
                                                                     <th className="border border-gray-300 text-xs px-4 py-2">User ID</th>
                                                                     <th className="border border-gray-300 text-xs px-4 py-2">Rating</th>
                                                                     <th className="border border-gray-300 text-xs px-4 py-2">Issue Type</th>
-                                                                    <th className="border border-gray-300 text-xs px-4 py-2">Selected Reason</th>
+                                                                    <th className="border border-gray-300 text-xs px-4 py-2">Reason</th>
                                                                     <th className="border border-gray-300 text-xs px-4 py-2">Remark</th>
                                                                 </tr>
                                                             </thead>
@@ -714,7 +714,7 @@ const ActiveUnassignHotelDetail: React.FC = () => {
 
                                         {userFeedback.length === 0 ? ( 
                                                 <div className="flex buttonmargin" onClick={handleNoFeedback}>
-                                              <label htmlFor="horizontalPassword" className="mb-0 sm:w-1/2 sm:ltr:mr-2 rtl:ml-2 text-xs">
+                                              <label htmlFor="horizontalPassword" className="mb-0 sm:w-1/2 sm:ltr:mr-2 rtl:ml-2 mt-1 text-xs">
                                                   User Rating
                                               </label>
                                               {[1, 2, 3, 4, 5].map((starValue) => (
@@ -732,7 +732,7 @@ const ActiveUnassignHotelDetail: React.FC = () => {
 
                                             ) : (
                                                 <div className="flex buttonmargin" onClick={() => setModal2(true)}>
-                                                    <label htmlFor="horizontalPassword" className="mb-0 sm:w-1/2 sm:ltr:mr-2 rtl:ml-2 text-xs">
+                                                    <label htmlFor="horizontalPassword" className="mb-0 sm:w-1/2 sm:ltr:mr-2 rtl:ml-2 mt-1  text-xs">
                                                         User Rating
                                                     </label>
                                                     {[1, 2, 3, 4, 5].map((starValue) => (
@@ -856,7 +856,7 @@ const ActiveUnassignHotelDetail: React.FC = () => {
                                                             </tr>
                                                         )}
                                                         <tr>
-                                                            <td className="mb-5 mr-5 table-cell">Booking Reason</td>
+                                                            <td className="mb-5 mr-5 table-cell title">Booking Reason</td>
                                                             <td className="mb-5 mr-5 table-cell">{rowData.reason_booking}</td>
                                                         </tr>
                                                         <tr>
@@ -2018,12 +2018,12 @@ const ActiveUnassignHotelDetail: React.FC = () => {
                                                             <td className="mb-5 mr-5 table-cell title">Booking Date | Time</td>
                                                             <td className="mb-5 mr-5 table-cell">{formatDate(rowData.booking_date)}</td>
                                                         </tr>
-                                                        <tr>
+                                                        {/* <tr>
                                                             <td className="mb-5 mr-5 table-cell title">Approval Date | Time</td>
                                                             <td className="mb-5 mr-5 table-cell">
                                                                 {rowData.auth_accept_time === '0000-00-00 00:00:00' || rowData.auth_accept_time === null ? 'NA' : formatDate(rowData.auth_accept_time)}
                                                             </td>
-                                                        </tr>
+                                                        </tr> */}
                                                         <tr>
                                                             <td className="mb-5 mr-5 table-cell title">Booking Status</td>
                                                             <td className={`mb-5 mr-5 table-cell title ${getStatusClass(Data.status)}`}>{rowData.status}</td>
@@ -2177,7 +2177,7 @@ const ActiveUnassignHotelDetail: React.FC = () => {
                     )}
                     {rowData.status == 'Assigned' && (
                         <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-3">
-                            <p>hI</p>
+                           
                             <div className="py-4 px-6  md:py-6 md:px-5 lg:py-4 lg:px-5 ">
                                 <div className=" w-full bg-white card_shadow  rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none">
                                     <div className="py-7 px-6 cards-top-border">
@@ -2530,6 +2530,33 @@ const ActiveUnassignHotelDetail: React.FC = () => {
                                 <div className="py-4 px-6  md:py-6 md:px-5 lg:py-4 lg:px-5 ">
                                     <div className=" w-full bg-white card_shadow  rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none">
                                         <div className="py-7 px-6 cards-top-border">
+                                            <h5 className="theme text-[#3b3f5c] text-sm  mb-4 dark:text-white-light">SPOC DETAILS</h5>
+                                            <div className=" overflow-x-auto whitespace-nowrap table-bordered table-striped">
+                                                <table className="w-full table-auto table-striped">
+                                                    {Data && (
+                                                        <tbody>
+                                                            <tr>
+                                                                <td className="mb-5 mr-5 table-cell title">Spoc Name </td>
+                                                                <td className="mb-5 mr-5 table-cell">{Data.user_name}</td>
+                                                            </tr>
+                                                            <tr>
+                                                                <td className="mb-5 mr-5 table-cell title">Contact Number</td>
+                                                                <td className="mb-5 mr-5 table-cell">{Data.user_contact}</td>
+                                                            </tr>
+                                                            <tr>
+                                                                <td className="mb-5 mr-5 table-cell title">Spoc Email</td>
+                                                                <td className="mb-5 mr-5 table-cell">{Data.user_email}</td>
+                                                            </tr>
+                                                        </tbody>
+                                                    )}
+                                                </table>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div className="py-4 px-6  md:py-6 md:px-5 lg:py-4 lg:px-5 ">
+                                    <div className=" w-full bg-white card_shadow  rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none">
+                                        <div className="py-7 px-6 cards-top-border">
                                             <h5 className="theme text-[#3b3f5c] text-sm  mb-4 dark:text-white-light">COMMENTS</h5>
                                             <div className="overflow-x-auto whitespace-nowrap table-bordered table-striped">
                                                 <table className="w-full table-auto table-striped">
@@ -2667,33 +2694,7 @@ const ActiveUnassignHotelDetail: React.FC = () => {
                                 </div>
                             </div>
                             <div>
-                                <div className="py-4 px-6  md:py-6 md:px-5 lg:py-4 lg:px-5 ">
-                                    <div className=" w-full bg-white card_shadow  rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none">
-                                        <div className="py-7 px-6 cards-top-border">
-                                            <h5 className="theme text-[#3b3f5c] text-sm  mb-4 dark:text-white-light">SPOC DETAILS</h5>
-                                            <div className=" overflow-x-auto whitespace-nowrap table-bordered table-striped">
-                                                <table className="w-full table-auto table-striped">
-                                                    {Data && (
-                                                        <tbody>
-                                                            <tr>
-                                                                <td className="mb-5 mr-5 table-cell title">Spoc Name </td>
-                                                                <td className="mb-5 mr-5 table-cell">{Data.user_name}</td>
-                                                            </tr>
-                                                            <tr>
-                                                                <td className="mb-5 mr-5 table-cell title">Spoc Mobile Number:</td>
-                                                                <td className="mb-5 mr-5 table-cell">{Data.user_contact}</td>
-                                                            </tr>
-                                                            <tr>
-                                                                <td className="mb-5 mr-5 table-cell title">Spoc Email:</td>
-                                                                <td className="mb-5 mr-5 table-cell">{Data.user_email}</td>
-                                                            </tr>
-                                                        </tbody>
-                                                    )}
-                                                </table>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
+                                
                                 <div className="py-4 px-6  md:py-6 md:px-5 lg:py-4 lg:px-5 ">
                                     <div className=" w-full bg-white card_shadow  rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none">
                                         <div className="py-7 px-6 cards-top-border">

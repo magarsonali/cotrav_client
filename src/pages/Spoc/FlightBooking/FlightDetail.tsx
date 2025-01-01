@@ -8,7 +8,7 @@ import { faArrowLeft, faArrowRight } from '@fortawesome/free-solid-svg-icons';
 import Swal from 'sweetalert2';
 import { Dialog, Transition } from '@headlessui/react';
 import IconX from '../../../components/Icon/IconX';
-import { FaStar } from 'react-icons/fa';
+import { FaCheck, FaPlane, FaStar } from 'react-icons/fa';
 interface Passenger {
     people_cid: string;
     people_name: string;
@@ -102,6 +102,12 @@ type FeedbackDetails = {
     user_name: string;
     average_rating: string;
 }
+interface TimelineStepProps {
+    label: string;
+    datetime?: string;
+    icon?: JSX.Element;
+    active: boolean;
+  }
 
 const ActiveUnassignedFlightDetail: React.FC = () => {
     useAuth();
@@ -743,35 +749,38 @@ const ActiveUnassignedFlightDetail: React.FC = () => {
                 return 'text-black'; // default color
         }
     };
-    const renderTrackingInfo = (status : any, data :PackageData) => {
-        switch (status) {
-          case 'Invoice Created':
-            return (
-              <div>
-                <p>Booking Date: {data.booking_datetime}</p>
-                <p>Auth Accept Time: {data.auth_accept_time}</p>
-                <p>Taxivaxi Accept Time: {data.taxivaxi_accept_time}</p>
-                <p>Taxivaxi Assign Time: {data.taxivaxi_assign_time}</p>
-              </div>
-            );
-          case 'Rejected by Approver':
-            return (
-              <div>
-                <p>Booking Date: {data.booking_datetime}</p>
-                <p>Auth Accept Time: {data.auth_accept_time}</p>
-              </div>
-            );
-          case 'rejected':
-            return (
-              <div>
-                <p>Booking Date: {data.booking_datetime}</p>
-                <p>Auth Rejected Time: {data.auth_rejected_time}</p>
-              </div>
-            );
-          default:
-            return null;
-        }
-      };
+    // const steps = [
+    //     { label: "Booking Date", date: rowData.booking_datetime },
+    //     { label: "Approved by Approver", date: rowData.auth_accept_time === "0000-00-00 00:00:00" ||
+    //         !rowData.auth_accept_time? "Pending" : rowData.auth_accept_time, hidden: rowData.status == "Rejected By Approver",icon: rowData.status === "Approved" ? <FaPlane /> : <FaCheck />},
+    //     {label :"Rejected By Approver" , date : rowData.auth_reject_time || "Pending",hidden: rowData.status !== "Rejected By Approver",icon: rowData.status === "Rejected By Approver" ? <FaPlane /> : <FaCheck />},
+    //     { label: "Accepted By Cotrav", date: rowData.taxivaxi_accept_time || "Pending" , hidden: rowData.status == "Rejected By Cotrav",icon: rowData.status === "Accpeted By Cotrav" ? <FaPlane /> : <FaCheck />},
+    //     { label: "Rejected By Cotrav", date: rowData.taxivaxi_reject_time || "Pending" , hidden: rowData.status !== "Rejected By Cotrav"},
+    //     {label:"Assigned" , date:rowData.taxivaxi_assign_time || "Pending", hidden: rowData.status == "Rejected By Cotrav" || rowData.status == "Rejected By Approver"},
+    //     {label:"Invoice Created" , date:rowData.invoice_created || "Pending", hidden: rowData.status !== "Invoice Created" }
+    //   ];    
+    
+    //   const currentStep = (() => {
+    //     switch (rowData.status) {
+    //         case "Pending for Approval":
+    //             return 1;
+    //         case "Approved":
+    //             return 2;
+    //         case "Rejected By Approver":
+    //             return 3;
+    //         case "Accepted by Cotrav":
+    //             return 4;
+    //         case "Rejected By Cotrav":
+    //             return 5;
+    //         case "Assigned":
+    //             return 6;
+    //         case "Invoice Created":
+    //             return 7;
+    //         default:
+    //         return 0;
+    //     }
+    //   })();
+    
     return (
         <div className="panel">
             {status2 === '1' && renderNavigationButtons()}
@@ -805,7 +814,7 @@ const ActiveUnassignedFlightDetail: React.FC = () => {
                                     >
                                         <Dialog.Panel as="div" className="panel my-8 w-full max-w-lg overflow-hidden rounded-lg border-0 p-0 text-black dark:text-white-dark">
                                             <div className="flex items-center justify-between bg-[#fbfbfb] px-5 py-3 dark:bg-[#121c2c]">
-                                                <div className="text-sm font-bold">Feedback Form</div>
+                                                <div className="text-sm font-bold">Feedback</div>
                                                 <button type="button" className="text-white-dark hover:text-dark" style={{ color: 'red' }} onClick={() => handleClear()}>
                                                     <IconX />
                                                 </button>
@@ -818,7 +827,7 @@ const ActiveUnassignedFlightDetail: React.FC = () => {
                                                     <tbody className="table_border">
                                                         {/* Rating */}
                                                         <tr>
-                                                            <td className="text-sm">Rating</td>
+                                                            <td className="text-sm title">Rating</td>
                                                             <td className="text-xs">
                                                                 {userFeedback.some((feedback) => feedback.user_id !== spoc_id) || userFeedback.length === 0 ? (
                                                                     <div className="flex gap-4">
@@ -850,7 +859,7 @@ const ActiveUnassignedFlightDetail: React.FC = () => {
                                                         {/* Issue Type */}
                                                         {rating < 5 && Data.rating !== '5' && (
                                                             <tr>
-                                                                <td className="text-sm">Issue Type</td>
+                                                                <td className="text-sm title">Issue Type</td>
                                                                 <td className="text-xs">
                                                                     {userFeedback.some((feedback) => feedback.user_id !== spoc_id) || userFeedback.length === 0 ? (
                                                                         <select id="ctnSelect1" className="form-select text-white-dark" onChange={(e) => setSelectedFeedback(e.target.value)}>
@@ -864,7 +873,7 @@ const ActiveUnassignedFlightDetail: React.FC = () => {
                                                                     ) : (
                                                                         userFeedback.filter((feedback: any) => feedback.user_id === spoc_id)
                                                                             .map((feedback: any) => (
-                                                                                <div key={feedback.user_id} className="text-xs">{feedback.issue_types}</div>
+                                                                                <div key={feedback.user_id} className="text-xs">{feedback.issue_types || 'NA'}</div>
                                                                             ))
                                                                     )}
                                                                 </td>
@@ -874,7 +883,7 @@ const ActiveUnassignedFlightDetail: React.FC = () => {
                                                         {/* Feedback Reason */}
                                                         {rating < 5 && Data.rating !== '5' && (
                                                             <tr>
-                                                                <td className="text-sm">selected Reason</td>
+                                                                <td className="text-sm title">Reason</td>
                                                                 <td className="text-xs">
                                                                     {userFeedback.some((feedback) => feedback.user_id !== spoc_id) || userFeedback.length === 0 ? (
                                                                         <select id="ctnSelect2" className="form-select text-white-dark" onChange={(e) => setSelectedFeedbackDetails(e.target.value)}>
@@ -888,7 +897,7 @@ const ActiveUnassignedFlightDetail: React.FC = () => {
                                                                     ) : (
                                                                         userFeedback.filter((feedback: any) => feedback.user_id === spoc_id)
                                                                             .map((feedback: any) => (
-                                                                                <div key={feedback.user_id} className="text-xs">{feedback.feedback_detail}</div>
+                                                                                <div key={feedback.user_id} className="text-xs">{feedback.feedback_detail || 'NA'}</div>
                                                                             ))
                                                                     )}
                                                                 </td>
@@ -897,7 +906,7 @@ const ActiveUnassignedFlightDetail: React.FC = () => {
 
                                                         {/* Comments */}
                                                         <tr>
-                                                            <td className="text-sm">Remark</td>
+                                                            <td className="text-sm title">Remark</td>
                                                             <td className="text-xs">
                                                                 {userFeedback.every((feedback) => feedback.user_id !== spoc_id) || userFeedback.length === 0 ? (
                                                                     <textarea id="comment" placeholder="Enter your remark" className="textarea" onChange={(e) => handlecomment(e.target.value)} />
@@ -912,7 +921,7 @@ const ActiveUnassignedFlightDetail: React.FC = () => {
                                                     </tbody>
                                                 </table>
 
-                                                {userFeedback.some((feedback) => feedback.user_id !== spoc_id) || userFeedback.length === 0 && (
+                                                {userFeedback.every((feedback) => feedback.user_id !== spoc_id) && (
                                                     <div className="mt-8 flex items-center justify-end">
                                                         <button type="button" className="btn btn-danger" onClick={() => handleClear()}>
                                                             Close
@@ -933,8 +942,8 @@ const ActiveUnassignedFlightDetail: React.FC = () => {
                     </Transition>
                 </div><div>
                 <div>
-      {/* <h3>Booking Status: {Data?.status}</h3>
-      {renderTrackingInfo(Data?.status || '', Data || {})} */}
+        
+
     </div>
 
                     </div></>
@@ -1022,7 +1031,7 @@ const ActiveUnassignedFlightDetail: React.FC = () => {
                                                 </button>
                                             ) : (
                                                 <div className="flex buttonmargin" onClick={() => setModal3(true)}>
-                                                    <label htmlFor="horizontalPassword" className="mb-0 sm:w-1/2 sm:ltr:mr-2 rtl:ml-2 text-xs">
+                                                    <label htmlFor="horizontalPassword" className="mb-0 sm:w-1/2 sm:ltr:mr-2 rtl:ml-2 mt-1  text-xs">
                                                         User Rating
                                                     </label>
                                                     {[1, 2, 3, 4, 5].map((starValue) => (
@@ -1431,10 +1440,10 @@ const ActiveUnassignedFlightDetail: React.FC = () => {
                                                     <td className="mb-5 mr-5 table-cell title">Booking Date | Time</td>
                                                     <td className="mb-5 mr-5 table-cell">{formatDate(rowData.booking_datetime)}</td>
                                                 </tr>
-                                                <tr>
+                                                {/* <tr>
                                                     <td className="mb-5 mr-5 table-cell title">Approval Date | Time </td>
                                                     <td className="mb-5 mr-5 table-cell">{rowData.auth_accept_time === '0000-00-00 00:00:00' ? 'NA' : formatDate(rowData.auth_accept_time)}</td>
-                                                </tr>
+                                                </tr> */}
                                                 <tr>
                                                     <td className="mb-5 mr-5 table-cell title">Booking Status</td>
                                                     <td className={`mb-5 mr-5 table-cell title ${getStatusClass(rowData.status)}`}>{rowData.status}</td>
