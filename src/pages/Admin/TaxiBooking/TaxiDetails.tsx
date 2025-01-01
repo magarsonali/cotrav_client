@@ -501,10 +501,10 @@ const Detail: React.FC = () => {
                                 const iconElement = document.querySelector('.swal2-icon.no-circle') as HTMLElement;
                                 if (iconElement) {
                                     iconElement.style.borderColor = 'red'; // Set the border color of the icon
-                                   
+
                                 }
                             },
-                      
+
                         }).then((result) => {
                             if (result.isConfirmed) {
                                 window.location.reload(); // Reload the page after the user clicks "OK"
@@ -533,7 +533,7 @@ const Detail: React.FC = () => {
             case 'Active':
             case 'Accepted By Cotrav':
                 return 'text-blue-500'; // blue color class
-            case 'Pending Approval':
+            case 'Pending for Approval':
             case 'Approved':
                 return 'text-orange-500'; // orange color class
             case 'Rejected By Approver':
@@ -673,7 +673,7 @@ const Detail: React.FC = () => {
                                                                     <th className="border border-gray-300 text-xs px-4 py-2">User ID</th>
                                                                     <th className="border border-gray-300 text-xs px-4 py-2">Rating</th>
                                                                     <th className="border border-gray-300 text-xs px-4 py-2">Issue Type</th>
-                                                                    <th className="border border-gray-300 text-xs px-4 py-2">Selected Reason</th>
+                                                                    <th className="border border-gray-300 text-xs px-4 py-2">Reason</th>
                                                                     <th className="border border-gray-300 text-xs px-4 py-2">Remark</th>
                                                                 </tr>
                                                             </thead>
@@ -741,7 +741,7 @@ const Detail: React.FC = () => {
 
                                             {userFeedback.length === 0 ? (
                                                 <div className="flex buttonmargin" onClick={handleNoFeedback}>
-                                                    <label htmlFor="horizontalPassword" className="mb-0 sm:w-1/2 sm:ltr:mr-2 rtl:ml-2 text-xs">
+                                                    <label htmlFor="horizontalPassword" className="mb-0 sm:w-1/2 sm:ltr:mr-2 rtl:ml-2 mt-1 text-xs">
                                                         User Rating
                                                     </label>
                                                     {[1, 2, 3, 4, 5].map((starValue) => (
@@ -760,7 +760,7 @@ const Detail: React.FC = () => {
 
                                             ) : (
                                                 <div className="flex buttonmargin" onClick={() => setModal2(true)}>
-                                                    <label htmlFor="horizontalPassword" className="mb-0 sm:w-1/2 sm:ltr:mr-2 rtl:ml-2 text-xs">
+                                                    <label htmlFor="horizontalPassword" className="mb-0 sm:w-1/2 sm:ltr:mr-2 rtl:ml-2 mt-1 text-xs">
                                                         User Rating
                                                     </label>
                                                     {[1, 2, 3, 4, 5].map((starValue) => (
@@ -805,12 +805,14 @@ const Detail: React.FC = () => {
                                                                                 <td className="mb-5 mr-5 table-cell title">Booking Date | Time</td>
                                                                                 <td className="mb-5 mr-5 table-cell">{formatDate(rowData.booking_date)}</td>
                                                                             </tr>
+                                                                            {Data.booking_status == 'Rejected By Cotrav' || Data.booking_status == 'Approved' || Data.booking_status == 'Cancelled By SPOC' && (
                                                                             <tr>
                                                                                 <td className="mb-5 mr-5 table-cell title">Approval Date | Time</td>
                                                                                 <td className="mb-5 mr-5 table-cell">
                                                                                     {rowData.approved_date === '0000-00-00 00:00:00' || rowData.approved_date === null ? 'NA' : formatDate(rowData.approved_date)}
                                                                                 </td>
                                                                             </tr>
+                                                                            )}
                                                                             <tr>
                                                                                 <td className="mb-5 mr-5 table-cell title">Booking Status</td>
                                                                                 <td className={`mb-5 mr-5 table-cell title ${getStatusClass(Data.booking_status)}`}>{Data.booking_status}</td>
@@ -819,7 +821,8 @@ const Detail: React.FC = () => {
                                                                                 <><tr>
                                                                                     <td className="mb-5 mr-5 table-cell title">Rejection Reason</td>
                                                                                     <td className="mb-5 mr-5 table-cell">{Data.spoc_cancel_reason}</td>
-                                                                                </tr><tr>
+                                                                                </tr>
+                                                                                    <tr>
                                                                                         <td className="mb-5 mr-5 table-cell title">Rejection Date | Time</td>
                                                                                         <td className="mb-5 mr-5 table-cell">{formatDate(Data.user_cancel_date)}</td>
                                                                                     </tr></>
@@ -829,7 +832,7 @@ const Detail: React.FC = () => {
                                                                                     <td className="mb-5 mr-5 table-cell title">Rejection Reason</td>
                                                                                     <td className="mb-5 mr-5 table-cell">{Data.cancel_reason}</td>
                                                                                 </tr>
-                                                                                <tr>
+                                                                                    <tr>
                                                                                         <td className="mb-5 mr-5 table-cell title">Rejection Date | Time</td>
                                                                                         <td className="mb-5 mr-5 table-cell">{formatDate(Data.rejected_date)}</td>
                                                                                     </tr></>
@@ -1009,7 +1012,7 @@ const Detail: React.FC = () => {
                                                                                 {passengerData.map((passenger, index) => (
                                                                                     <React.Fragment key={index}>
                                                                                         <tr>
-                                                                                        <th  colSpan={2} className=" nav-color2 p-2 ">
+                                                                                            <th colSpan={2} className=" nav-color2 p-2 ">
                                                                                                 Passenger {index + 1}
                                                                                             </th>
                                                                                         </tr>
@@ -1098,21 +1101,24 @@ const Detail: React.FC = () => {
                                                                                 <td className="mb-5 mr-5 table-cell title">Booking Date | Time</td>
                                                                                 <td className="mb-5 mr-5 table-cell">{formatDate(rowData.booking_date)}</td>
                                                                             </tr>
-                                                                            <tr>
+                                                                            {/* <tr>
                                                                                 <td className="mb-5 mr-5 table-cell title">Approval Date | Time</td>
                                                                                 <td className="mb-5 mr-5 table-cell">
                                                                                     {rowData.approved_date === '0000-00-00 00:00:00' || rowData.approved_date === null ? 'NA' : formatDate(rowData.approved_date)}
                                                                                 </td>
-                                                                            </tr>
+                                                                            </tr> */}
                                                                             <tr>
                                                                                 <td className="mb-5 mr-5 table-cell title">Booking Status</td>
                                                                                 <td className={`mb-5 mr-5 table-cell title ${getStatusClass(Data.booking_status)}`}>{Data.booking_status}</td>
                                                                             </tr>
                                                                             {Data.booking_status == 'Rejected By Approver' && (
-                                                                                <tr>
-                                                                                    <td className="mb-5 mr-5 table-cell title">Rejection Reason</td>
-                                                                                    <td className="mb-5 mr-5 table-cell">{rowData.cancel_reason}</td>
-                                                                                </tr>
+                                                                                <><tr>
+                                                                                        <td className="mb-5 mr-5 table-cell title">Rejection Reason</td>
+                                                                                        <td className="mb-5 mr-5 table-cell">{rowData.cancel_reason}</td>
+                                                                                    </tr><tr>
+                                                                                            <td className="mb-5 mr-5 table-cell title">Rejection Date | Time</td>
+                                                                                            <td className="mb-5 mr-5 table-cell">{formatDate(Data.rejected_date)}</td>
+                                                                                        </tr></>
                                                                             )}
                                                                             <tr>
                                                                                 <td className="mb-5 mr-5 table-cell title">Booking Email</td>
@@ -1279,7 +1285,7 @@ const Detail: React.FC = () => {
                                                                                 {passengerData.map((passenger, index) => (
                                                                                     <React.Fragment key={index}>
                                                                                         <tr>
-                                                                                        <th  colSpan={2} className=" nav-color2 p-2 ">
+                                                                                            <th colSpan={2} className=" nav-color2 p-2 ">
                                                                                                 Passenger {index + 1}
                                                                                             </th>
                                                                                         </tr>
@@ -1514,7 +1520,7 @@ const Detail: React.FC = () => {
                                                                                 {passengerData.map((passenger, index) => (
                                                                                     <React.Fragment key={index}>
                                                                                         <tr>
-                                                                                        <th  colSpan={2} className=" nav-color2 p-2 ">
+                                                                                            <th colSpan={2} className=" nav-color2 p-2 ">
                                                                                                 Passenger {index + 1}
                                                                                             </th>
                                                                                         </tr>
@@ -1749,7 +1755,7 @@ const Detail: React.FC = () => {
                                                                                 {passengerData.map((passenger, index) => (
                                                                                     <React.Fragment key={index}>
                                                                                         <tr>
-                                                                                        <th  colSpan={2} className=" nav-color2 p-2 ">
+                                                                                            <th colSpan={2} className=" nav-color2 p-2 ">
                                                                                                 Passenger {index + 1}
                                                                                             </th>
                                                                                         </tr>
@@ -2027,7 +2033,7 @@ const Detail: React.FC = () => {
                                                                                 {passengerData.map((passenger, index) => (
                                                                                     <React.Fragment key={index}>
                                                                                         <tr>
-                                                                                        <th  colSpan={2} className=" nav-color2 p-2 ">
+                                                                                            <th colSpan={2} className=" nav-color2 p-2 ">
                                                                                                 Passenger {index + 1}
                                                                                             </th>
                                                                                         </tr>
@@ -2438,7 +2444,7 @@ const Detail: React.FC = () => {
                                                                                         <td className="mb-5 mr-5 table-cell">{Data.taxivaxi_tax_charge}</td>
                                                                                     </tr>
                                                                                     <tr>
-                                                                                        <td className="mb-5 mr-5 table- title">Invoice Amount</td>
+                                                                                        <td className="mb-5 mr-5 table-cell title">Invoice Amount</td>
                                                                                         <td className="mb-5 mr-5 table-cell">{Data.sub_total}</td>
                                                                                     </tr>
                                                                                     <tr>

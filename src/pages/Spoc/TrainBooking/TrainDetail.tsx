@@ -794,7 +794,7 @@ const Detail: React.FC = () => {
                                     >
                                         <Dialog.Panel as="div" className="panel my-8 w-full max-w-lg overflow-hidden rounded-lg border-0 p-0 text-black dark:text-white-dark">
                                             <div className="flex items-center justify-between bg-[#fbfbfb] px-5 py-3 dark:bg-[#121c2c]">
-                                                <div className="text-sm font-bold">Feedback Form</div>
+                                                <div className="text-sm font-bold">Feedback</div>
                                                 <button type="button" className="text-white-dark hover:text-dark" style={{ color: 'red' }} onClick={() => handleClear()}>
                                                     <IconX />
                                                 </button>
@@ -807,7 +807,7 @@ const Detail: React.FC = () => {
                                                     <tbody className="table_border">
                                                         {/* Rating */}
                                                         <tr>
-                                                            <td className="text-sm">Rating</td>
+                                                            <td className="text-sm title">Rating</td>
                                                             <td className="text-xs">
                                                                 {userFeedback.some((feedback) => feedback.user_id !== spoc_id) || userFeedback.length === 0 ? (
                                                                     <div className="flex gap-4">
@@ -841,7 +841,7 @@ const Detail: React.FC = () => {
                                                         {/* Issue Type */}
                                                         {rating < 5 && Data.rating !== '5' && (
                                                             <tr>
-                                                                <td className="text-sm">Issue Type</td>
+                                                                <td className="text-sm title">Issue Type</td>
                                                                 <td className="text-xs">
                                                                     {userFeedback.some((feedback) => feedback.user_id !== spoc_id) || userFeedback.length === 0 ? (
                                                                         <select id="ctnSelect1" className="form-select text-white-dark" onChange={(e) => setSelectedFeedback(e.target.value)}>
@@ -865,7 +865,7 @@ const Detail: React.FC = () => {
                                                         {/* Feedback Reason */}
                                                         {rating < 5 && Data.rating !== '5' && (
                                                             <tr>
-                                                                <td className="text-sm">selected Reason</td>
+                                                                <td className="text-sm title">Reason</td>
                                                                 <td className="text-xs">
                                                                     {userFeedback.some((feedback) => feedback.user_id !== spoc_id) || userFeedback.length === 0 ? (
                                                                         <select id="ctnSelect2" className="form-select text-white-dark" onChange={(e) => setSelectedFeedbackDetails(e.target.value)}>
@@ -888,7 +888,7 @@ const Detail: React.FC = () => {
 
                                                         {/* Comments */}
                                                         <tr>
-                                                            <td className="text-sm">Remark</td>
+                                                            <td className="text-sm title">Remark</td>
                                                             <td className="text-xs">
                                                                 {userFeedback.every((feedback) => feedback.user_id !== spoc_id) || userFeedback.length === 0 ? (
                                                                     <textarea id="comment" placeholder="Enter your remark" className="textarea" onChange={(e) => handlecomment(e.target.value)} />
@@ -903,7 +903,7 @@ const Detail: React.FC = () => {
                                                     </tbody>
                                                 </table>
 
-                                                {userFeedback.some((feedback) => feedback.user_id !== spoc_id) || userFeedback.length === 0 && (
+                                                {userFeedback.every((feedback) => feedback.user_id !== spoc_id)  && (
                                                     <div className="mt-8 flex items-center justify-end">
                                                         <button type="button" className="btn btn-danger" onClick={() => handleClear()}>
                                                             Close
@@ -1006,7 +1006,7 @@ const Detail: React.FC = () => {
                                                 </button>
                                             ) : (
                                                 <div className="flex buttonmargin" onClick={() => setModal3(true)}>
-                                                    <label htmlFor="horizontalPassword" className="mb-0 sm:w-1/2 sm:ltr:mr-2 rtl:ml-2 text-xs">
+                                                    <label htmlFor="horizontalPassword" className="mb-0 sm:w-1/2 sm:ltr:mr-2 rtl:ml-2 mt-1 text-xs">
                                                         User Rating
                                                     </label>
                                                     {[1, 2, 3, 4, 5].map((starValue) => (
@@ -1025,7 +1025,7 @@ const Detail: React.FC = () => {
                             )}
                             <div className="flex flex-wrap justify-center ">
 
-                                {Data.booking_status == 'Pending Approval' && (
+                                {Data.booking_status == 'Pending for Approval' && (
                                     <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-3">
                                         <div className="py-4 px-6  md:py-6 md:px-5 lg:py-4 lg:px-5 ">
                                             <div className=" w-full bg-white card_shadow  rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none">
@@ -1222,11 +1222,11 @@ const Detail: React.FC = () => {
                                                             <table className="w-full table-auto table-striped">
                                                                 <tbody>
                                                                     <tr>
-                                                                        <td className="mb-5 mr-5 table-cell title">Booking ID:</td>
+                                                                        <td className="mb-5 mr-5 table-cell title">Booking ID</td>
                                                                         <td className="mb-5 mr-5 table-cell">{Data.reference_no}</td>
                                                                     </tr>
                                                                     <tr>
-                                                                        <td className="mb-5 mr-5 table-cell title">Booking Date | Time :</td>
+                                                                        <td className="mb-5 mr-5 table-cell title">Booking Date | Time </td>
                                                                         <td className="mb-5 mr-5 table-cell">{formatDate(Data.booking_datetime)}</td>
                                                                     </tr>
                                                                     <tr>
@@ -1476,24 +1476,28 @@ const Detail: React.FC = () => {
                                                                 <tbody>
                                                                     {passengerData.map((passenger, index) => (
                                                                         <React.Fragment key={index}>
-                                                                            <tr><td colSpan={2} className="mb-5 mt-5 nav-color2 w-5 h-8" style={{ textAlign: 'center' }} >Passenger {index + 1}</td></tr><tr>
-                                                                                <td className="mb-5 mr-5 table-cell">Employee Id</td>
+                                                                            <tr>
+                                                                            <th  colSpan={2} className=" nav-color2 p-2 ">Passenger {index + 1}
+                                                                                </th>
+                                                                            </tr>
+                                                                            <tr>
+                                                                                <td className="mb-5 mr-5 table-cell title">Employee Id</td>
                                                                                 <td className="mb-5 mr-5 table-cell">{passenger.people_cid}</td>
                                                                             </tr>
                                                                             <tr>
-                                                                                <td className="mb-5 mr-5 table-cell">Name</td>
+                                                                                <td className="mb-5 mr-5 table-cell title">Name</td>
                                                                                 <td className="mb-5 mr-5 table-cell">{passenger.people_name}</td>
                                                                             </tr>
                                                                             <tr>
-                                                                                <td className="mb-5 mr-5 table-cell">Email</td>
+                                                                                <td className="mb-5 mr-5 table-cell title">Email</td>
                                                                                 <td className="mb-5 mr-5 table-cell">{passenger.people_email}</td>
                                                                             </tr>
                                                                             <tr>
-                                                                                <td className="mb-5 mr-5 table-cell">Contact Number</td>
+                                                                                <td className="mb-5 mr-5 table-cell title">Contact Number</td>
                                                                                 <td className="mb-5 mr-5 table-cell">{passenger.people_contact}</td>
                                                                             </tr>
                                                                             <tr>
-                                                                                <td className="mb-5 mr-5 table-cell">Govt. ID Type | Number</td>
+                                                                                <td className="mb-5 mr-5 table-cell title">Govt. ID Type | Number</td>
                                                                                 <td className="mb-5 mr-5 table-cell">{passenger.id_proof_type} | {passenger.id_proof_no}</td>
                                                                             </tr>
                                                                         </React.Fragment>
@@ -1894,14 +1898,14 @@ const Detail: React.FC = () => {
                                                                     <td className="mb-5 mr-5 table-cell title">Booking Date | Time</td>
                                                                     <td className="mb-5 mr-5 table-cell">{formatDate(rowData.booking_datetime)}</td>
                                                                 </tr>
-                                                                <tr>
+                                                                {/* <tr>
                                                                     <td className="mb-5 mr-5 table-cell title">Approval Date | Time</td>
                                                                     <td className="mb-5 mr-5 table-cell">
                                                                         {rowData.auth_accept_time === '0000-00-00 00:00:00' || rowData.auth_accept_time === null
                                                                             ? 'NA'
                                                                             : formatDate(rowData.auth_accept_time)}
                                                                     </td>
-                                                                </tr>
+                                                                </tr> */}
                                                                 <tr>
                                                                     <td className="mb-5 mr-5 table-cell title">Booking Status</td>
                                                                     <td className={`mb-5 mr-5 table-cell title ${getStatusClass(Data.booking_status)}`}>{Data.booking_status}</td>

@@ -520,7 +520,7 @@ const ActiveUnassignedBusDetails: React.FC = () => {
                                     >
                                         <Dialog.Panel as="div" className="panel my-8 w-full max-w-lg overflow-hidden rounded-lg border-0 p-0 text-black dark:text-white-dark">
                                             <div className="flex items-center justify-between bg-[#fbfbfb] px-5 py-3 dark:bg-[#121c2c]">
-                                                <div className="text-sm font-bold">Feedback Form</div>
+                                                <div className="text-sm font-bold">Feedback</div>
                                                 <button type="button" className="text-white-dark hover:text-dark" style={{ color: 'red' }} onClick={() => handleClear()}>
                                                     <IconX />
                                                 </button>
@@ -533,7 +533,7 @@ const ActiveUnassignedBusDetails: React.FC = () => {
                                                     <tbody className="table_border">
                                                         {/* Rating */}
                                                         <tr>
-                                                            <td className="text-sm">Rating</td>
+                                                            <td className="text-sm title">Rating</td>
                                                             <td className="text-xs">
                                                                 {userFeedback.some((feedback) => feedback.user_id !== employee_id) || userFeedback.length === 0 ? (
                                                                     <div className="flex gap-4">
@@ -567,7 +567,7 @@ const ActiveUnassignedBusDetails: React.FC = () => {
                                                         {/* Issue Type */}
                                                         {rating < 5 && Data.rating !== '5' && (
                                                             <tr>
-                                                                <td className="text-sm">Issue Type</td>
+                                                                <td className="text-sm title">Issue Type</td>
                                                                 <td className="text-xs">
                                                                     {userFeedback.some((feedback) => feedback.user_id !== employee_id) || userFeedback.length === 0 ? (
                                                                         <select id="ctnSelect1" className="form-select text-white-dark" onChange={(e) => setSelectedFeedback(e.target.value)}>
@@ -591,7 +591,7 @@ const ActiveUnassignedBusDetails: React.FC = () => {
                                                         {/* Feedback Reason */}
                                                         {rating < 5 && Data.rating !== '5' && (
                                                             <tr>
-                                                                <td className="text-sm">selected Reason</td>
+                                                                <td className="text-sm title">Reason</td>
                                                                 <td className="text-xs">
                                                                     {userFeedback.some((feedback) => feedback.user_id !== employee_id) || userFeedback.length === 0 ? (
                                                                         <select id="ctnSelect2" className="form-select text-white-dark" onChange={(e) => setSelectedFeedbackDetails(e.target.value)}>
@@ -614,7 +614,7 @@ const ActiveUnassignedBusDetails: React.FC = () => {
 
                                                         {/* Comments */}
                                                         <tr>
-                                                            <td className="text-sm">Remark</td>
+                                                            <td className="text-sm title">Remark</td>
                                                             <td className="text-xs">
                                                                 {userFeedback.every((feedback) => feedback.user_id !== employee_id) || userFeedback.length === 0 ? (
                                                                     <textarea id="comment" placeholder="Enter your remark" className="textarea" onChange={(e) => handlecomment(e.target.value)} />
@@ -629,7 +629,7 @@ const ActiveUnassignedBusDetails: React.FC = () => {
                                                     </tbody>
                                                 </table>
 
-                                                {userFeedback.some((feedback) => feedback.user_id !== employee_id)|| userFeedback.length === 0 && (
+                                                {userFeedback.some((feedback) => feedback.user_id !== employee_id) && (
                                                     <div className="mt-8 flex items-center justify-end">
                                                         <button type="button" className="btn btn-danger" onClick={() => handleClear()}>
                                                             Close
@@ -1600,6 +1600,7 @@ const ActiveUnassignedBusDetails: React.FC = () => {
                                         </div>
                                     </div>
                                     <div>
+                                    <div>
                                         <div className="py-4 px-6  md:py-6 md:px-5 lg:py-4 lg:px-5">
                                             <div className="w-full bg-white card_shadow  rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none">
                                                 <div className="py-7 px-6 cards-top-border">
@@ -1655,6 +1656,7 @@ const ActiveUnassignedBusDetails: React.FC = () => {
                                             </div>
                                         </div>
                                     )}
+                                    </div>
                                 </div>
                             )}
                             {Data.booking_status == 'Cancelled By SPOC' && (
@@ -2115,12 +2117,13 @@ const ActiveUnassignedBusDetails: React.FC = () => {
                                                                 <td className="mb-5 mr-5 table-cell title">Booking Date | Time</td>
                                                                 <td className="mb-5 mr-5 table-cell">{formatDate(Data.booking_datetime)}</td>
                                                             </tr>
-                                                            <tr>
+                                                            {/* <tr>
                                                                 <td className="mb-5 mr-5 table-cell title">Approval Date | Time </td>
                                                                 <td className="mb-5 mr-5 table-cell">
                                                                     {rowData.auth_accept_time === '0000-00-00 00:00:00' || 'null' ? 'NA' : formatDate(rowData.auth_accept_time)}
                                                                 </td>
-                                                            </tr> <tr>
+                                                            </tr>  */}
+                                                            <tr>
                                                                 <td className="mb-5 mr-5 table-cell title">Booking Status</td>
                                                                 <td className={`mb-5 mr-5 table-cell title ${getStatusClass(Data.booking_status)}`}>{Data.booking_status}</td>
                                                             </tr>

@@ -663,7 +663,7 @@ const ActiveUnassignFlightDetail: React.FC = () => {
                                                                     <th className="border border-gray-300 text-xs px-4 py-2">User ID</th>
                                                                     <th className="border border-gray-300 text-xs px-4 py-2">Rating</th>
                                                                     <th className="border border-gray-300 text-xs px-4 py-2">Issue Type</th>
-                                                                    <th className="border border-gray-300 text-xs px-4 py-2">Selected Reason</th>
+                                                                    <th className="border border-gray-300 text-xs px-4 py-2">Reason</th>
                                                                     <th className="border border-gray-300 text-xs px-4 py-2">Remark</th>
                                                                 </tr>
                                                             </thead>
@@ -731,7 +731,7 @@ const ActiveUnassignFlightDetail: React.FC = () => {
 
                                         {userFeedback.length === 0 ? ( 
                                                 <div className="flex buttonmargin" onClick={handleNoFeedback}>
-                                              <label htmlFor="horizontalPassword" className="mb-0 sm:w-1/2 sm:ltr:mr-2 rtl:ml-2 text-xs">
+                                              <label htmlFor="horizontalPassword" className="mb-0 sm:w-1/2 sm:ltr:mr-2 rtl:ml-2 mt-1  text-xs">
                                                   User Rating
                                               </label>
                                               {[1, 2, 3, 4, 5].map((starValue) => (
@@ -749,7 +749,7 @@ const ActiveUnassignFlightDetail: React.FC = () => {
 
                                             ) : (
                                                 <div className="flex buttonmargin" onClick={() => setModal2(true)}>
-                                                    <label htmlFor="horizontalPassword" className="mb-0 sm:w-1/2 sm:ltr:mr-2 rtl:ml-2 text-xs">
+                                                    <label htmlFor="horizontalPassword" className="mb-0 sm:w-1/2 sm:ltr:mr-2 rtl:ml-2 mt-1 text-xs">
                                                         User Rating
                                                     </label>
                                                     {[1, 2, 3, 4, 5].map((starValue) => (
@@ -949,12 +949,12 @@ const ActiveUnassignFlightDetail: React.FC = () => {
                                                                 <td className="mb-5 mr-5 table-cell title">Booking Date | Time</td>
                                                                 <td className="mb-5 mr-5 table-cell">{formatDate(rowData.booking_datetime)}</td>
                                                             </tr>
-                                                            <tr>
+                                                            {/* <tr>
                                                                 <td className="mb-5 mr-5 table-cell title">Approval Date | Time </td>
                                                                 <td className="mb-5 mr-5 table-cell">
                                                                     {rowData.auth_accept_time === '0000-00-00 00:00:00' ? 'NA' : formatDate(rowData.auth_accept_time)}
                                                                 </td>
-                                                            </tr>
+                                                            </tr> */}
                                                             <tr>
                                                                 <td className="mb-5 mr-5 table-cell title">Booking Status</td>
                                                                 <td className={`mb-5 mr-5 table-cell title ${getStatusClass(Data.status)}`}>{Data.status}</td>
@@ -2136,7 +2136,7 @@ const ActiveUnassignFlightDetail: React.FC = () => {
                                                                 </tr>
                                                                 {Data && (
                                                                     <tr>
-                                                                        <td className="mb-5 mr-5 table-cell- title">Email</td>
+                                                                        <td className="mb-5 mr-5 table-cell title">Email</td>
                                                                         <td className="mb-5 mr-5 table-cell">{Data.user_email}</td>
                                                                     </tr>
                                                                 )}
