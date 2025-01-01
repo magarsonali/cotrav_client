@@ -458,7 +458,7 @@ const ActiveUnassignedTaxiDetail: React.FC = () => {
                                         >
                                             <Dialog.Panel as="div" className="panel my-8 w-full max-w-lg overflow-hidden rounded-lg border-0 p-0 text-black dark:text-white-dark">
                                                 <div className="flex items-center justify-between bg-[#fbfbfb] px-5 py-3 dark:bg-[#121c2c]">
-                                                    <div className="text-sm font-bold">Feedback Form</div>
+                                                    <div className="text-sm font-bold">Feedback</div>
                                                     <button type="button" className="text-white-dark hover:text-dark" style={{ color: 'red' }} onClick={() => handleClear()}>
                                                         <IconX />
                                                     </button>
@@ -471,7 +471,7 @@ const ActiveUnassignedTaxiDetail: React.FC = () => {
                                                         <table className="table-auto w-full">
                                                             <tbody className="table_border">
                                                                 <tr>
-                                                                    <td className="text-sm">Rating</td>
+                                                                    <td className="text-sm title">Rating</td>
                                                                     <td className="text-xs">
                                                                         {userFeedback.every((feedback) => feedback.user_id !== emp_id) || userFeedback.length === 0 ? (
                                                                             <div className="flex gap-4">
@@ -501,7 +501,7 @@ const ActiveUnassignedTaxiDetail: React.FC = () => {
 
                                                                 {rating < 5 && Data.rating !== '5' && (
                                                                     <tr>
-                                                                        <td className="text-sm">Issue Type</td>
+                                                                        <td className="text-sm title">Issue Type</td>
                                                                         <td className="text-xs">
                                                                             {userFeedback.every((feedback) => feedback.user_id !== emp_id) || userFeedback.length === 0 ? (
                                                                                 <select id="ctnSelect1" className="form-select text-white-dark" onChange={(e) => setSelectedFeedback(e.target.value)}>
@@ -526,7 +526,7 @@ const ActiveUnassignedTaxiDetail: React.FC = () => {
                                                                 )}
                                                                 {rating < 5 && Data.rating !== '5' && (
                                                                     <tr>
-                                                                        <td className="text-sm">selected Reason</td>
+                                                                        <td className="text-sm title">Reason</td>
                                                                         <td className="text-xs">
                                                                             {userFeedback.every((feedback) => feedback.user_id !== emp_id) || userFeedback.length === 0 ? (
                                                                                 <select
@@ -554,7 +554,7 @@ const ActiveUnassignedTaxiDetail: React.FC = () => {
                                                                     </tr>
                                                                 )}
                                                                 <tr>
-                                                                    <td className="text-sm">Remark</td>
+                                                                    <td className="text-sm title">Remark</td>
                                                                     <td className="text-xs">
                                                                         {userFeedback.every((feedback) => feedback.user_id !== emp_id) || userFeedback.length === 0 ? (
                                                                             <textarea
@@ -617,7 +617,7 @@ const ActiveUnassignedTaxiDetail: React.FC = () => {
                                                     </button>
                                                 ) : (
                                                     <div className="flex buttonmargin" onClick={() => setModal1(true)}>
-                                                        <label htmlFor="horizontalPassword" className="mb-0 sm:w-1/2 sm:ltr:mr-2 rtl:ml-2 text-xs">
+                                                        <label htmlFor="horizontalPassword" className="mb-0 sm:w-1/2 sm:ltr:mr-2 rtl:ml-2 mt-1  text-xs">
                                                             User Rating
                                                         </label>
                                                         {[1, 2, 3, 4, 5].map((starValue) => (
@@ -1128,10 +1128,10 @@ const ActiveUnassignedTaxiDetail: React.FC = () => {
                                                                                     <td className="mb-5 mr-5 table-cell">{formatDate(Data.booking_date)}</td>
                                                                                 </tr>
 
-                                                                                <tr>
+                                                                                {/* <tr>
                                                                                     <td className="mb-5 mr-5 table-cell title">Approval Date | Time</td>
                                                                                     <td className="mb-5 mr-5 table-cell">{rowData.approved_date ? formatDate(rowData.approved_date) : 'NA'}</td>
-                                                                                </tr>
+                                                                                </tr> */}
                                                                                 <tr>
                                                                                     <td className="mb-5 mr-5 table-cell title">Booking Status</td>
                                                                                     <td className={`mb-5 mr-5 table-cell title ${getStatusClass(Data.booking_status)}`}>{Data.booking_status}</td>

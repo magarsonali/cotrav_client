@@ -723,40 +723,108 @@ async function checkBookingAvailability(departureDate: string, employeeIds: stri
                     formData.append('send_email', send_email);
                     formData.append('no_of_seats', numberOfEmployees.toString());
                     // console.log(formData.toString());
-                    const confirmation = await Swal.fire({
-                        title: 'Confirm Booking',
-                        // text: 'Are you sure you want to add the flight booking?',
-                        html: '<span style="color: green;">Are you sure you want to add the flight booking?</span>',
-                        // icon: 'warning',
+                    const selectedEmployeeIds = employeeDetails
+                    .filter(emp => emp) // Filter out null/undefined employee objects
+                    .map(emp => (emp as Employee).id); // Extract employee IDs as array
+                    const departureDate = inputValues.departure_date.split(' ')[0]; 
+                const formDataForCheck = new URLSearchParams();
+                formDataForCheck.append('departure_date', departureDate);
+                formDataForCheck.append('employees', JSON.stringify(selectedEmployeeIds)); // Convert array to JSON format
+            
+                // Call the /flights/isBookingAvailableCotrav API
+                const responseCheck = await fetch(`${API_BASE_URL}/flights/isBookingAvailableCotrav`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/x-www-form-urlencoded',
+                    },
+                    body: formDataForCheck.toString(),
+                });
+            
+                const checkData = await responseCheck.json();
+                console.log(checkData)
+                if (checkData.success === '0') {
+                    Swal.fire({
+                        title: 'Booking Already Exists',
+                        text: checkData.error,
+                        icon: 'warning',
                         showCancelButton: true,
                         confirmButtonColor: '#008000',
                         cancelButtonColor: '#d33',
-                        cancelButtonText: 'No, cancel!',
-                        confirmButtonText: 'Yes, confirm!',
+                        confirmButtonText: 'Yes, proceed',
+                        cancelButtonText: 'No, cancel',
                         customClass: 'sweet-alerts',
-                    });
-
-                    if (confirmation.isConfirmed) {
-                        // console.log(inputValues.pickupDateTime);
-                        const response = await fetch(`${API_BASE_URL}/flights/addFlightBooking`, {
-                            method: 'POST',
-                            headers: {
-                                'Content-Type': 'application/x-www-form-urlencoded',
-                            },
-                            body: formData.toString(),
-                        });
-
-                        const data = await response.json();
-                        // console.log(data);
-                        if (response.ok && data.success === '1') {
-                            const message = data.response.Message;
-
-                            navigate('/Spoc/Flight', { state: { message } });
-                        } else {
-                            const message2 = data.error;
-                            navigate('/Spoc/Flight', { state: { message2 } });
+                    }).then(async (confirmation) => {
+                        if (confirmation.isConfirmed) {
+                            // Proceed with booking
+                            const confirmationBooking = await Swal.fire({
+                                title: 'Confirm Booking',
+                                html: '<span style="color: green;">Are you sure you want to add the flight booking?</span>',
+                                showCancelButton: true,
+                                confirmButtonColor: '#008000',
+                                cancelButtonColor: '#d33',
+                                cancelButtonText: 'No, cancel!',
+                                confirmButtonText: 'Yes, confirm!',
+                                customClass: 'sweet-alerts',
+                            });
+            
+                            if (confirmationBooking.isConfirmed) {
+                                const response = await fetch(`${API_BASE_URL}/flights/addFlightBooking`, {
+                                    method: 'POST',
+                                    headers: {
+                                        'Content-Type': 'application/x-www-form-urlencoded',
+                                    },
+                                    body: formData.toString(),
+                                });
+            
+                                const data = await response.json();
+            
+                                if (response.ok && data.success === '0') {
+                                    alert(data.error);
+                                } else if (response.ok && data.success === '1') {
+                                    const message = data.response.Message;
+                                    navigate('/Spoc/Flight', { state: { message } });
+                                } else {
+                                    const message2 = data.error;
+                                    navigate('/Spoc/Flight', { state: { message2 } });
+                                }
+                            }
                         }
-                    } //   console.log(data);
+                    });
+                } else {
+                           // If no existing booking, proceed with the regular booking flow
+        const confirmation = await Swal.fire({
+            title: 'Confirm Booking',
+            html: '<span style="color: green;">Are you sure you want to add the flight booking?</span>',
+            showCancelButton: true,
+            confirmButtonColor: '#008000',
+            cancelButtonColor: '#d33',
+            cancelButtonText: 'No, cancel!',
+            confirmButtonText: 'Yes, confirm!',
+            customClass: 'sweet-alerts',
+        });
+
+        if (confirmation.isConfirmed) {
+            const response = await fetch(`${API_BASE_URL}/flights/addFlightBooking`, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/x-www-form-urlencoded',
+                },
+                body: formData.toString(),
+            });
+
+            const data = await response.json();
+
+            if (response.ok && data.success === '0') {
+                alert(data.error);
+            } else if (response.ok && data.success === '1') {
+                const message = data.response.Message;
+                navigate('/Spoc/Flight', { state: { message } });
+            } else {
+                const message2 = data.error;
+                navigate('/Spoc/Flight', { state: { message2 } });
+            }
+        }
+    } //   console.log(data);
                 }
             }
             
