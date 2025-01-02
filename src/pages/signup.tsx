@@ -622,7 +622,7 @@ const RecoverIdBox = () => {
                                             </div>
                                             <p className="text-center mt-2">
                                                 <input type="checkbox" className="form-checkbox w-4 h-4" onChange={handleCheckboxChange2} />I accept the all{' '}
-                                                <a href="#" style={{ color: 'blue' }}>
+                                                <a href="https://cotrav.co/terms-and-conditions" style={{ color: 'blue' }}>
                                                     Terms & Conditions
                                                 </a>
                                             </p>
