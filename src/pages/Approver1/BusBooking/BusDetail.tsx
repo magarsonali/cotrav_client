@@ -1745,12 +1745,12 @@ const ActiveUnassignedBusDetails: React.FC = () => {
                                                                     <td className="mb-5 mr-5 table-cell title">Booking Date | Time</td>
                                                                     <td className="mb-5 mr-5 table-cell">{formatDate(rowData.booking_datetime)}</td>
                                                                 </tr>
-                                                                <tr>
+                                                                {/* <tr>
                                                                     <td className="mb-5 mr-5 table-cell title">Approval Date | Time </td>
                                                                     <td className="mb-5 mr-5 table-cell">
                                                                         {rowData.auth_accept_time === '0000-00-00 00:00:00' ? 'NA' : formatDate(rowData.auth_accept_time)}
                                                                     </td>
-                                                                </tr>
+                                                                </tr> */}
                                                                 <tr>
                                                                     <td className="mb-5 mr-5 table-cell title">Booking Status</td>
                                                                     <td className={`mb-5 mr-5 table-cell title ${getStatusClass(Data.booking_status)}`}>{Data.booking_status}</td>
@@ -1871,7 +1871,7 @@ const ActiveUnassignedBusDetails: React.FC = () => {
                                                                             <td className="mb-5 mr-5 table-cell">{rowData.user_name}</td>
                                                                         </tr>
                                                                         <tr>
-                                                                            <td className="mb-5 mr-5 table-cellv title">Contact</td>
+                                                                            <td className="mb-5 mr-5 table-cell title">Contact</td>
                                                                             <td className="mb-5 mr-5 table-cell">{rowData.user_contact}</td>
                                                                         </tr>
                                                                         <tr>

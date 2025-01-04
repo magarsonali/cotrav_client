@@ -868,12 +868,14 @@ const Detail: React.FC = () => {
                                                                 <td className="mb-5 mr-5 table-cell title">Booking Date | Time</td>
                                                                 <td className="mb-5 mr-5 table-cell">{formatDate(rowData.booking_date)}</td>
                                                             </tr>
+                                                            {Data.booking_status !=='Rejected By Approver' &&(
                                                             <tr>
                                                                <td className="mb-5 mr-5 table-cell title">Approval Date | Time</td>
                                                                 <td className="mb-5 mr-5 table-cell">
                                                                     {rowData.approved_date === '0000-00-00 00:00:00' || rowData.approved_date === null ? 'NA' : formatDate(rowData.approved_date)}
                                                                 </td>
                                                             </tr>
+                                                            )}
                                                             <tr>
                                                                <td className="mb-5 mr-5 table-cell title">Booking Status</td>
                                                                 <td className={`mb-5 mr-5 table-cell title ${getStatusClass(Data.booking_status)}`}>{Data.booking_status}</td>
@@ -1497,11 +1499,11 @@ const Detail: React.FC = () => {
                                                 <table className="w-full table-auto table-striped">
                                                     <tbody>
                                                         <tr>
-                                                            <td className="mb-5 mr-5 table-cell">Booking ID:</td>
+                                                            <td className="mb-5 mr-5 table-cell title">Booking ID</td>
                                                             <td className="mb-5 mr-5 table-cell">{rowData.reference_no}</td>
                                                         </tr>
                                                         <tr>
-                                                            <td className="mb-5 mr-5 table-cell">Booking Date | Time :</td>
+                                                            <td className="mb-5 mr-5 table-cell title">Booking Date | Time </td>
                                                             <td className="mb-5 mr-5 table-cell">{formatDate(rowData.booking_date)}</td>
                                                         </tr>
                                                         <tr>
@@ -2052,23 +2054,23 @@ const Detail: React.FC = () => {
                                                                     <td className="mb-5 mr-5 table-cell">{formatDate(rowData.invoice_created)}</td>
                                                                 </tr>
                                                                 <tr>
-                                                                    <td className="mb-5 mr-5 table-cell">Reimbursement Of Expense</td>
+                                                                    <td className="mb-5 mr-5 table-cell title">Reimbursement Of Expense</td>
                                                                     <td className="mb-5 mr-5 table-cell">{Data.total}</td>
                                                                 </tr>
                                                                 <tr>
-                                                                    <td className="mb-5 mr-5 table-cell">Management Fee</td>
+                                                                    <td className="mb-5 mr-5 table-cell title">Management Fee</td>
                                                                     <td className="mb-5 mr-5 table-cell">{Data.taxi_mgmt_fee}</td>
                                                                 </tr>
                                                                 <tr>
-                                                                    <td className="mb-5 mr-5 table-cell">GST</td>
+                                                                    <td className="mb-5 mr-5 table-cell title">GST</td>
                                                                     <td className="mb-5 mr-5 table-cell">{Data.taxivaxi_tax_charge}</td>
                                                                 </tr>
                                                                 <tr>
-                                                                    <td className="mb-5 mr-5 table-cell">Invoice Amount</td>
+                                                                    <td className="mb-5 mr-5 table-cell title">Invoice Amount</td>
                                                                     <td className="mb-5 mr-5 table-cell">{Data.sub_total}</td>
                                                                 </tr>
                                                                 <tr>
-                                                                    <td className="mb-5 mr-5 table-cell">Approval / Booking Email</td>
+                                                                    <td className="mb-5 mr-5 table-cell title">Approval / Booking Email</td>
                                                                     <td className="mb-5 mr-5 table-cell">No Email Attatchment</td>
                                                                 </tr>
                                                                 <tr>
@@ -2108,23 +2110,23 @@ const Detail: React.FC = () => {
                                                                     <td className="mb-5 mr-5 table-cell">{formatDate(rowData.invoice_created)}</td>
                                                                 </tr>
                                                                 <tr>
-                                                                    <td className="mb-5 mr-5 table-cell">Reimbursement Of Expense</td>
+                                                                    <td className="mb-5 mr-5 table-cell title">Reimbursement Of Expense</td>
                                                                     <td className="mb-5 mr-5 table-cell">{Data.total}</td>
                                                                 </tr>
                                                                 <tr>
-                                                                    <td className="mb-5 mr-5 table-cell">Management Fee</td>
+                                                                    <td className="mb-5 mr-5 table-cell title">Management Fee</td>
                                                                     <td className="mb-5 mr-5 table-cell">{Data.taxi_mgmt_fee}</td>
                                                                 </tr>
                                                                 <tr>
-                                                                    <td className="mb-5 mr-5 table-cell">GST</td>
+                                                                    <td className="mb-5 mr-5 table-cell title">GST</td>
                                                                     <td className="mb-5 mr-5 table-cell">{Data.taxivaxi_tax_charge}</td>
                                                                 </tr>
                                                                 <tr>
-                                                                    <td className="mb-5 mr-5 table-cell">Invoice Amount</td>
+                                                                    <td className="mb-5 mr-5 table-cell title">Invoice Amount</td>
                                                                     <td className="mb-5 mr-5 table-cell">{Data.sub_total}</td>
                                                                 </tr>
                                                                 <tr>
-                                                                    <td className="mb-5 mr-5 table-cell">Approval / Booking Email</td>
+                                                                    <td className="mb-5 mr-5 table-cell title">Approval / Booking Email</td>
                                                                     <td className="mb-5 mr-5 table-cell">No Email Attatchment</td>
                                                                 </tr>
                                                                 <tr>
@@ -2172,23 +2174,23 @@ const Detail: React.FC = () => {
                                                                     <td className="mb-5 mr-5 table-cell">{formatDate(rowData.invoice_created)}</td>
                                                                 </tr>
                                                                 <tr>
-                                                                    <td className="mb-5 mr-5 table-cell">Reimbursement Of Expense</td>
+                                                                    <td className="mb-5 mr-5 table-cell title">Reimbursement Of Expense</td>
                                                                     <td className="mb-5 mr-5 table-cell">{Data.total}</td>
                                                                 </tr>
                                                                 <tr>
-                                                                    <td className="mb-5 mr-5 table-cell">Management Fee</td>
+                                                                    <td className="mb-5 mr-5 table-cell title">Management Fee</td>
                                                                     <td className="mb-5 mr-5 table-cell">{Data.taxi_mgmt_fee}</td>
                                                                 </tr>
                                                                 <tr>
-                                                                    <td className="mb-5 mr-5 table-cell">GST</td>
+                                                                    <td className="mb-5 mr-5 table-cell title">GST</td>
                                                                     <td className="mb-5 mr-5 table-cell">{Data.taxivaxi_tax_charge}</td>
                                                                 </tr>
                                                                 <tr>
-                                                                    <td className="mb-5 mr-5 table-cell">Invoice Amount</td>
+                                                                    <td className="mb-5 mr-5 table-cell title">Invoice Amount</td>
                                                                     <td className="mb-5 mr-5 table-cell">{Data.sub_total}</td>
                                                                 </tr>
                                                                 <tr>
-                                                                    <td className="mb-5 mr-5 table-cell">Approval / Booking Email</td>
+                                                                    <td className="mb-5 mr-5 table-cell title">Approval / Booking Email</td>
                                                                     <td className="mb-5 mr-5 table-cell">No Email Attatchment</td>
                                                                 </tr>
                                                                 <tr>
@@ -2232,24 +2234,24 @@ const Detail: React.FC = () => {
                                                     <table className="w-full table-auto table-striped">
                                                         <tbody>
                                                             <tr>
-                                                                <td className="mb-5 mr-5 table-cell">Assign Date | Time</td>
+                                                                <td className="mb-5 mr-5 table-cell title">Assign Date | Time</td>
                                                                 <td className="mb-5 mr-5 table-cell">{formatDate(rowData.assign_date)}</td>
                                                             </tr>
                                                             <tr>
-                                                                <td className="mb-5 mr-5 table-cell">Model Type</td>
+                                                                <td className="mb-5 mr-5 table-cell title  ">Model Type</td>
                                                                 <td className="mb-5 mr-5 table-cell">{Data.taxi_model_name_o}</td>
                                                             </tr>
 
                                                             <tr>
-                                                                <td className="mb-5 mr-5 table-cell">Registeration Number</td>
+                                                                <td className="mb-5 mr-5 table-cell title">Registeration Number</td>
                                                                 <td className="mb-5 mr-5 table-cell">{rowData.taxi_reg_no}</td>
                                                             </tr>
                                                             <tr>
-                                                                <td className="mb-5 mr-5 table-cell">Driver Name</td>
+                                                                <td className="mb-5 mr-5 table-cell title">Driver Name</td>
                                                                 <td className="mb-5 mr-5 table-cell">{rowData.driver_name}</td>
                                                             </tr>
                                                             <tr>
-                                                                <td className="mb-5 mr-5 table-cell">Driver Mobile</td>
+                                                                <td className="mb-5 mr-5 table-cell title">Driver Mobile</td>
                                                                 <td className="mb-5 mr-5 table-cell">{rowData.driver_contact}</td>
                                                             </tr>
                                                         </tbody>
@@ -2267,7 +2269,7 @@ const Detail: React.FC = () => {
                                                     <table className=" w-full table-auto table-striped">
                                                         <tbody>
                                                             <tr>
-                                                                <td className="mb-5 mr-5 table-cell ">Client Comment</td>
+                                                                <td className="mb-5 mr-5 table-cell title ">Client Comment</td>
                                                                 <td className="mb-5 mr-5 table-cell">{rowData.comment_client || 'NA'}</td>
                                                             </tr>
                                                             <tr>
@@ -2298,7 +2300,7 @@ const Detail: React.FC = () => {
                                                                     </td>
                                                                 </tr>
                                                                 <tr>
-                                                                    <td className="mb-5 mr-5 table-cell ">Employee Id</td>
+                                                                    <td className="mb-5 mr-5 table-cell title">Employee Id</td>
                                                                     <td className="mb-5 mr-5 table-cell">{passenger.people_cid}</td>
                                                                 </tr>
                                                                 <tr>
@@ -2446,33 +2448,7 @@ const Detail: React.FC = () => {
                                 {/* // <div className=" grid-rows-2"> */}
 
                                 <div>
-                                    <div className="py-4 px-6  md:py-6 md:px-5 lg:py-4 lg:px-5">
-                                        <div className=" w-full bg-white card_shadow  rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
-                                            <div className="py-7 px-6 cards-top-border">
-                                                <h5 className="theme text-[#3b3f5c] text-sm  mb-4 dark:text-white-light">SPOC DETAILS</h5>
-                                                <div className="overflow-x-auto whitespace-nowrap table-bordered table-striped">
-                                                    <table className="w-full table-auto table-striped">
-                                                    {Data &&(
-                                    <tbody>
-                                        <tr>
-                                           <td className="mb-5 mr-5 table-cell title">Name</td>
-                                            <td className="mb-5 mr-5 table-cell">{rowData.user_name}</td>
-                                        </tr>
-                                        <tr>
-                                            <td className="mb-5 mr-5 table-cell title">Contact</td>
-                                            <td className="mb-5 mr-5 table-cell">{rowData.user_contact}</td>
-                                        </tr>
-                                        <tr>
-                                           <td className="mb-5 mr-5 table-cell title">Email</td>
-                                            <td className="mb-5 mr-5 table-cell">{Data.user_email}</td>
-                                        </tr>
-                                    </tbody>
-                                )}
-                                                    </table>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
+                                
                                     <div className="py-4 px-6  md:py-6 md:px-5 lg:py-4 lg:px-5">
                                         <div className=" w-full bg-white card_shadow  rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
                                             <div className="py-7 px-6 cards-top-border">
@@ -2508,7 +2484,33 @@ const Detail: React.FC = () => {
                                             </div>
                                         </div>
                                     </div>
-
+                                    <div className="py-4 px-6  md:py-6 md:px-5 lg:py-4 lg:px-5">
+                                        <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
+                                            <div className="py-7 px-6 cards-top-border">
+                                                <h5 className="theme text-[#3b3f5c] text-sm  mb-4 dark:text-white-light">SPOC DETAILS</h5>
+                                                <div className="overflow-x-auto whitespace-nowrap table-bordered table-striped">
+                                                    <table className="w-full table-auto table-striped">
+                                                    {Data &&(
+                                    <tbody>
+                                        <tr>
+                                            <td className="mb-5 mr-5 table-cell title">Name </td>
+                                            <td className="mb-5 mr-5 table-cell">{rowData.user_name}</td>
+                                        </tr>
+                                        <tr>
+                                             <td className="mb-5 mr-5 table-cell title">Contact </td>
+                                            <td className="mb-5 mr-5 table-cell">{rowData.user_contact}</td>
+                                        </tr>
+                                        <tr>
+                                           <td className="mb-5 mr-5 table-cell title">Email </td>
+                                            <td className="mb-5 mr-5 table-cell">{Data.user_email}</td>
+                                        </tr>
+                                    </tbody>
+                                )}
+                                                    </table>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
                                     {/* <div className="py-4 px-6  md:py-6 md:px-5 lg:py-4 lg:px-5">
                                  <div className=" w-full bg-white card_shadow  rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
                                      <div className="py-7 px-6 cards-top-border">
