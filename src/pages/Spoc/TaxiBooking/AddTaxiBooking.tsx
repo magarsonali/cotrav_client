@@ -611,6 +611,16 @@ const AddTaxiBookings: React.FC = () => {
                     const Pickup = PickcupLocationElement.value;
                     const DropLocationElement = document.getElementById('dropLocation2') as HTMLInputElement;
                     const Drop = DropLocationElement.value;
+                      if (Pickup === Drop) {
+                                            Swal.fire({
+                                                // icon: 'warning',
+                                                title: 'Invalid Selection',
+                                                text: 'Pickup and Drop locations cannot be the same. Please select different locations.',
+                                                confirmButtonText: 'OK',
+                                                customClass: 'sweet-alerts',
+                                            });
+                                            return; // Stop execution if the locations are the same
+                                        }
                     // console.log(Pickup);
                     const tour_type = '1';
                     const days = '0';
@@ -699,6 +709,17 @@ const AddTaxiBookings: React.FC = () => {
                 const Pickup = PickcupLocationElement.value;
                 const DropLocationElement = document.getElementById('dropLocation2') as HTMLInputElement;
                 const Drop = DropLocationElement.value;
+
+                if (Pickup === Drop) {
+                    Swal.fire({
+                        // icon: 'warning',
+                        title: 'Invalid Selection',
+                        text: 'Pickup and Drop locations cannot be the same. Please select different locations.',
+                        confirmButtonText: 'OK',
+                        customClass: 'sweet-alerts',
+                    });
+                    return; // Stop execution if the locations are the same
+                }
                 const tour_type = '1';
                 const days = '0';
                 const send_sms = '1';
@@ -789,6 +810,16 @@ const AddTaxiBookings: React.FC = () => {
                     // console.log(Pickup);
                     const DropLocationElement = document.getElementById('droplocation1') as HTMLInputElement;
                     const Drop = DropLocationElement.value;
+                    if (Pickup === Drop) {
+                        Swal.fire({
+                            // icon: 'warning',
+                            title: 'Invalid Selection',
+                            text: 'Pickup and Drop locations cannot be the same. Please select different locations.',
+                            confirmButtonText: 'OK',
+                            customClass: 'sweet-alerts',
+                        });
+                        return; // Stop execution if the locations are the same
+                    }
                     // console.log(Drop);
                     const tour_type = '2';
                     const send_sms = '1';
@@ -877,6 +908,16 @@ const AddTaxiBookings: React.FC = () => {
                 // console.log(Pickup);
                 const DropLocationElement = document.getElementById('droplocation1') as HTMLInputElement;
                 const Drop = DropLocationElement.value;
+                if (Pickup === Drop) {
+                    Swal.fire({
+                        // icon: 'warning',
+                        title: 'Invalid Selection',
+                        text: 'Pickup and Drop locations cannot be the same. Please select different locations.',
+                        confirmButtonText: 'OK',
+                        customClass: 'sweet-alerts',
+                    });
+                    return; // Stop execution if the locations are the same
+                }
                 const tour_type = '2';
 
                 // const user_type  ='userRole';
@@ -972,6 +1013,17 @@ const AddTaxiBookings: React.FC = () => {
                     // console.log(Pickup);
                     const DropLocationElement = document.getElementById('droplocation2') as HTMLInputElement;
                     const Drop = DropLocationElement.value;
+
+                    if (Pickup === Drop) {
+                        Swal.fire({
+                            // icon: 'warning',
+                            title: 'Invalid Selection',
+                            text: 'Pickup and Drop locations cannot be the same. Please select different locations.',
+                            confirmButtonText: 'OK',
+                            customClass: 'sweet-alerts',
+                        });
+                        return; // Stop execution if the locations are the same
+                    }
                     // console.log(Pickup);
                     const tour_type = '0';
                     const send_sms = '1';

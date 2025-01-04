@@ -331,6 +331,16 @@ const AddBusBookings: React.FC = () => {
                 const Drop = DropocationElement.value;
                 const BoardingLocationElement = document.getElementById('boarding') as HTMLInputElement;
                 const Boarding = BoardingLocationElement.value;
+                 if (Pickup === Drop) {
+                                                            Swal.fire({
+                                                                // icon: 'warning',
+                                                                title: 'Invalid Selection',
+                                                                text: 'Pickup and Drop locations cannot be the same. Please select different locations.',
+                                                                confirmButtonText: 'OK',
+                                                                customClass: 'sweet-alerts',
+                                                            });
+                                                            return; // Stop execution if the locations are the same
+                                                        }
                 const send_sms = '1';
                 const send_email = '1';
                 const formData = new URLSearchParams();

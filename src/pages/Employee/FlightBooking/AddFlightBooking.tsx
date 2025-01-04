@@ -361,7 +361,16 @@ const AddTaxiBookings: React.FC = () => {
 
             if (access_token && admin_id && subgroup_id && group_id && user_type) {
                 // const token ='f1f3402b6adbcf051f458ade9733abbd';
-
+ if (FromCity === ToCity) {
+                                                            Swal.fire({
+                                                                // icon: 'warning',
+                                                                title: 'Invalid Selection',
+                                                                text: 'From and To Airport cannot be the same. Please select different Airport.',
+                                                                confirmButtonText: 'OK',
+                                                                customClass: 'sweet-alerts',
+                                                            });
+                                                            return; // Stop execution if the locations are the same
+                                                        }
                 // const user_type  ='userRole';
                 const send_sms = '1';
                 const send_email = '1';

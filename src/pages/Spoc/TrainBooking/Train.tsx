@@ -215,6 +215,22 @@ const OrderSorting: React.FC = () => {
         const workbook = XLSX.utils.book_new();
         XLSX.utils.book_append_sheet(workbook, worksheet, 'Report');
         XLSX.writeFile(workbook, 'Train_Report.xlsx');
+        setModal1(false);
+        setInputValues({
+            fromdate: '',
+            todate: '',
+            bookingtype: '',
+            people_id: '',
+            Assessment_code: '',
+            Data: '',
+            Comment: '',
+            reference_no2: '',
+            spoc_name2: '',
+            prn_no1: '',
+            city1: '',
+            date2: '',
+            Comment1:'',
+        })
     };
     const [invoiceStatus, setInvoiceStatus] = useState('');
     useEffect(() => {
@@ -1501,7 +1517,8 @@ const OrderSorting: React.FC = () => {
                             <div className="fixed inset-0" />
                         </Transition.Child>
                         <div className="fixed inset-0 z-[999] overflow-y-auto bg-[black]/60">
-                            <div className="flex min-h-screen items-start justify-center px-4">
+                          
+                        <div className="flex min-h-screen items-start justify-center px-4" style={{ width: '30%', margin: 'auto' }}>
                                 <Transition.Child
                                     as={Fragment}
                                     enter="ease-out duration-300"
@@ -1513,14 +1530,14 @@ const OrderSorting: React.FC = () => {
                                 >
                                     <Dialog.Panel as="div" className="panel my-8 w-full max-w-lg overflow-hidden rounded-lg border-0 p-0 text-black dark:text-white-dark">
                                         <div className="flex items-center justify-between bg-[#fbfbfb] px-5 py-3 dark:bg-[#121c2c]">
-                                            <div className="text-lg font-bold">Download Report</div>
+                                            <div className="text-sm font-bold">Download Report</div>
                                             <button type="button" className="text-white-dark hover:text-dark" style={{ color: 'red' }} onClick={() => handleClear()}>
                                                 <IconX />
                                             </button>
                                         </div>
                                         <div className="p-5">
                                             <form className="space-y-2 center" onSubmit={handleDownloadClick}>
-                                                <div className="flex flex-row items-center w-full gap-4 mt-5">
+                                                <div className="flex flex-row items-center w-full gap-4">
                                                     <label htmlFor="horizontalAssessmentCode" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                                         Form Date
                                                     </label>
@@ -1582,7 +1599,7 @@ const OrderSorting: React.FC = () => {
                                                 </div> */}
                                                 {error && <div className="text-red-500">{error}</div>}
                                                 <div className="mt-8 flex items-center justify-end">
-                                                    <button type="button" className="btn btn-danger test2 danger" onClick={() => handleClear()}>
+                                                    <button type="button" className="btn btn-danger danger test2" onClick={() => setModal1(false)}>
                                                         Close
                                                     </button>
                                                     <button
@@ -1590,7 +1607,7 @@ const OrderSorting: React.FC = () => {
                                                         className="btn btn-primary button_color test2 ltr:ml-4 rtl:mr-4"
                                                         disabled={buttonDisabled} // Disable button based on state
                                                     >
-                                                        Download Report
+                                                        Download
                                                     </button>
                                                 </div>
                                             </form>

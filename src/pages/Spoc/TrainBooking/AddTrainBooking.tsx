@@ -663,7 +663,17 @@ const AddTrainBookings: React.FC = () => {
                             formData.append(`id_proof_no_${index + 1}`, (emp as Employee).id_proof_no);
                         }
                     });
-
+                 
+                    if (FromCity === ToCity) {
+                        Swal.fire({
+                            // icon: 'warning',
+                            title: 'Invalid Selection',
+                            text: 'From and To Station cannot be the same. Please select different Station.',
+                            confirmButtonText: 'OK',
+                            customClass: 'sweet-alerts',
+                        });
+                        return; // Stop execution if the locations are the same
+                    }
                     // console.log('Form Data:', formData.toString());
                     const confirmation = await Swal.fire({
                         title: 'Confirm Booking',
@@ -709,6 +719,7 @@ const AddTrainBookings: React.FC = () => {
             }
             if (hasSingleEmployee === 1) {
                 if (access_token && admin_id && subgroup_id && group_id && user_type) {
+                    
                     const formData = new URLSearchParams();
                     const send_sms = '1';
                     const send_email = '1';
@@ -754,7 +765,36 @@ const AddTrainBookings: React.FC = () => {
                     formData.append('gender_1', '');
                     formData.append('id_proof_type_1', '');
                     formData.append('id_proof_no_1', '');
-
+                    if (FromCity === ToCity) {
+                        Swal.fire({
+                            // icon: 'warning',
+                            title: 'Invalid Selection',
+                            text: 'From and To Station cannot be the same. Please select different Station.',
+                            confirmButtonText: 'OK',
+                            customClass: 'sweet-alerts',
+                        });
+                        return; // Stop execution if the locations are the same
+                    }
+                    if (FromCity === ToCity) {
+                        Swal.fire({
+                            // icon: 'warning',
+                            title: 'Invalid Selection',
+                            text: 'From and To Airport cannot be the same. Please select different Station.',
+                            confirmButtonText: 'OK',
+                            customClass: 'sweet-alerts',
+                        });
+                        return; // Stop execution if the locations are the same
+                    }
+                    if (FromCity === ToCity) {
+                        Swal.fire({
+                            // icon: 'warning',
+                            title: 'Invalid Selection',
+                            text: 'From and To Station cannot be the same. Please select different Station.',
+                            confirmButtonText: 'OK',
+                            customClass: 'sweet-alerts',
+                        });
+                        return; // Stop execution if the locations are the same
+                    }
                     // console.log('Form Data:', formData.toString());
                     const confirmation = await Swal.fire({
                         title: 'Confirm Booking',
@@ -949,16 +989,16 @@ const AddTrainBookings: React.FC = () => {
         }),
     };
     const customStyles = {
-        option: (provided :any , state :any) => ({
-          ...provided,
-          fontSize: '10px', // Adjust font size
-          padding: '10px',  // Optional: Adjust padding
-          backgroundColor: state.isFocused ? '#f0f0f0' : 'white', // Highlight on hover
-          color: state.isFocused ? '#333' : '#000',               // Change text color
-          cursor: 'pointer',    
+        option: (provided: any, state: any) => ({
+            ...provided,
+            fontSize: '10px', // Adjust font size
+            padding: '10px', // Optional: Adjust padding
+            backgroundColor: state.isFocused ? '#f0f0f0' : 'white', // Highlight on hover
+            color: state.isFocused ? '#333' : '#000', // Change text color
+            cursor: 'pointer',
         }),
-      };
-    
+    };
+
     return (
         <div className="panel" id="justify_pills">
             <div className="text-center">
@@ -1392,7 +1432,7 @@ const AddTrainBookings: React.FC = () => {
                                             </label>
                                             <div className="grid lg:grid-cols-4 mt-3 w-full">
                                                 <div className="mb-3">
-                                                <Select
+                                                    <Select
                                                         id={`employee${index + 1}`}
                                                         className="Select2"
                                                         options={availableOptions}
@@ -1412,7 +1452,7 @@ const AddTrainBookings: React.FC = () => {
                                                         isSearchable
                                                         isClearable
                                                         menuPortalTarget={document.body}
-                                                        menuPlacement='auto'
+                                                        menuPlacement="auto"
                                                         styles={customStyles}
                                                     />
                                                     {reqerrors[employeeKey] && <div className="error">{reqerrors[employeeKey]}</div>}

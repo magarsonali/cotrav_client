@@ -439,8 +439,20 @@ const [buttonDisabled, setButtonDisabled] = useState(false);
                     formData.append('id_proof_type_1', '');
                     formData.append('id_proof_no_1', '');
                     
-                   
-                    // console.log('Form Data:', formData.toString());
+                      console.log('hello');
+                                       console.log(FromCity);
+                                       console.log(ToCity);
+                                       if (FromCity === ToCity) {
+                                           Swal.fire({
+                                               // icon: 'warning',
+                                               title: 'Invalid Selection',
+                                               text: 'From and To Station cannot be the same. Please select different Station.',
+                                               confirmButtonText: 'OK',
+                                               customClass: 'sweet-alerts',
+                                           });
+                                           return; // Stop execution if the locations are the same
+                                       }
+                                  
                     const confirmation = await Swal.fire({
                         title: 'Confirm Booking',
                         html: '<span style="color: green;">Are you sure you want to add the train booking?</span>',
