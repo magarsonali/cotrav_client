@@ -439,9 +439,7 @@ const [buttonDisabled, setButtonDisabled] = useState(false);
                     formData.append('id_proof_type_1', '');
                     formData.append('id_proof_no_1', '');
                     
-                      console.log('hello');
-                                       console.log(FromCity);
-                                       console.log(ToCity);
+                      
                                        if (FromCity === ToCity) {
                                            Swal.fire({
                                                // icon: 'warning',
