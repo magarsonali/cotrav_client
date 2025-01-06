@@ -105,7 +105,7 @@ const Hotel : React.FC = () => {
     const [paidRecordData, setPaidRecordsData] = useState<RowData[]>([]);
     const [booking, setBooking] = useState([]);
     const access_token = localStorage.getItem('admin_access_token');
-
+const has_assessment_codes =localStorage.getItem('has_assessment_code')=='1';
     const [search, setSearch] = useState('');
     const [sortStatus, setSortStatus] = useState<DataTableSortStatus>({ columnAccessor: 'reference_no', direction: 'asc' });
     const [loading, setLoading] = useState(true); // State to track loading
@@ -210,6 +210,23 @@ const Hotel : React.FC = () => {
         const workbook = XLSX.utils.book_new();
         XLSX.utils.book_append_sheet(workbook, worksheet, 'Report');
         XLSX.writeFile(workbook, 'Hotel_Report.xlsx');
+        setModal1(false);
+        setInputValues({
+          fromdate: '',
+          todate: '',
+          bookingtype: '',
+          people_id: '',
+          Assessment_code: '',
+          Data: '',
+          Comment:'',
+          reference_no3: '',
+          // pickup_location2: string;
+          // pickup_datetime2: string;
+          spoc_name3: '',
+          prn_no2: '',
+          city2: '',
+          date3: '',
+        })
     };
     const [invoiceStatus, setInvoiceStatus] = useState('');
     useEffect(() => {
@@ -1221,7 +1238,7 @@ const Hotel : React.FC = () => {
                             <div className="fixed inset-0" />
                         </Transition.Child>
                         <div className="fixed inset-0 z-[999] overflow-y-auto bg-[black]/60">
-                            <div className="flex min-h-screen items-start justify-center px-4">
+                        <div className="flex min-h-screen items-start justify-center px-4" style={{ width: '30%', margin: 'auto' }}>
                                 <Transition.Child
                                     as={Fragment}
                                     enter="ease-out duration-300"
@@ -1283,7 +1300,7 @@ const Hotel : React.FC = () => {
                                                         <option value="service_date">Service Date</option>
                                                     </select>
                                                 </div>
-                                               
+                                               {has_assessment_codes && (
                                                 <div className="flex flex-row items-center w-full gap-4">
                                                     <label htmlFor="horizontalAssessmentCode" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                                         Select Assessment
@@ -1304,6 +1321,7 @@ const Hotel : React.FC = () => {
                                                             ))}
                                                     </select>
                                                 </div>
+                                               )}
                                                 {error && <div className="text-red-500">{error}</div>}
                                                 <div className="mt-8 flex items-center justify-end">
                                                     <button type="button" className="btn btn-danger danger test2" onClick={handleClear}>

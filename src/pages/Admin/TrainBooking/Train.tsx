@@ -210,6 +210,21 @@ const Train : React.FC = () => {
         const workbook = XLSX.utils.book_new();
         XLSX.utils.book_append_sheet(workbook, worksheet, 'Report');
         XLSX.writeFile(workbook, 'Train_Report.xlsx');
+        setModal1(false);
+        setInputValues({
+          fromdate: '',
+          todate: '',
+          bookingtype: '',
+          people_id: '',
+          Assessment_code: '',
+          Data: '',
+          Comment:'',
+          reference_no2: '',
+         spoc_name2:'',
+          prn_no1:'',
+          city1:'',
+          date2:'',
+        })
     };
     const [invoiceStatus, setInvoiceStatus] = useState('');
     useEffect(() => {
@@ -1218,7 +1233,7 @@ const formatDate = (dateString: string) => {
                             <div className="fixed inset-0" />
                         </Transition.Child>
                         <div className="fixed inset-0 z-[999] overflow-y-auto bg-[black]/60">
-                            <div className="flex min-h-screen items-start justify-center px-4">
+                        <div className="flex min-h-screen items-start justify-center px-4" style={{ width: '30%', margin: 'auto' }}>
                                 <Transition.Child
                                     as={Fragment}
                                     enter="ease-out duration-300"
@@ -1280,7 +1295,7 @@ const formatDate = (dateString: string) => {
                                                         <option value="service_date">Service Date</option>
                                                     </select>
                                                 </div>
-                                               
+                                                {has_assessment_codes && (
                                                 <div className="flex flex-row items-center w-full gap-4">
                                                     <label htmlFor="horizontalAssessmentCode" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                                         Select Assessment
@@ -1301,6 +1316,7 @@ const formatDate = (dateString: string) => {
                                                             ))}
                                                     </select>
                                                 </div>
+                                                )}
                                                 {error && <div className="text-red-500">{error}</div>}
                                                 <div className="mt-8 flex items-center justify-end">
                                                     <button type="button" className="btn btn-danger danger test2" onClick={handleClear}>
@@ -1311,7 +1327,7 @@ const formatDate = (dateString: string) => {
                                                         className="btn btn-primary button_color test2 ltr:ml-4 rtl:mr-4"
                                                         disabled={buttonDisabled} // Disable button based on state
                                                     >
-                                                        Download Report
+                                                        Download 
                                                     </button>
                                                 </div>
                                             </form>

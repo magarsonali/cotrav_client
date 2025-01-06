@@ -551,6 +551,16 @@ async function checkBookingAvailability(departureDate: string, employeeIds: stri
                     const send_sms = '1';
                     const send_email = '1';
                     const formData = new URLSearchParams();
+                    if (FromCity === ToCity) {
+                        Swal.fire({
+                            // icon: 'warning',
+                            title: 'Invalid Selection',
+                            text: 'From and To Airport cannot be the same. Please select different Airport.',
+                            confirmButtonText: 'OK',
+                            customClass: 'sweet-alerts',
+                        });
+                        return; // Stop execution if the locations are the same
+                    }
                     formData.append('access_token', access_token);
                     formData.append('has_single_employee', hasSingleEmployee.toString());
                     formData.append('admin_id', admin_id);
@@ -701,6 +711,16 @@ async function checkBookingAvailability(departureDate: string, employeeIds: stri
                     const send_sms = '1';
                     const send_email = '1';
                     const formData = new URLSearchParams();
+                    if (FromCity === ToCity) {
+                        Swal.fire({
+                            // icon: 'warning',
+                            title: 'Invalid Selection',
+                            text: 'From and To Airport cannot be the same. Please select different Airport.',
+                            confirmButtonText: 'OK',
+                            customClass: 'sweet-alerts',
+                        });
+                        return; // Stop execution if the locations are the same
+                    }
                     formData.append('access_token', access_token);
                     formData.append('has_single_employee', hasSingleEmployee.toString());
                     formData.append('admin_id', admin_id);

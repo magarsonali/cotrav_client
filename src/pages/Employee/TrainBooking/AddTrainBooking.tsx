@@ -398,6 +398,16 @@ const [buttonDisabled, setButtonDisabled] = useState(false);
            
                 if (access_token && admin_id && subgroup_id && group_id && user_type) {
                     const formData = new URLSearchParams();
+                    if (FromCity === ToCity) {
+                        Swal.fire({
+                            // icon: 'warning',
+                            title: 'Invalid Selection',
+                            text: 'From and To Station cannot be the same. Please select different Station.',
+                            confirmButtonText: 'OK',
+                            customClass: 'sweet-alerts',
+                        });
+                        return; // Stop execution if the locations are the same
+                    }
                     const send_sms='1';
                     const send_email ='1';
                     formData.append('access_token', access_token);

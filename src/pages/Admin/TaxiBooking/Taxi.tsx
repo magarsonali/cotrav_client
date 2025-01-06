@@ -17,6 +17,8 @@ import Swal from 'sweetalert2';
 import Flatpickr from 'react-flatpickr';
 import { format } from 'date-fns'; // Import date-fns to handle date formatting
 import 'flatpickr/dist/flatpickr.css';
+import Select, { StylesConfig } from 'react-select';
+import { SingleValue } from 'react-select';
 interface RowData {
     [key: string]: string;
     reference_no: string;
@@ -46,6 +48,7 @@ interface VisibleButtons {
     [key: string]: boolean;
 }
 interface InputState {
+    id: string;
     fromdate: string;
     todate: string;
     bookingtype: string;
@@ -90,7 +93,7 @@ const Taxi: React.FC = () => {
     const [correactionRecords, setCorreactionRecords] = useState<RowData[]>([]);
     const [unpaidRecords, setUnpaidRecords] = useState<RowData[]>([]);
     const [paidRecords, setPaidRecords] = useState<RowData[]>([]);
-
+    const has_assessment_codes = localStorage.getItem('admin_has_assessment_codes') == '1';
     const [unassignedRecordsData, setUnAssignedRecordsData] = useState<RowData[]>([]);
     const [assignedRecordsData, setAssignedRecordsData] = useState<RowData[]>([]);
     const [archivedRecordsData, setArchivedRecordsData] = useState<RowData[]>([]);
@@ -102,8 +105,8 @@ const Taxi: React.FC = () => {
     const [unpaidRecordsData, setUnpaidRecordsData] = useState<RowData[]>([]);
     const [paidRecordData, setPaidRecordsData] = useState<RowData[]>([]);
     const [recordsData, setRecordsData] = useState<RowData[]>([]);
-    const [employee, setEmployee] = useState<Employee[]>([]);
-    const [assessment, setAssessment] = useState<Assessment_code[]>([]);
+
+    
     const [booking, setBooking] = useState([]);
     const access_token = localStorage.getItem('admin_access_token');
     const admin_id = localStorage.getItem('admin_admin_id');
@@ -115,6 +118,7 @@ const Taxi: React.FC = () => {
     const [downloadData, setDownloadData] = useState<Booking[]>([]);
     const [invoiceStatus, setInvoiceStatus] = useState('');
     const [InputValues, setInputValues] = useState<InputState>({
+        id: '',
         fromdate: '',
         todate: '',
         bookingtype: '',
@@ -228,7 +232,7 @@ const Taxi: React.FC = () => {
                 formData.append('from_date', InputValues.fromdate);
                 formData.append('to_date', InputValues.todate);
                 formData.append('date_type', InputValues.Data);
-                formData.append('people_id', InputValues.people_id);
+                formData.append('people_id', InputValues.id);
                 formData.append('ass_code', InputValues.Assessment_code);
                 // console.log(formData.toString());
                 const response = await fetch(`${API_BASE_URL}/taxis/getAdminTaxiBookingReport`, {
@@ -283,6 +287,21 @@ const Taxi: React.FC = () => {
         const workbook = XLSX.utils.book_new();
         XLSX.utils.book_append_sheet(workbook, worksheet, 'Report');
         XLSX.writeFile(workbook, 'Taxi_Report.xlsx');
+        setModal1(false);
+        setInputValues({
+            id: '',
+            fromdate: '',
+            todate: '',
+            bookingtype: '',
+            people_id: '',
+            Assessment_code: '',
+            Data: '',
+            Comment: '',
+            reference_no: '',
+            date: '',
+            pickup_location: '',
+            spoc_name: '',
+        })
     };
 
     const handleSearch = () => {
@@ -302,7 +321,7 @@ const Taxi: React.FC = () => {
         // Navigate if at least one field is filled
         navigate('/admin/taxi/SearchTaxi', { state: { InputValues } });
     };
-
+    const [employee, setEmployee] = useState<Employee[]>([]);
     useEffect(() => {
         EmployeeData();
     }, []);
@@ -337,6 +356,10 @@ const Taxi: React.FC = () => {
             // console.error('Error fetching data');
         }
     };
+    const spocOptions = employee.map((Employee) => ({
+        value: Employee.id,
+        label: `${Employee.people_name} (${Employee.people_cid})`,
+    }));
 
     useEffect(() => {
         loderData();
@@ -465,34 +488,7 @@ const Taxi: React.FC = () => {
         }
     };
 
-    // useEffect(() => {
-    //     fetchEmployee();
-    // }, []);
-
-    // Function to fetch cities
-    // const fetchEmployee = async () => {
-    //     try {
-    //         const access_token = '04f21750417c7b65f5860c4d8609946d';
-    //         const formData = new URLSearchParams();
-    //         formData.append('access_token', access_token);
-
-    //         const response = await fetch('https://corporate.taxivaxi.com/api/employeeBySpoc', {
-    //             method: 'POST',
-    //             headers: {
-    //                 'Content-Type': 'application/x-www-form-urlencoded',
-    //             },
-    //             body: formData.toString(),
-    //         });
-    //         const data = await response.json();
-    //         // console.log(data);
-    //         const data2 = data.response.People;
-    //         // console.log(data2);
-    //         setEmployee(data2); // Set the fetched cities to state
-    //     } catch (error) {
-    //         console.error('Error fetching :', error);
-    //     }
-    // };
-
+   
     useEffect(() => {
         fetchbooking();
     }, []);
@@ -1016,11 +1012,11 @@ const Taxi: React.FC = () => {
                         Swal.fire({
                             title: 'Booking Accepted',
                             html: `<span style="color: green;">The booking has been successfully accept</span><br/><span style="color:blue;">Booking ID: ${referenceNo}</span>`,
-                            
+
                             icon: 'success',
                             customClass: 'sweet-alerts',
                         });
-                
+
                         // Update state or handle successful approval
                         // Swal.fire('Approved!', 'The booking has been approved.', 'success');
 
@@ -1042,7 +1038,6 @@ const Taxi: React.FC = () => {
         }
     };
 
-
     useEffect(() => {
         // Retrieve hidden IDs from local storage on initial load
         const storedHiddenIds = localStorage.getItem('hiddenIds');
@@ -1050,6 +1045,8 @@ const Taxi: React.FC = () => {
             setHiddenIds(JSON.parse(storedHiddenIds));
         }
     }, []);
+
+    const [assessment, setAssessment] = useState<any[]>([]);;
     useEffect(() => {
         AssessmentCode();
     }, []);
@@ -1087,6 +1084,10 @@ const Taxi: React.FC = () => {
             // console.error('Error fetching data');
         }
     };
+    const assessments = assessment.map((assessments) => ({
+        value: assessments.id,
+        label: `${assessments.assessment_code}`,
+    }));
 
     const [modal5, setModal5] = useState(false);
     const [selectedRowData, setSelectedRowData] = useState<RowData | null>(null);
@@ -1151,10 +1152,8 @@ const Taxi: React.FC = () => {
                                 const iconElement = document.querySelector('.swal2-icon.no-circle') as HTMLElement;
                                 if (iconElement) {
                                     iconElement.style.borderColor = 'red'; // Set the border color of the icon
-                                   
                                 }
                             },
-                      
                         }).then((result) => {
                             if (result.isConfirmed) {
                                 window.location.reload(); // Reload the page after the user clicks "OK"
@@ -1179,6 +1178,7 @@ const Taxi: React.FC = () => {
         setModal2(false);
 
         setInputValues({
+            id: '',
             fromdate: '',
             todate: '',
             bookingtype: '',
@@ -1275,7 +1275,7 @@ const Taxi: React.FC = () => {
                             <div className="fixed inset-0" />
                         </Transition.Child>
                         <div className="fixed inset-0 z-[999] overflow-y-auto bg-[black]/60">
-                            <div className="flex min-h-screen items-start justify-center px-4">
+                            <div className="flex min-h-screen items-start justify-center px-4" style={{ width: '30%', margin: 'auto' }}>
                                 <Transition.Child
                                     as={Fragment}
                                     enter="ease-out duration-100" // Faster transition
@@ -1323,6 +1323,49 @@ const Taxi: React.FC = () => {
                                                 </div>
                                                 <div className="flex flex-row items-center w-full gap-6 sm:gap-4">
                                                     <label htmlFor="horizontalAssessmentCode" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                                        Select Employee
+                                                    </label>
+
+                                                    <Select
+                                                        id="horizontalSpocid"
+                                                        className="Select input"
+                                                        options={spocOptions} // Use `options` for react-select
+                                                        onChange={(selectedOption) => handleInputChange('id', selectedOption ? selectedOption.value : InputValues.id)}
+                                                        isClearable // For react-select, use `isClearable`
+                                                        required
+                                                    />
+                                                </div>
+                                                   {has_assessment_codes && (
+                                                   <div className="flex flex-row items-center w-full gap-4">
+                                                    <label htmlFor="horizontalAssessmentCode" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                                        Select Assessment
+                                                    </label>
+                                                    {/* <select
+                                                        id="ctnSelect1"
+                                                        className="form-select text-white-dark"
+                                                        value={InputValues.Assessment_code}
+                                                        onChange={(e) => handleInputChange('Assessment_code', e.target.value)}
+                                                    >
+                                                        <option value="">--Select Assessment--</option>
+                                                        {assessment.length > 0 &&
+                                                            assessment.map((Assessment_code) => (
+                                                                <option key={Assessment_code.id} value={Assessment_code.assessment_code}>
+                                                                    {Assessment_code.assessment_code}
+                                                                </option>
+                                                            ))}
+                                                    </select> */}
+                                                    <Select
+                                                        id="horizontalSpocid"
+                                                        className="Select input"
+                                                        options={assessments} // Use `options` for react-select
+                                                        onChange={(selectedassessment) => handleInputChange('id', selectedassessment ? selectedassessment.value : InputValues.id)}
+                                                        isClearable // For react-select, use `isClearable`
+                                                        required
+                                                    />
+                                                </div>
+                                                 )} 
+                                                <div className="flex flex-row items-center w-full gap-6 sm:gap-4">
+                                                    <label htmlFor="horizontalAssessmentCode" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                                         Select Date
                                                     </label>
                                                     <select
@@ -1337,44 +1380,8 @@ const Taxi: React.FC = () => {
                                                         <option value="service_date">Service Date</option>
                                                     </select>
                                                 </div>
-                                                <div className="flex flex-row items-center w-full gap-6 sm:gap-4">
-                                                    <label htmlFor="horizontalAssessmentCode" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                                        Select Employee
-                                                    </label>
-                                                    <select
-                                                        id="ctnSelect1"
-                                                        className="form-select text-white-dark"
-                                                        value={InputValues.people_id}
-                                                        onChange={(e) => handleInputChange('people_id', e.target.value)}
-                                                    >
-                                                        <option value="">--Select Employee--</option>
-                                                        {employee.length > 0 &&
-                                                            employee.map((Employee) => (
-                                                                <option key={Employee.id} value={Employee.id}>
-                                                                    {Employee.people_name}({Employee.people_cid})
-                                                                </option>
-                                                            ))}
-                                                    </select>
-                                                </div>
-                                                <div className="flex flex-row items-center w-full gap-4">
-                                                    <label htmlFor="horizontalAssessmentCode" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                                        Select Assessment
-                                                    </label>
-                                                    <select
-                                                        id="ctnSelect1"
-                                                        className="form-select text-white-dark"
-                                                        value={InputValues.Assessment_code}
-                                                        onChange={(e) => handleInputChange('Assessment_code', e.target.value)}
-                                                    >
-                                                        <option value="">--Select Assessment--</option>
-                                                        {assessment.length > 0 &&
-                                                            assessment.map((Assessment_code) => (
-                                                                <option key={Assessment_code.id} value={Assessment_code.assessment_code}>
-                                                                    {Assessment_code.assessment_code}
-                                                                </option>
-                                                            ))}
-                                                    </select>
-                                                </div>
+                                              
+                                             
                                                 {error && <div className="text-red-500">{error}</div>}
                                                 <div className="mt-8 flex items-center justify-end">
                                                     <button type="button" className="btn btn-danger danger test2" onClick={() => setModal1(false)}>
@@ -1385,7 +1392,7 @@ const Taxi: React.FC = () => {
                                                         className="btn btn-primary button_color test2 ltr:ml-4 rtl:mr-4"
                                                         disabled={buttonDisabled} // Disable button based on state
                                                     >
-                                                        Download Report
+                                                        Download
                                                     </button>
                                                 </div>
                                             </form>

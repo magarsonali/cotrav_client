@@ -617,6 +617,16 @@ const AddTrainBookings: React.FC = () => {
                     const send_sms = '1';
                     const send_email = '1';
                     const formData = new URLSearchParams();
+                    if (FromCity === ToCity) {
+                        Swal.fire({
+                            // icon: 'warning',
+                            title: 'Invalid Selection',
+                            text: 'From and To Station cannot be the same. Please select different Station.',
+                            confirmButtonText: 'OK',
+                            customClass: 'sweet-alerts',
+                        });
+                        return; // Stop execution if the locations are the same
+                    }
                     formData.append('access_token', access_token);
                     formData.append('has_single_employee', hasSingleEmployee.toString());
                     formData.append('admin_id', admin_id);
@@ -713,6 +723,16 @@ const AddTrainBookings: React.FC = () => {
                     const send_sms = '1';
                     const send_email = '1';
                     formData.append('access_token', access_token);
+                    if (FromCity === ToCity) {
+                        Swal.fire({
+                            // icon: 'warning',
+                            title: 'Invalid Selection',
+                            text: 'From and To Station cannot be the same. Please select different Station.',
+                            confirmButtonText: 'OK',
+                            customClass: 'sweet-alerts',
+                        });
+                        return; // Stop execution if the locations are the same
+                    }
                     formData.append('has_single_employee', hasSingleEmployee.toString());
                     formData.append('admin_id', admin_id);
                     formData.append('user_type', user_type);
@@ -849,49 +869,6 @@ const AddTrainBookings: React.FC = () => {
         }
     };
 
-    // console.log(rowAirport);
-
-    // const SortStation = (searchQuery: string, setFromCity: (value: string) => void) => {
-    //     const autocompleteList = document.getElementById('autocomplete-list');
-    //     const searchInput = document.getElementById('searchInput');
-
-    //     if (!autocompleteList || !searchInput) {
-    //         console.error('Autocomplete list or search input element not found');
-    //         return;
-    //     }
-
-    //     autocompleteList.innerHTML = ''; // Clear previous autocomplete results
-    //     const query = String(searchQuery).trim();
-
-    //     if (!query) return;
-
-    //     // Filter the station data based on the search query
-    //     const filteredData = station.filter(
-    //         (station: Stations) => station.station_name?.toLowerCase().includes(query.toLowerCase()) || station.station_code?.toLowerCase().includes(query.toLowerCase())
-    //     );
-
-    //     if (filteredData.length === 0) {
-    //         const noResultDiv = document.createElement('div');
-    //         noResultDiv.textContent = 'No results found';
-    //         autocompleteList.appendChild(noResultDiv);
-    //         return;
-    //     }
-
-    //     filteredData.forEach((station: Stations) => {
-    //         const optionDiv = document.createElement('div');
-    //         optionDiv.textContent = `${station.station_name} (${station.station_code})`;
-
-    //         // Add click event to select the option
-    //         optionDiv.addEventListener('click', function () {
-    //             const selectedText = optionDiv.textContent || '';
-    //             (searchInput as HTMLInputElement).value = selectedText; // Set input value
-    //             setFromCity(selectedText); // Update state with the selected station
-    //             autocompleteList.innerHTML = ''; // Clear the list after selection
-    //         });
-
-    //         autocompleteList.appendChild(optionDiv); // Add the option to the list
-    //     });
-    // };
     const SortStation = (searchQuery: string, setFromCity: (value: string) => void) => {
         const autocompleteList = document.getElementById('autocomplete-list');
         const searchInput = document.getElementById('searchInput');
@@ -994,48 +971,7 @@ const AddTrainBookings: React.FC = () => {
     };
 
 
-    // const SortStation2 = (searchQuery: string, setToCity: (value: string) => void) => {
-    //     const autocompleteList = document.getElementById('autocomplete-list2');
-    //     const searchInput = document.getElementById('searchInput2');
-
-    //     if (!autocompleteList || !searchInput) {
-    //         console.error('Autocomplete list or search input element not found');
-    //         return;
-    //     }
-
-    //     autocompleteList.innerHTML = ''; // Clear previous autocomplete results
-    //     const query = String(searchQuery).trim();
-
-    //     if (!query) return;
-
-    //     // Filter the station data based on the search query
-    //     const filteredData = station.filter(
-    //         (station: Stations) => station.station_name?.toLowerCase().includes(query.toLowerCase()) || station.station_code?.toLowerCase().includes(query.toLowerCase())
-    //     );
-
-    //     if (filteredData.length === 0) {
-    //         const noResultDiv = document.createElement('div');
-    //         noResultDiv.textContent = 'No results found';
-    //         autocompleteList.appendChild(noResultDiv);
-    //         return;
-    //     }
-
-    //     filteredData.forEach((station: Stations) => {
-    //         const optionDiv = document.createElement('div');
-    //         optionDiv.textContent = `${station.station_name} (${station.station_code})`;
-
-    //         // Add click event to select the option
-    //         optionDiv.addEventListener('click', function () {
-    //             const selectedText = optionDiv.textContent || '';
-    //             (searchInput as HTMLInputElement).value = selectedText; // Set input value
-    //             setToCity(selectedText); // Update state with the selected station
-    //             autocompleteList.innerHTML = ''; // Clear the list after selection
-    //         });
-
-    //         autocompleteList.appendChild(optionDiv); // Add the option to the list
-    //     });
-    // };
-
+   
     const selectStyles = {
         option: (styles: any, { isSelected }: any) => ({
             ...styles,

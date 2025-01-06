@@ -107,7 +107,7 @@ const Flight: React.FC = () => {
     const [modal1, setModal1] = useState(false);
     const [modal2, setModal2] = useState(false);
     const [error, setError] = useState<string>('');
-
+   
     const [InputValues, setInputValues] = useState<InputState>({
         fromdate: '',
         todate: '',
@@ -206,6 +206,23 @@ const Flight: React.FC = () => {
         const workbook = XLSX.utils.book_new();
         XLSX.utils.book_append_sheet(workbook, worksheet, 'Report');
         XLSX.writeFile(workbook, 'Flight_Report.xlsx');
+        setModal1(false);
+        setInputValues({
+            fromdate: '',
+            todate: '',
+            bookingtype: '',
+            people_id: '',
+            Assessment_code: '',
+            Data: '',
+            Comment: '', 
+            reference_no4: '',
+            // pickup_location2: string;
+            // pickup_datetime2: string;
+            spoc_name4: '',
+            prn_no3: '',
+            city3: '',
+            date4: '',
+        })
     };
     const [invoiceStatus, setInvoiceStatus] = useState('');
     useEffect(() => {
@@ -1137,7 +1154,7 @@ const Flight: React.FC = () => {
                             <div className="fixed inset-0" />
                         </Transition.Child>
                         <div className="fixed inset-0 z-[999] overflow-y-auto bg-[black]/60">
-                            <div className="flex min-h-screen items-start justify-center px-4">
+                        <div className="flex min-h-screen items-start justify-center px-4" style={{ width: '30%', margin: 'auto' }}>
                                 <Transition.Child
                                     as={Fragment}
                                     enter="ease-out duration-300"
@@ -1199,7 +1216,7 @@ const Flight: React.FC = () => {
                                                         <option value="service_date">Service Date</option>
                                                     </select>
                                                 </div>
-
+{has_assessment_codes && (
                                                 <div className="flex flex-row items-center w-full gap-4">
                                                     <label htmlFor="horizontalAssessmentCode" className="mb-0 w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                                         Select Assessment
@@ -1219,13 +1236,14 @@ const Flight: React.FC = () => {
                                                             ))}
                                                     </select>
                                                 </div>
+)}
                                                 {error && <div className="text-red-500">{error}</div>}
                                                 <div className="mt-8 flex items-center justify-end">
                                                     <button type="button" className="btn btn-danger danger test2" onClick={() => setModal1(false)}>
                                                         Close
                                                     </button>
                                                     <button type="submit" className="btn button_color btn-primary test2 ltr:ml-4 rtl:mr-4">
-                                                        Download Report
+                                                        Download 
                                                     </button>
                                                 </div>
                                             </form>

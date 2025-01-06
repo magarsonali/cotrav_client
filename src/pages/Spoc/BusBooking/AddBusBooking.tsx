@@ -400,9 +400,21 @@ const AddBusBookings: React.FC = () => {
 
                     const DropLocationElement = document.getElementById('dropLocation') as HTMLInputElement;
                     const drop = DropLocationElement.value;
+
                     // console.log(drop);
                     const BoardingLocationElement = document.getElementById('boarding') as HTMLInputElement;
                     const Boarding = BoardingLocationElement.value;
+                  
+                    if (pickup === drop) {
+                        Swal.fire({
+                            // icon: 'warning',
+                            title: 'Invalid Selection',
+                            text: 'Pickup and Drop locations cannot be the same. Please select different locations.',
+                            confirmButtonText: 'OK',
+                            customClass: 'sweet-alerts',
+                        });
+                        return; // Stop execution if the locations are the same
+                    }
                     // console.log(drop);
                     const send_sms = '1';
                     const send_email = '1';
@@ -449,6 +461,8 @@ const AddBusBookings: React.FC = () => {
                             formData.append(`id_proof_no_${index + 1}`, (emp as Employee).id_proof_no);
                         }
                     });
+                   
+                    // console.log('hello');
                     // formData.forEach( (val, key) =>{
                     //     console.log(key + " : " + val);
                     // })
@@ -506,6 +520,16 @@ const AddBusBookings: React.FC = () => {
                     // console.log(drop);
                     const BoardingLocationElement = document.getElementById('boarding') as HTMLInputElement;
                     const Boarding = BoardingLocationElement.value;
+                    if (pickup === drop) {
+                        Swal.fire({
+                            // icon: 'warning',
+                            title: 'Invalid Selection',
+                            text: 'Pickup and Drop locations cannot be the same. Please select different locations.',
+                            confirmButtonText: 'OK',
+                            customClass: 'sweet-alerts',
+                        });
+                        return; // Stop execution if the locations are the same
+                    }
                     const send_sms = '1';
                     const send_email = '1';
                     const formData = new URLSearchParams();
@@ -664,6 +688,7 @@ const AddBusBookings: React.FC = () => {
             return updatedDetails;
         });
     };
+   
 
     // const handleEvent = (employeeIndex: number, people_name: string) => {
     //     if (selectedEmployees.has(people_name) && previousSelections[employeeIndex] !== people_name) {
@@ -869,6 +894,7 @@ const AddBusBookings: React.FC = () => {
           cursor: 'pointer',    
         }),
       };
+
     return (
         <div className="panel" id="justify_pills">
             <div className="text-center">
