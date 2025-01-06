@@ -900,122 +900,251 @@ async function checkBookingAvailability(departureDate: string, employeeIds: stri
     const [fromCityIsoCountry, setFromCityIsoCountry] = useState(''); // Add this state for ISO country
     const [ToCityIsoCountry, setToCityIsoCountry] = useState(''); // Add this state for ISO country
 
+    // const SortAirport = (searchQuery: string, setFromCity: (value: string) => void) => {
+    //     const autocompleteList = document.getElementById('autocomplete-list');
+    //     const searchInput = document.getElementById('searchInput');
+
+    //     if (!autocompleteList || !searchInput) {
+    //         console.error('Autocomplete list or search input element not found');
+    //         return;
+    //     }
+
+    //     // Clear previous autocomplete results
+    //     autocompleteList.innerHTML = '';
+    //     const query = String(searchQuery).trim();
+
+    //     // Return if the search query is empty
+    //     if (!query) {
+    //         // console.log('Empty search query, returning...');
+    //         return;
+    //     }
+
+    //     // Ensure rowAirport is defined and is an array
+    //     if (!Array.isArray(rowAirport) || rowAirport.length === 0) {
+    //         console.error('rowAirport is not an array or is undefined:', rowAirport);
+    //         return;
+    //     }
+
+    //     // Filter the airport data based on the search query
+    //     const filteredData = rowAirport.filter(
+    //         (airport: Airport) => airport.airport_municipality?.toLowerCase().includes(query.toLowerCase()) || airport.airport_iata_code?.toLowerCase().includes(query.toLowerCase())
+    //     );
+
+    //     // Handle no matching results
+    //     if (filteredData.length === 0) {
+    //         const noResultDiv = document.createElement('div');
+    //         noResultDiv.textContent = 'No results found';
+    //         autocompleteList.appendChild(noResultDiv);
+    //         return;
+    //     }
+
+    //     // Populate the dropdown with filtered data
+    //     filteredData.forEach((airport: any) => {
+    //         const optionDiv = document.createElement('div');
+    //         optionDiv.textContent = `${airport.airport_municipality} - ${airport.airport_name} (${airport.airport_iata_code})`;
+
+    //         // Add click event to select the option
+    //         optionDiv.addEventListener('click', function () {
+    //             const selectedText = optionDiv.textContent || '';
+    //             const selectedIsoCountry = airport.airport_iso_country; // Capture the airport_iso_country
+
+    //             (searchInput as HTMLInputElement).value = selectedText; // Set input value
+    //             setFromCity(selectedText); // Update state with the selected airport
+    //             setFromCityIsoCountry(selectedIsoCountry); // Update state with the selected airport's ISO country
+
+    //             autocompleteList.innerHTML = ''; // Clear the list after selection
+    //         });
+
+    //         autocompleteList.appendChild(optionDiv); // Add the option to the list
+    //     });
+    // };
     const SortAirport = (searchQuery: string, setFromCity: (value: string) => void) => {
         const autocompleteList = document.getElementById('autocomplete-list');
         const searchInput = document.getElementById('searchInput');
-
+    
         if (!autocompleteList || !searchInput) {
             console.error('Autocomplete list or search input element not found');
             return;
         }
-
+    
         // Clear previous autocomplete results
         autocompleteList.innerHTML = '';
         const query = String(searchQuery).trim();
-
-        // Return if the search query is empty
+    
+        // Hide the autocomplete list if the query is empty
         if (!query) {
-            // console.log('Empty search query, returning...');
+            autocompleteList.style.display = 'none'; // Hide the dropdown
             return;
         }
-
+    
         // Ensure rowAirport is defined and is an array
         if (!Array.isArray(rowAirport) || rowAirport.length === 0) {
             console.error('rowAirport is not an array or is undefined:', rowAirport);
             return;
         }
-
+    
         // Filter the airport data based on the search query
         const filteredData = rowAirport.filter(
-            (airport: Airport) => airport.airport_municipality?.toLowerCase().includes(query.toLowerCase()) || airport.airport_iata_code?.toLowerCase().includes(query.toLowerCase())
+            (airport: Airport) =>
+                airport.airport_municipality?.toLowerCase().includes(query.toLowerCase()) ||
+                airport.airport_iata_code?.toLowerCase().includes(query.toLowerCase())
         );
-
+    
         // Handle no matching results
         if (filteredData.length === 0) {
             const noResultDiv = document.createElement('div');
             noResultDiv.textContent = 'No results found';
             autocompleteList.appendChild(noResultDiv);
+            autocompleteList.style.display = 'block'; // Show the list for "no results"
             return;
         }
-
+    
         // Populate the dropdown with filtered data
         filteredData.forEach((airport: any) => {
             const optionDiv = document.createElement('div');
             optionDiv.textContent = `${airport.airport_municipality} - ${airport.airport_name} (${airport.airport_iata_code})`;
-
+    
             // Add click event to select the option
-            optionDiv.addEventListener('click', function () {
+            optionDiv.addEventListener('click', () => {
                 const selectedText = optionDiv.textContent || '';
                 const selectedIsoCountry = airport.airport_iso_country; // Capture the airport_iso_country
-
+    
                 (searchInput as HTMLInputElement).value = selectedText; // Set input value
                 setFromCity(selectedText); // Update state with the selected airport
                 setFromCityIsoCountry(selectedIsoCountry); // Update state with the selected airport's ISO country
-
+    
                 autocompleteList.innerHTML = ''; // Clear the list after selection
+                autocompleteList.style.display = 'none'; // Hide the dropdown
             });
-
+    
             autocompleteList.appendChild(optionDiv); // Add the option to the list
         });
+    
+        autocompleteList.style.display = 'block'; // Show the list if there are results
     };
+    
     const SortAirport2 = (searchQuery: string, setToCity: (value: string) => void) => {
-        const autocompleteList2 = document.getElementById('autocomplete-list2');
-        const searchInput2 = document.getElementById('searchInput2');
-
-        if (!autocompleteList2 || !searchInput2) {
+        const autocompleteList = document.getElementById('autocomplete-list2');
+        const searchInput = document.getElementById('searchInput2');
+    
+        if (!autocompleteList || !searchInput) {
             console.error('Autocomplete list or search input element not found');
             return;
         }
-
+    
         // Clear previous autocomplete results
-        autocompleteList2.innerHTML = '';
+        autocompleteList.innerHTML = '';
         const query = String(searchQuery).trim();
-
-        // Return if the search query is empty
+    
+        // Hide the autocomplete list if the query is empty
         if (!query) {
-            // console.log('Empty search query, returning...');
+            autocompleteList.style.display = 'none'; // Hide the dropdown
             return;
         }
-
+    
         // Ensure rowAirport is defined and is an array
         if (!Array.isArray(rowAirport) || rowAirport.length === 0) {
             console.error('rowAirport is not an array or is undefined:', rowAirport);
             return;
         }
-
+    
         // Filter the airport data based on the search query
         const filteredData = rowAirport.filter(
-            (airport: Airport) => airport.airport_municipality?.toLowerCase().includes(query.toLowerCase()) || airport.airport_iata_code?.toLowerCase().includes(query.toLowerCase())
+            (airport: Airport) =>
+                airport.airport_municipality?.toLowerCase().includes(query.toLowerCase()) ||
+                airport.airport_iata_code?.toLowerCase().includes(query.toLowerCase())
         );
-
+    
         // Handle no matching results
         if (filteredData.length === 0) {
             const noResultDiv = document.createElement('div');
             noResultDiv.textContent = 'No results found';
-            autocompleteList2.appendChild(noResultDiv);
+            autocompleteList.appendChild(noResultDiv);
+            autocompleteList.style.display = 'block'; // Show the list for "no results"
             return;
         }
-
+    
         // Populate the dropdown with filtered data
         filteredData.forEach((airport: any) => {
             const optionDiv = document.createElement('div');
             optionDiv.textContent = `${airport.airport_municipality} - ${airport.airport_name} (${airport.airport_iata_code})`;
-
+    
             // Add click event to select the option
-            optionDiv.addEventListener('click', function () {
+            optionDiv.addEventListener('click', () => {
                 const selectedText = optionDiv.textContent || '';
                 const selectedIsoCountry = airport.airport_iso_country; // Capture the airport_iso_country
-
-                (searchInput2 as HTMLInputElement).value = selectedText; // Set input value
+    
+                (searchInput as HTMLInputElement).value = selectedText; // Set input value
                 setToCity(selectedText); // Update state with the selected airport
                 setToCityIsoCountry(selectedIsoCountry); // Update state with the selected airport's ISO country
-                console.log(ToCityIsoCountry)
-                autocompleteList2.innerHTML = ''; // Clear the list after selection
+    
+                autocompleteList.innerHTML = ''; // Clear the list after selection
+                autocompleteList.style.display = 'none'; // Hide the dropdown
             });
-
-            autocompleteList2.appendChild(optionDiv); // Add the option to the list
+    
+            autocompleteList.appendChild(optionDiv); // Add the option to the list
         });
+    
+        autocompleteList.style.display = 'block'; // Show the list if there are results
     };
+    // const SortAirport2 = (searchQuery: string, setToCity: (value: string) => void) => {
+    //     const autocompleteList2 = document.getElementById('autocomplete-list2');
+    //     const searchInput2 = document.getElementById('searchInput2');
+
+    //     if (!autocompleteList2 || !searchInput2) {
+    //         console.error('Autocomplete list or search input element not found');
+    //         return;
+    //     }
+
+    //     // Clear previous autocomplete results
+    //     autocompleteList2.innerHTML = '';
+    //     const query = String(searchQuery).trim();
+
+    //     // Return if the search query is empty
+    //     if (!query) {
+    //         // console.log('Empty search query, returning...');
+    //         return;
+    //     }
+
+    //     // Ensure rowAirport is defined and is an array
+    //     if (!Array.isArray(rowAirport) || rowAirport.length === 0) {
+    //         console.error('rowAirport is not an array or is undefined:', rowAirport);
+    //         return;
+    //     }
+
+    //     // Filter the airport data based on the search query
+    //     const filteredData = rowAirport.filter(
+    //         (airport: Airport) => airport.airport_municipality?.toLowerCase().includes(query.toLowerCase()) || airport.airport_iata_code?.toLowerCase().includes(query.toLowerCase())
+    //     );
+
+    //     // Handle no matching results
+    //     if (filteredData.length === 0) {
+    //         const noResultDiv = document.createElement('div');
+    //         noResultDiv.textContent = 'No results found';
+    //         autocompleteList2.appendChild(noResultDiv);
+    //         return;
+    //     }
+
+    //     // Populate the dropdown with filtered data
+    //     filteredData.forEach((airport: any) => {
+    //         const optionDiv = document.createElement('div');
+    //         optionDiv.textContent = `${airport.airport_municipality} - ${airport.airport_name} (${airport.airport_iata_code})`;
+
+    //         // Add click event to select the option
+    //         optionDiv.addEventListener('click', function () {
+    //             const selectedText = optionDiv.textContent || '';
+    //             const selectedIsoCountry = airport.airport_iso_country; // Capture the airport_iso_country
+
+    //             (searchInput2 as HTMLInputElement).value = selectedText; // Set input value
+    //             setToCity(selectedText); // Update state with the selected airport
+    //             setToCityIsoCountry(selectedIsoCountry); // Update state with the selected airport's ISO country
+    //             console.log(ToCityIsoCountry)
+    //             autocompleteList2.innerHTML = ''; // Clear the list after selection
+    //         });
+
+    //         autocompleteList2.appendChild(optionDiv); // Add the option to the list
+    //     });
+    // };
     const selectStyles = {
         option: (styles: any, { isSelected }: any) => ({
             ...styles,
@@ -1258,6 +1387,7 @@ async function checkBookingAvailability(departureDate: string, employeeIds: stri
                                         From City<span>*</span>
                                     </label>
                                     <div className="sm:flex-row flex-col center w-full">
+                                    <div className="autocomplete-container"style={{position: 'relative'}}>
                                         <input
                                             type="text"
                                             id="searchInput"
@@ -1274,7 +1404,8 @@ async function checkBookingAvailability(departureDate: string, employeeIds: stri
                                             autoComplete="off"
                                         />
 
-                                        <div id="autocomplete-list" className="autocomplete-items text-xs"></div>
+                                        <div id="autocomplete-list" className="autocomplete-items"></div>
+                                        </div>
 
                                         {/* <Controller
                                             name="from_city"
@@ -1307,6 +1438,7 @@ async function checkBookingAvailability(departureDate: string, employeeIds: stri
                                         To City<span>*</span>
                                     </label>
                                     <div className="sm:flex-row flex-col center w-full">
+                                    <div className="autocomplete-container"style={{position: 'relative'}}>
                                         <input
                                             type="text"
                                             id="searchInput2"
@@ -1323,7 +1455,8 @@ async function checkBookingAvailability(departureDate: string, employeeIds: stri
                                             // onBlur={handleCity()}
                                         />
 
-                                        <div id="autocomplete-list2" className="autocomplete-items text-xs"></div>
+                                        <div id="autocomplete-list2" className="autocomplete-items"></div>
+                                        </div>
                                         {/* <Controller
                                             name="to_city"
                                             control={control}

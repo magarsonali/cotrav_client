@@ -602,9 +602,9 @@ const AddTaxiBookings: React.FC = () => {
         autocompleteList.innerHTML = '';
         const query = String(searchQuery).trim();
     
-        // Return if the search query is empty
+        // Hide the autocomplete list if the query is empty
         if (!query) {
-            // console.log('Empty search query, returning...');
+            autocompleteList.style.display = 'none'; // Hide the dropdown
             return;
         }
     
@@ -616,7 +616,9 @@ const AddTaxiBookings: React.FC = () => {
     
         // Filter the airport data based on the search query
         const filteredData = rowAirport.filter(
-            (airport: Airport) => airport.airport_municipality?.toLowerCase().includes(query.toLowerCase()) || airport.airport_iata_code?.toLowerCase().includes(query.toLowerCase())
+            (airport: Airport) =>
+                airport.airport_municipality?.toLowerCase().includes(query.toLowerCase()) ||
+                airport.airport_iata_code?.toLowerCase().includes(query.toLowerCase())
         );
     
         // Handle no matching results
@@ -624,44 +626,49 @@ const AddTaxiBookings: React.FC = () => {
             const noResultDiv = document.createElement('div');
             noResultDiv.textContent = 'No results found';
             autocompleteList.appendChild(noResultDiv);
+            autocompleteList.style.display = 'block'; // Show the list for "no results"
             return;
         }
     
+        // Populate the dropdown with filtered data
         filteredData.forEach((airport: any) => {
             const optionDiv = document.createElement('div');
             optionDiv.textContent = `${airport.airport_municipality} - ${airport.airport_name} (${airport.airport_iata_code})`;
-
+    
             // Add click event to select the option
-            optionDiv.addEventListener('click', function () {
+            optionDiv.addEventListener('click', () => {
                 const selectedText = optionDiv.textContent || '';
                 const selectedIsoCountry = airport.airport_iso_country; // Capture the airport_iso_country
-
+    
                 (searchInput as HTMLInputElement).value = selectedText; // Set input value
                 setFromCity(selectedText); // Update state with the selected airport
                 setFromCityIsoCountry(selectedIsoCountry); // Update state with the selected airport's ISO country
-
+    
                 autocompleteList.innerHTML = ''; // Clear the list after selection
+                autocompleteList.style.display = 'none'; // Hide the dropdown
             });
-
+    
             autocompleteList.appendChild(optionDiv); // Add the option to the list
         });
+    
+        autocompleteList.style.display = 'block'; // Show the list if there are results
     };
     const SortAirport2 = (searchQuery: string, setToCity: (value: string) => void) => {
-        const autocompleteList2 = document.getElementById('autocomplete-list2');
-        const searchInput2 = document.getElementById('searchInput2');
+        const autocompleteList = document.getElementById('autocomplete-list2');
+        const searchInput = document.getElementById('searchInput2');
     
-        if (!autocompleteList2 || !searchInput2) {
+        if (!autocompleteList || !searchInput) {
             console.error('Autocomplete list or search input element not found');
             return;
         }
     
         // Clear previous autocomplete results
-        autocompleteList2.innerHTML = '';
+        autocompleteList.innerHTML = '';
         const query = String(searchQuery).trim();
     
-        // Return if the search query is empty
+        // Hide the autocomplete list if the query is empty
         if (!query) {
-            // console.log('Empty search query, returning...');
+            autocompleteList.style.display = 'none'; // Hide the dropdown
             return;
         }
     
@@ -673,14 +680,17 @@ const AddTaxiBookings: React.FC = () => {
     
         // Filter the airport data based on the search query
         const filteredData = rowAirport.filter(
-            (airport: Airport) => airport.airport_municipality?.toLowerCase().includes(query.toLowerCase()) || airport.airport_iata_code?.toLowerCase().includes(query.toLowerCase())
+            (airport: Airport) =>
+                airport.airport_municipality?.toLowerCase().includes(query.toLowerCase()) ||
+                airport.airport_iata_code?.toLowerCase().includes(query.toLowerCase())
         );
     
         // Handle no matching results
         if (filteredData.length === 0) {
             const noResultDiv = document.createElement('div');
             noResultDiv.textContent = 'No results found';
-            autocompleteList2.appendChild(noResultDiv);
+            autocompleteList.appendChild(noResultDiv);
+            autocompleteList.style.display = 'block'; // Show the list for "no results"
             return;
         }
     
@@ -688,21 +698,24 @@ const AddTaxiBookings: React.FC = () => {
         filteredData.forEach((airport: any) => {
             const optionDiv = document.createElement('div');
             optionDiv.textContent = `${airport.airport_municipality} - ${airport.airport_name} (${airport.airport_iata_code})`;
-
+    
             // Add click event to select the option
-            optionDiv.addEventListener('click', function () {
+            optionDiv.addEventListener('click', () => {
                 const selectedText = optionDiv.textContent || '';
                 const selectedIsoCountry = airport.airport_iso_country; // Capture the airport_iso_country
-
-                (searchInput2 as HTMLInputElement).value = selectedText; // Set input value
+    
+                (searchInput as HTMLInputElement).value = selectedText; // Set input value
                 setToCity(selectedText); // Update state with the selected airport
                 setToCityIsoCountry(selectedIsoCountry); // Update state with the selected airport's ISO country
-
-                autocompleteList2.innerHTML = ''; // Clear the list after selection
+    
+                autocompleteList.innerHTML = ''; // Clear the list after selection
+                autocompleteList.style.display = 'none'; // Hide the dropdown
             });
-
-            autocompleteList2.appendChild(optionDiv); // Add the option to the list
+    
+            autocompleteList.appendChild(optionDiv); // Add the option to the list
         });
+    
+        autocompleteList.style.display = 'block'; // Show the list if there are results
     };
 // const handleCity = ()=>{
 //     const City = document.getElementById('searchInput')
@@ -767,6 +780,7 @@ const AddTaxiBookings: React.FC = () => {
                                         From City<span>*</span>
                                     </label>
                                     <div className="sm:flex-row flex-col  w-full">
+                                    <div className="autocomplete-container"style={{position: 'relative'}}>
                                         <input
                                             type="text"
                                             id="searchInput"
@@ -785,7 +799,7 @@ const AddTaxiBookings: React.FC = () => {
                                         />
 
                                         <div id="autocomplete-list" className="autocomplete-items text-xs"></div>
-
+                                        </div>
                                         {/* <Controller
                                             name="from_city"
                                             control={control}
@@ -817,6 +831,7 @@ const AddTaxiBookings: React.FC = () => {
                                         To City<span>*</span>
                                     </label>
                                     <div className="sm:flex-row flex-col  w-full">
+                                    <div className="autocomplete-container"style={{position: 'relative'}}>
                                         <input
                                             type="text"
                                             id="searchInput2"
@@ -834,6 +849,7 @@ const AddTaxiBookings: React.FC = () => {
                                         />
 
                                         <div id="autocomplete-list2" className="autocomplete-items text-xs"></div>
+                                        </div>
                                         {/* <Controller
                                             name="to_city"
                                             control={control}

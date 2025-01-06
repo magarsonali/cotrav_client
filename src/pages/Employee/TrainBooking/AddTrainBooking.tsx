@@ -549,7 +549,7 @@ const fetchStation = async () => {
 const SortStation = (searchQuery: string, setFromCity: (value: string) => void) => {
     const autocompleteList = document.getElementById('autocomplete-list');
     const searchInput = document.getElementById('searchInput');
-    
+
     if (!autocompleteList || !searchInput) {
         console.error('Autocomplete list or search input element not found');
         return;
@@ -558,7 +558,10 @@ const SortStation = (searchQuery: string, setFromCity: (value: string) => void) 
     autocompleteList.innerHTML = ''; // Clear previous autocomplete results
     const query = String(searchQuery).trim();
 
-    if (!query) return;
+    if (!query) {
+        autocompleteList.style.display = 'none'; // Hide the list if query is empty
+        return;
+    }
 
     // Filter the station data based on the search query
     const filteredData = station.filter(
@@ -571,6 +574,7 @@ const SortStation = (searchQuery: string, setFromCity: (value: string) => void) 
         const noResultDiv = document.createElement('div');
         noResultDiv.textContent = 'No results found';
         autocompleteList.appendChild(noResultDiv);
+        autocompleteList.style.display = 'block'; // Show the list even for no results
         return;
     }
 
@@ -584,16 +588,18 @@ const SortStation = (searchQuery: string, setFromCity: (value: string) => void) 
             (searchInput as HTMLInputElement).value = selectedText; // Set input value
             setFromCity(selectedText); // Update state with the selected station
             autocompleteList.innerHTML = ''; // Clear the list after selection
+            autocompleteList.style.display = 'none'; // Hide the dropdown
         });
 
         autocompleteList.appendChild(optionDiv); // Add the option to the list
     });
-};
 
+    autocompleteList.style.display = 'block'; // Show the list if there are results
+};
 const SortStation2 = (searchQuery: string, setToCity: (value: string) => void) => {
     const autocompleteList = document.getElementById('autocomplete-list2');
     const searchInput = document.getElementById('searchInput2');
-    
+
     if (!autocompleteList || !searchInput) {
         console.error('Autocomplete list or search input element not found');
         return;
@@ -602,7 +608,10 @@ const SortStation2 = (searchQuery: string, setToCity: (value: string) => void) =
     autocompleteList.innerHTML = ''; // Clear previous autocomplete results
     const query = String(searchQuery).trim();
 
-    if (!query) return;
+    if (!query) {
+        autocompleteList.style.display = 'none'; // Hide the list if query is empty
+        return;
+    }
 
     // Filter the station data based on the search query
     const filteredData = station.filter(
@@ -615,6 +624,7 @@ const SortStation2 = (searchQuery: string, setToCity: (value: string) => void) =
         const noResultDiv = document.createElement('div');
         noResultDiv.textContent = 'No results found';
         autocompleteList.appendChild(noResultDiv);
+        autocompleteList.style.display = 'block'; // Show the list even for no results
         return;
     }
 
@@ -628,10 +638,13 @@ const SortStation2 = (searchQuery: string, setToCity: (value: string) => void) =
             (searchInput as HTMLInputElement).value = selectedText; // Set input value
             setToCity(selectedText); // Update state with the selected station
             autocompleteList.innerHTML = ''; // Clear the list after selection
+            autocompleteList.style.display = 'none'; // Hide the dropdown
         });
 
         autocompleteList.appendChild(optionDiv); // Add the option to the list
     });
+
+    autocompleteList.style.display = 'block'; // Show the list if there are results
 };
 
 const selectStyles = {
@@ -667,6 +680,7 @@ const selectStyles = {
                                     From Station<span>*</span>
                                     </label>
                                     <div className="sm:flex-row flex-col center w-full">
+                                    <div className="autocomplete-container"style={{position: 'relative'}}>
                                         <input
                                             type="text"
                                             id="searchInput"
@@ -686,7 +700,7 @@ const selectStyles = {
                                         />
 
                                         <div id="autocomplete-list" className="autocomplete-items text-xs"></div>
-
+                                        </div>
                                         {/* <Controller
                                             name="from_city"
                                             control={control}
@@ -717,6 +731,7 @@ const selectStyles = {
                                         To Station<span>*</span>
                                     </label>
                                     <div className="sm:flex-row flex-col center w-full">
+                                    <div className="autocomplete-container"style={{position: 'relative'}}>
                                         <input
                                             type="text"
                                             id="searchInput2"
@@ -735,6 +750,7 @@ const selectStyles = {
                                         />
 
                                         <div id="autocomplete-list2" className="autocomplete-items text-xs"></div>
+                                        </div>
                            {errors.to_station && <p style={{ color: 'red', fontSize: '10px' }}>{String(errors.to_station.message)}</p>}
                             
                         </div>

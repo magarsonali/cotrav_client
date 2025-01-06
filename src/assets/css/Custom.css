@@ -693,30 +693,36 @@ margin-left: auto;
     box-shadow: none !important;
 }
 
-.autocomplete-items {
-    /* border: 1px solid #d4d4d400; */
-    max-height: 200px;
-    overflow-y: auto;
-    background-color: white;
+.autocomplete-container {
     position: relative;
-    z-index: 99;
-    width: 80% !important;
 }
-.autocomplete-items div {
-    padding: 10px;
-    cursor: pointer;
-    border-bottom: 0.5px solid #302e2e52;
-    border-left: 0.5px solid #302e2e52;
-    border-right: 0.5px solid #302e2e52;
+
+#autocomplete-list , #autocomplete-list2 {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    z-index: 1000;
+    width: 80%;
+    max-height: 200px; /* Optional: limit the height of the dropdown */
+    overflow-y: auto; /* Optional: add scrolling if there are many options */
     background-color: white;
+    border: 1px solid #ccc;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    border-radius: 4px;
+    padding: 5px;
 }
+
+.autocomplete-items div {
+    padding: 8px;
+    cursor: pointer;
+}
+
 .autocomplete-items div:hover {
-    background-color: #ced4da;
+    background-color: #f0f0f0;
 }
-.auto-complete-container{
-    width: 300px !important;
-    z-index: 1100;
-}
+
 
 .success:hover{
     background-color:#00783c !important;

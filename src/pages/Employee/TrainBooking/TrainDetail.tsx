@@ -738,10 +738,11 @@ useEffect(() => {
                     </Transition>
                 </div>
             )}
-            <div className="panel">
+            
             <div className='flex flex-wrap justify-center '>
              <div className="timeline-container p-5">{renderTimeline()}</div>
             </div>
+            <div className="flex">
                 {Data && (
                     <div>
                         {loading ? ( // Display loader if loading state is true

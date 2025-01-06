@@ -462,7 +462,7 @@ const ActiveUnassignedHotelDetail: React.FC = () => {
     }
 
     // Approved Date with Icon and Arrow
-    if (BookingStatus === 'Approved' || BookingStatus === 'Assigned and Invoice Created' || BookingStatus === 'Rejected By Cotrav' || BookingStatus === 'Accepted By Cotrav' || BookingStatus === ' Assigned') {
+    if (BookingStatus === 'Approved' || BookingStatus === 'Assigned and Invoice Created' || BookingStatus === 'Rejected By Cotrav' || BookingStatus === 'Accepted By Cotrav' || BookingStatus === ' Assigned' || BookingStatus === 'Booking Requested') {
         steps.push(
             
             <div className="timeline-step" key="approved">
@@ -955,7 +955,10 @@ const ActiveUnassignedHotelDetail: React.FC = () => {
                                                                                 {rowData.auth_accept_time === '0000-00-00 00:00:00' || rowData.auth_accept_time === null ? 'NA' : formatDate(rowData.auth_accept_time)}
                                                                             </td>
                                                                         </tr>
-
+                                                                        <tr>
+                                                                            <td className="mb-5 mr-5 table-cell title">Booking Status</td>
+                                                                            <td className={`mb-5 mr-5 table-cell title ${getStatusClass(rowData.status)}`}>{rowData.status}</td>
+                                                                        </tr>
                                                                         {/* <tr>
                                             <td className="mb-5 mr-5 table-cell">Room Type Requested</td>
                                             <td className="mb-5 mr-5 table-cell">{rowData.room_type_name}<br/>{Data.room_type_2_name}</td>
