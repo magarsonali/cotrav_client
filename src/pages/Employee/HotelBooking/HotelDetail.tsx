@@ -13,6 +13,8 @@ import Swal from 'sweetalert2';
 import { FaStar } from 'react-icons/fa';
 import { Dialog, Transition } from '@headlessui/react';
 import IconX from '../../../components/Icon/IconX';
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import { faCancel, faCheckCircle, faExclamationCircle, faHotel, faPlaneDeparture } from '@fortawesome/free-solid-svg-icons';
 interface Passenger {
     people_cid: string;
     people_name: string;
@@ -58,6 +60,10 @@ interface PackageData {
     rating: string;
     issue_type: string;
     feedback_comment: string;
+    booking_date:string;
+    auth_accept_time:string;
+    taxivaxi_accept_time:string;
+    taxivaxi_assign_time:string;
     Feedback_Details: FeedbackDetails[];
 }
 interface Invoice {
@@ -109,6 +115,7 @@ const ActiveUnassignedHotelDetail: React.FC = () => {
     const [rating, setRating] = useState(0); // Track selected rating
     const [Comment, setComment] = useState('');
     const [modal1, setModal1] = useState(false);
+     const [BookingStatus, setBookingStatus] =useState('');
     const [userFeedback, setuserfeedback] = useState<FeedbackDetails[]>([])
     //    console.log(emp_id);
     const issues = (e: any) => {
@@ -149,7 +156,9 @@ const ActiveUnassignedHotelDetail: React.FC = () => {
 
                     const responseData = await response.json();
                     const data = responseData.response.BookingDetail;
+                    setBookingStatus(data.status);
                     const ref = data.reference_no;
+
                     setBooking_id(data.id);
                     setReference(ref);
                     const data2 = data.Feedback_type; // Feedback types array
@@ -425,8 +434,128 @@ const ActiveUnassignedHotelDetail: React.FC = () => {
     const handleClear = async () => {
         setModal1(false);
     }
+    const renderTimeline = () => {
+        const steps = [];
+        
+      
+    // Booking Date
+    steps.push(
+        <div className="timeline-step timeline" key="booking">
+           <FontAwesomeIcon icon={faCheckCircle} fill='Green' style={{ height: '30px' ,color:'green'}}/>
+            <div className="timeline-circle" style={{color:'#785eff'}}>Booking Date</div>
+            <div className="timeline-text">{formatDate(Data?.booking_date || 'NA')}</div>
+        </div>
+    );
+
+    // Arrow and Icon for Pending for Approval
+    if (BookingStatus === 'Pending for Approval') {
+        steps.push(
+            <div className="timeline-step " key="pending-approval">
+                <div className="timeline-arrow" style={{backgroundColor:"orange"}}></div>
+                <div className='timeline'>
+                <FontAwesomeIcon icon={faExclamationCircle} fill='orange' style={{ height: '30px' ,color:'orange'}}/>
+                <div className="timeline-circle"style={{color:'orange'}}>Approved Date</div>
+                <div className="timeline-text" >Pending</div>
+                </div>
+            </div>
+        );
+    }
+
+    // Approved Date with Icon and Arrow
+    if (BookingStatus === 'Approved' || BookingStatus === 'Assigned and Invoice Created' || BookingStatus === 'Rejected By Cotrav' || BookingStatus === 'Accepted By Cotrav' || BookingStatus === ' Assigned') {
+        steps.push(
+            
+            <div className="timeline-step" key="approved">
+                  {/* <FaStopCircle fill='#785eff' /> */}
+                <div className="timeline-arrow" style={{backgroundColor:"green"}}></div>
+              <div className='timeline'>
+              <FontAwesomeIcon icon={faCheckCircle} fill='Green' style={{ height: '30px' ,color:'green'}}/>
+                <div className="timeline-circle " style={{color:'orange'}}>Approved Date</div>
+                <div className="timeline-text">{formatDate(Data?.auth_accept_time || "")}</div>
+                </div>
+            </div>
+        );
+    }
+
+    // Rejected Date with Icon and Arrow
+    if (BookingStatus === 'Rejected By Cotrav') {
+        steps.push(
+            <div className="timeline-step" key="rejected">
+                {/* <FaStopCircle fill='#785eff' /> */}
+                <div className="timeline-arrow" style={{backgroundColor:"red"}}></div>
+                <div className='timeline'>
+                <FontAwesomeIcon icon={faCancel} fill='red' style={{ height: '25px' ,color:'red'}}/>
+                <div className="timeline-circle timeline" style={{color:'Red'}}>Cotrav Rejected Date</div>
+                <div className="timeline-text">{formatDate(Data?.taxivaxi_reject_time || '')}</div>
+                </div>
+            </div>
+        );
+    }
+
+    // Accepted by Cotrav Date with Icon and Arrow
+    if (BookingStatus === 'Accepted By Cotrav' || BookingStatus === 'Assigned' || BookingStatus === 'Assigned and Invoice Created') {
+        steps.push(
+            <div className="timeline-step" key="accepted-by-cotrav">
+                <div className="timeline-arrow" style={{backgroundColor:"green"}}></div>
+                <div className='timeline'>
+                <FontAwesomeIcon icon={faCheckCircle} fill='Green' style={{ height: '30px' ,color:'green'}}/>
+                <div className="timeline-circle timeline" style={{color:'Blue'}}>Cotrav Accepted Date</div>
+                <div className="timeline-text">{formatDate(Data?.taxivaxi_accept_time || 'NA')}</div>
+                </div>
+            </div>
+        );
+    }
+    if ( BookingStatus === 'Assigned' || BookingStatus === 'Assigned and Invoice Created') {
+        steps.push(
+            <div className="timeline-step" key="accepted-by-cotrav">
+                <div className="timeline-arrow" style={{backgroundColor:"green"}}></div>
+                {/* <FaTaxi fill='#785eff' /> */}
+                <div className='timeline'>
+                <FontAwesomeIcon icon={faHotel} fill='Green' style={{ height: '25px' ,color:'green'}}/>
+                <div className="timeline-circle timeline" style={{color:'green'}}>Assigned Date</div>
+                <div className="timeline-text">{formatDate(Data?.taxivaxi_assign_time || 'NA')}</div>
+                </div>
+            </div>
+        );
+    }
+    // Cancelled by SPOC Date with Icon and Arrow
+    if (BookingStatus === 'Cancelled By SPOC') {
+        steps.push(
+            <div className="timeline-step" key="cancelled-by-spoc">
+                <div className="timeline-arrow" style={{backgroundColor:"red"}}></div>
+                {/* <FaStopCircle fill='#785eff' /> */}
+                <div className='timeline'>
+                <FontAwesomeIcon icon={faCancel} fill='red' style={{ height: '25px' ,color:'red'}}/>
+                <div className="timeline-circle timeline"style={{color:'Red'}}>Spoc Cancelled Date</div>
+                <div className="timeline-text">{formatDate(Data?.spoc_cancel_date || "")}</div>
+                </div>
+            </div>
+        );
+    }
+
+    // Rejected by Approver Date with Icon and Arrow
+    if (BookingStatus === 'Rejected By Approver') {
+        steps.push(
+            <div className="timeline-step" key="rejected-by-approver">
+                <div className="timeline-arrow " style={{backgroundColor:"red"}}></div>
+               
+                {/* <FaStopCircle fill='#785eff' /> */}
+                <div className='timeline'>
+                <FontAwesomeIcon icon={faCancel} fill='red' style={{ height: '25px' ,color:'red'}}/>
+                <div className="timeline-circle timeline" style={{color:'red'}}>Approver Rejected Date</div>
+                <div className="timeline-text">{formatDate(Data?.auth_reject_time || '')}</div>
+                </div>
+            </div>
+                    );
+    }
+
+    return steps;
+};
     return (
         <div>
+            <div className='flex flex-wrap justify-center '>
+             <div className="timeline-container p-5">{renderTimeline()}</div>
+            </div>
             {Data && (
                 <div>
                     <div className="mb-1">
@@ -566,7 +695,7 @@ const ActiveUnassignedHotelDetail: React.FC = () => {
                                                         </tbody>
                                                     </table>
 
-                                                    {userFeedback.some((feedback) => feedback.user_id !== emp_id) && (
+                                                    {userFeedback.every((feedback) => feedback.user_id !== emp_id) && (
                                                         <div className="mt-8 flex items-center justify-end">
                                                             <button type="button" className="btn btn-danger" onClick={() => handleClear()}>
                                                                 Close
@@ -593,7 +722,7 @@ const ActiveUnassignedHotelDetail: React.FC = () => {
                             </div>
                         ) : (
                             <div>
-                                {Data.arrival_datetime && Data.status == 'Assigned' && new Date() > new Date(Data.arrival_datetime.toString()) && (
+                                {Data.arrival_datetime && Data.status == 'Assigned and Invoice Created' && new Date() > new Date(Data.arrival_datetime.toString()) && (
                                     <div>
                                         <div className="flex md:items-center md:flex-row flex-col">
                                             <div className="ltr:ml-auto rtl:mr-auto flex gap-2">

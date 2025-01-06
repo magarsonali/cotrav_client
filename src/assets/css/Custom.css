@@ -740,3 +740,108 @@ margin-left: auto;
     box-shadow: 2px 2px 4px rgba(95, 94, 94, 0.1); /* Adjust the opacity (0.1) for a lighter shadow */
     /* border-radius: 8px; */
 }
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+.timeline-container {
+    display: flex;
+    flex-direction: row; /* Flex row for single-line layout */
+    align-items: center;
+    overflow: hidden; /* Hide content to create the "fade-in" effect */
+}
+
+.timeline-step {
+    display: flex;
+    align-items: center;
+    opacity: 0; /* Initially hidden */
+    animation: fadeIn 2s ease-in-out forwards; /* Fade-in animation with slower duration */
+    animation-delay: calc(1s * var(--step-delay)); /* Delay each step */
+}
+ .timeline{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+ }
+.timeline-step:nth-child(1) {
+    --step-delay: 1; /* Delay for the first step (Booking Date) */
+}
+
+.timeline-step:nth-child(2) {
+    --step-delay: 2; /* Delay for the second step (Arrow after Booking) */
+}
+
+.timeline-step:nth-child(3) {
+    --step-delay: 3; /* Delay for the third step (Approver Date) */
+}
+
+.timeline-step:nth-child(4) {
+    --step-delay: 4; /* Delay for the fourth step (Arrow after Approver Date) */
+}
+
+.timeline-step:nth-child(5) {
+    --step-delay: 5; /* Delay for the fifth step (Accepted Date) */
+}
+
+.timeline-step:nth-child(6) {
+    --step-delay: 6; /* Delay for the sixth step (Arrow after Accepted Date) */
+}
+
+.timeline-step:nth-child(7) {
+    --step-delay: 7; /* Delay for the seventh step (Assigned Date) */
+}
+
+.timeline-circle {
+    /* color: #785eff; */
+    font-weight: bold;
+    font-size: 14px;
+    margin-right: 10px;
+}
+
+.timeline-arrow {
+    margin-top: 20px;
+    width: 150px;
+    height: 2px;
+    align-items: top;
+    /* background-color: #785eff; */
+    margin-right: 20px;
+}
+
+.timeline-text {
+    font-size: 14px;
+}
+
+ 
+  /* Media query for smaller screens */
+@media (max-width: 768px) {
+    .timeline-container {
+        flex-direction: row; /* Stack items vertically */
+        /* align-items: flex-start; Align items to the start */
+    }
+
+    .timeline-step {
+        flex-direction: column; /* Stack steps vertically */
+        margin-left: 0; /* Remove horizontal spacing */
+        margin-bottom: 20px; /* Add vertical spacing */
+    }
+
+    .timeline-arrow {
+        width: 10%; /* Full width for better visibility */
+        height: 2px; /* Keep the same height */
+        margin: 10px 0; /* Add spacing around the arrow */
+    }
+
+    .timeline-circle {
+        text-align: center;
+        margin-bottom: 10px; /* Add spacing below the circle */
+        margin-right: 0; /* Remove right margin */
+    }
+/* 
+    .timeline-text {
+        text-align: center;     } */
+}
