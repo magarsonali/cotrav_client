@@ -281,7 +281,7 @@ const ActiveUnassignedTaxiDetail: React.FC = () => {
             }
 
             const responseData = await response.json();
-            console.log(responseData);
+            // console.log(responseData);
 
             if (responseData.success == '1') {
                 Swal.fire({
@@ -470,7 +470,7 @@ const ActiveUnassignedTaxiDetail: React.FC = () => {
               <div className='timeline'>
               <FontAwesomeIcon icon={faCheckCircle} fill='Green' style={{ height: '30px' ,color:'green'}}/>
                 <div className="timeline-circle " style={{color:'orange'}}>Approved Date</div>
-                <div className="timeline-text">{formatDate(Data?.approved_date || "")}</div>
+                <div className="timeline-text">{formatDate(Data?.approved_date || "NA")}</div>
                 </div>
             </div>
         );
@@ -794,7 +794,7 @@ const ActiveUnassignedTaxiDetail: React.FC = () => {
 
                                                                                 <tr>
                                                                                     <td className="mb-5 mr-5 table-cell title">Approval Date | Time</td>
-                                                                                    <td className="mb-5 mr-5 table-cell">{rowData.approved_date ? formatDate(rowData.approved_date) : 'NA'}</td>
+                                                                                    <td className="mb-5 mr-5 table-cell">{Data.approved_date ? formatDate(Data.approved_date) : 'NA'}</td>
                                                                                 </tr>
                                                                                 <tr>
                                                                                     <td className="mb-5 mr-5 table-cell title">Booking Status</td>
@@ -1028,7 +1028,7 @@ const ActiveUnassignedTaxiDetail: React.FC = () => {
 
                                                                                 <tr>
                                                                                     <td className="mb-5 mr-5 table-cell title">Approval Date | Time</td>
-                                                                                    <td className="mb-5 mr-5 table-cell">{rowData.approved_date ? formatDate(rowData.approved_date) : 'NA'}</td>
+                                                                                    <td className="mb-5 mr-5 table-cell">{Data.approved_date ? formatDate(Data.approved_date) : 'NA'}</td>
                                                                                 </tr>
                                                                                 <tr>
                                                                                     <td className="mb-5 mr-5 table-cell title">Booking Status</td>
@@ -1257,7 +1257,7 @@ const ActiveUnassignedTaxiDetail: React.FC = () => {
 
                                                                                 {/* <tr>
                                                                                     <td className="mb-5 mr-5 table-cell title">Approval Date | Time</td>
-                                                                                    <td className="mb-5 mr-5 table-cell">{rowData.approved_date ? formatDate(rowData.approved_date) : 'NA'}</td>
+                                                                                    <td className="mb-5 mr-5 table-cell">{Data.approved_date ? formatDate(Data.approved_date) : 'NA'}</td>
                                                                                 </tr> */}
                                                                                 <tr>
                                                                                     <td className="mb-5 mr-5 table-cell title">Booking Status</td>
@@ -1462,7 +1462,7 @@ const ActiveUnassignedTaxiDetail: React.FC = () => {
 
                                                                                 <tr>
                                                                                     <td className="mb-5 mr-5 table-cell title">Approval Date | Time</td>
-                                                                                    <td className="mb-5 mr-5 table-cell">{rowData.approved_date ? formatDate(rowData.approved_date) : 'NA'}</td>
+                                                                                    <td className="mb-5 mr-5 table-cell">{Data.approved_date ? formatDate(Data.approved_date) : 'NA'}</td>
                                                                                 </tr>
                                                                                 <tr>
                                                                                     <td className="mb-5 mr-5 table-cell title">Booking Status</td>
@@ -1661,7 +1661,7 @@ const ActiveUnassignedTaxiDetail: React.FC = () => {
 
                                                                                 <tr>
                                                                                     <td className="mb-5 mr-5 table-cell title">Approval Date | Time</td>
-                                                                                    <td className="mb-5 mr-5 table-cell">{rowData.approved_date ? formatDate(rowData.approved_date) : 'NA'}</td>
+                                                                                    <td className="mb-5 mr-5 table-cell">{Data.approved_date ? formatDate(Data.approved_date) : 'NA'}</td>
                                                                                 </tr>
                                                                                 <tr>
                                                                                     <td className="mb-5 mr-5 table-cell title">Booking Status</td>
