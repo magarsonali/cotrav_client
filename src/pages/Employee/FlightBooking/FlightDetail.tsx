@@ -7,6 +7,8 @@ import Swal from 'sweetalert2';
 import { FaStar } from 'react-icons/fa';
 import { Dialog, Transition } from '@headlessui/react';
 import IconX from '../../../components/Icon/IconX';
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import { faCancel, faCheckCircle, faExclamationCircle, faPlane, faPlaneCircleCheck, faPlaneDeparture } from '@fortawesome/free-solid-svg-icons';
 interface Passenger {
     people_cid: string;
     people_name: string;
@@ -71,6 +73,10 @@ interface PackageData {
     issue_type: string;
     feedback_comment: string;
     Feedback_Details: FeedbackDetails[];
+    taxivaxi_reject_time:string;
+    taxivaxi_accept_time:string;
+    auth_reject_time:string;
+    spoc_cancel_date:string;
 }
 type FeedbackType = {
     id: string;
@@ -118,6 +124,7 @@ const ActiveUnassignedFlightDetail: React.FC = () => {
     const [rating, setRating] = useState(0); // Track selected rating
     const [Comment, setComment] = useState('');
     const [modal1 ,setModal1] = useState(false);
+    const [BookingStatus, setBookingStatus] =useState('');
     const [userFeedback,setuserfeedback] = useState<FeedbackDetails[]>([])
     const issues = (e: any) => {
         setIssueType(e);
@@ -319,7 +326,8 @@ const ActiveUnassignedFlightDetail: React.FC = () => {
 
                     const responseData = await response.json();
                     const data = responseData.response.BookingDetail;
-                    // console.log(data);
+                    // console.log(data.status,'Booking status');
+                    setBookingStatus(data.status);
                     const status = data.status;
                     const ref = data.reference_no;
                     setBooking_id(data.id);
@@ -432,9 +440,129 @@ const ActiveUnassignedFlightDetail: React.FC = () => {
     };
     const handleClear = async() =>{
         setModal1(false);
+    }  
+    const renderTimeline = () => {
+        const steps = [];
+        
+      
+    // Booking Date
+    steps.push(
+        <div className="timeline-step timeline" key="booking">
+           <FontAwesomeIcon icon={faCheckCircle} fill='Green' style={{ height: '30px' ,color:'green'}}/>
+            <div className="timeline-circle" style={{color:'#785eff'}}>Booking Date</div>
+            <div className="timeline-text">{formatDate(Data?.booking_datetime || 'NA')}</div>
+        </div>
+    );
+
+    // Arrow and Icon for Pending for Approval
+    if (BookingStatus === 'Pending for Approval') {
+        steps.push(
+            <div className="timeline-step " key="pending-approval">
+                <div className="timeline-arrow" style={{backgroundColor:"orange"}}></div>
+                <div className='timeline'>
+                <FontAwesomeIcon icon={faExclamationCircle} fill='orange' style={{ height: '30px' ,color:'orange'}}/>
+                <div className="timeline-circle"style={{color:'orange'}}>Approved Date</div>
+                <div className="timeline-text" >Pending</div>
+                </div>
+            </div>
+        );
     }
+
+    // Approved Date with Icon and Arrow
+    if (BookingStatus === 'Approved' || BookingStatus === 'Assigned' || BookingStatus === 'Rejected By Cotrav' || BookingStatus === 'Accepted By Cotrav') {
+        steps.push(
+            
+            <div className="timeline-step" key="approved">
+                  {/* <FaStopCircle fill='#785eff' /> */}
+                <div className="timeline-arrow" style={{backgroundColor:"green"}}></div>
+              <div className='timeline'>
+              <FontAwesomeIcon icon={faCheckCircle} fill='Green' style={{ height: '30px' ,color:'green'}}/>
+                <div className="timeline-circle " style={{color:'orange'}}>Approved Date</div>
+                <div className="timeline-text">{formatDate(Data?.auth_accept_time || "")}</div>
+                </div>
+            </div>
+        );
+    }
+
+    // Rejected Date with Icon and Arrow
+    if (BookingStatus === 'Rejected By Cotrav') {
+        steps.push(
+            <div className="timeline-step" key="rejected">
+                {/* <FaStopCircle fill='#785eff' /> */}
+                <div className="timeline-arrow" style={{backgroundColor:"red"}}></div>
+                <div className='timeline'>
+                <FontAwesomeIcon icon={faCancel} fill='red' style={{ height: '25px' ,color:'red'}}/>
+                <div className="timeline-circle timeline" style={{color:'Red'}}>Cotrav Rejected Date</div>
+                <div className="timeline-text">{formatDate(Data?.taxivaxi_reject_time || '')}</div>
+                </div>
+            </div>
+        );
+    }
+
+    // Accepted by Cotrav Date with Icon and Arrow
+    if (BookingStatus === 'Accepted By Cotrav' || BookingStatus === 'Assigned') {
+        steps.push(
+            <div className="timeline-step" key="accepted-by-cotrav">
+                <div className="timeline-arrow" style={{backgroundColor:"green"}}></div>
+                <div className='timeline'>
+                <FontAwesomeIcon icon={faCheckCircle} fill='Green' style={{ height: '30px' ,color:'green'}}/>
+                <div className="timeline-circle timeline" style={{color:'Blue'}}>Cotrav Accepted Date</div>
+                <div className="timeline-text">{formatDate(Data?.taxivaxi_accept_time || 'NA')}</div>
+                </div>
+            </div>
+        );
+    }
+    if ( BookingStatus === 'Assigned') {
+        steps.push(
+            <div className="timeline-step" key="accepted-by-cotrav">
+                <div className="timeline-arrow" style={{backgroundColor:"green"}}></div>
+                {/* <FaTaxi fill='#785eff' /> */}
+                <div className='timeline'>
+                <FontAwesomeIcon icon={faPlaneDeparture} fill='Green' style={{ height: '25px' ,color:'green'}}/>
+                <div className="timeline-circle timeline" style={{color:'green'}}>Assigned Date</div>
+                <div className="timeline-text">{formatDate(Data?.taxivaxi_assign_time || 'NA')}</div>
+                </div>
+            </div>
+        );
+    }
+    // Cancelled by SPOC Date with Icon and Arrow
+    if (BookingStatus === 'Cancelled By SPOC') {
+        steps.push(
+            <div className="timeline-step" key="cancelled-by-spoc">
+                <div className="timeline-arrow" style={{backgroundColor:"red"}}></div>
+                {/* <FaStopCircle fill='#785eff' /> */}
+                <div className='timeline'>
+                <FontAwesomeIcon icon={faCancel} fill='red' style={{ height: '25px' ,color:'red'}}/>
+                <div className="timeline-circle timeline"style={{color:'Red'}}>Spoc Cancelled Date</div>
+                <div className="timeline-text">{formatDate(Data?.spoc_cancel_date || "")}</div>
+                </div>
+            </div>
+        );
+    }
+
+    // Rejected by Approver Date with Icon and Arrow
+    if (BookingStatus === 'Rejected By Approver') {
+        steps.push(
+            <div className="timeline-step" key="rejected-by-approver">
+                <div className="timeline-arrow " style={{backgroundColor:"red"}}></div>
+               
+                {/* <FaStopCircle fill='#785eff' /> */}
+                <div className='timeline'>
+                <FontAwesomeIcon icon={faCancel} fill='red' style={{ height: '25px' ,color:'red'}}/>
+                <div className="timeline-circle timeline" style={{color:'red'}}>Approver Rejected Date</div>
+                <div className="timeline-text">{formatDate(Data?.auth_reject_time || '')}</div>
+                </div>
+            </div>
+                    );
+    }
+
+    return steps;
+};
     return (
         <div>
+            <div className='flex flex-wrap justify-center '>
+             <div className="timeline-container p-5">{renderTimeline()}</div>
+            </div>
             {Data && (
             <>
             <div className="mb-1">
@@ -1501,6 +1629,7 @@ const ActiveUnassignedFlightDetail: React.FC = () => {
                     )}
                     {rowData.status == 'Assigned' && (
                         <div className="grid md:grid-cols-3 lg:grid-cols-3">
+                            <div>
                             <div className=" py-4 px-6  md:py-6 md:px-5 lg:py-4 lg:px-5 ">
                                 <div className=" w-full bg-white card_shadow  rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
                                     <div className="py-7 px-6 cards-top-border">
@@ -1572,6 +1701,64 @@ const ActiveUnassignedFlightDetail: React.FC = () => {
                                         </div>
                                     </div>
                                 </div>
+                            </div>
+                            
+                            <div className=" py-4 px-6  md:py-6 md:px-5 lg:py-4 lg:px-5 ">
+                                    <div className=" w-full bg-white card_shadow  rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
+                                        <div className="py-7 px-6 cards-top-border">
+                                            <h5 className="theme text-[#3b3f5c] text-sm  mb-4 dark:text-white-light">SPOC DETAILS</h5>
+                                            <div className=" overflow-x-auto whitespace-nowrap table-bordered table-striped">
+                                                <table className=" w-full table-auto table-striped">
+                                                    {Data &&(
+                                    <tbody>
+                                        <tr>
+                                            <td className="mb-5 mr-5 table-cell title">Name</td>
+                                            <td className="mb-5 mr-5 table-cell">{rowData.user_name}</td>
+                                        </tr>
+                                        <tr>
+                                            <td className="mb-5 mr-5 table-cell title">Contact</td>
+                                            <td className="mb-5 mr-5 table-cell">{rowData.user_contact}</td>
+                                        </tr>
+                                        <tr>
+                                            <td className="mb-5 mr-5 table-cell title">Email</td>
+                                            <td className="mb-5 mr-5 table-cell">{Data.user_email}</td>
+                                        </tr>
+                                    </tbody>
+                                )}
+                                                </table>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                {has_auth_level && (
+                                    <div className=" py-4 px-6  md:py-6 md:px-5 lg:py-4 lg:px-5 ">
+                                        <div className=" w-full bg-white card_shadow  rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
+                                            <div className="py-7 px-6 cards-top-border">
+                                                <h5 className="theme text-[#3b3f5c] text-sm  mb-4 dark:text-white-light">APPROVER DETAILS</h5>
+                                                <div className=" overflow-x-auto whitespace-nowrap table-bordered table-striped">
+                                                    <table className=" w-full table-auto table-striped">
+                                                        {Data && (
+                                                            <tbody>
+                                                                <tr>
+                                                                    <td className="mb-5 mr-5 table-cell title">Approver 1 </td>
+                                                                    <td className="mb-5 mr-5 table-cell">
+                                                                        {Data.approver1_name}( {Data.approver1_contact})
+                                                                    </td>
+                                                                </tr>
+                                                                <tr>
+                                                                    <td className="mb-5 mr-5 table-cell title">Approver 2 </td>
+                                                                    <td className="mb-5 mr-5 table-cell">
+                                                                        {Data.approver2_name}( {Data.approver2_contact})
+                                                                    </td>
+                                                                </tr>
+                                                            </tbody>
+                                                        )}
+                                                    </table>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                )}
                             </div>
                             <div>
                                 <div className=" py-4 px-6  md:py-6 md:px-5 lg:py-4 lg:px-5 ">
@@ -1689,62 +1876,6 @@ const ActiveUnassignedFlightDetail: React.FC = () => {
                                     </div>
                                 </div>
 
-                                <div className=" py-4 px-6  md:py-6 md:px-5 lg:py-4 lg:px-5 ">
-                                    <div className=" w-full bg-white card_shadow  rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
-                                        <div className="py-7 px-6 cards-top-border">
-                                            <h5 className="theme text-[#3b3f5c] text-sm  mb-4 dark:text-white-light">SPOC DETAILS</h5>
-                                            <div className=" overflow-x-auto whitespace-nowrap table-bordered table-striped">
-                                                <table className=" w-full table-auto table-striped">
-                                                    {Data &&(
-                                    <tbody>
-                                        <tr>
-                                            <td className="mb-5 mr-5 table-cell title">Name</td>
-                                            <td className="mb-5 mr-5 table-cell">{rowData.user_name}</td>
-                                        </tr>
-                                        <tr>
-                                            <td className="mb-5 mr-5 table-cell title">Contact</td>
-                                            <td className="mb-5 mr-5 table-cell">{rowData.user_contact}</td>
-                                        </tr>
-                                        <tr>
-                                            <td className="mb-5 mr-5 table-cell title">Email</td>
-                                            <td className="mb-5 mr-5 table-cell">{Data.user_email}</td>
-                                        </tr>
-                                    </tbody>
-                                )}
-                                                </table>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                                {has_auth_level && (
-                                    <div className=" py-4 px-6  md:py-6 md:px-5 lg:py-4 lg:px-5 ">
-                                        <div className=" w-full bg-white card_shadow  rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
-                                            <div className="py-7 px-6 cards-top-border">
-                                                <h5 className="theme text-[#3b3f5c] text-sm  mb-4 dark:text-white-light">APPROVER DETAILS</h5>
-                                                <div className=" overflow-x-auto whitespace-nowrap table-bordered table-striped">
-                                                    <table className=" w-full table-auto table-striped">
-                                                        {Data && (
-                                                            <tbody>
-                                                                <tr>
-                                                                    <td className="mb-5 mr-5 table-cell title">Approver 1 </td>
-                                                                    <td className="mb-5 mr-5 table-cell">
-                                                                        {Data.approver1_name}( {Data.approver1_contact})
-                                                                    </td>
-                                                                </tr>
-                                                                <tr>
-                                                                    <td className="mb-5 mr-5 table-cell title">Approver 2 </td>
-                                                                    <td className="mb-5 mr-5 table-cell">
-                                                                        {Data.approver2_name}( {Data.approver2_contact})
-                                                                    </td>
-                                                                </tr>
-                                                            </tbody>
-                                                        )}
-                                                    </table>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                )}
                                 <div className=" py-4 px-6  md:py-6 md:px-5 lg:py-4 lg:px-5 ">
                                     <div className=" w-full bg-white card_shadow  rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
                                         <div className="py-7 px-6 cards-top-border">

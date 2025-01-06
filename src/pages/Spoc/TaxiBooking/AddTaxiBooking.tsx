@@ -2536,12 +2536,13 @@ const AddTaxiBookings: React.FC = () => {
                                                 </div>
                                             </div>
                                         )}
+                                        
                                         <div className="flex flex-row items-center w-full gap-11 sm:gap-4 mt-5">
                                             <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                                 Select Package<span>*</span>
                                             </label>
                                             <div className="sm:flex-row flex-col center w-full">
-                                                <select id="ctnSelect1" className="form-select " onChange={handleselected}>
+                                                <select id="ctnSelect1" className="form-select " onChange={handleselected} disabled={!inputValues.taxiType}>
                                                     <option value="">--Select--</option>
                                                     {packages.map((pkg) => (
                                                         <option key={pkg.id} value={pkg.id}>
@@ -2881,7 +2882,7 @@ const AddTaxiBookings: React.FC = () => {
                                                 Select Package<span>*</span>
                                             </label>
                                             <div className="sm:flex-row flex-col center w-full">
-                                                <select id="ctnSelect1" className="form-select ml-0.5 sm:ml-0" onChange={handleselected2}>
+                                                <select id="ctnSelect1" className="form-select ml-0.5 sm:ml-0" onChange={handleselected2} disabled={!inputValues.taxiType2}>
                                                     <option value="">--Select--</option>
                                                     {packages2.map((Package2) => (
                                                         <option key={Package2.id} value={Package2.id}>
