@@ -343,7 +343,7 @@ const Detail: React.FC = () => {
 
                     const responseData = await response.json();
                     const data = responseData.response.BookingDetail;
-                    console.log(data);
+                    // console.log(data);
 
                     const data2 = data.Feedback_type; // Feedback types array
                     setFeedbackTypes(data2);
@@ -572,7 +572,7 @@ const Detail: React.FC = () => {
 
                 const confirmation = await Swal.fire({
                     title: 'Approve Booking',
-                    html: `<span style="color: green;">Are you sure you want to approve this taxi booking?</span><br/><span style="color:blue;">Booking ID: ${reference_no}</span>`,
+                    html: `<span style="color: green;">Are you sure you want to approve this taxi invoice?</span><br/><span style="color:blue;">Booking ID: ${reference_no}</span>`,
                     showCancelButton: true,
                     confirmButtonColor: '#008000',
                     cancelButtonColor: '#3085d6',
@@ -593,8 +593,8 @@ const Detail: React.FC = () => {
 
                     if (response.ok && data.success === '1') {
                         Swal.fire({
-                            title: 'Booking Accepted',
-                            html: `<span style="color: green;">The booking has been successfully accept</span><br/><span style="color:blue;">Booking ID: ${reference_no}</span>`,
+                            title: 'Booking Approved',
+                            html: `<span style="color: green;">The booking has been successfully approved</span><br/><span style="color:blue;">Booking ID: ${reference_no}</span>`,
 
                             icon: 'success',
                             customClass: 'sweet-alerts',

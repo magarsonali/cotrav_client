@@ -379,7 +379,7 @@ const ActiveUnassignFlightDetail: React.FC = () => {
                 const confirmation = await Swal.fire({
                     title: 'Approve Booking',
                     // text: 'Are you sure you want to approve this taxi booking?',
-                    html: `<span style="color: green;">Are you sure you want to approve this flight booking?</span><br/><span style="color:blue;">Booking ID: ${reference_no}</span>`,
+                    html: `<span style="color: green;">Are you sure you want to approve this flight invoice?</span><br/><span style="color:blue;">Booking ID: ${reference_no}</span>`,
                     showCancelButton: true,
                     confirmButtonColor: '#008000',
                     cancelButtonColor: '#3085d6',

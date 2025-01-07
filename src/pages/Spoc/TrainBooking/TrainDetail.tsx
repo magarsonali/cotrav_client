@@ -524,7 +524,7 @@ const Detail: React.FC = () => {
                 const confirmation = await Swal.fire({
                     title: 'Approve Booking',
                     // text: 'Are you sure you want to approve this taxi booking?',
-                    html: `<span style="color: green;">Are you sure you want to approve this train booking?</span><br/><span style="color:blue;">Booking ID: ${reference_no}</span>`,
+                    html: `<span style="color: green;">Are you sure you want to approve this train invoice?</span><br/><span style="color:blue;">Booking ID: ${reference_no}</span>`,
                     showCancelButton: true,
                     confirmButtonColor: '#008000',
                     cancelButtonColor: '#3085d6',
@@ -548,8 +548,8 @@ const Detail: React.FC = () => {
                     const data = await response.json();
                     if (response.ok && data.success === '1') {
                         Swal.fire({
-                            title: 'Booking Accepted',
-                            html: `<span style="color: green;">The booking has been successfully accept</span><br/><span style="color:blue;">Booking ID: ${reference_no}</span>`,
+                            title: 'Booking Approved',
+                            html: `<span style="color: green;">The booking has been successfully approved</span><br/><span style="color:blue;">Booking ID: ${reference_no}</span>`,
 
                             icon: 'success',
                             customClass: 'sweet-alerts',
@@ -591,7 +591,7 @@ const Detail: React.FC = () => {
                 // console.log('Form Data:', formData.toString());
                 const confirmation = await Swal.fire({
                     title: 'Reject Booking',
-                    html: `<span style="color: red;">Are you sure you want to reject this train booking?</span><br/><strong>Booking ID: ${reference_no}</strong>`,
+                    html: `<span style="color: red;">Are you sure you want to reject this train invoice?</span><br/><strong>Booking ID: ${reference_no}</strong>`,
                     // icon: 'warning',
                     showCancelButton: true,
                     confirmButtonColor: '#d33',

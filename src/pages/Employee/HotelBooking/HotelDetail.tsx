@@ -507,7 +507,7 @@ const ActiveUnassignedHotelDetail: React.FC = () => {
     }
     if ( BookingStatus === 'Assigned' || BookingStatus === 'Assigned and Invoice Created') {
         steps.push(
-            <div className="timeline-step" key="accepted-by-cotrav">
+            <div className="timeline-step" key="assigned">
                 <div className="timeline-arrow" style={{backgroundColor:"green"}}></div>
                 {/* <FaTaxi fill='#785eff' /> */}
                 <div className='timeline'>

@@ -40,6 +40,8 @@ import {
 import { Dialog, Tab, Transition } from '@headlessui/react';
 import { ButtonGroup } from '@mantine/core/lib/Button/ButtonGroup/ButtonGroup';
 import IconX from '../Icon/IconX';
+import Swal from 'sweetalert2';
+import { event } from 'jquery';
 
 const Header: React.FC = () => {
     // const location = useLocation();
@@ -59,12 +61,37 @@ const Header: React.FC = () => {
     const { t } = useTranslation();
     const handleLogout = () => {
         // Clear all items from session storage
+        
         localStorage.clear();
 
         // Optionally, you can also perform any additional logout logic here, such as redirecting to the login page.
         // window.location.href = '/';  // Redirect to login page after logout
     };
-
+ const handleAlert = () => {
+        // event.preventDefault();
+        
+        Swal.fire({
+            title: 'Are you sure?',
+            text: "Do you really want to exit?",
+            // icon: 'warning',
+            showCancelButton: true,  // Shows the "No" button
+            confirmButtonColor: '#785eff',  // Color for "Yes" button
+            cancelButtonColor: '#d33',  // Color for "No" button
+            confirmButtonText: 'Yes, exit!',
+            cancelButtonText: 'No, stay',
+            customClass:'sweet-alerts',
+        }).then((result) => {
+            if (result.isConfirmed) {
+                // User clicked "Yes"
+                handleLogout();
+                navigate('/login')
+                // Reloads the page
+            } else {
+                // User clicked "No" or dismissed the alert
+                
+            }
+        });
+    };
     // const access_token = localStorage.getItem('access_token');
     const Train = localStorage.getItem('is_train') == '1';
     const Bus = localStorage.getItem('is_bus') == '1';
@@ -423,7 +450,7 @@ const Header: React.FC = () => {
                                         </li>
 
                                         <li className="border-t border-white-light dark:border-white-light/10">
-                                            <Link to="/login" className="text-danger !py-3" onClick={handleLogout}>
+                                            <Link to="" className="text-danger !py-3" onClick={handleAlert}>
                                                 <IconLogout className="w-4.5 h-4.5 ltr:mr-2 rtl:ml-2 rotate-90 shrink-0" />
                                                 Sign Out
                                             </Link>

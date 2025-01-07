@@ -27,7 +27,7 @@ import IconOpenBook from '../../components/Icon/IconOpenBook';
 import useAuth from '../UseAuth';
 import IconEye from '../../components/Icon/IconEye';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faEye, faEyeSlash } from '@fortawesome/free-solid-svg-icons';
+import { faBusSimple, faCab, faEye, faEyeSlash, faHotel, faPlaneDeparture, faTrainSubway } from '@fortawesome/free-solid-svg-icons';
 interface InputState {
     Current: string;
     New: string;
@@ -47,13 +47,9 @@ const Profile: React.FC = () => {
 
     const contact = localStorage.getItem('contact');
 
-    // const UserRole1 = localStorage.getItem('userRole') == 'admin';
-    // const UserRole2 = localStorage.getItem('userRole') == 'spoc';
-    // const UserRole3 = localStorage.getItem('userRole') == 'approver1';
-    // const UserRole4 = localStorage.getItem('userRole') == 'approver2';
-    // const UserRole5 = localStorage.getItem('userRole') == 'employee';
+  
     const DefaultUser = localStorage.getItem('user');
-    // console.log(user);
+    
     const navigate = useNavigate();
     const [Taxi, setTaxi] = useState(0);
     const [Train, setTrain] = useState(0);
@@ -217,33 +213,7 @@ const Profile: React.FC = () => {
         ));
     };
 
-    // Function to handle role change
-    // const handleRoleChange = (event: React.ChangeEvent<HTMLSelectElement>) => {
-    //     const newRole = event.target.value;
-
-    //     if (roleTokenMap[newRole] && localStorage.getItem(roleTokenMap[newRole]!)) {
-    //         localStorage.setItem('currentRole', newRole);
-    //         localStorage.setItem('userRole', newRole);
-    //         setSelectedRole(newRole);
-    //         navigate(`/${newRole.charAt(0).toUpperCase() + newRole.slice(1)}/Dashboard`);
-    //         window.location.reload();
-    //     } else {
-    //         alert(`You Do Not Have Access For ${newRole.charAt(0).toUpperCase() + newRole.slice(1)} Portal.`);
-    //     }
-    // };
-    // const getRoleOptions = () => {
-    //     return Object.keys(roleTokenMap).map((role) => {
-    //         if (localStorage.getItem(roleTokenMap[role]!)) {
-    //             return (
-    //                 <option key={role} value={role}>
-    //                     {role.charAt(0).toUpperCase() + role.slice(1)}
-    //                 </option>
-    //             );
-    //         }
-    //         return null;
-    //     });
-
-    // };
+   
     useEffect(() => {
         if (DefaultUser === 'user' && selectedRole) {
             fetchData();
@@ -415,8 +385,7 @@ const Profile: React.FC = () => {
                 }
             } else if (UserRole4) {
                 if (access_token) {
-                    // If access_token exists, proceed with making the API call
-                    //  const access_token ='0db0cc83b9f5e681cf886c7988af1cb2';
+                  
                     const formData = new URLSearchParams();
                     formData.append('access_token', access_token);
 
@@ -493,412 +462,170 @@ const Profile: React.FC = () => {
                         {message2}
                     </div>
                 )}
-                <div className="grid grid-cols-1 lg:grid-cols-3 xl:grid-cols-4 px-8 md:px-0  gap-8 mb-5">
-                    <div className="panel">
-                        <div className="flex items-center justify-between mb-5">
-                            <h5 className="font-semibold text-lg dark:text-white-light">Profile</h5>
-                        </div>
-                        <div className="mb-5">
-                            <div className="flex flex-col justify-center items-center">
-                                <img src="/assets/images/user-profile.jpeg" alt="img" className="w-24 h-24 rounded-full object-cover  mb-5" />
-                                <p className="font-semibold  text-xl" style={{ color: '#785eff' }}>
-                                    {userName}
-                                </p>
-                            </div>
-
-                            <ul className="mt-5 flex flex-col max-w-[160px] m-auto space-y-4 font-semibold text-white-dark">
-                                {/* {DefaultUser && (
-                                    <button className="flex items-center gap-2">
-                                        <IconUser className="w-5 h-5 shrink-0" />
-                                        <select id="UserRole" className="form-select truncate w-full" value={selectedRole} onChange={handleRoleChange}>
-                                            {getRoleOptions()}
-                                        </select>
-                                    </button>
-                                )} */}
-                                 {DefaultUser && (
-                                <button className="flex items-center gap-2">
-                                    <IconUser className="w-5 h-5 shrink-0" />
-                                    <select id="roleSelect" className="form-select truncate w-full" value={selectedRole} onChange={(e) => handleRoleChange(e)}>
-                                        {availableRoles.map((role) => (
-                                            <option key={role.name} value={role.name.toLowerCase()}>
-                                                {role.name.charAt(0).toUpperCase() + role.name.slice(1)}
-                                            </option>
-                                        ))}
-                                    </select>
-                                </button>
-                                 )}
-                                <li>
-                                    <button className="flex items-center gap-2">
-                                        <IconMail className="w-5 h-5 shrink-0" />
-                                        <span className="ytruncate text-sm">{userEmail}</span>
-                                    </button>
-                                </li>
-
-                                <li className="flex items-center gap-2">
-                                    <IconPhone />
-                                    <span className="whitespace-nowrap text-sm" dir="ltr">
-                                        {contact}
-                                    </span>
-                                </li>
-                            </ul>
-                        </div>
+               <div className="grid grid-cols-1 lg:grid-cols-3 xl:grid-cols-4 px-8 md:px-4 gap-8 mb-2">
+    {/* Profile Section */}
+    <div className="panel bg-white shadow-md rounded-lg p-6 dark:bg-gray-800">
+        <div className="flex items-center justify-between mb-6">
+            <h5 className="font-semibold text-xl text-gray-800 dark:text-white">Profile</h5>
+        </div>
+        <div className="flex flex-col items-center">
+            <img
+                src="/assets/images/user-profile.jpeg"
+                alt="User Profile"
+                className="w-28 h-28 rounded-full object-cover mb-4 shadow-md"
+            />
+            <p className="font-semibold text-xl text-indigo-600">{userName}</p>
+        </div>
+        <ul className="mt-6 space-y-4">
+            {DefaultUser && (
+                <li>
+                    <div className="flex flex-col items-center">
+                        <label htmlFor="roleSelect" className="text-sm font-medium text-gray-600 dark:text-gray-400">
+                            Role
+                        </label>
+                        <select
+                            id="roleSelect"
+                            className="form-select mt-2 px-3 py-2 border border-gray-300 rounded-lg text-gray-800 dark:bg-gray-700 dark:border-gray-600 dark:text-gray-200"
+                            value={selectedRole}
+                            onChange={(e) => handleRoleChange(e)}
+                        >
+                            {availableRoles.map((role) => (
+                                <option key={role.name} value={role.name.toLowerCase()}>
+                                    {role.name.charAt(0).toUpperCase() + role.name.slice(1)}
+                                </option>
+                            ))}
+                        </select>
                     </div>
-                    <div className="panel lg:col-span-2 xl:col-span-3">
-                        <div className="mb-5">
-                            <h5 className="font-semibold text-lg dark:text-white-light">Upcoming Bookings</h5>
-                        </div>
-                        <div className="mb-5">
-                            <div className="table-responsive text-[#515365] text-sm dark:text-white-light font-semibold">
-                                <table className="whitespace-nowrap">
-                                    <thead>
-                                        <tr>
-                                            <th>Bookings</th>
-                                            <th>Upcoming Bookings</th>
-                                            <th>Number Of Bookings</th>
-                                        </tr>
-                                    </thead>
-                                    <tbody>
-                                        <tr>
-                                            <td>Taxi</td>
-                                            <td>
-                                                <div className="h-1.5 bg-[#ebedf2] dark:bg-dark/40 rounded-full flex w-full">
-                                                    <div className="bg-danger rounded-full" style={{ width: `${Taxi}%` }}></div>
-                                                </div>
-                                            </td>
-                                            <td className="text-danger">{Taxi}</td>
-                                        </tr>
-                                        <tr>
-                                            <td>Bus</td>
-                                            <td>
-                                                <div className="h-1.5 bg-[#ebedf2] dark:bg-dark/40 rounded-full flex w-full">
-                                                    <div className="bg-info rounded-full" style={{ width: `${Bus}%` }}></div>
-                                                </div>
-                                            </td>
-                                            <td className="text-danger">{Bus}</td>
-                                        </tr>
-                                        <tr>
-                                            <td>Train</td>
-                                            <td>
-                                                <div className="h-1.5 bg-[#ebedf2] dark:bg-dark/40 rounded-full flex w-full">
-                                                    <div className="bg-warning rounded-full" style={{ width: `${Train}%` }}></div>
-                                                </div>
-                                            </td>
-                                            <td className="text-danger">{Train}</td>
-                                        </tr>
-                                        <tr>
-                                            <td>Hotel</td>
-                                            <td>
-                                                <div className="h-1.5 bg-[#ebedf2] dark:bg-dark/40 rounded-full flex w-full">
-                                                    <div className="bg-success rounded-full" style={{ width: `${Hotel}%` }}></div>
-                                                </div>
-                                            </td>
-                                            <td className="text-danger">{Hotel}</td>
-                                        </tr>
-                                        <tr>
-                                            <td>Flight</td>
-                                            <td>
-                                                <div className="h-1.5 bg-[#ebedf2] dark:bg-dark/40 rounded-full flex w-full">
-                                                    <div className="bg-secondary rounded-full" style={{ width: `${Flight}%` }}></div>
-                                                </div>
-                                            </td>
-                                            <td className="text-danger">{Flight}</td>
-                                        </tr>
-                                    </tbody>
-                                </table>
-                            </div>
-                        </div>
+                </li>
+            )}
+            <li>
+                <button className="flex items-center gap-3 text-gray-700 dark:text-gray-300">
+                    <IconMail className="w-5 h-5" />
+                    <span className="truncate text-sm">{userEmail}</span>
+                </button>
+            </li>
+            <li>
+                <button className="flex items-center gap-3 text-gray-700 dark:text-gray-300">
+                    <IconPhone className="w-5 h-5" />
+                    <span className="text-sm">{contact}</span>
+                </button>
+            </li>
+        </ul>
+    </div>
+
+    {/* Bookings Section */}
+    <div className="panel lg:col-span-2 xl:col-span-3 bg-white shadow-md rounded-lg p-6 dark:bg-gray-800">
+    <div className="mb-6">
+    <h5 className="font-semibold text-xl text-gray-800 dark:text-white mb-4">Upcoming Bookings</h5>
+    <div className="space-y-4">
+        {[
+            { type: 'Taxi', progress: Taxi, color: 'bg-red-500', icon: <FontAwesomeIcon icon={faCab} style={{color:'#785eff',width:'30px'}}/> },
+            { type: 'Bus ', progress: Bus, color: 'bg-blue-500', icon: <FontAwesomeIcon icon={faBusSimple} style={{color:'#785eff',width:'30px'}}/> },
+            { type: 'Train', progress: Train, color: 'bg-yellow-500', icon: <FontAwesomeIcon icon={faTrainSubway} style={{color:'#785eff',width:'30px'}}/> },
+            { type: 'Hotel', progress: Hotel, color: 'bg-green-500', icon: <FontAwesomeIcon icon={faHotel} style={{color:'#785eff',width:'30px'}}/> },
+            { type: 'Flight', progress: Flight, color: 'bg-purple-500', icon: <FontAwesomeIcon icon={faPlaneDeparture} style={{color:'#785eff',width:'30px'}}/> },
+        ].map(({ type, progress, color, icon }) => (
+            <div
+                key={type}
+                className="flex items-center justify-between p-1 bg-white dark:bg-gray-900 rounded-lg shadow-md"
+            >
+                <div className="flex items-center gap-4">
+                    <div
+                        className={`w-12 h-12 flex items-center justify-center text-xl text-white rounded-lg`}
+                    >
+                        {icon}
+                    </div>
+                    <div>
+                        <h3 className="text-sm title font-medium text-gray-800 dark:text-white">{type}</h3>
+                        {/* <p className="text-sm text-gray-600 dark:text-gray-400">
+                            {progress}% of upcoming bookings
+                        </p> */}
                     </div>
                 </div>
-                <div className="grid grid-cols-1 md:grid-cols-2   gap-8 mb-5 px-8 md:px-0 ">
-                    <div className="panel">
-                        <div className="mb-5">
-                            <h5 className="font-semibold text-lg dark:text-white-light">Summary</h5>
-                        </div>
-                        <div className="space-y-4">
-                            <div className="border border-[#ebedf2] rounded dark:bg-[#1b2e4b] dark:border-0">
-                                <div className="flex items-center justify-between p-4 py-2">
-                                    <div className="grid place-content-center w-9 h-9 rounded-md bg-secondary-light dark:bg-secondary text-secondary dark:text-secondary-light">
-                                        <IconShoppingBag />
-                                    </div>
-                                    <div className="ltr:ml-4 rtl:mr-4 flex items-start justify-between flex-auto font-semibold">
-                                        <h6 className="text-sm text-white-dark text-[13px] dark:text-white-dark">
-                                            Total Upcoming Bookings
-                                            {/* <span className="block text-base text-[#515365] dark:text-white-light">$</span> */}
-                                        </h6>
-                                        <p className="ltr:ml-auto rtl:mr-auto text-secondary">{total_uc}</p>
-                                    </div>
-                                </div>
-                            </div>
-                            <div className="border border-[#ebedf2] rounded dark:bg-[#1b2e4b] dark:border-0">
-                                <div className="flex items-center justify-between p-4 py-2">
-                                    <div className="grid place-content-center w-9 h-9 rounded-md bg-danger-light dark:bg-info text-danger dark:text-info-light">
-                                        <IconBook />
-                                    </div>
-                                    <div className="ltr:ml-4 rtl:mr-4 flex items-start justify-between flex-auto font-semibold">
-                                        {userRole==='employee'&& (
-                                            <h6 className="text-sm text-white-dark text-[13px] dark:text-white-dark">Total Tomorrow Bookings</h6>
-                                        )}
-                                         {!(userRole ==='employee')&& (
-                                        <h6 className="text-sm text-white-dark text-[13px] dark:text-white-dark">Total Active Users</h6>
-                                         )}
-                                        <p className="ltr:ml-auto rtl:mr-auto text-danger">{total_user}</p>
-                                    </div>
-                                </div>
-                            </div>
-                            <div className="border border-[#ebedf2] rounded dark:bg-[#1b2e4b] dark:border-0">
-                                <div className="flex items-center justify-between p-4 py-2">
-                                    <div className="grid place-content-center w-9 h-9 rounded-md bg-info-light dark:bg-info text-info dark:text-info-light">
-                                        <IconTag />
-                                    </div>
-                                    <div className="ltr:ml-4 rtl:mr-4 flex items-start justify-between flex-auto font-semibold">
-                                        <h6 className="text-sm text-white-dark text-[13px] dark:text-white-dark">Total Pending Bookings</h6>
-                                        <p className="ltr:ml-auto rtl:mr-auto text-info">{total_pa}</p>
-                                    </div>
-                                </div>
-                            </div>
-                            <div className="border border-[#ebedf2] rounded dark:bg-[#1b2e4b] dark:border-0">
-                                <div className="flex items-center justify-between p-4 py-2">
-                                    <div className="grid place-content-center w-9 h-9 rounded-md bg-warning-light dark:bg-warning text-warning dark:text-warning-light">
-                                        <IconCreditCard />
-                                    </div>
-                                    <div className="ltr:ml-4 rtl:mr-4 flex items-start justify-between flex-auto font-semibold">
-                                        <h6 className="text-sm text-white-dark text-[13px] dark:text-white-dark">Total Bookings</h6>
-                                        <p className="ltr:ml-auto rtl:mr-auto text-warning">{total_booking}</p>
-                                    </div>
-                                </div>
-                            </div>
-                            {/* <div className="border border-[#ebedf2] rounded dark:bg-[#1b2e4b] dark:border-0">
-                                <div className="flex items-center justify-between p-4 py-2">
-                                    <div className="grid place-content-center w-9 h-9 rounded-md bg-warning-light dark:bg-warning text-danger dark:text-warning-light">
-                                        <IconBookmark />
-                                    </div>
-                                    <div className="ltr:ml-4 rtl:mr-4 flex items-start justify-between flex-auto font-semibold">
-                                        <h6 className="text-white-dark text-[13px] dark:text-white-dark">
-                                         Today/Tomorrow Bookings
-                                            
-                                        </h6>
-                                        <p className="ltr:ml-auto rtl:mr-auto text-danger">{total_tom}</p>
-                                    </div>
-                                </div>
-                            </div> */}
-                        </div>
+                <div className="w-2/5">
+                    <div className="h-2 bg-gray-200 dark:bg-gray-600 rounded-full">
+                        <div
+                            className={`h-full ${color} rounded-full`}
+                            style={{ width: `${progress}%` }}
+                        ></div>
                     </div>
-{/*                   
-                        <div className="panel">
-                            <div className="flex items-center justify-between  mb-10 ml-3">
-                                <h5 className="font-semibold text-lg dark:text-white-light">Change Password</h5>
-                            </div>
-
-                            <form className="space-y-5 ml-3" onSubmit={handleSubmit}>
-                                <div className="flex flex-row items-center w-full gap-4 mt-5">
-                                    <label htmlFor="currentPassword" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                        Current Password
-                                    </label>
-                                    <div className="relative textin">
-                                        <input
-                                            id="currentPassword"
-                                            type={currentPasswordVisible ? 'text' : 'password'}
-                                            placeholder="Current Password"
-                                            value={InputValues.Current}
-                                            onChange={(e) => handleInputChange('Current', e.target.value)}
-                                            className="form-input-sm w-full h-full ps-10 placeholder:text-white-dark"
-                                        />
-                                        <button
-                                            type="button"
-                                            className="absolute end-4 top-1/2 -translate-y-1/2"
-                                            onMouseDown={() => togglePasswordVisibility('Current', true)}
-                                            onMouseUp={() => togglePasswordVisibility('Current', false)}
-                                        >
-                                            {currentPasswordVisible ? <FontAwesomeIcon icon={faEye} style={{ width: '13px' }} /> : <FontAwesomeIcon icon={faEyeSlash} style={{ width: '13px' }} />}
-                                        </button>
-                                    </div>
-                                </div>
-
-                                <div className="flex flex-row items-center w-full gap-4 mt-5">
-                                    <label htmlFor="newPassword" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                        New Password
-                                    </label>
-                                    <div className="relative textin">
-                                        <input
-                                            id="newPassword"
-                                            type={newPasswordVisible ? 'text' : 'password'}
-                                            placeholder="New Password"
-                                            value={InputValues.New}
-                                            onChange={(e) => handleInputChange('New', e.target.value)}
-                                            className="form-input-sm w-full h-full ps-10 placeholder:text-white-dark"
-                                        />
-                                        <button
-                                            type="button"
-                                            className="absolute end-4 top-1/2 -translate-y-1/2"
-                                            onMouseDown={() => togglePasswordVisibility('New', true)}
-                                            onMouseUp={() => togglePasswordVisibility('New', false)}
-                                        >
-                                            {newPasswordVisible ? <FontAwesomeIcon icon={faEye} style={{ width: '13px' }} /> : <FontAwesomeIcon icon={faEyeSlash} style={{ width: '13px' }} />}
-                                        </button>
-                                    </div>
-                                </div>
-
-                                <div className="flex flex-row items-center w-full gap-4 mt-5">
-                                    <label htmlFor="confirmPassword" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                        Confirm Password
-                                    </label>
-                                    <div className="relative textin">
-                                        <input
-                                            id="confirmPassword"
-                                            type={confirmPasswordVisible ? 'text' : 'password'}
-                                            placeholder="Confirm Password"
-                                            value={InputValues.Confirm}
-                                            onChange={(e) => handleInputChange('Confirm', e.target.value)}
-                                            className="form-input-sm w-full h-full ps-10 placeholder:text-white-dark"
-                                        />
-                                        <button
-                                            type="button"
-                                            className="absolute end-4 top-1/2 -translate-y-1/2"
-                                            onMouseDown={() => togglePasswordVisibility('Confirm', true)}
-                                            onMouseUp={() => togglePasswordVisibility('Confirm', false)}
-                                        >
-                                            {confirmPasswordVisible ? <FontAwesomeIcon icon={faEye} style={{ width: '13px' }} /> : <FontAwesomeIcon icon={faEyeSlash} style={{ width: '13px' }} />}
-                                        </button>
-                                    </div>
-                                </div>
-
-                                <div className="flex justify-center">
-                                    <button type="submit" className="btn btn-success btn-lg center">
-                                        Update
-                                    </button>
-                                </div>
-                            </form>
-                        </div> */}
-                
-                    {/* <div className="panel">
-                        <div className="flex items-center justify-between mb-5">
-                            <h5 className="font-semibold text-lg dark:text-white-light">Payment History</h5>
-                        </div>
-                        <div>
-                            <div className="border-b border-[#ebedf2] dark:border-[#1b2e4b]">
-                                <div className="flex items-center justify-between py-2">
-                                    <h6 className="text-[#515365] font-semibold dark:text-white-dark">
-                                        March
-                                        <span className="block text-white-dark dark:text-white-light">Pro Membership</span>
-                                    </h6>
-                                    <div className="flex items-start justify-between ltr:ml-auto rtl:mr-auto">
-                                        <p className="font-semibold">90%</p>
-                                        <div className="dropdown ltr:ml-4 rtl:mr-4">
-                                            <Dropdown
-                                                offset={[0, 5]}
-                                                placement={`${isRtl ? 'bottom-start' : 'bottom-end'}`}
-                                                btnClassName="hover:text-primary"
-                                                button={<IconHorizontalDots className="opacity-80 hover:opacity-100" />}
-                                            >
-                                                <ul className="!min-w-[150px]">
-                                                    <li>
-                                                        <button type="button">View Invoice</button>
-                                                    </li>
-                                                    <li>
-                                                        <button type="button">Download Invoice</button>
-                                                    </li>
-                                                </ul>
-                                            </Dropdown>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                            <div className="border-b border-[#ebedf2] dark:border-[#1b2e4b]">
-                                <div className="flex items-center justify-between py-2">
-                                    <h6 className="text-[#515365] font-semibold dark:text-white-dark">
-                                        February
-                                        <span className="block text-white-dark dark:text-white-light">Pro Membership</span>
-                                    </h6>
-                                    <div className="flex items-start justify-between ltr:ml-auto rtl:mr-auto">
-                                        <p className="font-semibold">90%</p>
-                                        <div className="dropdown ltr:ml-4 rtl:mr-4">
-                                            <Dropdown offset={[0, 5]} placement={`${isRtl ? 'bottom-start' : 'bottom-end'}`} button={<IconHorizontalDots className="opacity-80 hover:opacity-100" />}>
-                                                <ul className="!min-w-[150px]">
-                                                    <li>
-                                                        <button type="button">View Invoice</button>
-                                                    </li>
-                                                    <li>
-                                                        <button type="button">Download Invoice</button>
-                                                    </li>
-                                                </ul>
-                                            </Dropdown>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                            <div>
-                                <div className="flex items-center justify-between py-2">
-                                    <h6 className="text-[#515365] font-semibold dark:text-white-dark">
-                                        January
-                                        <span className="block text-white-dark dark:text-white-light">Pro Membership</span>
-                                    </h6>
-                                    <div className="flex items-start justify-between ltr:ml-auto rtl:mr-auto">
-                                        <p className="font-semibold">90%</p>
-                                        <div className="dropdown ltr:ml-4 rtl:mr-4">
-                                            <Dropdown offset={[0, 5]} placement={`${isRtl ? 'bottom-start' : 'bottom-end'}`} button={<IconHorizontalDots className="opacity-80 hover:opacity-100" />}>
-                                                <ul className="!min-w-[150px]">
-                                                    <li>
-                                                        <button type="button">View Invoice</button>
-                                                    </li>
-                                                    <li>
-                                                        <button type="button">Download Invoice</button>
-                                                    </li>
-                                                </ul>
-                                            </Dropdown>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <div className="panel">
-                        <div className="flex items-center justify-between mb-5">
-                            <h5 className="font-semibold text-lg dark:text-white-light">Card Details</h5>
-                        </div>
-                        <div>
-                            <div className="border-b border-[#ebedf2] dark:border-[#1b2e4b]">
-                                <div className="flex items-center justify-between py-2">
-                                    <div className="flex-none">
-                                        <img src="/assets/images/card-americanexpress.svg" alt="img" />
-                                    </div>
-                                    <div className="flex items-center justify-between flex-auto ltr:ml-4 rtl:mr-4">
-                                        <h6 className="text-[#515365] font-semibold dark:text-white-dark">
-                                            American Express
-                                            <span className="block text-white-dark dark:text-white-light">Expires on 12/2025</span>
-                                        </h6>
-                                        <span className="badge bg-success ltr:ml-auto rtl:mr-auto">Primary</span>
-                                    </div>
-                                </div>
-                            </div>
-                            <div className="border-b border-[#ebedf2] dark:border-[#1b2e4b]">
-                                <div className="flex items-center justify-between py-2">
-                                    <div className="flex-none">
-                                        <img src="/assets/images/card-mastercard.svg" alt="img" />
-                                    </div>
-                                    <div className="flex items-center justify-between flex-auto ltr:ml-4 rtl:mr-4">
-                                        <h6 className="text-[#515365] font-semibold dark:text-white-dark">
-                                            Mastercard
-                                            <span className="block text-white-dark dark:text-white-light">Expires on 03/2025</span>
-                                        </h6>
-                                    </div>
-                                </div>
-                            </div>
-                            <div>
-                                <div className="flex items-center justify-between py-2">
-                                    <div className="flex-none">
-                                        <img src="/assets/images/card-visa.svg" alt="img" />
-                                    </div>
-                                    <div className="flex items-center justify-between flex-auto ltr:ml-4 rtl:mr-4">
-                                        <h6 className="text-[#515365] font-semibold dark:text-white-dark">
-                                            Visa
-                                            <span className="block text-white-dark dark:text-white-light">Expires on 10/2025</span>
-                                        </h6>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div> */}
                 </div>
+                <div>
+                    <p className="text-sm title font-semibold text-gray-800 dark:text-white">{progress}</p>
+                </div>
+            </div>
+        ))}
+    </div>
+</div>
+
+
+    </div>
+</div>
+
+               
+                    <div className=' p-6 '>
+                    <div className="panel">
+    <div className="mb-6">
+        <h5 className="font-semibold text-lg dark:text-white-light">Summary</h5>
+    </div>
+    <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
+       
+        <div className="border rounded-lg bg-[#785eff] p-6 shadow-lg dark:border-0 dark:bg-[#785eff]">
+            <div className="flex items-center space-x-4">
+                <div className="p-4 rounded-lg bg-white text-secondary ">
+                    <IconShoppingBag />
+                </div>
+                <div className="flex-1">
+                    <h6 className="text-white title ">Total Upcoming Bookings</h6>
+                    <p className="text-white font-semibold">{total_uc}</p>
+                </div>
+            </div>
+        </div>
+
+    
+        <div className="border rounded-lg bg-[#785eff] p-6 shadow-lg dark:border-0 dark:bg-[#785eff]">
+            <div className="flex items-center space-x-4">
+                <div className="p-4 rounded-lg bg-white text-info ">
+                    <IconBook />
+                </div>
+                <div className="flex-1">
+                    <h6 className="text-white title ">
+                        {userRole === 'employee' ? 'Total Tomorrow Bookings' : 'Total Active Users'}
+                    </h6>
+                    <p className="text-white font-semibold">{total_user}</p>
+                </div>
+            </div>
+        </div>
+
+        
+        <div className="border rounded-lg bg-[#785eff] p-6 shadow-lg dark:border-0 dark:bg-[#785eff]">
+            <div className="flex items-center space-x-4">
+                <div className="p-4 rounded-lg bg-white text-info ">
+                    <IconTag />
+                </div>
+                <div className="flex-1">
+                    <h6 className="text-white title ">Total Pending Bookings</h6>
+                    <p className="text-white font-semibold">{total_pa}</p>
+                </div>
+            </div>
+        </div>
+
+        
+        <div className="border rounded-lg bg-[#785eff] p-6 shadow-lg dark:border-0 dark:bg-[#785eff]">
+            <div className="flex items-center space-x-4">
+                <div className="p-4 rounded-lg bg-white text-warning ">
+                    <IconCreditCard />
+                </div>
+                <div className="flex-1">
+                    <h6 className="text-white title ">Total Bookings</h6>
+                    <p className="text-white font-semibold">{total_booking}</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+</div>
+
             </div>
         </div>
     );

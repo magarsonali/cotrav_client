@@ -1234,6 +1234,7 @@ const AddBusBookings: React.FC = () => {
                                         // handleInputChange('Preferred', e.target.value);
                                         clearErrors('Preferred');
                                     }}
+                                    autoComplete="off"
                                     // onBlur={() => handleInputBlur('Preferred')}
                                 />
                                 {errors.Preferred && <p style={{ color: 'red', fontSize: '10px' }}>{String(errors.Preferred.message)}</p>}
@@ -1292,6 +1293,7 @@ const AddBusBookings: React.FC = () => {
                                         // handleInputChange('bookingReason', e.target.value);
                                         clearErrors('bookingReason');
                                     }}
+                                    autoComplete="off"
                                     // onBlur={() => handleInputBlur('bookingReason')}
                                 />
                                 {errors.bookingReason && <p style={{ color: 'red', fontSize: '10px' }}>{String(errors.bookingReason.message)}</p>}

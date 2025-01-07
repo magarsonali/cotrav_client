@@ -568,7 +568,7 @@ const ActiveUnassignedBusDetails: React.FC = () => {
     }
     if ( BookingStatus === 'Assigned') {
         steps.push(
-            <div className="timeline-step" key="accepted-by-cotrav">
+            <div className="timeline-step" key="Assigned">
                 <div className="timeline-arrow" style={{backgroundColor:"green"}}></div>
                 {/* <FaTaxi fill='#785eff' /> */}
                 <div className='timeline'>
