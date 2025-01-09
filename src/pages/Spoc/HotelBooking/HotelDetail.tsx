@@ -7,7 +7,7 @@ import IconX from '../../../components/Icon/IconX';
 import Swal from 'sweetalert2';
 import IconLoader from '../../../components/Icon/IconLoader';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faArrowLeft, faArrowRight } from '@fortawesome/free-solid-svg-icons';
+import { faArrowLeft, faArrowRight, faCancel, faCheckCircle, faExclamation, faExclamationCircle, faHotel } from '@fortawesome/free-solid-svg-icons';
 import { FaStar } from 'react-icons/fa';
 interface Passenger {
     people_cid: string;
@@ -74,6 +74,7 @@ interface PackageData {
     rating: string;
     issue_type: string;
     feedback_comment: string;
+    taxivaxi_accept_time:string;
     Feedback_Details: FeedbackDetails[];
 }
 interface InputState {
@@ -133,6 +134,7 @@ const ActveUnassignHotelDetail: React.FC = () => {
     const [isuueType, setIssueType] = useState<string>('--Select One--');
     const [rating, setRating] = useState(0); // Track selected rating
     const [Comment, setComment] = useState('');
+    const [BookingStatus, setBookingStatus] =useState('');
     const [userFeedback, setuserfeedback] = useState<FeedbackDetails[]>([])
 
     const issues = (e: any) => {
@@ -433,6 +435,7 @@ const ActveUnassignHotelDetail: React.FC = () => {
                     // console.log(responseData);
                     const data = responseData.response.BookingDetail;
                     // console.log(data);
+                    setBookingStatus(data.status);
                     const data2 = data.Feedback_type; // Feedback types array
                     setFeedbackTypes(data2);
                     setBooking_id(data.id);
@@ -726,9 +729,143 @@ const ActveUnassignHotelDetail: React.FC = () => {
             Comment: '',
         });
     };
+
+    const JourneyDate = (dateString: string) => {
+        const date = new Date(dateString);
+        const options: Intl.DateTimeFormatOptions = {
+            day: '2-digit',
+            month: 'short',
+            year: 'numeric',
+            // hour: '2-digit',
+            // minute: '2-digit',
+            // hour12: true,
+        };
+        const formattedDate = date.toLocaleDateString('en-GB', options).replace(',', '');
+        return formattedDate;
+    };
+    const renderTimeline = () => {
+        const steps = [];
+        
+      
+    // Booking Date
+    steps.push(
+        <div className="timeline-step timeline" key="booking">
+           <FontAwesomeIcon icon={faCheckCircle} fill='Green' style={{ height: '30px' ,color:'#785eff'}}/>
+            <div className="timeline-circle mt-2" style={{color:'#785eff'}}>Booking Date</div>
+            <div className="timeline-text">{JourneyDate(Data?.booking_date || 'NA')}</div>
+        </div>
+    );
+
+    // Arrow and Icon for Pending for Approval
+    if (BookingStatus === 'Pending for Approval') {
+        steps.push(
+            <div className="timeline-step " key="pending-approval">
+                <div className="timeline-arrow" style={{backgroundColor:"orange"}}></div>
+                <div className='timeline'>
+                <FontAwesomeIcon icon={faExclamationCircle} fill='orange' style={{ height: '30px' ,color:'orange'}}/>
+                <div className="timeline-circle mt-2 ml-2"style={{color:'orange'}}>Approved Date</div>
+                <div className="timeline-text" >Pending</div>
+                </div>
+            </div>
+        );
+    }
+
+    // Approved Date with Icon and Arrow
+    if (BookingStatus === 'Approved' || BookingStatus === 'Assigned and Invoice Created' || BookingStatus === 'Rejected By Cotrav' || BookingStatus === 'Accepted By Cotrav' || BookingStatus === ' Assigned' || BookingStatus === 'Booking Requested') {
+        steps.push(
+            
+            <div className="timeline-step" key="approved">
+                  {/* <FaStopCircle fill='#785eff' /> */}
+                <div className="timeline-arrow" style={{backgroundColor:"green"}}></div>
+              <div className='timeline'>
+              <FontAwesomeIcon icon={faCheckCircle} fill='Green' style={{ height: '30px' ,color:'orange'}}/>
+                <div className="timeline-circle mt-2 ml-2" style={{color:'orange'}}>Approved Date</div>
+                <div className="timeline-text">{JourneyDate(Data?.auth_accept_time || "")}</div>
+                </div>
+            </div>
+        );
+    }
+
+    // Rejected Date with Icon and Arrow
+    if (BookingStatus === 'Rejected By Cotrav') {
+        steps.push(
+            <div className="timeline-step" key="rejected">
+                {/* <FaStopCircle fill='#785eff' /> */}
+                <div className="timeline-arrow" style={{backgroundColor:"red"}}></div>
+                <div className='timeline'>
+                <FontAwesomeIcon icon={faCancel} fill='red' style={{ height: '25px' ,color:'red'}}/>
+                <div className="timeline-circle timeline ml-2 mt-2" style={{color:'Red'}}>Cotrav Rejected Date</div>
+                <div className="timeline-text">{JourneyDate(Data?.taxivaxi_reject_time || '')}</div>
+                </div>
+            </div>
+        );
+    }
+
+    // Accepted by Cotrav Date with Icon and Arrow
+    if (BookingStatus === 'Accepted By Cotrav' || BookingStatus === 'Assigned' || BookingStatus === 'Assigned and Invoice Created') {
+        steps.push(
+            <div className="timeline-step" key="accepted-by-cotrav">
+                <div className="timeline-arrow" style={{backgroundColor:"green"}}></div>
+                <div className='timeline'>
+                <FontAwesomeIcon icon={faCheckCircle} fill='Green' style={{ height: '30px' ,color:'blue'}}/>
+                <div className="timeline-circle timeline mt-2 ml-2" style={{color:'Blue'}}>Cotrav Accepted Date</div>
+                <div className="timeline-text">{formatDate(Data?.taxivaxi_accept_time || 'NA')}</div>
+                </div>
+            </div>
+        );
+    }
+    if ( BookingStatus === 'Assigned' || BookingStatus === 'Assigned and Invoice Created') {
+        steps.push(
+            <div className="timeline-step" key="assigned">
+                <div className="timeline-arrow" style={{backgroundColor:"green"}}></div>
+                {/* <FaTaxi fill='#785eff' /> */}
+                <div className='timeline'>
+                <FontAwesomeIcon icon={faHotel} fill='Green' style={{ height: '25px' ,color:'green'}}/>
+                <div className="timeline-circle timeline mt-2 ml-2" style={{color:'green'}}>Assigned Date</div>
+                <div className="timeline-text">{JourneyDate(Data?.taxivaxi_assign_time || 'NA')}</div>
+                </div>
+            </div>
+        );
+    }
+    // Cancelled by SPOC Date with Icon and Arrow
+    if (BookingStatus === 'Cancelled By SPOC') {
+        steps.push(
+            <div className="timeline-step" key="cancelled-by-spoc">
+                <div className="timeline-arrow" style={{backgroundColor:"red"}}></div>
+                {/* <FaStopCircle fill='#785eff' /> */}
+                <div className='timeline'>
+                <FontAwesomeIcon icon={faCancel} fill='red' style={{ height: '25px' ,color:'red'}}/>
+                <div className="timeline-circle timeline mt-2 ml-2"style={{color:'Red'}}>Spoc Cancelled Date</div>
+                <div className="timeline-text">{formatDate(Data?.spoc_cancel_date || "")}</div>
+                </div>
+            </div>
+        );
+    }
+
+    // Rejected by Approver Date with Icon and Arrow
+    if (BookingStatus === 'Rejected By Approver') {
+        steps.push(
+            <div className="timeline-step" key="rejected-by-approver">
+                <div className="timeline-arrow " style={{backgroundColor:"red"}}></div>
+               
+                {/* <FaStopCircle fill='#785eff' /> */}
+                <div className='timeline'>
+                <FontAwesomeIcon icon={faCancel} fill='red' style={{ height: '25px' ,color:'red'}}/>
+                <div className="timeline-circle timeline mt-2 ml-2" style={{color:'red'}}>Approver Rejected Date</div>
+                <div className="timeline-text">{JourneyDate(Data?.auth_reject_time || '')}</div>
+                </div>
+            </div>
+                    );
+    }
+
+    return steps;
+};
     return (
         <div className="panel">
             {status === '1' && renderNavigationButtons()}
+            <div className='flex flex-wrap justify-center '>
+             <div className="timeline-container lg:p-5 sm:p-2 md:p-3 mt-1">{renderTimeline()}</div>
+            </div>
             {Data && (
                 <div className="mb-1">
                     <Transition appear show={modal3} as={Fragment}>

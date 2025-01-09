@@ -14,6 +14,8 @@ import moment from 'moment';
 import { useSelector } from 'react-redux';
 import { IRootState } from '../../../store';
 import useAuth from '../../UseAuth';
+import IconPlus from '../../../components/Icon/IconPlus';
+import IconMinus from '../../../components/Icon/IconMinus';
 interface InputState {
     from_station: string;
     to_station: string;
@@ -101,6 +103,7 @@ const AddTrainBookings: React.FC = () => {
     const [has_auth_level, setHasAuthLevel] = useState<boolean | null>(null);
     const [has_auth_level2, setHasAuthLevel_2] = useState<boolean | null>(null);
     const [loading, setLoading] = useState(true);
+    const [value2, setValue2] = useState<any>(0);
 
     useEffect(() => {
         if (currentRole) {
@@ -1245,7 +1248,7 @@ const AddTrainBookings: React.FC = () => {
                                 <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                     Number Of Employee<span>*</span>
                                 </label>
-                                <div className="sm:flex-row flex-col center w-full">
+                                <div className="sm:flex-row flex-col  w-full">
                                     <select id="ctnSelect1" className="form-select text-white-dark" onChange={(e) => handleNumberOfEmployeesChange(e.target.value)}>
                                         {Array.from({ length: Math.min(employee.length, 4) }, (_, index) => (
                                             <option key={index + 1} value={index + 1}>
@@ -1253,6 +1256,32 @@ const AddTrainBookings: React.FC = () => {
                                             </option>
                                         ))}
                                     </select>
+                                      {/* <div className="flex">
+                                <button
+                                    type="button"
+                                    className=" button_color text-white flex justify-center items-center px-2 font-semibold border border-r-0 "
+                                    onClick={() => {
+                                        const newValue = value2 > 1 ? value2 - 1 : 1;
+                                        setValue2(newValue);
+                                        handleNumberOfEmployeesChange(newValue); // Trigger the handler
+                                    }}
+                                >
+                                    <IconMinus className="w-5 h-5" />
+                                </button>
+                                <input type="number" placeholder="5" step="5" min="0" max={Math.min(employee.length, 9)} readOnly className="form-selection rounded-none text-center" value={value2} />
+                                <button
+                                    type="button"
+                                    className="button_color text-white flex justify-center items-center px-2 font-semibold border border-l-0 "
+                                    onClick={() => {
+                                        const maxEmployees = Math.min(employee.length, 9);
+                                        const newValue = value2 < maxEmployees ? value2 + 1 : maxEmployees;
+                                        setValue2(newValue);
+                                        handleNumberOfEmployeesChange(newValue); // Trigger the handler
+                                    }}
+                                >
+                                    <IconPlus />
+                                </button>
+                            </div> */}
                                 </div>
                             </div>
                         )}
@@ -1567,7 +1596,7 @@ const AddTrainBookings: React.FC = () => {
                     <div className="flex justify-center">
                         <div>
                             <button type="submit" className="btn btn-primary mr-2 button_color" onClick={validateForm} disabled={buttonDisabled}>
-                                Apply For Approval And Book
+                                Send For Approval And Book
                             </button>
                         </div>
                     </div>

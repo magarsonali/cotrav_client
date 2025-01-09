@@ -360,3 +360,7 @@ body.swal2-toast-shown .swal2-container.toast {
 .swal2-popup.swal2-toast .swal2-success [class^='swal2-success-circular-line'][class$='right'] {
     border-radius: 0 2em 2em 0 !important;
 }
+.sweet-alerts.custom-width {
+    width: 550px !important; /* Adjust the width as needed */
+    max-width: 90%; /* Ensure responsiveness */
+}

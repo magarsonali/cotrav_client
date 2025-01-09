@@ -434,6 +434,19 @@ const ActiveUnassignedHotelDetail: React.FC = () => {
     const handleClear = async () => {
         setModal1(false);
     }
+    const JourneyDate = (dateString: string) => {
+        const date = new Date(dateString);
+        const options: Intl.DateTimeFormatOptions = {
+            day: '2-digit',
+            month: 'short',
+            year: 'numeric',
+            // hour: '2-digit',
+            // minute: '2-digit',
+            // hour12: true,
+        };
+        const formattedDate = date.toLocaleDateString('en-GB', options).replace(',', '');
+        return formattedDate;
+    };
     const renderTimeline = () => {
         const steps = [];
         
@@ -441,9 +454,9 @@ const ActiveUnassignedHotelDetail: React.FC = () => {
     // Booking Date
     steps.push(
         <div className="timeline-step timeline" key="booking">
-           <FontAwesomeIcon icon={faCheckCircle} fill='Green' style={{ height: '30px' ,color:'green'}}/>
-            <div className="timeline-circle" style={{color:'#785eff'}}>Booking Date</div>
-            <div className="timeline-text">{formatDate(Data?.booking_date || 'NA')}</div>
+           <FontAwesomeIcon icon={faCheckCircle} fill='Green' style={{ height: '30px' ,color:'#785eff'}}/>
+            <div className="timeline-circle mt-2" style={{color:'#785eff'}}>Booking Date</div>
+            <div className="timeline-text">{JourneyDate(Data?.booking_date || 'NA')}</div>
         </div>
     );
 
@@ -454,7 +467,7 @@ const ActiveUnassignedHotelDetail: React.FC = () => {
                 <div className="timeline-arrow" style={{backgroundColor:"orange"}}></div>
                 <div className='timeline'>
                 <FontAwesomeIcon icon={faExclamationCircle} fill='orange' style={{ height: '30px' ,color:'orange'}}/>
-                <div className="timeline-circle"style={{color:'orange'}}>Approved Date</div>
+                <div className="timeline-circle mt-2 ml-2"style={{color:'orange'}}>Approved Date</div>
                 <div className="timeline-text" >Pending</div>
                 </div>
             </div>
@@ -469,9 +482,9 @@ const ActiveUnassignedHotelDetail: React.FC = () => {
                   {/* <FaStopCircle fill='#785eff' /> */}
                 <div className="timeline-arrow" style={{backgroundColor:"green"}}></div>
               <div className='timeline'>
-              <FontAwesomeIcon icon={faCheckCircle} fill='Green' style={{ height: '30px' ,color:'green'}}/>
-                <div className="timeline-circle " style={{color:'orange'}}>Approved Date</div>
-                <div className="timeline-text">{formatDate(Data?.auth_accept_time || "")}</div>
+              <FontAwesomeIcon icon={faCheckCircle} fill='Green' style={{ height: '30px' ,color:'orange'}}/>
+                <div className="timeline-circle mt-2 ml-2" style={{color:'orange'}}>Approved Date</div>
+                <div className="timeline-text">{JourneyDate(Data?.auth_accept_time || "")}</div>
                 </div>
             </div>
         );
@@ -485,8 +498,8 @@ const ActiveUnassignedHotelDetail: React.FC = () => {
                 <div className="timeline-arrow" style={{backgroundColor:"red"}}></div>
                 <div className='timeline'>
                 <FontAwesomeIcon icon={faCancel} fill='red' style={{ height: '25px' ,color:'red'}}/>
-                <div className="timeline-circle timeline" style={{color:'Red'}}>Cotrav Rejected Date</div>
-                <div className="timeline-text">{formatDate(Data?.taxivaxi_reject_time || '')}</div>
+                <div className="timeline-circle timeline ml-2 mt-2" style={{color:'Red'}}>Cotrav Rejected Date</div>
+                <div className="timeline-text">{JourneyDate(Data?.taxivaxi_reject_time || '')}</div>
                 </div>
             </div>
         );
@@ -498,9 +511,9 @@ const ActiveUnassignedHotelDetail: React.FC = () => {
             <div className="timeline-step" key="accepted-by-cotrav">
                 <div className="timeline-arrow" style={{backgroundColor:"green"}}></div>
                 <div className='timeline'>
-                <FontAwesomeIcon icon={faCheckCircle} fill='Green' style={{ height: '30px' ,color:'green'}}/>
-                <div className="timeline-circle timeline" style={{color:'Blue'}}>Cotrav Accepted Date</div>
-                <div className="timeline-text">{formatDate(Data?.taxivaxi_accept_time || 'NA')}</div>
+                <FontAwesomeIcon icon={faCheckCircle} fill='Green' style={{ height: '30px' ,color:'blue'}}/>
+                <div className="timeline-circle timeline mt-2 ml-2" style={{color:'Blue'}}>Cotrav Accepted Date</div>
+                <div className="timeline-text">{JourneyDate(Data?.taxivaxi_accept_time || 'NA')}</div>
                 </div>
             </div>
         );
@@ -512,8 +525,8 @@ const ActiveUnassignedHotelDetail: React.FC = () => {
                 {/* <FaTaxi fill='#785eff' /> */}
                 <div className='timeline'>
                 <FontAwesomeIcon icon={faHotel} fill='Green' style={{ height: '25px' ,color:'green'}}/>
-                <div className="timeline-circle timeline" style={{color:'green'}}>Assigned Date</div>
-                <div className="timeline-text">{formatDate(Data?.taxivaxi_assign_time || 'NA')}</div>
+                <div className="timeline-circle timeline mt-2 ml-2" style={{color:'green'}}>Assigned Date</div>
+                <div className="timeline-text">{JourneyDate(Data?.taxivaxi_assign_time || 'NA')}</div>
                 </div>
             </div>
         );
@@ -526,8 +539,8 @@ const ActiveUnassignedHotelDetail: React.FC = () => {
                 {/* <FaStopCircle fill='#785eff' /> */}
                 <div className='timeline'>
                 <FontAwesomeIcon icon={faCancel} fill='red' style={{ height: '25px' ,color:'red'}}/>
-                <div className="timeline-circle timeline"style={{color:'Red'}}>Spoc Cancelled Date</div>
-                <div className="timeline-text">{formatDate(Data?.spoc_cancel_date || "")}</div>
+                <div className="timeline-circle timeline mt-2 ml-2"style={{color:'Red'}}>Spoc Cancelled Date</div>
+                <div className="timeline-text">{JourneyDate(Data?.spoc_cancel_date || "")}</div>
                 </div>
             </div>
         );
@@ -542,8 +555,8 @@ const ActiveUnassignedHotelDetail: React.FC = () => {
                 {/* <FaStopCircle fill='#785eff' /> */}
                 <div className='timeline'>
                 <FontAwesomeIcon icon={faCancel} fill='red' style={{ height: '25px' ,color:'red'}}/>
-                <div className="timeline-circle timeline" style={{color:'red'}}>Approver Rejected Date</div>
-                <div className="timeline-text">{formatDate(Data?.auth_reject_time || '')}</div>
+                <div className="timeline-circle timeline mt-2 ml-2" style={{color:'red'}}>Approver Rejected Date</div>
+                <div className="timeline-text">{JourneyDate(Data?.auth_reject_time || '')}</div>
                 </div>
             </div>
                     );
@@ -554,7 +567,7 @@ const ActiveUnassignedHotelDetail: React.FC = () => {
     return (
         <div>
             <div className='flex flex-wrap justify-center '>
-             <div className="timeline-container p-5">{renderTimeline()}</div>
+             <div className="timeline-container lg:p-5 sm:p-2 md:p-3 mt-1">{renderTimeline()}</div>
             </div>
             {Data && (
                 <div>

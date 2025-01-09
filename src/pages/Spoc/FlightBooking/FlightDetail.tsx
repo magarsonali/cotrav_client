@@ -4,7 +4,7 @@ import { API_BASE_URL } from '../../API';
 import useAuth from '../../UseAuth';
 import IconLoader from '../../../components/Icon/IconLoader';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faArrowLeft, faArrowRight } from '@fortawesome/free-solid-svg-icons';
+import { faArrowLeft, faArrowRight, faCancel, faCheckCircle, faExclamationCircle, faPlaneDeparture } from '@fortawesome/free-solid-svg-icons';
 import Swal from 'sweetalert2';
 import { Dialog, Transition } from '@headlessui/react';
 import IconX from '../../../components/Icon/IconX';
@@ -75,8 +75,10 @@ type  PackageData = {
     Feedback_Details: FeedbackDetails[];
     // auth_accept_time?: string;
   taxivaxi_accept_time?: string;
-//   taxivaxi_assign_time?: string;
-  auth_rejected_time?: string;
+  taxivaxi_reject_time?: string;
+  auth_reject_time?: string;
+  spoc_cancel_date:string;
+
 }
 interface InputState {
     Comment: string;
@@ -150,6 +152,7 @@ const ActiveUnassignedFlightDetail: React.FC = () => {
     const [isuueType, setIssueType] = useState<string>('--Select One--');
     const [rating, setRating] = useState(0); // Track selected rating
     const [Comment, setComment] = useState('');
+    const [BookingStatus, setBookingStatus] =useState('');
     const [userFeedback,setuserfeedback] =useState<FeedbackDetails[]>([])
     const handleInputChange = (field: string, value: any) => {
         setInputValues((prevValues) => ({ ...prevValues, [field]: value }));
@@ -456,9 +459,10 @@ const ActiveUnassignedFlightDetail: React.FC = () => {
                     // console.log(responseData);
                     const fetchedData = responseData.response.BookingDetail;
                     setTracking(fetchedData);
-                    console.log(Tracking)
+                    // console.log(Tracking)
                     const data = responseData.response.BookingDetail;
                     // console.log(data);
+                    setBookingStatus(data.status);
                     const ref = data.reference_no;
                     setBooking_id(data.id);
                     const data2 = data.Feedback_type; // Feedback types array
@@ -737,7 +741,7 @@ const ActiveUnassignedFlightDetail: React.FC = () => {
             case 'Accepted By Cotrav':
                 return 'text-blue-500'; // blue color class
             case 'Pending Approval':
-            case 'Approved':
+           
             case 'Pending for Approval':
                 return 'text-orange-500'; // orange color class
             case 'Rejected By Approver':
@@ -749,41 +753,142 @@ const ActiveUnassignedFlightDetail: React.FC = () => {
                 return 'text-black'; // default color
         }
     };
-    // const steps = [
-    //     { label: "Booking Date", date: rowData.booking_datetime },
-    //     { label: "Approved by Approver", date: rowData.auth_accept_time === "0000-00-00 00:00:00" ||
-    //         !rowData.auth_accept_time? "Pending" : rowData.auth_accept_time, hidden: rowData.status == "Rejected By Approver",icon: rowData.status === "Approved" ? <FaPlane /> : <FaCheck />},
-    //     {label :"Rejected By Approver" , date : rowData.auth_reject_time || "Pending",hidden: rowData.status !== "Rejected By Approver",icon: rowData.status === "Rejected By Approver" ? <FaPlane /> : <FaCheck />},
-    //     { label: "Accepted By Cotrav", date: rowData.taxivaxi_accept_time || "Pending" , hidden: rowData.status == "Rejected By Cotrav",icon: rowData.status === "Accpeted By Cotrav" ? <FaPlane /> : <FaCheck />},
-    //     { label: "Rejected By Cotrav", date: rowData.taxivaxi_reject_time || "Pending" , hidden: rowData.status !== "Rejected By Cotrav"},
-    //     {label:"Assigned" , date:rowData.taxivaxi_assign_time || "Pending", hidden: rowData.status == "Rejected By Cotrav" || rowData.status == "Rejected By Approver"},
-    //     {label:"Invoice Created" , date:rowData.invoice_created || "Pending", hidden: rowData.status !== "Invoice Created" }
-    //   ];    
-    
-    //   const currentStep = (() => {
-    //     switch (rowData.status) {
-    //         case "Pending for Approval":
-    //             return 1;
-    //         case "Approved":
-    //             return 2;
-    //         case "Rejected By Approver":
-    //             return 3;
-    //         case "Accepted by Cotrav":
-    //             return 4;
-    //         case "Rejected By Cotrav":
-    //             return 5;
-    //         case "Assigned":
-    //             return 6;
-    //         case "Invoice Created":
-    //             return 7;
-    //         default:
-    //         return 0;
-    //     }
-    //   })();
-    
+    const JourneyDate = (dateString: string) => {
+        const date = new Date(dateString);
+        const options: Intl.DateTimeFormatOptions = {
+            day: '2-digit',
+            month: 'short',
+            year: 'numeric',
+            // hour: '2-digit',
+            // minute: '2-digit',
+            // hour12: true,
+        };
+        const formattedDate = date.toLocaleDateString('en-GB', options).replace(',', '');
+        return formattedDate;
+    };
+    const renderTimeline = () => {
+        const steps = [];
+        
+      
+    // Booking Date
+    steps.push(
+        <div className="timeline-step timeline" key="booking">
+           <FontAwesomeIcon icon={faCheckCircle} fill='Green' style={{ height: '30px' ,color:'#785eff'}}/>
+            <div className="timeline-circle mt-2" style={{color:'#785eff'}}>Booking Date</div>
+            <div className="timeline-text">{JourneyDate(Data?.booking_datetime || 'NA')}</div>
+        </div>
+    );
+
+    // Arrow and Icon for Pending for Approval
+    if (BookingStatus === 'Pending for Approval') {
+        steps.push(
+            <div className="timeline-step " key="pending-approval">
+                <div className="timeline-arrow" style={{backgroundColor:"orange"}}></div>
+                <div className='timeline'>
+                <FontAwesomeIcon icon={faExclamationCircle} fill='orange' style={{ height: '30px' ,color:'orange'}}/>
+                <div className="timeline-circle mt-2 ml-2"style={{color:'orange'}}>Approved Date</div>
+                <div className="timeline-text" >Pending</div>
+                </div>
+            </div>
+        );
+    }
+
+    // Approved Date with Icon and Arrow
+    if (BookingStatus === 'Approved' || BookingStatus === 'Assigned' || BookingStatus === 'Rejected By Cotrav' || BookingStatus === 'Accepted By Cotrav' || BookingStatus === 'Invoice Created') {
+        steps.push(
+            
+            <div className="timeline-step" key="approved">
+                  {/* <FaStopCircle fill='#785eff' /> */}
+                <div className="timeline-arrow" style={{backgroundColor:"green"}}></div>
+              <div className='timeline'>
+              <FontAwesomeIcon icon={faCheckCircle} fill='Green' style={{ height: '30px' ,color:'orange'}}/>
+                <div className="timeline-circle mt-2 ml-2" style={{color:'orange'}}>Approved Date</div>
+                <div className="timeline-text">{JourneyDate(Data?.auth_accept_time || "")}</div>
+                </div>
+            </div>
+        );
+    }
+
+    // Rejected Date with Icon and Arrow
+    if (BookingStatus === 'Rejected By Cotrav') {
+        steps.push(
+            <div className="timeline-step" key="rejected">
+                {/* <FaStopCircle fill='#785eff' /> */}
+                <div className="timeline-arrow" style={{backgroundColor:"red"}}></div>
+                <div className='timeline'>
+                <FontAwesomeIcon icon={faCancel} fill='red' style={{ height: '25px' ,color:'red'}}/>
+                <div className="timeline-circle timeline mt-2 ml-2" style={{color:'Red'}}>Cotrav Rejected Date</div>
+                <div className="timeline-text">{JourneyDate(Data?.taxivaxi_reject_time || '')}</div>
+                </div>
+            </div>
+        );
+    }
+
+    // Accepted by Cotrav Date with Icon and Arrow
+    if (BookingStatus === 'Accepted By Cotrav' || BookingStatus === 'Assigned'|| BookingStatus=== 'Invoice Created') {
+        steps.push(
+            <div className="timeline-step" key="accepted-by-cotrav">
+                <div className="timeline-arrow" style={{backgroundColor:"green"}}></div>
+                <div className='timeline'>
+                <FontAwesomeIcon icon={faCheckCircle} fill='Green' style={{ height: '30px' ,color:'blue'}}/>
+                <div className="timeline-circle timeline mt-2 ml-2" style={{color:'Blue'}}>Cotrav Accepted Date</div>
+                <div className="timeline-text">{JourneyDate(Data?.taxivaxi_accept_time || 'NA')}</div>
+                </div>
+            </div>
+        );
+    }
+    if ( BookingStatus === 'Assigned' || BookingStatus === 'Invoice Created') {
+        steps.push(
+            <div className="timeline-step" key="assigned">
+                <div className="timeline-arrow" style={{backgroundColor:"green"}}></div>
+                {/* <FaTaxi fill='#785eff' /> */}
+                <div className='timeline'>
+                <FontAwesomeIcon icon={faPlaneDeparture} fill='Green' style={{ height: '25px' ,color:'green'}}/>
+                <div className="timeline-circle timeline mt-2 ml-2" style={{color:'green'}}>Assigned Date</div>
+                <div className="timeline-text">{JourneyDate(Data?.taxivaxi_assign_time || 'NA')}</div>
+                </div>
+            </div>
+        );
+    }
+    // Cancelled by SPOC Date with Icon and Arrow
+    if (BookingStatus === 'Cancelled By SPOC') {
+        steps.push(
+            <div className="timeline-step" key="cancelled-by-spoc">
+                <div className="timeline-arrow" style={{backgroundColor:"red"}}></div>
+                {/* <FaStopCircle fill='#785eff' /> */}
+                <div className='timeline'>
+                <FontAwesomeIcon icon={faCancel} fill='red' style={{ height: '25px' ,color:'red'}}/>
+                <div className="timeline-circle timeline mt-2 ml-2"style={{color:'Red'}}>Spoc Cancelled Date</div>
+                <div className="timeline-text">{JourneyDate(Data?.spoc_cancel_date || "")}</div>
+                </div>
+            </div>
+        );
+    }
+
+    // Rejected by Approver Date with Icon and Arrow
+    if (BookingStatus === 'Rejected By Approver') {
+        steps.push(
+            <div className="timeline-step" key="rejected-by-approver">
+                <div className="timeline-arrow " style={{backgroundColor:"red"}}></div>
+               
+                {/* <FaStopCircle fill='#785eff' /> */}
+                <div className='timeline'>
+                <FontAwesomeIcon icon={faCancel} fill='red' style={{ height: '25px' ,color:'red'}}/>
+                <div className="timeline-circle timeline mt-2 ml-2" style={{color:'red'}}>Approver Rejected Date</div>
+                <div className="timeline-text">{JourneyDate(Data?.auth_reject_time || '')}</div>
+                </div>
+            </div>
+                    );
+    }
+
+    return steps;
+}; 
     return (
         <div className="panel">
             {status2 === '1' && renderNavigationButtons()}
+            <div className='flex flex-wrap justify-center '>
+             <div className="timeline-container lg:p-5 sm:p-2 md:p-3 mt-1">{renderTimeline()}</div>
+            </div>
             {Data && (
                 <>
                 <div className="mb-1">
@@ -1075,7 +1180,7 @@ const ActiveUnassignedFlightDetail: React.FC = () => {
                                                 </tr>
                                                 <tr>
                                                     <td className="mb-5 mr-5 table-cell title">Booking Status</td>
-                                                    <td className={`mb-5 mr-5 table-cell title${getStatusClass(rowData.status)}`}>{rowData.status}</td>
+                                                    <td className={`mb-5 mr-5 table-cell title ${getStatusClass(rowData.status)}`}>{rowData.status}</td>
                                                 </tr>
                                                 <tr>
                                                     <td className="mb-5 mr-5 table-cell title">Usage Type</td>

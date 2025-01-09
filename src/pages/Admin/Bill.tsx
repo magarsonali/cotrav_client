@@ -663,7 +663,7 @@ const Bills: React.FC = () => {
                                                     Close
                                                 </button>
                                                 <button type="submit" className="btn btn-success test2 ltr:ml-4 rtl:mr-4" onClick={() => handleVerify(selectedRowData)}>
-                                                    Save
+                                                    Save to verify
                                                 </button>
                                             </div>
                                         </div>
@@ -906,17 +906,20 @@ const Bills: React.FC = () => {
                                                 render: (row) => {
                                                     const isMobileView = window.innerWidth <= 768;
                                                     let statusLabel = '';
-
+                                                    let statusStyle = {};
                                                     // Convert the status to a number (coercing if it's a string)
                                                     const status = Number(row.payment_status);
 
                                                     // Check the status and set the appropriate label
                                                     if (status === 1) {
                                                         statusLabel = 'PAID';
+                                                        statusStyle = { color: 'green'};
                                                       } else if (status === 2) {
                                                         statusLabel = 'PARTIAL';
+                                                        statusStyle = { color: 'blue'};
                                                       }else{
-                                                        statusLabel ='Pending';
+                                                        statusLabel ='PENDING';
+                                                         statusStyle = { color: 'orange'};
                                                       }
                                                   
 
@@ -924,11 +927,11 @@ const Bills: React.FC = () => {
                                                         return (
                                                             <div className="table-row">
                                                                 <span className="label">Payment Status </span>
-                                                                <span className="data">{statusLabel}</span>
+                                                                <span className="data" style={statusStyle}>{statusLabel}</span>
                                                             </div>
                                                         );
                                                     } else {
-                                                        return statusLabel; // or return an empty string or a different JSX element
+                                                        return <span style={statusStyle}>{statusLabel}</span>; // or return an empty string or a different JSX element
                                                     }
                                                 },
                                             },
@@ -1184,17 +1187,20 @@ const Bills: React.FC = () => {
                                                 render: (row) => {
                                                     const isMobileView = window.innerWidth <= 768;
                                                     let statusLabel = '';
-
+                                                    let statusStyle = {};
                                                     // Convert the status to a number (coercing if it's a string)
                                                     const status = Number(row.payment_status);
 
                                                     // Check the status and set the appropriate label
                                                     if (status === 1) {
                                                         statusLabel = 'PAID';
+                                                        statusStyle = { color: 'green'};
                                                       } else if (status === 2) {
                                                         statusLabel = 'PARTIAL';
+                                                        statusStyle = { color: 'blue'};
                                                       }else{
-                                                        statusLabel ='Pending';
+                                                        statusLabel ='PENDING';
+                                                         statusStyle = { color: 'orange'};
                                                       }
                                                   
 
@@ -1202,11 +1208,11 @@ const Bills: React.FC = () => {
                                                         return (
                                                             <div className="table-row">
                                                                 <span className="label">Payment Status </span>
-                                                                <span className="data">{statusLabel}</span>
+                                                                <span className="data" style={statusStyle}>{statusLabel}</span>
                                                             </div>
                                                         );
                                                     } else {
-                                                        return statusLabel; // or return an empty string or a different JSX element
+                                                        return <span style={statusStyle}>{statusLabel}</span>; // or return an empty string or a different JSX element
                                                     }
                                                 },
                                             }
@@ -1600,29 +1606,32 @@ const Bills: React.FC = () => {
                                                         render: (row) => {
                                                             const isMobileView = window.innerWidth <= 768;
                                                             let statusLabel = '';
-
+                                                            let statusStyle = {};
                                                             // Convert the status to a number (coercing if it's a string)
                                                             const status = Number(row.payment_status);
-
+        
                                                             // Check the status and set the appropriate label
                                                             if (status === 1) {
                                                                 statusLabel = 'PAID';
-                                                            } else if (status === 2) {
+                                                                statusStyle = { color: 'green'};
+                                                              } else if (status === 2) {
                                                                 statusLabel = 'PARTIAL';
-                                                            } else {
-                                                                statusLabel = 'Pending';
-                                                            }
-
-
+                                                                statusStyle = { color: 'blue'};
+                                                              }else{
+                                                                statusLabel ='PENDING';
+                                                                 statusStyle = { color: 'orange'};
+                                                              }
+                                                          
+        
                                                             if (isMobileView) {
                                                                 return (
                                                                     <div className="table-row">
                                                                         <span className="label">Payment Status </span>
-                                                                        <span className="data">{statusLabel}</span>
+                                                                        <span className="data" style={statusStyle}>{statusLabel}</span>
                                                                     </div>
                                                                 );
                                                             } else {
-                                                                return statusLabel; // or return an empty string or a different JSX element
+                                                                return <span style={statusStyle}>{statusLabel}</span>; // or return an empty string or a different JSX element
                                                             }
                                                         },
                                                     },
@@ -2015,28 +2024,32 @@ const Bills: React.FC = () => {
                                                 render: (row) => {
                                                     const isMobileView = window.innerWidth <= 768;
                                                     let statusLabel = '';
-
+                                                    let statusStyle = {};
                                                     // Convert the status to a number (coercing if it's a string)
                                                     const status = Number(row.payment_status);
 
                                                     // Check the status and set the appropriate label
                                                     if (status === 1) {
                                                         statusLabel = 'PAID';
-                                                    } else if (status === 2) {
+                                                        statusStyle = { color: 'green'};
+                                                      } else if (status === 2) {
                                                         statusLabel = 'PARTIAL';
-                                                    } else {
-                                                        statusLabel = 'Pending';
-                                                    }
+                                                        statusStyle = { color: 'blue'};
+                                                      }else{
+                                                        statusLabel ='PENDING';
+                                                         statusStyle = { color: 'orange'};
+                                                      }
+                                                  
 
                                                     if (isMobileView) {
                                                         return (
                                                             <div className="table-row">
                                                                 <span className="label">Payment Status </span>
-                                                                <span className="data">{statusLabel}</span>
+                                                                <span className="data" style={statusStyle}>{statusLabel}</span>
                                                             </div>
                                                         );
                                                     } else {
-                                                        return statusLabel; // or return an empty string or a different JSX element
+                                                        return <span style={statusStyle}>{statusLabel}</span>; // or return an empty string or a different JSX element
                                                     }
                                                 },
                                             }
@@ -2337,7 +2350,7 @@ const Bills: React.FC = () => {
                                                             </div>
                                                         );
                                                     } else {
-                                                        return formatDate(row.billing_period); // or return an empty string, or a different JSX element
+                                                        return formatDate(row.payment_date); // or return an empty string, or a different JSX element
                                                     }
                                                 },
                                             },
@@ -2445,28 +2458,32 @@ const Bills: React.FC = () => {
                                                 render: (row) => {
                                                     const isMobileView = window.innerWidth <= 768;
                                                     let statusLabel = '';
-
+                                                    let statusStyle = {};
                                                     // Convert the status to a number (coercing if it's a string)
                                                     const status = Number(row.payment_status);
 
                                                     // Check the status and set the appropriate label
                                                     if (status === 1) {
                                                         statusLabel = 'PAID';
-                                                    } else if (status === 2) {
+                                                        statusStyle = { color: 'green'};
+                                                      } else if (status === 2) {
                                                         statusLabel = 'PARTIAL';
-                                                    } else {
-                                                        statusLabel = 'Pending';
-                                                    }
+                                                        statusStyle = { color: 'blue'};
+                                                      }else{
+                                                        statusLabel ='PENDING';
+                                                         statusStyle = { color: 'orange'};
+                                                      }
+                                                  
 
                                                     if (isMobileView) {
                                                         return (
                                                             <div className="table-row">
                                                                 <span className="label">Payment Status </span>
-                                                                <span className="data">{statusLabel}</span>
+                                                                <span className="data" style={statusStyle}>{statusLabel}</span>
                                                             </div>
                                                         );
                                                     } else {
-                                                        return statusLabel; // or return an empty string or a different JSX element
+                                                        return <span style={statusStyle}>{statusLabel}</span>; // or return an empty string or a different JSX element
                                                     }
                                                 },
                                             }

@@ -276,6 +276,18 @@
     /* float: right; */
     align-items: center;
 }
+.form-selection{
+    border-width: 1px;
+    --tw-border-opacity: 1;
+    border-color: rgb(224 230 237 / var(--tw-border-opacity));
+    --tw-bg-opacity: 1;
+    background-color: rgb(255 255 255 / var(--tw-bg-opacity));
+    font-size: 10px !important;
+    width: 38% !important;
+    height: 25px;
+    /* float: right; */
+    align-items: center;
+}
 
 
 .btn-success {
@@ -766,7 +778,7 @@ margin-left: auto;
     display: flex;
     align-items: center;
     opacity: 0; /* Initially hidden */
-    animation: fadeIn 2s ease-in-out forwards; /* Fade-in animation with slower duration */
+    animation: fadeIn 0s ease-in-out forwards; /* Fade-in animation with slower duration */
     animation-delay: calc(1s * var(--step-delay)); /* Delay each step */
 }
  .timeline{
@@ -807,6 +819,7 @@ margin-left: auto;
     font-weight: bold;
     font-size: 14px;
     margin-right: 10px;
+    text-align: center;
 }
 
 .timeline-arrow {
@@ -815,39 +828,75 @@ margin-left: auto;
     height: 2px;
     align-items: top;
     /* background-color: #785eff; */
-    margin-right: 20px;
+    /* margin-right: 20px; */
 }
 
 .timeline-text {
-    font-size: 14px;
+    font-size: 12px;
 }
-
- 
-  /* Media query for smaller screens */
+/* Media query for medium screens (768px and below) */
 @media (max-width: 768px) {
     .timeline-container {
-        flex-direction: row; /* Stack items vertically */
-        /* align-items: flex-start; Align items to the start */
+        flex-direction: row; /* Stack elements vertically */
+        align-items: justify; /* Align to the left */
     }
 
-    .timeline-step {
-        flex-direction: column; /* Stack steps vertically */
-        margin-left: 0; /* Remove horizontal spacing */
-        margin-bottom: 20px; /* Add vertical spacing */
+    .timeline {
+        flex-direction: column; /* Stack content within each step */
+        align-items: justify;
     }
 
     .timeline-arrow {
-        width: 10%; /* Full width for better visibility */
-        height: 2px; /* Keep the same height */
-        margin: 10px 0; /* Add spacing around the arrow */
+        margin: 10px 0; /* Adjust arrow spacing */
+        width: 100px; /* Reduce arrow width for smaller screens */
     }
 
     .timeline-circle {
+        font-size: 12px; /* Adjust font size */
+        margin-right: 5px; /* Reduce margin */
         text-align: center;
-        margin-bottom: 10px; /* Add spacing below the circle */
-        margin-right: 0; /* Remove right margin */
     }
-/* 
+
     .timeline-text {
-        text-align: center;     } */
+        font-size: 10px; /* Adjust font size for text */
+    }
+}
+
+/* Media query for small screens (576px and below) */
+@media (max-width: 576px) {
+    .timeline-container {
+        flex-direction: row;
+        align-items: justify; /* Center elements for smaller screens */
+    }
+
+    .timeline {
+        flex-direction: column;
+        text-align: center; /* Center-align text */
+        align-items: justify;
+    }
+
+    .timeline-arrow {
+        width: 20px; /* Further reduce arrow width */
+    }
+
+    .timeline-circle {
+        font-size: 10px; /* Smaller font size */
+        text-align: center;
+    }
+
+    .timeline-text {
+        font-size: 8px; /* Smaller text */
+    }
+}
+ 
+  
+
+.arrow-icon{
+    margin-top: 20px;
+    color: green;
+    /* size: 1px; */
+    /* stroke-width: 4; */
+    white-space:unset;
+    
+    
 }

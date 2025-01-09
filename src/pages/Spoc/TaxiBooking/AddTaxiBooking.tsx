@@ -2785,7 +2785,7 @@ const AddTaxiBookings: React.FC = () => {
                                     <div className="flex justify-center">
                                         <div>
                                             <button type="submit" className="btn btn-primary mr-2 button_color" onClick={handleSubmit} disabled={buttonDisabled}>
-                                                Apply For Approval And Book
+                                                Send For Approval And Book
                                             </button>
                                         </div>
                                     </div>
@@ -3237,7 +3237,7 @@ const AddTaxiBookings: React.FC = () => {
                                     <div className="flex justify-center">
                                         <div>
                                             <button type="submit" className="btn btn-primary mr-2 button_color" disabled={buttonDisabled}>
-                                                Apply For Approval And Book
+                                                Send For Approval And Book
                                             </button>
                                         </div>
                                     </div>
@@ -3623,7 +3623,7 @@ const AddTaxiBookings: React.FC = () => {
                                     <div className="flex justify-center">
                                         <div>
                                             <button type="submit" className="btn btn-primary mr-2 button_color" disabled={buttonDisabled}>
-                                                Apply For Approval And Book
+                                                Send For Approval And Book
                                             </button>
                                         </div>
                                     </div>

@@ -108,13 +108,13 @@ const AddBusBookings: React.FC = () => {
     const [reqerrors, setReqErrors] = useState<Partial<InputState>>({});
     // const isRtl = useSelector((state: IRootState) => state.themeConfig.rtlClass) === 'rtl' ? true : false;
     const currentRole = localStorage.getItem('currentRole');
-    const [is_bus,setIsBus]=useState<boolean | null >(null);
-    const [is_bus_0,setIsBus_0]=useState<boolean | null >(null);
-    const[has_auth_level, setHasAuthLevel]=useState<boolean | null >(null);
-    const has_assessment_codes = localStorage.getItem('employee_has_assessment_codes')=='1';
-    const[has_auth_level2, setHasAuthLevel_2]=useState<boolean | null >(null);
-    
-   
+    const [is_bus, setIsBus] = useState<boolean | null>(null);
+    const [is_bus_0, setIsBus_0] = useState<boolean | null>(null);
+    const [has_auth_level, setHasAuthLevel] = useState<boolean | null>(null);
+    const has_assessment_codes = localStorage.getItem('employee_has_assessment_codes') == '1';
+    const [has_auth_level2, setHasAuthLevel_2] = useState<boolean | null>(null);
+
+
     const isRtl = useSelector((state: IRootState) => state.themeConfig.rtlClass) === 'rtl' ? true : false;
     // console.log(group_id);
     useEffect(() => {
@@ -295,7 +295,7 @@ const AddBusBookings: React.FC = () => {
         }
     };
 
- 
+
 
     // VALIDATION
     const handleKeypress = (e: React.KeyboardEvent<HTMLInputElement>) => {
@@ -331,16 +331,16 @@ const AddBusBookings: React.FC = () => {
                 const Drop = DropocationElement.value;
                 const BoardingLocationElement = document.getElementById('boarding') as HTMLInputElement;
                 const Boarding = BoardingLocationElement.value;
-                 if (Pickup === Drop) {
-                                                            Swal.fire({
-                                                                // icon: 'warning',
-                                                                title: 'Invalid Selection',
-                                                                text: 'Pickup and Drop locations cannot be the same. Please select different locations.',
-                                                                confirmButtonText: 'OK',
-                                                                customClass: 'sweet-alerts',
-                                                            });
-                                                            return; // Stop execution if the locations are the same
-                                                        }
+                if (Pickup === Drop) {
+                    Swal.fire({
+                        // icon: 'warning',
+                        title: 'Invalid Selection',
+                        text: 'Pickup and Drop locations cannot be the same. Please select different locations.',
+                        confirmButtonText: 'OK',
+                        customClass: 'sweet-alerts',
+                    });
+                    return; // Stop execution if the locations are the same
+                }
                 const send_sms = '1';
                 const send_email = '1';
                 const formData = new URLSearchParams();
@@ -383,15 +383,65 @@ const AddBusBookings: React.FC = () => {
                 formData.append('id_proof_no_1', '');
                 const confirmation = await Swal.fire({
                     title: 'Confirm Booking',
-                    html: '<span style="color: green;">Are you sure you want to add the bus booking?</span>',
+                    // html: '<span style="color: green;">Are you sure you want to add the bus booking?</span>',
                     // text: 'Are you sure you want to add the flight booking?',
                     // icon: 'warning',
+                    html: `<span style="color: green;">Are you sure you want to add the bus booking?</span>
+                     <h4 style="color: blue;">Please review the booking details before confirming:</h4>
+                    <div style="text-align: left;">
+                        <table style="width: 100%; border-collapse: collapse;color:black;margin-top: 10px;">
+                            <tr>
+                                <td style="padding: 5px; border: 1px solid #ddd;font-weight: bold;">Pickup Location</td>
+                                <td style="padding: 5px; border: 1px solid ;">${Pickup}</td>
+                            </tr>
+                            <tr>
+                                <td style="padding: 5px; border: 1px solid #ddd;font-weight: bold;">Drop Location</td>
+                                <td style="padding: 5px; border: 1px solid ;">${Drop}</td>
+                            </tr>
+                            <tr>
+                                <td style="padding: 5px; border: 1px solid #ddd;font-weight: bold;">Boarding Point</td>
+                                <td style="padding: 5px; border: 1px solid ;">${Boarding}</td>
+                            </tr>
+                            <tr>
+                                <td style="padding: 5px; border: 1px solid #ddd;font-weight: bold;">Bus Type Priority 1</td>
+                                <td style="padding: 5px; border: 1px solid ;">${inputValues.busPriority_1}</td>
+                            </tr>
+                            <tr>
+                                <td style="padding: 5px; border: 1px solid #ddd;font-weight: bold;">Bus Type Priority 2</td>
+                                <td style="padding: 5px; border: 1px solid ;">${inputValues.busPriority_2}</td>
+                            </tr>
+                            <tr>
+                                <td style="padding: 5px; border: 1px solid #ddd;font-weight: bold;">Bus Type Priority 3</td>
+                                <td style="padding: 5px; border: 1px solid ;">${inputValues.busPriority_3}</td>
+                            </tr>
+                            <tr>
+                                <td style="padding: 5px; border: 1px solid #ddd;font-weight: bold;">Preferred Bus</td>
+                                <td style="padding: 5px; border: 1px solid ;">${inputValues.Preferred}</td>
+                            </tr>
+                            <tr>
+                                <td style="padding: 5px; border: 1px solid #ddd;font-weight: bold;">Pickup Time Range</td>
+                                <td style="padding: 5px; border: 1px solid ;">${formatDateTime(formattedPickupTimeFrom)} to ${formatDateTime(formattedPickupTimeTo)}</td>
+                            </tr>
+                            <tr>
+                                <td style="padding: 5px; border: 1px solid #ddd;font-weight: bold;">Number of Seats</td>
+                                <td style="padding: 5px; border: 1px solid ;">${numberOfEmployees}</td>
+                            </tr>
+                          <tr>
+                                <td style="padding: 5px; border: 1px solid #ddd;font-weight: bold;">Reason for Booking</td>
+                                <td style="padding: 5px; border: 1px solid;">${inputValues.bookingReason}</td>
+                            </tr>
+                        </table>
+                    </div>
+                `,
+                    
                     showCancelButton: true,
                     confirmButtonColor: '#008000',
                     cancelButtonColor: '#d33',
-                    cancelButtonText:'No, cancel!',
+                    cancelButtonText: 'No, cancel!',
                     confirmButtonText: 'Yes, confirm!',
-                    customClass: 'sweet-alerts',
+                    customClass: {
+                        popup:'sweet-alerts custom-width '
+                    },
                 });
 
                 // console.log('Form Data:', formData.toString());
@@ -598,9 +648,9 @@ const AddBusBookings: React.FC = () => {
                                                 types: ['geocode'],
                                                 componentRestrictions: { country: 'in' },
                                             }}
-                                            // onChange={(e: ChangeEvent<HTMLInputElement>) => {handleInputChange('pickupLocation', e.target.value);clearErrors('pickupLocation')}}
-                                            // isSearchable={true}
-                                            // onChange={()=>{ clearErrors('pickupLocation');}}
+                                        // onChange={(e: ChangeEvent<HTMLInputElement>) => {handleInputChange('pickupLocation', e.target.value);clearErrors('pickupLocation')}}
+                                        // isSearchable={true}
+                                        // onChange={()=>{ clearErrors('pickupLocation');}}
                                         />
                                     )}
                                 />
@@ -683,72 +733,72 @@ const AddBusBookings: React.FC = () => {
                             </div>
                         </div>
                         <div className="flex flex-row items-center w-full gap-4 mt-3">
-    <label htmlFor="pickup_time_to" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
-        Pickup Time To<span>*</span>
-    </label>
-    <div className="sm:flex-row flex-col center w-full">
-        <Controller
-            name="pickup_time_to"
-            control={control}
-            defaultValue=""
-            rules={{ required: 'Choose the Pickup Date' }}
-            render={({ field }) => (
-                <Flatpickr
-                    data-enable-time
-                    options={{
-                        enableTime: true,
-                        dateFormat: 'd-m-Y h:i K', // Update to 12-hour AM/PM format
-                        time_24hr: false, // Use 12-hour format with AM/PM
-                        position: isRtl ? 'auto right' : 'auto left',
-                        minDate: minDateTo,
-                    }}
-                    value={inputValues.pickup_time_to ? new Date(inputValues.pickup_time_to) : undefined}
-                    placeholder="DD-MM-YYYY"
-                    className="form-input"
-                    onChange={(dates2) => {
-                        if (dates2.length) {
-                            const selectedDate2 = formatDate(dates2[0]);
-                            handleInputChange('pickup_time_to', selectedDate2);
-                            field.onChange(selectedDate2);
-                        }
-                    }}
-                />
-            )}
-        />
-        {errors.pickup_time_to && <p style={{ color: 'red', fontSize: '10px' }}>{String(errors.pickup_time_to.message)}</p>}
-    </div>
-</div>
-
-{has_assessment_codes && (
-                    <div className="flex flex-row items-center w-full gap-4 mt-5">
-                        <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                            Assessment Code / Project Code<span>*</span>
-                        </label>
-                        <div className="sm:flex-row flex-col center w-full">
-                        <Controller
-                        name="assessment_code"
-                        control={control}
-                        rules={{ required: 'Select the Assessment Code' }}
-                        render={({ field }) => (
-                        <Select
-                            id="assessment_code"
-                            className="Select input text-white-dark"
-                            value={codeoptions.find(option => option.value === inputValues.assessment_code) }
-                            onChange={(selectedOption)=>{handleCodeChange(selectedOption,'assessment_code'),field.onChange(selectedOption);clearErrors('assessment_code')}}
-                            options={codeoptions}
-                            isClearable
-                            placeholder="--Select--"
-                            classNamePrefix="select"
-                            
-                            styles={selectStyles}
-                            />
-                        )}
-                        />
-                           {errors.assessment_code && <p style={{ color: 'red', fontSize: '10px' }}>{String(errors.assessment_code.message)}</p>}
-                            
+                            <label htmlFor="pickup_time_to" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                Pickup Time To<span>*</span>
+                            </label>
+                            <div className="sm:flex-row flex-col center w-full">
+                                <Controller
+                                    name="pickup_time_to"
+                                    control={control}
+                                    defaultValue=""
+                                    rules={{ required: 'Choose the Pickup Date' }}
+                                    render={({ field }) => (
+                                        <Flatpickr
+                                            data-enable-time
+                                            options={{
+                                                enableTime: true,
+                                                dateFormat: 'd-m-Y h:i K', // Update to 12-hour AM/PM format
+                                                time_24hr: false, // Use 12-hour format with AM/PM
+                                                position: isRtl ? 'auto right' : 'auto left',
+                                                minDate: minDateTo,
+                                            }}
+                                            value={inputValues.pickup_time_to ? new Date(inputValues.pickup_time_to) : undefined}
+                                            placeholder="DD-MM-YYYY"
+                                            className="form-input"
+                                            onChange={(dates2) => {
+                                                if (dates2.length) {
+                                                    const selectedDate2 = formatDate(dates2[0]);
+                                                    handleInputChange('pickup_time_to', selectedDate2);
+                                                    field.onChange(selectedDate2);
+                                                }
+                                            }}
+                                        />
+                                    )}
+                                />
+                                {errors.pickup_time_to && <p style={{ color: 'red', fontSize: '10px' }}>{String(errors.pickup_time_to.message)}</p>}
+                            </div>
                         </div>
-                    </div>
-                    )}
+
+                        {has_assessment_codes && (
+                            <div className="flex flex-row items-center w-full gap-4 mt-5">
+                                <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                    Assessment Code / Project Code<span>*</span>
+                                </label>
+                                <div className="sm:flex-row flex-col center w-full">
+                                    <Controller
+                                        name="assessment_code"
+                                        control={control}
+                                        rules={{ required: 'Select the Assessment Code' }}
+                                        render={({ field }) => (
+                                            <Select
+                                                id="assessment_code"
+                                                className="Select input text-white-dark"
+                                                value={codeoptions.find(option => option.value === inputValues.assessment_code)}
+                                                onChange={(selectedOption) => { handleCodeChange(selectedOption, 'assessment_code'), field.onChange(selectedOption); clearErrors('assessment_code') }}
+                                                options={codeoptions}
+                                                isClearable
+                                                placeholder="--Select--"
+                                                classNamePrefix="select"
+
+                                                styles={selectStyles}
+                                            />
+                                        )}
+                                    />
+                                    {errors.assessment_code && <p style={{ color: 'red', fontSize: '10px' }}>{String(errors.assessment_code.message)}</p>}
+
+                                </div>
+                            </div>
+                        )}
                         <div className="flex flex-row items-center w-full gap-4 mt-3">
                             <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                 Boarding Point<span>*</span>
@@ -780,9 +830,9 @@ const AddBusBookings: React.FC = () => {
                                                 types: ['geocode'],
                                                 componentRestrictions: { country: 'in' },
                                             }}
-                                            // onChange={(e: ChangeEvent<HTMLInputElement>) => {handleInputChange('pickupLocation', e.target.value);clearErrors('pickupLocation')}}
-                                            // isSearchable={true}
-                                            // onChange={()=>{ clearErrors('pickupLocation');}}
+                                        // onChange={(e: ChangeEvent<HTMLInputElement>) => {handleInputChange('pickupLocation', e.target.value);clearErrors('pickupLocation')}}
+                                        // isSearchable={true}
+                                        // onChange={()=>{ clearErrors('pickupLocation');}}
                                         />
                                     )}
                                 />
@@ -806,13 +856,13 @@ const AddBusBookings: React.FC = () => {
                                         handleInputChange('busPriority_1', e.target.value);
                                         clearErrors('busPriority_1');
                                     }}
-                                    // onBlur={() => handleInputBlur('busPriority_1')}
+                                // onBlur={() => handleInputBlur('busPriority_1')}
                                 >
-                                     <option value="">--Select--</option>
-                                <option value="AC Seater">AC Seater</option>
-                                <option value="AC Sleeper">AC Sleeper</option>
-                                <option value="NON AC Seater">NON AC Seater</option>
-                                <option value="NON AC Sleeper">NON AC Sleeper</option>
+                                    <option value="">--Select--</option>
+                                    <option value="AC Seater">AC Seater</option>
+                                    <option value="AC Sleeper">AC Sleeper</option>
+                                    <option value="NON AC Seater">NON AC Seater</option>
+                                    <option value="NON AC Sleeper">NON AC Sleeper</option>
                                 </select>
                                 {errors.busPriority_1 && <p style={{ color: 'red', fontSize: '10px' }}>{String(errors.busPriority_1.message)}</p>}
                             </div>
@@ -831,13 +881,13 @@ const AddBusBookings: React.FC = () => {
                                         handleInputChange('busPriority_2', e.target.value);
                                         clearErrors('busPriority_2');
                                     }}
-                                    // onBlur={() => handleInputBlur('busPriority_2')}
+                                // onBlur={() => handleInputBlur('busPriority_2')}
                                 >
-                                     <option value="">--Select--</option>
-                                <option value="AC Seater">AC Seater</option>
-                                <option value="AC Sleeper">AC Sleeper</option>
-                                <option value="NON AC Seater">NON AC Seater</option>
-                                <option value="NON AC Sleeper">NON AC Sleeper</option>
+                                    <option value="">--Select--</option>
+                                    <option value="AC Seater">AC Seater</option>
+                                    <option value="AC Sleeper">AC Sleeper</option>
+                                    <option value="NON AC Seater">NON AC Seater</option>
+                                    <option value="NON AC Sleeper">NON AC Sleeper</option>
                                 </select>
                                 {errors.busPriority_2 && <p style={{ color: 'red', fontSize: '10px' }}>{String(errors.busPriority_2.message)}</p>}
                             </div>
@@ -856,13 +906,13 @@ const AddBusBookings: React.FC = () => {
                                         handleInputChange('busPriority_3', e.target.value);
                                         clearErrors('busPriority_3');
                                     }}
-                                    // onBlur={() => handleInputBlur('busPriority_3')}
+                                // onBlur={() => handleInputBlur('busPriority_3')}
                                 >
-                                     <option value="">--Select--</option>
-                                <option value="AC Seater">AC Seater</option>
-                                <option value="AC Sleeper">AC Sleeper</option>
-                                <option value="NON AC Seater">NON AC Seater</option>
-                                <option value="NON AC Sleeper">NON AC Sleeper</option>
+                                    <option value="">--Select--</option>
+                                    <option value="AC Seater">AC Seater</option>
+                                    <option value="AC Sleeper">AC Sleeper</option>
+                                    <option value="NON AC Seater">NON AC Seater</option>
+                                    <option value="NON AC Sleeper">NON AC Sleeper</option>
                                 </select>
                                 {errors.busPriority_3 && <p style={{ color: 'red', fontSize: '10px' }}>{String(errors.busPriority_3.message)}</p>}
                             </div>
@@ -881,12 +931,12 @@ const AddBusBookings: React.FC = () => {
                                     {...register('Preferred', { required: 'Enter the preferred Bus' })}
                                     onChange={(e) => {
                                         const value = e.target.value;
-                                    const alphanumericValue = value.replace(/[^a-zA-Z0-9 ]/g, '');
-                                    handleInputChange('Preferred', alphanumericValue);
+                                        const alphanumericValue = value.replace(/[^a-zA-Z0-9 ]/g, '');
+                                        handleInputChange('Preferred', alphanumericValue);
                                         // handleInputChange('Preferred', e.target.value);
                                         clearErrors('Preferred');
                                     }}
-                                    // onBlur={() => handleInputBlur('Preferred')}
+                                // onBlur={() => handleInputBlur('Preferred')}
                                 />
                                 {errors.Preferred && <p style={{ color: 'red', fontSize: '10px' }}>{String(errors.Preferred.message)}</p>}
                             </div>
@@ -937,13 +987,14 @@ const AddBusBookings: React.FC = () => {
                                     className="textarea"
                                     value={inputValues.bookingReason}
                                     {...register('bookingReason', { required: 'Enter the Booking Reason' })}
-                                    onChange={(e) => {const value = e.target.value;
+                                    onChange={(e) => {
+                                        const value = e.target.value;
                                         const alphanumericValue = value.replace(/[^a-zA-Z0-9 ]/g, '');
                                         handleInputChange('bookingReason', alphanumericValue);
                                         // handleInputChange('bookingReason', e.target.value);
                                         clearErrors('bookingReason');
                                     }}
-                                    // onBlur={() => handleInputBlur('bookingReason')}
+                                // onBlur={() => handleInputBlur('bookingReason')}
                                 />
                                 {errors.bookingReason && <p style={{ color: 'red', fontSize: '10px' }}>{String(errors.bookingReason.message)}</p>}
                                 {/* <div className="error test2 text-danger">{errors.bookingReason}</div> */}
@@ -958,13 +1009,13 @@ const AddBusBookings: React.FC = () => {
                 {is_bus_0 && <h6 className="red-text text-center">You do not have access to request Bus Booking.</h6>}
 
                 {/* {has_auth_level && is_bus && ( */}
-                    <div className="flex justify-center">
-                        <div>
-                            <button type="submit" className="btn btn-primary mr-2 button_color" onClick={validateForm} disabled={buttonDisabled}>
-                                Apply For Approval And Book
-                            </button>
-                        </div>
+                <div className="flex justify-center">
+                    <div>
+                        <button type="submit" className="btn btn-primary mr-2 button_color" onClick={validateForm} disabled={buttonDisabled}>
+                            Send For Approval And Book
+                        </button>
                     </div>
+                </div>
                 {/* )} */}
                 {/* {has_auth_level2 && is_bus && (
                     <div className="flex justify-center">

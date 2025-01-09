@@ -72,12 +72,12 @@ const Header: React.FC = () => {
         
         Swal.fire({
             title: 'Are you sure?',
-            text: "Do you really want to exit?",
+            text: "Do you really want to Sign Out?",
             // icon: 'warning',
             showCancelButton: true,  // Shows the "No" button
             confirmButtonColor: '#785eff',  // Color for "Yes" button
             cancelButtonColor: '#d33',  // Color for "No" button
-            confirmButtonText: 'Yes, exit!',
+            confirmButtonText: 'Yes, Sign Out!',
             cancelButtonText: 'No, stay',
             customClass:'sweet-alerts',
         }).then((result) => {
