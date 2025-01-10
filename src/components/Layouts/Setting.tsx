@@ -1,187 +1,178 @@
-import { useState } from 'react';
-import { useDispatch, useSelector } from 'react-redux';
-import { IRootState } from '../../store';
-import { toggleAnimation, toggleLayout, toggleMenu, toggleNavbar, toggleRTL, toggleTheme, toggleSemidark } from '../../store/themeConfigSlice';
-import IconSettings from '../Icon/IconSettings';
-import IconX from '../Icon/IconX';
-import IconSun from '../Icon/IconSun';
-import IconMoon from '../Icon/IconMoon';
-import IconLaptop from '../Icon/IconLaptop';
+import { useEffect, useRef, useState } from 'react';
+import IconMessage2 from '../Icon/IconMessage2';
+
+interface Message {
+    sender: 'user' | 'bot';
+    text: string;
+}
+// curl ^
+//   -H "Authorization: Bearer ZLLQCN57QVZCX3J562SWJA3N7QODUZZV" ^
+//   "https://api.wit.ai/message?v=20250109&q="
+const WIT_AI_API_KEY = 'ZLLQCN57QVZCX3J562SWJA3N7QODUZZV';
 
 const Setting = () => {
-    const themeConfig = useSelector((state: IRootState) => state.themeConfig);
-    const dispatch = useDispatch();
-
+    const [messages, setMessages] = useState<Message[]>([
+        { sender: 'bot', text: 'Welcome to Cotrav!' },
+        { sender: 'bot', text: 'What can I help you with?' },
+    ]);
+    const [input, setInput] = useState('');
     const [showCustomizer, setShowCustomizer] = useState(false);
+
+    const messagesEndRef = useRef<HTMLDivElement>(null);
+
+    const scrollToBottom = () => {
+        messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
+    };
+
+    useEffect(() => {
+        scrollToBottom();
+    }, [messages]);
+
+    const handleSendMessage = async (e: React.FormEvent) => {
+        e.preventDefault();
+    
+        if (!input.trim()) return;
+    
+        const newMessage: Message = { sender: "user", text: input }; // Explicitly typed
+        setMessages((prevMessages) => [...prevMessages, newMessage]);
+    
+        setInput(''); // Clear input field
+    
+        // Call Wit.ai API to process the message
+        try {
+            const response = await fetch(`https://api.wit.ai/message?v=20250109&q=${encodeURIComponent(input)}`, {
+                method: 'POST',
+                headers: {
+                    Authorization: `Bearer WIT_AI_API_KEY`,
+                },
+            });
+    
+            if (!response.ok) {
+                throw new Error(`Error with Wit.ai API: ${response.status}`);
+            }
+    
+            const data = await response.json();
+            console.log('Wit.ai Response:', data); // Debugging response
+    
+            const botReply = data.text || "I’m sorry, I didn’t understand that. Can you rephrase?";
+            const botMessage: Message = { sender: "bot", text: botReply }; // Explicitly typed
+    
+            setMessages((prevMessages) => [...prevMessages, botMessage]);
+        } catch (err) {
+            console.error('Error communicating with Wit.ai:', err);
+    
+            const errorMessage: Message = {
+                sender: "bot",
+                text: "Sorry, something went wrong. Please try again later.",
+            };
+    
+            setMessages((prevMessages) => [...prevMessages, errorMessage]);
+        }
+    };
+    
+
+    // const processMessageToWitAI = async (query: string) => {
+    //     try {
+    //         const response = await fetch(
+    //             `https://api.wit.ai/message?v=20250109&q=${encodeURIComponent(query)}`,
+    //             {
+    //                 method: 'GET',
+    //                 headers: {
+    //                     Authorization: `Bearer ${WIT_AI_API_KEY}`,
+    //                 },
+    //             }
+    //         );
+
+    //         if (!response.ok) {
+    //             throw new Error(`Wit.ai API error: ${response.status}`);
+    //         }
+
+    //         const data = await response.json();
+
+    //         // Extract response from Wit.ai
+    //         const botResponse = data?.text || 'Sorry, I didn’t understand that.';
+
+    //         // Append bot response to messages
+    //         setMessages((prevMessages) => [
+    //             ...prevMessages,
+    //             { sender: 'bot', text: botResponse },
+    //         ]);
+    //     } catch (error) {
+    //         console.error('Error:', error);
+    //         setMessages((prevMessages) => [
+    //             ...prevMessages,
+    //             { sender: 'bot', text: 'Sorry, something went wrong. Please try again later.' },
+    //         ]);
+    //     }
+    // };
 
     return (
         <div>
-            <div className={`${(showCustomizer && '!block') || ''} fixed inset-0 bg-[black]/60 z-[51] px-4 hidden transition-[display]`} onClick={() => setShowCustomizer(false)}></div>
+            <div
+                className={`${(showCustomizer && '!block') || ''} fixed inset-0 bg-[black]/60 z-[51] hidden transition-[display]`}
+                onClick={() => setShowCustomizer(false)}
+            ></div>
 
             <nav
                 className={`${
                     (showCustomizer && 'ltr:!right-0 rtl:!left-0') || ''
-                } bg-white fixed ltr:-right-[400px] rtl:-left-[400px] top-0 bottom-0 w-full max-w-[400px] shadow-[5px_0_25px_0_rgba(94,92,154,0.1)] transition-[right] duration-300 z-[51] dark:bg-black p-4`}
+                } fixed ltr:-right-[400px] rtl:-left-[400px] top-0 bottom-0 w-full max-w-[400px] shadow-[5px_0_25px_0_rgba(94,92,154,0.1)] transition-[right] duration-300 z-[51] dark:bg-black p-4`}
             >
-                {/* <button
-                    type="button"
-                    className="bg-primary ltr:rounded-tl-full rtl:rounded-tr-full ltr:rounded-bl-full rtl:rounded-br-full absolute ltr:-left-12 rtl:-right-12 top-0 bottom-0 my-auto w-12 h-10 flex justify-center items-center text-white cursor-pointer"
-                    onClick={() => setShowCustomizer(!showCustomizer)}
-                >
-                    <IconSettings className="animate-[spin_3s_linear_infinite] w-5 h-5" />
-                </button> */}
+                {!showCustomizer && (
+                    <button
+                        type="button"
+                        className="adjust-meassage absolute chat-ai rtl:-right-12 top-0 bottom-0 my-auto w-12 h-10 flex justify-center items-center text-white cursor-pointer"
+                        style={{ backgroundColor: '#785eff' }}
+                        onClick={() => setShowCustomizer(!showCustomizer)}
+                    >
+                        <IconMessage2 className=" w-5 h-5" />
+                    </button>
+                )}
 
-                <div className="overflow-y-auto overflow-x-hidden perfect-scrollbar h-full">
-                    <div className="text-center relative pb-5">
-                        <button type="button" className="absolute top-0 ltr:right-0 rtl:left-0 opacity-30 hover:opacity-100 dark:text-white" onClick={() => setShowCustomizer(false)}>
-                            <IconX className="w-5 h-5" />
-                        </button>
-
-                        <h4 className="mb-1 dark:text-white">TEMPLATE CUSTOMIZER</h4>
-                        <p className="text-white-dark">Set preferences that will be cookied for your live preview demonstration.</p>
-                    </div>
-
-                    <div className="border border-dashed border-white-light dark:border-[#1b2e4b] rounded-md mb-3 p-3">
-                        <h5 className="mb-1 text-base dark:text-white leading-none">Color Scheme</h5>
-                        <p className="text-white-dark text-xs">Overall light or dark presentation.</p>
-                        <div className="grid grid-cols-3 gap-2 mt-3">
-                            <button type="button" className={`${themeConfig.theme === 'light' ? 'btn-primary' : 'btn-outline-primary'} btn`} onClick={() => dispatch(toggleTheme('light'))}>
-                                <IconSun className="w-5 h-5 shrink-0 ltr:mr-2 rtl:ml-2" />
-                                Light
-                            </button>
-
-                            <button type="button" className={`${themeConfig.theme === 'dark' ? 'btn-primary' : 'btn-outline-primary'} btn`} onClick={() => dispatch(toggleTheme('dark'))}>
-                                <IconMoon className="w-5 h-5 shrink-0 ltr:mr-2 rtl:ml-2" />
-                                Dark
-                            </button>
-
-                            <button type="button" className={`${themeConfig.theme === 'system' ? 'btn-primary' : 'btn-outline-primary'} btn`} onClick={() => dispatch(toggleTheme('system'))}>
-                                <IconLaptop className="w-5 h-5 shrink-0 ltr:mr-2 rtl:ml-2" />
-                                System
-                            </button>
+                <div className="chatbot">
+                    <div className="chatbot-header">
+                        <div className="flex gap-2">
+                            <img src="/assets/images/robot32.svg" alt="Logo" className="w-6 h-6" />
+                            <h1 className="text-sm mt-1">Chatbot</h1>
                         </div>
                     </div>
-
-                    <div className="border border-dashed border-white-light dark:border-[#1b2e4b] rounded-md mb-3 p-3">
-                        <h5 className="mb-1 text-base dark:text-white leading-none">Navigation Position</h5>
-                        <p className="text-white-dark text-xs">Select the primary navigation paradigm for your app.</p>
-                        <div className="grid grid-cols-3 gap-2 mt-3">
-                            <button type="button" className={`${themeConfig.menu === 'horizontal' ? 'btn-primary' : 'btn-outline-primary'} btn`} onClick={() => dispatch(toggleMenu('horizontal'))}>
-                                Horizontal
-                            </button>
-
-                            <button type="button" className={`${themeConfig.menu === 'vertical' ? 'btn-primary' : 'btn-outline-primary'} btn`} onClick={() => dispatch(toggleMenu('vertical'))}>
-                                Vertical
-                            </button>
-
-                            <button
-                                type="button"
-                                className={`${themeConfig.menu === 'collapsible-vertical' ? 'btn-primary' : 'btn-outline-primary'} btn`}
-                                onClick={() => dispatch(toggleMenu('collapsible-vertical'))}
+                    <div className="chatbot-messages">
+                        {messages.map((msg, index) => (
+                            <div
+                                key={index}
+                                className={`message-container ${
+                                    msg.sender === 'user' ? 'user-container' : 'bot-container'
+                                }`}
                             >
-                                Collapsible
-                            </button>
-                        </div>
-                        <div className="mt-5 text-primary">
-                            <label className="inline-flex mb-0">
-                                <input
-                                    type="checkbox"
-                                    className="form-checkbox"
-                                    checked={themeConfig.semidark === true || themeConfig.semidark === 'true'}
-                                    onChange={(e) => dispatch(toggleSemidark(e.target.checked))}
-                                />
-                                <span>Semi Dark (Sidebar & Header)</span>
-                            </label>
-                        </div>
+                                {msg.sender === 'bot' && (
+                                    <div
+                                        className="robot-icon-container rounded-full h-6 w-6 flex items-center justify-center"
+                                        style={{ backgroundColor: '#785eff' }}
+                                    >
+                                        <img src="/assets/images/robot24.svg" alt="Logo" />
+                                    </div>
+                                )}
+                                <div
+                                    className={`chatbot-message ${
+                                        msg.sender === 'user' ? 'user-message' : 'bot-message'
+                                    }`}
+                                >
+                                    {msg.text}
+                                </div>
+                            </div>
+                        ))}
+                        <div ref={messagesEndRef} />
                     </div>
 
-                    <div className="border border-dashed border-white-light dark:border-[#1b2e4b] rounded-md mb-3 p-3">
-                        <h5 className="mb-1 text-base dark:text-white leading-none">Layout Style</h5>
-                        <p className="text-white-dark text-xs">Select the primary layout style for your app.</p>
-                        <div className="flex gap-2 mt-3">
-                            <button
-                                type="button"
-                                className={`${themeConfig.layout === 'boxed-layout' ? 'btn-primary' : 'btn-outline-primary'} btn flex-auto`}
-                                onClick={() => dispatch(toggleLayout('boxed-layout'))}
-                            >
-                                Box
-                            </button>
-
-                            <button type="button" className={`${themeConfig.layout === 'full' ? 'btn-primary' : 'btn-outline-primary'} btn flex-auto`} onClick={() => dispatch(toggleLayout('full'))}>
-                                Full
-                            </button>
-                        </div>
-                    </div>
-
-                    <div className="border border-dashed border-white-light dark:border-[#1b2e4b] rounded-md mb-3 p-3">
-                        <h5 className="mb-1 text-base dark:text-white leading-none">Direction</h5>
-                        <p className="text-white-dark text-xs">Select the direction for your app.</p>
-                        <div className="flex gap-2 mt-3">
-                            <button type="button" className={`${themeConfig.rtlClass === 'ltr' ? 'btn-primary' : 'btn-outline-primary'} btn flex-auto`} onClick={() => dispatch(toggleRTL('ltr'))}>
-                                LTR
-                            </button>
-
-                            <button type="button" className={`${themeConfig.rtlClass === 'rtl' ? 'btn-primary' : 'btn-outline-primary'} btn flex-auto`} onClick={() => dispatch(toggleRTL('rtl'))}>
-                                RTL
-                            </button>
-                        </div>
-                    </div>
-
-                    <div className="border border-dashed border-white-light dark:border-[#1b2e4b] rounded-md mb-3 p-3">
-                        <h5 className="mb-1 text-base dark:text-white leading-none">Navbar Type</h5>
-                        <p className="text-white-dark text-xs">Sticky or Floating.</p>
-                        <div className="mt-3 flex items-center gap-3 text-primary">
-                            <label className="inline-flex mb-0">
-                                <input
-                                    type="radio"
-                                    checked={themeConfig.navbar === 'navbar-sticky'}
-                                    value="navbar-sticky"
-                                    className="form-radio"
-                                    onChange={() => dispatch(toggleNavbar('navbar-sticky'))}
-                                />
-                                <span>Sticky</span>
-                            </label>
-                            <label className="inline-flex mb-0">
-                                <input
-                                    type="radio"
-                                    checked={themeConfig.navbar === 'navbar-floating'}
-                                    value="navbar-floating"
-                                    className="form-radio"
-                                    onChange={() => dispatch(toggleNavbar('navbar-floating'))}
-                                />
-                                <span>Floating</span>
-                            </label>
-                            <label className="inline-flex mb-0">
-                                <input
-                                    type="radio"
-                                    checked={themeConfig.navbar === 'navbar-static'}
-                                    value="navbar-static"
-                                    className="form-radio"
-                                    onChange={() => dispatch(toggleNavbar('navbar-static'))}
-                                />
-                                <span>Static</span>
-                            </label>
-                        </div>
-                    </div>
-
-                    <div className="border border-dashed border-white-light dark:border-[#1b2e4b] rounded-md mb-3 p-3">
-                        <h5 className="mb-1 text-base dark:text-white leading-none">Router Transition</h5>
-                        <p className="text-white-dark text-xs">Animation of main content.</p>
-                        <div className="mt-3">
-                            <select className="form-select border-primary text-primary" value={themeConfig.animation} onChange={(e) => dispatch(toggleAnimation(e.target.value))}>
-                                <option value=" ">None</option>
-                                <option value="animate__fadeIn">Fade</option>
-                                <option value="animate__fadeInDown">Fade Down</option>
-                                <option value="animate__fadeInUp">Fade Up</option>
-                                <option value="animate__fadeInLeft">Fade Left</option>
-                                <option value="animate__fadeInRight">Fade Right</option>
-                                <option value="animate__slideInDown">Slide Down</option>
-                                <option value="animate__slideInLeft">Slide Left</option>
-                                <option value="animate__slideInRight">Slide Right</option>
-                                <option value="animate__zoomIn">Zoom In</option>
-                            </select>
-                        </div>
-                    </div>
+                    <form className="chatbot-input" onSubmit={handleSendMessage}>
+                        <input
+                            type="text"
+                            value={input}
+                            onChange={(e) => setInput(e.target.value)}
+                            placeholder="Type your message..."
+                        />
+                        <button type="submit">Send</button>
+                    </form>
                 </div>
             </nav>
         </div>

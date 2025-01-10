@@ -8,6 +8,7 @@ import Header from './Header';
 import Setting from './Setting';
 import Sidebar from './Sidebar';
 import Portals from '../../components/Portals';
+import { useLocation } from 'react-router-dom';
 
 const DefaultLayout = ({ children }: PropsWithChildren<{}>) => {
     const themeConfig = useSelector((state: IRootState) => state.themeConfig);
@@ -44,7 +45,9 @@ const DefaultLayout = ({ children }: PropsWithChildren<{}>) => {
             window.removeEventListener('scroll', onScrollHandler);
         };
     }, []);
-
+const UserRole1 = localStorage.getItem('userRole');
+const location = useLocation();
+// console.log(location);
     return (
         <App>
             {/* BEGIN MAIN CONTAINER */}
@@ -73,8 +76,17 @@ const DefaultLayout = ({ children }: PropsWithChildren<{}>) => {
                         </button>
                     )}
                 </div>
+                {(
+  location.pathname === '/SPOC/Dashboard' || 
+  location.pathname === '/Employee/Dashboard' || 
+  location.pathname === '/Approver1/Dashboard' || 
+  location.pathname === '/Approver2/Dashboard'||
+  location.pathname === '/Admin/Dashboard'|| 
+  location.pathname ==='/Spoc/Dashboard'
+) && UserRole1 && (
+  <Setting />
+)}
 
-                
 
                     <div className="main-content flex flex-col ">
                         

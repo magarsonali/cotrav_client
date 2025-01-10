@@ -38,7 +38,7 @@ interface InputState {
     gender: string;
     id_proof_type: string;
     id_proof_no: string;
-    Flight_Type:string;
+    Flight_Type: string;
     // employeeDetails: Employee[];
 }
 interface StationOption {
@@ -112,7 +112,7 @@ const AddTaxiBookings: React.FC = () => {
     const Employee_admin_id = localStorage.getItem('employee_admin_id') == '1';
     const subgroup_id = localStorage.getItem('employee_subgroup_id');
     const group_id = localStorage.getItem('employee_group_id');
-    const has_assessment_codes= localStorage.getItem('employee_has_assessment_codes')=='1';
+    const has_assessment_codes = localStorage.getItem('employee_has_assessment_codes') == '1';
     const user_type = localStorage.getItem('userRole');
     const [code, setCode] = useState<Assessment[]>([]);
     const [asseCity, setAsseCity] = useState<Assessment_city[]>([]);
@@ -124,12 +124,11 @@ const AddTaxiBookings: React.FC = () => {
     const currentRole = localStorage.getItem('currentRole');
     const [is_flight, setIsFlight] = useState<boolean | null>(null);
     const [is_flight_0, setIsFlight_0] = useState<boolean | null>(null);
-   
+
     const [has_auth_level, setHasAuthLevel] = useState<boolean | null>(null);
     const [has_auth_level2, setHasAuthLevel_2] = useState<boolean | null>(null);
     const [loading, setLoading] = useState(true);
 
-    
     // const [city, setCity] = useState<string>('');
     const isRtl = useSelector((state: IRootState) => state.themeConfig.rtlClass) === 'rtl' ? true : false;
     const [reqerrors, setReqErrors] = useState<Partial<InputState>>({});
@@ -198,7 +197,7 @@ const AddTaxiBookings: React.FC = () => {
         assessment_code: '',
         card: '',
         Trip_Type: '',
-        Flight_Type:'',
+        Flight_Type: '',
     });
 
     const [Return, setReturn] = useState(false);
@@ -217,7 +216,6 @@ const AddTaxiBookings: React.FC = () => {
             }
         }
     };
-    
 
     useEffect(() => {
         fetchCode();
@@ -361,28 +359,28 @@ const AddTaxiBookings: React.FC = () => {
 
             if (access_token && admin_id && subgroup_id && group_id && user_type) {
                 // const token ='f1f3402b6adbcf051f458ade9733abbd';
- if (FromCity === ToCity) {
-                                                            Swal.fire({
-                                                                // icon: 'warning',
-                                                                title: 'Invalid Selection',
-                                                                text: 'From and To Airport cannot be the same. Please select different Airport.',
-                                                                confirmButtonText: 'OK',
-                                                                customClass: 'sweet-alerts',
-                                                            });
-                                                            return; // Stop execution if the locations are the same
-                                                        }
+                if (FromCity === ToCity) {
+                    Swal.fire({
+                        // icon: 'warning',
+                        title: 'Invalid Selection',
+                        text: 'From and To Airport cannot be the same. Please select different Airport.',
+                        confirmButtonText: 'OK',
+                        customClass: 'sweet-alerts',
+                    });
+                    return; // Stop execution if the locations are the same
+                }
                 // const user_type  ='userRole';
                 const send_sms = '1';
                 const send_email = '1';
                 const formData = new URLSearchParams();
                 formData.append('access_token', access_token);
-                formData.append('has_single_employee','1');
+                formData.append('has_single_employee', '1');
                 formData.append('admin_id', admin_id);
                 formData.append('user_type', user_type);
                 formData.append('group_id', group_id);
                 formData.append('subgroup_id', subgroup_id);
                 formData.append('reason_booking', inputValues.bookingReason);
-                formData.append('from_city',FromCity);
+                formData.append('from_city', FromCity);
                 formData.append('to_city', ToCity);
                 formData.append('departure_date', inputValues.departure_date);
                 formData.append('spoc_comment', inputValues.spoc_comment);
@@ -596,38 +594,38 @@ const AddTaxiBookings: React.FC = () => {
             setInputValues({ ...inputValues, to_city: '' });
         }
     };
- const [fromCityIsoCountry, setFromCityIsoCountry] = useState(''); // Add this state for ISO country
+    const [fromCityIsoCountry, setFromCityIsoCountry] = useState(''); // Add this state for ISO country
     const [ToCityIsoCountry, setToCityIsoCountry] = useState(''); // Add this state for ISO country
     const SortAirport = (searchQuery: string, setFromCity: (value: string) => void) => {
         const autocompleteList = document.getElementById('autocomplete-list');
         const searchInput = document.getElementById('searchInput');
-    
+
         if (!autocompleteList || !searchInput) {
             console.error('Autocomplete list or search input element not found');
             return;
         }
-    
+
         // Clear previous autocomplete results
         autocompleteList.innerHTML = '';
         const query = String(searchQuery).trim();
-    
+
         // Return if the search query is empty
         if (!query) {
             // console.log('Empty search query, returning...');
             return;
         }
-    
+
         // Ensure rowAirport is defined and is an array
         if (!Array.isArray(rowAirport) || rowAirport.length === 0) {
             console.error('rowAirport is not an array or is undefined:', rowAirport);
             return;
         }
-    
+
         // Filter the airport data based on the search query
         const filteredData = rowAirport.filter(
             (airport: Airport) => airport.airport_municipality?.toLowerCase().includes(query.toLowerCase()) || airport.airport_iata_code?.toLowerCase().includes(query.toLowerCase())
         );
-    
+
         // Handle no matching results
         if (filteredData.length === 0) {
             const noResultDiv = document.createElement('div');
@@ -635,7 +633,7 @@ const AddTaxiBookings: React.FC = () => {
             autocompleteList.appendChild(noResultDiv);
             return;
         }
-    
+
         filteredData.forEach((airport: any) => {
             const optionDiv = document.createElement('div');
             optionDiv.textContent = `${airport.airport_municipality} - ${airport.airport_name} (${airport.airport_iata_code})`;
@@ -658,33 +656,33 @@ const AddTaxiBookings: React.FC = () => {
     const SortAirport2 = (searchQuery: string, setToCity: (value: string) => void) => {
         const autocompleteList2 = document.getElementById('autocomplete-list2');
         const searchInput2 = document.getElementById('searchInput2');
-    
+
         if (!autocompleteList2 || !searchInput2) {
             console.error('Autocomplete list or search input element not found');
             return;
         }
-    
+
         // Clear previous autocomplete results
         autocompleteList2.innerHTML = '';
         const query = String(searchQuery).trim();
-    
+
         // Return if the search query is empty
         if (!query) {
             // console.log('Empty search query, returning...');
             return;
         }
-    
+
         // Ensure rowAirport is defined and is an array
         if (!Array.isArray(rowAirport) || rowAirport.length === 0) {
             console.error('rowAirport is not an array or is undefined:', rowAirport);
             return;
         }
-    
+
         // Filter the airport data based on the search query
         const filteredData = rowAirport.filter(
             (airport: Airport) => airport.airport_municipality?.toLowerCase().includes(query.toLowerCase()) || airport.airport_iata_code?.toLowerCase().includes(query.toLowerCase())
         );
-    
+
         // Handle no matching results
         if (filteredData.length === 0) {
             const noResultDiv = document.createElement('div');
@@ -692,7 +690,7 @@ const AddTaxiBookings: React.FC = () => {
             autocompleteList2.appendChild(noResultDiv);
             return;
         }
-    
+
         // Populate the dropdown with filtered data
         filteredData.forEach((airport: any) => {
             const optionDiv = document.createElement('div');
@@ -713,9 +711,9 @@ const AddTaxiBookings: React.FC = () => {
             autocompleteList2.appendChild(optionDiv); // Add the option to the list
         });
     };
-// const handleCity = ()=>{
-//     const City = document.getElementById('searchInput')
-// }
+    // const handleCity = ()=>{
+    //     const City = document.getElementById('searchInput')
+    // }
     return (
         <div className="panel" id="justify_pills">
             {loading ? ( // Display loader if loading state is true
@@ -787,10 +785,9 @@ const AddTaxiBookings: React.FC = () => {
                                                 handleInputChange('from_city', e.target.value);
                                                 clearErrors('from_city');
                                             }}
-                                             autoComplete='off'
+                                            autoComplete="off"
                                             // onKeyUp={SortAirport}
                                             onKeyUp={(e) => SortAirport((e.target as HTMLInputElement).value, setFromCity)}
-                                            
                                         />
 
                                         <div id="autocomplete-list" className="autocomplete-items text-xs"></div>
@@ -837,7 +834,7 @@ const AddTaxiBookings: React.FC = () => {
                                                 handleInputChange('to_city', e.target.value);
                                                 clearErrors('to_city');
                                             }}
-                                             autoComplete='off'
+                                            autoComplete="off"
                                             onKeyUp={(e) => SortAirport2((e.target as HTMLInputElement).value, setToCity)}
                                             // onBlur={handleCity()}
                                         />
@@ -1023,10 +1020,11 @@ const AddTaxiBookings: React.FC = () => {
                                             className="textarea"
                                             value={inputValues.bookingReason}
                                             {...register('bookingReason', { required: 'Enter the Booking Reason' })}
-                                            onChange={(e) => {const value = e.target.value;
+                                            onChange={(e) => {
+                                                const value = e.target.value;
                                                 const alphanumericValue = value.replace(/[^a-zA-Z0-9 ]/g, '');
                                                 handleInputChange('bookingReason', alphanumericValue);
-                                             // handleInputChange('bookingReason', e.target.value);
+                                                // handleInputChange('bookingReason', e.target.value);
                                                 clearErrors('bookingReason');
                                             }}
                                         />

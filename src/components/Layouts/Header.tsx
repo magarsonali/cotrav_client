@@ -10,7 +10,7 @@ import Dropdown from '../Dropdown';
 import IconMenu from '../Icon/IconMenu';
 
 import IconUser from '../Icon/IconUser';
-
+import moment from 'moment';
 import IconLogout from '../Icon/IconLogout';
 
 import IconMenuDocumentation from '../Icon/Menu/IconMenuDocumentation';
@@ -40,6 +40,18 @@ import {
 import { Dialog, Tab, Transition } from '@headlessui/react';
 import { ButtonGroup } from '@mantine/core/lib/Button/ButtonGroup/ButtonGroup';
 import IconX from '../Icon/IconX';
+import IconInfoCircle from '../Icon/IconInfoCircle';
+import IconXCircle from '../Icon/IconXCircle';
+import IconBellBing from '../Icon/IconBellBing';
+import { API_BASE_URL } from '../../pages/API';
+import { MomentInput } from 'moment';
+import IconPencil from '../Icon/IconPencil';
+
+interface CustomNotification {
+    id: string;
+    booking_datetime: string;
+    type: string;
+}
 
 const Header: React.FC = () => {
     // const location = useLocation();
@@ -49,7 +61,7 @@ const Header: React.FC = () => {
     const userName = localStorage.getItem('userName');
     const userEmail = localStorage.getItem('userEmail');
     const has_assessment_codes = localStorage.getItem('has_assessment_codes') == '1';
-    const has_auth_level=localStorage.getItem('admin_has_auth_level') == '1';
+    const has_auth_level = localStorage.getItem('admin_has_auth_level') == '1';
     const navigate = useNavigate();
     const isRtl = useSelector((state: IRootState) => state.themeConfig.rtlClass) === 'rtl' ? true : false;
 
@@ -58,20 +70,20 @@ const Header: React.FC = () => {
 
     const { t } = useTranslation();
     const handleLogout = () => {
-        // Clear all items from session storage
+        setNotifications([]);
         localStorage.clear();
 
         // Optionally, you can also perform any additional logout logic here, such as redirecting to the login page.
         // window.location.href = '/';  // Redirect to login page after logout
     };
-
+    const [showCustomizer, setShowCustomizer] = useState(false);
     // const access_token = localStorage.getItem('access_token');
     const Train = localStorage.getItem('is_train') == '1';
     const Bus = localStorage.getItem('is_bus') == '1';
     const Hotel = localStorage.getItem('is_hotel') == '1';
     const Flight = localStorage.getItem('is_flight') == '1';
     const Admin_id = localStorage.getItem('admin_admin_id') == '1';
-    const Spoc_Admin_id= localStorage.getItem('spoc_admin_id')=='1';
+    const Spoc_Admin_id = localStorage.getItem('spoc_admin_id') == '1';
     // const Employee = localStorage.getItem('is_employee_self_spoc') == '0';
     const UserRole1 = localStorage.getItem('userRole') == 'admin';
     const UserRole2 = localStorage.getItem('userRole') == 'spoc';
@@ -79,13 +91,11 @@ const Header: React.FC = () => {
     const UserRole4 = localStorage.getItem('userRole') == 'approver2';
     const UserRole5 = localStorage.getItem('userRole') == 'employee';
     const DefaultUser = localStorage.getItem('user');
-
+    const access_token = localStorage.getItem('access_token');
     const defaultRoute = location.pathname;
 
     const selected = location.pathname;
-    const handleSelect = (route: string) => {
-        
-    };
+    const handleSelect = (route: string) => {};
     const [selectedRole, setSelectedRole] = useState<string>('');
     const [availableRoles, setAvailableRoles] = useState<{ name: string }[]>([]);
 
@@ -142,7 +152,7 @@ const Header: React.FC = () => {
             localStorage.setItem(`${newRole.toLowerCase()}_admin_id`, roleData.data.admin_id);
             localStorage.setItem(`${newRole.toLowerCase()}_subgroup_id`, roleData.data.subgroup_id);
             localStorage.setItem(`${newRole.toLowerCase()}_group_id`, roleData.data.group_id);
-         
+
             setSelectedRole(newRole);
             const path = `/${newRole.charAt(0).toUpperCase() + newRole.slice(1)}/Dashboard`;
             // console.log('Navigating to:', path);
@@ -153,14 +163,104 @@ const Header: React.FC = () => {
         }
     };
 
-    
-        const [selectedButton, setSelectedButton] = useState('');
-    
-        // Function to handle button click
-        const handleButtonClick = (button: SetStateAction<string>) => {
-            setSelectedButton(button);
-        };
+  
 
+    const handleNotificationClick = (type: string, id: string) => {
+        let route = '';
+        switch (type) {
+            case 'Taxi':
+                route = '/Taxi';
+                break;
+            case 'Flight':
+                route = '/Flight';
+                break;
+            case 'Train':
+                route = '/Train';
+                break;
+            case 'Bus':
+                route = '/Bus';
+                break;
+            case 'Hotel':
+                route = '/Hotel';
+                break;
+            default:
+                route = '/';
+        }
+        // Append the dynamic user role to the route
+    if(userRole==='approver1'){
+        const finalRoute = `/Approver_1${route}`;
+        navigate(finalRoute, { state: { bookingId: id } });
+    }
+    else if(userRole=='approver2'){
+        const finalRoute = `/Approver_2${route}`;
+        navigate(finalRoute, { state: { bookingId: id } });
+    }
+       
+       
+    }
+
+    const [notifications, setNotifications] = useState<CustomNotification[]>([]); // Use an array type
+
+    const [showAll, setShowAll] = useState(false);
+
+    useEffect(() => {
+        const savedNotifications = sessionStorage.getItem('notifications');
+        if (savedNotifications) {
+            setNotifications(JSON.parse(savedNotifications));
+        } else if (UserRole3 || UserRole4) {
+            fetchNotifications();
+        }
+    }, [UserRole3, UserRole4]);
+    
+
+    const fetchNotifications = async () => {
+        try {
+            if (access_token && userRole) {
+              const  userRole='Approver 1';
+
+                const formData = new URLSearchParams();
+                formData.append('access_token', access_token);
+                formData.append('user_type', userRole);
+
+                const response = await fetch(`${API_BASE_URL}/notification/getAllApproverBookings`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                    body: formData.toString(),
+                });
+
+                if (!response.ok) throw new Error('Network response was not ok');
+
+                const responseData = await response.json();
+                setNotifications(responseData.response || []);
+            }
+        } catch (error) {
+            console.error('Error fetching notifications:', error);
+        }
+    };
+
+    const getTimeDifference = (bookingDateTime: string): string => {
+        const now = moment();
+        const bookingTime = moment(bookingDateTime);
+        const diffMinutes = now.diff(bookingTime, 'minutes');
+
+        if (diffMinutes < 60) {
+            return `${diffMinutes} min${diffMinutes > 1 ? 's' : ''} ago`;
+        } else {
+            const diffHours = now.diff(bookingTime, 'hours');
+            return `${diffHours} hour${diffHours > 1 ? 's' : ''} ago`;
+        }
+    };
+
+    const removeNotification = (value: string) => {
+        setNotifications(notifications.filter((notification) => notification.id !== value));
+    };
+
+    const [selectedButton, setSelectedButton] = useState('');
+
+    // Function to handle button click
+    const handleButtonClick = (button: SetStateAction<string>) => {
+        setSelectedButton(button);
+    };
 
     return (
         <header className={`z-40 ${themeConfig.semidark && themeConfig.menu === 'horizontal' ? 'dark' : ''}`}>
@@ -269,123 +369,138 @@ const Header: React.FC = () => {
 
                         {defaultRoute == '/login' || defaultRoute == '/sign_up' || defaultRoute == '/' ? (
                             <div className="hideheader testMenu justify-end flex">
-                            {/* <NavLink to="https://cotrav.co/" target="_blank">
-                                <div className="flex items-center" >
-                                    <span className={`px-3 text-sm sm:text-base font-semibold transition duration-300 ${selected=== 'https://cotrav.co/' ? 'active-link' : ''}`} onClick={() =>handleSelect('https://cotrav.co/')}>
-                                        {t('Home')}
-                                    </span>
-                                </div>
-                            </NavLink>
-                
-                            <NavLink to="https://cotrav.co/about-cotrav/" target="_blank">
-                                <div className="flex items-center" onClick={() => handleButtonClick('About us')}>
-                                    <span className={`px-3 text-sm sm:text-base font-semibold transition duration-300 ${selectedButton === 'About us' ? 'text-yellow-500 font-bold text-lg' : 'hover:text-yellow-500 hover:font-bold hover:text-lg'}`}>
-                                        {t('About us')}
-                                    </span>
-                                </div>
-                            </NavLink>
-                
-                            <NavLink to="/login">
-                                <div className={`flex items-center ${selected === '/login' ? 'active-link' : ''}`}  onClick={() => handleButtonClick('Login')}>
-                                    <span className={`px-3 text-sm sm:text-base font-semibold transition duration-300 ${selected === '/login' ? 'active-link' : 'hover:active-link'}`}>
-                                        {t('Login')}
-                                    </span>
-                                </div>
-                            </NavLink>
-                
-                            <NavLink to="/sign_up">
-                                <div className="flex items-center" onClick={() => handleButtonClick('Sign up')}>
-                                    <span className={`px-3 text-sm sm:text-base font-semibold transition duration-300 ${selectedButton === 'Sign up' ? 'text-yellow-500 font-bold text-lg' : 'hover:text-yellow-500 hover:font-bold hover:text-lg'}`}>
-                                        {t('Sign up')}
-                                    </span>
-                                </div>
-                            </NavLink>
-                
-                            <NavLink to="https://cotrav.co/contact-us/" target="_blank">
-                                <div className="flex items-center" onClick={() => handleButtonClick('Contact Us')}>
-                                    <span className={`px-3 text-sm sm:text-base font-semibold transition duration-300 ${selectedButton === 'Contact Us' ? 'text-yellow-500 font-bold text-lg' : 'hover:text-yellow-500 hover:font-bold hover:text-lg'}`}>
-                                        {t('Contact Us')}
-                                    </span>
-                                </div>
-                            </NavLink>
-                
-                            <NavLink to="https://cotrav.co/support/" target="_blank">
-                                <div className="flex items-center" onClick={() => handleButtonClick('Support')}>
-                                    <span className={`px-3 text-sm sm:text-base font-semibold transition duration-300 ${selectedButton === 'Support' ? 'text-yellow-500 font-bold text-lg' : 'hover:text-yellow-500 hover:font-bold hover:text-lg'}`}>
-                                        {t('Support')}
-                                    </span>
-                                </div>
-                            </NavLink> */}
-                            <ul
-                                className=" font-bold   bg-white  border-[#ebedf2] dark:border-[#191e3a] dark:bg-black text-black dark:text-white-dark nav-h"
-                            
-                            >
-                                <li>
-                            <NavLink to="https://cotrav.co/" target="_blank">
-                                <div className="flex items-center" onClick={() => handleSelect('/')}>
-
-                                    <span className={`px-3 text-sm sm:text-base font-semibold  ${selected === '/' ? 'active-link font-bold' : 'hover:text-[#785eff]'}`}>{t('Home')}</span>
-                                </div>
-                            </NavLink>
-                            </li>
-                            <li>
-                            <NavLink to="https://cotrav.co/about-cotrav/" target='_blank' >
-                                    <div className="flex items-center" onClick={() => handleSelect('/')}>
-
-                                        <span className='px-3 text-sm sm:text-base font-semibold'>{t('About us')}</span>
-                                    </div>
-                                </NavLink>
-                                </li>
-                                <li>
-                                <NavLink to="/login" className="">
-                                    <div className="flex items-center"onClick={() => handleSelect('/login')}>
-
-                                        <span className={`px-3 text-sm sm:text-base hover:active-link font-semibold ${selected === '/login' ? 'active-link font-bold' : ' text-black hover:text-[#785eff] '}`}>{t('Login')}</span>
-                                    </div>
-                                </NavLink>
-                                </li>
-                                <li>
-                                <NavLink to="/sign_up" className="">
-                                    <div className="flex items-center" onClick={() => handleSelect('/sign_up')}>
-
-                                        <span className={`px-3 text-sm sm:text-base hover:active-link font-semibold ${selected === '/sign_up' ? 'active-link font-bold' : ' text-black hover:text-[#785eff] '}`}>{t('Sign up')}</span>
-                                    </div>
-                                </NavLink>
-                                </li>
-                                <li>
-                                <NavLink to="https://cotrav.co/contact-us/" target='_blank' >
-                                    <div className="flex items-center">
-
-                                        <span className='px-3 text-sm sm:text-base font-semibold'>{t('Contact us')}</span>
-                                    </div>
-                                </NavLink>
-                                </li>
-                                <li>
-                                <NavLink to="https://cotrav.co/support/" target="_blank">
-                                    <div className="flex items-center">
-
-                                        <span className='px-3 text-sm sm:text-base font-semibold'>{t('Support')}</span>
-                                    </div>
-                                </NavLink>
-                                </li>
+                              
+                                <ul className=" font-bold   bg-white  border-[#ebedf2] dark:border-[#191e3a] dark:bg-black text-black dark:text-white-dark nav-h">
+                                    <li>
+                                        <NavLink to="https://cotrav.co/" target="_blank">
+                                            <div className="flex items-center" onClick={() => handleSelect('/')}>
+                                                <span className={`px-3 text-sm sm:text-base font-semibold  ${selected === '/' ? 'active-link font-bold' : 'hover:text-[#785eff]'}`}>{t('Home')}</span>
+                                            </div>
+                                        </NavLink>
+                                    </li>
+                                    <li>
+                                        <NavLink to="https://cotrav.co/about-cotrav/" target="_blank">
+                                            <div className="flex items-center" onClick={() => handleSelect('/')}>
+                                                <span className="px-3 text-sm sm:text-base font-semibold">{t('About us')}</span>
+                                            </div>
+                                        </NavLink>
+                                    </li>
+                                    <li>
+                                        <NavLink to="/login" className="">
+                                            <div className="flex items-center" onClick={() => handleSelect('/login')}>
+                                                <span
+                                                    className={`px-3 text-sm sm:text-base hover:active-link font-semibold ${
+                                                        selected === '/login' ? 'active-link font-bold' : ' text-black hover:text-[#785eff] '
+                                                    }`}
+                                                >
+                                                    {t('Login')}
+                                                </span>
+                                            </div>
+                                        </NavLink>
+                                    </li>
+                                    <li>
+                                        <NavLink to="/sign_up" className="">
+                                            <div className="flex items-center" onClick={() => handleSelect('/sign_up')}>
+                                                <span
+                                                    className={`px-3 text-sm sm:text-base hover:active-link font-semibold ${
+                                                        selected === '/sign_up' ? 'active-link font-bold' : ' text-black hover:text-[#785eff] '
+                                                    }`}
+                                                >
+                                                    {t('Sign up')}
+                                                </span>
+                                            </div>
+                                        </NavLink>
+                                    </li>
+                                    <li>
+                                        <NavLink to="https://cotrav.co/contact-us/" target="_blank">
+                                            <div className="flex items-center">
+                                                <span className="px-3 text-sm sm:text-base font-semibold">{t('Contact us')}</span>
+                                            </div>
+                                        </NavLink>
+                                    </li>
+                                    <li>
+                                        <NavLink to="https://cotrav.co/support/" target="_blank">
+                                            <div className="flex items-center">
+                                                <span className="px-3 text-sm sm:text-base font-semibold">{t('Support')}</span>
+                                            </div>
+                                        </NavLink>
+                                    </li>
                                 </ul>
-                        </div>
+                            </div>
                         ) : (
                             <div className="  dropdown shrink-0 flex gap-2">
                                 <div className="grid grid-rows-1">
                                     <div className="flex h-full truncate flex-col sm:flex-row sm:items-center">
                                         <h2 className="text-xs ltr:ml-2 userRole rtl:mr-3  sm:mt-0">
-                                        Current Role : <span style={{ color: 'green', fontWeight: 'bold' }}>{userRole}</span>
+                                            Current Role : <span style={{ color: 'green', fontWeight: 'bold' }}>{userRole}</span>
                                         </h2>
                                         {DefaultUser && (
-                                        <div className="ltr:ml-2 rtl:mr-3 mb-1 mt-1 sm:mt-0">
-                                            <button className="btn btn-success button_color test2" onClick={() => setModal1(true)}>
-                                            Change Role
-                                            </button>
-                                        </div>
+                                            <div className="ltr:ml-2 rtl:mr-3 mb-1 mt-1 sm:mt-0">
+                                                <button className="btn btn-success button_color test2" onClick={() => setModal1(true)}>
+                                                    Change Role
+                                                </button>
+                                            </div>
                                         )}
                                     </div>
                                 </div>
+
+                                {(UserRole3 || UserRole4) && (
+                                    <div className="dropdown shrink-0">
+                                        <Dropdown
+                                            offset={[0, 8]}
+                                            placement={`${isRtl ? 'bottom-start' : 'bottom-end'}`}
+                                            btnClassName="relative block p-2 rounded-full bg-white-light/40 dark:bg-dark/40 hover:text-primary hover:bg-white-light/90 dark:hover:bg-dark/60"
+                                            button={
+                                                <span>
+                                                    <IconBellBing />
+                                                    {notifications.length > 0 && (
+                                                        <span className="flex absolute w-3 h-3 ltr:right-0 rtl:left-0 top-0">
+                                                            <span className="animate-ping absolute ltr:-left-[3px] rtl:-right-[3px] -top-[3px] inline-flex h-full w-full rounded-full bg-success/50 opacity-75"></span>
+                                                            <span className="relative inline-flex rounded-full w-[6px] h-[6px] bg-success"></span>
+                                                        </span>
+                                                    )}
+                                                </span>
+                                            }
+                                        >
+                                            <ul className="!py-0 text-dark dark:text-white-dark w-[100px] sm:w-[280px] divide-y dark:divide-white/10">
+                                                <li>
+                                                {notifications.length ?
+                                                    <div className="flex items-center px-4 py-2 justify-between font-semibold">
+                                                        <h4 className="text-sm">Remainder</h4>
+                                                      <span className="badge button_color">{notifications.length} New</span> 
+                                                    </div>
+:''}
+                                                </li>
+                                                {notifications.slice(0, showAll ? notifications.length : 3).map((notification: CustomNotification) => (
+                                                    <li key={notification.id} className="group flex items-center px-4 py-2" onClick={() => handleNotificationClick(notification.type, notification.id)}>
+                                                        <div className="w-5 h-5 flex justify-center items-center bg-gray-100 rounded-full">
+                                                            {notification.type === 'Taxi' && <FontAwesomeIcon icon={faCab} className="w-4 h-4 text-primary" />}
+                                                            {notification.type === 'Flight' && <FontAwesomeIcon icon={faPlaneDeparture} className="w-4 h-4 text-blue-500" />}
+                                                            {notification.type === 'Train' && <FontAwesomeIcon icon={faTrainSubway} className="w-4 h-4 text-green-500" />}
+                                                            {notification.type === 'Bus' && <FontAwesomeIcon icon={faBusSimple} className="w-4 h-4 text-yellow-500" />}
+                                                            {notification.type === 'Hotel' && <FontAwesomeIcon icon={faHotel} className="w-4 h-4 text-red-500" />}
+                                                        </div>
+                                                        <div className="ml-3 flex-1">
+                                                            <h6 className="text-xs font-medium">
+                                                                Booking ID: <span className="id-font">{notification.id} </span> <p >Pending For Approval</p>
+                                                            </h6>
+                                                            <p className="text-xs text-gray-500">{getTimeDifference(notification.booking_datetime)}</p>
+                                                        </div>
+                                                    </li>
+                                                ))}
+                                                {notifications.length > 3 && (
+                                                    <li>
+                                                        <div className="p-4">
+                                                            <button className="btn button_color w-full" style={{ color: 'white',height: '30px' }} onClick={() => setShowCustomizer(true)}>
+                                                                Read All Notifications
+                                                            </button>
+                                                        </div>
+                                                    </li>
+                                                )}
+                                            </ul>
+                                        </Dropdown>
+                                    </div>
+                                )}
 
                                 <Dropdown
                                     offset={[0, 8]}
@@ -479,30 +594,35 @@ const Header: React.FC = () => {
                                             </div>
                                         </NavLink>
                                     </li>
-                                 )} 
-                                 {has_auth_level &&(
-                                <><li className={`menu nav-item relative ${selected === '/Admin/Group' ? 'active-nav-item' : ''}`} onClick={() => handleSelect('/Admin/Group')}>
-                                        <NavLink to="/Admin/Group" className="nav-link">
-                                            <div className="flex items-center">
-                                                <FontAwesomeIcon
-                                                    icon={faUserGroup}
-                                                    style={{ width: '13px' }}
-                                                    className={`nav-icon-color shrink-0 ${selected === '/Admin/Group' ? 'active-icon-color' : ''}`} />
-                                                <span className={`px-1 test nav-color ${selected === '/Admin/Group' ? 'active-text-color' : ''}`}>{t('Group')}</span>
-                                            </div>
-                                        </NavLink>
-                                    </li><li className={`menu nav-item relative ${selected === '/Admin/SubGroup' ? 'active-nav-item' : ''}`} onClick={() => handleSelect('/Admin/SubGroup')}>
+                                )}
+                                {has_auth_level && (
+                                    <>
+                                        <li className={`menu nav-item relative ${selected === '/Admin/Group' ? 'active-nav-item' : ''}`} onClick={() => handleSelect('/Admin/Group')}>
+                                            <NavLink to="/Admin/Group" className="nav-link">
+                                                <div className="flex items-center">
+                                                    <FontAwesomeIcon
+                                                        icon={faUserGroup}
+                                                        style={{ width: '13px' }}
+                                                        className={`nav-icon-color shrink-0 ${selected === '/Admin/Group' ? 'active-icon-color' : ''}`}
+                                                    />
+                                                    <span className={`px-1 test nav-color ${selected === '/Admin/Group' ? 'active-text-color' : ''}`}>{t('Group')}</span>
+                                                </div>
+                                            </NavLink>
+                                        </li>
+                                        <li className={`menu nav-item relative ${selected === '/Admin/SubGroup' ? 'active-nav-item' : ''}`} onClick={() => handleSelect('/Admin/SubGroup')}>
                                             <NavLink to="/Admin/SubGroup" className="nav-link">
                                                 <div className="flex items-center">
                                                     <FontAwesomeIcon
                                                         icon={faPeopleGroup}
                                                         style={{ width: '15px' }}
-                                                        className={`nav-icon-color shrink-0 ${selected === '/Admin/SubGroup' ? 'active-icon-color' : ''}`} />
+                                                        className={`nav-icon-color shrink-0 ${selected === '/Admin/SubGroup' ? 'active-icon-color' : ''}`}
+                                                    />
                                                     <span className={`px-1 test nav-color ${selected === '/Admin/SubGroup' ? 'active-text-color' : ''}`}>{t('Sub Group')}</span>
                                                 </div>
                                             </NavLink>
-                                        </li></>
-                                 )}
+                                        </li>
+                                    </>
+                                )}
                                 <li className={`menu nav-item relative ${selected === '/Admin/Spoc' ? 'active-nav-item' : ''}`} onClick={() => handleSelect('/Admin/Spoc')}>
                                     <NavLink to="/Admin/Spoc" className="nav-link">
                                         <div className="flex items-center">
@@ -650,18 +770,17 @@ const Header: React.FC = () => {
                                     </NavLink>
                                 </li>
 
-                               {Spoc_Admin_id && ( 
-                                <li className="menu nav-item relative">
-                                    <NavLink to="/Spoc/Employee" className="nav-link">
-                                        <div className="flex items-center">
-                                            <FontAwesomeIcon icon={faUser} style={{ width: '11px' }} className="nav-icon-color shrink-0" />
-                                            <span className="px-1 test nav-color">{t('Employee')}</span>
-                                        </div>
-                                    </NavLink>
-                                </li>
-                               )}
-                       
-                             
+                                {Spoc_Admin_id && (
+                                    <li className="menu nav-item relative">
+                                        <NavLink to="/Spoc/Employee" className="nav-link">
+                                            <div className="flex items-center">
+                                                <FontAwesomeIcon icon={faUser} style={{ width: '11px' }} className="nav-icon-color shrink-0" />
+                                                <span className="px-1 test nav-color">{t('Employee')}</span>
+                                            </div>
+                                        </NavLink>
+                                    </li>
+                                )}
+
                                 <li className={`menu nav-item relative ${selected === '/Spoc/Taxi' ? 'active-nav-item' : ''}`} onClick={() => handleSelect('/Spoc/Taxi')}>
                                     <NavLink to="/Spoc/Taxi" className="nav-link ">
                                         <div className="flex items-center">
@@ -1026,6 +1145,51 @@ const Header: React.FC = () => {
                         </div>
                     </Dialog>
                 </Transition>
+            </div>
+            <div>
+                <div className={`${(showCustomizer && '!block') || ''} fixed inset-0 bg-[black]/60 z-[51] px-4 hidden transition-[display]`} onClick={() => setShowCustomizer(false)}></div>
+
+                <nav
+                    className={`${
+                        (showCustomizer && 'ltr:!right-3 rtl:!left-0') || ''
+                    } bg-white fixed ltr:-right-[400px] rtl:-left-[400px] notifications top-0 bottom-0 w-full max-w-[286px] shadow-[5px_0_25px_0_rgba(94,92,154,0.1)] transition-[right] duration-300 z-[51] dark:bg-black p-4`}
+                >
+                    <div className="flex items-center justify-between font-semibold mb-4">
+                        <h4 className="text-sm">Remainder</h4>
+                        {notifications.length > 0 && <span className="badge button_color">{notifications.length} New</span>}
+                    </div>
+
+                     <ul className="divide-y dark:divide-white/10 notification_card">
+            {notifications.map((notification: CustomNotification) => (
+                <li
+                    key={notification.id}
+                    className="py-3 flex items-start cursor-pointer"
+                    onClick={() => handleNotificationClick(notification.type, notification.id)}
+                >
+                    <div className="w-5 h-5 flex justify-center items-center bg-gray-100 rounded-full">
+                        {notification.type === 'Taxi' && <FontAwesomeIcon icon={faCab} className="w-4 h-4 text-primary" />}
+                        {notification.type === 'Flight' && <FontAwesomeIcon icon={faPlaneDeparture} className="w-4 h-4 text-blue-500" />}
+                        {notification.type === 'Train' && <FontAwesomeIcon icon={faTrainSubway} className="w-4 h-4 text-green-500" />}
+                        {notification.type === 'Bus' && <FontAwesomeIcon icon={faBusSimple} className="w-4 h-4 text-yellow-500" />}
+                        {notification.type === 'Hotel' && <FontAwesomeIcon icon={faHotel} className="w-4 h-4 text-red-500" />}
+                    </div>
+                    <div className="ml-3 flex-1">
+                        <h6 className="text-xs font-medium">
+                            Booking ID: <span className="id-font">{notification.id}</span>
+                            <p>Pending For Approval</p>
+                        </h6>
+                        <p className="text-xs text-gray-500">{getTimeDifference(notification.booking_datetime)}</p>
+                    </div>
+                </li>
+            ))}
+        </ul>
+
+                    {/* {notifications.length > 3 && (
+                        <button className="btn w-full button_color text-white mt-4" onClick={() => setShowAll(!showAll)}>
+                            {showAll ? 'Show Less' : 'Read All Notifications'}
+                        </button>
+                    )} */}
+                </nav>
             </div>
         </header>
     );

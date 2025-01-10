@@ -1,0 +1,203 @@
+.chatbot {
+    max-width: 300px; /* Slightly wider to improve readability */
+    margin: 20px auto;
+    font-family: 'Arial', sans-serif;
+    border: 1px solid #ddd; /* Lighter border color */
+    border-radius: 12px; /* Rounded corners for a softer look */
+    overflow: hidden;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1); /* Enhanced shadow for a modern look */
+    height: 450px; /* Adjusted height to fit messages better */
+}
+
+.chatbot-header {
+    background-color: #785eff; /* Consistent color for header */
+    padding: 12px;
+    color: white !important;
+    text-align: center;
+    border-bottom: 2px solid #ddd; /* Slightly thicker border for header */
+    font-weight: bold;
+}
+
+.chatbot-header h1 {
+    margin: 0;
+    font-size: 16px;
+    color: white !important;
+}
+.chatbot-message {
+    padding: 12px;
+    border-radius: 12px;
+    align-self: flex-end;
+    font-size: 14px; /* Slightly bigger font for better readability */
+    line-height: 1.5;
+}
+.chatbot-messages {
+    height: calc(100% - 96px); /* Adjusted height to fit better within the container */
+    overflow-y: auto;
+    padding: 12px;
+    background-color: #f8f8f8; /* Slightly lighter background for the message area */
+    display: flex;
+    flex-direction: column;
+    gap: 12px; /* Space between messages */
+}
+
+
+
+.user-message {
+    background-color: #8f79ff;
+    color: white;
+    text-align: left; /* Align user message to the left */
+    border-radius: 12px 12px 0 12px; /* More rounded edges */
+    max-width: 100%; /* Limit user message width */
+    align-self: end; /* Align to the left of the container */
+    margin-right: 10px;
+    white-space: normal;
+}
+
+.bot-message {
+    background-color: #F6F2FF;
+    color: #333;
+    text-align: left;
+    border-radius: 12px 12px 12px 0; /* Rounded message edges */
+    max-width: 80%; /* Limit bot message width */
+    align-self: flex-end;
+}
+
+.chatbot-input {
+    display: flex;
+    padding: 8px;
+    border-top: 1px solid #ddd;
+    background-color: #fff;
+}
+
+.chatbot-input input {
+    flex: 1;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 5px 5px 5px 5px;
+    margin-right: 12px;
+    font-size: 12px;
+    outline: none;
+    height: 30px;
+}
+
+
+
+.chatbot-input input:focus {
+    border-color: #785eff; /* Highlight input field on focus */
+}
+
+.chatbot-input button {
+    padding: 5px 16px;
+    background-color: #785eff;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 14px;
+    text-align: center;
+    height: 30px;
+    transition: background-color 0.3s ease;
+}
+
+.chatbot-input button:hover {
+    background-color: #4a3bbd; /* Darker shade on hover */
+}
+
+.chatbot-input button:disabled {
+    background-color: #e0e0e0;
+    cursor: not-allowed;
+}
+
+.chatbot-header .flex {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+}
+
+.chatbot-header .chatbot-icon {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background-color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.chatbot-header .chatbot-icon svg {
+    width: 20px;
+    height: 20px;
+    color: #785eff;
+}
+
+/* Responsiveness for smaller screens */
+@media (max-width: 400px) {
+    .chatbot {
+        max-width: 100%;
+        height: 90%;
+    }
+
+    .chatbot-input input {
+        font-size: 12px;
+    }
+
+    .chatbot-input button {
+        padding: 8px 14px;
+        font-size: 12px;
+    }
+    
+}
+
+
+.user-container{
+    align-self: flex-end;
+}
+.options{
+    background-color: #F6F2FF;
+    color: #333;
+    text-align: left;
+    border-radius: 12px 12px 12px 0; /* Rounded message edges */
+    max-width: 80%; /* Limit bot message width */
+    align-self: flex-end;
+}
+.chatbot-options button {
+    background-color: #F6F2FF;
+    color: #333;
+    text-align: left;
+    border-radius: 12px 12px 12px 0; /* Rounded message edges */
+    background-color: transparent;  /* Optional: Make the background transparent */
+    height: 30px;
+    margin-right: 10px;  /* Add gap between buttons */
+}
+
+.chatbot-options button:last-child {
+    margin-right: 0;  /* Remove margin from the last button */
+}
+.adjust-meassage{
+    margin-top:120% !important;
+    border-radius: 19px !important;
+    width: 3rem !important;
+    margin-right: 150% !important;
+}
+.chat-ai{
+    left: -5rem !important;
+}
+.notifications{
+   
+    border-radius: 12px;
+    height: 78%;
+    margin-block: auto;
+
+
+}
+.notification_card{
+    overflow-y: auto;
+    height:90%;
+}
+.notifications button{
+    height: 30px;
+}
+.id-font{
+    font-weight: 700;
+}
