@@ -297,7 +297,7 @@ const OrderSorting: React.FC = () => {
         const worksheet = XLSX.utils.json_to_sheet(data);
         const workbook = XLSX.utils.book_new();
         XLSX.utils.book_append_sheet(workbook, worksheet, 'Report');
-        XLSX.writeFile(workbook, 'Train_Report.xlsx');
+        XLSX.writeFile(workbook, 'Train_Invoice_Report.xlsx');
     };
     useEffect(() => {
         AssessmentCode();
@@ -1060,7 +1060,7 @@ const OrderSorting: React.FC = () => {
                 const confirmation = await Swal.fire({
                     title: 'Approve Booking',
                     // text: 'Are you sure you want to approve this taxi booking?',
-                    html: `<span style="color: green;">Are you sure you want to approve this train booking?</span><br/><span style="color:blue;">Booking ID: ${referenceNo}</span>`,
+                    html: `<span style="color: green;">Are you sure you want to approve this train invoice?</span><br/><span style="color:blue;">Booking ID: ${referenceNo}</span>`,
                     showCancelButton: true,
                     confirmButtonColor: '#008000',
                     cancelButtonColor: '#3085d6',
@@ -1079,8 +1079,8 @@ const OrderSorting: React.FC = () => {
                     const data = await response.json();
                     if (response.ok && data.success === '1') {
                         Swal.fire({
-                            title: 'Booking Accepted',
-                            html: `<span style="color: green;">The booking has been successfully accept</span><br/><span style="color:blue;">Booking ID: ${referenceNo}</span>`,
+                            title: 'Booking Approved',
+                            html: `<span style="color: green;">The booking has been successfully approved</span><br/><span style="color:blue;">Booking ID: ${referenceNo}</span>`,
                             
                             icon: 'success',
                             customClass: 'sweet-alerts',
@@ -1135,7 +1135,7 @@ const OrderSorting: React.FC = () => {
                 // console.log(formData.toString());
                 const confirmation = await Swal.fire({
                     title: 'Reject Booking',
-                    html: `<span style="color: red;">Are you sure you want to reject this train booking?</span><br/><strong>Booking ID: ${referenceNo}</strong>`,
+                    html: `<span style="color: red;">Are you sure you want to reject this train invoice?</span><br/><strong>Booking ID: ${referenceNo}</strong>`,
                     showCancelButton: true,
                     confirmButtonColor: '#d33',
                     cancelButtonColor: '#3085d6',
@@ -1285,7 +1285,7 @@ const OrderSorting: React.FC = () => {
                                                     <input
                                                         id="horizontalPassword"
                                                         type="text"
-                                                        placeholder="PRN"
+                                                        placeholder="PNR"
                                                         className="form-input text-white-dark"
                                                         value={InputValues.prn_no1}
                                                         onChange={(e) => handleInputChange('prn_no1', e.target.value)}

@@ -305,7 +305,7 @@ const OrderSorting : React.FC = () => {
         const worksheet = XLSX.utils.json_to_sheet(data);
         const workbook = XLSX.utils.book_new();
         XLSX.utils.book_append_sheet(workbook, worksheet, 'Report');
-        XLSX.writeFile(workbook, 'Flight_Report.xlsx');
+        XLSX.writeFile(workbook, 'Flight_Invoice_Report.xlsx');
     };
     useEffect(() => {
         AssessmentCode();
@@ -924,7 +924,7 @@ const handleAccept = async (rowData: RowData) => {
           const confirmation = await Swal.fire({
               title: 'Approve Booking',
               text: 'Are you sure you want to approve this Bus booking?',
-              html: `<span style="color: green;">Are you sure you want to approve this flight booking?</span><br/><span style="color:blue;">Booking ID: ${referenceNo}</span>`,
+              html: `<span style="color: green;">Are you sure you want to approve this flight invoice?</span><br/><span style="color:blue;">Booking ID: ${referenceNo}</span>`,
               showCancelButton: true,
               confirmButtonColor: '#008000',
               cancelButtonColor: '#3085d6',
@@ -943,8 +943,8 @@ const handleAccept = async (rowData: RowData) => {
               const data = await response.json();
               if (response.ok && data.success === '1') {
                 Swal.fire({
-                  title: 'Booking Accepted',
-                  html: `<span style="color: green;">The booking has been successfully accept</span><br/><span style="color:blue;">Booking ID: ${referenceNo}</span>`,
+                  title: 'Booking Approved',
+                  html: `<span style="color: green;">The booking has been successfully approved</span><br/><span style="color:blue;">Booking ID: ${referenceNo}</span>`,
                   
                   icon: 'success',
                   customClass: 'sweet-alerts',
@@ -992,7 +992,7 @@ const handleCancel = async (rowData: RowData) => {
             // Show confirmation dialog
             const confirmation = await Swal.fire({
                 title: 'Confirm Cancellation',
-                html: `<span style="color: red;">Are you sure you want to cancel this bus booking?</span><br/><strong>Booking ID: ${reference_no}</strong>`,
+                html: `<span style="color: red;">Are you sure you want to cancel this flight booking ?</span><br/><strong>Booking ID: ${reference_no}</strong>`,
                 // icon: 'warning',
                 showCancelButton: true,
                 confirmButtonColor: '#d33',
@@ -1169,7 +1169,7 @@ const Reject = async (rowData:any) => {
 // console.log(formData.toString());
           const confirmation = await Swal.fire({
               title: 'Reject Booking',
-              html: `<span style="color: red;">Are you sure you want to reject this flight booking?</span><br/><strong>Booking ID: ${referenceNo}</strong>`,
+              html: `<span style="color: red;">Are you sure you want to reject this flight invoice?</span><br/><strong>Booking ID: ${referenceNo}</strong>`,
               showCancelButton: true,
               confirmButtonColor: '#d33',
               cancelButtonColor: '#3085d6',
@@ -1447,7 +1447,7 @@ const handleSearch = () => {
                                 >
                                     <Dialog.Panel as="div" className="panel my-8 w-full max-w-lg overflow-hidden rounded-lg border-0 p-0 text-black dark:text-white-dark">
                                         <div className="flex items-center justify-between bg-[#fbfbfb] px-5 py-3 dark:bg-[#121c2c]">
-                                            <div className="text-sm font-bold">Search Hotel Booking</div>
+                                            <div className="text-sm font-bold">Search Flight Booking</div>
                                             <button type="button" className="text-white-dark hover:text-dark" style={{ color: 'red' }} onClick={() => setModal2(false)}>
                                                 <IconX />
                                             </button>
@@ -1469,12 +1469,12 @@ const handleSearch = () => {
                                     </div>
                                     <div className="flex sm:flex-row flex-col">
                                         <label htmlFor="flightprn" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                            PRN NO
+                                            PNR NO
                                         </label>
                                         <input
                                             id="flightprn"
                                             type="text"
-                                            placeholder="PRN"
+                                            placeholder="PNR"
                                             className="form-input text-white-dark"
                                             value={InputValues.prn_no3}
                                             onChange={(e) => handleInputChange('prn_no3', e.target.value)}

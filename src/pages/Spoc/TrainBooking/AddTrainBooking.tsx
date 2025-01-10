@@ -14,6 +14,8 @@ import moment from 'moment';
 import { useSelector } from 'react-redux';
 import { IRootState } from '../../../store';
 import useAuth from '../../UseAuth';
+import IconPlus from '../../../components/Icon/IconPlus';
+import IconMinus from '../../../components/Icon/IconMinus';
 interface InputState {
     from_station: string;
     to_station: string;
@@ -101,6 +103,7 @@ const AddTrainBookings: React.FC = () => {
     const [has_auth_level, setHasAuthLevel] = useState<boolean | null>(null);
     const [has_auth_level2, setHasAuthLevel_2] = useState<boolean | null>(null);
     const [loading, setLoading] = useState(true);
+    const [value2, setValue2] = useState<any>(0);
 
     useEffect(() => {
         if (currentRole) {
@@ -126,7 +129,7 @@ const AddTrainBookings: React.FC = () => {
         watch,
         control,
     } = useForm();
-    const handleSelect = (place: any) => {};
+    const handleSelect = (place: any) => { };
     const [hasSingleEmployee, setHasSingleEmployee] = useState<number | null>(null);
 
     useEffect(() => {
@@ -617,6 +620,16 @@ const AddTrainBookings: React.FC = () => {
                     const send_sms = '1';
                     const send_email = '1';
                     const formData = new URLSearchParams();
+                    if (FromCity === ToCity) {
+                        Swal.fire({
+                            // icon: 'warning',
+                            title: 'Invalid Selection',
+                            text: 'From and To Station cannot be the same. Please select different Station.',
+                            confirmButtonText: 'OK',
+                            customClass: 'sweet-alerts',
+                        });
+                        return; // Stop execution if the locations are the same
+                    }
                     formData.append('access_token', access_token);
                     formData.append('has_single_employee', hasSingleEmployee.toString());
                     formData.append('admin_id', admin_id);
@@ -663,17 +676,7 @@ const AddTrainBookings: React.FC = () => {
                             formData.append(`id_proof_no_${index + 1}`, (emp as Employee).id_proof_no);
                         }
                     });
-                 
-                    if (FromCity === ToCity) {
-                        Swal.fire({
-                            // icon: 'warning',
-                            title: 'Invalid Selection',
-                            text: 'From and To Station cannot be the same. Please select different Station.',
-                            confirmButtonText: 'OK',
-                            customClass: 'sweet-alerts',
-                        });
-                        return; // Stop execution if the locations are the same
-                    }
+
                     // console.log('Form Data:', formData.toString());
                     const confirmation = await Swal.fire({
                         title: 'Confirm Booking',
@@ -719,11 +722,20 @@ const AddTrainBookings: React.FC = () => {
             }
             if (hasSingleEmployee === 1) {
                 if (access_token && admin_id && subgroup_id && group_id && user_type) {
-                    
                     const formData = new URLSearchParams();
                     const send_sms = '1';
                     const send_email = '1';
                     formData.append('access_token', access_token);
+                    if (FromCity === ToCity) {
+                        Swal.fire({
+                            // icon: 'warning',
+                            title: 'Invalid Selection',
+                            text: 'From and To Station cannot be the same. Please select different Station.',
+                            confirmButtonText: 'OK',
+                            customClass: 'sweet-alerts',
+                        });
+                        return; // Stop execution if the locations are the same
+                    }
                     formData.append('has_single_employee', hasSingleEmployee.toString());
                     formData.append('admin_id', admin_id);
                     formData.append('user_type', user_type);
@@ -765,36 +777,7 @@ const AddTrainBookings: React.FC = () => {
                     formData.append('gender_1', '');
                     formData.append('id_proof_type_1', '');
                     formData.append('id_proof_no_1', '');
-                    if (FromCity === ToCity) {
-                        Swal.fire({
-                            // icon: 'warning',
-                            title: 'Invalid Selection',
-                            text: 'From and To Station cannot be the same. Please select different Station.',
-                            confirmButtonText: 'OK',
-                            customClass: 'sweet-alerts',
-                        });
-                        return; // Stop execution if the locations are the same
-                    }
-                    if (FromCity === ToCity) {
-                        Swal.fire({
-                            // icon: 'warning',
-                            title: 'Invalid Selection',
-                            text: 'From and To Airport cannot be the same. Please select different Station.',
-                            confirmButtonText: 'OK',
-                            customClass: 'sweet-alerts',
-                        });
-                        return; // Stop execution if the locations are the same
-                    }
-                    if (FromCity === ToCity) {
-                        Swal.fire({
-                            // icon: 'warning',
-                            title: 'Invalid Selection',
-                            text: 'From and To Station cannot be the same. Please select different Station.',
-                            confirmButtonText: 'OK',
-                            customClass: 'sweet-alerts',
-                        });
-                        return; // Stop execution if the locations are the same
-                    }
+
                     // console.log('Form Data:', formData.toString());
                     const confirmation = await Swal.fire({
                         title: 'Confirm Booking',
@@ -889,8 +872,6 @@ const AddTrainBookings: React.FC = () => {
         }
     };
 
-    // console.log(rowAirport);
-
     const SortStation = (searchQuery: string, setFromCity: (value: string) => void) => {
         const autocompleteList = document.getElementById('autocomplete-list');
         const searchInput = document.getElementById('searchInput');
@@ -903,17 +884,23 @@ const AddTrainBookings: React.FC = () => {
         autocompleteList.innerHTML = ''; // Clear previous autocomplete results
         const query = String(searchQuery).trim();
 
-        if (!query) return;
+        if (!query) {
+            autocompleteList.style.display = 'none'; // Hide the list if query is empty
+            return;
+        }
 
         // Filter the station data based on the search query
         const filteredData = station.filter(
-            (station: Stations) => station.station_name?.toLowerCase().includes(query.toLowerCase()) || station.station_code?.toLowerCase().includes(query.toLowerCase())
+            (station: Stations) =>
+                station.station_name?.toLowerCase().includes(query.toLowerCase()) ||
+                station.station_code?.toLowerCase().includes(query.toLowerCase())
         );
 
         if (filteredData.length === 0) {
             const noResultDiv = document.createElement('div');
             noResultDiv.textContent = 'No results found';
             autocompleteList.appendChild(noResultDiv);
+            autocompleteList.style.display = 'block'; // Show the list even for no results
             return;
         }
 
@@ -927,13 +914,15 @@ const AddTrainBookings: React.FC = () => {
                 (searchInput as HTMLInputElement).value = selectedText; // Set input value
                 setFromCity(selectedText); // Update state with the selected station
                 autocompleteList.innerHTML = ''; // Clear the list after selection
+                autocompleteList.style.display = 'none'; // Hide the dropdown
             });
 
             autocompleteList.appendChild(optionDiv); // Add the option to the list
         });
-    };
 
-    const SortStation2 = (searchQuery: string, setToCity: (value: string) => void) => {
+        autocompleteList.style.display = 'block'; // Show the list if there are results
+    };
+    const SortStation2 = (searchQuery: string, settoCity: (value: string) => void) => {
         const autocompleteList = document.getElementById('autocomplete-list2');
         const searchInput = document.getElementById('searchInput2');
 
@@ -945,17 +934,23 @@ const AddTrainBookings: React.FC = () => {
         autocompleteList.innerHTML = ''; // Clear previous autocomplete results
         const query = String(searchQuery).trim();
 
-        if (!query) return;
+        if (!query) {
+            autocompleteList.style.display = 'none'; // Hide the list if query is empty
+            return;
+        }
 
         // Filter the station data based on the search query
         const filteredData = station.filter(
-            (station: Stations) => station.station_name?.toLowerCase().includes(query.toLowerCase()) || station.station_code?.toLowerCase().includes(query.toLowerCase())
+            (station: Stations) =>
+                station.station_name?.toLowerCase().includes(query.toLowerCase()) ||
+                station.station_code?.toLowerCase().includes(query.toLowerCase())
         );
 
         if (filteredData.length === 0) {
             const noResultDiv = document.createElement('div');
             noResultDiv.textContent = 'No results found';
             autocompleteList.appendChild(noResultDiv);
+            autocompleteList.style.display = 'block'; // Show the list even for no results
             return;
         }
 
@@ -967,14 +962,19 @@ const AddTrainBookings: React.FC = () => {
             optionDiv.addEventListener('click', function () {
                 const selectedText = optionDiv.textContent || '';
                 (searchInput as HTMLInputElement).value = selectedText; // Set input value
-                setToCity(selectedText); // Update state with the selected station
+                settoCity(selectedText); // Update state with the selected station
                 autocompleteList.innerHTML = ''; // Clear the list after selection
+                autocompleteList.style.display = 'none'; // Hide the dropdown
             });
 
             autocompleteList.appendChild(optionDiv); // Add the option to the list
         });
+
+        autocompleteList.style.display = 'block'; // Show the list if there are results
     };
 
+
+   
     const selectStyles = {
         option: (styles: any, { isSelected }: any) => ({
             ...styles,
@@ -992,9 +992,9 @@ const AddTrainBookings: React.FC = () => {
         option: (provided: any, state: any) => ({
             ...provided,
             fontSize: '10px', // Adjust font size
-            padding: '10px', // Optional: Adjust padding
+            padding: '10px',  // Optional: Adjust padding
             backgroundColor: state.isFocused ? '#f0f0f0' : 'white', // Highlight on hover
-            color: state.isFocused ? '#333' : '#000', // Change text color
+            color: state.isFocused ? '#333' : '#000',               // Change text color
             cursor: 'pointer',
         }),
     };
@@ -1012,7 +1012,7 @@ const AddTrainBookings: React.FC = () => {
                                 From Station<span>*</span>
                             </label>
                             <div className="sm:flex-row flex-col center w-full">
-                                <input
+                                {/* <input
                                     type="text"
                                     id="searchInput"
                                     // value={FromCity} // Set the input's value to the state
@@ -1028,7 +1028,23 @@ const AddTrainBookings: React.FC = () => {
                                     autoComplete="off"
                                 />
 
-                                <div id="autocomplete-list" className="autocomplete-items  text-xs"></div>
+                                <div id="autocomplete-list" className="autocomplete-items  text-xs"></div> */}
+                                <div className="autocomplete-container" style={{ position: 'relative' }}>
+                                    <input
+                                        type="text"
+                                        id="searchInput"
+                                        placeholder="Enter City"
+                                        className="form-input"
+                                        onKeyUp={(e) => SortStation((e.target as HTMLInputElement).value, setFromCity)}
+                                        {...register('from_station', { required: 'Enter From Station' })}
+                                        onChange={(e) => {
+                                            handleInputChange('from_station', e.target.value);
+                                            clearErrors('from_station');
+                                        }}
+                                        autoComplete="off"
+                                    />
+                                    <div id="autocomplete-list" className="autocomplete-items"></div>
+                                </div>
 
                                 {/* <Controller
                                             name="from_city"
@@ -1060,7 +1076,7 @@ const AddTrainBookings: React.FC = () => {
                                 To Station<span>*</span>
                             </label>
                             <div className="sm:flex-row flex-col center w-full">
-                                <input
+                                {/* <input
                                     type="text"
                                     id="searchInput2"
                                     // value={FromCity} // Set the input's value to the state
@@ -1077,7 +1093,23 @@ const AddTrainBookings: React.FC = () => {
                                     autoComplete="off"
                                 />
 
-                                <div id="autocomplete-list2" className="autocomplete-items text-xs"></div>
+                                <div id="autocomplete-list2" className="autocomplete-items text-xs"></div> */}
+                                <div className="autocomplete-container" style={{ position: 'relative' }}>
+                                    <input
+                                        type="text"
+                                        id="searchInput2"
+                                        placeholder="Enter City"
+                                        className="form-input"
+                                        onKeyUp={(e) => SortStation2((e.target as HTMLInputElement).value, setToCity)}
+                                        {...register('to_station', { required: 'Enter To Station' })}
+                                        onChange={(e) => {
+                                            handleInputChange('to_station', e.target.value);
+                                            clearErrors('to_station');
+                                        }}
+                                        autoComplete="off"
+                                    />
+                                    <div id="autocomplete-list2" className="autocomplete-items"></div>
+                                </div>
                                 {errors.to_station && <p style={{ color: 'red', fontSize: '10px' }}>{String(errors.to_station.message)}</p>}
                             </div>
                         </div>
@@ -1174,7 +1206,7 @@ const AddTrainBookings: React.FC = () => {
                                         handleInputChange('boarding', alphanumericValue);
                                         clearErrors('Boarding');
                                     }}
-                                    // onBlur={() => handleInputBlur('boarding')}
+                                // onBlur={() => handleInputBlur('boarding')}
                                 />
                                 {errors.Boarding && <p style={{ color: 'red', fontSize: '10px' }}>{String(errors.Boarding.message)}</p>}
                                 {/* <div className="error test2 text-danger">{errors.boarding}</div> */}
@@ -1216,7 +1248,7 @@ const AddTrainBookings: React.FC = () => {
                                 <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                     Number Of Employee<span>*</span>
                                 </label>
-                                <div className="sm:flex-row flex-col center w-full">
+                                <div className="sm:flex-row flex-col  w-full">
                                     <select id="ctnSelect1" className="form-select text-white-dark" onChange={(e) => handleNumberOfEmployeesChange(e.target.value)}>
                                         {Array.from({ length: Math.min(employee.length, 4) }, (_, index) => (
                                             <option key={index + 1} value={index + 1}>
@@ -1224,6 +1256,32 @@ const AddTrainBookings: React.FC = () => {
                                             </option>
                                         ))}
                                     </select>
+                                      {/* <div className="flex">
+                                <button
+                                    type="button"
+                                    className=" button_color text-white flex justify-center items-center px-2 font-semibold border border-r-0 "
+                                    onClick={() => {
+                                        const newValue = value2 > 1 ? value2 - 1 : 1;
+                                        setValue2(newValue);
+                                        handleNumberOfEmployeesChange(newValue); // Trigger the handler
+                                    }}
+                                >
+                                    <IconMinus className="w-5 h-5" />
+                                </button>
+                                <input type="number" placeholder="5" step="5" min="0" max={Math.min(employee.length, 9)} readOnly className="form-selection rounded-none text-center" value={value2} />
+                                <button
+                                    type="button"
+                                    className="button_color text-white flex justify-center items-center px-2 font-semibold border border-l-0 "
+                                    onClick={() => {
+                                        const maxEmployees = Math.min(employee.length, 9);
+                                        const newValue = value2 < maxEmployees ? value2 + 1 : maxEmployees;
+                                        setValue2(newValue);
+                                        handleNumberOfEmployeesChange(newValue); // Trigger the handler
+                                    }}
+                                >
+                                    <IconPlus />
+                                </button>
+                            </div> */}
                                 </div>
                             </div>
                         )}
@@ -1244,7 +1302,7 @@ const AddTrainBookings: React.FC = () => {
                                         handleInputChange('coach_priority_1', e.target.value);
                                         clearErrors('coach_priority_1');
                                     }}
-                                    // onBlur={() => handleInputBlur('coach_priority_1')}
+                                // onBlur={() => handleInputBlur('coach_priority_1')}
                                 >
                                     <option value="">--Select--</option>
                                     <option value="First AC (1A)">First AC (1A)</option>
@@ -1274,7 +1332,7 @@ const AddTrainBookings: React.FC = () => {
                                         handleInputChange('coach_priority_2', e.target.value);
                                         clearErrors('coach_priority_2');
                                     }}
-                                    // onBlur={() => handleInputBlur('coach_priority_2')}
+                                // onBlur={() => handleInputBlur('coach_priority_2')}
                                 >
                                     <option value="">--Select--</option>
                                     <option value="First AC (1A)">First AC (1A)</option>
@@ -1304,7 +1362,7 @@ const AddTrainBookings: React.FC = () => {
                                         handleInputChange('coach_priority_3', e.target.value);
                                         clearErrors('coach_priority_3');
                                     }}
-                                    // onBlur={() => handleInputBlur('coach_priority_3')}
+                                // onBlur={() => handleInputBlur('coach_priority_3')}
                                 >
                                     <option value="">--Select--</option>
                                     <option value="First AC (1A)">First AC (1A)</option>
@@ -1339,7 +1397,7 @@ const AddTrainBookings: React.FC = () => {
                                         handleInputChange('Preferred', alphanumericValue);
                                         clearErrors('Preferred');
                                     }}
-                                    // onBlur={() => handleInputBlur('Preferred')}
+                                // onBlur={() => handleInputBlur('Preferred')}
                                 />
                                 {errors.Preferred && <p style={{ color: 'red', fontSize: '10px' }}>{String(errors.Preferred.message)}</p>}
                                 {/* <div className="error test2 text-danger">{errors.Preferred}</div> */}
@@ -1364,7 +1422,7 @@ const AddTrainBookings: React.FC = () => {
                                         handleInputChange('bookingReason', alphanumericValue);
                                         clearErrors('bookingReason');
                                     }}
-                                    // onBlur={() => handleInputBlur('bookingReason')}
+                                // onBlur={() => handleInputBlur('bookingReason')}
                                 />
                                 {errors.bookingReason && <p style={{ color: 'red', fontSize: '10px' }}>{String(errors.bookingReason.message)}</p>}
                                 {/* <div className="error test2 text-danger">{errors.bookingReason}</div> */}
@@ -1439,9 +1497,9 @@ const AddTrainBookings: React.FC = () => {
                                                         value={
                                                             employeeDetails[index] && (employeeDetails[index] as Employee).people_name
                                                                 ? {
-                                                                      value: (employeeDetails[index] as Employee).people_name,
-                                                                      label: `${(employeeDetails[index] as Employee).people_name} | ${(employeeDetails[index] as Employee).people_cid}`,
-                                                                  }
+                                                                    value: (employeeDetails[index] as Employee).people_name,
+                                                                    label: `${(employeeDetails[index] as Employee).people_name} | ${(employeeDetails[index] as Employee).people_cid}`,
+                                                                }
                                                                 : null // Ensure `null` is used to clear the value
                                                         }
                                                         onChange={(selectedOption) => {
@@ -1452,7 +1510,7 @@ const AddTrainBookings: React.FC = () => {
                                                         isSearchable
                                                         isClearable
                                                         menuPortalTarget={document.body}
-                                                        menuPlacement="auto"
+                                                        menuPlacement='auto'
                                                         styles={customStyles}
                                                     />
                                                     {reqerrors[employeeKey] && <div className="error">{reqerrors[employeeKey]}</div>}
@@ -1538,7 +1596,7 @@ const AddTrainBookings: React.FC = () => {
                     <div className="flex justify-center">
                         <div>
                             <button type="submit" className="btn btn-primary mr-2 button_color" onClick={validateForm} disabled={buttonDisabled}>
-                                Apply For Approval And Book
+                                Send For Approval And Book
                             </button>
                         </div>
                     </div>

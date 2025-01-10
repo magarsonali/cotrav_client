@@ -301,7 +301,7 @@ const Hotel : React.FC = () => {
         const worksheet = XLSX.utils.json_to_sheet(data);
         const workbook = XLSX.utils.book_new();
         XLSX.utils.book_append_sheet(workbook, worksheet, 'Report');
-        XLSX.writeFile(workbook, 'Hotel_Report.xlsx');
+        XLSX.writeFile(workbook, 'Hotel_Invoice_Report.xlsx');
     };
     useEffect(() => {
         AssessmentCode();
@@ -1106,7 +1106,7 @@ const Hotel : React.FC = () => {
                 const confirmation = await Swal.fire({
                     title: 'Approve Booking',
                     // text: 'Are you sure you want to approve this ho booking?',
-                    html: `<span style="color: green;">Are you sure you want to approve this hotel booking?</span><br/><span style="color:blue;">Booking ID: ${referenceNo}</span>`,
+                    html: `<span style="color: green;">Are you sure you want to approve this hotel invoice?</span><br/><span style="color:blue;">Booking ID: ${referenceNo}</span>`,
                     
                     showCancelButton: true,
                     confirmButtonColor: '#008000',
@@ -1126,8 +1126,8 @@ const Hotel : React.FC = () => {
                     const data = await response.json();
                     if (response.ok && data.success === '1') {
                       Swal.fire({
-                        title: 'Booking Accepted',
-                        html: `<span style="color: green;">The booking has been successfully accept</span><br/><span style="color:blue;">Booking ID: ${referenceNo}</span>`,
+                        title: 'Booking Approved',
+                        html: `<span style="color: green;">The booking has been successfully approved</span><br/><span style="color:blue;">Booking ID: ${referenceNo}</span>`,
                         
                         icon: 'success',
                         customClass: 'sweet-alerts',
@@ -1181,7 +1181,7 @@ const Hotel : React.FC = () => {
   // console.log(formData.toString());
               const confirmation = await Swal.fire({
                   title: 'Reject Booking',
-                  html: `<span style="color: red;">Are you sure you want to reject this hotel booking?</span><br/><strong>Booking ID: ${referenceNo}</strong>`,
+                  html: `<span style="color: red;">Are you sure you want to reject this hotel invoice?</span><br/><strong>Booking ID: ${referenceNo}</strong>`,
                   showCancelButton: true,
                   confirmButtonColor: '#d33',
                   cancelButtonColor: '#3085d6',
@@ -1500,19 +1500,7 @@ const handleSearch = () => {
                                             onChange={(e) => handleInputChange('reference_no3', e.target.value)}
                                         />
                                     </div>
-                                    <div className="flex sm:flex-row flex-col">
-                                        <label htmlFor="hotelprn" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                            PNR NO
-                                        </label>
-                                        <input
-                                            id="hotelprn"
-                                            type="text"
-                                            placeholder="PRN"
-                                            className="form-input text-white-dark"
-                                            value={InputValues.prn_no2}
-                                            onChange={(e) => handleInputChange('prn_no2', e.target.value)}
-                                        />
-                                    </div>
+                                    
                                     <div className="flex sm:flex-row flex-col">
                                         <label htmlFor="hotelcity" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                             City

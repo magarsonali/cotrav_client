@@ -2623,6 +2623,7 @@ const AddTaxiBookings: React.FC = () => {
                                                         handleInputChange('bookingReason', alphanumericValue);
                                                         // handleInputChange('bookingReason', e.target.value)
                                                     }}
+                                                    autoComplete="off"
                                                     // onBlur={() => handleInputBlur('bookingReason')}
                                                 />
                                                 {reqerrors.bookingReason && <div className="error sm:pl-[calc(-1%+0.5rem)] pl-0 ">{reqerrors.bookingReason}</div>}
@@ -2784,7 +2785,7 @@ const AddTaxiBookings: React.FC = () => {
                                     <div className="flex justify-center">
                                         <div>
                                             <button type="submit" className="btn btn-primary mr-2 button_color" onClick={handleSubmit} disabled={buttonDisabled}>
-                                                Apply For Approval And Book
+                                                Send For Approval And Book
                                             </button>
                                         </div>
                                     </div>
@@ -3109,6 +3110,7 @@ const AddTaxiBookings: React.FC = () => {
                                                         const alphanumericValue = value.replace(/[^a-zA-Z0-9 ]/g, '');
                                                         handleInputChange('bookingReason2', alphanumericValue);
                                                     }}
+                                                    autoComplete="off"
                                                     // onBlur={() => handleInputBlur('bookingReason2')}
                                                 />
                                                 {reqerrors.bookingReason2 && <div className="error sm:pl-[calc(-1%+0.5rem)] pl-0 ">{reqerrors.bookingReason2}</div>}
@@ -3235,7 +3237,7 @@ const AddTaxiBookings: React.FC = () => {
                                     <div className="flex justify-center">
                                         <div>
                                             <button type="submit" className="btn btn-primary mr-2 button_color" disabled={buttonDisabled}>
-                                                Apply For Approval And Book
+                                                Send For Approval And Book
                                             </button>
                                         </div>
                                     </div>
@@ -3443,6 +3445,7 @@ const AddTaxiBookings: React.FC = () => {
                                                         const alphanumericValue = value.replace(/[^a-zA-Z0-9 ]/g, '');
                                                         handleInputChange('bookingReason3', alphanumericValue);
                                                     }}
+                                                    autoComplete="off"
                                                     // onBlur={() => handleInputBlur('bookingReason2')}
                                                 />
                                                 {reqerrors.bookingReason3 && <div className="error sm:pl-[calc(-1%+0.5rem)] pl-0 ">{reqerrors.bookingReason3}</div>}
@@ -3620,7 +3623,7 @@ const AddTaxiBookings: React.FC = () => {
                                     <div className="flex justify-center">
                                         <div>
                                             <button type="submit" className="btn btn-primary mr-2 button_color" disabled={buttonDisabled}>
-                                                Apply For Approval And Book
+                                                Send For Approval And Book
                                             </button>
                                         </div>
                                     </div>

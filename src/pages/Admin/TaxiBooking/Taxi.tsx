@@ -207,7 +207,7 @@ const Taxi: React.FC = () => {
             const data = await Reporting2();
             // console.log('Fetched data:', data);
             if (data && Array.isArray(data)) {
-                downloadExcel(data);
+                downloadExcel2(data);
             } else {
                 alert('No data to download');
             }
@@ -221,7 +221,7 @@ const Taxi: React.FC = () => {
         const worksheet = XLSX.utils.json_to_sheet(data);
         const workbook = XLSX.utils.book_new();
         XLSX.utils.book_append_sheet(workbook, worksheet, 'Report');
-        XLSX.writeFile(workbook, 'Taxi_Report.xlsx');
+        XLSX.writeFile(workbook, 'Taxi_Invoice_Report.xlsx');
     };
 
     const Reporting = async () => {
@@ -991,7 +991,7 @@ const Taxi: React.FC = () => {
                 const confirmation = await Swal.fire({
                     title: 'Approve Booking',
                     // text: 'Are you sure you want to approve this taxi booking?',
-                    html: `<span style="color: green;">Are you sure you want to approve this taxi booking?</span><br/><span style="color:blue;">Booking ID: ${referenceNo}</span>`,
+                    html: `<span style="color: green;">Are you sure you want to approve this taxi invoice?</span><br/><span style="color:blue;">Booking ID: ${referenceNo}</span>`,
                     showCancelButton: true,
                     confirmButtonColor: '#008000',
                     cancelButtonColor: '#3085d6',
@@ -1010,8 +1010,8 @@ const Taxi: React.FC = () => {
                     const data = await response.json();
                     if (response.ok && data.success === '1') {
                         Swal.fire({
-                            title: 'Booking Accepted',
-                            html: `<span style="color: green;">The booking has been successfully accept</span><br/><span style="color:blue;">Booking ID: ${referenceNo}</span>`,
+                            title: 'Booking Approved',
+                            html: `<span style="color: green;">The booking has been successfully approved</span><br/><span style="color:blue;">Booking ID: ${referenceNo}</span>`,
 
                             icon: 'success',
                             customClass: 'sweet-alerts',
@@ -1119,7 +1119,7 @@ const Taxi: React.FC = () => {
                 // console.log(formData.toString());
                 const confirmation = await Swal.fire({
                     title: 'Reject Booking',
-                    html: `<span style="color: red;">Are you sure you want to reject this taxi booking?</span><br/><strong>Booking ID: ${referenceNo}</strong>`,
+                    html: `<span style="color: red;">Are you sure you want to reject this taxi invoice?</span><br/><strong>Booking ID: ${referenceNo}</strong>`,
                     showCancelButton: true,
                     confirmButtonColor: '#d33',
                     cancelButtonColor: '#3085d6',
