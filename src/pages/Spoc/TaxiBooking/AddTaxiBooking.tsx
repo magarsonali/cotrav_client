@@ -2341,10 +2341,8 @@ const AddTaxiBookings: React.FC = () => {
                                                             value={Pickupoptions.find((option) => option.value === inputValues.pickupCity)}
                                                             onChange={(selectedOption) => {
                                                                 handlePickupChange(selectedOption, 'pickupCity');
-                                                                field.onChange(selectedOption);
-                                                             
                                                                 clearErrors('pickupCity');
-                                                            
+                                                                field.onChange(selectedOption);
                                                                 if (!selectedOption) {
                                                                     handleInputChange('taxiType', '');
                                                                 }

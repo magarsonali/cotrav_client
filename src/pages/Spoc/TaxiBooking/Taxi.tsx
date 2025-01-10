@@ -2391,7 +2391,7 @@ const OrderSorting: React.FC = () => {
                                                                             <span className="data">
                                                                                 {row.taxi_type_name}
                                                                                 <br />
-                                                                                {row.drive_name}
+                                                                                {row.driver_name}
                                                                                 <br />
                                                                                 {row.driver_contact}
                                                                             </span>
@@ -2402,7 +2402,7 @@ const OrderSorting: React.FC = () => {
                                                                         <span>
                                                                             {row.taxi_type_name}
                                                                             <br />
-                                                                            {row.drive_name}
+                                                                            {row.driver_name}
                                                                             <br />
                                                                             {row.driver_contact}
                                                                         </span>
