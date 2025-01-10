@@ -213,14 +213,15 @@ const Header: React.FC = () => {
                 route = '/';
         }
         // Append the dynamic user role to the route
-    if(userRole==='approver1'){
-        const finalRoute = `/Approver_1${route}`;
-        navigate(finalRoute, { state: { bookingId: id } });
-    }
-    else if(userRole=='approver2'){
-        const finalRoute = `/Approver_2${route}`;
-        navigate(finalRoute, { state: { bookingId: id } });
-    }
+        if (userRole === 'approver1') {
+            const finalRoute = `/Approver_1${route}/view/${id}`;
+            navigate(finalRoute, { state: { bookingId: id } });
+            setShowCustomizer(false);
+        } else if (userRole === 'approver2') {
+            const finalRoute = `/Approver_2${route}/view/${id}`;
+            navigate(finalRoute, { state: { bookingId: id } });
+            setShowCustomizer(false);
+        }
        
        
     }
