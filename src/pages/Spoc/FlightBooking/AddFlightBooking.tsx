@@ -1570,6 +1570,12 @@ const AddTaxiBookings: React.FC = () => {
                                                     </option>
                                                 ))}
                                             </select>
+                                            {/* <input type="number" placeholder="1" step="1" min="1"  className="form-input" max={Math.min(employee.length, 9)}   
+                                            value={numberOfEmployees}
+                                            onChange={(e) => {
+                                              const value = Math.max(1, Math.min(Math.min(employee.length, 9), Number(e.target.value)));
+                                              handleNumberOfEmployeesChange(value);
+                                            }}/> */}
 
                                             {/* <div className="flex">
                                                 <button

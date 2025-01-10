@@ -1044,7 +1044,7 @@ const ActiveUnassignedTaxiDetail: React.FC = () => {
 
                                                                                 <tr>
                                                                                     <td className="mb-5 mr-5 table-cell title">Approval Date | Time</td>
-                                                                                    <td className="mb-5 mr-5 table-cell">{Data.approved_date ? formatDate(Data.approved_date) : 'NA'}</td>
+                                                                                    <td className="mb-5 mr-5 table-cell">{Data.approved_date === '0000-00-00 00:00:00' ? 'NA' : formatDate(Data.approved_date)}</td>
                                                                                 </tr>
                                                                                 <tr>
                                                                                     <td className="mb-5 mr-5 table-cell title">Booking Status</td>

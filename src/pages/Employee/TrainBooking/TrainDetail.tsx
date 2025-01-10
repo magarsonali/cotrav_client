@@ -811,7 +811,7 @@ useEffect(() => {
                                                                 <tr>
                                                                     <td className="mb-5 mr-5 table-cell title">Approval Date | Time</td>
                                                                     <td className="mb-5 mr-5 table-cell">
-                                                                        {rowData.approved_date === '0000-00-00 00:00:00' || 'null'? 'NA' : formatDate(rowData.approved_date)}
+                                                                        {Data.auth_accept_time === '0000-00-00 00:00:00' || 'null'? 'NA' : formatDate(Data.auth_accept_time)}
                                                                     </td>
                                                                 </tr>
                                                                 <tr>
@@ -986,7 +986,7 @@ useEffect(() => {
                                                                 <tr> 
                                                                     <td className="mb-5 mr-5 table-cell title">Approval Date | Time</td>
                                                                     <td className="mb-5 mr-5 table-cell">
-                                                                        {rowData.approved_date === '0000-00-00 00:00:00' || 'null'? 'NA' : formatDate(rowData.approved_date)}
+                                                                        {Data.auth_accept_time === '0000-00-00 00:00:00' || 'null'? 'NA' : formatDate(Data.auth_accept_time)}
                                                                     </td>
                                                                 </tr>
                                                                 <tr>
@@ -1162,7 +1162,7 @@ useEffect(() => {
                                                                 <tr>
                                                                     <td className="mb-5 mr-5 table-cell title ">Approval Date | Time</td>
                                                                     <td className="mb-5 mr-5 table-cell">
-                                                                        {rowData.approved_date === '0000-00-00 00:00:00' || 'null'? 'NA' : formatDate(rowData.approved_date)}
+                                                                        {Data.auth_accept_time === '0000-00-00 00:00:00' || 'null'? 'NA' : formatDate(Data.auth_accept_time)}
                                                                     </td>
                                                                 </tr>
                                                                 <tr>
@@ -1524,7 +1524,7 @@ useEffect(() => {
                                                                 <tr>
                                                                     <td className="mb-5 mr-5 table-cell title">Approval Date | Time</td>
                                                                     <td className="mb-5 mr-5 table-cell">
-                                                                        {rowData.approved_date === '0000-00-00 00:00:00' || 'null'? 'NA' : formatDate(rowData.approved_date)}
+                                                                        {Data.auth_accept_time === '0000-00-00 00:00:00' || 'null'? 'NA' : formatDate(Data.auth_accept_time)}
                                                                     </td>
                                                                 </tr>
                                                                 <tr>
@@ -2011,7 +2011,7 @@ useEffect(() => {
                                                                 <tr>
                                                                     <td className="mb-5 mr-5 table-cell title">Approval Date | Time</td>
                                                                     <td className="mb-5 mr-5 table-cell">
-                                                                        {rowData.approved_date === '0000-00-00 00:00:00' || 'null'? 'NA' : formatDate(rowData.approved_date)}
+                                                                        {rowData.auth_accept_time === '0000-00-00 00:00:00' || 'null'? 'NA' : formatDate(rowData.auth_accept_time)}
                                                                     </td>
                                                                 </tr>
                                                                 <tr>

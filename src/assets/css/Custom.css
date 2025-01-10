@@ -900,3 +900,9 @@ margin-left: auto;
     
     
 }
+.preview {
+    word-wrap: break-word;
+    white-space: normal;
+    border: 1px solid black;
+    padding: 7px;
+}

@@ -1400,7 +1400,7 @@ const ActiveUnassignedBusDetails: React.FC = () => {
                                                             <tr>
                                                                 <td className="mb-5 mr-5 table-cell title">Approval Date | Time </td>
                                                                 <td className="mb-5 mr-5 table-cell">
-                                                                    {rowData.auth_accept_time === '0000-00-00 00:00:00' || 'null' ? 'NA' : formatDate(rowData.auth_accept_time)}
+                                                                    {Data.auth_accept_time === '0000-00-00 00:00:00' || 'null' ? 'NA' : formatDate(Data.auth_accept_time)}
                                                                 </td>
                                                             </tr>
                                                             <tr>
@@ -1629,7 +1629,7 @@ const ActiveUnassignedBusDetails: React.FC = () => {
                                                             <tr>
                                                                 <td className="mb-5 mr-5 table-cell title">Approval Date | Time </td>
                                                                 <td className="mb-5 mr-5 table-cell">
-                                                                    {rowData.auth_accept_time === '0000-00-00 00:00:00' || 'null' ? 'NA' : formatDate(rowData.auth_accept_time)}
+                                                                    {Data.auth_accept_time === '0000-00-00 00:00:00' || 'null' ? 'NA' : formatDate(Data.auth_accept_time)}
                                                                 </td>
                                                             </tr>
                                                             <tr>
@@ -1819,7 +1819,7 @@ const ActiveUnassignedBusDetails: React.FC = () => {
                                                             <tr>
                                                                 <td className="mb-5 mr-5 table-cell title">Approval Date | Time </td>
                                                                 <td className="mb-5 mr-5 table-cell">
-                                                                    {rowData.auth_accept_time === '0000-00-00 00:00:00' || 'null' ? 'NA' : formatDate(rowData.auth_accept_time)}
+                                                                    {Data.auth_accept_time === '0000-00-00 00:00:00' || 'null' ? 'NA' : formatDate(Data.auth_accept_time)}
                                                                 </td>
                                                             </tr>
                                                             <tr>
@@ -2007,7 +2007,7 @@ const ActiveUnassignedBusDetails: React.FC = () => {
                                                             <tr>
                                                                 <td className="mb-5 mr-5 table-cell title">Approval Date | Time </td>
                                                                 <td className="mb-5 mr-5 table-cell">
-                                                                    {rowData.auth_accept_time === '0000-00-00 00:00:00' || 'null' ? 'NA' : formatDate(rowData.auth_accept_time)}
+                                                                    {Data.auth_accept_time === '0000-00-00 00:00:00' || 'null' ? 'NA' : formatDate(Data.auth_accept_time)}
                                                                 </td>
                                                             </tr>
                                                             <tr>
@@ -2446,7 +2446,7 @@ const ActiveUnassignedBusDetails: React.FC = () => {
                                                             <tr>
                                                                 <td className="mb-5 mr-5 table-cell title">Approval Date | Time </td>
                                                                 <td className="mb-5 mr-5 table-cell">
-                                                                    {rowData.auth_accept_time === '0000-00-00 00:00:00' || 'null' ? 'NA' : formatDate(rowData.auth_accept_time)}
+                                                                    {Data.auth_accept_time === '0000-00-00 00:00:00' || 'null' ? 'NA' : formatDate(Data.auth_accept_time)}
                                                                 </td>
                                                             </tr>
                                                             <tr>
