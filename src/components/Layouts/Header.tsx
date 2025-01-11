@@ -243,7 +243,7 @@ const Header: React.FC = () => {
     const fetchNotifications = async () => {
         try {
             if (access_token && userRole) {
-              const  userRole='Approver 1';
+            //   const  userRole='Approver 1';
 
                 const formData = new URLSearchParams();
                 formData.append('access_token', access_token);

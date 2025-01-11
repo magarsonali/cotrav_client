@@ -1,5 +1,5 @@
 import React, { Fragment } from 'react';
-import { useLocation, useNavigate } from 'react-router-dom';
+import { useLocation, useNavigate, useParams } from 'react-router-dom';
 import { DataTable, DataTableSortStatus } from 'mantine-datatable';
 import { useDispatch, useSelector } from 'react-redux';
 import { IRootState } from '../../../store';
@@ -37,6 +37,11 @@ interface Company {
     status: string;
 }
 interface PackageData {
+    user_contact: string;
+    user_name:string;
+    date_of_journey: string;
+    time_range: string;
+    boarding_point: string;
     taxivaxi_reject_time: string;
     last_reject_date: string;
     auth_reject_time: string;
@@ -101,20 +106,22 @@ const ActiveUnassignedBusDetails: React.FC = () => {
     const [bookingIds, setBookingIds] = useState<number[]>([]);
     const [currentBookingIndex, setCurrentBookingIndex] = useState(index);
     const [fetchBookingId, setFetchBookingId] = useState<number | null>(null);
+    const { bookingId } = location.state || {};
+    // console.log(bookingId);
     useEffect(() => {
         const fetchData = async () => {
             try {
                 setLoading(true); // Set loading state to true while fetching data
-                // console.log(access_token);
-                if (access_token) {
-                    // console.log('keo');
-                    // const access_token = '9183df851e2d7d5ee6fe409d287d70d8';
-                    const booking_id = rowData.id;
-                    //console.log(booking_id);
+    
+                // Determine the booking_id to use: prefer bookingId, else fall back to rowData.id
+                const booking_id = bookingId || rowData?.id;
+    
+                // Proceed with API call only if access_token and booking_id are available
+                if (access_token && booking_id) {
                     const formData = new URLSearchParams();
                     formData.append('access_token', access_token);
                     formData.append('booking_id', booking_id);
-
+    
                     const response = await fetch(`${API_BASE_URL}/bus/viewBusBookingTaxivaxi`, {
                         method: 'POST',
                         headers: {
@@ -122,49 +129,49 @@ const ActiveUnassignedBusDetails: React.FC = () => {
                         },
                         body: formData.toString(),
                     });
-
+    
                     if (!response.ok) {
                         throw new Error('Network response was not ok');
                     }
-
+    
                     const responseData = await response.json();
                     const data = responseData.response.BookingDetail;
-                    // console.log(data);
+                    console.log(data);
+    
                     const bookings = responseData.response.BookingDetail.People;
                     const Invoice = responseData.response.BookingDetail.InvoiceDetail;
-                    // console.log(Invoice);
-                    // const Billslip=data.ticket;
-
+    
+                    // Update states with response data
                     setData(data);
-
                     setPassengerData(bookings);
                     setInvoiceData(Invoice);
+    
                     const Company = data.InvoiceDetail || [];
-                    // const invoice_id = Company[0].id;
                     const Billslip = Company.ticket;
-                    setTicket(Billslip);
-                    const status = data.invoice_status;
-                    // if (Company.length > 0 && Company[0].id) {
-                    //     const invoice_id = data.invoice_id;
-                    //     const status = data.invoice_status;
-                    //     // console.log(invoice_id);
-                    //     setInvoice(invoice_id);
-                    //     setStatus(status);
-                    // }
+    
                     setCompany(Company);
                     setTicket(Billslip);
-                    setLoading(false); // Set loading state to true while fetching data
+    
+                    // Optionally set other details like status if needed
+                    const status = data.invoice_status;
+    
+                    setLoading(false); // Set loading state to false after fetching data
+                } else {
+                    // Set loading to false if access_token or booking_id is not available
+                    setLoading(false);
                 }
             } catch (error) {
-                // console.error('Error fetching data:', error);
-                setLoading(false); // Set loading state to true while fetching data
+                console.error('Error fetching data:', error);
+                setLoading(false); // Set loading state to false if there's an error
             }
         };
-
-        if (rowData) {
+    
+        // Trigger fetchData when rowData changes, ensuring it's not undefined
+        if (rowData || bookingId) {
             fetchData();
         }
-    }, [rowData]);
+    }, [rowData, bookingId, access_token]); // Dependency array ensures useEffect runs when any of these values change
+    
     const formatDate = (dateString: string) => {
         const date = new Date(dateString);
 
@@ -422,7 +429,7 @@ const ActiveUnassignedBusDetails: React.FC = () => {
     const renderNavigationButtons = () => {
         const data = bookingIds.length - 1;
 
-        const journeyDate = new Date(rowData.date_of_journey);
+        const journeyDate = Data?.date_of_journey ? new Date(Data.date_of_journey) : new Date(); // Fallback to current date if undefined
         const currentDate = new Date();
 
         // console.log(rowData.date_of_journey);
@@ -1899,16 +1906,16 @@ const ActiveUnassignedBusDetails: React.FC = () => {
                                                             <tbody>
                                                                 <tr>
                                                                     <td className="mb-5 mr-5 table-cell title">Booking ID</td>
-                                                                    <td className="mb-5 mr-5 table-cell">{rowData.reference_no}</td>
+                                                                    <td className="mb-5 mr-5 table-cell">{Data.reference_no}</td>
                                                                 </tr>
                                                                 <tr>
                                                                     <td className="mb-5 mr-5 table-cell title">Booking Date | Time</td>
-                                                                    <td className="mb-5 mr-5 table-cell">{formatDate(rowData.booking_datetime)}</td>
+                                                                    <td className="mb-5 mr-5 table-cell">{formatDate(Data.booking_datetime)}</td>
                                                                 </tr>
                                                                 <tr>
                                                                     <td className="mb-5 mr-5 table-cell title">Approval Date | Time </td>
                                                                     <td className="mb-5 mr-5 table-cell">
-                                                                        {rowData.auth_accept_time === '0000-00-00 00:00:00' ? 'NA' : formatDate(rowData.auth_accept_time)}
+                                                                        {Data.auth_accept_time === '0000-00-00 00:00:00' ? 'NA' : formatDate(Data.auth_accept_time)}
                                                                     </td>
                                                                 </tr>
                                                                 <tr>
@@ -1918,43 +1925,43 @@ const ActiveUnassignedBusDetails: React.FC = () => {
                                                                 <tr>
                                                                     <td className="mb-5 mr-5 table-cell title">Bus Priority Requested</td>
                                                                     <td className="mb-5 mr-5 table-cell">
-                                                                        {rowData.bus_type_priority_1}
+                                                                        {Data.bus_type_priority_1}
                                                                         <br />
-                                                                        {rowData.bus_type_priority_2}
+                                                                        {Data.bus_type_priority_2}
                                                                         <br />
-                                                                        {rowData.bus_type_priority_3}
+                                                                        {Data.bus_type_priority_3}
                                                                     </td>
                                                                 </tr>
                                                                 <tr>
                                                                     <td className="mb-5 mr-5 table-cell title">Pickup City</td>
-                                                                    <td className="mb-5 mr-5 table-cell">{rowData.pickup_city}</td>
+                                                                    <td className="mb-5 mr-5 table-cell">{Data.pickup_city}</td>
                                                                 </tr>
                                                                 <tr>
                                                                     <td className="mb-5 mr-5 table-cell title">Drop City</td>
-                                                                    <td className="mb-5 mr-5 table-cell">{rowData.drop_city}</td>
+                                                                    <td className="mb-5 mr-5 table-cell">{Data.drop_city}</td>
                                                                 </tr>
                                                                 <tr>
                                                                     <td className="mb-5 mr-5 table-cell title">Preferred Boarding Point</td>
-                                                                    <td className="mb-5 mr-5 table-cell">{rowData.boarding_point}</td>
+                                                                    <td className="mb-5 mr-5 table-cell">{Data.boarding_point}</td>
                                                                 </tr>
                                                                 <tr>
                                                                     <td className="mb-5 mr-5 table-cell title">Pickup Time Range</td>
-                                                                    <td className="mb-5 mr-5 table-cell">{formatDateTime(rowData.time_range)}</td>
+                                                                    <td className="mb-5 mr-5 table-cell">{formatDateTime(Data.time_range)}</td>
                                                                 </tr>
                                                                 <tr>
                                                                     <td className="mb-5 mr-5 table-cell title">Pickup Date | Time</td>
-                                                                    <td className="mb-5 mr-5 table-cell">{formatDate(rowData.date_of_journey)}</td>
+                                                                    <td className="mb-5 mr-5 table-cell">{formatDate(Data.date_of_journey)}</td>
                                                                 </tr>
                                                               
                                                                 {has_assessment_codes && (
                                                                     <tr>
                                                                         <td className="mb-5 mr-5 table-cell title">Assessment Code</td>
-                                                                        <td className="mb-5 mr-5 table-cell">{rowData.assessment_code}</td>
+                                                                        <td className="mb-5 mr-5 table-cell">{Data.assessment_code}</td>
                                                                     </tr>
                                                                 )}
                                                                 <tr>
                                                                     <td className="mb-5 mr-5 table-cell title">Booking Reason</td>
-                                                                    <td className="mb-5 mr-5 table-cell">{rowData.reason_of_booking}</td>
+                                                                    <td className="mb-5 mr-5 table-cell">{Data.reason_of_booking}</td>
                                                                 </tr>
                                                             </tbody>
                                                         </table>
@@ -2020,11 +2027,11 @@ const ActiveUnassignedBusDetails: React.FC = () => {
                                                                     <tbody>
                                                                         <tr>
                                                                             <td className="mb-5 mr-5 table-cell title">Name</td>
-                                                                            <td className="mb-5 mr-5 table-cell">{rowData.user_name}</td>
+                                                                            <td className="mb-5 mr-5 table-cell">{Data.user_name}</td>
                                                                         </tr>
                                                                         <tr>
                                                                             <td className="mb-5 mr-5 table-cell title">Contact</td>
-                                                                            <td className="mb-5 mr-5 table-cell">{rowData.user_contact}</td>
+                                                                            <td className="mb-5 mr-5 table-cell">{Data.user_contact}</td>
                                                                         </tr>
                                                                         <tr>
                                                                             <td className="mb-5 mr-5 table-cell title">Email</td>
