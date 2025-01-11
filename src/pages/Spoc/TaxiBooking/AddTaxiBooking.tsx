@@ -1958,6 +1958,22 @@ const AddTaxiBookings: React.FC = () => {
             field.onChange(formattedDate); // Call field.onChange with the formatted date
         }
     };
+    const setupDatePicker = (instance: any) => {
+        const now = new Date();
+        const currentHour = now.getHours();
+
+        // Function to disable today's date after 6 PM
+        const disableTodayAfterSix = (date: Date) => {
+            const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+            if (currentHour >= 18) {
+                return date.getTime() === today.getTime();
+            }
+            return false;
+        };
+
+        // Apply the disable function
+        instance.set('disable', [disableTodayAfterSix]);
+    };
     const onDateChange2 = (dates: any, dateStr: any, instance: any, field: any) => {
         if (dates.length) {
             const date = dates[0];
@@ -2447,6 +2463,7 @@ const AddTaxiBookings: React.FC = () => {
                                                                     dateFormat: 'd-m-Y h:i K', // Update to 12-hour AM/PM format
                                                                     time_24hr: false, // Use 12-hour format with AM/PM
                                                                     minDate: getCurrentDateTime(),
+                                                                    onReady: (selectedDates, dateStr, instance) => setupDatePicker(instance),
                                                                     onChange: (dates, dateStr, instance) => onDateChange(dates, dateStr, instance, field),
                                                                 }}
                                                                 value={value || inputValues.pickupDateTime} // Set value once
@@ -3008,6 +3025,7 @@ const AddTaxiBookings: React.FC = () => {
                                                                     time_24hr: false, // Use 12-hour format with AM/PM
                                                                     position: isRtl ? 'auto right' : 'auto left',
                                                                     minDate: getCurrentDateTime(),
+                                                                    onReady: (selectedDates, dateStr, instance) => setupDatePicker(instance),
                                                                     onChange: (dates, dateStr, instance) => onDateChange2(dates, dateStr, instance, field),
                                                                 }}
                                                                 value={value || inputValues.pickupDateTime2} // Set value once
@@ -3410,6 +3428,7 @@ const AddTaxiBookings: React.FC = () => {
                                                                     time_24hr: false, // Use 12-hour format with AM/PM
                                                                     position: isRtl ? 'auto right' : 'auto left',
                                                                     minDate: getCurrentDateTime(),
+                                                                    onReady: (selectedDates, dateStr, instance) => setupDatePicker(instance),
                                                                     onChange: (dates, dateStr, instance) => onDateChange3(dates, dateStr, instance, field),
                                                                 }}
                                                                 value={value || inputValues.pickupDateTime3} // Set value once

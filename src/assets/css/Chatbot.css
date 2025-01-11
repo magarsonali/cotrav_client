@@ -184,12 +184,9 @@
     left: -5rem !important;
 }
 .notifications{
-   
     border-radius: 12px;
     height: 78%;
     margin-block: auto;
-
-
 }
 .notification_card{
     overflow-y: auto;
@@ -200,4 +197,14 @@
 }
 .id-font{
     font-weight: 700;
+}
+.notify{
+    align-items: start;
+    cursor: pointer;
+}
+.notify:hover{
+    font-weight: 900;
+    transform: scale(1.05);
+    box-shadow: 0 4px 6px rgba(43, 43, 43, 0.1);
+    
 }
