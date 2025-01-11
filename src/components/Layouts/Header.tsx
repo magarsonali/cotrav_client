@@ -499,7 +499,7 @@ const Header: React.FC = () => {
 :''}
                                                 </li>
                                                 {notifications.slice(0, showAll ? notifications.length : 3).map((notification: CustomNotification) => (
-                                                    <li key={notification.id} className="group flex items-center px-4 py-2" onClick={() => handleNotificationClick(notification.type, notification.id)}>
+                                                    <li key={notification.id} className="group flex items-center px-4 py-2 notify" onClick={() => handleNotificationClick(notification.type, notification.id)}>
                                                         <div className="w-5 h-5 flex justify-center items-center bg-gray-100 rounded-full">
                                                             {notification.type === 'Taxi' && <FontAwesomeIcon icon={faCab} className="w-4 h-4 text-primary" />}
                                                             {notification.type === 'Flight' && <FontAwesomeIcon icon={faPlaneDeparture} className="w-4 h-4 text-blue-500" />}
@@ -507,7 +507,7 @@ const Header: React.FC = () => {
                                                             {notification.type === 'Bus' && <FontAwesomeIcon icon={faBusSimple} className="w-4 h-4 text-yellow-500" />}
                                                             {notification.type === 'Hotel' && <FontAwesomeIcon icon={faHotel} className="w-4 h-4 text-red-500" />}
                                                         </div>
-                                                        <div className="ml-3 flex-1">
+                                                        <div className="ml-3 flex-1 ">
                                                             <h6 className="text-xs font-medium">
                                                                 Booking ID: <span className="id-font">{notification.id} </span> <p >Pending For Approval</p>
                                                             </h6>
@@ -1190,7 +1190,7 @@ const Header: React.FC = () => {
             {notifications.map((notification: CustomNotification) => (
                 <li
                     key={notification.id}
-                    className="py-3 flex items-start cursor-pointer"
+                    className="py-3 ml-3 flex items-start cursor-pointer notify"
                     onClick={() => handleNotificationClick(notification.type, notification.id)}
                 >
                     <div className="w-5 h-5 flex justify-center items-center bg-gray-100 rounded-full">

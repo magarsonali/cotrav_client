@@ -761,6 +761,8 @@ const AddBusBookings: React.FC = () => {
     //     ]);
     // };
 
+    
+
     const onDateChange = (dates: any, dateStr: any, instance: any, field: any) => {
         if (dates.length) {
             const date = dates[0];
@@ -772,27 +774,18 @@ const AddBusBookings: React.FC = () => {
             // Check if 6 hours from now crosses midnight
             const crossesMidnight = sixHoursLater.getDate() !== now.getDate();
 
-            // If it crosses midnight, disable the current date
-            // if (crossesMidnight) {
+          
+            // const disableTodayAfterSix = (date: Date) => {
             //     const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-            //     if (date.getTime() === today.getTime()) {
-            //         // If the selected date is today, prevent it
-            //         instance.set(); // Clear the date selection
-            //         alert("You cannot select today's date as the time exceeds midnight.");
-            //         return;
+            //     if (currentHour >= 18) {
+            //         return date.getTime() === today.getTime();
             //     }
-            // }
-            const disableTodayAfterSix = (date: Date) => {
-                const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-                if (currentHour >= 18) {
-                    return date.getTime() === today.getTime();
-                }
-                return false;
-            };
+            //     return false;
+            // };
         
-            instance.set('disable', [
-                disableTodayAfterSix, // Disable today's date after 6 PM
-            ]);
+            // instance.set('disable', [
+            //     disableTodayAfterSix, // Disable today's date after 6 PM
+            // ]);
 
             const isToday = date.getDate() === now.getDate() && date.getMonth() === now.getMonth() && date.getFullYear() === now.getFullYear();
 
@@ -839,6 +832,22 @@ const AddBusBookings: React.FC = () => {
             handleInputChange('pickup_time_from', formattedDate);
             field.onChange(formattedDate); // Call field.onChange with the formatted date
         }
+    };
+    const setupDatePicker = (instance: any) => {
+        const now = new Date();
+        const currentHour = now.getHours();
+
+        // Function to disable today's date after 6 PM
+        const disableTodayAfterSix = (date: Date) => {
+            const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+            if (currentHour >= 18) {
+                return date.getTime() === today.getTime();
+            }
+            return false;
+        };
+
+        // Apply the disable function
+        instance.set('disable', [disableTodayAfterSix]);
     };
 
     const [minDateTo, setMinDateTo] = useState<any | null>(null);
@@ -997,6 +1006,7 @@ const AddBusBookings: React.FC = () => {
                                                     time_24hr: false, // Use 12-hour format with AM/PM
                                                     position: isRtl ? 'auto right' : 'auto left',
                                                     minDate: getCurrentDateTime(),
+                                                    onReady: (selectedDates, dateStr, instance) => setupDatePicker(instance),
                                                     onChange: (dates, dateStr, instance) =>{onDateChange(dates, dateStr, instance, field) },
                                                 }}
                                                 value={value || inputValues.pickup_time_from} // Set value once

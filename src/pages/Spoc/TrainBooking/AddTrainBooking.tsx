@@ -282,6 +282,22 @@ const AddTrainBookings: React.FC = () => {
         }
     };
 
+    const setupDatePicker = (instance: any) => {
+        const now = new Date();
+        const currentHour = now.getHours();
+
+        // Function to disable today's date after 6 PM
+        const disableTodayAfterSix = (date: Date) => {
+            const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+            if (currentHour >= 18) {
+                return date.getTime() === today.getTime();
+            }
+            return false;
+        };
+
+        // Apply the disable function
+        instance.set('disable', [disableTodayAfterSix]);
+    };
     const [minDateTo, setMinDateTo] = useState<any | null>(null);
 
     useEffect(() => {
@@ -1135,6 +1151,7 @@ const AddTrainBookings: React.FC = () => {
                                                     time_24hr: false, // Use 12-hour format with AM/PM
                                                     position: isRtl ? 'auto right' : 'auto left',
                                                     minDate: getCurrentDateTime(),
+                                                    onReady: (selectedDates, dateStr, instance) => setupDatePicker(instance),
                                                     onChange: (dates, dateStr, instance) => onDateChange(dates, dateStr, instance, field),
                                                 }}
                                                 value={value || inputValues.pickup_time_from} // Set value once
