@@ -76,7 +76,7 @@ const location = useLocation();
                         </button>
                     )}
                 </div>
-                {(
+                {/* {(
   location.pathname === '/SPOC/Dashboard' || 
   location.pathname === '/Employee/Dashboard' || 
   location.pathname === '/Approver1/Dashboard' || 
@@ -85,7 +85,7 @@ const location = useLocation();
   location.pathname ==='/Spoc/Dashboard'
 ) && UserRole1 && (
   <Setting />
-)}
+)} */}
 
 
                     <div className="main-content flex flex-col ">

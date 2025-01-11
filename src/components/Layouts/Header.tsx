@@ -48,7 +48,7 @@ import { MomentInput } from 'moment';
 import IconPencil from '../Icon/IconPencil';
 
 interface CustomNotification {
-    id: string;
+    reference_no: string;
     booking_datetime: string;
     type: string;
 }
@@ -214,11 +214,11 @@ const Header: React.FC = () => {
         }
         // Append the dynamic user role to the route
         if (userRole === 'approver1') {
-            const finalRoute = `/Approver_1${route}/view/${id}`;
+            const finalRoute = `/Approver_1${route}`;
             navigate(finalRoute, { state: { bookingId: id } });
             setShowCustomizer(false);
         } else if (userRole === 'approver2') {
-            const finalRoute = `/Approver_2${route}/view/${id}`;
+            const finalRoute = `/Approver_2${route}`;
             navigate(finalRoute, { state: { bookingId: id } });
             setShowCustomizer(false);
         }
@@ -279,7 +279,7 @@ const Header: React.FC = () => {
     };
 
     const removeNotification = (value: string) => {
-        setNotifications(notifications.filter((notification) => notification.id !== value));
+        setNotifications(notifications.filter((notification) => notification.reference_no !== value));
     };
 
     const [selectedButton, setSelectedButton] = useState('');
@@ -499,7 +499,7 @@ const Header: React.FC = () => {
 :''}
                                                 </li>
                                                 {notifications.slice(0, showAll ? notifications.length : 3).map((notification: CustomNotification) => (
-                                                    <li key={notification.id} className="group flex items-center px-4 py-2 notify" onClick={() => handleNotificationClick(notification.type, notification.id)}>
+                                                    <li key={notification.reference_no} className="group flex items-center px-4 py-2 notify" onClick={() => handleNotificationClick(notification.type, notification.reference_no)}>
                                                         <div className="w-5 h-5 flex justify-center items-center bg-gray-100 rounded-full">
                                                             {notification.type === 'Taxi' && <FontAwesomeIcon icon={faCab} className="w-4 h-4 text-primary" />}
                                                             {notification.type === 'Flight' && <FontAwesomeIcon icon={faPlaneDeparture} className="w-4 h-4 text-blue-500" />}
@@ -509,7 +509,7 @@ const Header: React.FC = () => {
                                                         </div>
                                                         <div className="ml-3 flex-1 ">
                                                             <h6 className="text-xs font-medium">
-                                                                Booking ID: <span className="id-font">{notification.id} </span> <p >Pending For Approval</p>
+                                                                Booking ID: <span className="id-font">{notification.reference_no} </span> <p >Pending For Approval</p>
                                                             </h6>
                                                             <p className="text-xs text-gray-500">{getTimeDifference(notification.booking_datetime)}</p>
                                                         </div>
@@ -1189,9 +1189,9 @@ const Header: React.FC = () => {
                      <ul className="divide-y dark:divide-white/10 notification_card">
             {notifications.map((notification: CustomNotification) => (
                 <li
-                    key={notification.id}
+                    key={notification.reference_no}
                     className="py-3 ml-3 flex items-start cursor-pointer notify"
-                    onClick={() => handleNotificationClick(notification.type, notification.id)}
+                    onClick={() => handleNotificationClick(notification.type, notification.reference_no)}
                 >
                     <div className="w-5 h-5 flex justify-center items-center bg-gray-100 rounded-full">
                         {notification.type === 'Taxi' && <FontAwesomeIcon icon={faCab} className="w-4 h-4 text-primary" />}
@@ -1202,7 +1202,7 @@ const Header: React.FC = () => {
                     </div>
                     <div className="ml-3 flex-1">
                         <h6 className="text-xs font-medium">
-                            Booking ID: <span className="id-font">{notification.id}</span>
+                            Booking ID: <span className="id-font">{notification.reference_no}</span>
                             <p>Pending For Approval</p>
                         </h6>
                         <p className="text-xs text-gray-500">{getTimeDifference(notification.booking_datetime)}</p>
