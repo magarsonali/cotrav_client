@@ -1057,6 +1057,17 @@ const Employee: React.FC = () => {
                                                       
                                                    
                                                 </div>
+                                                <div className="flex flex-row items-center w-full gap-2 sm:gap-4">
+                                                    <label htmlFor="horizontalvalidtill" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                                        Designation
+                                                    </label>
+                                                    <Select
+                                                        id="horizontaldesihnation"
+                                                        className="Select input"
+                                                        value={inputValues.designation}
+                                                        // onChange={(e) => handleInputChange('designation', e.target.value)}
+                                                    />
+                                                </div>
                                                 {errors.people_email && <div className="error sm:pl-[calc(27%+0.5rem)]   sm:text-sm mt-1">{errors.people_email}</div>}
                                                 <div className="flex flex-row items-center w-full gap-4 ">
                                                     <label htmlFor="horizontalSpocid" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
@@ -1326,11 +1337,11 @@ const Employee: React.FC = () => {
                                             return (
                                                 <div className="table-row">
                                                     <span className="label">Designation </span>
-                                                    <span className="data">{row.designation ? row.designation : 'NA'}</span>
+                                                    <span className="data">{row.designation_name ? row.designation_name : 'NA'}</span>
                                                 </div>
                                             );
                                         } else {
-                                            return row.designation ? row.designation : 'NA'; // or return an empty string, or a different JSX element
+                                            return row.designation_name ? row.designation_name : 'NA'; // or return an empty string, or a different JSX element
                                         }
                                     },
                                 },

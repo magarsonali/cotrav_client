@@ -17,6 +17,7 @@ import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faCancel, faCheckCircle, faExclamationCircle, faHotel, faPlaneDeparture } from '@fortawesome/free-solid-svg-icons';
 interface Passenger {
     people_cid: string;
+    budget: string
     people_name: string;
     people_email: string;
     people_contact: string;
@@ -27,6 +28,9 @@ interface Passenger {
 }
 
 interface PackageData {
+    budget: string;
+    total_budget:string;
+    save_upto: string;
     taxivaxi_reject_time: string;
     auth_reject_time: string;
     spoc_cancel_date: string;
@@ -783,7 +787,7 @@ const ActiveUnassignedHotelDetail: React.FC = () => {
                                                                         </tr>
                                                                         <tr>
                                                                             <td className="mb-5 mr-5 table-cell title">Approval Date | Time</td>
-                                                                            <td className="mb-5 mr-5 table-cell"> {Data.auth_accept_time === '0000-00-00 00:00:00' || 'null' ? 'NA' : formatDate(Data.auth_accept_time)}</td>
+                                                                            <td className="mb-5 mr-5 table-cell"> {Data.auth_accept_time === '0000-00-00 00:00:00'  ? 'NA' : formatDate(Data.auth_accept_time)}</td>
                                                                         </tr>
                                                                         <tr>
                                                                             <td className="mb-5 mr-5 table-cell title">Booking Status</td>
@@ -965,7 +969,7 @@ const ActiveUnassignedHotelDetail: React.FC = () => {
                                                                         <tr>
                                                                             <td className="mb-5 mr-5 table-cell title">Approval Date | Time</td>
                                                                             <td className="mb-5 mr-5 table-cell">
-                                                                                {Data.auth_accept_time === '0000-00-00 00:00:00' || Data.auth_accept_time === null ? 'NA' : formatDate(Data.auth_accept_time)}
+                                                                                {Data.auth_accept_time === '0000-00-00 00:00:00' ? 'NA' : formatDate(Data.auth_accept_time)}
                                                                             </td>
                                                                         </tr>
                                                                         <tr>
@@ -1136,7 +1140,7 @@ const ActiveUnassignedHotelDetail: React.FC = () => {
                                                                         </tr>
                                                                         <tr>
                                                                             <td className="mb-5 mr-5 table-cell title">Approval Date | Time</td>
-                                                                            <td className="mb-5 mr-5 table-cell"> {Data.auth_accept_time === '0000-00-00 00:00:00' || 'null' ? 'NA' : formatDate(Data.auth_accept_time)}</td>
+                                                                            <td className="mb-5 mr-5 table-cell"> {Data.auth_accept_time === '0000-00-00 00:00:00'  ? 'NA' : formatDate(Data.auth_accept_time)}</td>
                                                                         </tr>
                                                                         <tr>
                                                                             <td className="mb-5 mr-5 table-cell title">Booking Status</td>
@@ -1316,7 +1320,7 @@ const ActiveUnassignedHotelDetail: React.FC = () => {
                                                                         </tr>
                                                                         <tr>
                                                                             <td className="mb-5 mr-5 table-cell title">Approval Date | Time</td>
-                                                                            <td className="mb-5 mr-5 table-cell"> {Data.auth_accept_time === '0000-00-00 00:00:00' || 'null' ? 'NA' : formatDate(Data.auth_accept_time)}</td>
+                                                                            <td className="mb-5 mr-5 table-cell"> {Data.auth_accept_time === '0000-00-00 00:00:00'  ? 'NA' : formatDate(Data.auth_accept_time)}</td>
                                                                         </tr>
                                                                         <tr>
                                                                             <td className="mb-5 mr-5 table-cell title">Booking Status</td>
@@ -1496,7 +1500,7 @@ const ActiveUnassignedHotelDetail: React.FC = () => {
                                                                         </tr>
                                                                         <tr>
                                                                             <td className="mb-5 mr-5 table-cell title">Approval Date | Time</td>
-                                                                            <td className="mb-5 mr-5 table-cell"> {Data.auth_accept_time === '0000-00-00 00:00:00' || 'null' ? 'NA' : formatDate(Data.auth_accept_time)}</td>
+                                                                            <td className="mb-5 mr-5 table-cell"> {Data.auth_accept_time === '0000-00-00 00:00:00'  ? 'NA' : formatDate(Data.auth_accept_time)}</td>
                                                                         </tr>
                                                                         <tr>
                                                                             <td className="mb-5 mr-5 table-cell title">Booking Status</td>
@@ -1873,7 +1877,7 @@ const ActiveUnassignedHotelDetail: React.FC = () => {
                                                                             </tr>
                                                                             <tr>
                                                                                 <td className="mb-5 mr-5 table-cell title">Approval Date | Time</td>
-                                                                                <td className="mb-5 mr-5 table-cell"> {Data.auth_accept_time === '0000-00-00 00:00:00' || 'null' ? 'NA' : formatDate(Data.auth_accept_time)}</td>
+                                                                                <td className="mb-5 mr-5 table-cell"> {Data.auth_accept_time === '0000-00-00 00:00:00'  ? 'NA' : formatDate(Data.auth_accept_time)}</td>
                                                                             </tr>
                                                                             <tr>
                                                                                 <td className="mb-5 mr-5 table-cell title">Booking Status</td>
@@ -2093,7 +2097,7 @@ const ActiveUnassignedHotelDetail: React.FC = () => {
                                                                             </tr>
                                                                             <tr>
                                                                                 <td className="mb-5 mr-5 table-cell title">Approval Date | Time</td>
-                                                                                <td className="mb-5 mr-5 table-cell"> {Data.auth_accept_time === '0000-00-00 00:00:00' || 'null' ? 'NA' : formatDate(Data.auth_accept_time)}</td>
+                                                                                <td className="mb-5 mr-5 table-cell"> {Data.auth_accept_time === '0000-00-00 00:00:00'  ? 'NA' : formatDate(Data.auth_accept_time)}</td>
                                                                             </tr>
                                                                             <tr>
                                                                                 <td className="mb-5 mr-5 table-cell title">Booking Status</td>
@@ -2256,8 +2260,8 @@ const ActiveUnassignedHotelDetail: React.FC = () => {
                                                                                 <td className="mb-5 mr-5 table-cell">{formatDate(rowData.created)}</td>
                                                                             </tr>
                                                                             <tr>
-                                                                                <td className="mb-5 mr-5 table-cell title">Ticket Price</td>
-                                                                                <td className="mb-5 mr-5 table-cell">{Data.total}</td>
+                                                                                <td className="mb-5 mr-5 table-cell title">Total Price</td>
+                                                                                <td className="mb-5 mr-5 table-cell">{Data.sub_total}</td>
                                                                             </tr>
 
                                                                             <tr>
@@ -2273,6 +2277,14 @@ const ActiveUnassignedHotelDetail: React.FC = () => {
                                                                                 <td className="mb-5 mr-5 table-cell title">Invoice Status</td>
                                                                                 <td className="mb-5 mr-5 table-cell">{Data.invoice_status_str}</td>
                                                                             </tr>
+                                                                            <tr>
+                                                                                    <td className="mb-5 mr-5 table-cell title">Total Budget</td>
+                                                                                    <td className="mb-5 mr-5 table-cell">{Data.total_budget}</td>
+                                                                                </tr>
+                                                                                <tr>
+                                                                                    <td className="mb-5 mr-5 table-cell title">Saved Amount</td>
+                                                                                    <td className="mb-5 mr-5 table-cell">{Data.save_upto}</td>
+                                                                                </tr>
                                                                         </tbody>
                                                                     )}
                                                                 </table>
@@ -2342,6 +2354,11 @@ const ActiveUnassignedHotelDetail: React.FC = () => {
                                                                                         {passenger.id_proof_type || 'NA'} |{passenger.id_proof_no || 'NA'}
                                                                                     </td>
                                                                                 </tr>
+                                                                                {/* <tr>
+                                                                                    <td className="mb-5 mr-5 table-cell title">Your Budget</td>
+                                                                                    <td className="mb-5 mr-5 table-cell">{passenger.budget}</td>
+                                                                                </tr> */}
+                                                                                
                                                                             </tbody>
                                                                         </React.Fragment>
                                                                     ))}
@@ -2373,7 +2390,7 @@ const ActiveUnassignedHotelDetail: React.FC = () => {
                                                                         </tr>
                                                                         <tr>
                                                                             <td className="mb-5 mr-5 table-cell title">Approval Date | Time</td>
-                                                                            <td className="mb-5 mr-5 table-cell"> {Data.auth_accept_time === '0000-00-00 00:00:00' || 'null' ? 'NA' : formatDate(Data.auth_accept_time)}</td>
+                                                                            <td className="mb-5 mr-5 table-cell"> {Data.auth_accept_time === '0000-00-00 00:00:00' ? 'NA' : formatDate(Data.auth_accept_time)}</td>
                                                                         </tr>
                                                                         <tr>
                                                                             <td className="mb-5 mr-5 table-cell title">Booking Status</td>
@@ -2561,7 +2578,7 @@ const ActiveUnassignedHotelDetail: React.FC = () => {
                                                                         </tr>
                                                                         <tr>
                                                                             <td className="mb-5 mr-5 table-cell title">Approval Date | Time</td>
-                                                                            <td className="mb-5 mr-5 table-cell"> {Data.auth_accept_time === '0000-00-00 00:00:00' || 'null' ? 'NA' : formatDate(Data.auth_accept_time)}</td>
+                                                                            <td className="mb-5 mr-5 table-cell"> {Data.auth_accept_time === '0000-00-00 00:00:00'  ? 'NA' : formatDate(Data.auth_accept_time)}</td>
                                                                         </tr>
                                                                         <tr>
                                                                             <td className="mb-5 mr-5 table-cell title">Booking Status</td>
