@@ -20,6 +20,8 @@ interface Passenger {
     // Add other properties if needed
 }
 type  PackageData = {
+    save_upto:string;
+    total_budget: string;
     map: any;
     feedback_detail: null;
     issue_types: null;
@@ -2313,6 +2315,14 @@ const ActiveUnassignedFlightDetail: React.FC = () => {
                                                             <td className="mb-5 mr-5 table-cell title">Invoice Status</td>
                                                             <td className="mb-5 mr-5 table-cell">{Data.invoice_status_str}</td>
                                                         </tr>
+                                                        <tr>
+                                                                                    <td className="mb-5 mr-5 table-cell title">Total Budget</td>
+                                                                                    <td className="mb-5 mr-5 table-cell">{Data.total_budget}</td>
+                                                                                </tr>
+                                                                                <tr>
+                                                                                    <td className="mb-5 mr-5 table-cell title">Saved Amount</td>
+                                                                                    <td className="mb-5 mr-5 table-cell">{Data.save_upto}</td>
+                                                                                </tr>
                                                     </tbody>
                                                 )}
                                             </table>

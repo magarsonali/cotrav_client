@@ -608,13 +608,8 @@ const AddTaxiBookings: React.FC = () => {
         // Clear previous autocomplete results
         autocompleteList.innerHTML = '';
         const query = String(searchQuery).trim();
-<<<<<<< HEAD
 
         // Return if the search query is empty
-=======
-    
-        // Hide the autocomplete list if the query is empty
->>>>>>> b5dd5da839a0d4e1439b790fe68aa61377c8325e
         if (!query) {
             autocompleteList.style.display = 'none'; // Hide the dropdown
             return;
@@ -641,12 +636,6 @@ const AddTaxiBookings: React.FC = () => {
             autocompleteList.style.display = 'block'; // Show the list for "no results"
             return;
         }
-<<<<<<< HEAD
-
-=======
-    
-        // Populate the dropdown with filtered data
->>>>>>> b5dd5da839a0d4e1439b790fe68aa61377c8325e
         filteredData.forEach((airport: any) => {
             const optionDiv = document.createElement('div');
             optionDiv.textContent = `${airport.airport_municipality} - ${airport.airport_name} (${airport.airport_iata_code})`;
@@ -670,33 +659,21 @@ const AddTaxiBookings: React.FC = () => {
         autocompleteList.style.display = 'block'; // Show the list if there are results
     };
     const SortAirport2 = (searchQuery: string, setToCity: (value: string) => void) => {
-<<<<<<< HEAD
         const autocompleteList2 = document.getElementById('autocomplete-list2');
         const searchInput2 = document.getElementById('searchInput2');
 
         if (!autocompleteList2 || !searchInput2) {
-=======
-        const autocompleteList = document.getElementById('autocomplete-list2');
-        const searchInput = document.getElementById('searchInput2');
-    
-        if (!autocompleteList || !searchInput) {
->>>>>>> b5dd5da839a0d4e1439b790fe68aa61377c8325e
             console.error('Autocomplete list or search input element not found');
             return;
         }
 
         // Clear previous autocomplete results
-        autocompleteList.innerHTML = '';
+        autocompleteList2.innerHTML = '';
         const query = String(searchQuery).trim();
-<<<<<<< HEAD
 
         // Return if the search query is empty
-=======
-    
-        // Hide the autocomplete list if the query is empty
->>>>>>> b5dd5da839a0d4e1439b790fe68aa61377c8325e
         if (!query) {
-            autocompleteList.style.display = 'none'; // Hide the dropdown
+            autocompleteList2.style.display = 'none'; // Hide the dropdown
             return;
         }
 
@@ -717,8 +694,8 @@ const AddTaxiBookings: React.FC = () => {
         if (filteredData.length === 0) {
             const noResultDiv = document.createElement('div');
             noResultDiv.textContent = 'No results found';
-            autocompleteList.appendChild(noResultDiv);
-            autocompleteList.style.display = 'block'; // Show the list for "no results"
+            autocompleteList2.appendChild(noResultDiv);
+            autocompleteList2.style.display = 'block'; // Show the list for "no results"
             return;
         }
 
@@ -732,18 +709,18 @@ const AddTaxiBookings: React.FC = () => {
                 const selectedText = optionDiv.textContent || '';
                 const selectedIsoCountry = airport.airport_iso_country; // Capture the airport_iso_country
     
-                (searchInput as HTMLInputElement).value = selectedText; // Set input value
+                (searchInput2 as HTMLInputElement).value = selectedText; // Set input value
                 setToCity(selectedText); // Update state with the selected airport
                 setToCityIsoCountry(selectedIsoCountry); // Update state with the selected airport's ISO country
     
-                autocompleteList.innerHTML = ''; // Clear the list after selection
-                autocompleteList.style.display = 'none'; // Hide the dropdown
+                autocompleteList2.innerHTML = ''; // Clear the list after selection
+                autocompleteList2.style.display = 'none'; // Hide the dropdown
             });
     
-            autocompleteList.appendChild(optionDiv); // Add the option to the list
+            autocompleteList2.appendChild(optionDiv); // Add the option to the list
         });
     
-        autocompleteList.style.display = 'block'; // Show the list if there are results
+        autocompleteList2.style.display = 'block'; // Show the list if there are results
     };
     // const handleCity = ()=>{
     //     const City = document.getElementById('searchInput')
