@@ -1664,6 +1664,44 @@ const AddTaxiBookings: React.FC = () => {
                                         {errors.departure_date && <p style={{ color: 'red', fontSize: '10px' }}>{String(errors.departure_date.message)}</p>}
                                     </div>
                                 </div>
+                                {Return && (
+                                    <div className="flex flex-row items-center w-full gap-4 mt-5">
+                                        <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                            Return Date<span>*</span>
+                                        </label>
+                                        <div className="sm:flex-row flex-col center w-full">
+                                            <Controller
+                                                name="Return_DateTime"
+                                                control={control}
+                                                defaultValue=""
+                                                rules={{ required: 'Choose the Pickup Date' }}
+                                                render={({ field }) => (
+                                                    <Flatpickr
+                                                        // data-enable-time
+                                                        options={{
+                                                            // enableTime: true,
+                                                            dateFormat: 'd-m-Y', // Update date format to DD-MM-YYYY
+                                                            // time_24hr: true, // Use 24-hour format
+                                                            position: isRtl ? 'auto right' : 'auto left',
+                                                            minDate: minDateTo,
+                                                        }}
+                                                        value={inputValues.Return_DateTime ? new Date(inputValues.Return_DateTime) : undefined}
+                                                        placeholder="DD-MM-YYYY"
+                                                        className="form-input"
+                                                        onChange={(dates2) => {
+                                                            if (dates2.length) {
+                                                                const selectedDate2 = formatDate(dates2[0]);
+                                                                handleInputChange('Return_DateTime', selectedDate2);
+                                                                field.onChange(selectedDate2);
+                                                            }
+                                                        }}
+                                                    />
+                                                )}
+                                            />
+                                            {errors.Return_DateTime && <p style={{ color: 'red', fontSize: '10px' }}>{String(errors.Return_DateTime.message)}</p>}
+                                        </div>
+                                    </div>
+                                )}
                                 <div className="flex flex-row items-center w-full gap-4 mt-5">
                                     <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                         Comment<span>*</span>
@@ -1772,44 +1810,7 @@ const AddTaxiBookings: React.FC = () => {
                                         </div>
                                     </div>
                                 )}
-                                {Return && (
-                                    <div className="flex flex-row items-center w-full gap-4 mt-5">
-                                        <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                            Return Date<span>*</span>
-                                        </label>
-                                        <div className="sm:flex-row flex-col center w-full">
-                                            <Controller
-                                                name="Return_DateTime"
-                                                control={control}
-                                                defaultValue=""
-                                                rules={{ required: 'Choose the Pickup Date' }}
-                                                render={({ field }) => (
-                                                    <Flatpickr
-                                                        // data-enable-time
-                                                        options={{
-                                                            // enableTime: true,
-                                                            dateFormat: 'd-m-Y', // Update date format to DD-MM-YYYY
-                                                            // time_24hr: true, // Use 24-hour format
-                                                            position: isRtl ? 'auto right' : 'auto left',
-                                                            minDate: minDateTo,
-                                                        }}
-                                                        value={inputValues.Return_DateTime ? new Date(inputValues.Return_DateTime) : undefined}
-                                                        placeholder="DD-MM-YYYY"
-                                                        className="form-input"
-                                                        onChange={(dates2) => {
-                                                            if (dates2.length) {
-                                                                const selectedDate2 = formatDate(dates2[0]);
-                                                                handleInputChange('Return_DateTime', selectedDate2);
-                                                                field.onChange(selectedDate2);
-                                                            }
-                                                        }}
-                                                    />
-                                                )}
-                                            />
-                                            {errors.Return_DateTime && <p style={{ color: 'red', fontSize: '10px' }}>{String(errors.Return_DateTime.message)}</p>}
-                                        </div>
-                                    </div>
-                                )}
+                              
                             </div>
                         </div>
 

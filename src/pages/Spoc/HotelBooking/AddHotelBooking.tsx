@@ -1071,7 +1071,7 @@ const AddHotelBookings: React.FC = () => {
                         </div>
                         <div className="flex flex-row items-center w-full gap-4 mt-5">
                             <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                Check-in Datetime<span>*</span>
+                                Check-in Date-Time<span>*</span>
                             </label>
                             <div className="sm:flex-row flex-col center w-full">
                                 <Controller
@@ -1107,7 +1107,7 @@ const AddHotelBookings: React.FC = () => {
                         </div>
                         <div className="flex flex-row items-center w-full gap-4 mt-5">
                             <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                Check-Out DateTime<span>*</span>
+                                Check-Out Date-Time<span>*</span>
                             </label>
                             <div className="sm:flex-row flex-col center w-full">
                                 <Controller
