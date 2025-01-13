@@ -295,6 +295,13 @@ const Group : React.FC = () => {
                 formData.append('auth_password', inputValues.approve_password);
                 formData.append('auth_contact', inputValues.group_auth_contact);
                 formData.append('auth_email', inputValues.group_auth_email);
+                formData.append('is_outstation ', checkboxValues.is_outstation.toString());
+                formData.append('is_bus', checkboxValues.is_bus.toString());
+                formData.append('is_radio', checkboxValues.is_radio.toString());
+                formData.append('is_local', checkboxValues.is_local.toString());
+                formData.append('is_hotel', checkboxValues.is_hotel.toString());
+                formData.append('is_train', checkboxValues.is_train.toString());
+                formData.append('is_flight', checkboxValues.is_flight.toString());
               
 // console.log(formData.toString());
                 const confirmation = await Swal.fire({
@@ -817,14 +824,14 @@ group_name2: '',
 
                                             )}
                                                
-                                                <div className="flex flex-row items-center w-full gap-4">
-                                                    <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2 ">
-                                                        Tour Type<span>*</span>
+                                               <div className="flex flex-row items-center w-full gap-2 sm:gap-4">
+                                                    <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                                    Tour Type<span>*</span>
                                                     </label>
-                                                    <div className="Row">
-                                                      
-                                                            <div className='grid grid-cols-3'>
-                                                            <label className="inline-flex ">
+                                                    <div className="Row ml-4">
+                                                        <div className="grid  grid-cols-4 ">
+                                                            <div>
+                                                            <label className="inline-flex ml-2">
                                                                 <input
                                                                     type="checkbox"
                                                                     className="form-checkbox w-3 h-3"
@@ -833,6 +840,7 @@ group_name2: '',
                                                                 />
                                                                 <span className="test2">Local</span>
                                                             </label>
+
                                                             <label className="inline-flex ml-2 ">
                                                                 <input
                                                                     type="checkbox"
@@ -842,6 +850,8 @@ group_name2: '',
                                                                 />
                                                                 <span className="test2">Outstation</span>
                                                             </label>
+                                                            </div>
+                                                            <div>
                                                             <label className="inline-flex ml-2 ">
                                                                 <input
                                                                     type="checkbox"
@@ -851,8 +861,8 @@ group_name2: '',
                                                                 />
                                                                 <span className="test2">Bus</span>
                                                             </label>
-                                                            
-                                                            <label className="inline-flex">
+                                                            <br/>
+                                                            <label className="inline-flex ml-2 ">
                                                                 <input
                                                                     type="checkbox"
                                                                     className="form-checkbox w-3 h-3"
@@ -861,6 +871,8 @@ group_name2: '',
                                                                 />
                                                                 <span className="test2">Train</span>
                                                             </label>
+                                                            </div>
+                                                            <div>
                                                             <label className="inline-flex ml-2 ">
                                                                 <input
                                                                     type="checkbox"
@@ -870,6 +882,18 @@ group_name2: '',
                                                                 />
                                                                 <span className="test2">Flight</span>
                                                             </label>
+                                                            <br/>
+                                                            <label className="inline-flex ml-2 ">
+                                                                <input
+                                                                    type="checkbox"
+                                                                    className="form-checkbox w-3 h-3"
+                                                                    checked={checkboxValues.is_radio}
+                                                                    onChange={(e) => handleCheckboxChange('is_radio', e.target.checked)}
+                                                                />
+                                                                <span className="test2">Radio</span>
+                                                            </label>
+                                                            </div>
+                                                            <div>
                                                             <label className="inline-flex ml-2 ">
                                                                 <input
                                                                     type="checkbox"
@@ -877,10 +901,20 @@ group_name2: '',
                                                                     checked={checkboxValues.is_hotel}
                                                                     onChange={(e) => handleCheckboxChange('is_hotel', e.target.checked)}
                                                                 />
-                                                                <span className="test2">Radio</span>
+                                                                <span className="test2">Hotel</span>
                                                             </label>
-                                                         </div>
-                                                       
+                                                            <br/>
+                                                            {/* <label className="inline-flex ml-2 ">
+                                                                <input
+                                                                    type="checkbox"
+                                                                    className="form-checkbox w-3 h-3"
+                                                                    checked={checkboxValues.is_hotel}
+                                                                    onChange={(e) => handleCheckboxChange('is_hotel', e.target.checked)}
+                                                                />
+                                                                <span className="test2">Radio</span>
+                                                            </label> */}
+                                                            </div>
+                                                        </div>
                                                     </div>
                                                 </div>
                                             </form>

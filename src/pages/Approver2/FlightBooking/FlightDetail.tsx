@@ -198,7 +198,10 @@ const ActiveUnassignedFlightDetail: React.FC = () => {
         // If neither date nor time are in the correct format, return the fully formatted date and time
         return `${formattedDate} | ${formattedTime}`;
     };
-
+    function formatDate2(date: string | Date): string {
+        const options: Intl.DateTimeFormatOptions = { day: '2-digit', month: 'short', year: 'numeric' };
+        return new Date(date).toLocaleDateString('en-GB', options);
+    }
     const [modal1, setModal1] = useState(false);
     const [bookingIds, setBookingIds] = useState<number[]>([]);
     const Approve = async () => {
@@ -557,9 +560,9 @@ const ActiveUnassignedFlightDetail: React.FC = () => {
                                                          <td className="mb-5 mr-5 table-cell title">Preferred Flight </td>
                                                         <td className="mb-5 mr-5 table-cell">{rowData.preferred_flight}</td>
                                                     </tr>
-                                                    <tr>
+                                                     <tr>
                                                          <td className="mb-5 mr-5 table-cell title">Departure Date </td>
-                                                        <td className="mb-5 mr-5 table-cell">{formatDate(rowData.departure_date)}</td>
+                                                        <td className="mb-5 mr-5 table-cell">{formatDate2(rowData.departure_date)}</td>
                                                     </tr>
                                                    
                                                     {/* <tr>
@@ -892,9 +895,9 @@ const ActiveUnassignedFlightDetail: React.FC = () => {
                                                          <td className="mb-5 mr-5 table-cell title">Preferred Flight </td>
                                                         <td className="mb-5 mr-5 table-cell">{rowData.preferred_flight}</td>
                                                     </tr>
-                                                    <tr>
+                                                     <tr>
                                                          <td className="mb-5 mr-5 table-cell title">Departure Date </td>
-                                                        <td className="mb-5 mr-5 table-cell">{formatDate(rowData.departure_date)}</td>
+                                                        <td className="mb-5 mr-5 table-cell">{formatDate2(rowData.departure_date)}</td>
                                                     </tr>
                                                   
                                                     {has_assessment_codes && (
@@ -1046,9 +1049,9 @@ const ActiveUnassignedFlightDetail: React.FC = () => {
                                                          <td className="mb-5 mr-5 table-cell title">Preferred Flight </td>
                                                         <td className="mb-5 mr-5 table-cell">{rowData.preferred_flight}</td>
                                                     </tr>
-                                                    <tr>
+                                                     <tr>
                                                          <td className="mb-5 mr-5 table-cell title">Departure Date </td>
-                                                        <td className="mb-5 mr-5 table-cell">{formatDate(rowData.departure_date)}</td>
+                                                        <td className="mb-5 mr-5 table-cell">{formatDate2(rowData.departure_date)}</td>
                                                     </tr>
                                                    
                                                     {has_assessment_codes && (
@@ -1399,9 +1402,9 @@ const ActiveUnassignedFlightDetail: React.FC = () => {
                                                          <td className="mb-5 mr-5 table-cell title">Preferred Flight </td>
                                                         <td className="mb-5 mr-5 table-cell">{rowData.preferred_flight}</td>
                                                     </tr>
-                                                    <tr>
+                                                     <tr>
                                                          <td className="mb-5 mr-5 table-cell title">Departure Date </td>
-                                                        <td className="mb-5 mr-5 table-cell">{formatDate(rowData.departure_date)}</td>
+                                                        <td className="mb-5 mr-5 table-cell">{formatDate2(rowData.departure_date)}</td>
                                                     </tr>
                                                  
                                                     {has_assessment_codes && (
@@ -1708,9 +1711,9 @@ const ActiveUnassignedFlightDetail: React.FC = () => {
                                                          <td className="mb-5 mr-5 table-cell title">Preferred Flight </td>
                                                         <td className="mb-5 mr-5 table-cell">{rowData.preferred_flight}</td>
                                                     </tr>
-                                                    <tr>
+                                                     <tr>
                                                          <td className="mb-5 mr-5 table-cell title">Departure Date </td>
-                                                        <td className="mb-5 mr-5 table-cell">{formatDate(rowData.departure_date)}</td>
+                                                        <td className="mb-5 mr-5 table-cell">{formatDate2(rowData.departure_date)}</td>
                                                     </tr>
                                                   
                                                     {has_assessment_codes && (
@@ -1860,9 +1863,9 @@ const ActiveUnassignedFlightDetail: React.FC = () => {
                                                          <td className="mb-5 mr-5 table-cell title">Preferred Flight </td>
                                                         <td className="mb-5 mr-5 table-cell">{rowData.preferred_flight}</td>
                                                     </tr>
-                                                    <tr>
+                                                     <tr>
                                                          <td className="mb-5 mr-5 table-cell title">Departure Date </td>
-                                                        <td className="mb-5 mr-5 table-cell">{formatDate(rowData.departure_date)}</td>
+                                                        <td className="mb-5 mr-5 table-cell">{formatDate2(rowData.departure_date)}</td>
                                                     </tr>
                                                     
                                                     {has_assessment_codes && (
@@ -2012,9 +2015,9 @@ const ActiveUnassignedFlightDetail: React.FC = () => {
                                                          <td className="mb-5 mr-5 table-cell title">Preferred Flight </td>
                                                         <td className="mb-5 mr-5 table-cell">{rowData.preferred_flight}</td>
                                                     </tr>
-                                                    <tr>
+                                                     <tr>
                                                          <td className="mb-5 mr-5 table-cell title">Departure Date </td>
-                                                        <td className="mb-5 mr-5 table-cell">{formatDate(rowData.departure_date)}</td>
+                                                        <td className="mb-5 mr-5 table-cell">{formatDate2(rowData.departure_date)}</td>
                                                     </tr>
                                                     
                                                     {has_assessment_codes && (

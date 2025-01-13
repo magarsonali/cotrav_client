@@ -1321,7 +1321,7 @@ const Taxi: React.FC = () => {
                                                         required
                                                     />
                                                 </div>
-                                                <div className="flex flex-row items-center w-full gap-6 sm:gap-4">
+                                                <div className="flex flex-row items-center w-full gap-6 sm:gap-4 employees">
                                                     <label htmlFor="horizontalAssessmentCode" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                                         Select Employee
                                                     </label>

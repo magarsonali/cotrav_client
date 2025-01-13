@@ -67,7 +67,7 @@ const dashborad: React.FC = () => {
     const [loading, setLoading] = useState(true); // State to track loading\
     
     const access_token = localStorage.getItem('admin_access_token');
-
+    const Admin_id = localStorage.getItem('admin_admin_id') == '1';
     const isDark = useSelector((state: IRootState) => state.themeConfig.theme === 'dark' || state.themeConfig.isDarkMode);
     const isRtl = useSelector((state: IRootState) => state.themeConfig.rtlClass) === 'rtl' ? true : false;
 
@@ -1124,6 +1124,7 @@ const dashborad: React.FC = () => {
                                     // onBlur={() => handleInputBlur('year')}
                                     required
                                 >
+                                    <option value="2025">2025</option>
                                     <option value="2024">2024</option>
                                     <option value="2023">2023</option>
                                     <option value="2022">2022</option>
@@ -1290,12 +1291,16 @@ const dashborad: React.FC = () => {
                             </div>
                         </div>
                     </div>  )}
+                    
                     {loading ? ( // Display loader if loading state is true
             <div className="loader custom-loader item-center justify-center">
                 <IconLoader className="w-full h-12 animate-[spin_2s_linear_infinite] inline-block align-middle ltr:ml-2 rtl:mr-2 shrink-0" />
             </div>
         ) : (
+            
+            
                     <div className="grid grid lg:grid-cols-2 md:grid-cols-2  sm:grid-cols-2 justify-center">
+                        {Admin_id && (
                         <div className="mb-5 flex items-center justify-center width-adjustment">
                             <div className="w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none">
                                 <h6 className="font-bold mt-2 text-xs text-center">
@@ -1323,6 +1328,8 @@ const dashborad: React.FC = () => {
                                 )}
                             </div>
                         </div>
+                        )}
+                        {Admin_id && (
 
                         <div className="mb-5 flex items-center justify-center width-adjustment">
                         <div className="h-full w-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none">
@@ -1342,6 +1349,8 @@ const dashborad: React.FC = () => {
                             )}
                         </div>
                         </div>
+                        )}
+
 
                     </div>  )}
                     {loading ? ( // Display loader if loading state is true
@@ -1349,7 +1358,9 @@ const dashborad: React.FC = () => {
                 <IconLoader className="w-full h-12 animate-[spin_2s_linear_infinite] inline-block align-middle ltr:ml-2 rtl:mr-2 shrink-0" />
             </div>
         ) : (
+          
                     <div className="grid grid lg:grid-cols-3 md:grid-cols-3  sm:grid-cols-3 justify-center">
+                        {Admin_id && (
                         <div className="mb-5 flex items-center justify-center width-adjustment">
                             <div className="h-full w-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none">
                                 <h6 className="font-bold mt-2 text-xs ml-2">Assessment Wise Total Bus Booking Amount</h6>
@@ -1363,6 +1374,8 @@ const dashborad: React.FC = () => {
                                 )}
                             </div>
                         </div>
+                        )}
+                        {Admin_id && (
                         <div className="mb-5 flex items-center justify-center width-adjustment">
                             <div className="h-full w-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none">
                                 <h6 className="font-bold mt-2 text-xs ml-2">Assessment Wise Total Train Booking Amount</h6>
@@ -1383,6 +1396,8 @@ const dashborad: React.FC = () => {
                                 )}
                             </div>
                         </div>
+                        )} 
+                        {Admin_id && (
                         <div className="mb-5 flex items-center justify-center width-adjustment">
                             <div className="h-full w-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none">
                                 <h6 className="font-bold mt-2 text-xs ml-2">Assesment wise Total Hotel Booking Amount</h6>
@@ -1403,7 +1418,9 @@ const dashborad: React.FC = () => {
                                 )}
                             </div>
                         </div>
+                        )}
                     </div>  )}
+                            
                     {/* {loading ? ( // Display loader if loading state is true
             <div className="loader custom-loader item-center justify-center">
                 <IconLoader className="w-full h-12 animate-[spin_2s_linear_infinite] inline-block align-middle ltr:ml-2 rtl:mr-2 shrink-0" />
