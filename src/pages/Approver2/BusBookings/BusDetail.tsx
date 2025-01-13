@@ -278,12 +278,9 @@ const ActiveUnassignedBusDetails: React.FC = () => {
 
         return `${formattedEnd} To ${formattedStart}`; // Join the two formatted parts with "To", and place the earlier date first
     };
-
-    const Approve = async () => {
-        console.log('hi');
+ const Approve = async () => {
         try {
             if (access_token) {
-                // console.log('hi');
                 const id = rowData.id;
                 const reference_no = rowData.reference_no;
                 // console.log(reference_no);
@@ -294,8 +291,7 @@ const ActiveUnassignedBusDetails: React.FC = () => {
                 formData.append('booking_id', id);
                 formData.append('send_sms', send_sms);
                 formData.append('send_email', send_email);
-                console.log('hi');
-                console.log('Form Data:', formData.toString());
+                // console.log('Form Data:', formData.toString());
                 const confirmation = await Swal.fire({
                     title: 'Approve Booking',
                     // text: 'Are You Sure You Want To Approve Bus Booking',
@@ -337,6 +333,7 @@ const ActiveUnassignedBusDetails: React.FC = () => {
             // console.error('Error fetching additional data:', error);
         }
     };
+  
     const Reject = async () => {
         if (!InputValues.Comment.trim()) {
             Swal.fire({
