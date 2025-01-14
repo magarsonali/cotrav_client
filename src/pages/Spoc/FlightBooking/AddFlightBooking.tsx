@@ -559,16 +559,17 @@ const AddTaxiBookings: React.FC = () => {
                         });
                         return; // Stop execution if the locations are the same
                     }
+                    const departureDate = inputValues.departure_date.split(' ')[0];
                     formData.append('access_token', access_token);
                     formData.append('has_single_employee', hasSingleEmployee.toString());
                     formData.append('admin_id', admin_id);
-                    formData.append('user_type', user_type);
+                    formData.append('user', user_type);
                     formData.append('group_id', group_id);
                     formData.append('subgroup_id', subgroup_id);
                     formData.append('reason_booking', inputValues.bookingReason);
                     formData.append('from_city', FromCity);
                     formData.append('to_city', ToCity);
-                    formData.append('departure_date', inputValues.departure_date);
+                    formData.append('departure_date',departureDate);
                     formData.append('spoc_comment', inputValues.spoc_comment);
                     formData.append('preferred_flight', inputValues.Preferred);
                     formData.append('ass_code', inputValues.assessment_code);
@@ -599,11 +600,10 @@ const AddTaxiBookings: React.FC = () => {
                     const selectedEmployeeIds = employeeDetails
                         .filter(emp => emp) // Filter out null/undefined employee objects
                         .map(emp => (emp as Employee).id); // Extract employee IDs as array
-                    const departureDate = inputValues.departure_date.split(' ')[0];
                     const formDataForCheck = new URLSearchParams();
                     formDataForCheck.append('departure_date', departureDate);
                     formDataForCheck.append('employees', JSON.stringify(selectedEmployeeIds)); // Convert array to JSON format
-
+                    console.log(departureDate)
                     // Call the /flights/isBookingAvailableCotrav API
                     const responseCheck = await fetch(`${API_BASE_URL}/flights/isBookingAvailableCotrav`, {
                         method: 'POST',
@@ -612,9 +612,9 @@ const AddTaxiBookings: React.FC = () => {
                         },
                         body: formDataForCheck.toString(),
                     });
-
+                  
                     const checkData = await responseCheck.json();
-                    console.log(checkData)
+                    // console.log(checkData.response)
                     if (checkData.success === '0') {
                         Swal.fire({
                             title: 'Booking Already Exists',
@@ -653,6 +653,7 @@ const AddTaxiBookings: React.FC = () => {
 
                                     if (response.ok && data.success === '0') {
                                         alert(data.error);
+                                        console.log(alert)
                                     } else if (response.ok && data.success === '1') {
                                         const message = data.response.Message;
                                         navigate('/Spoc/Flight', { state: { message } });
@@ -722,7 +723,7 @@ const AddTaxiBookings: React.FC = () => {
                     formData.append('access_token', access_token);
                     formData.append('has_single_employee', hasSingleEmployee.toString());
                     formData.append('admin_id', admin_id);
-                    formData.append('user_type', user_type);
+                    formData.append('user', user_type);
                     formData.append('group_id', group_id);
                     formData.append('subgroup_id', subgroup_id);
                     formData.append('reason_booking', inputValues.bookingReason);

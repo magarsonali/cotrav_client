@@ -618,7 +618,7 @@ const ActiveUnassignedHotelDetail: React.FC = () => {
                                                             <tr>
                                                                 <td className="text-sm title">Rating</td>
                                                                 <td className="text-xs">
-                                                                    {userFeedback.some((feedback) => feedback.user_id !== emp_id) || userFeedback.length === 0 ? (
+                                                                    {userFeedback.every((feedback) => feedback.user_id !== emp_id) || userFeedback.length === 0 ? (
                                                                         <div className="flex gap-4">
                                                                             {[1, 2, 3, 4, 5].map((starValue) => (
                                                                                 <FaStar
@@ -652,7 +652,7 @@ const ActiveUnassignedHotelDetail: React.FC = () => {
                                                                 <tr>
                                                                     <td className="text-sm title">Issue Type</td>
                                                                     <td className="text-xs">
-                                                                        {userFeedback.some((feedback) => feedback.user_id !== emp_id) || userFeedback.length === 0 ? (
+                                                                        {userFeedback.every((feedback) => feedback.user_id !== emp_id) || userFeedback.length === 0 ?(
                                                                             <select id="ctnSelect1" className="form-select text-white-dark" onChange={(e) => setSelectedFeedback(e.target.value)}>
                                                                                 <option value="">--Select One--</option>
                                                                                 {feedbackTypes.map((feedback, index) => (
@@ -676,7 +676,7 @@ const ActiveUnassignedHotelDetail: React.FC = () => {
                                                                 <tr>
                                                                     <td className="text-sm title">Reason</td>
                                                                     <td className="text-xs">
-                                                                        {userFeedback.some((feedback) => feedback.user_id !== emp_id) || userFeedback.length === 0 ? (
+                                                                        {userFeedback.every((feedback) => feedback.user_id !== emp_id) || userFeedback.length === 0 ? (
                                                                             <select id="ctnSelect2" className="form-select text-white-dark" onChange={(e) => setSelectedFeedbackDetails(e.target.value)}>
                                                                                 <option value="">--Select One--</option>
                                                                                 {feedbackDetails.map((detail, index) => (

@@ -17,7 +17,7 @@ import IconMenuMore from '../../components/Icon/Menu/IconMenuMore';
 import IconPlus from '../../components/Icon/IconPlus';
 import { API_BASE_URL } from '../API';
 import { saveAs } from 'file-saver';
-import Select, { StylesConfig } from 'react-select';
+import Select, { ActionMeta, MultiValue, StylesConfig } from 'react-select';
 import * as XLSX from 'xlsx';
 import IconUser from '../../components/Icon/IconUser';
 import useAuth from '../UseAuth';
@@ -60,7 +60,8 @@ interface InputState {
     department: string;
     designation: string;
     id: string;
-    subgroup_name:string;
+    has_booking_access: string;
+    subgroup_name: string;
 }
 interface City {
     id: number;
@@ -72,6 +73,12 @@ interface Spoc {
     user_name: string;
     subgroup_name: string;
 }
+interface serviceoption {
+    service_name: any;
+    value: string;
+    id: number;
+    service_id: string;
+};
 
 const Employee: React.FC = () => {
     useAuth();
@@ -94,7 +101,6 @@ const Employee: React.FC = () => {
     const [recordsData, setRecordsData] = useState<RowData[]>([]);
     const [search, setSearch] = useState('');
     const [cities, setCities] = useState<City[]>([]);
-
     const access_token = localStorage.getItem('admin_access_token');
     const [sortStatus, setSortStatus] = useState<DataTableSortStatus>({ columnAccessor: 'reference_no', direction: 'asc' });
     const [loading, setLoading] = useState(true); // State to track loading
@@ -116,7 +122,8 @@ const Employee: React.FC = () => {
         designation: '',
         id: '',
         spoc_id: '',
-        subgroup_name:'',
+        subgroup_name: '',
+        has_booking_access: "",
     });
 
     useEffect(() => {
@@ -180,7 +187,7 @@ const Employee: React.FC = () => {
                 ...prevState,
                 Location: selectedOption.value, // Save the city ID
             }));
-    
+
             // Clear the Location error if a valid option is selected
             setErrors((prevErrors: any) => ({
                 ...prevErrors,
@@ -193,8 +200,8 @@ const Employee: React.FC = () => {
             }));
         }
     };
-    
-   
+
+
 
     const [errors, setErrors] = useState<Partial<InputState>>({});
 
@@ -263,6 +270,64 @@ const Employee: React.FC = () => {
         }
     };
 
+
+    const [serviceTypeOptions, setServiceTypeOptions] = useState<serviceoption[]>([]);
+    const [selectedServiceTypes, setSelectedServiceTypes] = useState([]);
+    useEffect(() => {
+        // Fetch service types from the API
+        const fetchServiceTypes = async () => {
+            try {
+                if (access_token) {
+                    const formData = new URLSearchParams();
+                    const user_type = "admin";
+                    formData.append('user_type', user_type);
+                    formData.append('access_token', access_token);
+
+                    const response = await fetch(`${API_BASE_URL}/getAllServiceTypesCotrav`, {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/x-www-form-urlencoded',
+                        },
+                        body: formData.toString(),
+                    });
+
+                    const data = await response.json();
+
+                    const formatted: serviceoption[] = data.response.ServiceTypes.map((service: any) => ({
+                        value: service.id,
+                        label: service.service_name,
+                    }));
+                    setServiceTypeOptions(formatted);
+                    // console.log(formatted)
+
+                }
+            } catch (error) {
+                console.error('Error fetching service types:', error);
+            }
+        };
+
+        fetchServiceTypes();
+    }, []);
+
+
+    const [selectedIds, setSelectedIds] = useState<string[]>([]);
+
+    const handleSelectChange = (
+        selectedOptions: MultiValue<serviceoption>, // Correctly type the options
+        // Add the action meta parameter if needed
+    ) => {
+
+        const ids = selectedOptions.map((option) => option.value);
+        setSelectedIds(ids);
+
+        setErrors((prevErrors) => ({
+            ...prevErrors,
+            has_booking_access: '',
+            
+        }));
+    };
+    // console.log(selectedIds);
+
     useEffect(() => {
         fetchCities();
     }, []);
@@ -285,10 +350,11 @@ const Employee: React.FC = () => {
                 formData.append('home_city', inputValues.Location);
                 formData.append('aadhar_card_number', inputValues.aadhar_card_number);
                 formData.append('is_active', inputValues.is_active);
+                formData.append('has_booking_access', JSON.stringify(selectedIds));
                 // formData.append('designation',inputValues.designation);
                 // formData.append('department',inputValues.department);
                 // formData.append('band',inputValues.band);
-                // console.log(formData.toString());
+                console.log(formData.toString());
                 const response = await fetch(`${API_BASE_URL}/editPeople`, {
                     method: 'POST',
                     headers: {
@@ -358,6 +424,9 @@ const Employee: React.FC = () => {
             newErrors.aadhar_card_number = 'Aadhar card number must be 12 digits long';
         }
 
+        // if (!inputValues.has_booking_access) {
+        //     newErrors.has_booking_access = 'Please select at least one service type';
+        // }
         setErrors(newErrors);
         return Object.keys(newErrors).length === 0;
     };
@@ -391,11 +460,14 @@ const Employee: React.FC = () => {
                 formData.append('gender', inputValues.gender);
                 formData.append('home_city', inputValues.Location);
                 formData.append('aadhar_card_number', inputValues.aadhar_card_number);
+                // const servviceid={selectedIds}
+                // console.log(servviceid)
+                formData.append('has_booking_access', JSON.stringify(selectedIds));
                 // formData.append('is_active',inputValues.is_active);
                 // formData.append('designation',inputValues.designation);
                 // formData.append('department',inputValues.department);
                 // formData.append('band',inputValues.band);
-                // console.log(formData.toString());
+                console.log(formData.toString());
                 const response = await fetch(`${API_BASE_URL}/addPeople`, {
                     method: 'POST',
                     headers: {
@@ -439,7 +511,8 @@ const Employee: React.FC = () => {
                             designation: '',
                             id: '',
                             spoc_id: '',
-                            subgroup_name:'',
+                            subgroup_name: '',
+                            has_booking_access: '',
                         });
                         navigate('/Admin/Employee', { state: { message } });
                     } else {
@@ -458,8 +531,9 @@ const Employee: React.FC = () => {
             // console.error('Error fetching data');
         }
     };
+    // console.log(rowData.has_booking_access);
     const handleEditClick = (rowData: any) => {
-        // console.log(rowData);
+        console.log(rowData);
         const updatedValues = {
             people_name: rowData.people_name || '',
             people_cid: rowData.people_cid || '',
@@ -477,13 +551,19 @@ const Employee: React.FC = () => {
             department: rowData.department || '',
             designation: rowData.designation || '',
             id: rowData.id || '',
-            subgroup_name:rowData.subgroup_name || '',
+            subgroup_name: rowData.subgroup_name || '',
+            has_booking_access: rowData.booking_access || '',
+
+            //   console.log(has_booking_access);
         };
-        // console.log('Updated Values:', updatedValues); // Check if spoc_id is correct
+        console.log('Updated Values:', updatedValues); // Check if spoc_id is correct
 
         setInputValues(updatedValues);
         setModal1(true);
     };
+    const defaultSelectedOptions = serviceTypeOptions.filter(option =>
+        inputValues.has_booking_access.includes(option.value)
+    );
     // console.log('Selected Spoc Name:', inputValues.spoc_name,);
     // console.log("Available Spocs:", spoc);
 
@@ -650,14 +730,14 @@ const Employee: React.FC = () => {
             if (data && Array.isArray(data)) {
                 downloadExcel(data);
             } else {
-               
-                    Swal.fire({
-                        title: 'No Data Found',
-                        // text: 'Please fill in at least one field to proceed.',
-                        customClass: 'sweet-alerts',
-                        confirmButtonText: 'OK',
-                    });
-                
+
+                Swal.fire({
+                    title: 'No Data Found',
+                    // text: 'Please fill in at least one field to proceed.',
+                    customClass: 'sweet-alerts',
+                    confirmButtonText: 'OK',
+                });
+
                 // console.error('No data to download');
             }
         } catch (error) {
@@ -695,11 +775,12 @@ const Employee: React.FC = () => {
             designation: '',
             id: '',
             spoc_id: '',
-            subgroup_name:'',
+            subgroup_name: '',
+            has_booking_access: '',
         });
     };
     const customStyles: StylesConfig = {
-        menu: (provided : any) => ({
+        menu: (provided: any) => ({
             ...provided,
             maxHeight: '150px', // Set max height
             overflowY: 'auto',     // Ensure scroll appears when content overflows
@@ -811,7 +892,7 @@ const Employee: React.FC = () => {
                                                         isSearchable={true} // Makes the dropdown searchable
                                                         placeholder="Select Base Location City"
                                                     />
-                                                    
+
                                                 </div>
                                                 {errors.Location && <div className="error sm:pl-[calc(27%+0.5rem)]  sm:text-sm mt-1">{errors.Location}</div>}
                                                 <div className="flex flex-row items-center w-full gap-4">
@@ -826,7 +907,7 @@ const Employee: React.FC = () => {
                                                         onChange={(e) => handleInputChange('date_of_birth', e.target.value)}
                                                     />
                                                 </div>
-                                                <div className="flex flex-row items-center w-full gap-4">
+                                                {/* <div className="flex flex-row items-center w-full gap-4">
                                                     <label htmlFor="horizontalvalidtill" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                                         Band
                                                     </label>
@@ -849,7 +930,7 @@ const Employee: React.FC = () => {
                                                         value={inputValues.department}
                                                         onChange={(e) => handleInputChange('department', e.target.value)}
                                                     />
-                                                </div>
+                                                </div> */}
                                                 <div className="flex flex-row items-center w-full gap-2 sm:gap-4">
                                                     <label htmlFor="horizontalvalidtill" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                                         Designation
@@ -910,13 +991,34 @@ const Employee: React.FC = () => {
                                                         onChange={(selectedOption) => handleInputChange('spoc_id', selectedOption?.value || inputValues.spoc_id)}
                                                         defaultInputValue={`${inputValues.spoc_name} (${inputValues.subgroup_name})`}
                                                         isClearable
-                                                        
+
                                                         // menuPortalTarget={document.body}
                                                         menuPlacement='auto'
                                                         // value={spocOptions.find((option) => option.value.toString() === inputValues.spoc_name)}
                                                         // placeholder="Select Spoc"
                                                         required
                                                     />
+                                                </div>
+                                                <div className="flex flex-row items-center w-full gap-4">
+                                                    <label htmlFor="serviceTypeSelect" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                                        Select Service Types
+                                                    </label>
+                                                    <Select
+                                                        id="serviceTypeSelect"
+                                                        className="Select input"
+                                                        // onChange={handleInputChange}
+                                                        options={serviceTypeOptions}
+                                                        isSearchable={true}
+                                                        menuPlacement='auto'
+                                                        placeholder="Select Service Types"
+                                                        isMulti={true} // Enable multiple selection
+                                                        // styles={customStyles}
+                                                        onChange={handleSelectChange}
+                                                        defaultValue={defaultSelectedOptions}
+
+
+                                                    />
+
                                                 </div>
 
                                                 <div className="flex flex-row items-center w-full gap-1 sm:gap-4">
@@ -989,17 +1091,17 @@ const Employee: React.FC = () => {
                                                     <label htmlFor="horizontalCode_desc" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                                         Employee Name<span>*</span>
                                                     </label>
-                                                  
-                                                        <input
-                                                            id="horizontalCode_desc"
-                                                            type="text"
-                                                            placeholder="Employee Name"
-                                                            value={inputValues.people_name}
-                                                            onChange={(e) => handleInputChange('people_name', e.target.value)}
-                                                            className="form-input"
-                                                        />
-                                                       
-                                                   
+
+                                                    <input
+                                                        id="horizontalCode_desc"
+                                                        type="text"
+                                                        placeholder="Employee Name"
+                                                        value={inputValues.people_name}
+                                                        onChange={(e) => handleInputChange('people_name', e.target.value)}
+                                                        className="form-input"
+                                                    />
+
+
                                                 </div>
                                                 {errors.people_name && <div className="error sm:pl-[calc(27%+0.5rem)]   sm:text-sm mt-1">{errors.people_name}</div>}
 
@@ -1007,56 +1109,57 @@ const Employee: React.FC = () => {
                                                     <label htmlFor="horizontalCode_desc" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                                         Employee ID<span>*</span>
                                                     </label>
-                                                   
-                                                        <input
-                                                            id="horizontalCode_desc"
-                                                            type="text"
-                                                            placeholder="Employee ID"
-                                                            value={inputValues.people_cid}
-                                                            onChange={(e) => handleInputChange('people_cid', e.target.value)}
-                                                            className="form-input"
-                                                        />
-                                                        
-                                                    
+
+                                                    <input
+                                                        id="horizontalCode_desc"
+                                                        type="text"
+                                                        placeholder="Employee ID"
+                                                        value={inputValues.people_cid}
+                                                        onChange={(e) => handleInputChange('people_cid', e.target.value)}
+                                                        className="form-input"
+                                                    />
+
+
                                                 </div>
                                                 {errors.people_cid && <div className="error sm:pl-[calc(27%+0.5rem)]   sm:text-sm mt-1">{errors.people_cid}</div>}
                                                 <div className="flex flex-row items-center w-full gap-4">
                                                     <label htmlFor="people_contact" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                                         Contact Number
                                                     </label>
-                                                   
-                                                        <input
-                                                            id="people_contact"
-                                                            type="text"
-                                                            className="form-input"
-                                                            value={inputValues.people_contact}
-                                                            onChange={(e) => handleInputChange('people_contact', e.target.value)}
-                                                            onKeyUp={(e) => {
-                                                                if (!/^\d*$/.test(e.currentTarget.value)) {
-                                                                    e.currentTarget.value = e.currentTarget.value.replace(/\D/g, '');
-                                                                }
-                                                            }}
-                                                        />
-                                                      
-                                                    
+
+                                                    <input
+                                                        id="people_contact"
+                                                        type="text"
+                                                        className="form-input"
+                                                        value={inputValues.people_contact}
+                                                        onChange={(e) => handleInputChange('people_contact', e.target.value)}
+                                                        onKeyUp={(e) => {
+                                                            if (!/^\d*$/.test(e.currentTarget.value)) {
+                                                                e.currentTarget.value = e.currentTarget.value.replace(/\D/g, '');
+                                                            }
+                                                        }}
+                                                    />
+
+
                                                 </div>
                                                 {errors.people_contact && <div className="error sm:pl-[calc(27%+0.5rem)]   sm:text-sm mt-1">{errors.people_contact}</div>}
                                                 <div className="flex flex-row items-center w-full gap-4">
                                                     <label htmlFor="horizontalCode_desc" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                                         Employee Email<span>*</span>
                                                     </label>
-                                                    
-                                                        <input
-                                                            id="horizontalCode_desc"
-                                                            type="email"
-                                                            className="form-input"
-                                                            placeholder="Employee Email"
-                                                            value={inputValues.people_email}
-                                                            onChange={(e) => handleInputChange('people_email', e.target.value)}
-                                                        />
-                                                      
-                                                   
+
+                                                    <input
+                                                        id="horizontalCode_desc"
+                                                        type="email"
+                                                        className="form-input"
+                                                        placeholder="Employee Email"
+                                                        value={inputValues.people_email}
+                                                        onChange={(e) => handleInputChange('people_email', e.target.value)}
+                                                    />
+
+
                                                 </div>
+                                                {errors.people_email && <div className="error sm:pl-[calc(27%+0.5rem)]   sm:text-sm mt-1">{errors.people_email}</div>}
                                                 <div className="flex flex-row items-center w-full gap-2 sm:gap-4">
                                                     <label htmlFor="horizontalvalidtill" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                                         Designation
@@ -1065,17 +1168,17 @@ const Employee: React.FC = () => {
                                                         id="horizontaldesihnation"
                                                         className="Select input"
                                                         value={inputValues.designation}
-                                                        // onChange={(e) => handleInputChange('designation', e.target.value)}
+                                                    // onChange={(e) => handleInputChange('designation', e.target.value)}
                                                     />
                                                 </div>
-                                                {errors.people_email && <div className="error sm:pl-[calc(27%+0.5rem)]   sm:text-sm mt-1">{errors.people_email}</div>}
+
                                                 <div className="flex flex-row items-center w-full gap-4 ">
                                                     <label htmlFor="horizontalSpocid" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                                         Select Spoc
                                                     </label>
 
                                                     {/* React Select component */}
-                                                  
+
                                                     <Select
                                                         id="horizontalSpocid"
                                                         className="Select input"
@@ -1090,28 +1193,28 @@ const Employee: React.FC = () => {
                                                         isClearable
                                                         required
                                                     />
-                                                       
-                                                   
+
+
                                                 </div>
                                                 {errors.spoc_id && <div className="error sm:pl-[calc(27%+0.5rem)]  sm:text-sm mt-1">{errors.spoc_id}</div>}
                                                 <div className="flex flex-row items-center w-full gap-4">
                                                     <label htmlFor="horizontalSpocid" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                                         Select Base Location City
                                                     </label>
-                                                 
-                                                        <Select
-                                                            id="ctnSelect1"
-                                                            className="Select input"
-                                                            onChange={handleChange}
-                                                            value={PickupOptions.find((option) => option.value === inputValues.Location)}
-                                                            options={PickupOptions}
-                                                            isSearchable={true} // Makes the dropdown searchable
-                                                            placeholder="Select Base Location City"
-                                                            // menuPlacement='auto'
-                                                            styles={customStyles}
-                                                         
-                                                        />
-                                                    
+
+                                                    <Select
+                                                        id="ctnSelect1"
+                                                        className="Select input"
+                                                        onChange={handleChange}
+                                                        value={PickupOptions.find((option) => option.value === inputValues.Location)}
+                                                        options={PickupOptions}
+                                                        isSearchable={true} // Makes the dropdown searchable
+                                                        placeholder="Select Base Location City"
+                                                        // menuPlacement='auto'
+                                                        styles={customStyles}
+
+                                                    />
+
                                                 </div>
                                                 {errors.Location && <div className="error sm:pl-[calc(27%+0.5rem)]  sm:text-sm mt-1">{errors.Location}</div>}
 
@@ -1119,60 +1222,89 @@ const Employee: React.FC = () => {
                                                     <label htmlFor="horizontalCode_desc" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                                         Date Of Birth<span>*</span>
                                                     </label>
-                                                   
-                                                        <input
-                                                            id="horizontalCode_desc"
-                                                            type="date"
-                                                            className="form-input"
-                                                            value={inputValues.date_of_birth}
-                                                            onChange={(e) => handleInputChange('date_of_birth', e.target.value)}
-                                                        />
-                                                      
-                                                    
+
+                                                    <input
+                                                        id="horizontalCode_desc"
+                                                        type="date"
+                                                        className="form-input"
+                                                        value={inputValues.date_of_birth}
+                                                        onChange={(e) => handleInputChange('date_of_birth', e.target.value)}
+                                                    />
+
+
                                                 </div>
                                                 {errors.date_of_birth && <div className="error sm:pl-[calc(27%+0.5rem)]   sm:text-sm mt-1">{errors.date_of_birth}</div>}
                                                 <div className="flex flex-row items-center w-full gap-4">
                                                     <label htmlFor="horizontalSpocid" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                                         Gender
                                                     </label>
-                                                   
-                                                        <select
-                                                            id="ctnSelect1"
-                                                            className="form-select  "
-                                                            value={inputValues.gender}
-                                                            onChange={(e) => handleInputChange('gender', e.target.value)}
-                                                            required
-                                                        >
-                                                            <option value="">select</option>
-                                                            <option value="Male">Male</option>
-                                                            <option value="Female">Female</option>
-                                                            <option value="Others">Others</option>
-                                                        </select>
-                                                      
-                                                    
+
+                                                    <select
+                                                        id="ctnSelect1"
+                                                        className="form-select  "
+                                                        value={inputValues.gender}
+                                                        onChange={(e) => handleInputChange('gender', e.target.value)}
+                                                        required
+                                                    >
+                                                        <option value="">select</option>
+                                                        <option value="Male">Male</option>
+                                                        <option value="Female">Female</option>
+                                                        <option value="Others">Others</option>
+                                                    </select>
+
+
                                                 </div>
                                                 {errors.gender && <div className="error sm:pl-[calc(27%+0.5rem)]   sm:text-sm mt-1">{errors.gender}</div>}
                                                 <div className="flex flex-row items-center w-full gap-4">
                                                     <label htmlFor="aadhar_card_number" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                                         Aadhar Card Number
                                                     </label>
-                                                  
-                                                        <input
-                                                            id="aadhar_card_number"
-                                                            type="text"
-                                                            className="form-input"
-                                                            value={inputValues.aadhar_card_number}
-                                                            onChange={(e) => handleInputChange('aadhar_card_number', e.target.value)}
-                                                            onKeyUp={(e) => {
-                                                                if (!/^\d*$/.test(e.currentTarget.value)) {
-                                                                    e.currentTarget.value = e.currentTarget.value.replace(/\D/g, '');
-                                                                }
-                                                            }}
-                                                        />
-                                                       
-                                                    
+
+                                                    <input
+                                                        id="aadhar_card_number"
+                                                        type="text"
+                                                        className="form-input"
+                                                        value={inputValues.aadhar_card_number}
+                                                        onChange={(e) => handleInputChange('aadhar_card_number', e.target.value)}
+                                                        onKeyUp={(e) => {
+                                                            if (!/^\d*$/.test(e.currentTarget.value)) {
+                                                                e.currentTarget.value = e.currentTarget.value.replace(/\D/g, '');
+                                                            }
+                                                        }}
+                                                    />
+
+
                                                 </div>
                                                 {errors.aadhar_card_number && <div className="error sm:pl-[calc(27%+0.5rem)]   sm:text-sm mt-1 ">{errors.aadhar_card_number}</div>}
+                                                <div className="flex flex-row items-center w-full gap-4">
+                                                    <label htmlFor="serviceTypeSelect" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                                        Select Service Types
+                                                    </label>
+                                                    <Select
+                                                        id="serviceTypeSelect"
+                                                        className="Select input"
+                                                        // onChange={handleInputChange}
+                                                        // onChange={handleChange}
+                                                        options={serviceTypeOptions}
+                                                        isSearchable={true}
+                                                        menuPlacement='auto'
+                                                        placeholder="Select Service Types"
+                                                        isMulti={true} // Enable multiple selection
+                                                        // styles={customStyles}
+                                                        // value={serviceTypeOptions.filter(option =>
+                                                        //     inputValues.has_booking_access.includes(option.value)
+                                                        // )}
+                                                        onChange={() => { handleSelectChange  }}
+
+
+                                                    />
+
+                                                </div>
+                                                {/* {errors.has_booking_access && (
+                                                    <div className="error sm:pl-[calc(27%+0.5rem)] sm:text-sm mt-1">
+                                                        {errors.has_booking_access}
+                                                    </div>
+                                                )} */}
                                             </form>
 
                                             <div className="mt-8 flex items-center justify-end">

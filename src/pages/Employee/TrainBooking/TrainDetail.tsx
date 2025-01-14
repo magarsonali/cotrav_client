@@ -152,9 +152,10 @@ const ActiveUnassignedTrainDetail: React.FC = () => {
                     const Data = responseData.response.BookingDetail;
                     setBookingStatus(Data.booking_status);
                     // console.log(data);
-                    setBooking_id(data.id || []);
-                    setReference(data.reference_no);
-                    setFeedbackTypes(data.Feedback_type || []);
+                    setBooking_id(Data.id || []);
+                    setReference(Data.reference_no);
+                    setFeedbackTypes(Data.Feedback_type || []);
+                    console.log(data.Feedback_type)
                     const bookings = responseData.response.BookingDetail.People;
                     const Invoice = responseData.response.BookingDetail.InvoiceDetail;
                     // console.log(Invoice);
@@ -730,7 +731,7 @@ useEffect(() => {
                                                     </tbody>
                                                 </table>
 
-                                                {userFeedback.some((feedback) => feedback.user_id !== employee_id) && (
+                                                {userFeedback.every((feedback) => feedback.user_id !== employee_id) && (
                                                     <div className="mt-8 flex items-center justify-end">
                                                         <button type="button" className="btn btn-danger" onClick={() => handleClear()}>
                                                             Close
