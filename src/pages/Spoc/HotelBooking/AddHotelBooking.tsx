@@ -778,7 +778,7 @@ const AddHotelBookings: React.FC = () => {
                     formData.append('access_token', access_token);
                     formData.append('has_single_employee', hasSingleEmployee.toString());
                     formData.append('admin_id', admin_id);
-                    formData.append('user_type', user_type);
+                    formData.append('user', user_type);
                     formData.append('group_id', group_id);
                     formData.append('subgroup_id', subgroup_id);
                     formData.append('reason_booking', inputValues.bookingReason);
@@ -861,7 +861,7 @@ const AddHotelBookings: React.FC = () => {
                     formData.append('access_token', access_token);
                     formData.append('has_single_employee', hasSingleEmployee.toString());
                     formData.append('admin_id', admin_id);
-                    formData.append('user_type', user_type);
+                    formData.append('user', user_type);
                     formData.append('group_id', group_id);
                     formData.append('subgroup_id', subgroup_id);
                     formData.append('reason_booking', inputValues.bookingReason);

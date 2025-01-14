@@ -237,6 +237,13 @@ const LoginWithOTP = () => {
                 localStorage.setItem('employee_has_assessment_codes', roleData.has_assessment_codes);
                 localStorage.setItem('employee_has_auth_level', roleData.has_auth_level);
                 localStorage.setItem('employee_has_employee_booking_access', roleData.has_employee_booking_access);
+                localStorage.setItem('emp_is_local',roleData.is_local);
+                localStorage.setItem('emp_is_outstation',roleData.is_outstation);
+                localStorage.setItem('emp_is_bus',roleData.is_bus);
+                localStorage.setItem('emp_is_train',roleData.is_train);
+                localStorage.setItem('emp_is_hotel',roleData.is_hotel);
+                localStorage.setItem('emp_is_flight',roleData.is_flight);
+                localStorage.setItem('emp_is_radio',roleData.is_radio);
     // console.log(roleData.emp_id);
                 navigate('/Employee/Dashboard', { replace: true });
                 break;

@@ -49,6 +49,7 @@ const Train : React.FC = () => {
     const access_token = localStorage.getItem('employee_access_token');
     const employee_has_employee_booking_access = localStorage.getItem('employee_has_employee_booking_access');
     const employee_admin_id = localStorage.getItem('employee_admin_id');
+    const is_train =localStorage.getItem('emp_is_train');
     useEffect(() => {
         if (location.state && location.state.message) {
             setMessage(location.state.message);
@@ -534,7 +535,7 @@ const Train : React.FC = () => {
                         {/* The rest of your component */}
                     </div>
             <div className="mb-5">
-            {employee_admin_id =='76' && (
+            {employee_admin_id =='76' && is_train == '1' && (
             <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5 mt-6">
                  <div className="ltr:ml-auto rtl:mr-auto">
                      <button className="btn btn-success test2 mr-2 w-auto button_color" onClick={handleAdd}>

@@ -139,8 +139,9 @@ const AddTaxiBookings: React.FC = () => {
     const[is_radio, setIsRadio]=useState<boolean | null >(null);
     const[is_radio_0, setIsRadio_0]=useState<boolean | null >(null);
     const[has_auth_level2, setHasAuthLevel_2]=useState<boolean | null >(null);
-    
-  
+    const emp_is_local =localStorage.getItem('emp_is_local'); 
+    const emp_is_outstation =localStorage.getItem('emp_is_outstation');  
+  const emp_is_radio=localStorage.getItem('emp_is_radio');
     const {
         register,
         setValue,
@@ -1429,6 +1430,8 @@ const AddTaxiBookings: React.FC = () => {
             <div className="mb-5">
                 <Tab.Group>
                     <Tab.List className="mt-3 flex flex-wrap justify-center border-b border-white-light dark:border-[#191e3a]">
+                       
+                       {emp_is_local == '1'&&( 
                         <Tab as={Fragment}>
                             {({ selected }) => (
                                 <button
@@ -1440,6 +1443,8 @@ const AddTaxiBookings: React.FC = () => {
                                 </button>
                             )}
                         </Tab>
+                       )}
+                         {emp_is_outstation == '1'&&( 
                         <Tab as={Fragment}>
                             {({ selected }) => (
                                 <button
@@ -1451,7 +1456,8 @@ const AddTaxiBookings: React.FC = () => {
                                 </button>
                             )}
                         </Tab>
-                         {Employee_admin_id && ( 
+                         )}
+                         {Employee_admin_id && emp_is_radio == '1'&&( 
                         <Tab as={Fragment}>
                             {({ selected }) => (
                                 <button
@@ -1466,6 +1472,7 @@ const AddTaxiBookings: React.FC = () => {
                        )}
                     </Tab.List>
                     <Tab.Panels>
+                    {emp_is_local == '1'&&( 
                         <Tab.Panel>
                             <form className="md:space-y-0.5 ml-3 ">
                                 <div className="grid lg:grid-cols-2  p-2 gap-5 Add_form">
@@ -1830,6 +1837,8 @@ const AddTaxiBookings: React.FC = () => {
                                 )} */}
                             </form>
                         </Tab.Panel>
+                    )}
+                     {emp_is_outstation == '1'&&( 
                         <Tab.Panel>
                             <form className="md:space-y-0.5 ml-3 " onSubmit={handleSubmit2}>
                                 <div className="grid lg:grid-cols-2  p-2 gap-5 Add_form">
@@ -2151,6 +2160,8 @@ const AddTaxiBookings: React.FC = () => {
                                 )} */}
                             </form>
                         </Tab.Panel>
+                     )}
+                      {Employee_admin_id && emp_is_radio == '1'&&( 
                         <Tab.Panel>
                             <form className="space-y-0.5 ml-3 " onSubmit={handleSubmit3}>
                                 <div className="grid lg:grid-cols-2  p-2 gap-5 Add_form">
@@ -2413,6 +2424,7 @@ const AddTaxiBookings: React.FC = () => {
                                 )} */}
                             </form>
                         </Tab.Panel>
+                      )}
                     </Tab.Panels>
                 </Tab.Group>
             </div>
