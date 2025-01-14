@@ -944,7 +944,7 @@ const Detail: React.FC = () => {
                                                                                 <td className="mb-5 mr-5 table-cell title">Booking Date | Time</td>
                                                                                 <td className="mb-5 mr-5 table-cell">{formatDate(rowData.booking_date)}</td>
                                                                             </tr>
-                                                                            {Data.booking_status == 'Rejected By Cotrav' || Data.booking_status == 'Approved' || Data.booking_status == 'Cancelled By SPOC' && (
+                                                                            {Data.booking_status == 'Rejected By Cotrav' || Data.booking_status == 'Approved' || Data.booking_status == 'Cancelled By SPOC'  || Data.booking_status == 'Accepted By Cotrav'&& (
                                                                             <tr>
                                                                                 <td className="mb-5 mr-5 table-cell title">Approval Date | Time</td>
                                                                                 <td className="mb-5 mr-5 table-cell">
