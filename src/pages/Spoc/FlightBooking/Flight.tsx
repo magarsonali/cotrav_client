@@ -136,7 +136,10 @@ const OrderSorting : React.FC = () => {
       city3: '',
       date4: '',
     });
-
+    function formatDate2(date: string | Date): string {
+      const options: Intl.DateTimeFormatOptions = { day: '2-digit', month: 'short', year: 'numeric' };
+      return new Date(date).toLocaleDateString('en-GB', options);
+  }
     const [minDate, setMinDate] = useState<string>('');
 
     const handleInputChange = (field: string, value: any) => {
@@ -416,8 +419,6 @@ const OrderSorting : React.FC = () => {
                 });
                 const responseData = await response.json();
                 const data = responseData.response;
-                // const data2 = data.People;
-                //  console.log(data);
                 const unassignedbookings = data.Bookings.filter((booking: any) => booking.booking_type === 'unassigned');
                 const bookingsWithEmployeeNames = unassignedbookings.map((booking:any) => {
                     const employeeName = booking.People.map((person:any) => person.employee_name).join(', ');
@@ -1896,17 +1897,17 @@ const handleSearch = () => {
                                                               },
                                                             
                                                         },
-                                                        { accessor: 'departure_date', title: 'Journey Date|Time', sortable: true, render: (row) => {
+                                                        { accessor: 'departure_date', title: 'Journey Date ', sortable: true, render: (row) => {
                                                             const isMobileView = window.innerWidth <= 768; // adjust the breakpoint value as needed
                                                             if (isMobileView) {
                                                               return (
                                                                 <div className="table-row">
-                                                                  <span className="label">Journey Date | Time</span>
-                                                                  <span className="data">{formatDate(row.departure_date)}</span>
+                                                                  <span className="label">Journey Date </span>
+                                                                  <span className="data">{formatDate2(row.departure_date)}</span>
                                                                 </div>
                                                               );
                                                             } else {
-                                                              return formatDate(row.departure_date); // or return an empty string, or a different JSX element
+                                                              return formatDate2(row.departure_date); // or return an empty string, or a different JSX element
                                                             }
                                                           },},
                                                           {
@@ -2147,17 +2148,17 @@ const handleSearch = () => {
                                                               },
                                                             
                                                         },
-                                                        { accessor: 'departure_date', title: 'Journey Date|Time', sortable: true, render: (row) => {
+                                                        { accessor: 'departure_date', title: 'Journey Date ', sortable: true, render: (row) => {
                                                             const isMobileView = window.innerWidth <= 768; // adjust the breakpoint value as needed
                                                             if (isMobileView) {
                                                               return (
                                                                 <div className="table-row">
-                                                                  <span className="label">Journey Date | Time</span>
-                                                                  <span className="data">{formatDate(row.departure_date)}</span>
+                                                                  <span className="label">Journey Date </span>
+                                                                  <span className="data">{formatDate2(row.departure_date)}</span>
                                                                 </div>
                                                               );
                                                             } else {
-                                                              return formatDate(row.departure_date); // or return an empty string, or a different JSX element
+                                                              return formatDate2(row.departure_date); // or return an empty string, or a different JSX element
                                                             }
                                                           },},
 
@@ -2292,17 +2293,17 @@ const handleSearch = () => {
                                                               },
                                                             
                                                         },
-                                                        { accessor: 'departure_date', title: 'Journey Date|Time', sortable: true, render: (row) => {
+                                                        { accessor: 'departure_date', title: 'Journey Date ', sortable: true, render: (row) => {
                                                             const isMobileView = window.innerWidth <= 768; // adjust the breakpoint value as needed
                                                             if (isMobileView) {
                                                               return (
                                                                 <div className="table-row">
-                                                                  <span className="label">Journey Date | Time</span>
-                                                                  <span className="data">{formatDate(row.departure_date)}</span>
+                                                                  <span className="label">Journey Date </span>
+                                                                  <span className="data">{formatDate2(row.departure_date)}</span>
                                                                 </div>
                                                               );
                                                             } else {
-                                                              return formatDate(row.departure_date); // or return an empty string, or a different JSX element
+                                                              return formatDate2(row.departure_date); // or return an empty string, or a different JSX element
                                                             }
                                                           },},
                                                           {
@@ -2475,17 +2476,17 @@ const handleSearch = () => {
                                                               },
                                                             
                                                         },
-                                                        { accessor: 'departure_date', title: 'Journey Date|Time', sortable: true, render: (row) => {
+                                                        { accessor: 'departure_date', title: 'Journey Date ', sortable: true, render: (row) => {
                                                             const isMobileView = window.innerWidth <= 768; // adjust the breakpoint value as needed
                                                             if (isMobileView) {
                                                               return (
                                                                 <div className="table-row">
-                                                                  <span className="label">Journey Date | Time</span>
-                                                                  <span className="data">{formatDate(row.departure_date)}</span>
+                                                                  <span className="label">Journey Date </span>
+                                                                  <span className="data">{formatDate2(row.departure_date)}</span>
                                                                 </div>
                                                               );
                                                             } else {
-                                                              return formatDate(row.departure_date); // or return an empty string, or a different JSX element
+                                                              return formatDate2(row.departure_date); // or return an empty string, or a different JSX element
                                                             }
                                                           },},
                                                           {
@@ -2744,17 +2745,17 @@ const handleSearch = () => {
                                                               },
                                                             
                                                         },
-                                                        { accessor: 'departure_date', title: 'Journey Date|Time', sortable: true, render: (row) => {
+                                                        { accessor: 'departure_date', title: 'Journey Date ', sortable: true, render: (row) => {
                                                             const isMobileView = window.innerWidth <= 768; // adjust the breakpoint value as needed
                                                             if (isMobileView) {
                                                               return (
                                                                 <div className="table-row">
-                                                                  <span className="label">Journey Date | Time</span>
-                                                                  <span className="data">{formatDate(row.departure_date)}</span>
+                                                                  <span className="label">Journey Date </span>
+                                                                  <span className="data">{formatDate2(row.departure_date)}</span>
                                                                 </div>
                                                               );
                                                             } else {
-                                                              return formatDate(row.departure_date); // or return an empty string, or a different JSX element
+                                                              return formatDate2(row.departure_date); // or return an empty string, or a different JSX element
                                                             }
                                                           },},
                                                           
@@ -3049,17 +3050,17 @@ const handleSearch = () => {
                                                               },
                                                             
                                                         },
-                                                        { accessor: 'departure_date', title: 'Journey Date|Time', sortable: true, render: (row) => {
+                                                        { accessor: 'departure_date', title: 'Journey Date ', sortable: true, render: (row) => {
                                                             const isMobileView = window.innerWidth <= 768; // adjust the breakpoint value as needed
                                                             if (isMobileView) {
                                                               return (
                                                                 <div className="table-row">
-                                                                  <span className="label">Journey Date | Time</span>
-                                                                  <span className="data">{formatDate(row.departure_date)}</span>
+                                                                  <span className="label">Journey Date </span>
+                                                                  <span className="data">{formatDate2(row.departure_date)}</span>
                                                                 </div>
                                                               );
                                                             } else {
-                                                              return formatDate(row.departure_date); // or return an empty string, or a different JSX element
+                                                              return formatDate2(row.departure_date); // or return an empty string, or a different JSX element
                                                             }
                                                           },},
                                                           
@@ -3253,12 +3254,12 @@ const handleSearch = () => {
                                                               },
                                                             
                                                         },
-                                                        { accessor: 'departure_datetime_taxivaxi', title: 'Pickup Date|Time', sortable: true, render: (row) => {
+                                                        { accessor: 'departure_datetime_taxivaxi', title: 'Journey Date ', sortable: true, render: (row) => {
                                                             const isMobileView = window.innerWidth <= 768; // adjust the breakpoint value as needed
                                                             if (isMobileView) {
                                                               return (
                                                                 <div className="table-row">
-                                                                  <span className="label">Journey Date | Time</span>
+                                                                  <span className="label">Journey Date </span>
                                                                   <span className="data">{formatDate(row.departure_datetime_taxivaxi)}</span>
                                                                 </div>
                                                               );
@@ -3445,17 +3446,17 @@ const handleSearch = () => {
                                                               },
                                                             
                                                         },
-                                                        { accessor: 'departure_date', title: 'Journey Date|Time', sortable: true, render: (row) => {
+                                                        { accessor: 'departure_date', title: 'Journey Date ', sortable: true, render: (row) => {
                                                             const isMobileView = window.innerWidth <= 768; // adjust the breakpoint value as needed
                                                             if (isMobileView) {
                                                               return (
                                                                 <div className="table-row">
-                                                                  <span className="label">Journey Date | Time</span>
-                                                                  <span className="data">{formatDate(row.departure_date)}</span>
+                                                                  <span className="label">Journey Date </span>
+                                                                  <span className="data">{formatDate2(row.departure_date)}</span>
                                                                 </div>
                                                               );
                                                             } else {
-                                                              return formatDate(row.departure_date); // or return an empty string, or a different JSX element
+                                                              return formatDate2(row.departure_date); // or return an empty string, or a different JSX element
                                                             }
                                                           },},
                                                           
@@ -3649,17 +3650,17 @@ const handleSearch = () => {
                                                               },
                                                             
                                                         },
-                                                        { accessor: 'departure_date', title: 'Journey Date|Time', sortable: true, render: (row) => {
+                                                        { accessor: 'departure_date', title: 'Journey Date ', sortable: true, render: (row) => {
                                                             const isMobileView = window.innerWidth <= 768; // adjust the breakpoint value as needed
                                                             if (isMobileView) {
                                                               return (
                                                                 <div className="table-row">
-                                                                  <span className="label">Journey Date | Time</span>
-                                                                  <span className="data">{formatDate(row.departure_date)}</span>
+                                                                  <span className="label">Journey Date </span>
+                                                                  <span className="data">{formatDate2(row.departure_date)}</span>
                                                                 </div>
                                                               );
                                                             } else {
-                                                              return formatDate(row.departure_date); // or return an empty string, or a different JSX element
+                                                              return formatDate2(row.departure_date); // or return an empty string, or a different JSX element
                                                             }
                                                           },},
                                                           
@@ -3815,17 +3816,17 @@ const handleSearch = () => {
                                                               },
                                                             
                                                         },
-                                                        { accessor: 'departure_date', title: 'Journey Date|Time', sortable: true, render: (row) => {
+                                                        { accessor: 'departure_date', title: 'Journey Date ', sortable: true, render: (row) => {
                                                             const isMobileView = window.innerWidth <= 768; // adjust the breakpoint value as needed
                                                             if (isMobileView) {
                                                               return (
                                                                 <div className="table-row">
-                                                                  <span className="label">Journey Date | Time</span>
-                                                                  <span className="data">{formatDate(row.departure_date)}</span>
+                                                                  <span className="label">Journey Date </span>
+                                                                  <span className="data">{formatDate2(row.departure_date)}</span>
                                                                 </div>
                                                               );
                                                             } else {
-                                                              return formatDate(row.departure_date); // or return an empty string, or a different JSX element
+                                                              return formatDate2(row.departure_date); // or return an empty string, or a different JSX element
                                                             }
                                                           },},
                                                         // { accessor: 'invoice_created', title: 'Invoice Date', sortable: true },

@@ -878,7 +878,7 @@ const Hotel: React.FC = () => {
 
     const handleActionClick6 = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/Approver_1/Hotel/view/${rowData.id}`, { state: { rowData } });
+        navigate(`/Approver_2/Hotel/view/${rowData.id}`, { state: { rowData } });
     };
 
     //PENDING
@@ -959,7 +959,7 @@ const Hotel: React.FC = () => {
 
     const handleActionClick7 = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/Approver_1/Hotel/view/${rowData.id}`, { state: { rowData } });
+        navigate(`/Approver_2/Hotel/view/${rowData.id}`, { state: { rowData } });
     };
 
 
@@ -1041,7 +1041,7 @@ const Hotel: React.FC = () => {
 
     const handleActionClick8 = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/Approver_1/Hotel/view/${rowData.id}`, { state: { rowData } });
+        navigate(`/Approver_2/Hotel/view/${rowData.id}`, { state: { rowData } });
     };
 
     //Billpaid
@@ -1122,7 +1122,7 @@ const Hotel: React.FC = () => {
 
     const handleActionClick9 = (rowData: RowData) => {
         // Navigate to home page with data
-        navigate(`/Approver_1/Hotel/view/${rowData.id}`, { state: { rowData } });
+        navigate(`/Approver_2/Hotel/view/${rowData.id}`, { state: { rowData } });
     };
 
     

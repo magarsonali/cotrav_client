@@ -125,7 +125,10 @@ const Flight: React.FC = () => {
         date4: '',
         
     });
-
+    function formatDate2(date: string | Date): string {
+        const options: Intl.DateTimeFormatOptions = { day: '2-digit', month: 'short', year: 'numeric' };
+        return new Date(date).toLocaleDateString('en-GB', options);
+    }
     const [minDate, setMinDate] = useState<string>('');
 
     const handleInputChange = (field: string, value: any) => {
@@ -1612,19 +1615,19 @@ const Flight: React.FC = () => {
                                                         },
                                                         {
                                                             accessor: 'departure_date',
-                                                            title: 'Journey Date|Time',
+                                                            title: 'Journey Date ',
                                                             sortable: true,
                                                             render: (row) => {
                                                                 const isMobileView = window.innerWidth <= 768;
                                                                 if (isMobileView) {
                                                                     return (
                                                                         <div className="table-row">
-                                                                            <span className="label">Journey Date|Time </span>
-                                                                            <span className="data">{formatDate(row.departure_date)}</span>
+                                                                            <span className="label">Journey Date  </span>
+                                                                            <span className="data">{formatDate2(row.departure_date)}</span>
                                                                         </div>
                                                                     );
                                                                 } else {
-                                                                    return formatDate(row.departure_date); // or return an empty string, or a different JSX element
+                                                                    return formatDate2(row.departure_date); // or return an empty string, or a different JSX element
                                                                 }
                                                             },
                                                         },
@@ -1847,19 +1850,19 @@ const Flight: React.FC = () => {
                                                         },
                                                         {
                                                             accessor: 'departure_date',
-                                                            title: 'Journey Date|Time',
+                                                            title: 'Journey Date ',
                                                             sortable: true,
                                                             render: (row) => {
                                                                 const isMobileView = window.innerWidth <= 768;
                                                                 if (isMobileView) {
                                                                     return (
                                                                         <div className="table-row">
-                                                                            <span className="label">Journey Date|Time </span>
-                                                                            <span className="data">{formatDate(row.departure_date)}</span>
+                                                                            <span className="label">Journey Date  </span>
+                                                                            <span className="data">{formatDate2(row.departure_date)}</span>
                                                                         </div>
                                                                     );
                                                                 } else {
-                                                                    return formatDate(row.departure_date); // or return an empty string, or a different JSX element
+                                                                    return formatDate2(row.departure_date); // or return an empty string, or a different JSX element
                                                                 }
                                                             },
                                                         },
@@ -2054,11 +2057,11 @@ const Flight: React.FC = () => {
                                                                     return (
                                                                         <div className="table-row">
                                                                             <span className="label">Journey Date </span>
-                                                                            <span className="data">{formatDate(row.departure_date)}</span>
+                                                                            <span className="data">{formatDate2(row.departure_date)}</span>
                                                                         </div>
                                                                     );
                                                                 } else {
-                                                                    return formatDate(row.departure_date); // or return an empty string, or a different JSX element
+                                                                    return formatDate2(row.departure_date); // or return an empty string, or a different JSX element
                                                                 }
                                                             },
                                                         },
@@ -2289,11 +2292,11 @@ const Flight: React.FC = () => {
                                                                     return (
                                                                         <div className="table-row">
                                                                             <span className="label">Journey Date </span>
-                                                                            <span className="data">{formatDate(row.departure_date)}</span>
+                                                                            <span className="data">{formatDate2(row.departure_date)}</span>
                                                                         </div>
                                                                     );
                                                                 } else {
-                                                                    return formatDate(row.departure_date); // or return an empty string, or a different JSX element
+                                                                    return formatDate2(row.departure_date); // or return an empty string, or a different JSX element
                                                                 }
                                                             },
                                                         },
@@ -2612,11 +2615,11 @@ const Flight: React.FC = () => {
                                                                     return (
                                                                         <div className="table-row">
                                                                             <span className="label">Journey Date</span>
-                                                                            <span className="data">{formatDate(row.departure_date)}</span>
+                                                                            <span className="data">{formatDate2(row.departure_date)}</span>
                                                                         </div>
                                                                     );
                                                                 } else {
-                                                                    return formatDate(row.departure_date); // or return an empty string, or a different JSX element
+                                                                    return formatDate2(row.departure_date); // or return an empty string, or a different JSX element
                                                                 }
                                                             },
                                                         },
@@ -2868,11 +2871,11 @@ const Flight: React.FC = () => {
                                                                     return (
                                                                         <div className="table-row">
                                                                             <span className="label">Journey Date</span>
-                                                                            <span className="data">{formatDate(row.departure_date)}</span>
+                                                                            <span className="data">{formatDate2(row.departure_date)}</span>
                                                                         </div>
                                                                     );
                                                                 } else {
-                                                                    return formatDate(row.departure_date); // or return an empty string, or a different JSX element
+                                                                    return formatDate2(row.departure_date); // or return an empty string, or a different JSX element
                                                                 }
                                                             },
                                                         },
@@ -3271,11 +3274,11 @@ const Flight: React.FC = () => {
                                                                     return (
                                                                         <div className="table-row">
                                                                             <span className="label">Journey Date</span>
-                                                                            <span className="data">{formatDate(row.departure_date)}</span>
+                                                                            <span className="data">{formatDate2(row.departure_date)}</span>
                                                                         </div>
                                                                     );
                                                                 } else {
-                                                                    return formatDate(row.departure_date); // or return an empty string, or a different JSX element
+                                                                    return formatDate2(row.departure_date); // or return an empty string, or a different JSX element
                                                                 }
                                                             },
                                                         },
@@ -3544,11 +3547,11 @@ const Flight: React.FC = () => {
                                                                     return (
                                                                         <div className="table-row">
                                                                             <span className="label">Journey Date</span>
-                                                                            <span className="data">{formatDate(row.departure_date)}</span>
+                                                                            <span className="data">{formatDate2(row.departure_date)}</span>
                                                                         </div>
                                                                     );
                                                                 } else {
-                                                                    return formatDate(row.departure_date); // or return an empty string, or a different JSX element
+                                                                    return formatDate2(row.departure_date); // or return an empty string, or a different JSX element
                                                                 }
                                                             },
                                                         },
@@ -3840,11 +3843,11 @@ const Flight: React.FC = () => {
                                                                     return (
                                                                         <div className="table-row">
                                                                             <span className="label">Journey Date</span>
-                                                                            <span className="data">{formatDate(row.departure_date)}</span>
+                                                                            <span className="data">{formatDate2(row.departure_date)}</span>
                                                                         </div>
                                                                     );
                                                                 } else {
-                                                                    return formatDate(row.departure_date); // or return an empty string, or a different JSX element
+                                                                    return formatDate2(row.departure_date); // or return an empty string, or a different JSX element
                                                                 }
                                                             },
                                                         },
@@ -4083,11 +4086,11 @@ const Flight: React.FC = () => {
                                                                     return (
                                                                         <div className="table-row">
                                                                             <span className="label">Journey Date</span>
-                                                                            <span className="data">{formatDate(row.departure_date)}</span>
+                                                                            <span className="data">{formatDate2(row.departure_date)}</span>
                                                                         </div>
                                                                     );
                                                                 } else {
-                                                                    return formatDate(row.departure_date); // or return an empty string, or a different JSX element
+                                                                    return formatDate2(row.departure_date); // or return an empty string, or a different JSX element
                                                                 }
                                                             },
                                                         },

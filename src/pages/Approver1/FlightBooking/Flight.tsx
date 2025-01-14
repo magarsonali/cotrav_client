@@ -55,7 +55,10 @@ const Flight : React.FC = () => {
     useEffect(() => {
         dispatch(setPageTitle('Flight Booking'));
     }, [dispatch]);
-
+    function formatDate2(date: string | Date): string {
+      const options: Intl.DateTimeFormatOptions = { day: '2-digit', month: 'short', year: 'numeric' };
+      return new Date(date).toLocaleDateString('en-GB', options);
+  }
     const isRtl = useSelector((state: IRootState) => state.themeConfig.rtlClass === 'rtl');
 
     const [page, setPage] = useState(1);
@@ -310,7 +313,7 @@ const Flight : React.FC = () => {
         XLSX.utils.book_append_sheet(workbook, worksheet, 'Report');
         XLSX.writeFile(workbook, 'Flight_Report.xlsx');
     };
-    //Unassigned
+   const [hasSbtAccess,setHasSBTAccess]=useState('');
     useEffect(() => {
         // Fetch data from API
         fetchData();
@@ -340,12 +343,95 @@ const Flight : React.FC = () => {
 
                 const responseData = await response.json();
                 const data = responseData.response;
+                const data2 = data.Bookings.has_auth_level_after_options;
+                 console.log(data2);
                 // const bookings = data.Bookings;
                 const Unassignedbookings = data.Bookings.filter((booking: any) => booking.booking_type === 'unassigned');
 
                 if (Array.isArray(Unassignedbookings)) {
                     setUnassignedRecords(Unassignedbookings);
                     setUnassignedRecordsData(Unassignedbookings.slice(0, pageSize));
+                } else {
+                    // console.error('Error: Response data is not an array');
+                }
+
+                const bookings = data.Bookings.filter((booking: any) => booking);
+                const assignedbookings = data.Bookings.filter((booking: any) => booking.booking_type == 'assigned');
+                setOne(bookings);
+
+                if (Array.isArray(assignedbookings)) {
+                    setassignedRecords(assignedbookings);
+                    setAssignedRecordsData(assignedbookings.slice(0, pageSize));
+                } else {
+                    // console.error('Error: Response data is not an array');
+                }
+                const archivedbookings = data.Bookings.filter((booking: any) => booking.booking_type === 'archived');
+
+                if (Array.isArray(archivedbookings)) {
+                    setArchivedRecords(archivedbookings);
+                    setArchivedRecordsData(archivedbookings.slice(0, pageSize));
+                } else {
+                    // console.error('Error: Response data is not an array');
+                }
+                const rejectedbookings = data.Bookings.filter((booking: any) => booking.booking_type === 'rejected');
+
+                if (Array.isArray(rejectedbookings)) {
+                    setCancelledRecords(rejectedbookings);
+                    setCancelledRecordsData(rejectedbookings.slice(0, pageSize));
+                } else {
+                    // console.error('Error: Response data is not an array');
+                }
+                const spocunbilled = data.Bookings.filter((booking: any) => booking.booking_type === 'unbilled');
+    
+                // console.log(pendingBookings);
+                if (Array.isArray(spocunbilled)) {
+                    setSpocapproRecords(spocunbilled);
+                    setSpocapproRecordsData(spocunbilled.slice(0, pageSize));
+                } else {
+                    console.error('Error: Response data is not an array');
+                }
+                const pendingBookings = data.Bookings.filter((booking: any) => booking.booking_type === 'pending_admin_approval');
+
+                // console.log(pendingBookings);
+                if (Array.isArray(pendingBookings)) {
+                    setAdminapproRecords(pendingBookings);
+                    setAdminapproRecordsData(pendingBookings.slice(0, pageSize));
+                } else {
+                    // console.error('Error: Response data is not an array');
+                }
+                const unbilled = data.Bookings.filter((booking: any) => booking.booking_type === 'cleared_for_billing');
+
+                // console.log(pendingBookings);
+                if (Array.isArray(unbilled)) {
+                    setUnbilledRecords(unbilled);
+                    setUnbilledRecordsData(unbilled.slice(0, pageSize));
+                } else {
+                    // console.error('Error: Response data is not an array');
+                }
+                const Undercorreaction = data.Bookings.filter((booking: any) => booking.booking_type === 'pending_correction');
+
+                // console.log(pendingBookings);
+                if (Array.isArray(Undercorreaction)) {
+                    setPendingRecords(Undercorreaction);
+                    setPendingRecordsData(Undercorreaction.slice(0, pageSize));
+                } else {
+                    // console.error('Error: Response data is not an array');
+                }
+                const billedBookings = data.Bookings.filter((booking: any) => booking.booking_type === 'billed');
+
+                // console.log(pendingBookings);
+                if (Array.isArray(billedBookings)) {
+                    setBillunpaidRecords(billedBookings);
+                    setBillunpaidRecordsData(billedBookings.slice(0, pageSize));
+                } else {
+                    // console.error('Error: Response data is not an array');
+                }
+                const paid = data.Bookings.filter((booking: any) => booking.booking_type === 'paid');
+
+                // console.log(pendingBookings);
+                if (Array.isArray(paid)) {
+                    setBillpaidRecords(paid);
+                    setBillpaidRecordsData(paid.slice(0, pageSize));
                 } else {
                     // console.error('Error: Response data is not an array');
                 }
@@ -386,50 +472,7 @@ const Flight : React.FC = () => {
     };
 
     //Assigned
-    useEffect(() => {
-        // Fetch data from API
-        fetchData1();
-    }, []);
-    const fetchData1 = async () => {
-        try {
-            if (access_token) {
-                // const access_token = '6b397908e5cd5e8ae6ccc113fbfbf6c2'; // Replace this with your actual access token
-                // const booking_type = 'assigned'; // Replace this with your actual status
-
-                const formData = new URLSearchParams();
-                formData.append('access_token', access_token);
-                // formData.append('booking_type', booking_type);
-
-                //console.log(JSON.stringify({ access_token, status }));
-                const response = await fetch(`${API_BASE_URL}/flights/getAllAuthoneFlightBookings`, {
-                    method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/x-www-form-urlencoded',
-                    },
-                    body: formData.toString(),
-                });
-
-                if (!response.ok) {
-                    throw new Error('Network response was not ok');
-                }
-
-                const responseData = await response.json();
-                const data = responseData.response;
-                const bookings = data.Bookings.filter((booking: any) => booking);
-                const assignedbookings = data.Bookings.filter((booking: any) => booking.booking_type == 'assigned');
-                setOne(bookings);
-
-                if (Array.isArray(assignedbookings)) {
-                    setassignedRecords(assignedbookings);
-                    setAssignedRecordsData(assignedbookings.slice(0, pageSize));
-                } else {
-                    // console.error('Error: Response data is not an array');
-                }
-            }
-        } catch (error) {
-            // console.error('Error fetching data');
-        }
-    };
+  
 
     useEffect(() => {
         setPage(1);
@@ -469,50 +512,7 @@ const Flight : React.FC = () => {
     };
 
     //Archived
-    useEffect(() => {
-        // Fetch data from API
-        fetchData2();
-    }, []);
-    const fetchData2 = async () => {
-        try {
-            if (access_token) {
-                // const access_token = '6b397908e5cd5e8ae6ccc113fbfbf6c2'; // Replace this with your actual access token
-                // const booking_type = 'archived'; // Replace this with your actual status
-
-                const formData = new URLSearchParams();
-                formData.append('access_token', access_token);
-                // formData.append('booking_type', booking_type);
-
-                //console.log(JSON.stringify({ access_token, status }));
-                const response = await fetch(`${API_BASE_URL}/flights/getAllAuthoneFlightBookings`, {
-                    method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/x-www-form-urlencoded',
-                    },
-                    body: formData.toString(),
-                });
-
-                if (!response.ok) {
-                    throw new Error('Network response was not ok');
-                }
-
-                const responseData = await response.json();
-                const data = responseData.response;
-                // const bookings = data.Bookings;
-                const archivedbookings = data.Bookings.filter((booking: any) => booking.booking_type === 'archived');
-
-                if (Array.isArray(archivedbookings)) {
-                    setArchivedRecords(archivedbookings);
-                    setArchivedRecordsData(archivedbookings.slice(0, pageSize));
-                } else {
-                    // console.error('Error: Response data is not an array');
-                }
-            }
-        } catch (error) {
-            // console.error('Error fetching data');
-        }
-    };
-
+ 
     useEffect(() => {
         setPage(1);
     }, [pageSize]);
@@ -550,50 +550,7 @@ const Flight : React.FC = () => {
     };
 
     //Cancelled
-    useEffect(() => {
-        // Fetch data from API
-        fetchData3();
-    }, []);
-    const fetchData3 = async () => {
-        try {
-            if (access_token) {
-                // const access_token = '6b397908e5cd5e8ae6ccc113fbfbf6c2'; // Replace this with your actual access token
-                // const booking_type = 'rejected'; // Replace this with your actual status
-
-                const formData = new URLSearchParams();
-                formData.append('access_token', access_token);
-                // formData.append('booking_type', booking_type);
-
-                //console.log(JSON.stringify({ access_token, status }));
-                const response = await fetch(`${API_BASE_URL}/flights/getAllAuthoneFlightBookings`, {
-                    method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/x-www-form-urlencoded',
-                    },
-                    body: formData.toString(),
-                });
-
-                if (!response.ok) {
-                    throw new Error('Network response was not ok');
-                }
-
-                const responseData = await response.json();
-                const data = responseData.response;
-                // const bookings = data.Bookings;
-                const rejectedbookings = data.Bookings.filter((booking: any) => booking.booking_type === 'rejected');
-
-                if (Array.isArray(rejectedbookings)) {
-                    setCancelledRecords(rejectedbookings);
-                    setCancelledRecordsData(rejectedbookings.slice(0, pageSize));
-                } else {
-                    // console.error('Error: Response data is not an array');
-                }
-            }
-        } catch (error) {
-            // console.error('Error fetching data');
-        }
-    };
-
+  
     useEffect(() => {
         setPage(1);
     }, [pageSize]);
@@ -632,48 +589,7 @@ const Flight : React.FC = () => {
     };
 
     //Spocapproval
-    useEffect(() => {
-        // Fetch data from API
-        SpocData();
-    }, []);
-
-    const SpocData = async () => {
-        try {
-            if (access_token) {
-                // const access_token = '9183df851e2d7d5ee6fe409d287d70d8'; // Replace this with your actual access token
-
-                const formData = new URLSearchParams();
-                formData.append('access_token', access_token);
-                // Fetch data from API
-
-                const response = await fetch(`${API_BASE_URL}/flights/getAllAuthoneFlightBookings`, {
-                    method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/x-www-form-urlencoded',
-                    },
-                    body: formData.toString(),
-                });
-
-                if (!response.ok) {
-                    throw new Error('Network response was not ok');
-                }
-
-                const responseData = await response.json();
-                const data = responseData.response;
-                const pendingBookings = data.Bookings.filter((booking: any) => booking.booking_type === 'unbilled');
-
-                // console.log(pendingBookings);
-                if (Array.isArray(pendingBookings)) {
-                    setSpocapproRecords(pendingBookings);
-                    setSpocapproRecordsData(pendingBookings.slice(0, pageSize));
-                } else {
-                    // console.error('Error: Response data is not an array');
-                }
-            }
-        } catch (error) {
-            // console.error('Error fetching data');
-        }
-    };
+  
 
     useEffect(() => {
         setPage(1);
@@ -713,48 +629,7 @@ const Flight : React.FC = () => {
     };
 
     //ADMIN Approval
-    useEffect(() => {
-        // Fetch data from API
-        AdminData();
-    }, []);
-
-    const AdminData = async () => {
-        try {
-            if (access_token) {
-                // const access_token = '9183df851e2d7d5ee6fe409d287d70d8'; // Replace this with your actual access token
-
-                const formData = new URLSearchParams();
-                formData.append('access_token', access_token);
-                // Fetch data from API
-
-                const response = await fetch(`${API_BASE_URL}/flights/getAllAuthoneFlightBookings`, {
-                    method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/x-www-form-urlencoded',
-                    },
-                    body: formData.toString(),
-                });
-
-                if (!response.ok) {
-                    throw new Error('Network response was not ok');
-                }
-
-                const responseData = await response.json();
-                const data = responseData.response;
-                const pendingBookings = data.Bookings.filter((booking: any) => booking.booking_type === 'pending_admin_approval');
-
-                // console.log(pendingBookings);
-                if (Array.isArray(pendingBookings)) {
-                    setAdminapproRecords(pendingBookings);
-                    setAdminapproRecordsData(pendingBookings.slice(0, pageSize));
-                } else {
-                    // console.error('Error: Response data is not an array');
-                }
-            }
-        } catch (error) {
-            // console.error('Error fetching data');
-        }
-    };
+   
     useEffect(() => {
         setPage(1);
     }, [pageSize]);
@@ -793,49 +668,7 @@ const Flight : React.FC = () => {
     };
 
     //clearForBilling
-    useEffect(() => {
-        // Fetch data from API
-        clearedData();
-    }, []);
-
-    const clearedData = async () => {
-        try {
-            if (access_token) {
-                // const access_token = '9183df851e2d7d5ee6fe409d287d70d8'; // Replace this with your actual access token
-                const user_type = 'approver1';
-                const formData = new URLSearchParams();
-                formData.append('access_token', access_token);
-                formData.append('user_type', user_type);
-                // Fetch data from API
-
-                const response = await fetch(`${API_BASE_URL}/flights/getAllAuthoneFlightBookings`, {
-                    method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/x-www-form-urlencoded',
-                    },
-                    body: formData.toString(),
-                });
-
-                if (!response.ok) {
-                    throw new Error('Network response was not ok');
-                }
-
-                const responseData = await response.json();
-                const data = responseData.response;
-                const pendingBookings = data.Bookings.filter((booking: any) => booking.booking_type === 'cleared_for_billing');
-
-                // console.log(pendingBookings);
-                if (Array.isArray(pendingBookings)) {
-                    setUnbilledRecords(pendingBookings);
-                    setUnbilledRecordsData(pendingBookings.slice(0, pageSize));
-                } else {
-                    // console.error('Error: Response data is not an array');
-                }
-            }
-        } catch (error) {
-            // console.error('Error fetching data');
-        }
-    };
+    
     useEffect(() => {
         setPage(1);
     }, [pageSize]);
@@ -874,49 +707,7 @@ const Flight : React.FC = () => {
     };
 
     //Undercorreaction
-    useEffect(() => {
-        // Fetch data from API
-        pendingData();
-    }, []);
-
-    const pendingData = async () => {
-        try {
-            if (access_token) {
-                // const access_token = '9183df851e2d7d5ee6fe409d287d70d8'; // Replace this with your actual access token
-                const user_type = 'approver1';
-                const formData = new URLSearchParams();
-                formData.append('access_token', access_token);
-                formData.append('user_type', user_type);
-                // Fetch data from API
-
-                const response = await fetch(`${API_BASE_URL}/flights/getAllAuthoneFlightBookings`, {
-                    method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/x-www-form-urlencoded',
-                    },
-                    body: formData.toString(),
-                });
-
-                if (!response.ok) {
-                    throw new Error('Network response was not ok');
-                }
-
-                const responseData = await response.json();
-                const data = responseData.response;
-                const pendingBookings = data.Bookings.filter((booking: any) => booking.booking_type === 'pending_correction');
-
-                // console.log(pendingBookings);
-                if (Array.isArray(pendingBookings)) {
-                    setPendingRecords(pendingBookings);
-                    setPendingRecordsData(pendingBookings.slice(0, pageSize));
-                } else {
-                    // console.error('Error: Response data is not an array');
-                }
-            }
-        } catch (error) {
-            // console.error('Error fetching data');
-        }
-    };
+  
     useEffect(() => {
         setPage(1);
     }, [pageSize]);
@@ -955,49 +746,7 @@ const Flight : React.FC = () => {
     };
 
     //BilledUNpaid
-    useEffect(() => {
-        // Fetch data from API
-        unpaidData();
-    }, []);
-
-    const unpaidData = async () => {
-        try {
-            if (access_token) {
-                // const access_token = '9183df851e2d7d5ee6fe409d287d70d8'; // Replace this with your actual access token
-                const user_type = 'approver1';
-                const formData = new URLSearchParams();
-                formData.append('access_token', access_token);
-                formData.append('user_type', user_type);
-                // Fetch data from API
-
-                const response = await fetch(`${API_BASE_URL}/flights/getAllAuthoneFlightBookings`, {
-                    method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/x-www-form-urlencoded',
-                    },
-                    body: formData.toString(),
-                });
-
-                if (!response.ok) {
-                    throw new Error('Network response was not ok');
-                }
-
-                const responseData = await response.json();
-                const data = responseData.response;
-                const billedBookings = data.Bookings.filter((booking: any) => booking.booking_type === 'billed');
-
-                // console.log(pendingBookings);
-                if (Array.isArray(billedBookings)) {
-                    setBillunpaidRecords(billedBookings);
-                    setBillunpaidRecordsData(billedBookings.slice(0, pageSize));
-                } else {
-                    // console.error('Error: Response data is not an array');
-                }
-            }
-        } catch (error) {
-            // console.error('Error fetching data');
-        }
-    };
+   
 
     useEffect(() => {
         setPage(1);
@@ -1037,49 +786,7 @@ const Flight : React.FC = () => {
     };
 
     //Billpaid
-    useEffect(() => {
-        // Fetch data from API
-        paidData();
-    }, []);
-
-    const paidData = async () => {
-        try {
-            if (access_token) {
-                // const access_token = '9183df851e2d7d5ee6fe409d287d70d8'; // Replace this with your actual access token
-                const user_type = 'approver1';
-                const formData = new URLSearchParams();
-                formData.append('access_token', access_token);
-                formData.append('user_type', user_type);
-                // Fetch data from API
-
-                const response = await fetch(`${API_BASE_URL}/flights/getAllAuthoneFlightBookings`, {
-                    method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/x-www-form-urlencoded',
-                    },
-                    body: formData.toString(),
-                });
-
-                if (!response.ok) {
-                    throw new Error('Network response was not ok');
-                }
-
-                const responseData = await response.json();
-                const data = responseData.response;
-                const pendingBookings = data.Bookings.filter((booking: any) => booking.booking_type === 'paid');
-
-                // console.log(pendingBookings);
-                if (Array.isArray(pendingBookings)) {
-                    setBillpaidRecords(pendingBookings);
-                    setBillpaidRecordsData(pendingBookings.slice(0, pageSize));
-                } else {
-                    // console.error('Error: Response data is not an array');
-                }
-            }
-        } catch (error) {
-            // console.error('Error fetching data');
-        }
-    };
+  
     useEffect(() => {
         setPage(1);
     }, [pageSize]);
@@ -1774,17 +1481,17 @@ const Flight : React.FC = () => {
                                                               return formatDate(row.booking_datetime); // or return an empty string, or a different JSX element
                                                             }
                                                           }, },
-                                                        { accessor: 'departure_date', title: 'Journey Date|Time	', sortable: true , render: (row) => {
+                                                        { accessor: 'departure_date', title: 'Journey Date 	', sortable: true , render: (row) => {
                                                             const isMobileView = window.innerWidth <= 768;
                                                             if (isMobileView) {
                                                               return (
                                                                 <div className="table-row">
-                                                                  <span className="label">Journey Date|Time	</span>
-                                                                  <span className="data">{formatDate(row.departure_date)}</span>
+                                                                  <span className="label">Journey Date 	</span>
+                                                                  <span className="data">{formatDate2(row.departure_date)}</span>
                                                                 </div>
                                                               );
                                                             } else {
-                                                              return formatDate(row.departure_date); // or return an empty string, or a different JSX element
+                                                              return formatDate2(row.departure_date); // or return an empty string, or a different JSX element
                                                             }
                                                           }, },
                                                           {
@@ -2006,17 +1713,17 @@ const Flight : React.FC = () => {
                                                               return formatDate(row.booking_datetime); // or return an empty string, or a different JSX element
                                                             }
                                                           }, },
-                                                        { accessor: 'departure_date', title: 'Journey Date|Time	', sortable: true , render: (row) => {
+                                                        { accessor: 'departure_date', title: 'Journey Date 	', sortable: true , render: (row) => {
                                                             const isMobileView = window.innerWidth <= 768;
                                                             if (isMobileView) {
                                                               return (
                                                                 <div className="table-row">
-                                                                  <span className="label">Journey Date|Time	</span>
-                                                                  <span className="data">{formatDate(row.departure_date)}</span>
+                                                                  <span className="label">Journey Date 	</span>
+                                                                  <span className="data">{formatDate2(row.departure_date)}</span>
                                                                 </div>
                                                               );
                                                             } else {
-                                                              return formatDate(row.departure_date); // or return an empty string, or a different JSX element
+                                                              return formatDate2(row.departure_date); // or return an empty string, or a different JSX element
                                                             }
                                                           }, },
                                                        
@@ -2144,17 +1851,17 @@ const Flight : React.FC = () => {
                                                               return formatDate(row.booking_datetime); // or return an empty string, or a different JSX element
                                                             }
                                                           }, },
-                                                        { accessor: 'departure_date', title: 'Journey Date|Time	', sortable: true , render: (row) => {
+                                                        { accessor: 'departure_date', title: 'Journey Date 	', sortable: true , render: (row) => {
                                                             const isMobileView = window.innerWidth <= 768;
                                                             if (isMobileView) {
                                                               return (
                                                                 <div className="table-row">
-                                                                  <span className="label">Journey Date|Time	</span>
-                                                                  <span className="data">{formatDate(row.departure_date)}</span>
+                                                                  <span className="label">Journey Date 	</span>
+                                                                  <span className="data">{formatDate2(row.departure_date)}</span>
                                                                 </div>
                                                               );
                                                             } else {
-                                                              return formatDate(row.departure_date); // or return an empty string, or a different JSX element
+                                                              return formatDate2(row.departure_date); // or return an empty string, or a different JSX element
                                                             }
                                                           }, },
                                                           {
@@ -2322,17 +2029,17 @@ const Flight : React.FC = () => {
                                                               return formatDate(row.booking_datetime); // or return an empty string, or a different JSX element
                                                             }
                                                           }, },
-                                                        { accessor: 'departure_date', title: 'Journey Date|Time	', sortable: true , render: (row) => {
+                                                        { accessor: 'departure_date', title: 'Journey Date 	', sortable: true , render: (row) => {
                                                             const isMobileView = window.innerWidth <= 768;
                                                             if (isMobileView) {
                                                               return (
                                                                 <div className="table-row">
-                                                                  <span className="label">Journey Date|Time	</span>
-                                                                  <span className="data">{formatDate(row.departure_date)}</span>
+                                                                  <span className="label">Journey Date 	</span>
+                                                                  <span className="data">{formatDate2(row.departure_date)}</span>
                                                                 </div>
                                                               );
                                                             } else {
-                                                              return formatDate(row.departure_date); // or return an empty string, or a different JSX element
+                                                              return formatDate2(row.departure_date); // or return an empty string, or a different JSX element
                                                             }
                                                           }, },
                                                           {
@@ -2582,17 +2289,17 @@ const Flight : React.FC = () => {
                                                               return formatDate(row.booking_datetime); // or return an empty string, or a different JSX element
                                                             }
                                                           }, },
-                                                        { accessor: 'departure_date', title: 'Journey Date|Time	', sortable: true , render: (row) => {
+                                                        { accessor: 'departure_date', title: 'Journey Date 	', sortable: true , render: (row) => {
                                                             const isMobileView = window.innerWidth <= 768;
                                                             if (isMobileView) {
                                                               return (
                                                                 <div className="table-row">
-                                                                  <span className="label">Journey Date|Time	</span>
-                                                                  <span className="data">{formatDate(row.departure_date)}</span>
+                                                                  <span className="label">Journey Date 	</span>
+                                                                  <span className="data">{formatDate2(row.departure_date)}</span>
                                                                 </div>
                                                               );
                                                             } else {
-                                                              return formatDate(row.departure_date); // or return an empty string, or a different JSX element
+                                                              return formatDate2(row.departure_date); // or return an empty string, or a different JSX element
                                                             }
                                                           }, },
                                                           { accessor: 'invoice_created', title: 'Invoice Date', sortable: true, render: (row) => {
@@ -2747,17 +2454,17 @@ const Flight : React.FC = () => {
                                                               return formatDate(row.booking_datetime); // or return an empty string, or a different JSX element
                                                             }
                                                           }, },
-                                                        { accessor: 'departure_date', title: 'Journey Date|Time	', sortable: true , render: (row) => {
+                                                        { accessor: 'departure_date', title: 'Journey Date 	', sortable: true , render: (row) => {
                                                             const isMobileView = window.innerWidth <= 768;
                                                             if (isMobileView) {
                                                               return (
                                                                 <div className="table-row">
-                                                                  <span className="label">Journey Date|Time	</span>
-                                                                  <span className="data">{formatDate(row.departure_date)}</span>
+                                                                  <span className="label">Journey Date 	</span>
+                                                                  <span className="data">{formatDate2(row.departure_date)}</span>
                                                                 </div>
                                                               );
                                                             } else {
-                                                              return formatDate(row.departure_date); // or return an empty string, or a different JSX element
+                                                              return formatDate2(row.departure_date); // or return an empty string, or a different JSX element
                                                             }
                                                           }, },
                                                           { accessor: 'invoice_created', title: 'Invoice Date', sortable: true, render: (row) => {
@@ -2950,17 +2657,17 @@ const Flight : React.FC = () => {
                                                               return formatDate(row.booking_datetime); // or return an empty string, or a different JSX element
                                                             }
                                                           }, },
-                                                        { accessor: 'departure_date', title: 'Journey Date|Time	', sortable: true , render: (row) => {
+                                                        { accessor: 'departure_date', title: 'Journey Date 	', sortable: true , render: (row) => {
                                                             const isMobileView = window.innerWidth <= 768;
                                                             if (isMobileView) {
                                                               return (
                                                                 <div className="table-row">
-                                                                  <span className="label">Journey Date|Time	</span>
-                                                                  <span className="data">{formatDate(row.departure_date)}</span>
+                                                                  <span className="label">Journey Date 	</span>
+                                                                  <span className="data">{formatDate2(row.departure_date)}</span>
                                                                 </div>
                                                               );
                                                             } else {
-                                                              return formatDate(row.departure_date); // or return an empty string, or a different JSX element
+                                                              return formatDate2(row.departure_date); // or return an empty string, or a different JSX element
                                                             }
                                                           }, },
                                                           { accessor: 'invoice_created', title: 'Invoice Date', sortable: true, render: (row) => {
@@ -3139,17 +2846,17 @@ const Flight : React.FC = () => {
                                                               return formatDate(row.booking_datetime); // or return an empty string, or a different JSX element
                                                             }
                                                           }, },
-                                                        { accessor: 'departure_date', title: 'Journey Date|Time	', sortable: true , render: (row) => {
+                                                        { accessor: 'departure_date', title: 'Journey Date 	', sortable: true , render: (row) => {
                                                             const isMobileView = window.innerWidth <= 768;
                                                             if (isMobileView) {
                                                               return (
                                                                 <div className="table-row">
-                                                                  <span className="label">Journey Date|Time	</span>
-                                                                  <span className="data">{formatDate(row.departure_date)}</span>
+                                                                  <span className="label">Journey Date 	</span>
+                                                                  <span className="data">{formatDate2(row.departure_date)}</span>
                                                                 </div>
                                                               );
                                                             } else {
-                                                              return formatDate(row.departure_date); // or return an empty string, or a different JSX element
+                                                              return formatDate2(row.departure_date); // or return an empty string, or a different JSX element
                                                             }
                                                           }, },
                                                           { accessor: 'invoice_created', title: 'Invoice Date', sortable: true, render: (row) => {
@@ -3345,17 +3052,17 @@ const Flight : React.FC = () => {
                                                               return formatDate(row.booking_datetime); // or return an empty string, or a different JSX element
                                                             }
                                                           }, },
-                                                        { accessor: 'departure_date', title: 'Journey Date|Time	', sortable: true , render: (row) => {
+                                                        { accessor: 'departure_date', title: 'Journey Date 	', sortable: true , render: (row) => {
                                                             const isMobileView = window.innerWidth <= 768;
                                                             if (isMobileView) {
                                                               return (
                                                                 <div className="table-row">
-                                                                  <span className="label">Journey Date|Time	</span>
-                                                                  <span className="data">{formatDate(row.departure_date)}</span>
+                                                                  <span className="label">Journey Date 	</span>
+                                                                  <span className="data">{formatDate2(row.departure_date)}</span>
                                                                 </div>
                                                               );
                                                             } else {
-                                                              return formatDate(row.departure_date); // or return an empty string, or a different JSX element
+                                                              return formatDate2(row.departure_date); // or return an empty string, or a different JSX element
                                                             }
                                                           }, },
                                                           
@@ -3512,17 +3219,17 @@ const Flight : React.FC = () => {
                                                               return formatDate(row.booking_datetime); // or return an empty string, or a different JSX element
                                                             }
                                                           }, },
-                                                        { accessor: 'departure_date', title: 'Journey Date|Time	', sortable: true , render: (row) => {
+                                                        { accessor: 'departure_date', title: 'Journey Date 	', sortable: true , render: (row) => {
                                                             const isMobileView = window.innerWidth <= 768;
                                                             if (isMobileView) {
                                                               return (
                                                                 <div className="table-row">
-                                                                  <span className="label">Journey Date|Time	</span>
-                                                                  <span className="data">{formatDate(row.departure_date)}</span>
+                                                                  <span className="label">Journey Date 	</span>
+                                                                  <span className="data">{formatDate2(row.departure_date)}</span>
                                                                 </div>
                                                               );
                                                             } else {
-                                                              return formatDate(row.departure_date); // or return an empty string, or a different JSX element
+                                                              return formatDate2(row.departure_date); // or return an empty string, or a different JSX element
                                                             }
                                                           }, },
                                                           

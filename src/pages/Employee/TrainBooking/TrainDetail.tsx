@@ -151,7 +151,7 @@ const ActiveUnassignedTrainDetail: React.FC = () => {
                     const data = responseData.response;
                     const Data = responseData.response.BookingDetail;
                     setBookingStatus(Data.booking_status);
-                    // console.log(data);
+                    // console.log(data.Feedback_type||[]);
                     setBooking_id(data.id || []);
                     setReference(data.reference_no);
                     setFeedbackTypes(data.Feedback_type || []);

@@ -75,7 +75,7 @@ const OrderSorting: React.FC = () => {
     const isRtl = useSelector((state: IRootState) => state.themeConfig.rtlClass === 'rtl');
 
     const [showPopup, setShowPopup] = useState<boolean>(false);
-
+const Admin_id = localStorage.getItem('admin_admin_id')=='1';
     const [modal1, setModal1] = useState(false);
     const [modal2, setModal2] = useState(false);
     // const [modal3, setModal3] = useState(false);
@@ -355,7 +355,7 @@ const OrderSorting: React.FC = () => {
                 formData.append('is_local', checkboxValues.is_local.toString());
                 formData.append('is_train', checkboxValues.is_train.toString());
                 formData.append('is_radio', checkboxValues.is_radio.toString());
-                console.log('Request Body:', formData.toString());
+                // console.log('Request Body:', formData.toString());
 
                 const confirmation = await Swal.fire({
                     title: 'Add New Spoc ',
@@ -928,6 +928,7 @@ const OrderSorting: React.FC = () => {
                                                                                     />
                                                                                     <span className="test2">Hotel</span>
                                                                                 </label>
+                                                                                {Admin_id && (
                                                                                 <label className="inline-flex">
                                                                                     <input
                                                                                         type="checkbox"
@@ -937,6 +938,7 @@ const OrderSorting: React.FC = () => {
                                                                                     />
                                                                                     <span className="test2">Radio</span>
                                                                                 </label>
+                                                                                )}
                                                                             </div>
                                                                             <div className="grid grid-cols-4">
                                                                                 <label className="inline-flex">
@@ -1179,6 +1181,7 @@ const OrderSorting: React.FC = () => {
                                                     </label>
                                                     <div className="row">
                                                         <div className=" grid grid-cols-4">
+                                                            {Admin_id && (
                                                             <label className="inline-flex ml-2">
                                                                 <input
                                                                     type="checkbox"
@@ -1188,6 +1191,7 @@ const OrderSorting: React.FC = () => {
                                                                 />
                                                                 <span className="test2">Radio</span>
                                                             </label>
+                                                            )}
                                                             <label className="inline-flex ml-2">
                                                                 <input
                                                                     type="checkbox"
