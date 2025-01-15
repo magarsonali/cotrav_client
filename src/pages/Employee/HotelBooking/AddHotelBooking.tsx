@@ -511,13 +511,14 @@ const formatForApi = (dateString: string) => {
                     const send_sms='1';
                     const send_email ='1';
                     // const token ='f1f3402b6adbcf051f458ade9733abbd';
-                    const user_type  ='userRole';
+                   const user_type='Employee'
+                    const is_cotrav_taxivaxi = '1';
 
                     const formData = new URLSearchParams();
                     formData.append('access_token', access_token);
                     formData.append('has_single_employee', '1');
                     formData.append('admin_id', Employee_admin_id);
-                    formData.append('user_type', user_type);
+                    formData.append('user', user_type);
                     formData.append('group_id', group_id);
                     formData.append('subgroup_id', subgroup_id);
                     formData.append('reason_booking', inputValues.bookingReason);
@@ -536,6 +537,7 @@ const formatForApi = (dateString: string) => {
                     formData.append('preferred_hotel', inputValues.Preferred);
                     formData.append('no_of_seats', numberOfEmployees.toString());
                     formData.append('city_id', selectedCityId||'');
+                    formData.append('is_cotrav_taxivaxi', is_cotrav_taxivaxi);
 
                   
                     // console.log('Form Data:', formData.toString());
@@ -582,13 +584,13 @@ const formatForApi = (dateString: string) => {
                     // console.log('hello');
                     const send_sms='1';
                     const send_email ='1';
-
-                    const user_type  ='userRole';
+                    const is_cotrav_taxivaxi = '1';
+                    const user_type  ='Employee';
                     const formData = new URLSearchParams();
                     formData.append('access_token', access_token);
                     formData.append('has_single_employee', '1');
                     formData.append('admin_id', admin_id);
-                    formData.append('user_type', user_type);
+                    formData.append('user', user_type);
                     formData.append('group_id', group_id);
                     formData.append('subgroup_id', subgroup_id);
                     formData.append('reason_booking', inputValues.bookingReason);
@@ -606,7 +608,7 @@ const formatForApi = (dateString: string) => {
                     formData.append('send_sms',send_sms);
                     formData.append('send_email',send_email);
                     formData.append('no_of_seats', numberOfEmployees.toString());
-
+                    formData.append('is_cotrav_taxivaxi', is_cotrav_taxivaxi);
                     formData.append('city_id', selectedCityId||'');
 
                   
@@ -655,10 +657,11 @@ const formatForApi = (dateString: string) => {
                     const send_sms='1';
                     const send_email ='1';
                     const room_occupancy ='single';
+                    const is_cotrav_taxivaxi = '1';
                     formData.append('access_token', access_token);
                     // formData.append('has_single_employee', hasSingleEmployee.toString());
                     formData.append('admin_id', admin_id);
-                    formData.append('user_type', user_type);
+                    formData.append('user', user_type);
                     formData.append('group_id', group_id);
                     formData.append('subgroup_id', subgroup_id);
                     formData.append('reason_booking', inputValues.bookingReason);
@@ -678,7 +681,7 @@ const formatForApi = (dateString: string) => {
                     formData.append('id_proof_no_1', '');
                     formData.append('send_sms',send_sms);
                     formData.append('send_email',send_email);
-
+                    formData.append('is_cotrav_taxivaxi', is_cotrav_taxivaxi);
                     const confirmation = await Swal.fire({
                         title: 'Confirm Booking',
                         text: 'Are you sure you want to add the hotel booking?',

@@ -369,14 +369,15 @@ const AddTaxiBookings: React.FC = () => {
                     });
                     return; // Stop execution if the locations are the same
                 }
-                // const user_type  ='userRole';
+                const user_type  ='Employee';
                 const send_sms = '1';
                 const send_email = '1';
+                const is_cotrav_taxivaxi = '1';
                 const formData = new URLSearchParams();
                 formData.append('access_token', access_token);
                 formData.append('has_single_employee', '1');
                 formData.append('admin_id', admin_id);
-                formData.append('user_type', user_type);
+                formData.append('user', user_type);
                 formData.append('group_id', group_id);
                 formData.append('subgroup_id', subgroup_id);
                 formData.append('reason_booking', inputValues.bookingReason);
@@ -394,6 +395,7 @@ const AddTaxiBookings: React.FC = () => {
                 formData.append('send_sms', send_sms);
                 formData.append('send_email', send_email);
                 formData.append('no_of_seats', numberOfEmployees.toString());
+                formData.append('is_cotrav_taxivaxi', is_cotrav_taxivaxi);
                 // console.log(formData.toString());
                 const confirmation = await Swal.fire({
                     title: 'Confirm Booking',

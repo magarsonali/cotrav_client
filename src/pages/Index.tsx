@@ -244,7 +244,7 @@ const LoginWithOTP = () => {
                 localStorage.setItem('emp_is_hotel',roleData.is_hotel);
                 localStorage.setItem('emp_is_flight',roleData.is_flight);
                 localStorage.setItem('emp_is_radio',roleData.is_radio);
-    // console.log(roleData.emp_id);
+                // console.log(roleData.is_bus);
                 navigate('/Employee/Dashboard', { replace: true });
                 break;
             case 'SPOC':
