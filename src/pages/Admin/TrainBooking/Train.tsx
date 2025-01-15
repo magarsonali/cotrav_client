@@ -1616,6 +1616,24 @@ const formatDate = (dateString: string) => {
                                                           return row.reference_no; // or return an empty string, or a different JSX element
                                                         }
                                                       },},
+                                                      {
+                                                        accessor: 'created_type',
+                                                        title: 'Raised by	',
+                                                        sortable: true,
+                                                        render: (row) => {
+                                                            const isMobileView = window.innerWidth <= 768; // adjust the breakpoint value as needed
+                                                            if (isMobileView) {
+                                                                return (
+                                                                    <div className="table-row">
+                                                                        <span className="label">Rasied by</span>
+                                                                        <span className="data">{row.created_type}</span>
+                                                                    </div>
+                                                                );
+                                                            } else {
+                                                                return row.created_type; // or return an empty string, or a different JSX element
+                                                            }
+                                                        },
+                                                    },
                                                     { accessor: 'user_name', title: 'Spoc Name', sortable: true, render: (row) => {
                                                         const isMobileView = window.innerWidth <= 768;
                                                         if (isMobileView) {
@@ -1796,6 +1814,24 @@ const formatDate = (dateString: string) => {
                                                           return row.reference_no; // or return an empty string, or a different JSX element
                                                         }
                                                       },},
+                                                      {
+                                                        accessor: 'created_type',
+                                                        title: 'Raised by	',
+                                                        sortable: true,
+                                                        render: (row) => {
+                                                            const isMobileView = window.innerWidth <= 768; // adjust the breakpoint value as needed
+                                                            if (isMobileView) {
+                                                                return (
+                                                                    <div className="table-row">
+                                                                        <span className="label">Rasied by</span>
+                                                                        <span className="data">{row.created_type}</span>
+                                                                    </div>
+                                                                );
+                                                            } else {
+                                                                return row.created_type; // or return an empty string, or a different JSX element
+                                                            }
+                                                        },
+                                                    },
                                                     { accessor: 'user_name', title: 'Spoc Name', sortable: true, render: (row) => {
                                                         const isMobileView = window.innerWidth <= 768;
                                                         if (isMobileView) {
@@ -1935,6 +1971,24 @@ const formatDate = (dateString: string) => {
                                                           return row.reference_no; // or return an empty string, or a different JSX element
                                                         }
                                                       },},
+                                                      {
+                                                        accessor: 'created_type',
+                                                        title: 'Raised by	',
+                                                        sortable: true,
+                                                        render: (row) => {
+                                                            const isMobileView = window.innerWidth <= 768; // adjust the breakpoint value as needed
+                                                            if (isMobileView) {
+                                                                return (
+                                                                    <div className="table-row">
+                                                                        <span className="label">Rasied by</span>
+                                                                        <span className="data">{row.created_type}</span>
+                                                                    </div>
+                                                                );
+                                                            } else {
+                                                                return row.created_type; // or return an empty string, or a different JSX element
+                                                            }
+                                                        },
+                                                    },
                                                     { accessor: 'user_name', title: 'Spoc Name', sortable: true , render: (row) => {
                                                         const isMobileView = window.innerWidth <= 768;
                                                         if (isMobileView) {
@@ -2113,6 +2167,24 @@ const formatDate = (dateString: string) => {
                                                           return row.reference_no; // or return an empty string, or a different JSX element
                                                         }
                                                       },},
+                                                      {
+                                                        accessor: 'created_type',
+                                                        title: 'Raised by	',
+                                                        sortable: true,
+                                                        render: (row) => {
+                                                            const isMobileView = window.innerWidth <= 768; // adjust the breakpoint value as needed
+                                                            if (isMobileView) {
+                                                                return (
+                                                                    <div className="table-row">
+                                                                        <span className="label">Rasied by</span>
+                                                                        <span className="data">{row.created_type}</span>
+                                                                    </div>
+                                                                );
+                                                            } else {
+                                                                return row.created_type; // or return an empty string, or a different JSX element
+                                                            }
+                                                        },
+                                                    },
                                                     { accessor: 'user_name', title: 'Spoc Name', sortable: true , render: (row) => {
                                                         const isMobileView = window.innerWidth <= 768;
                                                         if (isMobileView) {
@@ -2390,6 +2462,24 @@ const formatDate = (dateString: string) => {
                                                     //       return row.assessment_code; // or return an empty string, or a different JSX element
                                                     //     }
                                                     //   },},
+                                                    {
+                                                      accessor: 'created_type',
+                                                      title: 'Raised by	',
+                                                      sortable: true,
+                                                      render: (row) => {
+                                                          const isMobileView = window.innerWidth <= 768; // adjust the breakpoint value as needed
+                                                          if (isMobileView) {
+                                                              return (
+                                                                  <div className="table-row">
+                                                                      <span className="label">Rasied by</span>
+                                                                      <span className="data">{row.created_type}</span>
+                                                                  </div>
+                                                              );
+                                                          } else {
+                                                              return row.created_type; // or return an empty string, or a different JSX element
+                                                          }
+                                                      },
+                                                  },
                                                     { accessor: 'user_name', title: 'SPOC Name', sortable: true , render: (row) => {
                                                         const isMobileView = window.innerWidth <= 768;
                                                         if (isMobileView) {
@@ -2559,6 +2649,24 @@ const formatDate = (dateString: string) => {
                                                           return row.reference_no; // or return an empty string, or a different JSX element
                                                         }
                                                       }, },
+                                                      {
+                                                        accessor: 'created_type',
+                                                        title: 'Raised by	',
+                                                        sortable: true,
+                                                        render: (row) => {
+                                                            const isMobileView = window.innerWidth <= 768; // adjust the breakpoint value as needed
+                                                            if (isMobileView) {
+                                                                return (
+                                                                    <div className="table-row">
+                                                                        <span className="label">Rasied by</span>
+                                                                        <span className="data">{row.created_type}</span>
+                                                                    </div>
+                                                                );
+                                                            } else {
+                                                                return row.created_type; // or return an empty string, or a different JSX element
+                                                            }
+                                                        },
+                                                    },
                                                     // { accessor: 'assessment_code', title: 'Assessment Code', sortable: true , render: (row) => {
                                                     //     const isMobileView = window.innerWidth <= 768;
                                                     //     if (isMobileView) {
@@ -2886,6 +2994,24 @@ const formatDate = (dateString: string) => {
                                                       return row.reference_no; // or return an empty string, or a different JSX element
                                                     }
                                                   },},
+                                                  {
+                                                    accessor: 'created_type',
+                                                    title: 'Raised by	',
+                                                    sortable: true,
+                                                    render: (row) => {
+                                                        const isMobileView = window.innerWidth <= 768; // adjust the breakpoint value as needed
+                                                        if (isMobileView) {
+                                                            return (
+                                                                <div className="table-row">
+                                                                    <span className="label">Rasied by</span>
+                                                                    <span className="data">{row.created_type}</span>
+                                                                </div>
+                                                            );
+                                                        } else {
+                                                            return row.created_type; // or return an empty string, or a different JSX element
+                                                        }
+                                                    },
+                                                },
                                                 // { accessor: 'tour_type', title: 'Usage Type	', sortable: true },
                                                 { accessor: 'user_name', title: 'SPOC Name	', sortable: true, render: (row) => {
                                                     const isMobileView = window.innerWidth <= 768;
@@ -3082,6 +3208,24 @@ const formatDate = (dateString: string) => {
                                                       return row.reference_no; // or return an empty string, or a different JSX element
                                                     }
                                                   }, },
+                                                  {
+                                                    accessor: 'created_type',
+                                                    title: 'Raised by	',
+                                                    sortable: true,
+                                                    render: (row) => {
+                                                        const isMobileView = window.innerWidth <= 768; // adjust the breakpoint value as needed
+                                                        if (isMobileView) {
+                                                            return (
+                                                                <div className="table-row">
+                                                                    <span className="label">Rasied by</span>
+                                                                    <span className="data">{row.created_type}</span>
+                                                                </div>
+                                                            );
+                                                        } else {
+                                                            return row.created_type; // or return an empty string, or a different JSX element
+                                                        }
+                                                    },
+                                                },
                                                 // { accessor: 'user_name', title: 'Assessment Code', sortable: true },
                                                 // { accessor: 'tour_type', title: 'Usage Type	', sortable: true },
                                                 { accessor: 'user_name', title: 'SPOC Name	', sortable: true , render: (row) => {
@@ -3267,6 +3411,7 @@ const formatDate = (dateString: string) => {
                                                           return row.reference_no; // or return an empty string, or a different JSX element
                                                         }
                                                       },},
+                                                    
                                                     { accessor: '', title: 'Bill ID|Date', sortable: true, render: (rowData) => {
                                                         const isMobileView = window.innerWidth <= 768;
                                                         if (isMobileView) {
@@ -3280,7 +3425,24 @@ const formatDate = (dateString: string) => {
                                                           return <span>{rowData.bill_reference_no}|<br/>{formatDate(rowData.bill_date)}</span>; // or return an empty string, or a different JSX element
                                                         }
                                                       },},
-                                                    
+                                                      {
+                                                        accessor: 'created_type',
+                                                        title: 'Raised by	',
+                                                        sortable: true,
+                                                        render: (row) => {
+                                                            const isMobileView = window.innerWidth <= 768; // adjust the breakpoint value as needed
+                                                            if (isMobileView) {
+                                                                return (
+                                                                    <div className="table-row">
+                                                                        <span className="label">Rasied by</span>
+                                                                        <span className="data">{row.created_type}</span>
+                                                                    </div>
+                                                                );
+                                                            } else {
+                                                                return row.created_type; // or return an empty string, or a different JSX element
+                                                            }
+                                                        },
+                                                    },
                                                     { accessor: 'user_name', title: 'SPOC Name	', sortable: true , render: (row) => {
                                                         const isMobileView = window.innerWidth <= 768;
                                                         if (isMobileView) {
@@ -3450,7 +3612,24 @@ const formatDate = (dateString: string) => {
                                                           return <span>{rowData.bill_reference_no}|<br/>{formatDate(rowData.bill_date)}</span>; // or return an empty string, or a different JSX element
                                                         }
                                                       },},
-                                                    
+                                                      {
+                                                        accessor: 'created_type',
+                                                        title: 'Raised by	',
+                                                        sortable: true,
+                                                        render: (row) => {
+                                                            const isMobileView = window.innerWidth <= 768; // adjust the breakpoint value as needed
+                                                            if (isMobileView) {
+                                                                return (
+                                                                    <div className="table-row">
+                                                                        <span className="label">Rasied by</span>
+                                                                        <span className="data">{row.created_type}</span>
+                                                                    </div>
+                                                                );
+                                                            } else {
+                                                                return row.created_type; // or return an empty string, or a different JSX element
+                                                            }
+                                                        },
+                                                    },
                                                     { accessor: 'user_name', title: 'SPOC Name	', sortable: true, render: (row) => {
                                                         const isMobileView = window.innerWidth <= 768;
                                                         if (isMobileView) {
