@@ -54,6 +54,7 @@ interface FlightOption {
     departure_time: string;
     arrival_time: string;
     return_date: string;
+    is_approved:string;
 }
 const Flight: React.FC = () => {
     useAuth();
@@ -1030,23 +1031,38 @@ const Flight: React.FC = () => {
         );
     };
     const renderActionButton = (rowData: any) => {
-        if (rowData.is_flight_options_available === '1') {
-            return (
-                <button
-                    className="btn btn-primary details-button"
-                    onClick={() => {
-                        handleDetailsButtonClick(rowData);
-                    }}
-                >
-                    Flight Details
-                </button>
-            );
-        } else {
-            return null;
-        }
-    };
+      if (rowData.is_flight_options_available === '1') {
+          return (
+              <button
+                  className="btn btn-primary details-button"
+                  onClick={() => {
+                      handleDetailsButtonClick(rowData);
+                  }}
+              >
+                  Flight Details
+              </button>
+          );
+      }
+      //  else if (rowData.is_approved === '1') {
+      //     return (
+      //         <button
+      //             className="btn btn-primary details-button"
+      //             onClick={() => {
+      //                 handleDetailsButtonClick(rowData);
+      //             }}
+      //         >
+      //             Reselect Flight Details
+      //         </button>
+      //     );
+      // }
+       else {
+          return null;
+      }
+  };
+  
     const [modal6, setModal6] = useState(false);
     const [flightOptions, setFlightOptions] = useState<FlightOption[]>([]);
+    
     const handleDetailsButtonClick = async (rowData: any) => {
         try {
             if (access_token) {
@@ -1097,19 +1113,21 @@ const Flight: React.FC = () => {
                 : prev.filter((id) => id !== value); // Remove flight ID
         });
     };
-    const handleApproveFlightSBT = async (selectedCityId: any) => {
+
+    const handleApproveFlightSBT = async (selectedFlights: any) => {
         try {
             if (access_token) {
-                // const reference_no = rowData.reference_no;
-                const id = selectedCityId;
+                const id = JSON.stringify(selectedFlights);
+
                 const formData = new URLSearchParams();
                 formData.append('access_token', access_token);
-                formData.append('booking_id', id);
-                // console.log(formData.toString());
+                formData.append('flight_option_ids', id); // Append the correctly formatted ID
+
+                console.log('Form Data:', formData.toString());
+
                 const confirmation = await Swal.fire({
-                    title: 'Approve Booking',
-                    // text: 'Are you sure you want to approve this taxi booking?',
-                    html: `<span style="color: green;">Are you sure you want to approve this flight booking?</span>`,
+                    title: 'Approve Options',
+                    html: `<span style="color: green;">Are you sure you want to approve this flight option?</span>`,
                     showCancelButton: true,
                     confirmButtonColor: '#008000',
                     cancelButtonColor: '#3085d6',
@@ -1120,9 +1138,8 @@ const Flight: React.FC = () => {
                 if (confirmation.isConfirmed) {
                     // Immediately show "Accepted"
                     Swal.fire({
-                        title: 'Booking Approved',
-                        html: `<span style="color: green;">The booking has been successfully approved</span>`,
-
+                        title: 'Options Approved',
+                        html: `<span style="color: green;">The options have been successfully approved</span>`,
                         icon: 'success',
                         customClass: 'sweet-alerts',
                     });
@@ -1139,24 +1156,14 @@ const Flight: React.FC = () => {
                     });
 
                     const data = await response.json();
-                    if (response.ok && data.success == '1') {
-                        // Display success message
-
-                        // Set a timeout to transition from "Accepted" to hidden after 2 seconds
-                        setTimeout(() => {
-                            setAcceptIds((prevIds) => prevIds.filter((acceptId) => acceptId !== id));
-                            setHiddenIds((prevIds) => {
-                                const newHiddenIds = [...prevIds, id];
-                                localStorage.setItem('hiddenIds', JSON.stringify(newHiddenIds));
-                                return newHiddenIds;
-                            });
-                        }, 50000);
+                    console.log(data);
+                    if (response.ok && data.success === '1') {
+                        setModal6(false);
                     } else {
                         // Handle error or display error message
                         Swal.fire({
-                            title: 'Time Limit Exceeded',
-
-                            text: 'You can no longer approve the booking as the time limit has passed..',
+                            title: 'Something Went Wrong',
+                            text: 'Please Try Later',
                             icon: 'error',
                             customClass: 'sweet-alerts',
                         });
@@ -1164,8 +1171,6 @@ const Flight: React.FC = () => {
                 }
             }
         } catch (error) {
-            //   console.error('Error accepting booking:', error);
-            // Handle error, e.g., display a generic error message
             Swal.fire({
                 title: 'Error',
                 text: 'An error occurred while processing your request. Please try again later.',
@@ -1173,6 +1178,7 @@ const Flight: React.FC = () => {
             });
         }
     };
+
     useEffect(() => {
         // Retrieve hidden IDs from local storage on initial load
         const storedHiddenIds = localStorage.getItem('hiddenIds');
@@ -1248,13 +1254,16 @@ const Flight: React.FC = () => {
                                                         {flightOptions.map((Flights, index) => (
                                                             <tr key={index} className="hover:bg-gray-50">
                                                                 <td className="border border-gray-300 text-xs px-4 py-2">
-                                                                    <input
-                                                                        type="checkbox"
-                                                                        value={Flights.flight_no}
-                                                                        onChange={(e) => handleCheckboxChange(e, Flights)}
-                                                                        disabled={selectedFlights.length >= 2 && !selectedFlights.includes(Flights.flight_no)}
-                                                                        className="form-checkbox h-4 w-4 text-blue-600"
-                                                                    />
+                                                                <input
+                                    type="checkbox"
+                                    value={Flights.id}
+                                    onChange={(e) => handleCheckboxChange(e, Flights)}
+                                    disabled={
+                                        Flights.is_approved === '1' || 
+                                        (selectedFlights.length >= 2 && !selectedFlights.includes(Flights.id))
+                                    }
+                                    className="form-checkbox h-4 w-4 text-blue-600"
+                                />
                                                                 </td>
                                                                 <td className="border border-gray-300 text-xs px-4 py-2">
                                                                     {Flights.flight_no} <br />
@@ -1272,8 +1281,8 @@ const Flight: React.FC = () => {
                                             {/* Close Button */}
 
                                             <div className="mt-8 flex items-center justify-end">
-                                                <button type="button" className="btn btn-success" onClick={handleApproveFlightSBT}>
-                                                    Approve
+                                                <button className="btn btn-success" onClick={() => handleApproveFlightSBT(selectedFlights)}>
+                                                    Approve Flights
                                                 </button>
                                             </div>
                                         </div>
@@ -1592,6 +1601,25 @@ const Flight: React.FC = () => {
                                                                 }
                                                             },
                                                         },
+                                                      {
+                                                          accessor: 'created_type',
+                                                          title: 'Raised by ',
+                                                          sortable: true,
+                                                          render: (row) => {
+                                                              const isMobileView = window.innerWidth <= 768; // adjust the breakpoint value as needed
+                                                              if (isMobileView) {
+                                                                  return (
+                                                                      <div className="table-row">
+                                                                          <span className="label">Rasied by</span>
+                                                                          <span className="data">{row.created_type}</span>
+                                                                      </div>
+                                                                  );
+                                                              } else {
+                                                                  return row.created_type; // or return an empty string, or a different JSX element
+                                                              }
+                                                          },
+                                                      },
+                                                    
                                                         {
                                                             accessor: 'user_name',
                                                             title: 'SPOC Name',
@@ -1877,6 +1905,25 @@ const Flight: React.FC = () => {
                                                                 }
                                                             },
                                                         },
+                                                      {
+                                                          accessor: 'created_type',
+                                                          title: 'Raised by ',
+                                                          sortable: true,
+                                                          render: (row) => {
+                                                              const isMobileView = window.innerWidth <= 768; // adjust the breakpoint value as needed
+                                                              if (isMobileView) {
+                                                                  return (
+                                                                      <div className="table-row">
+                                                                          <span className="label">Rasied by</span>
+                                                                          <span className="data">{row.created_type}</span>
+                                                                      </div>
+                                                                  );
+                                                              } else {
+                                                                  return row.created_type; // or return an empty string, or a different JSX element
+                                                              }
+                                                          },
+                                                      },
+                                                    
                                                         {
                                                             accessor: 'user_name',
                                                             title: 'SPOC Name',
@@ -2051,6 +2098,25 @@ const Flight: React.FC = () => {
                                                                 }
                                                             },
                                                         },
+                                                      {
+                                                          accessor: 'created_type',
+                                                          title: 'Raised by ',
+                                                          sortable: true,
+                                                          render: (row) => {
+                                                              const isMobileView = window.innerWidth <= 768; // adjust the breakpoint value as needed
+                                                              if (isMobileView) {
+                                                                  return (
+                                                                      <div className="table-row">
+                                                                          <span className="label">Rasied by</span>
+                                                                          <span className="data">{row.created_type}</span>
+                                                                      </div>
+                                                                  );
+                                                              } else {
+                                                                  return row.created_type; // or return an empty string, or a different JSX element
+                                                              }
+                                                          },
+                                                      },
+                                                    
                                                         {
                                                             accessor: 'user_name',
                                                             title: 'SPOC Name',
@@ -2265,6 +2331,25 @@ const Flight: React.FC = () => {
                                                                 }
                                                             },
                                                         },
+                                                      {
+                                                          accessor: 'created_type',
+                                                          title: 'Raised by ',
+                                                          sortable: true,
+                                                          render: (row) => {
+                                                              const isMobileView = window.innerWidth <= 768; // adjust the breakpoint value as needed
+                                                              if (isMobileView) {
+                                                                  return (
+                                                                      <div className="table-row">
+                                                                          <span className="label">Rasied by</span>
+                                                                          <span className="data">{row.created_type}</span>
+                                                                      </div>
+                                                                  );
+                                                              } else {
+                                                                  return row.created_type; // or return an empty string, or a different JSX element
+                                                              }
+                                                          },
+                                                      },
+                                                    
                                                         {
                                                             accessor: 'user_name',
                                                             title: 'SPOC Name',
@@ -2561,6 +2646,25 @@ const Flight: React.FC = () => {
                                                                 }
                                                             },
                                                         },
+                                                      {
+                                                          accessor: 'created_type',
+                                                          title: 'Raised by ',
+                                                          sortable: true,
+                                                          render: (row) => {
+                                                              const isMobileView = window.innerWidth <= 768; // adjust the breakpoint value as needed
+                                                              if (isMobileView) {
+                                                                  return (
+                                                                      <div className="table-row">
+                                                                          <span className="label">Rasied by</span>
+                                                                          <span className="data">{row.created_type}</span>
+                                                                      </div>
+                                                                  );
+                                                              } else {
+                                                                  return row.created_type; // or return an empty string, or a different JSX element
+                                                              }
+                                                          },
+                                                      },
+                                                    
                                                         {
                                                             accessor: 'user_name',
                                                             title: 'SPOC Name',
@@ -2770,6 +2874,25 @@ const Flight: React.FC = () => {
                                                                 }
                                                             },
                                                         },
+                                                      {
+                                                          accessor: 'created_type',
+                                                          title: 'Raised by ',
+                                                          sortable: true,
+                                                          render: (row) => {
+                                                              const isMobileView = window.innerWidth <= 768; // adjust the breakpoint value as needed
+                                                              if (isMobileView) {
+                                                                  return (
+                                                                      <div className="table-row">
+                                                                          <span className="label">Rasied by</span>
+                                                                          <span className="data">{row.created_type}</span>
+                                                                      </div>
+                                                                  );
+                                                              } else {
+                                                                  return row.created_type; // or return an empty string, or a different JSX element
+                                                              }
+                                                          },
+                                                      },
+                                                    
                                                         {
                                                             accessor: 'user_name',
                                                             title: 'SPOC Name',
@@ -3033,6 +3156,25 @@ const Flight: React.FC = () => {
                                                                 }
                                                             },
                                                         },
+                                                      {
+                                                          accessor: 'created_type',
+                                                          title: 'Raised by ',
+                                                          sortable: true,
+                                                          render: (row) => {
+                                                              const isMobileView = window.innerWidth <= 768; // adjust the breakpoint value as needed
+                                                              if (isMobileView) {
+                                                                  return (
+                                                                      <div className="table-row">
+                                                                          <span className="label">Rasied by</span>
+                                                                          <span className="data">{row.created_type}</span>
+                                                                      </div>
+                                                                  );
+                                                              } else {
+                                                                  return row.created_type; // or return an empty string, or a different JSX element
+                                                              }
+                                                          },
+                                                      },
+                                                    
                                                         {
                                                             accessor: 'user_name',
                                                             title: 'SPOC Name',
@@ -3278,6 +3420,25 @@ const Flight: React.FC = () => {
                                                                 }
                                                             },
                                                         },
+                                                      {
+                                                          accessor: 'created_type',
+                                                          title: 'Raised by ',
+                                                          sortable: true,
+                                                          render: (row) => {
+                                                              const isMobileView = window.innerWidth <= 768; // adjust the breakpoint value as needed
+                                                              if (isMobileView) {
+                                                                  return (
+                                                                      <div className="table-row">
+                                                                          <span className="label">Rasied by</span>
+                                                                          <span className="data">{row.created_type}</span>
+                                                                      </div>
+                                                                  );
+                                                              } else {
+                                                                  return row.created_type; // or return an empty string, or a different JSX element
+                                                              }
+                                                          },
+                                                      },
+                                                    
                                                         {
                                                             accessor: 'user_name',
                                                             title: 'SPOC Name',
@@ -3546,6 +3707,25 @@ const Flight: React.FC = () => {
                                                                 }
                                                             },
                                                         },
+                                                      {
+                                                          accessor: 'created_type',
+                                                          title: 'Raised by ',
+                                                          sortable: true,
+                                                          render: (row) => {
+                                                              const isMobileView = window.innerWidth <= 768; // adjust the breakpoint value as needed
+                                                              if (isMobileView) {
+                                                                  return (
+                                                                      <div className="table-row">
+                                                                          <span className="label">Rasied by</span>
+                                                                          <span className="data">{row.created_type}</span>
+                                                                      </div>
+                                                                  );
+                                                              } else {
+                                                                  return row.created_type; // or return an empty string, or a different JSX element
+                                                              }
+                                                          },
+                                                      },
+                                                    
                                                         {
                                                             accessor: 'user_name',
                                                             title: 'SPOC Name',
@@ -3762,8 +3942,27 @@ const Flight: React.FC = () => {
                                                             },
                                                         },
                                                         {
+                                                            accessor: 'created_type',
+                                                            title: 'Raised by ',
+                                                            sortable: true,
+                                                            render: (row) => {
+                                                                const isMobileView = window.innerWidth <= 768; // adjust the breakpoint value as needed
+                                                                if (isMobileView) {
+                                                                    return (
+                                                                        <div className="table-row">
+                                                                            <span className="label">Rasied by</span>
+                                                                            <span className="data">{row.created_type}</span>
+                                                                        </div>
+                                                                    );
+                                                                } else {
+                                                                    return row.created_type; // or return an empty string, or a different JSX element
+                                                                }
+                                                            },
+                                                        },
+                                                      
+                                                        {
                                                             accessor: 'user_name',
-                                                            title: 'SPOC   Name',
+                                                            title: 'SPOC Name',
                                                             sortable: true,
                                                             render: (row) => {
                                                                 const isMobileView = window.innerWidth <= 768;

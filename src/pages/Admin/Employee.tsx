@@ -60,7 +60,7 @@ interface InputState {
     department: string;
     designation: string;
     id: string;
-    has_booking_access: string;
+    has_booking_access: string[]; 
     subgroup_name: string;
 }
 interface City {
@@ -123,7 +123,7 @@ const Employee: React.FC = () => {
         id: '',
         spoc_id: '',
         subgroup_name: '',
-        has_booking_access: "",
+        has_booking_access: [],
     });
 
     useEffect(() => {
@@ -312,20 +312,29 @@ const Employee: React.FC = () => {
 
     const [selectedIds, setSelectedIds] = useState<string[]>([]);
 
-    const handleSelectChange = (
-        selectedOptions: MultiValue<serviceoption>, // Correctly type the options
-        // Add the action meta parameter if needed
-    ) => {
-
-        const ids = selectedOptions.map((option) => option.value);
+    // const handleSelectChange = (
+    //     selectedOptions: MultiValue<serviceoption>, // Correctly type the options
+    //     actionMeta: ActionMeta<serviceoption> // Add the action meta parameter if needed
+    // ) => {
+    //     const ids = selectedOptions.map((option) => option.value);
+    //     setSelectedIds(ids);
+    // };
+    const handleSelectChange = (selectedOptions: MultiValue<serviceoption>) => {
+        const ids = selectedOptions.map((option) => option.value); // `ids` is a string[]
         setSelectedIds(ids);
-
+        setInputValues((prevValues) => ({
+            ...prevValues,
+            has_booking_access: ids, // Correct: `has_booking_access` is a string[]
+        }));
+    
         setErrors((prevErrors) => ({
             ...prevErrors,
-            has_booking_access: '',
-            
+            has_booking_access: [], // Clear the error by setting it to an empty array
         }));
     };
+    
+    
+    
     // console.log(selectedIds);
 
     useEffect(() => {
@@ -399,7 +408,7 @@ const Employee: React.FC = () => {
     };
     const validateForm = () => {
         const newErrors: Partial<InputState> = {};
-
+    
         // Check required fields
         if (!inputValues.people_cid) newErrors.people_cid = 'Employee ID is required';
         if (!inputValues.people_name) newErrors.people_name = 'Employee Name is required';
@@ -408,7 +417,7 @@ const Employee: React.FC = () => {
         } else if (inputValues.people_contact.length !== 10) {
             newErrors.people_contact = 'Contact number must be 10 digits long';
         }
-
+    
         if (!inputValues.people_email) {
             newErrors.people_email = 'Email is required';
         } else if (!/\S+@\S+\.\S+/.test(inputValues.people_email)) {
@@ -423,13 +432,29 @@ const Employee: React.FC = () => {
         } else if (inputValues.aadhar_card_number.length !== 12) {
             newErrors.aadhar_card_number = 'Aadhar card number must be 12 digits long';
         }
-
-        // if (!inputValues.has_booking_access) {
-        //     newErrors.has_booking_access = 'Please select at least one service type';
-        // }
+    
+        // Ensure `has_booking_access` is always an array of strings
+        let hasBookingAccess: string[] = [];
+        if (typeof inputValues.has_booking_access === 'string') {
+            hasBookingAccess = [inputValues.has_booking_access]; // Convert string to array if it's a single string
+        } else if (Array.isArray(inputValues.has_booking_access)) {
+            hasBookingAccess = inputValues.has_booking_access; // If it's already an array, use it
+        }
+    
+        // Assign the converted value back to inputValues (although this step may not be necessary in your case)
+        inputValues.has_booking_access = hasBookingAccess;
+    
+        // Check if `has_booking_access` array is empty
+        if (hasBookingAccess.length === 0) {
+            newErrors.has_booking_access = ['Please select at least one service type']; // Assign an array as the error
+        }
+    
         setErrors(newErrors);
         return Object.keys(newErrors).length === 0;
     };
+    
+    
+    
 
     const validateForm2 = () => {
         const newErrors: Partial<InputState> = {};
@@ -512,7 +537,7 @@ const Employee: React.FC = () => {
                             id: '',
                             spoc_id: '',
                             subgroup_name: '',
-                            has_booking_access: '',
+                            has_booking_access: [],
                         });
                         navigate('/Admin/Employee', { state: { message } });
                     } else {
@@ -776,7 +801,7 @@ const Employee: React.FC = () => {
             id: '',
             spoc_id: '',
             subgroup_name: '',
-            has_booking_access: '',
+            has_booking_access: [],
         });
     };
     const customStyles: StylesConfig = {
@@ -1294,17 +1319,17 @@ const Employee: React.FC = () => {
                                                         // value={serviceTypeOptions.filter(option =>
                                                         //     inputValues.has_booking_access.includes(option.value)
                                                         // )}
-                                                        onChange={() => { handleSelectChange  }}
+                                                        onChange={handleSelectChange}
 
 
                                                     />
 
                                                 </div>
-                                                {/* {errors.has_booking_access && (
+                                                {errors.has_booking_access && (
                                                     <div className="error sm:pl-[calc(27%+0.5rem)] sm:text-sm mt-1">
                                                         {errors.has_booking_access}
                                                     </div>
-                                                )} */}
+                                                )}
                                             </form>
 
                                             <div className="mt-8 flex items-center justify-end">

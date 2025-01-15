@@ -1802,6 +1802,24 @@ setAcceptIds((prevIds) => [...prevIds, id]);
                                                               return row.tour_type; // or return an empty string, or a different JSX element
                                                             }
                                                           }, },
+                                                          {
+                                                            accessor: 'created_type',
+                                                            title: 'Raised by ',
+                                                            sortable: true,
+                                                            render: (row) => {
+                                                                const isMobileView = window.innerWidth <= 768; // adjust the breakpoint value as needed
+                                                                if (isMobileView) {
+                                                                    return (
+                                                                        <div className="table-row">
+                                                                            <span className="label">Rasied by</span>
+                                                                            <span className="data">{row.created_type}</span>
+                                                                        </div>
+                                                                    );
+                                                                } else {
+                                                                    return row.created_type; // or return an empty string, or a different JSX element
+                                                                }
+                                                            },
+                                                        },
                                                         { accessor: 'user_name', title: 'SPOC Name', sortable: true , render: (row) => {
                                                             const isMobileView = window.innerWidth <= 768;
                                                             if (isMobileView) {
@@ -2054,6 +2072,24 @@ setAcceptIds((prevIds) => [...prevIds, id]);
                                                               return row.tour_type; // or return an empty string, or a different JSX element
                                                             }
                                                           },},
+                                                          {
+                                                            accessor: 'created_type',
+                                                            title: 'Raised by ',
+                                                            sortable: true,
+                                                            render: (row) => {
+                                                                const isMobileView = window.innerWidth <= 768; // adjust the breakpoint value as needed
+                                                                if (isMobileView) {
+                                                                    return (
+                                                                        <div className="table-row">
+                                                                            <span className="label">Rasied by</span>
+                                                                            <span className="data">{row.created_type}</span>
+                                                                        </div>
+                                                                    );
+                                                                } else {
+                                                                    return row.created_type; // or return an empty string, or a different JSX element
+                                                                }
+                                                            },
+                                                        },
                                                         { accessor: 'user_name', title: 'SPOC Name', sortable: true, render: (row) => {
                                                             const isMobileView = window.innerWidth <= 768;
                                                             if (isMobileView) {
@@ -2226,6 +2262,24 @@ setAcceptIds((prevIds) => [...prevIds, id]);
                                                               return row.tour_type; // or return an empty string, or a different JSX element
                                                             }
                                                           },},
+                                                          {
+                                                            accessor: 'created_type',
+                                                            title: 'Raised by ',
+                                                            sortable: true,
+                                                            render: (row) => {
+                                                                const isMobileView = window.innerWidth <= 768; // adjust the breakpoint value as needed
+                                                                if (isMobileView) {
+                                                                    return (
+                                                                        <div className="table-row">
+                                                                            <span className="label">Rasied by</span>
+                                                                            <span className="data">{row.created_type}</span>
+                                                                        </div>
+                                                                    );
+                                                                } else {
+                                                                    return row.created_type; // or return an empty string, or a different JSX element
+                                                                }
+                                                            },
+                                                        },
                                                         { accessor: 'user_name', title: 'SPOC Name', sortable: true, render: (row) => {
                                                             const isMobileView = window.innerWidth <= 768;
                                                             if (isMobileView) {
@@ -2446,6 +2500,24 @@ setAcceptIds((prevIds) => [...prevIds, id]);
                                                               return row.tour_type; // or return an empty string, or a different JSX element
                                                             }
                                                           },},
+                                                          {
+                                                            accessor: 'created_type',
+                                                            title: 'Raised by ',
+                                                            sortable: true,
+                                                            render: (row) => {
+                                                                const isMobileView = window.innerWidth <= 768; // adjust the breakpoint value as needed
+                                                                if (isMobileView) {
+                                                                    return (
+                                                                        <div className="table-row">
+                                                                            <span className="label">Rasied by</span>
+                                                                            <span className="data">{row.created_type}</span>
+                                                                        </div>
+                                                                    );
+                                                                } else {
+                                                                    return row.created_type; // or return an empty string, or a different JSX element
+                                                                }
+                                                            },
+                                                        },
                                                         { accessor: 'user_name', title: 'SPOC Name', sortable: true , render: (row) => {
                                                             const isMobileView = window.innerWidth <= 768;
                                                             if (isMobileView) {
@@ -2719,6 +2791,24 @@ setAcceptIds((prevIds) => [...prevIds, id]);
                                                               return row.tour_type; // or return an empty string, or a different JSX element
                                                             }
                                                           },},
+                                                          {
+                                                            accessor: 'created_type',
+                                                            title: 'Raised by ',
+                                                            sortable: true,
+                                                            render: (row) => {
+                                                                const isMobileView = window.innerWidth <= 768; // adjust the breakpoint value as needed
+                                                                if (isMobileView) {
+                                                                    return (
+                                                                        <div className="table-row">
+                                                                            <span className="label">Rasied by</span>
+                                                                            <span className="data">{row.created_type}</span>
+                                                                        </div>
+                                                                    );
+                                                                } else {
+                                                                    return row.created_type; // or return an empty string, or a different JSX element
+                                                                }
+                                                            },
+                                                        },
                                                         { accessor: 'user_name', title: 'SPOC Name', sortable: true , render: (row) => {
                                                             const isMobileView = window.innerWidth <= 768;
                                                             if (isMobileView) {
@@ -2883,6 +2973,24 @@ setAcceptIds((prevIds) => [...prevIds, id]);
                                                               return row.tour_type; // or return an empty string, or a different JSX element
                                                             }
                                                           },},
+                                                          {
+                                                            accessor: 'created_type',
+                                                            title: 'Raised by ',
+                                                            sortable: true,
+                                                            render: (row) => {
+                                                                const isMobileView = window.innerWidth <= 768; // adjust the breakpoint value as needed
+                                                                if (isMobileView) {
+                                                                    return (
+                                                                        <div className="table-row">
+                                                                            <span className="label">Rasied by</span>
+                                                                            <span className="data">{row.created_type}</span>
+                                                                        </div>
+                                                                    );
+                                                                } else {
+                                                                    return row.created_type; // or return an empty string, or a different JSX element
+                                                                }
+                                                            },
+                                                        },
                                                         { accessor: 'user_name', title: 'SPOC Name', sortable: true , render: (row) => {
                                                             const isMobileView = window.innerWidth <= 768;
                                                             if (isMobileView) {
@@ -3060,6 +3168,24 @@ setAcceptIds((prevIds) => [...prevIds, id]);
                                                               return row.tour_type; // or return an empty string, or a different JSX element
                                                             }
                                                           },},
+                                                          {
+                                                            accessor: 'created_type',
+                                                            title: 'Raised by ',
+                                                            sortable: true,
+                                                            render: (row) => {
+                                                                const isMobileView = window.innerWidth <= 768; // adjust the breakpoint value as needed
+                                                                if (isMobileView) {
+                                                                    return (
+                                                                        <div className="table-row">
+                                                                            <span className="label">Rasied by</span>
+                                                                            <span className="data">{row.created_type}</span>
+                                                                        </div>
+                                                                    );
+                                                                } else {
+                                                                    return row.created_type; // or return an empty string, or a different JSX element
+                                                                }
+                                                            },
+                                                        },
                                                         { accessor: 'user_name', title: 'SPOC Name', sortable: true , render: (row) => {
                                                             const isMobileView = window.innerWidth <= 768;
                                                             if (isMobileView) {
@@ -3237,6 +3363,24 @@ setAcceptIds((prevIds) => [...prevIds, id]);
                                                               return row.tour_type; // or return an empty string, or a different JSX element
                                                             }
                                                           }, },
+                                                          {
+                                                            accessor: 'created_type',
+                                                            title: 'Raised by ',
+                                                            sortable: true,
+                                                            render: (row) => {
+                                                                const isMobileView = window.innerWidth <= 768; // adjust the breakpoint value as needed
+                                                                if (isMobileView) {
+                                                                    return (
+                                                                        <div className="table-row">
+                                                                            <span className="label">Rasied by</span>
+                                                                            <span className="data">{row.created_type}</span>
+                                                                        </div>
+                                                                    );
+                                                                } else {
+                                                                    return row.created_type; // or return an empty string, or a different JSX element
+                                                                }
+                                                            },
+                                                        },
                                                         { accessor: 'user_name', title: 'SPOC Name', sortable: true, render: (row) => {
                                                             const isMobileView = window.innerWidth <= 768;
                                                             if (isMobileView) {
@@ -3428,6 +3572,24 @@ setAcceptIds((prevIds) => [...prevIds, id]);
                                                               return row.tour_type; // or return an empty string, or a different JSX element
                                                             }
                                                           },},
+                                                          {
+                                                            accessor: 'created_type',
+                                                            title: 'Raised by ',
+                                                            sortable: true,
+                                                            render: (row) => {
+                                                                const isMobileView = window.innerWidth <= 768; // adjust the breakpoint value as needed
+                                                                if (isMobileView) {
+                                                                    return (
+                                                                        <div className="table-row">
+                                                                            <span className="label">Rasied by</span>
+                                                                            <span className="data">{row.created_type}</span>
+                                                                        </div>
+                                                                    );
+                                                                } else {
+                                                                    return row.created_type; // or return an empty string, or a different JSX element
+                                                                }
+                                                            },
+                                                        },
                                                         { accessor: 'user_name', title: 'SPOC Name', sortable: true, render: (row) => {
                                                             const isMobileView = window.innerWidth <= 768;
                                                             if (isMobileView) {
@@ -3593,6 +3755,24 @@ setAcceptIds((prevIds) => [...prevIds, id]);
                                                               return row.tour_type; // or return an empty string, or a different JSX element
                                                             }
                                                           },},
+                                                          {
+                                                            accessor: 'created_type',
+                                                            title: 'Raised by ',
+                                                            sortable: true,
+                                                            render: (row) => {
+                                                                const isMobileView = window.innerWidth <= 768; // adjust the breakpoint value as needed
+                                                                if (isMobileView) {
+                                                                    return (
+                                                                        <div className="table-row">
+                                                                            <span className="label">Rasied by</span>
+                                                                            <span className="data">{row.created_type}</span>
+                                                                        </div>
+                                                                    );
+                                                                } else {
+                                                                    return row.created_type; // or return an empty string, or a different JSX element
+                                                                }
+                                                            },
+                                                        },
                                                         { accessor: 'user_name', title: 'SPOC Name', sortable: true, render: (row) => {
                                                             const isMobileView = window.innerWidth <= 768;
                                                             if (isMobileView) {
