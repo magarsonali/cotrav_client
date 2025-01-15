@@ -685,6 +685,8 @@ const AddHotelBookings: React.FC = () => {
                     const admin_id_1 = '1';
                     const send_sms = '1';
                     const send_email = '1';
+                    const is_cotrav_taxivaxi = '1';
+                    const user_type='Spoc';
                     // const token ='f1f3402b6adbcf051f458ade9733abbd';
 
                     // const user_type  ='userRole';
@@ -712,7 +714,7 @@ const AddHotelBookings: React.FC = () => {
                     formData.append('preferred_hotel', inputValues.Preferred);
                     formData.append('no_of_seats', numberOfEmployees.toString());
                     formData.append('city_id', selectedCityId || '');
-
+                    formData.append('is_cotrav_taxivaxi', is_cotrav_taxivaxi);
                     employeeDetails.forEach((emp, index) => {
                         if (emp) {
                             formData.append(`employee_id_${index + 1}`, (emp as Employee).id); // Assuming people_cid is the id
@@ -772,8 +774,9 @@ const AddHotelBookings: React.FC = () => {
                     // const token ='f1f3402b6adbcf051f458ade9733abbd';
                     const send_sms = '1';
                     const send_email = '1';
-
+                    const is_cotrav_taxivaxi = '1';
                     // const user_type  ='userRole';
+                    const user_type='Spoc';
                     const formData = new URLSearchParams();
                     formData.append('access_token', access_token);
                     formData.append('has_single_employee', hasSingleEmployee.toString());
@@ -797,7 +800,7 @@ const AddHotelBookings: React.FC = () => {
                     formData.append('send_email', send_email);
                     formData.append('no_of_seats', numberOfEmployees.toString());
                     formData.append('city_id', selectedCityId || '');
-
+                    formData.append('is_cotrav_taxivaxi', is_cotrav_taxivaxi);
                     employeeDetails.forEach((emp, index) => {
                         if (emp) {
                             formData.append(`employee_id_${index + 1}`, (emp as Employee).id); // Assuming people_cid is the id
@@ -858,6 +861,8 @@ const AddHotelBookings: React.FC = () => {
                     const formData = new URLSearchParams();
                     const send_sms = '1';
                     const send_email = '1';
+                    const is_cotrav_taxivaxi = '1';
+                    const user_type='Spoc';
                     formData.append('access_token', access_token);
                     formData.append('has_single_employee', hasSingleEmployee.toString());
                     formData.append('admin_id', admin_id);
@@ -882,7 +887,7 @@ const AddHotelBookings: React.FC = () => {
                     formData.append('send_sms', send_sms);
                     formData.append('send_email', send_email);
                     formData.append('city_id', selectedCityId || '');
-
+                    formData.append('is_cotrav_taxivaxi', is_cotrav_taxivaxi);
                     const confirmation = await Swal.fire({
                         title: 'Confirm Booking',
                         html: '<span style="color: green;">Are you sure you want to add the hotel booking?</span>',

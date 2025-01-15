@@ -1560,6 +1560,24 @@ const Bus: React.FC = () => {
                                                             },
                                                         },
                                                         {
+                                                            accessor: 'created_type',
+                                                            title: 'Raised by	',
+                                                            sortable: true,
+                                                            render: (row) => {
+                                                                const isMobileView = window.innerWidth <= 768; // adjust the breakpoint value as needed
+                                                                if (isMobileView) {
+                                                                    return (
+                                                                        <div className="table-row">
+                                                                            <span className="label">Rasied by</span>
+                                                                            <span className="data">{row.created_type}</span>
+                                                                        </div>
+                                                                    );
+                                                                } else {
+                                                                    return row.created_type; // or return an empty string, or a different JSX element
+                                                                }
+                                                            },
+                                                        },
+                                                        {
                                                             accessor: 'user_name',
                                                             title: 'Spoc Name',
                                                             sortable: true,
@@ -1773,6 +1791,24 @@ const Bus: React.FC = () => {
                                                             },
                                                         },
                                                         {
+                                                            accessor: 'created_type',
+                                                            title: 'Raised by	',
+                                                            sortable: true,
+                                                            render: (row) => {
+                                                                const isMobileView = window.innerWidth <= 768; // adjust the breakpoint value as needed
+                                                                if (isMobileView) {
+                                                                    return (
+                                                                        <div className="table-row">
+                                                                            <span className="label">Rasied by</span>
+                                                                            <span className="data">{row.created_type}</span>
+                                                                        </div>
+                                                                    );
+                                                                } else {
+                                                                    return row.created_type; // or return an empty string, or a different JSX element
+                                                                }
+                                                            },
+                                                        },
+                                                        {
                                                             accessor: 'user_name',
                                                             title: 'Spoc Name',
                                                             sortable: true,
@@ -1941,6 +1977,24 @@ const Bus: React.FC = () => {
                                                                     );
                                                                 } else {
                                                                     return row.reference_no; // or return an empty string, or a different JSX element
+                                                                }
+                                                            },
+                                                        },
+                                                        {
+                                                            accessor: 'created_type',
+                                                            title: 'Raised by	',
+                                                            sortable: true,
+                                                            render: (row) => {
+                                                                const isMobileView = window.innerWidth <= 768; // adjust the breakpoint value as needed
+                                                                if (isMobileView) {
+                                                                    return (
+                                                                        <div className="table-row">
+                                                                            <span className="label">Rasied by</span>
+                                                                            <span className="data">{row.created_type}</span>
+                                                                        </div>
+                                                                    );
+                                                                } else {
+                                                                    return row.created_type; // or return an empty string, or a different JSX element
                                                                 }
                                                             },
                                                         },
@@ -2153,6 +2207,24 @@ const Bus: React.FC = () => {
                                                                     );
                                                                 } else {
                                                                     return row.reference_no; // or return an empty string, or a different JSX element
+                                                                }
+                                                            },
+                                                        },
+                                                        {
+                                                            accessor: 'created_type',
+                                                            title: 'Raised by	',
+                                                            sortable: true,
+                                                            render: (row) => {
+                                                                const isMobileView = window.innerWidth <= 768; // adjust the breakpoint value as needed
+                                                                if (isMobileView) {
+                                                                    return (
+                                                                        <div className="table-row">
+                                                                            <span className="label">Rasied by</span>
+                                                                            <span className="data">{row.created_type}</span>
+                                                                        </div>
+                                                                    );
+                                                                } else {
+                                                                    return row.created_type; // or return an empty string, or a different JSX element
                                                                 }
                                                             },
                                                         },
@@ -2455,6 +2527,24 @@ const Bus: React.FC = () => {
                                                                 }
                                                             },
                                                         },
+                                                        {
+                                                            accessor: 'created_type',
+                                                            title: 'Raised by	',
+                                                            sortable: true,
+                                                            render: (row) => {
+                                                                const isMobileView = window.innerWidth <= 768; // adjust the breakpoint value as needed
+                                                                if (isMobileView) {
+                                                                    return (
+                                                                        <div className="table-row">
+                                                                            <span className="label">Rasied by</span>
+                                                                            <span className="data">{row.created_type}</span>
+                                                                        </div>
+                                                                    );
+                                                                } else {
+                                                                    return row.created_type; // or return an empty string, or a different JSX element
+                                                                }
+                                                            },
+                                                        },
                                                         // {
                                                         //     accessor: 'assessment_code',
                                                         //     title: 'Assessment Code',
@@ -2684,6 +2774,24 @@ const Bus: React.FC = () => {
                                                                     );
                                                                 } else {
                                                                     return row.reference_no; // or return an empty string, or a different JSX element
+                                                                }
+                                                            },
+                                                        },
+                                                        {
+                                                            accessor: 'created_type',
+                                                            title: 'Raised by	',
+                                                            sortable: true,
+                                                            render: (row) => {
+                                                                const isMobileView = window.innerWidth <= 768; // adjust the breakpoint value as needed
+                                                                if (isMobileView) {
+                                                                    return (
+                                                                        <div className="table-row">
+                                                                            <span className="label">Rasied by</span>
+                                                                            <span className="data">{row.created_type}</span>
+                                                                        </div>
+                                                                    );
+                                                                } else {
+                                                                    return row.created_type; // or return an empty string, or a different JSX element
                                                                 }
                                                             },
                                                         },
@@ -3054,6 +3162,24 @@ const Bus: React.FC = () => {
                                                             },
                                                         },
                                                         {
+                                                            accessor: 'created_type',
+                                                            title: 'Raised by	',
+                                                            sortable: true,
+                                                            render: (row) => {
+                                                                const isMobileView = window.innerWidth <= 768; // adjust the breakpoint value as needed
+                                                                if (isMobileView) {
+                                                                    return (
+                                                                        <div className="table-row">
+                                                                            <span className="label">Rasied by</span>
+                                                                            <span className="data">{row.created_type}</span>
+                                                                        </div>
+                                                                    );
+                                                                } else {
+                                                                    return row.created_type; // or return an empty string, or a different JSX element
+                                                                }
+                                                            },
+                                                        },
+                                                        {
                                                             accessor: 'user_name',
                                                             title: 'SPOC Name	',
                                                             sortable: true,
@@ -3299,6 +3425,24 @@ const Bus: React.FC = () => {
                                                                     );
                                                                 } else {
                                                                     return row.reference_no; // or return an empty string, or a different JSX element
+                                                                }
+                                                            },
+                                                        },
+                                                        {
+                                                            accessor: 'created_type',
+                                                            title: 'Raised by	',
+                                                            sortable: true,
+                                                            render: (row) => {
+                                                                const isMobileView = window.innerWidth <= 768; // adjust the breakpoint value as needed
+                                                                if (isMobileView) {
+                                                                    return (
+                                                                        <div className="table-row">
+                                                                            <span className="label">Rasied by</span>
+                                                                            <span className="data">{row.created_type}</span>
+                                                                        </div>
+                                                                    );
+                                                                } else {
+                                                                    return row.created_type; // or return an empty string, or a different JSX element
                                                                 }
                                                             },
                                                         },
@@ -3554,6 +3698,24 @@ const Bus: React.FC = () => {
                                                             },
                                                         },
                                                         {
+                                                            accessor: 'created_type',
+                                                            title: 'Raised by	',
+                                                            sortable: true,
+                                                            render: (row) => {
+                                                                const isMobileView = window.innerWidth <= 768; // adjust the breakpoint value as needed
+                                                                if (isMobileView) {
+                                                                    return (
+                                                                        <div className="table-row">
+                                                                            <span className="label">Rasied by</span>
+                                                                            <span className="data">{row.created_type}</span>
+                                                                        </div>
+                                                                    );
+                                                                } else {
+                                                                    return row.created_type; // or return an empty string, or a different JSX element
+                                                                }
+                                                            },
+                                                        },
+                                                        {
                                                             accessor: 'bill_reference_no',
                                                             title: 'Bill ID | Date ',
                                                             sortable: true,
@@ -3773,6 +3935,24 @@ const Bus: React.FC = () => {
                                                                     );
                                                                 } else {
                                                                     return row.reference_no; // or return an empty string, or a different JSX element
+                                                                }
+                                                            },
+                                                        },
+                                                        {
+                                                            accessor: 'created_type',
+                                                            title: 'Raised by	',
+                                                            sortable: true,
+                                                            render: (row) => {
+                                                                const isMobileView = window.innerWidth <= 768; // adjust the breakpoint value as needed
+                                                                if (isMobileView) {
+                                                                    return (
+                                                                        <div className="table-row">
+                                                                            <span className="label">Rasied by</span>
+                                                                            <span className="data">{row.created_type}</span>
+                                                                        </div>
+                                                                    );
+                                                                } else {
+                                                                    return row.created_type; // or return an empty string, or a different JSX element
                                                                 }
                                                             },
                                                         },

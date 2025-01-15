@@ -626,6 +626,8 @@ const AddTaxiBookings: React.FC = () => {
                     const days = '0';
                     const send_sms = '1';
                     const send_email = '1';
+                    const is_cotrav_taxivaxi = '1';
+                    const user_type='Spoc';
                     const formData = new URLSearchParams();
                     formData.append('has_single_employee', hasSingleEmployee.toString());
                     formData.append('access_token', access_token);
@@ -652,6 +654,7 @@ const AddTaxiBookings: React.FC = () => {
                     formData.append('no_of_seats', numberOfEmployees.toString());
                     formData.append('send_sms', send_sms);
                     formData.append('send_email', send_email);
+                    formData.append('is_cotrav_taxivaxi', is_cotrav_taxivaxi);
 
                     employeeDetails.forEach((emp, index) => {
                         if (emp) {
@@ -726,6 +729,8 @@ const AddTaxiBookings: React.FC = () => {
                 const send_email = '1';
                 // const user_type  ='userRole';
                 const hasSingleEmployee = '1';
+                const user_type='Spoc';
+                const is_cotrav_taxivaxi = '1';
                 const formData = new URLSearchParams();
                 formData.append('access_token', access_token);
                 formData.append('has_single_employee', hasSingleEmployee);
@@ -752,6 +757,7 @@ const AddTaxiBookings: React.FC = () => {
                 formData.append('employee_id_1', '');
                 formData.append('send_sms', send_sms);
                 formData.append('send_email', send_email);
+                formData.append('is_cotrav_taxivaxi', is_cotrav_taxivaxi);
                 const confirmation = await Swal.fire({
                     title: 'Confirm Booking',
                     html: '<span style="color: green;">Are you sure you want to add the taxi booking?</span>',
@@ -824,6 +830,8 @@ const AddTaxiBookings: React.FC = () => {
                     const tour_type = '2';
                     const send_sms = '1';
                     const send_email = '1';
+                    const user_type='Spoc';
+                    const is_cotrav_taxivaxi = '1';
                     const formData = new URLSearchParams();
                     formData.append('has_single_employee', hasSingleEmployee.toString());
                     formData.append('access_token', access_token);
@@ -848,7 +856,7 @@ const AddTaxiBookings: React.FC = () => {
                     formData.append('send_sms', send_sms);
                     formData.append('send_email', send_email);
                     formData.append('no_of_seats', numberOfEmployees2.toString());
-
+                    formData.append('is_cotrav_taxivaxi', is_cotrav_taxivaxi);
                     employeeDetails2.forEach((emp, index) => {
                         if (emp) {
                             formData.append(`employee_id_${index + 1}`, (emp as Employee).id); // Assuming people_cid is the id
@@ -923,7 +931,9 @@ const AddTaxiBookings: React.FC = () => {
                 // const user_type  ='userRole';
                 const send_sms = '1';
                 const send_email = '1';
+                const user_type='Spoc';
                 const hasSingleEmployee = '1';
+                const is_cotrav_taxivaxi = '1';
                 const formData = new URLSearchParams();
                 formData.append('has_single_employee', hasSingleEmployee.toString());
                 formData.append('access_token', access_token);
@@ -950,7 +960,7 @@ const AddTaxiBookings: React.FC = () => {
                 formData.append('employee_contact_1', '');
                 formData.append('send_sms', send_sms);
                 formData.append('send_email', send_email);
-
+                formData.append('is_cotrav_taxivaxi', is_cotrav_taxivaxi);
                 // console.log(inputValues.pickupDateTime);
                 const confirmation = await Swal.fire({
                     title: 'Confirm Booking',
@@ -1029,6 +1039,8 @@ const AddTaxiBookings: React.FC = () => {
                     const send_sms = '1';
                     const send_email = '1';
                     const days = '0';
+                    const is_cotrav_taxivaxi = '1';
+                    const user_type='Spoc';
                     const formData = new URLSearchParams();
                     formData.append('has_single_employee', hasSingleEmployee.toString());
                     formData.append('access_token', access_token);
@@ -1051,7 +1063,7 @@ const AddTaxiBookings: React.FC = () => {
                     formData.append('send_sms', send_sms);
                     formData.append('send_email', send_email);
                     formData.append('no_of_seats', numberOfEmployees3.toString());
-
+                    formData.append('is_cotrav_taxivaxi', is_cotrav_taxivaxi);
                     employeeDetails3.forEach((emp, index) => {
                         if (emp) {
                             formData.append(`employee_id_${index + 1}`, (emp as Employee).id); // Assuming people_cid is the id
@@ -1113,6 +1125,8 @@ const AddTaxiBookings: React.FC = () => {
                 const send_sms = '1';
                 const send_email = '1';
                 const days = '0';
+                const is_cotrav_taxivaxi = '1';
+                const user_type='Spoc';
                 const formData = new URLSearchParams();
                 formData.append('has_single_employee', hasSingleEmployee.toString());
                 formData.append('access_token', access_token);
@@ -1140,7 +1154,7 @@ const AddTaxiBookings: React.FC = () => {
                 formData.append('employee_contact_1', '');
                 formData.append('send_sms', send_sms);
                 formData.append('send_email', send_email);
-
+                formData.append('is_cotrav_taxivaxi', is_cotrav_taxivaxi);
                 // console.log(inputValues.pickupDateTime);
                 const confirmation = await Swal.fire({
                     title: 'Confirm Booking',

@@ -548,6 +548,8 @@ const AddTaxiBookings: React.FC = () => {
 
                     const send_sms = '1';
                     const send_email = '1';
+                    const is_cotrav_taxivaxi = '1';
+                    const user_type='Spoc';
                     const formData = new URLSearchParams();
                     if (FromCity === ToCity) {
                         Swal.fire({
@@ -581,6 +583,7 @@ const AddTaxiBookings: React.FC = () => {
                     formData.append('send_sms', send_sms);
                     formData.append('send_email', send_email);
                     formData.append('no_of_seats', numberOfEmployees.toString());
+                    formData.append('is_cotrav_taxivaxi', is_cotrav_taxivaxi);
                     employeeDetails.forEach((emp, index) => {
                         if (emp) {
                             formData.append(`employee_id_${index + 1}`, (emp as Employee).id); // Assuming people_cid is the id
@@ -709,6 +712,8 @@ const AddTaxiBookings: React.FC = () => {
                     // const user_type  ='userRole';
                     const send_sms = '1';
                     const send_email = '1';
+                    const is_cotrav_taxivaxi = '1';
+                    const user_type='Spoc';
                     const formData = new URLSearchParams();
                     if (FromCity === ToCity) {
                         Swal.fire({
@@ -741,6 +746,7 @@ const AddTaxiBookings: React.FC = () => {
                     formData.append('send_sms', send_sms);
                     formData.append('send_email', send_email);
                     formData.append('no_of_seats', numberOfEmployees.toString());
+                    formData.append('is_cotrav_taxivaxi', is_cotrav_taxivaxi);
                     // console.log(formData.toString());
                     const selectedEmployeeIds = employeeDetails
                         .filter(emp => emp) // Filter out null/undefined employee objects

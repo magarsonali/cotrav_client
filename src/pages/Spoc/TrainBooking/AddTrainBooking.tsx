@@ -635,6 +635,8 @@ const AddTrainBookings: React.FC = () => {
                 if (access_token && admin_id && subgroup_id && group_id && user_type) {
                     const send_sms = '1';
                     const send_email = '1';
+                    const user_type='Spoc';
+                    const is_cotrav_taxivaxi = '1';
                     const formData = new URLSearchParams();
                     if (FromCity === ToCity) {
                         Swal.fire({
@@ -649,7 +651,7 @@ const AddTrainBookings: React.FC = () => {
                     formData.append('access_token', access_token);
                     formData.append('has_single_employee', hasSingleEmployee.toString());
                     formData.append('admin_id', admin_id);
-                    formData.append('user_type', user_type);
+                    formData.append('user', user_type);
                     formData.append('group_id', group_id);
                     formData.append('subgroup_id', subgroup_id);
                     formData.append('reason_booking', inputValues.bookingReason);
@@ -663,7 +665,7 @@ const AddTrainBookings: React.FC = () => {
                     formData.append('ass_code', inputValues.assessment_code);
                     formData.append('assessment_city', inputValues.assessment_city);
                     formData.append('no_of_seats', numberOfEmployees.toString());
-
+                    formData.append('is_cotrav_taxivaxi', is_cotrav_taxivaxi);
                     formData.append('send_sms', send_sms);
                     formData.append('send_email', send_email);
                     // console.log("pickupTimeFrom",pickupTimeFrom);
@@ -740,7 +742,9 @@ const AddTrainBookings: React.FC = () => {
                 if (access_token && admin_id && subgroup_id && group_id && user_type) {
                     const formData = new URLSearchParams();
                     const send_sms = '1';
+                    const is_cotrav_taxivaxi = '1';
                     const send_email = '1';
+                    const user_type='Spoc';
                     formData.append('access_token', access_token);
                     if (FromCity === ToCity) {
                         Swal.fire({
@@ -754,7 +758,7 @@ const AddTrainBookings: React.FC = () => {
                     }
                     formData.append('has_single_employee', hasSingleEmployee.toString());
                     formData.append('admin_id', admin_id);
-                    formData.append('user_type', user_type);
+                    formData.append('user', user_type);
                     formData.append('group_id', group_id);
                     formData.append('subgroup_id', subgroup_id);
                     formData.append('reason_booking', inputValues.bookingReason);
@@ -768,7 +772,7 @@ const AddTrainBookings: React.FC = () => {
                     formData.append('ass_code', inputValues.assessment_code);
                     formData.append('assessment_city', inputValues.assessment_city);
                     formData.append('no_of_seats', numberOfEmployees.toString());
-
+                    formData.append('is_cotrav_taxivaxi', is_cotrav_taxivaxi);
                     formData.append('send_sms', send_sms);
                     formData.append('send_email', send_email);
                     // console.log("pickupTimeFrom",pickupTimeFrom);

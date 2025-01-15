@@ -348,11 +348,13 @@ const AddBusBookings: React.FC = () => {
                 }
                 const send_sms = '1';
                 const send_email = '1';
+                const is_cotrav_taxivaxi = '1';
+                const user_type ='Employee';
                 const formData = new URLSearchParams();
                 formData.append('has_single_employee', '1');
                 formData.append('access_token', access_token);
                 formData.append('admin_id', admin_id);
-                formData.append('user_type', user_type);
+                formData.append('user', user_type);
                 formData.append('group_id', group_id);
                 formData.append('subgroup_id', subgroup_id);
                 formData.append('reason_booking', inputValues.bookingReason);
@@ -378,7 +380,7 @@ const AddBusBookings: React.FC = () => {
                 formData.append('send_email', send_email);
                 const time_range = `${formattedPickupTimeTo}::${formattedPickupTimeFrom}`;
                 formData.append('time_range', time_range);
-
+                formData.append('is_cotrav_taxivaxi', is_cotrav_taxivaxi);
                 formData.append('employee_id_1', '');
                 formData.append('employee_name_1', '');
                 formData.append('contact_1"', '');

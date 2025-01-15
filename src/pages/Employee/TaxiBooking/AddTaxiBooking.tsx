@@ -59,9 +59,9 @@ interface InputState {
     people_contact: string;
     people_cid: string;
     people_name: string;
-    selectReason:string;
-    selectReason2:string;
-    selectReason3:string;
+    selectReason: string;
+    selectReason2: string;
+    selectReason3: string;
 
 }
 interface Package {
@@ -122,26 +122,26 @@ const AddTaxiBookings: React.FC = () => {
     // const [suggestedPackage, setSuggestedPackage] = useState<>('');
     const access_token = localStorage.getItem('employee_access_token');
     const admin_id = localStorage.getItem('employee_admin_id');
-    const Employee_admin_id = localStorage.getItem('employee_admin_id')=='1';
+    const Employee_admin_id = localStorage.getItem('employee_admin_id') == '1';
     const subgroup_id = localStorage.getItem('employee_subgroup_id');
     const group_id = localStorage.getItem('employee_group_id');
-    const has_assessment_codes = localStorage.getItem('employee_has_assessment_codes')=='1';
+    const has_assessment_codes = localStorage.getItem('employee_has_assessment_codes') == '1';
     const user_type = localStorage.getItem('userRole');
     const [reqerrors, setReqErrors] = useState<Partial<InputState>>({});
 
     const currentRole = localStorage.getItem('currentRole');
-    const[is_local, setIsLocal]=useState<boolean | null >(null);
+    const [is_local, setIsLocal] = useState<boolean | null>(null);
     // const[access_token, setAccess_Token]=useState<string | null>(null);
-    const[is_local_0, setIsLocal_0]=useState<boolean | null >(null);
-    const[is_outstation, setOutstation]=useState<boolean | null >(null);
-    const[is_outstation_0, setOutstation_0]=useState<boolean | null >(null);
-    const[has_auth_level, setHasAuthLevel]=useState<boolean | null >(null);
-    const[is_radio, setIsRadio]=useState<boolean | null >(null);
-    const[is_radio_0, setIsRadio_0]=useState<boolean | null >(null);
-    const[has_auth_level2, setHasAuthLevel_2]=useState<boolean | null >(null);
-    const emp_is_local =localStorage.getItem('emp_is_local'); 
-    const emp_is_outstation =localStorage.getItem('emp_is_outstation');  
-  const emp_is_radio=localStorage.getItem('emp_is_radio');
+    const [is_local_0, setIsLocal_0] = useState<boolean | null>(null);
+    const [is_outstation, setOutstation] = useState<boolean | null>(null);
+    const [is_outstation_0, setOutstation_0] = useState<boolean | null>(null);
+    const [has_auth_level, setHasAuthLevel] = useState<boolean | null>(null);
+    const [is_radio, setIsRadio] = useState<boolean | null>(null);
+    const [is_radio_0, setIsRadio_0] = useState<boolean | null>(null);
+    const [has_auth_level2, setHasAuthLevel_2] = useState<boolean | null>(null);
+    const emp_is_local = localStorage.getItem(`${currentRole}_is_local`);
+    const emp_is_outstation = localStorage.getItem(`${currentRole}_is_outstation`);
+    const emp_is_radio = localStorage.getItem(`${currentRole}_is_radio`);
     const {
         register,
         setValue,
@@ -356,7 +356,7 @@ const AddTaxiBookings: React.FC = () => {
             [fieldName]: '',
         }));
     };
-   
+
     const [inputValues, setInputValues] = useState<InputState>({
         pickupCity: '',
         pickupLocation: '',
@@ -398,11 +398,11 @@ const AddTaxiBookings: React.FC = () => {
         assessment_city2: '',
         assessment_code3: '',
         assessment_city3: '',
-        selectReason:'',
-        selectReason2:'',
-        selectReason3:'',
+        selectReason: '',
+        selectReason2: '',
+        selectReason3: '',
         dropLocation2: '',
-       
+
     });
 
     const handle = (fieldName: keyof InputState, value: string) => {
@@ -439,14 +439,14 @@ const AddTaxiBookings: React.FC = () => {
             if (!inputValues.assessment_city) newErrors.assessment_city = 'Select Assessment City';
             if (!inputValues.assessment_code) newErrors.assessment_code = 'Select Assessment Code';
         }
-        if(Employee_admin_id){
+        if (Employee_admin_id) {
             if (!inputValues.selectReason) newErrors.selectReason = 'Select Boking Reason ';
-                  }
+        }
         if (!inputValues.selectedPackage) newErrors.selectedPackage = 'Select Package';
         if (!inputValues.bookingReason) newErrors.bookingReason = 'Enter Booking Reason';
         if (!inputValues.dropLocation2) newErrors.dropLocation2 = 'Select Drop City';
         // Dynamic employee validation
-       
+
 
         setReqErrors(newErrors);
         return Object.keys(newErrors).length === 0;
@@ -475,9 +475,9 @@ const AddTaxiBookings: React.FC = () => {
         if (!inputValues.bookingReason2) newErrors.bookingReason2 = 'Enter Booking Reason';
 
         // Dynamic employee validation
-         if(Employee_admin_id){
+        if (Employee_admin_id) {
             if (!inputValues.selectReason2) newErrors.selectReason2 = 'Select Boking Reason ';
-                  }
+        }
 
         setReqErrors(newErrors);
         return Object.keys(newErrors).length === 0;
@@ -488,7 +488,7 @@ const AddTaxiBookings: React.FC = () => {
 
         // Static validation
         if (!inputValues.pickupCity3) newErrors.pickupCity3 = 'Select Pickup City';
-       
+
         if (!inputValues.dropLocation3) newErrors.dropLocation3 = 'Select Drop City';
         if (!inputValues.pickupLocation3) {
             newErrors.pickupLocation3 = 'Pickup Location is required';
@@ -501,47 +501,49 @@ const AddTaxiBookings: React.FC = () => {
             if (!inputValues.assessment_code3) newErrors.assessment_code3 = 'Select Assessment Code';
         }
 
-         if(Employee_admin_id){
+        if (Employee_admin_id) {
             if (!inputValues.selectReason3) newErrors.selectReason3 = 'Select Boking Reason ';
-                  }
+        }
 
-      
-       
+
+
 
         setReqErrors(newErrors);
         return Object.keys(newErrors).length === 0;
     };
     const [buttonDisabled, setButtonDisabled] = useState(false); // State to manage button disabled state
     const handleSubmit = async (event: any) => {
-     
+
         event.preventDefault();
         if (!validateForm()) return;
         // if (!validateForm(employeeDetails)) return;
-       
+
         // console.log('hello');
         try {
             setButtonDisabled(true); // Disable the button
-          if (access_token && admin_id && subgroup_id && group_id && user_type) {
-            const PickupLocationElement = document.getElementById('PickupLocation') as HTMLInputElement;
-            const DropLocationElement = document.getElementById('dropLocation2') as HTMLInputElement;
-                    const Drop = DropLocationElement.value;
-            const Pickup = PickupLocationElement.value;    
-             if (Pickup === Drop) {
-                                                        Swal.fire({
-                                                            // icon: 'warning',
-                                                            title: 'Invalid Selection',
-                                                            text: 'Pickup and Drop locations cannot be the same. Please select different locations.',
-                                                            confirmButtonText: 'OK',
-                                                            customClass: 'sweet-alerts',
-                                                        });
-                                                        return; // Stop execution if the locations are the same
-                                                    }
-            const tour_type = '1';
+            if (access_token && admin_id && subgroup_id && group_id && user_type) {
+                const PickupLocationElement = document.getElementById('PickupLocation') as HTMLInputElement;
+                const DropLocationElement = document.getElementById('dropLocation2') as HTMLInputElement;
+                const Drop = DropLocationElement.value;
+                const Pickup = PickupLocationElement.value;
+                if (Pickup === Drop) {
+                    Swal.fire({
+                        // icon: 'warning',
+                        title: 'Invalid Selection',
+                        text: 'Pickup and Drop locations cannot be the same. Please select different locations.',
+                        confirmButtonText: 'OK',
+                        customClass: 'sweet-alerts',
+                    });
+                    return; // Stop execution if the locations are the same
+                }
+                const tour_type = '1';
                 const days = '0';
                 const send_sms = '1';
                 const send_email = '1';
+                const is_cotrav_taxivaxi = '1';
                 // const user_type  ='userRole';
                 const hasSingleEmployee = '1';
+                const user_type='Employee';
                 const formData = new URLSearchParams();
                 formData.append('access_token', access_token);
                 formData.append('has_single_employee', hasSingleEmployee);
@@ -567,7 +569,7 @@ const AddTaxiBookings: React.FC = () => {
                 formData.append('employee_id_1', '');
                 formData.append('send_sms', send_sms);
                 formData.append('send_email', send_email);
-
+                formData.append('is_cotrav_taxivaxi', is_cotrav_taxivaxi);
                 // console.log(formData.toString());
                 const confirmation = await Swal.fire({
                     title: 'Confirm Booking',
@@ -577,7 +579,7 @@ const AddTaxiBookings: React.FC = () => {
                     showCancelButton: true,
                     confirmButtonColor: '#008000',
                     cancelButtonColor: '#d33',
-                    cancelButtonText:'No, cancel!',
+                    cancelButtonText: 'No, cancel!',
                     confirmButtonText: 'Yes, confirm!',
                     customClass: 'sweet-alerts',
                 });
@@ -623,22 +625,23 @@ const AddTaxiBookings: React.FC = () => {
                 const Pickup = PickupLocationElement.value;
                 const DropLocationElement = document.getElementById('DropLocation') as HTMLInputElement;
                 const Drop = DropLocationElement.value;
-                 if (Pickup === Drop) {
-                                                            Swal.fire({
-                                                                // icon: 'warning',
-                                                                title: 'Invalid Selection',
-                                                                text: 'Pickup and Drop locations cannot be the same. Please select different locations.',
-                                                                confirmButtonText: 'OK',
-                                                                customClass: 'sweet-alerts',
-                                                            });
-                                                            return; // Stop execution if the locations are the same
-                                                        }
+                if (Pickup === Drop) {
+                    Swal.fire({
+                        // icon: 'warning',
+                        title: 'Invalid Selection',
+                        text: 'Pickup and Drop locations cannot be the same. Please select different locations.',
+                        confirmButtonText: 'OK',
+                        customClass: 'sweet-alerts',
+                    });
+                    return; // Stop execution if the locations are the same
+                }
                 const tour_type = '2';
 
-                // const user_type  ='userRole';
+                const user_type  ='Employee';
                 const send_sms = '1';
                 const send_email = '1';
                 const hasSingleEmployee = '1';
+                const is_cotrav_taxivaxi = '1';
                 const formData = new URLSearchParams();
                 formData.append('has_single_employee', hasSingleEmployee.toString());
                 formData.append('access_token', access_token);
@@ -664,6 +667,7 @@ const AddTaxiBookings: React.FC = () => {
                 formData.append('employee_contact_1', '');
                 formData.append('send_sms', send_sms);
                 formData.append('send_email', send_email);
+                formData.append('is_cotrav_taxivaxi', is_cotrav_taxivaxi);
 
                 // console.log(inputValues.pickupDateTime);
                 const confirmation = await Swal.fire({
@@ -674,7 +678,7 @@ const AddTaxiBookings: React.FC = () => {
                     showCancelButton: true,
                     confirmButtonColor: '#008000',
                     cancelButtonColor: '#d33',
-                    cancelButtonText:'No, cancel!',
+                    cancelButtonText: 'No, cancel!',
                     confirmButtonText: 'Yes, confirm!',
                     customClass: 'sweet-alerts',
                 });
@@ -709,31 +713,33 @@ const AddTaxiBookings: React.FC = () => {
     };
     const handleSubmit3 = async (e: any) => {
         e.preventDefault();
-       
+
         if (!validateForm3()) return;
         // console.log('hello');
 
         try {
             setButtonDisabled(true); // Disable the button
-           if (access_token && admin_id && subgroup_id && group_id && user_type ) {
-            const PickupLocationElement = document.getElementById('PickupLocation3') as HTMLInputElement;
-            const Pickup = PickupLocationElement.value;
-            const DropLocationElement = document.getElementById('DropLocation2') as HTMLInputElement;
-            const Drop = DropLocationElement.value;   
-             if (Pickup === Drop) {
-                                                        Swal.fire({
-                                                            // icon: 'warning',
-                                                            title: 'Invalid Selection',
-                                                            text: 'Pickup and Drop locations cannot be the same. Please select different locations.',
-                                                            confirmButtonText: 'OK',
-                                                            customClass: 'sweet-alerts',
-                                                        });
-                                                        return; // Stop execution if the locations are the same
-                                                    }
-            const tour_type = '0';
+            if (access_token && admin_id && subgroup_id && group_id && user_type) {
+                const PickupLocationElement = document.getElementById('PickupLocation3') as HTMLInputElement;
+                const Pickup = PickupLocationElement.value;
+                const DropLocationElement = document.getElementById('DropLocation2') as HTMLInputElement;
+                const Drop = DropLocationElement.value;
+                if (Pickup === Drop) {
+                    Swal.fire({
+                        // icon: 'warning',
+                        title: 'Invalid Selection',
+                        text: 'Pickup and Drop locations cannot be the same. Please select different locations.',
+                        confirmButtonText: 'OK',
+                        customClass: 'sweet-alerts',
+                    });
+                    return; // Stop execution if the locations are the same
+                }
+                const tour_type = '0';
                 const send_sms = '1';
                 const send_email = '1';
                 const days = '0';
+                const is_cotrav_taxivaxi = '1';
+                const user_type='Employee';
                 const formData = new URLSearchParams();
                 formData.append('has_single_employee', '1');
                 formData.append('access_token', access_token);
@@ -745,24 +751,24 @@ const AddTaxiBookings: React.FC = () => {
                 formData.append('tour_type', tour_type);
                 formData.append('city_id', inputValues.pickupCity3);
                 formData.append('booking_type', inputValues.selectReason3);
-           
+
                 formData.append('ass_code', inputValues.assessment_code3);
                 formData.append('assessment_city', inputValues.assessment_city3);
-               
+
                 formData.append('reason_booking', inputValues.bookingReason3);
                 formData.append('drop_location', Drop);
-                formData.append('pickup_location',Pickup);
-               
+                formData.append('pickup_location', Pickup);
+
                 formData.append('pickup_datetime', inputValues.pickupDateTime3);
                 formData.append('send_sms', send_sms);
                 formData.append('send_email', send_email);
                 formData.append('no_of_seats', numberOfEmployees3.toString());
-             
+
                 formData.append('employee_id_1', '');
                 formData.append('employee_contact_1', '');
                 formData.append('send_sms', send_sms);
                 formData.append('send_email', send_email);
-
+                formData.append('is_cotrav_taxivaxi', is_cotrav_taxivaxi);
                 // console.log(inputValues.pickupDateTime);
                 const confirmation = await Swal.fire({
                     title: 'Confirm Booking',
@@ -772,7 +778,7 @@ const AddTaxiBookings: React.FC = () => {
                     showCancelButton: true,
                     confirmButtonColor: '#008000',
                     cancelButtonColor: '#d33',
-                    cancelButtonText:'No, cancel!',
+                    cancelButtonText: 'No, cancel!',
                     confirmButtonText: 'Yes, confirm!',
                     customClass: 'sweet-alerts',
                 });
@@ -807,7 +813,7 @@ const AddTaxiBookings: React.FC = () => {
             setButtonDisabled(false); // Re-enable the button once the action is complete
         }
     };
-   
+
     useEffect(() => {
         fetchCities();
     }, []);
@@ -816,9 +822,9 @@ const AddTaxiBookings: React.FC = () => {
     const [Pickupoptions, setPickupOptions] = useState<PickupOption[]>([]);
     const fetchCities = async () => {
         try {
-            if(access_token){
+            if (access_token) {
 
-            
+
                 const formData = new URLSearchParams();
                 // const access_token ='0e208bda09491e3aa32160fdf19c8058';
                 formData.append('access_token', access_token);
@@ -840,7 +846,7 @@ const AddTaxiBookings: React.FC = () => {
                 }));
                 setPickupOptions(formatted);
                 // setCities(data2); // Set the fetched cities to state
-            
+
             }
         } catch (error) {
             console.error('Error fetching cities:', error);
@@ -892,7 +898,7 @@ const AddTaxiBookings: React.FC = () => {
             }));
         }
     };
-  
+
 
     useEffect(() => {
         fetchCode();
@@ -1232,77 +1238,77 @@ const AddTaxiBookings: React.FC = () => {
             const date = dates[0];
             const now = new Date();
             const isToday = date.getDate() === now.getDate() && date.getMonth() === now.getMonth() && date.getFullYear() === now.getFullYear();
-   
+
             // Round minutes to the nearest 5
             const roundMinutes = (minutes: number) => Math.ceil(minutes / 5) * 5;
-   
+
             if (isToday) {
                 const minTime = new Date(now.getTime() + 6 * 60 * 60 * 1000); // 6 hours from now
                 let roundedMinutes = roundMinutes(minTime.getMinutes());
-   
+
                 if (roundedMinutes === 60) {
                     minTime.setHours(minTime.getHours() + 1);
                     roundedMinutes = 0;
                 }
-   
+
                 minTime.setMinutes(roundedMinutes);
                 const minTimeString = `${minTime.getHours()}:${minTime.getMinutes().toString().padStart(2, '0')}`;
-   
+
                 if (date.getTime() < minTime.getTime()) {
                     date.setHours(minTime.getHours());
                     date.setMinutes(minTime.getMinutes());
                     instance.setDate(date, false);
                 }
-   
+
                 instance.set('minTime', minTimeString);
             } else {
                 instance.set('minTime', '00:00');
             }
-   
+
             let selectedMinutes = roundMinutes(date.getMinutes());
-   
+
             if (selectedMinutes === 60) {
                 date.setHours(date.getHours() + 1);
                 selectedMinutes = 0;
             }
-   
+
             date.setMinutes(selectedMinutes);
-   
+
             const formattedDate = formatDate(date);
             handleInputChange('pickupDateTime', formattedDate);
             field.onChange(formattedDate);
-   
+
             // Clear the pickupDateTime error when a valid date is selected
             setReqErrors((prevErrors) => ({ ...prevErrors, pickupDateTime: '' }));
         }
     };
-   
-   
-   
+
+
+
     const onDateChange2 = (dates: any, dateStr: any, instance: any, field: any) => {
         if (dates.length) {
             const date = dates[0];
             const now = new Date();
             const isToday = date.getDate() === now.getDate() && date.getMonth() === now.getMonth() && date.getFullYear() === now.getFullYear();
-   
+
             // Round minutes to the nearest 5
             const roundMinutes = (minutes: number) => {
                 return Math.ceil(minutes / 5) * 5;
             };
-   
+
             if (isToday) {
                 const minTime = new Date(now.getTime() + 6 * 60 * 60 * 1000); // 6 hours from now
                 let roundedMinutes = roundMinutes(minTime.getMinutes());
-   
+
                 // If rounded minutes are 60, increment the hour
                 if (roundedMinutes === 60) {
                     minTime.setHours(minTime.getHours() + 1);
                     roundedMinutes = 0;
                 }
-   
+
                 minTime.setMinutes(roundedMinutes);
                 const minTimeString = `${minTime.getHours()}:${minTime.getMinutes().toString().padStart(2, '0')}`;
-   
+
                 if (date.getTime() < minTime.getTime()) {
                     date.setHours(minTime.getHours());
                     date.setMinutes(minTime.getMinutes());
@@ -1312,48 +1318,48 @@ const AddTaxiBookings: React.FC = () => {
             } else {
                 instance.set('minTime', '00:00');
             }
-   
+
             // Round the selected date's minutes to the nearest 5
             let selectedMinutes = roundMinutes(date.getMinutes());
-   
+
             // If selected minutes are 60, increment the hour
             if (selectedMinutes === 60) {
                 date.setHours(date.getHours() + 1);
                 selectedMinutes = 0;
             }
-   
+
             date.setMinutes(selectedMinutes);
-   
+
             const formattedDate = formatDate(date);
             handleInputChange('pickupDateTime2', formattedDate);
             field.onChange(formattedDate); // Call field.onChange with the formatted date
         }
     };
-   
+
     const onDateChange3 = (dates: any, dateStr: any, instance: any, field: any) => {
         if (dates.length) {
             const date = dates[0];
             const now = new Date();
             const isToday = date.getDate() === now.getDate() && date.getMonth() === now.getMonth() && date.getFullYear() === now.getFullYear();
-   
+
             // Round minutes to the nearest 5
             const roundMinutes = (minutes: number) => {
                 return Math.ceil(minutes / 5) * 5;
             };
-   
+
             if (isToday) {
                 const minTime = new Date(now.getTime() + 6 * 60 * 60 * 1000); // 6 hours from now
                 let roundedMinutes = roundMinutes(minTime.getMinutes());
-   
+
                 // If rounded minutes are 60, increment the hour
                 if (roundedMinutes === 60) {
                     minTime.setHours(minTime.getHours() + 1);
                     roundedMinutes = 0;
                 }
-   
+
                 minTime.setMinutes(roundedMinutes);
                 const minTimeString = `${minTime.getHours()}:${minTime.getMinutes().toString().padStart(2, '0')}`;
-   
+
                 if (date.getTime() < minTime.getTime()) {
                     date.setHours(minTime.getHours());
                     date.setMinutes(minTime.getMinutes());
@@ -1363,24 +1369,24 @@ const AddTaxiBookings: React.FC = () => {
             } else {
                 instance.set('minTime', '00:00');
             }
-   
+
             // Round the selected date's minutes to the nearest 5
             let selectedMinutes = roundMinutes(date.getMinutes());
-   
+
             // If selected minutes are 60, increment the hour
             if (selectedMinutes === 60) {
                 date.setHours(date.getHours() + 1);
                 selectedMinutes = 0;
             }
-   
+
             date.setMinutes(selectedMinutes);
-   
+
             const formattedDate = formatDate(date);
             handleInputChange('pickupDateTime3', formattedDate);
             field.onChange(formattedDate); // Call field.onChange with the formatted date
         }
     };
-   
+
     const formatDate = (date: Date) => {
         const year = date.getFullYear();
         const month = String(date.getMonth() + 1).padStart(2, '0');
@@ -1430,403 +1436,402 @@ const AddTaxiBookings: React.FC = () => {
             <div className="mb-5">
                 <Tab.Group>
                     <Tab.List className="mt-3 flex flex-wrap justify-center border-b border-white-light dark:border-[#191e3a]">
-                       
-                       {emp_is_local == '1'&&( 
-                        <Tab as={Fragment}>
-                            {({ selected }) => (
-                                <button
-                                    className={`${
-                                        selected ? '!border-white-light !border-b-white  nav-color theme_color !outline-none dark:!border-[#191e3a] dark:!border-b-black' : ''
-                                    } ' -mb-[1px] block border border-transparent p-3.5 py-2 hover:border-white-light hover:border-b-white dark:hover:border-[#191e3a] dark:hover:border-b-black`}
-                                >
-                                    Local
-                                </button>
-                            )}
-                        </Tab>
-                       )}
-                         {emp_is_outstation == '1'&&( 
-                        <Tab as={Fragment}>
-                            {({ selected }) => (
-                                <button
-                                    className={`${
-                                        selected ? '!border-white-light !border-b-white  nav-color theme_color !outline-none dark:!border-[#191e3a] dark:!border-b-black' : ''
-                                    } dark:hover:border-b-black' -mb-[1px] block border border-transparent p-3.5 py-2 hover:border-white-light hover:border-b-white dark:hover:border-[#191e3a]`}
-                                >
-                                    Outstation
-                                </button>
-                            )}
-                        </Tab>
-                         )}
-                         {Employee_admin_id && emp_is_radio == '1'&&( 
-                        <Tab as={Fragment}>
-                            {({ selected }) => (
-                                <button
-                                    className={`${
-                                        selected ? '!border-white-light !border-b-white  nav-color theme_color !outline-none dark:!border-[#191e3a] dark:!border-b-black' : ''
-                                    } ' -mb-[1px] block border border-transparent p-3.5 py-2 hover:border-white-light hover:border-b-white dark:hover:border-[#191e3a] dark:hover:border-b-black`}
-                                >
-                                    Radio
-                                </button>
-                            )}
-                        </Tab>
-                       )}
+
+                        {emp_is_local == '1' && (
+                            <Tab as={Fragment}>
+                                {({ selected }) => (
+                                    <button
+                                        className={`${selected ? '!border-white-light !border-b-white  nav-color theme_color !outline-none dark:!border-[#191e3a] dark:!border-b-black' : ''
+                                            } ' -mb-[1px] block border border-transparent p-3.5 py-2 hover:border-white-light hover:border-b-white dark:hover:border-[#191e3a] dark:hover:border-b-black`}
+                                    >
+                                        Local
+                                    </button>
+                                )}
+                            </Tab>
+                        )}
+                        {emp_is_outstation == '1' && (
+                            <Tab as={Fragment}>
+                                {({ selected }) => (
+                                    <button
+                                        className={`${selected ? '!border-white-light !border-b-white  nav-color theme_color !outline-none dark:!border-[#191e3a] dark:!border-b-black' : ''
+                                            } dark:hover:border-b-black' -mb-[1px] block border border-transparent p-3.5 py-2 hover:border-white-light hover:border-b-white dark:hover:border-[#191e3a]`}
+                                    >
+                                        Outstation
+                                    </button>
+                                )}
+                            </Tab>
+                        )}
+                        {Employee_admin_id && emp_is_radio == '1' && (
+                            <Tab as={Fragment}>
+                                {({ selected }) => (
+                                    <button
+                                        className={`${selected ? '!border-white-light !border-b-white  nav-color theme_color !outline-none dark:!border-[#191e3a] dark:!border-b-black' : ''
+                                            } ' -mb-[1px] block border border-transparent p-3.5 py-2 hover:border-white-light hover:border-b-white dark:hover:border-[#191e3a] dark:hover:border-b-black`}
+                                    >
+                                        Radio
+                                    </button>
+                                )}
+                            </Tab>
+                        )}
                     </Tab.List>
                     <Tab.Panels>
-                    {emp_is_local == '1'&&( 
-                        <Tab.Panel>
-                            <form className="md:space-y-0.5 ml-3 ">
-                                <div className="grid lg:grid-cols-2  p-2 gap-5 Add_form">
-                                   <div className='lg:grid-rows-6 '>
-                                   {Employee_admin_id && (
-                                        <div className="flex flex-row items-center w-full gap-4 mt-5">
-                                            <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                                Select Booking Reason<span>*</span>
-                                            </label>
-                                            <div className="sm:flex-row flex-col center w-full">
-                                                <select
-                                                    id="selectReason"
-                                                    className="form-select text-white-dark"
-                                                    value={inputValues.selectReason}
-                                                    {...register('selectReason', { required: ' Select Booking Reason ' })}
-                                                    onChange={(e) => {
-                                                        handleInputChange('selectReason', e.target.value);
-                                                        clearErrors('selectReason');
-                                                    }}
-                                                    // onBlur={() => handleInputBlur('busPriority_1')}
-                                                >
-                                                    <option value="">--Select--</option>
-                                                    <option value="Inventory Movement With NOM Approval">Inventory Movement With NOM Approval</option>
-                                                    <option value="Local Cab Usage For Outside Associate">Local Cab Usage For Outside Associate</option>
-                                                    <option value="Exceptional Manpower Movement With NOM Approval">Exceptional Manpower Movement With NOM Approval</option>
-                                                </select>
-                                                {reqerrors.selectReason && <div className="error">{reqerrors.selectReason}</div>}
-                                            </div>
-                                        </div>
-                                        )}
-                                    <div className="flex flex-row items-center w-full gap-4 mt-5">
-                                        <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                            Pickup City<span>*</span>
-                                        </label>
-                                        <div className="sm:flex-row flex-col center w-full">
-                                            <Controller
-                                                name="pickupCity"
-                                                control={control}
-                                                // rules={{ required: 'Enter the Assessment Code' }}
-                                                render={({ field }) => (
-                                                    <Select
-                                                        id="pickupCity"
-                                                        className="Select input "
-                                                        // {...register('assessment_code', { required: 'Select the Assessment Code' })}
-                                                        value={Pickupoptions.find((option) => option.value === inputValues.pickupCity)}
-                                                        onChange={(selectedOption) => {
-                                                            handlePickupChange(selectedOption, 'pickupCity');
-                                                            field.onChange(selectedOption);
-                                                            clearErrors('pickupCity');
-                                                        }}
-                                                        options={Pickupoptions}
-                                                        isClearable
-                                                        placeholder="--Select--"
-                                                        classNamePrefix="select"
-                                                        styles={selectStyles}
+                        {emp_is_local == '1' && (
+                            <Tab.Panel>
+                                <form className="md:space-y-0.5 ml-3 ">
+                                    <div className="grid lg:grid-cols-2  p-2 gap-5 Add_form">
+                                        <div className='lg:grid-rows-6 '>
+                                            {Employee_admin_id && (
+                                                <div className="flex flex-row items-center w-full gap-4 mt-5">
+                                                    <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                                        Select Booking Reason<span>*</span>
+                                                    </label>
+                                                    <div className="sm:flex-row flex-col center w-full">
+                                                        <select
+                                                            id="selectReason"
+                                                            className="form-select text-white-dark"
+                                                            value={inputValues.selectReason}
+                                                            {...register('selectReason', { required: ' Select Booking Reason ' })}
+                                                            onChange={(e) => {
+                                                                handleInputChange('selectReason', e.target.value);
+                                                                clearErrors('selectReason');
+                                                            }}
+                                                        // onBlur={() => handleInputBlur('busPriority_1')}
+                                                        >
+                                                            <option value="">--Select--</option>
+                                                            <option value="Inventory Movement With NOM Approval">Inventory Movement With NOM Approval</option>
+                                                            <option value="Local Cab Usage For Outside Associate">Local Cab Usage For Outside Associate</option>
+                                                            <option value="Exceptional Manpower Movement With NOM Approval">Exceptional Manpower Movement With NOM Approval</option>
+                                                        </select>
+                                                        {reqerrors.selectReason && <div className="error">{reqerrors.selectReason}</div>}
+                                                    </div>
+                                                </div>
+                                            )}
+                                            <div className="flex flex-row items-center w-full gap-4 mt-5">
+                                                <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                                    Pickup City<span>*</span>
+                                                </label>
+                                                <div className="sm:flex-row flex-col center w-full">
+                                                    <Controller
+                                                        name="pickupCity"
+                                                        control={control}
+                                                        // rules={{ required: 'Enter the Assessment Code' }}
+                                                        render={({ field }) => (
+                                                            <Select
+                                                                id="pickupCity"
+                                                                className="Select input "
+                                                                // {...register('assessment_code', { required: 'Select the Assessment Code' })}
+                                                                value={Pickupoptions.find((option) => option.value === inputValues.pickupCity)}
+                                                                onChange={(selectedOption) => {
+                                                                    handlePickupChange(selectedOption, 'pickupCity');
+                                                                    field.onChange(selectedOption);
+                                                                    clearErrors('pickupCity');
+                                                                }}
+                                                                options={Pickupoptions}
+                                                                isClearable
+                                                                placeholder="--Select--"
+                                                                classNamePrefix="select"
+                                                                styles={selectStyles}
+                                                            />
+                                                        )}
                                                     />
-                                                )}
-                                            />
-                                            {reqerrors.pickupCity && <div className="error sm:pl-[calc(-1%+0.5rem)] pl-0 ">{String(reqerrors.pickupCity)}</div>}
-                                        </div>
-                                    </div>
-                                    
-                                    <div className="flex flex-row items-center w-full gap-4 mt-5">
-                                        <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                            Taxi Type<span>*</span>
-                                        </label>
-                                        <div className="sm:flex-row flex-col center w-full">
-                                            <select
-                                                id="ctnSelect1"
-                                                className="form-select text-white-dark "
-                                                value={inputValues.taxiType}
-                                                onChange={(e) => handleInputChange('taxiType', e.target.value)}
-                                                // onBlur={() => handleInputBlur('taxiType')}
-                                                onInput={(e) => handle}
-                                            >
-                                                <option value="">--Select--</option>
-                                                {taxiType.length > 0 &&
-                                                    taxiType.map((Taxi) => (
-                                                        <option key={Taxi.id} value={Taxi.id}>
-                                                            {Taxi.name}
-                                                        </option>
-                                                    ))}
-                                            </select>
-                                            {reqerrors.taxiType && <div className="error sm:pl-[calc(-1%+0.5rem)] pl-0 ">{reqerrors.taxiType}</div>}
-                                        </div>
-                                    </div>
-                                    <div className="flex flex-row items-center w-full gap-4 mt-5">
-                                        <label htmlFor="pickupLocation" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                            Pickup Location<span>*</span>
-                                        </label>
-                                        <div className="sm:flex-row flex-col center w-full">
-                                            <ReactGoogleAutocomplete
-                                                apiKey="AIzaSyCnfQ-TTa0kZzAPvcgc9qyorD34aIxaZhk"
-                                                language="en"
-                                                className="form-input"
-                                                id='PickupLocation'
-                                                onPlaceSelected={(place) => handleSelect('pickupLocation', place)}
-                                                options={{
-                                                    types: ['geocode'],
-                                                    componentRestrictions: { country: 'in' },
-                                                }}
-                                                // isSearchable={true}
-                                            />
-                                            {reqerrors.pickupLocation && <div className="error">{reqerrors.pickupLocation}</div>}
-                                        </div>
-                                    </div>
-                                    <div className="flex flex-row items-center w-full gap-11 sm:gap-4 mt-5">
-                                            <label htmlFor="pickupLocation" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                                Drop Location<span>*</span>
-                                            </label>
-                                            <div className="sm:flex-row flex-col center w-full">
-                                                <ReactGoogleAutocomplete
-                                                    apiKey="AIzaSyCnfQ-TTa0kZzAPvcgc9qyorD34aIxaZhk"
-                                                    // apiKey="AIzaSyDhNKv2nSAgOoF7-O2zfQrgvYxSy4PDT2c"
-                                                    language="en"
-                                                    id="dropLocation2"
-                                                    className="form-input"
-                                                    onPlaceSelected={(place) => handleSelect5('dropLocation2', place)}
-                                                    options={{
-                                                        types: ['geocode'],
-                                                        componentRestrictions: { country: 'in' },
-                                                    }}
-                                                    // isSearchable={true}
-                                                />
-                                                {reqerrors.dropLocation2 && <div className="error">{reqerrors.dropLocation2}</div>}
+                                                    {reqerrors.pickupCity && <div className="error sm:pl-[calc(-1%+0.5rem)] pl-0 ">{String(reqerrors.pickupCity)}</div>}
+                                                </div>
                                             </div>
-                                        </div>
-                                    
-                                    {has_assessment_codes && (
-                                    <div className="flex flex-row items-center w-full gap-4 mt-5">
-                                            <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                                Assessment / Project Code<span>*</span>
-                                            </label>
-                                            <div className="sm:flex-row flex-col center w-full">
-                                                <Controller
-                                                    name="assessment_code"
-                                                    control={control}
-                                                    rules={{ required: 'Enter the Assessment Code' }}
-                                                    render={({ field }) => (
-                                                        <Select
-                                                            id="assessment_code"
-                                                            className="Select input text-white-dark"
-                                                            // {...register('assessment_code', { required: 'Select the Assessment Code' })}
-                                                            value={codeoptions.find((option) => option.value === inputValues.assessment_code)}
-                                                            onChange={(selectedOption) => {
-                                                                handleCodeChange(selectedOption, 'assessment_code');
-                                                                field.onChange(selectedOption);
-                                                                clearErrors('assessment_code');
-                                                            }}
-                                                            options={codeoptions}
-                                                            isClearable
-                                                            placeholder="--Select--"
-                                                            classNamePrefix="select"
-                                                            styles={selectStyles}
-                                                        />
-                                                    )}
-                                                />
-                                                {reqerrors.assessment_code && <div className="error sm:pl-[calc(-1%+0.5rem)] pl-0 ">{reqerrors.assessment_code}</div>}
+
+                                            <div className="flex flex-row items-center w-full gap-4 mt-5">
+                                                <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                                    Taxi Type<span>*</span>
+                                                </label>
+                                                <div className="sm:flex-row flex-col center w-full">
+                                                    <select
+                                                        id="ctnSelect1"
+                                                        className="form-select text-white-dark "
+                                                        value={inputValues.taxiType}
+                                                        onChange={(e) => handleInputChange('taxiType', e.target.value)}
+                                                        // onBlur={() => handleInputBlur('taxiType')}
+                                                        onInput={(e) => handle}
+                                                    >
+                                                        <option value="">--Select--</option>
+                                                        {taxiType.length > 0 &&
+                                                            taxiType.map((Taxi) => (
+                                                                <option key={Taxi.id} value={Taxi.id}>
+                                                                    {Taxi.name}
+                                                                </option>
+                                                            ))}
+                                                    </select>
+                                                    {reqerrors.taxiType && <div className="error sm:pl-[calc(-1%+0.5rem)] pl-0 ">{reqerrors.taxiType}</div>}
+                                                </div>
                                             </div>
-                                    </div>
-                                      )} 
-                                   {has_assessment_codes && (
-                                    <div className="flex flex-row items-center w-full gap-4 mt-5">
-                                            <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                                Assessment City<span>*</span>
-                                            </label>
-                                            <div className="sm:flex-row flex-col center w-full">
-                                                <Controller
-                                                    name="assessment_city"
-                                                    control={control}
-                                                    rules={{ required: 'Enter the Assessment code' }}
-                                                    render={({ field }) => (
-                                                        <Select
-                                                            id="assessment_city"
-                                                            className="Select input text-white-dark"
-                                                            {...register('assessment_city', { required: 'Select the Assessment City' })}
-                                                            value={options.find((option) => option.value === inputValues.assessment_city)}
-                                                            onChange={(selectedOption) => {
-                                                                handleCityChange(selectedOption, 'assessment_city');
-                                                                clearErrors('assessment_city');
-                                                                field.onChange(selectedOption);
-                                                            }}
-                                                            options={options}
-                                                            isClearable
-                                                            placeholder="--Select--"
-                                                            classNamePrefix="select"
-                                                            // message={formErrors.assessment_city}
-                                                            styles={selectStyles}
-                                                        />
-                                                    )}
-                                                />
-                                                {reqerrors.assessment_city && <div className="error sm:pl-[calc(-1%+0.5rem)] pl-0 ">{reqerrors.assessment_city}</div>}
-                                            </div>
-                                    </div>
-                                     )} 
-                                    </div>
-
-                                    <div className='lg:grid-rows-6 '>
-                                    {Employee_admin_id && (
-                                    <div className="flex flex-row items-center w-full gap-4 mt-2">
-                                        <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                            Expected Hours Usage<span>*</span>
-                                        </label>
-
-                                        <div className="sm:flex-row flex-col center w-full">
-                                            <input
-                                                id="expectedHoursUsage"
-                                                type="number"
-                                                placeholder="Pickup Location"
-                                                className="form-input"
-                                                value={inputValues.expectedHoursUsage}
-                                                onChange={(e) => handleInputChange('expectedHoursUsage', e.target.value)}
-                                                // onBlur={() => handleInputBlur('expectedHoursUsage')}
-                                            />
-                                        </div>
-                                    </div>
-                                    )}
-                                    {Employee_admin_id && (
-                                    <div className="flex flex-row items-center w-full gap-4 mt-5">
-                                        <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2"  >
-                                            Expected kms Usage<span>*</span>
-                                             
-                                        </label>
-                                        <div className="sm:flex-row flex-col center w-full">
-                                            <input
-                                                id="expectedKmsUsage"
-                                                type="number"
-                                                placeholder="Pickup Location"
-                                                className="form-input"
-                                                value={inputValues.expectedKmsUsage}
-                                                onChange={(e) => handleInputChange('expectedKmsUsage', e.target.value)}
-                                                // onBlur={() => handleInputBlur('expectedKmsUsage')}
-                                            />
-                                        </div>
-                                    </div>
-                                    )}
-                                    {Employee_admin_id&& (
-                                    <div className="flex flex-row items-center w-full gap-4 mt-5">
-                                        <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2" >
-                                            Suggested Package<span>*</span>
-                                        </label>
-
-                                        <div className="sm:flex-row flex-col center w-full">
-                                            <input
-                                                id="suggestedPackage"
-                                                type="text"
-                                                placeholder="Pickup Location"
-                                                className="form-input"
-                                                value={packages.length > 0 ? packages[0].package_name : ''}
-                                                onChange={(e) => handleInputChange('suggestedPackage', e.target.value)}
-                                                // onBlur={() => handleInputBlur('suggestedPackage')}
-                                            />
-
-                                          
-                                        </div>
-                                    </div>
-                                    )}
-                                  
-                                    <div className="flex flex-row items-center w-full gap-4 mt-5">
-                                        <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                            Select Package<span>*</span>
-                                        </label>
-                                        <div className="sm:flex-row flex-col center w-full">
-                                            <select id="ctnSelect1" className="form-select text-white-dark" onChange={handleselected}>
-                                                <option value="">--Select--</option>
-                                                {packages.map((pkg) => (
-                                                    <option key={pkg.id} value={pkg.id}>
-                                                        {pkg.package_name}
-                                                    </option>
-                                                ))}
-                                            </select>
-                                            {reqerrors.selectedPackage && <div className="error sm:pl-[calc(-1%+0.5rem)] pl-0 ">{reqerrors.selectedPackage}</div>}
-                                        </div>
-                                    </div>
-                                    <div className="flex flex-row items-center w-full gap-4 mt-5">
-                                        <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                            Pickup DateTime<span>*</span>
-                                        </label>
-                                        <div className="sm:flex-row flex-col center w-full">
-                                        <Controller
-                                            name="pickup_time_from"
-                                            control={control}
-                                            defaultValue=""
-                                            rules={{ required: 'Choose the Pickup Date' }}
-                                            render={({ field }) => {
-                                                const { onChange, onBlur, name, ref, value } = field;
-
-                                                return (
-                                                    <Flatpickr
-                                                        data-enable-time
-                                                        options={{
-                                                            enableTime: true,
-                                                    dateFormat: 'd-m-Y h:i K', // Update to 12-hour AM/PM format
-                                                    time_24hr: false, // Use 12-hour format with AM/PM
-                                                    position: isRtl ? 'auto right' : 'auto left',
-                                                            minDate: getCurrentDateTime(),
-                                                            onChange: (dates, dateStr, instance) => onDateChange(dates, dateStr, instance, field),
-                                                        }}
-                                                        value={value || inputValues.pickupDateTime} // Set value once
-                                                        placeholder="DD-MM-YYYY"
+                                            <div className="flex flex-row items-center w-full gap-4 mt-5">
+                                                <label htmlFor="pickupLocation" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                                    Pickup Location<span>*</span>
+                                                </label>
+                                                <div className="sm:flex-row flex-col center w-full">
+                                                    <ReactGoogleAutocomplete
+                                                        apiKey="AIzaSyCnfQ-TTa0kZzAPvcgc9qyorD34aIxaZhk"
+                                                        language="en"
                                                         className="form-input"
-                                                        onChange={onChange}
-                                                        onBlur={onBlur}
-                                                        name={name}
-                                                        ref={ref}
+                                                        id='PickupLocation'
+                                                        onPlaceSelected={(place) => handleSelect('pickupLocation', place)}
+                                                        options={{
+                                                            types: ['geocode'],
+                                                            componentRestrictions: { country: 'in' },
+                                                        }}
+                                                    // isSearchable={true}
                                                     />
-                                                );
-                                            }}
-                                        />
-                                        {reqerrors.pickupDateTime && <div className="error">{reqerrors.pickupDateTime}</div>}
+                                                    {reqerrors.pickupLocation && <div className="error">{reqerrors.pickupLocation}</div>}
+                                                </div>
+                                            </div>
+                                            <div className="flex flex-row items-center w-full gap-11 sm:gap-4 mt-5">
+                                                <label htmlFor="pickupLocation" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                                    Drop Location<span>*</span>
+                                                </label>
+                                                <div className="sm:flex-row flex-col center w-full">
+                                                    <ReactGoogleAutocomplete
+                                                        apiKey="AIzaSyCnfQ-TTa0kZzAPvcgc9qyorD34aIxaZhk"
+                                                        // apiKey="AIzaSyDhNKv2nSAgOoF7-O2zfQrgvYxSy4PDT2c"
+                                                        language="en"
+                                                        id="dropLocation2"
+                                                        className="form-input"
+                                                        onPlaceSelected={(place) => handleSelect5('dropLocation2', place)}
+                                                        options={{
+                                                            types: ['geocode'],
+                                                            componentRestrictions: { country: 'in' },
+                                                        }}
+                                                    // isSearchable={true}
+                                                    />
+                                                    {reqerrors.dropLocation2 && <div className="error">{reqerrors.dropLocation2}</div>}
+                                                </div>
+                                            </div>
 
-                                            {/* <div className="error test2 text-danger">{errors.pickupDateTime}</div> */}
+                                            {has_assessment_codes && (
+                                                <div className="flex flex-row items-center w-full gap-4 mt-5">
+                                                    <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                                        Assessment / Project Code<span>*</span>
+                                                    </label>
+                                                    <div className="sm:flex-row flex-col center w-full">
+                                                        <Controller
+                                                            name="assessment_code"
+                                                            control={control}
+                                                            rules={{ required: 'Enter the Assessment Code' }}
+                                                            render={({ field }) => (
+                                                                <Select
+                                                                    id="assessment_code"
+                                                                    className="Select input text-white-dark"
+                                                                    // {...register('assessment_code', { required: 'Select the Assessment Code' })}
+                                                                    value={codeoptions.find((option) => option.value === inputValues.assessment_code)}
+                                                                    onChange={(selectedOption) => {
+                                                                        handleCodeChange(selectedOption, 'assessment_code');
+                                                                        field.onChange(selectedOption);
+                                                                        clearErrors('assessment_code');
+                                                                    }}
+                                                                    options={codeoptions}
+                                                                    isClearable
+                                                                    placeholder="--Select--"
+                                                                    classNamePrefix="select"
+                                                                    styles={selectStyles}
+                                                                />
+                                                            )}
+                                                        />
+                                                        {reqerrors.assessment_code && <div className="error sm:pl-[calc(-1%+0.5rem)] pl-0 ">{reqerrors.assessment_code}</div>}
+                                                    </div>
+                                                </div>
+                                            )}
+                                            {has_assessment_codes && (
+                                                <div className="flex flex-row items-center w-full gap-4 mt-5">
+                                                    <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                                        Assessment City<span>*</span>
+                                                    </label>
+                                                    <div className="sm:flex-row flex-col center w-full">
+                                                        <Controller
+                                                            name="assessment_city"
+                                                            control={control}
+                                                            rules={{ required: 'Enter the Assessment code' }}
+                                                            render={({ field }) => (
+                                                                <Select
+                                                                    id="assessment_city"
+                                                                    className="Select input text-white-dark"
+                                                                    {...register('assessment_city', { required: 'Select the Assessment City' })}
+                                                                    value={options.find((option) => option.value === inputValues.assessment_city)}
+                                                                    onChange={(selectedOption) => {
+                                                                        handleCityChange(selectedOption, 'assessment_city');
+                                                                        clearErrors('assessment_city');
+                                                                        field.onChange(selectedOption);
+                                                                    }}
+                                                                    options={options}
+                                                                    isClearable
+                                                                    placeholder="--Select--"
+                                                                    classNamePrefix="select"
+                                                                    // message={formErrors.assessment_city}
+                                                                    styles={selectStyles}
+                                                                />
+                                                            )}
+                                                        />
+                                                        {reqerrors.assessment_city && <div className="error sm:pl-[calc(-1%+0.5rem)] pl-0 ">{reqerrors.assessment_city}</div>}
+                                                    </div>
+                                                </div>
+                                            )}
                                         </div>
-                                        
-                                    </div>
-                                    <div className="flex flex-row items-center w-full gap-4 mt-5">
-                                        <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                            Booking Reason/ Comment<span>*</span>
-                                        </label>
-                                        <div className="sm:flex-row flex-col center w-full">
-                                            <textarea
-                                                id="bookingReason"
-                                                // type="text"
-                                                placeholder="Reason/Comment For Booking"
-                                                className="textarea"
-                                                value={inputValues.bookingReason}
-                                                onChange={(e) =>{const value = e.target.value;
-                                                    // Only allow alphabets and numbers (alphanumeric characters)
-                                                    const alphanumericValue = value.replace(/[^a-zA-Z0-9 ]/g, '');
-                                                    handleInputChange('bookingReason', alphanumericValue);}}
-                                                // onBlur={() => handleInputBlur('bookingReason')}
-                                            />
-                                            {reqerrors.bookingReason && <div className="error sm:pl-[calc(-1%+0.5rem)] pl-0 ">{reqerrors.bookingReason}</div>}
-                                        </div>
-                                    </div>  
-                                    
-                                    </div>
-                                </div>
-                               
-                                <hr></hr>
-                                <br></br>
-                               
-                                {is_local_0 && <h6 className="red-text text-center">You do not have access to request Local Booking.</h6>}
 
-                                {/* {has_auth_level && is_local && ( */}
+                                        <div className='lg:grid-rows-6 '>
+                                            {Employee_admin_id && (
+                                                <div className="flex flex-row items-center w-full gap-4 mt-2">
+                                                    <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                                        Expected Hours Usage<span>*</span>
+                                                    </label>
+
+                                                    <div className="sm:flex-row flex-col center w-full">
+                                                        <input
+                                                            id="expectedHoursUsage"
+                                                            type="number"
+                                                            placeholder="Pickup Location"
+                                                            className="form-input"
+                                                            value={inputValues.expectedHoursUsage}
+                                                            onChange={(e) => handleInputChange('expectedHoursUsage', e.target.value)}
+                                                        // onBlur={() => handleInputBlur('expectedHoursUsage')}
+                                                        />
+                                                    </div>
+                                                </div>
+                                            )}
+                                            {Employee_admin_id && (
+                                                <div className="flex flex-row items-center w-full gap-4 mt-5">
+                                                    <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2"  >
+                                                        Expected kms Usage<span>*</span>
+
+                                                    </label>
+                                                    <div className="sm:flex-row flex-col center w-full">
+                                                        <input
+                                                            id="expectedKmsUsage"
+                                                            type="number"
+                                                            placeholder="Pickup Location"
+                                                            className="form-input"
+                                                            value={inputValues.expectedKmsUsage}
+                                                            onChange={(e) => handleInputChange('expectedKmsUsage', e.target.value)}
+                                                        // onBlur={() => handleInputBlur('expectedKmsUsage')}
+                                                        />
+                                                    </div>
+                                                </div>
+                                            )}
+                                            {Employee_admin_id && (
+                                                <div className="flex flex-row items-center w-full gap-4 mt-5">
+                                                    <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2" >
+                                                        Suggested Package<span>*</span>
+                                                    </label>
+
+                                                    <div className="sm:flex-row flex-col center w-full">
+                                                        <input
+                                                            id="suggestedPackage"
+                                                            type="text"
+                                                            placeholder="Pickup Location"
+                                                            className="form-input"
+                                                            value={packages.length > 0 ? packages[0].package_name : ''}
+                                                            onChange={(e) => handleInputChange('suggestedPackage', e.target.value)}
+                                                        // onBlur={() => handleInputBlur('suggestedPackage')}
+                                                        />
+
+
+                                                    </div>
+                                                </div>
+                                            )}
+
+                                            <div className="flex flex-row items-center w-full gap-4 mt-5">
+                                                <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                                    Select Package<span>*</span>
+                                                </label>
+                                                <div className="sm:flex-row flex-col center w-full">
+                                                    <select id="ctnSelect1" className="form-select text-white-dark" onChange={handleselected}>
+                                                        <option value="">--Select--</option>
+                                                        {packages.map((pkg) => (
+                                                            <option key={pkg.id} value={pkg.id}>
+                                                                {pkg.package_name}
+                                                            </option>
+                                                        ))}
+                                                    </select>
+                                                    {reqerrors.selectedPackage && <div className="error sm:pl-[calc(-1%+0.5rem)] pl-0 ">{reqerrors.selectedPackage}</div>}
+                                                </div>
+                                            </div>
+                                            <div className="flex flex-row items-center w-full gap-4 mt-5">
+                                                <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                                    Pickup DateTime<span>*</span>
+                                                </label>
+                                                <div className="sm:flex-row flex-col center w-full">
+                                                    <Controller
+                                                        name="pickup_time_from"
+                                                        control={control}
+                                                        defaultValue=""
+                                                        rules={{ required: 'Choose the Pickup Date' }}
+                                                        render={({ field }) => {
+                                                            const { onChange, onBlur, name, ref, value } = field;
+
+                                                            return (
+                                                                <Flatpickr
+                                                                    data-enable-time
+                                                                    options={{
+                                                                        enableTime: true,
+                                                                        dateFormat: 'd-m-Y h:i K', // Update to 12-hour AM/PM format
+                                                                        time_24hr: false, // Use 12-hour format with AM/PM
+                                                                        position: isRtl ? 'auto right' : 'auto left',
+                                                                        minDate: getCurrentDateTime(),
+                                                                        onChange: (dates, dateStr, instance) => onDateChange(dates, dateStr, instance, field),
+                                                                    }}
+                                                                    value={value || inputValues.pickupDateTime} // Set value once
+                                                                    placeholder="DD-MM-YYYY"
+                                                                    className="form-input"
+                                                                    onChange={onChange}
+                                                                    onBlur={onBlur}
+                                                                    name={name}
+                                                                    ref={ref}
+                                                                />
+                                                            );
+                                                        }}
+                                                    />
+                                                    {reqerrors.pickupDateTime && <div className="error">{reqerrors.pickupDateTime}</div>}
+
+                                                    {/* <div className="error test2 text-danger">{errors.pickupDateTime}</div> */}
+                                                </div>
+
+                                            </div>
+                                            <div className="flex flex-row items-center w-full gap-4 mt-5">
+                                                <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                                    Booking Reason/ Comment<span>*</span>
+                                                </label>
+                                                <div className="sm:flex-row flex-col center w-full">
+                                                    <textarea
+                                                        id="bookingReason"
+                                                        // type="text"
+                                                        placeholder="Reason/Comment For Booking"
+                                                        className="textarea"
+                                                        value={inputValues.bookingReason}
+                                                        onChange={(e) => {
+                                                            const value = e.target.value;
+                                                            // Only allow alphabets and numbers (alphanumeric characters)
+                                                            const alphanumericValue = value.replace(/[^a-zA-Z0-9 ]/g, '');
+                                                            handleInputChange('bookingReason', alphanumericValue);
+                                                        }}
+                                                    // onBlur={() => handleInputBlur('bookingReason')}
+                                                    />
+                                                    {reqerrors.bookingReason && <div className="error sm:pl-[calc(-1%+0.5rem)] pl-0 ">{reqerrors.bookingReason}</div>}
+                                                </div>
+                                            </div>
+
+                                        </div>
+                                    </div>
+
+                                    <hr></hr>
+                                    <br></br>
+
+                                    {is_local_0 && <h6 className="red-text text-center">You do not have access to request Local Booking.</h6>}
+
+                                    {/* {has_auth_level && is_local && ( */}
                                     <div className="flex justify-center">
                                         <div>
-                                            <button type="submit" className="btn btn-primary mr-2 button_color" onClick={handleSubmit}  disabled={buttonDisabled} >
+                                            <button type="submit" className="btn btn-primary mr-2 button_color" onClick={handleSubmit} disabled={buttonDisabled} >
                                                 Send For Approval And Book
                                             </button>
                                         </div>
                                     </div>
-                                {/* )} */}
-                                {/* {has_auth_level2 && is_local && (
+                                    {/* )} */}
+                                    {/* {has_auth_level2 && is_local && (
                                     <div className="flex justify-center">
                                         <div>
                                             <button type="submit" className="btn btn-primary mr-2" onClick={handleSubmit}  disabled={buttonDisabled} >
@@ -1835,321 +1840,323 @@ const AddTaxiBookings: React.FC = () => {
                                         </div>
                                     </div>
                                 )} */}
-                            </form>
-                        </Tab.Panel>
-                    )}
-                     {emp_is_outstation == '1'&&( 
-                        <Tab.Panel>
-                            <form className="md:space-y-0.5 ml-3 " onSubmit={handleSubmit2}>
-                                <div className="grid lg:grid-cols-2  p-2 gap-5 Add_form">
-                                    <div className='lg:grid-rows-6 '>
-                                    {Employee_admin_id && (
-                                        <div className="flex flex-row items-center w-full gap-4 mt-5">
-                                            <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                                Select Booking Reason<span>*</span>
-                                            </label>
-                                            <div className="sm:flex-row flex-col center w-full">
-                                                <select
-                                                    id="selectReason"
-                                                    className="form-select text-white-dark"
-                                                    value={inputValues.selectReason2}
-                                                    {...register('selectReason2', { required: ' Select Booking Reason ' })}
-                                                    onChange={(e) => {
-                                                        handleInputChange('selectReason2', e.target.value);
-                                                        clearErrors('selectReason2');
-                                                    }}
-                                                    // onBlur={() => handleInputBlur('busPriority_1')}
-                                                >
-                                                    <option value="">--Select--</option>
-                                                    <option value="Inventory Movement With NOM Approval">Inventory Movement With NOM Approval</option>
-                                                    <option value="Local Cab Usage For Outside Associate">Local Cab Usage For Outside Associate</option>
-                                                    <option value="Exceptional Manpower Movement With NOM Approval">Exceptional Manpower Movement With NOM Approval</option>
-                                                </select>
-                                                {reqerrors.selectReason2 && <div className="error">{reqerrors.selectReason2}</div>}
-                                            </div>
-                                        </div>
-                                        )}
-                                    <div className="flex flex-row items-center w-full gap-4 mt-5">
-                                        <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                            Pickup City<span>*</span>
-                                        </label>
-                                        <div className="sm:flex-row flex-col center w-full">
-                                            <Controller
-                                                name="pickupCity2"
-                                                control={control}
-                                                // rules={{ required: 'Enter the Assessment Code' }}
-                                                render={({ field }) => (
-                                                    <Select
-                                                        id="pickupCity2"
-                                                        className="Select input text-white-dark"
-                                                        // {...register('assessment_code', { required: 'Select the Assessment Code' })}
-                                                        value={Pickupoptions.find((option) => option.value === inputValues.pickupCity2)}
-                                                        onChange={(selectedOption) => {
-                                                            handlePickupChange1(selectedOption, 'pickupCity2');
-                                                            field.onChange(selectedOption);
-                                                            clearErrors('pickupCity2');
-                                                        }}
-                                                        options={Pickupoptions}
-                                                        isClearable
-                                                        placeholder="--Select--"
-                                                        classNamePrefix="select"
-                                                        styles={selectStyles}
-                                                    />
-                                                )}
-                                            />
-                                            {reqerrors.pickupCity2 && <div className="error sm:pl-[calc(-1%+0.5rem)] pl-0 ">{reqerrors.pickupCity2}</div>}
-                                        </div>
-                                    </div>
-                                    <div className="flex flex-row items-center w-full gap-4 mt-5">
-                                        <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                            Taxi Type<span>*</span>
-                                        </label>
-                                        <div className="sm:flex-row flex-col center w-full">
-                                            <select
-                                                id="ctnSelect1"
-                                                className="form-select text-white-dark"
-                                                value={inputValues.taxiType2}
-                                                onChange={(e) => handleInputChange('taxiType2', e.target.value)}
-                                                // onBlur={() => handleInputBlur('taxiType2')}
-                                                onInput={(e) => handle}
-                                            >
-                                                <option value="">--Select--</option>
-                                                {taxiType.length > 0 &&
-                                                    taxiType.map((Taxi) => (
-                                                        <option key={Taxi.id} value={Taxi.id}>
-                                                            {Taxi.name}
-                                                        </option>
-                                                    ))}
-                                            </select>
-                                            {reqerrors.taxiType2 && <div className="error sm:pl-[calc(-1%+0.5rem)] pl-0 ">{reqerrors.taxiType2}</div>}
-                                        </div>
-                                    </div>
-                                    <div className="flex flex-row items-center w-full gap-4 mt-5">
-                                        <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                            Pickup Location<span>*</span>
-                                        </label>
-                                        <div className="sm:flex-row flex-col center w-full">
-                                            <ReactGoogleAutocomplete
-                                                apiKey="AIzaSyCnfQ-TTa0kZzAPvcgc9qyorD34aIxaZhk"
-                                                language="en"
-                                                className="form-input"
-                                                id='PickupLocation2'
-                                                // value={inputValues.pickupLocation2}
-                                                // onChange={(e: ChangeEvent<HTMLInputElement>) => handleInputChange('pickupLocation2', e.target.value)}
-                                                // country="country:in|country:ca"
-                                                onPlaceSelected={(place) => handleSelect2('pickupLocation2', place)}
-                                                options={{
-                                                    types: ['geocode'],
-                                                    componentRestrictions: { country: 'in' },
-                                                }}
-                                            />
-                                            {reqerrors.pickupLocation2 && <div className="error sm:pl-[calc(-1%+0.5rem)] pl-0 ">{reqerrors.pickupLocation2}</div>}
-
-                                            {/* <div className="error test2 text-danger">{errors.pickupLocation2}</div> */}
-                                        </div>
-                                    </div>
-                                    {has_assessment_codes && (
-                                    <div className="flex flex-row items-center w-full gap-4 mt-5">
-                                            <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                                Assessment / Project Code<span>*</span>
-                                            </label>
-                                            <div className="sm:flex-row flex-col center w-full">
-                                                <Controller
-                                                    name="assessment_code2"
-                                                    control={control}
-                                                    rules={{ required: 'Enter the Assessment Code' }}
-                                                    render={({ field }) => (
-                                                        <Select
-                                                            id="assessment_code2"
-                                                            className="Select input text-white-dark"
-                                                            // {...register('assessment_code', { required: 'Select the Assessment Code' })}
-                                                            value={codeoptions.find((option) => option.value === inputValues.assessment_code2)}
-                                                            onChange={(selectedOption) => {
-                                                                handleCodeChange2(selectedOption, 'assessment_code2');
-                                                                field.onChange(selectedOption);
-                                                                clearErrors('assessment_code2');
+                                </form>
+                            </Tab.Panel>
+                        )}
+                        {emp_is_outstation == '1' && (
+                            <Tab.Panel>
+                                <form className="md:space-y-0.5 ml-3 " onSubmit={handleSubmit2}>
+                                    <div className="grid lg:grid-cols-2  p-2 gap-5 Add_form">
+                                        <div className='lg:grid-rows-6 '>
+                                            {Employee_admin_id && (
+                                                <div className="flex flex-row items-center w-full gap-4 mt-5">
+                                                    <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                                        Select Booking Reason<span>*</span>
+                                                    </label>
+                                                    <div className="sm:flex-row flex-col center w-full">
+                                                        <select
+                                                            id="selectReason"
+                                                            className="form-select text-white-dark"
+                                                            value={inputValues.selectReason2}
+                                                            {...register('selectReason2', { required: ' Select Booking Reason ' })}
+                                                            onChange={(e) => {
+                                                                handleInputChange('selectReason2', e.target.value);
+                                                                clearErrors('selectReason2');
                                                             }}
-                                                            options={codeoptions}
-                                                            isClearable
-                                                            placeholder="--Select--"
-                                                            classNamePrefix="select"
-                                                            styles={selectStyles}
+                                                        // onBlur={() => handleInputBlur('busPriority_1')}
+                                                        >
+                                                            <option value="">--Select--</option>
+                                                            <option value="Inventory Movement With NOM Approval">Inventory Movement With NOM Approval</option>
+                                                            <option value="Local Cab Usage For Outside Associate">Local Cab Usage For Outside Associate</option>
+                                                            <option value="Exceptional Manpower Movement With NOM Approval">Exceptional Manpower Movement With NOM Approval</option>
+                                                        </select>
+                                                        {reqerrors.selectReason2 && <div className="error">{reqerrors.selectReason2}</div>}
+                                                    </div>
+                                                </div>
+                                            )}
+                                            <div className="flex flex-row items-center w-full gap-4 mt-5">
+                                                <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                                    Pickup City<span>*</span>
+                                                </label>
+                                                <div className="sm:flex-row flex-col center w-full">
+                                                    <Controller
+                                                        name="pickupCity2"
+                                                        control={control}
+                                                        // rules={{ required: 'Enter the Assessment Code' }}
+                                                        render={({ field }) => (
+                                                            <Select
+                                                                id="pickupCity2"
+                                                                className="Select input text-white-dark"
+                                                                // {...register('assessment_code', { required: 'Select the Assessment Code' })}
+                                                                value={Pickupoptions.find((option) => option.value === inputValues.pickupCity2)}
+                                                                onChange={(selectedOption) => {
+                                                                    handlePickupChange1(selectedOption, 'pickupCity2');
+                                                                    field.onChange(selectedOption);
+                                                                    clearErrors('pickupCity2');
+                                                                }}
+                                                                options={Pickupoptions}
+                                                                isClearable
+                                                                placeholder="--Select--"
+                                                                classNamePrefix="select"
+                                                                styles={selectStyles}
+                                                            />
+                                                        )}
+                                                    />
+                                                    {reqerrors.pickupCity2 && <div className="error sm:pl-[calc(-1%+0.5rem)] pl-0 ">{reqerrors.pickupCity2}</div>}
+                                                </div>
+                                            </div>
+                                            <div className="flex flex-row items-center w-full gap-4 mt-5">
+                                                <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                                    Taxi Type<span>*</span>
+                                                </label>
+                                                <div className="sm:flex-row flex-col center w-full">
+                                                    <select
+                                                        id="ctnSelect1"
+                                                        className="form-select text-white-dark"
+                                                        value={inputValues.taxiType2}
+                                                        onChange={(e) => handleInputChange('taxiType2', e.target.value)}
+                                                        // onBlur={() => handleInputBlur('taxiType2')}
+                                                        onInput={(e) => handle}
+                                                    >
+                                                        <option value="">--Select--</option>
+                                                        {taxiType.length > 0 &&
+                                                            taxiType.map((Taxi) => (
+                                                                <option key={Taxi.id} value={Taxi.id}>
+                                                                    {Taxi.name}
+                                                                </option>
+                                                            ))}
+                                                    </select>
+                                                    {reqerrors.taxiType2 && <div className="error sm:pl-[calc(-1%+0.5rem)] pl-0 ">{reqerrors.taxiType2}</div>}
+                                                </div>
+                                            </div>
+                                            <div className="flex flex-row items-center w-full gap-4 mt-5">
+                                                <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                                    Pickup Location<span>*</span>
+                                                </label>
+                                                <div className="sm:flex-row flex-col center w-full">
+                                                    <ReactGoogleAutocomplete
+                                                        apiKey="AIzaSyCnfQ-TTa0kZzAPvcgc9qyorD34aIxaZhk"
+                                                        language="en"
+                                                        className="form-input"
+                                                        id='PickupLocation2'
+                                                        // value={inputValues.pickupLocation2}
+                                                        // onChange={(e: ChangeEvent<HTMLInputElement>) => handleInputChange('pickupLocation2', e.target.value)}
+                                                        // country="country:in|country:ca"
+                                                        onPlaceSelected={(place) => handleSelect2('pickupLocation2', place)}
+                                                        options={{
+                                                            types: ['geocode'],
+                                                            componentRestrictions: { country: 'in' },
+                                                        }}
+                                                    />
+                                                    {reqerrors.pickupLocation2 && <div className="error sm:pl-[calc(-1%+0.5rem)] pl-0 ">{reqerrors.pickupLocation2}</div>}
+
+                                                    {/* <div className="error test2 text-danger">{errors.pickupLocation2}</div> */}
+                                                </div>
+                                            </div>
+                                            {has_assessment_codes && (
+                                                <div className="flex flex-row items-center w-full gap-4 mt-5">
+                                                    <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                                        Assessment / Project Code<span>*</span>
+                                                    </label>
+                                                    <div className="sm:flex-row flex-col center w-full">
+                                                        <Controller
+                                                            name="assessment_code2"
+                                                            control={control}
+                                                            rules={{ required: 'Enter the Assessment Code' }}
+                                                            render={({ field }) => (
+                                                                <Select
+                                                                    id="assessment_code2"
+                                                                    className="Select input text-white-dark"
+                                                                    // {...register('assessment_code', { required: 'Select the Assessment Code' })}
+                                                                    value={codeoptions.find((option) => option.value === inputValues.assessment_code2)}
+                                                                    onChange={(selectedOption) => {
+                                                                        handleCodeChange2(selectedOption, 'assessment_code2');
+                                                                        field.onChange(selectedOption);
+                                                                        clearErrors('assessment_code2');
+                                                                    }}
+                                                                    options={codeoptions}
+                                                                    isClearable
+                                                                    placeholder="--Select--"
+                                                                    classNamePrefix="select"
+                                                                    styles={selectStyles}
+                                                                />
+                                                            )}
                                                         />
-                                                    )}
-                                                />
-                                                {reqerrors.assessment_code2 && <div className="error sm:pl-[calc(-1%+0.5rem)] pl-0 ">{reqerrors.assessment_code2}</div>}
+                                                        {reqerrors.assessment_code2 && <div className="error sm:pl-[calc(-1%+0.5rem)] pl-0 ">{reqerrors.assessment_code2}</div>}
+                                                    </div>
+                                                </div>
+                                            )}
+                                            <div className="flex flex-row items-center w-full gap-4 mt-5">
+                                                <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                                    Drop Location<span>*</span>
+                                                </label>
+                                                <div className="sm:flex-row flex-col center w-full">
+                                                    <ReactGoogleAutocomplete
+                                                        apiKey="AIzaSyCnfQ-TTa0kZzAPvcgc9qyorD34aIxaZhk"
+                                                        language="en"
+                                                        className="form-input"
+                                                        id='DropLocation'
+                                                        // isSearchable={true}
+                                                        onPlaceSelected={(place) => handleSelect3('dropLocation', place)}
+                                                        options={{
+                                                            types: ['geocode'],
+                                                            componentRestrictions: { country: 'in' },
+                                                        }}
+                                                    />
+                                                    {reqerrors.dropLocation && <div className="error sm:pl-[calc(-1%+0.5rem)] pl-0 ">{reqerrors.dropLocation}</div>}
+                                                </div>
+                                            </div>
+
+                                        </div>
+
+                                        <div className='lg:grid-rows-6 '>
+                                            <div className="flex flex-row items-center w-full gap-4 mt-5">
+                                                <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                                    Number Of Days<span>*</span>
+                                                </label>
+                                                <div className="sm:flex-row flex-col center w-full">
+                                                    <input
+                                                        id="numberOfDays"
+                                                        type="number"
+                                                        placeholder="No Of Days"
+                                                        className="form-input"
+                                                        value={inputValues.numberOfDays2}
+                                                        onChange={(e) => handleInputChange('numberOfDays2', e.target.value)}
+                                                    // onBlur={() => handleInputBlur('numberOfDays2')}
+                                                    />
+                                                    {reqerrors.numberOfDays2 && <div className="error sm:pl-[calc(-1%+0.5rem)] pl-0 ">{reqerrors.numberOfDays2}</div>}
+                                                    {/* <div className="error test2 text-danger">{errors.numberOfDays2}</div> */}
+                                                </div>
+                                            </div>
+                                            <div className="flex flex-row items-center w-full gap-4 mt-5">
+                                                <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                                    Pickup DateTime<span>*</span>
+                                                </label>
+                                                <div className="sm:flex-row flex-col center w-full">
+                                                    <Controller
+                                                        name="pickup_time_from2"
+                                                        control={control}
+                                                        defaultValue="" // Default value
+                                                        rules={{ required: 'Choose the Pickup Date' }}
+                                                        render={({ field }) => {
+                                                            const { onChange, onBlur, name, ref, value } = field;
+
+                                                            return (
+                                                                <Flatpickr
+                                                                    data-enable-time
+                                                                    options={{
+                                                                        enableTime: true,
+                                                                        dateFormat: 'd-m-Y h:i K', // Update to 12-hour AM/PM format
+                                                                        time_24hr: false, // Use 12-hour format with AM/PM
+                                                                        position: isRtl ? 'auto right' : 'auto left',
+
+                                                                        minDate: getCurrentDateTime(),
+                                                                        onChange: (dates, dateStr, instance) => onDateChange2(dates, dateStr, instance, field),
+                                                                    }}
+                                                                    value={value || inputValues.pickupDateTime2} // Set value once
+                                                                    placeholder="DD-MM-YYYY"
+                                                                    className="form-input"
+                                                                    onChange={onChange} // Set onChange
+                                                                    onBlur={onBlur} // Set onBlur
+                                                                    name={name} // Set name
+                                                                    ref={ref} // Set ref
+                                                                />
+                                                            );
+                                                        }}
+                                                    />
+                                                    {reqerrors.pickupDateTime2 && <div className="error sm:pl-[calc(-1%+0.5rem)] pl-0 ">{reqerrors.pickupDateTime2}</div>}
+                                                </div>
+                                            </div>
+                                            <div className="flex flex-row items-center w-full gap-4 mt-5">
+                                                <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                                    Select Package<span>*</span>
+                                                </label>
+                                                <div className="sm:flex-row flex-col center w-full">
+                                                    <select id="ctnSelect1" className="form-select text-white-dark" onChange={handleselected2}>
+                                                        <option value="">--Select--</option>
+                                                        {packages2.map((Package2) => (
+                                                            <option key={Package2.id} value={Package2.id}>
+                                                                {Package2.package_name}
+                                                            </option>
+                                                        ))}
+                                                    </select>
+                                                    {reqerrors.selectedPackage2 && <div className="error sm:pl-[calc(-1%+0.5rem)] pl-0 ">{reqerrors.selectedPackage2}</div>}
+                                                </div>
+                                            </div>
+                                            {has_assessment_codes && (
+                                                <div className="flex flex-row items-center w-full gap-4 mt-5">
+                                                    <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                                        Assessment City<span>*</span>
+                                                    </label>
+                                                    <div className="sm:flex-row flex-col center w-full">
+                                                        <Controller
+                                                            name="assessment_city2"
+                                                            control={control}
+                                                            rules={{ required: 'Enter the Assessment code' }}
+                                                            render={({ field }) => (
+                                                                <Select
+                                                                    id="assessment_city2"
+                                                                    className="Select input text-white-dark"
+                                                                    {...register('assessment_city2', { required: 'Select the Assessment City' })}
+                                                                    value={options.find((option) => option.value === inputValues.assessment_city2)}
+                                                                    onChange={(selectedOption) => {
+                                                                        handleCityChange2(selectedOption, 'assessment_city2');
+                                                                        clearErrors('assessment_city2');
+                                                                        field.onChange(selectedOption);
+                                                                    }}
+                                                                    options={options}
+                                                                    isClearable
+                                                                    placeholder="--Select--"
+                                                                    classNamePrefix="select"
+                                                                    // message={formErrors.assessment_city}
+                                                                    styles={selectStyles}
+                                                                />
+                                                            )}
+                                                        />
+                                                        {reqerrors.assessment_city2 && <div className="error sm:pl-[calc(-1%+0.5rem)] pl-0 ">{reqerrors.assessment_city2}</div>}
+                                                    </div>
+                                                </div>
+                                            )}
+                                            <div className="flex flex-row items-center w-full gap-4 mt-5">
+                                                <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                                    Booking Reason/ Comment<span>*</span>
+                                                </label>
+                                                <div className="sm:flex-row flex-col center w-full">
+                                                    <textarea
+                                                        id="bookingReason"
+                                                        // type="text"
+                                                        placeholder="Reason/Comment For Booking"
+                                                        className="textarea"
+                                                        value={inputValues.bookingReason2}
+                                                        onChange={(e) => {
+                                                            const value = e.target.value;
+                                                            // Only allow alphabets and numbers (alphanumeric characters)
+                                                            const alphanumericValue = value.replace(/[^a-zA-Z0-9 ]/g, '');
+                                                            handleInputChange('bookingReason2', alphanumericValue)
+                                                        }}
+                                                    // onBlur={() => handleInputBlur('bookingReason2')}
+                                                    />
+                                                    {reqerrors.bookingReason2 && <div className="error sm:pl-[calc(-1%+0.5rem)] pl-0 ">{reqerrors.bookingReason2}</div>}
+                                                </div>
                                             </div>
                                         </div>
-                                     )} 
-                                     <div className="flex flex-row items-center w-full gap-4 mt-5">
-                                        <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                            Drop Location<span>*</span>
-                                        </label>
-                                        <div className="sm:flex-row flex-col center w-full">
-                                            <ReactGoogleAutocomplete
-                                                apiKey="AIzaSyCnfQ-TTa0kZzAPvcgc9qyorD34aIxaZhk"
-                                                language="en"
-                                                className="form-input"
-                                                id='DropLocation'
-                                                // isSearchable={true}
-                                                onPlaceSelected={(place) => handleSelect3('dropLocation', place)}
-                                                options={{
-                                                    types: ['geocode'],
-                                                    componentRestrictions: { country: 'in' },
-                                                }}
-                                            />
-                                            {reqerrors.dropLocation && <div className="error sm:pl-[calc(-1%+0.5rem)] pl-0 ">{reqerrors.dropLocation}</div>}
-                                        </div>
-                                    </div>
-                                    
                                     </div>
 
-                                    <div className='lg:grid-rows-6 '>
-                                    <div className="flex flex-row items-center w-full gap-4 mt-5">
-                                        <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                            Number Of Days<span>*</span>
-                                        </label>
-                                        <div className="sm:flex-row flex-col center w-full">
-                                            <input
-                                                id="numberOfDays"
-                                                type="number"
-                                                placeholder="No Of Days"
-                                                className="form-input"
-                                                value={inputValues.numberOfDays2}
-                                                onChange={(e) => handleInputChange('numberOfDays2', e.target.value)}
-                                                // onBlur={() => handleInputBlur('numberOfDays2')}
-                                            />
-                                            {reqerrors.numberOfDays2 && <div className="error sm:pl-[calc(-1%+0.5rem)] pl-0 ">{reqerrors.numberOfDays2}</div>}
-                                            {/* <div className="error test2 text-danger">{errors.numberOfDays2}</div> */}
-                                        </div>
-                                    </div>
-                                    <div className="flex flex-row items-center w-full gap-4 mt-5">
-                                        <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                            Pickup DateTime<span>*</span>
-                                        </label>
-                                        <div className="sm:flex-row flex-col center w-full">
-                                        <Controller
-                                name="pickup_time_from2"
-                                control={control}
-                                defaultValue="" // Default value
-                                rules={{ required: 'Choose the Pickup Date' }}
-                                render={({ field }) => {
-                                    const { onChange, onBlur, name, ref, value } = field;
+                                    <hr></hr>
+                                    <br></br>
 
-                                    return (
-                                        <Flatpickr
-                                            data-enable-time
-                                            options={{
-                                                enableTime: true,
-                                                    dateFormat: 'd-m-Y h:i K', // Update to 12-hour AM/PM format
-                                                    time_24hr: false, // Use 12-hour format with AM/PM
-                                                    position: isRtl ? 'auto right' : 'auto left',
-                                              
-                                                minDate: getCurrentDateTime(),
-                                                onChange: (dates, dateStr, instance) => onDateChange2(dates, dateStr, instance, field),
-                                            }}
-                                            value={value || inputValues.pickupDateTime2} // Set value once
-                                            placeholder="DD-MM-YYYY"
-                                            className="form-input"
-                                            onChange={onChange} // Set onChange
-                                            onBlur={onBlur} // Set onBlur
-                                            name={name} // Set name
-                                            ref={ref} // Set ref
-                                        />
-                                    );
-                                }}
-                            />
-                                            {reqerrors.pickupDateTime2 && <div className="error sm:pl-[calc(-1%+0.5rem)] pl-0 ">{reqerrors.pickupDateTime2}</div>}
-                                        </div>
-                                    </div>
-                                    <div className="flex flex-row items-center w-full gap-4 mt-5">
-                                        <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                            Select Package<span>*</span>
-                                        </label>
-                                        <div className="sm:flex-row flex-col center w-full">
-                                            <select id="ctnSelect1" className="form-select text-white-dark" onChange={handleselected2}>
-                                                <option value="">--Select--</option>
-                                                {packages2.map((Package2) => (
-                                                    <option key={Package2.id} value={Package2.id}>
-                                                        {Package2.package_name}
-                                                    </option>
-                                                ))}
-                                            </select>
-                                            {reqerrors.selectedPackage2 && <div className="error sm:pl-[calc(-1%+0.5rem)] pl-0 ">{reqerrors.selectedPackage2}</div>}
-                                        </div>
-                                    </div>
-                                    {has_assessment_codes && (
-                                         <div className="flex flex-row items-center w-full gap-4 mt-5">
-                                         <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                             Assessment City<span>*</span>
-                                         </label>
-                                         <div className="sm:flex-row flex-col center w-full">
-                                             <Controller
-                                                 name="assessment_city2"
-                                                 control={control}
-                                                 rules={{ required: 'Enter the Assessment code' }}
-                                                 render={({ field }) => (
-                                                     <Select
-                                                         id="assessment_city2"
-                                                         className="Select input text-white-dark"
-                                                         {...register('assessment_city2', { required: 'Select the Assessment City' })}
-                                                         value={options.find((option) => option.value === inputValues.assessment_city2)}
-                                                         onChange={(selectedOption) => {
-                                                             handleCityChange2(selectedOption, 'assessment_city2');
-                                                             clearErrors('assessment_city2');
-                                                             field.onChange(selectedOption);
-                                                         }}
-                                                         options={options}
-                                                         isClearable
-                                                         placeholder="--Select--"
-                                                         classNamePrefix="select"
-                                                         // message={formErrors.assessment_city}
-                                                         styles={selectStyles}
-                                                     />
-                                                 )}
-                                             />
-                                             {reqerrors.assessment_city2 && <div className="error sm:pl-[calc(-1%+0.5rem)] pl-0 ">{reqerrors.assessment_city2}</div>}
-                                         </div>
-                                     </div>
-                                    )} 
-                                    <div className="flex flex-row items-center w-full gap-4 mt-5">
-                                        <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                            Booking Reason/ Comment<span>*</span>
-                                        </label>
-                                        <div className="sm:flex-row flex-col center w-full">
-                                            <textarea
-                                                id="bookingReason"
-                                                // type="text"
-                                                placeholder="Reason/Comment For Booking"
-                                                className="textarea"
-                                                value={inputValues.bookingReason2}
-                                                onChange={(e) => {const value = e.target.value;
-                                                    // Only allow alphabets and numbers (alphanumeric characters)
-                                                    const alphanumericValue = value.replace(/[^a-zA-Z0-9 ]/g, '');
-                                                    handleInputChange('bookingReason2', alphanumericValue)}}
-                                                // onBlur={() => handleInputBlur('bookingReason2')}
-                                            />
-                                            {reqerrors.bookingReason2 && <div className="error sm:pl-[calc(-1%+0.5rem)] pl-0 ">{reqerrors.bookingReason2}</div>}
-                                        </div>
-                                    </div>
-                                    </div>
-                                </div>
-                               
-                                <hr></hr>
-                                <br></br>
-                           
-                                {is_outstation_0 && <h6 className="red-text text-center">You do not have access to request Outstation Booking.</h6>}
+                                    {is_outstation_0 && <h6 className="red-text text-center">You do not have access to request Outstation Booking.</h6>}
 
-                                {/* {has_auth_level && is_outstation && ( */}
+                                    {/* {has_auth_level && is_outstation && ( */}
                                     <div className="flex justify-center">
                                         <div>
-                                            <button type="submit" className="btn btn-primary mr-2 button_color"  disabled={buttonDisabled}>
+                                            <button type="submit" className="btn btn-primary mr-2 button_color" disabled={buttonDisabled}>
                                                 Send For Approval And Book
                                             </button>
                                         </div>
                                     </div>
-                                {/* )} */}
-                                {/* {has_auth_level2 && is_outstation && (
+                                    {/* )} */}
+                                    {/* {has_auth_level2 && is_outstation && (
                                     <div className="flex justify-center">
                                         <div>
                                             <button type="submit" className="btn btn-primary mr-2"   disabled={buttonDisabled}>
@@ -2158,262 +2165,264 @@ const AddTaxiBookings: React.FC = () => {
                                         </div>
                                     </div>
                                 )} */}
-                            </form>
-                        </Tab.Panel>
-                     )}
-                      {Employee_admin_id && emp_is_radio == '1'&&( 
-                        <Tab.Panel>
-                            <form className="space-y-0.5 ml-3 " onSubmit={handleSubmit3}>
-                                <div className="grid lg:grid-cols-2  p-2 gap-5 Add_form">
-                                    <div className='lg:grid-rows-6 '>
-                                    {Employee_admin_id && (
-                                        <div className="flex flex-row items-center w-full gap-4 mt-5">
-                                            <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                                Select Booking Reason<span>*</span>
-                                            </label>
-                                            <div className="sm:flex-row flex-col center w-full">
-                                                <select
-                                                    id="selectReason3"
-                                                    className="form-select text-white-dark"
-                                                    value={inputValues.selectReason3}
-                                                    {...register('selectReason3', { required: ' Select Booking Reason ' })}
-                                                    onChange={(e) => {
-                                                        handleInputChange('selectReason3', e.target.value);
-                                                        clearErrors('selectReason3');
-                                                    }}
-                                                    // onBlur={() => handleInputBlur('busPriority_1')}
-                                                >
-                                                    <option value="">--Select--</option>
-                                                    <option value="Inventory Movement With NOM Approval">Inventory Movement With NOM Approval</option>
-                                                    <option value="Local Cab Usage For Outside Associate">Local Cab Usage For Outside Associate</option>
-                                                    <option value="Exceptional Manpower Movement With NOM Approval">Exceptional Manpower Movement With NOM Approval</option>
-                                                </select>
-                                                {reqerrors.selectReason3 && <div className="error">{reqerrors.selectReason3}</div>}
-                                            </div>
-                                        </div>
-                                        )}
-                                    <div className="flex flex-row items-center w-full gap-4 mt-5">
-                                        <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                            Pickup City<span>*</span>
-                                        </label>
-                                        <div className="sm:flex-row flex-col center w-full">
-                                            <Controller
-                                                name="pickupCity2"
-                                                control={control}
-                                                // rules={{ required: 'Enter the Assessment Code' }}
-                                                render={({ field }) => (
-                                                    <Select
-                                                        id="pickupCity3"
-                                                        className="Select input text-white-dark"
-                                                        // {...register('assessment_code', { required: 'Select the Assessment Code' })}
-                                                        value={Pickupoptions.find((option) => option.value === inputValues.pickupCity3)}
-                                                        onChange={(selectedOption) => {
-                                                            handlePickupChange3(selectedOption, 'pickupCity3');
-                                                            field.onChange(selectedOption);
-                                                            clearErrors('pickupCity3');
-                                                        }}
-                                                        options={Pickupoptions}
-                                                        isClearable
-                                                        placeholder="--Select--"
-                                                        classNamePrefix="select"
-                                                        styles={selectStyles}
-                                                    />
-                                                )}
-                                            />
-                                            {reqerrors.pickupCity3 && <div className="error sm:pl-[calc(-1%+0.5rem)] pl-0 ">{reqerrors.pickupCity3}</div>}
-                                        </div>
-                                    </div>
-                                    <div className="flex flex-row items-center w-full gap-4 mt-5">
-                                        <label htmlFor="pickupLocation" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                            Pickup Location<span>*</span>
-                                        </label>
-                                        <div className="sm:flex-row flex-col center w-full">
-                                            <ReactGoogleAutocomplete
-                                                apiKey="AIzaSyCnfQ-TTa0kZzAPvcgc9qyorD34aIxaZhk"
-                                                language="en"
-                                                className="form-input"
-                                                id='PickupLocation3'
-                                                onPlaceSelected={(place) => handleSelect2('pickupLocation3', place)}
-                                                options={{
-                                                    types: ['geocode'],
-                                                    componentRestrictions: { country: 'in' },
-                                                }}
-                                                // isSearchable={true}
-                                            />
-                                            {reqerrors.pickupLocation3 && <div className="error">{reqerrors.pickupLocation3}</div>}
-                                        </div>
-                                    </div>
-                                    {has_assessment_codes && (
-                                    <div className="flex flex-row items-center w-full gap-4 mt-5">
-                                            <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                                Assessment Code<span>*</span>
-                                            </label>
-                                            <div className="sm:flex-row flex-col center w-full">
-                                                <Controller
-                                                    name="assessment_code2"
-                                                    control={control}
-                                                    rules={{ required: 'Enter the Assessment Code' }}
-                                                    render={({ field }) => (
-                                                        <Select
-                                                            id="assessment_code2"
-                                                            className="Select input text-white-dark"
-                                                            // {...register('assessment_code', { required: 'Select the Assessment Code' })}
-                                                            value={codeoptions.find((option) => option.value === inputValues.assessment_code3)}
-                                                            onChange={(selectedOption) => {
-                                                                handleCodeChange2(selectedOption, 'assessment_code3');
-                                                                field.onChange(selectedOption);
-                                                                clearErrors('assessment_code3');
+                                </form>
+                            </Tab.Panel>
+                        )}
+                        {Employee_admin_id && emp_is_radio == '1' && (
+                            <Tab.Panel>
+                                <form className="space-y-0.5 ml-3 " onSubmit={handleSubmit3}>
+                                    <div className="grid lg:grid-cols-2  p-2 gap-5 Add_form">
+                                        <div className='lg:grid-rows-6 '>
+                                            {Employee_admin_id && (
+                                                <div className="flex flex-row items-center w-full gap-4 mt-5">
+                                                    <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                                        Select Booking Reason<span>*</span>
+                                                    </label>
+                                                    <div className="sm:flex-row flex-col center w-full">
+                                                        <select
+                                                            id="selectReason3"
+                                                            className="form-select text-white-dark"
+                                                            value={inputValues.selectReason3}
+                                                            {...register('selectReason3', { required: ' Select Booking Reason ' })}
+                                                            onChange={(e) => {
+                                                                handleInputChange('selectReason3', e.target.value);
+                                                                clearErrors('selectReason3');
                                                             }}
-                                                            options={codeoptions}
-                                                            isClearable
-                                                            placeholder="--Select--"
-                                                            classNamePrefix="select"
-                                                            styles={selectStyles}
+                                                        // onBlur={() => handleInputBlur('busPriority_1')}
+                                                        >
+                                                            <option value="">--Select--</option>
+                                                            <option value="Inventory Movement With NOM Approval">Inventory Movement With NOM Approval</option>
+                                                            <option value="Local Cab Usage For Outside Associate">Local Cab Usage For Outside Associate</option>
+                                                            <option value="Exceptional Manpower Movement With NOM Approval">Exceptional Manpower Movement With NOM Approval</option>
+                                                        </select>
+                                                        {reqerrors.selectReason3 && <div className="error">{reqerrors.selectReason3}</div>}
+                                                    </div>
+                                                </div>
+                                            )}
+                                            <div className="flex flex-row items-center w-full gap-4 mt-5">
+                                                <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                                    Pickup City<span>*</span>
+                                                </label>
+                                                <div className="sm:flex-row flex-col center w-full">
+                                                    <Controller
+                                                        name="pickupCity2"
+                                                        control={control}
+                                                        // rules={{ required: 'Enter the Assessment Code' }}
+                                                        render={({ field }) => (
+                                                            <Select
+                                                                id="pickupCity3"
+                                                                className="Select input text-white-dark"
+                                                                // {...register('assessment_code', { required: 'Select the Assessment Code' })}
+                                                                value={Pickupoptions.find((option) => option.value === inputValues.pickupCity3)}
+                                                                onChange={(selectedOption) => {
+                                                                    handlePickupChange3(selectedOption, 'pickupCity3');
+                                                                    field.onChange(selectedOption);
+                                                                    clearErrors('pickupCity3');
+                                                                }}
+                                                                options={Pickupoptions}
+                                                                isClearable
+                                                                placeholder="--Select--"
+                                                                classNamePrefix="select"
+                                                                styles={selectStyles}
+                                                            />
+                                                        )}
+                                                    />
+                                                    {reqerrors.pickupCity3 && <div className="error sm:pl-[calc(-1%+0.5rem)] pl-0 ">{reqerrors.pickupCity3}</div>}
+                                                </div>
+                                            </div>
+                                            <div className="flex flex-row items-center w-full gap-4 mt-5">
+                                                <label htmlFor="pickupLocation" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                                    Pickup Location<span>*</span>
+                                                </label>
+                                                <div className="sm:flex-row flex-col center w-full">
+                                                    <ReactGoogleAutocomplete
+                                                        apiKey="AIzaSyCnfQ-TTa0kZzAPvcgc9qyorD34aIxaZhk"
+                                                        language="en"
+                                                        className="form-input"
+                                                        id='PickupLocation3'
+                                                        onPlaceSelected={(place) => handleSelect2('pickupLocation3', place)}
+                                                        options={{
+                                                            types: ['geocode'],
+                                                            componentRestrictions: { country: 'in' },
+                                                        }}
+                                                    // isSearchable={true}
+                                                    />
+                                                    {reqerrors.pickupLocation3 && <div className="error">{reqerrors.pickupLocation3}</div>}
+                                                </div>
+                                            </div>
+                                            {has_assessment_codes && (
+                                                <div className="flex flex-row items-center w-full gap-4 mt-5">
+                                                    <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                                        Assessment Code<span>*</span>
+                                                    </label>
+                                                    <div className="sm:flex-row flex-col center w-full">
+                                                        <Controller
+                                                            name="assessment_code2"
+                                                            control={control}
+                                                            rules={{ required: 'Enter the Assessment Code' }}
+                                                            render={({ field }) => (
+                                                                <Select
+                                                                    id="assessment_code2"
+                                                                    className="Select input text-white-dark"
+                                                                    // {...register('assessment_code', { required: 'Select the Assessment Code' })}
+                                                                    value={codeoptions.find((option) => option.value === inputValues.assessment_code3)}
+                                                                    onChange={(selectedOption) => {
+                                                                        handleCodeChange2(selectedOption, 'assessment_code3');
+                                                                        field.onChange(selectedOption);
+                                                                        clearErrors('assessment_code3');
+                                                                    }}
+                                                                    options={codeoptions}
+                                                                    isClearable
+                                                                    placeholder="--Select--"
+                                                                    classNamePrefix="select"
+                                                                    styles={selectStyles}
+                                                                />
+                                                            )}
                                                         />
-                                                    )}
-                                                />
-                                                {reqerrors.assessment_code3 && <div className="error sm:pl-[calc(-1%+0.5rem)] pl-0 ">{reqerrors.assessment_code3}</div>}
+                                                        {reqerrors.assessment_code3 && <div className="error sm:pl-[calc(-1%+0.5rem)] pl-0 ">{reqerrors.assessment_code3}</div>}
+                                                    </div>
+                                                </div>
+                                            )}
+                                            <div className="flex flex-row items-center w-full gap-4 mt-5">
+                                                <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                                    Drop Location<span>*</span>
+                                                </label>
+                                                <div className="sm:flex-row flex-col center w-full">
+                                                    <ReactGoogleAutocomplete
+                                                        apiKey="AIzaSyCnfQ-TTa0kZzAPvcgc9qyorD34aIxaZhk"
+                                                        language="en"
+                                                        className="form-input"
+                                                        id='DropLocation2'
+                                                        // isSearchable={true}
+                                                        onPlaceSelected={(place) => handleSelect3('dropLocation3', place)}
+                                                        options={{
+                                                            types: ['geocode'],
+                                                            componentRestrictions: { country: 'in' },
+                                                        }}
+                                                    />
+                                                    {reqerrors.dropLocation3 && <div className="error sm:pl-[calc(-1%+0.5rem)] pl-0 ">{reqerrors.dropLocation3}</div>}
+                                                </div>
                                             </div>
                                         </div>
-                                     )} 
-                                    <div className="flex flex-row items-center w-full gap-4 mt-5">
-                                        <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                            Drop Location<span>*</span>
-                                        </label>
-                                        <div className="sm:flex-row flex-col center w-full">
-                                            <ReactGoogleAutocomplete
-                                                apiKey="AIzaSyCnfQ-TTa0kZzAPvcgc9qyorD34aIxaZhk"
-                                                language="en"
-                                                className="form-input"
-                                                id='DropLocation2'
-                                                // isSearchable={true}
-                                                onPlaceSelected={(place) => handleSelect3('dropLocation3', place)}
-                                                options={{
-                                                    types: ['geocode'],
-                                                    componentRestrictions: { country: 'in' },
-                                                }}
-                                            />
-                                            {reqerrors.dropLocation3 && <div className="error sm:pl-[calc(-1%+0.5rem)] pl-0 ">{reqerrors.dropLocation3}</div>}
-                                        </div>
-                                    </div>
-                                    </div>
 
-                                    <div className='lg:grid-rows-6 '>
-                                    <div className="flex flex-row items-center w-full gap-4 mt-3">
-                                        <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                            Pickup DateTime<span>*</span>
-                                        </label>
-                                        <div className="sm:flex-row flex-col center w-full">
-                                        <Controller
-                                name="pickup_time_from3"
-                                control={control}
-                                defaultValue="" // Default value
-                                rules={{ required: 'Choose the Pickup Date' }}
-                                render={({ field }) => {
-                                    const { onChange, onBlur, name, ref, value } = field;
+                                        <div className='lg:grid-rows-6 '>
+                                            <div className="flex flex-row items-center w-full gap-4 mt-3">
+                                                <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                                    Pickup DateTime<span>*</span>
+                                                </label>
+                                                <div className="sm:flex-row flex-col center w-full">
+                                                    <Controller
+                                                        name="pickup_time_from3"
+                                                        control={control}
+                                                        defaultValue="" // Default value
+                                                        rules={{ required: 'Choose the Pickup Date' }}
+                                                        render={({ field }) => {
+                                                            const { onChange, onBlur, name, ref, value } = field;
 
-                                    return (
-                                        <Flatpickr
+                                                            return (
+                                                                <Flatpickr
 
-                                            data-enable-time
-                                            options={{
-                                                enableTime: true,
-                                                    dateFormat: 'd-m-Y h:i K', // Update to 12-hour AM/PM format
-                                                    time_24hr: false, // Use 12-hour format with AM/PM
-                                                    position: isRtl ? 'auto right' : 'auto left',
-                                              
-                                                minDate: getCurrentDateTime(),
-                                                onChange: (dates, dateStr, instance) => onDateChange3(dates, dateStr, instance, field),
-                                            }}
-                                            value={value || inputValues.pickupDateTime3} // Set value once
-                                            placeholder="DD-MM-YYYY"
-                                            className="form-input"
-                                            onChange={onChange} // Set onChange
-                                            onBlur={onBlur} // Set onBlur
-                                            name={name} // Set name
-                                            ref={ref} // Set ref
-                                        />
-                                    );
-                                }}
-                            />
-                                            {reqerrors.pickupDateTime3 && <div className="error sm:pl-[calc(-1%+0.5rem)] pl-0 ">{reqerrors.pickupDateTime3}</div>}
-                                        </div>
-                                    </div>
-                                    <div className="flex flex-row items-center w-full gap-4 mt-5">
-                                        <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                            Booking Reason/ Comment<span>*</span>
-                                        </label>
-                                        <div className="sm:flex-row flex-col center w-full">
-                                            <textarea
-                                                id="bookingReason"
-                                                // type="text"
-                                                placeholder="Reason/Comment For Booking"
-                                                className="textarea"
-                                                value={inputValues.bookingReason3}
-                                                onChange={(e) => {const value = e.target.value;
-                                                    // Only allow alphabets and numbers (alphanumeric characters)
-                                                    const alphanumericValue = value.replace(/[^a-zA-Z0-9 ]/g, '');
-                                                    handleInputChange('bookingReason3', alphanumericValue)}}
-                                                // onBlur={() => handleInputBlur('bookingReason2')}
-                                            />
-                                            {reqerrors.bookingReason3 && <div className="error sm:pl-[calc(-1%+0.5rem)] pl-0 ">{reqerrors.bookingReason3}</div>}
-                                        </div>
-                                    </div>
-                                    {has_assessment_codes && (
-                                        <div className="flex flex-row items-center w-full gap-4 mt-5">
-                                        <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                            Assessment City<span>*</span>
-                                        </label>
-                                        <div className="sm:flex-row flex-col center w-full">
-                                            <Controller
-                                                name="assessment_city3"
-                                                control={control}
-                                                rules={{ required: 'Enter the Assessment code' }}
-                                                render={({ field }) => (
-                                                    <Select
-                                                        id="assessment_city2"
-                                                        className="Select input text-white-dark"
-                                                        {...register('assessment_city3', { required: 'Select the Assessment City' })}
-                                                        value={options.find((option) => option.value === inputValues.assessment_city3)}
-                                                        onChange={(selectedOption) => {
-                                                            handleCityChange2(selectedOption, 'assessment_city3');
-                                                            clearErrors('assessment_city3');
-                                                            field.onChange(selectedOption);
+                                                                    data-enable-time
+                                                                    options={{
+                                                                        enableTime: true,
+                                                                        dateFormat: 'd-m-Y h:i K', // Update to 12-hour AM/PM format
+                                                                        time_24hr: false, // Use 12-hour format with AM/PM
+                                                                        position: isRtl ? 'auto right' : 'auto left',
+
+                                                                        minDate: getCurrentDateTime(),
+                                                                        onChange: (dates, dateStr, instance) => onDateChange3(dates, dateStr, instance, field),
+                                                                    }}
+                                                                    value={value || inputValues.pickupDateTime3} // Set value once
+                                                                    placeholder="DD-MM-YYYY"
+                                                                    className="form-input"
+                                                                    onChange={onChange} // Set onChange
+                                                                    onBlur={onBlur} // Set onBlur
+                                                                    name={name} // Set name
+                                                                    ref={ref} // Set ref
+                                                                />
+                                                            );
                                                         }}
-                                                        options={options}
-                                                        isClearable
-                                                        placeholder="--Select--"
-                                                        classNamePrefix="select"
-                                                        // message={formErrors.assessment_city}
-                                                        styles={selectStyles}
                                                     />
-                                                )}
-                                            />
-                                            {reqerrors.assessment_city3 && <div className="error sm:pl-[calc(-1%+0.5rem)] pl-0 ">{reqerrors.assessment_city3}</div>}
+                                                    {reqerrors.pickupDateTime3 && <div className="error sm:pl-[calc(-1%+0.5rem)] pl-0 ">{reqerrors.pickupDateTime3}</div>}
+                                                </div>
+                                            </div>
+                                            <div className="flex flex-row items-center w-full gap-4 mt-5">
+                                                <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                                    Booking Reason/ Comment<span>*</span>
+                                                </label>
+                                                <div className="sm:flex-row flex-col center w-full">
+                                                    <textarea
+                                                        id="bookingReason"
+                                                        // type="text"
+                                                        placeholder="Reason/Comment For Booking"
+                                                        className="textarea"
+                                                        value={inputValues.bookingReason3}
+                                                        onChange={(e) => {
+                                                            const value = e.target.value;
+                                                            // Only allow alphabets and numbers (alphanumeric characters)
+                                                            const alphanumericValue = value.replace(/[^a-zA-Z0-9 ]/g, '');
+                                                            handleInputChange('bookingReason3', alphanumericValue)
+                                                        }}
+                                                    // onBlur={() => handleInputBlur('bookingReason2')}
+                                                    />
+                                                    {reqerrors.bookingReason3 && <div className="error sm:pl-[calc(-1%+0.5rem)] pl-0 ">{reqerrors.bookingReason3}</div>}
+                                                </div>
+                                            </div>
+                                            {has_assessment_codes && (
+                                                <div className="flex flex-row items-center w-full gap-4 mt-5">
+                                                    <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                                        Assessment City<span>*</span>
+                                                    </label>
+                                                    <div className="sm:flex-row flex-col center w-full">
+                                                        <Controller
+                                                            name="assessment_city3"
+                                                            control={control}
+                                                            rules={{ required: 'Enter the Assessment code' }}
+                                                            render={({ field }) => (
+                                                                <Select
+                                                                    id="assessment_city2"
+                                                                    className="Select input text-white-dark"
+                                                                    {...register('assessment_city3', { required: 'Select the Assessment City' })}
+                                                                    value={options.find((option) => option.value === inputValues.assessment_city3)}
+                                                                    onChange={(selectedOption) => {
+                                                                        handleCityChange2(selectedOption, 'assessment_city3');
+                                                                        clearErrors('assessment_city3');
+                                                                        field.onChange(selectedOption);
+                                                                    }}
+                                                                    options={options}
+                                                                    isClearable
+                                                                    placeholder="--Select--"
+                                                                    classNamePrefix="select"
+                                                                    // message={formErrors.assessment_city}
+                                                                    styles={selectStyles}
+                                                                />
+                                                            )}
+                                                        />
+                                                        {reqerrors.assessment_city3 && <div className="error sm:pl-[calc(-1%+0.5rem)] pl-0 ">{reqerrors.assessment_city3}</div>}
+                                                    </div>
+                                                </div>
+                                            )}
+
                                         </div>
                                     </div>
-                                    )}
-                                   
-                                    </div>
-                                </div>
-                              
-                                
 
-                                <hr></hr>
-                                <br></br>
-                               
-                                {is_radio_0 && <h6 className="red-text text-center">You do not have access to request Outstation Booking.</h6>}
 
-                                {/* {has_auth_level && is_radio && ( */}
+
+                                    <hr></hr>
+                                    <br></br>
+
+                                    {is_radio_0 && <h6 className="red-text text-center">You do not have access to request Outstation Booking.</h6>}
+
+                                    {/* {has_auth_level && is_radio && ( */}
                                     <div className="flex justify-center">
                                         <div>
-                                            <button type="submit" className="btn btn-primary mr-2 button_color"   disabled={buttonDisabled}>
+                                            <button type="submit" className="btn btn-primary mr-2 button_color" disabled={buttonDisabled}>
                                                 Send For Approval And Book
                                             </button>
                                         </div>
                                     </div>
-                                {/* )} */}
-                                {/* {has_auth_level2 && is_radio && (
+                                    {/* )} */}
+                                    {/* {has_auth_level2 && is_radio && (
                                     <div className="flex justify-center">
                                         <div>
                                             <button type="submit" className="btn btn-primary mr-2"   disabled={buttonDisabled} >
@@ -2422,9 +2431,9 @@ const AddTaxiBookings: React.FC = () => {
                                         </div>
                                     </div>
                                 )} */}
-                            </form>
-                        </Tab.Panel>
-                      )}
+                                </form>
+                            </Tab.Panel>
+                        )}
                     </Tab.Panels>
                 </Tab.Group>
             </div>
