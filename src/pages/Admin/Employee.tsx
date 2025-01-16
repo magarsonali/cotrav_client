@@ -319,8 +319,11 @@ const Employee: React.FC = () => {
     //     const ids = selectedOptions.map((option) => option.value);
     //     setSelectedIds(ids);
     // };
-    const handleSelectChange = (selectedOptions: MultiValue<serviceoption>) => {
-        const ids = selectedOptions.map((option) => option.value); // `ids` is a string[]
+    const handleSelectChange =  (
+        selectedOptions: MultiValue<serviceoption>, // Correctly type the options
+        actionMeta: ActionMeta<serviceoption> // Add the action meta parameter if needed
+    ) => {
+        const ids = selectedOptions.map((option) => option.value);
         setSelectedIds(ids);
         setInputValues((prevValues) => ({
             ...prevValues,

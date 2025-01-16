@@ -17,6 +17,7 @@ interface RowData {
     departureLocation: string;
     companyStatus: string;
     taxivaxiStatus: string;
+    created_type:string;
 }
 const Train : React.FC = () => {
     useAuth();
@@ -51,6 +52,8 @@ const Train : React.FC = () => {
     const employee_admin_id = localStorage.getItem('employee_admin_id');
     const currentRole = localStorage.getItem('currentRole');
     const is_train =localStorage.getItem(`${currentRole}_is_train`);
+    const { state } = location || {};
+    const selectedIndex = state?.selectedIndex ?? 0;
     useEffect(() => {
         if (location.state && location.state.message) {
             setMessage(location.state.message);
@@ -545,7 +548,7 @@ const Train : React.FC = () => {
                  </div>
             </div>
             )}
-                <Tab.Group>
+                 <Tab.Group defaultIndex={selectedIndex}>
                     <Tab.List className="mt-3 font-bold justify-center flex flex-wrap border-b border-white-light dark:border-[#191e3a]">
                         <Tab as={Fragment}>
                             {({ selected }) => (
@@ -677,17 +680,30 @@ const Train : React.FC = () => {
                                                   return row.to_city; // or return an empty string, or a different JSX element
                                                 }
                                               }, },
-                                            { accessor: 'booking_datetime', title: 'Booking Date', sortable: true , render: (row) => {
+                                            { accessor: 'booking_datetime', title: 'Booking Date|Time', sortable: true , render: (row) => {
                                                 const isMobileView = window.innerWidth <= 768;
                                                 if (isMobileView) {
                                                   return (
                                                     <div className="table-row">
-                                                      <span className="label">Booking Date </span>
+                                                      <span className="label">Booking Date|Time </span>
                                                       <span className="data">{row.booking_datetime}</span>
                                                     </div>
                                                   );
                                                 } else {
                                                   return row.booking_datetime; // or return an empty string, or a different JSX element
+                                                }
+                                              }, },
+                                              { accessor: 'date_of_journey', title: 'Journey Date|Time', sortable: true , render: (row) => {
+                                                const isMobileView = window.innerWidth <= 768;
+                                                if (isMobileView) {
+                                                  return (
+                                                    <div className="table-row">
+                                                      <span className="label">Journey Date|Time </span>
+                                                      <span className="data">{row.date_of_journey}</span>
+                                                    </div>
+                                                  );
+                                                } else {
+                                                  return row.date_of_journey; // or return an empty string, or a different JSX element
                                                 }
                                               }, },
                                             { accessor: 'status_company', title: 'Client Approval Status', sortable: true,
@@ -867,12 +883,12 @@ const Train : React.FC = () => {
                                                   return row.to_city; // or return an empty string, or a different JSX element
                                                 }
                                               }, },
-                                            { accessor: 'booking_datetime', title: 'Booking Date', sortable: true, render: (row) => {
+                                            { accessor: 'booking_datetime', title: 'Booking Date|Time', sortable: true, render: (row) => {
                                                 const isMobileView = window.innerWidth <= 768;
                                                 if (isMobileView) {
                                                   return (
                                                     <div className="table-row">
-                                                      <span className="label">Booking Date </span>
+                                                      <span className="label">Booking Date|Time </span>
                                                       <span className="data">{row.booking_datetime}</span>
                                                     </div>
                                                   );
@@ -880,6 +896,19 @@ const Train : React.FC = () => {
                                                   return row.booking_datetime; // or return an empty string, or a different JSX element
                                                 }
                                               },  },
+                                              { accessor: 'date_of_journey', title: 'Journey Date|Time', sortable: true , render: (row) => {
+                                                const isMobileView = window.innerWidth <= 768;
+                                                if (isMobileView) {
+                                                  return (
+                                                    <div className="table-row">
+                                                      <span className="label">Journey Date|Time </span>
+                                                      <span className="data">{row.date_of_journey}</span>
+                                                    </div>
+                                                  );
+                                                } else {
+                                                  return row.date_of_journey; // or return an empty string, or a different JSX element
+                                                }
+                                              }, },
                                             { accessor: 'status_company', title: 'Client Approval Status', sortable: true,
                                                 render: (rowData) => {
                                                     const isMobileView = window.innerWidth <= 768;
@@ -1067,17 +1096,30 @@ const Train : React.FC = () => {
                                                   return row.to_city; // or return an empty string, or a different JSX element
                                                 }
                                               }, },
-                                            { accessor: 'booking_datetime', title: 'Booking Date', sortable: true , render: (row) => {
+                                            { accessor: 'booking_datetime', title: 'Booking Date|Time', sortable: true , render: (row) => {
                                                 const isMobileView = window.innerWidth <= 768;
                                                 if (isMobileView) {
                                                   return (
                                                     <div className="table-row">
-                                                      <span className="label">Booking Date </span>
+                                                      <span className="label">Booking Date|Time </span>
                                                       <span className="data">{row.booking_datetime}</span>
                                                     </div>
                                                   );
                                                 } else {
                                                   return row.booking_datetime; // or return an empty string, or a different JSX element
+                                                }
+                                              }, },
+                                              { accessor: 'date_of_journey', title: 'Journey Date|Time', sortable: true , render: (row) => {
+                                                const isMobileView = window.innerWidth <= 768;
+                                                if (isMobileView) {
+                                                  return (
+                                                    <div className="table-row">
+                                                      <span className="label">Journey Date|Time </span>
+                                                      <span className="data">{row.date_of_journey}</span>
+                                                    </div>
+                                                  );
+                                                } else {
+                                                  return row.date_of_journey; // or return an empty string, or a different JSX element
                                                 }
                                               }, },
                                             { accessor: 'status_company', title: 'Client Approval Status', sortable: true,
@@ -1270,17 +1312,30 @@ const Train : React.FC = () => {
                                                   return row.to_city; // or return an empty string, or a different JSX element
                                                 }
                                               }, },
-                                            { accessor: 'booking_datetime', title: 'Booking Date', sortable: true, render: (row) => {
+                                            { accessor: 'booking_datetime', title: 'Booking Date|Time', sortable: true, render: (row) => {
                                                 const isMobileView = window.innerWidth <= 768;
                                                 if (isMobileView) {
                                                   return (
                                                     <div className="table-row">
-                                                      <span className="label">Booking Date </span>
+                                                      <span className="label">Booking Date|Time </span>
                                                       <span className="data">{row.booking_datetime}</span>
                                                     </div>
                                                   );
                                                 } else {
                                                   return row.booking_datetime; // or return an empty string, or a different JSX element
+                                                }
+                                              }, },
+                                              { accessor: 'date_of_journey', title: 'Journey Date|Time', sortable: true , render: (row) => {
+                                                const isMobileView = window.innerWidth <= 768;
+                                                if (isMobileView) {
+                                                  return (
+                                                    <div className="table-row">
+                                                      <span className="label">Journey Date|Time </span>
+                                                      <span className="data">{row.date_of_journey}</span>
+                                                    </div>
+                                                  );
+                                                } else {
+                                                  return row.date_of_journey; // or return an empty string, or a different JSX element
                                                 }
                                               }, },
                                             { accessor: 'status_company', title: 'Client Approval Status', sortable: true,

@@ -237,14 +237,19 @@ const LoginWithOTP = () => {
                 localStorage.setItem('employee_has_assessment_codes', roleData.has_assessment_codes);
                 localStorage.setItem('employee_has_auth_level', roleData.has_auth_level);
                 localStorage.setItem('employee_has_employee_booking_access', roleData.has_employee_booking_access);
-                localStorage.setItem('emp_is_local',roleData.is_local);
-                localStorage.setItem('emp_is_outstation',roleData.is_outstation);
-                localStorage.setItem('emp_is_bus',roleData.is_bus);
-                localStorage.setItem('emp_is_train',roleData.is_train);
-                localStorage.setItem('emp_is_hotel',roleData.is_hotel);
-                localStorage.setItem('emp_is_flight',roleData.is_flight);
-                localStorage.setItem('emp_is_radio',roleData.is_radio);
-                // console.log(roleData.is_bus);
+                localStorage.setItem('employee_is_local',roleData.is_local);
+                localStorage.setItem('employee_is_outstation',roleData.is_outstation);
+                localStorage.setItem('employee_is_bus',roleData.is_bus);
+                localStorage.setItem('employee_is_train',roleData.is_train);
+                localStorage.setItem('employee_is_hotel',roleData.is_hotel);
+                localStorage.setItem('employee_is_flight',roleData.is_flight);
+                localStorage.setItem('employee_is_radio',roleData.is_radio);
+                localStorage.setItem('employee_userID', roleData.employee_id);
+                localStorage.setItem('employee_userName', roleData.employee_name);
+                localStorage.setItem('userEmail', roleData.employee_email);
+                localStorage.setItem('contact', roleData.employee_contact);
+                localStorage.setItem('currentRole', 'employee');
+                // console.log(roleData.employee_id);
                 navigate('/Employee/Dashboard', { replace: true });
                 break;
             case 'SPOC':
@@ -271,7 +276,7 @@ const LoginWithOTP = () => {
                 localStorage.setItem('userRole', 'spoc');
                 localStorage.setItem('spoc_id', roleData.id);
                 localStorage.setItem('currentRole', 'spoc');
-                localStorage.setItem('userName', roleData.user_name);
+                localStorage.setItem('spoc_userName', roleData.employee_name);
                 localStorage.setItem('userEmail', roleData.email);
                 localStorage.setItem('contact', roleData.user_contact);
     // console.log(roleData.id);
@@ -281,7 +286,7 @@ const LoginWithOTP = () => {
                 localStorage.setItem('access_token', roleData.access_token);
                 localStorage.setItem('approver1_access_token', roleData.access_token);
                 localStorage.setItem('token_timestamp', Date.now().toString());
-                localStorage.setItem('userName', roleData.name);
+                localStorage.setItem('approver1_userName', roleData.employee_name);
                 localStorage.setItem('userEmail', roleData.email);
                 localStorage.setItem('contact', roleData.contact_no);
                 localStorage.setItem('spoc_access_token', roleData.access_token);
@@ -294,7 +299,7 @@ const LoginWithOTP = () => {
                 localStorage.setItem('access_token', roleData.access_token);
                 localStorage.setItem('approver2_access_token', roleData.access_token);
                 localStorage.setItem('token_timestamp', Date.now().toString());
-                localStorage.setItem('userName', roleData.name);
+                localStorage.setItem('approver2_userName', roleData.employee_name);
                 localStorage.setItem('userEmail', roleData.email);
                 localStorage.setItem('contact', roleData.contact_no);
                 localStorage.setItem('approver2_access_token', roleData.access_token);
@@ -306,7 +311,7 @@ const LoginWithOTP = () => {
             case 'Admin':
                 localStorage.setItem('access_token', roleData.access_token);
                 localStorage.setItem('admin_access_token', roleData.access_token);
-                localStorage.setItem('userName', roleData.contact_name);
+                localStorage.setItem('admin_userName', roleData.employee_name);
                 localStorage.setItem('userEmail', roleData.email);
                 localStorage.setItem('contact', roleData.user_contact);
                 localStorage.setItem('token_timestamp', Date.now().toString());

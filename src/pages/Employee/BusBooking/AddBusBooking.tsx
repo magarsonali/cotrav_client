@@ -106,7 +106,10 @@ const AddBusBookings: React.FC = () => {
     const[pickup,setpickup] =useState('');
     const [drop,setdrop]=useState('');
     const [isChecked, setIsChecked] = useState(false);  
-     
+    const employee_mail = localStorage.getItem('userEmail') || '';
+    const employee_id = localStorage.getItem(`${currentRole}_userID`) || '';
+    const userName = localStorage.getItem('userName') || '';
+    const employee_contact = localStorage.getItem('contact') || '';
 
     const isRtl = useSelector((state: IRootState) => state.themeConfig.rtlClass) === 'rtl' ? true : false;
     // console.log(group_id);
@@ -418,7 +421,7 @@ const AddBusBookings: React.FC = () => {
                         const message = data.response.Message;
                         // console.log(message);
 
-                        navigate('/Employee/Bus', { state: { message } });
+                        navigate('/Employee/Bus', { state: { message, selectedIndex: 1 } });
                     } else {
                         const message2 = data.error;
                         alert(message2);
@@ -1089,7 +1092,38 @@ const allFieldsFilled =inputValues.Preferred&&inputValues.boarding&&inputValues.
                             </div>
                         </div>
                     </div>
+                    <div>
+                    <h5 className="heading_text font-bold dark:text-white-light ml-2 text-center">Employee Details</h5>
+                </div>
+                <br />
+                <div className="grid lg:grid-cols-1 p-2 Add_form space-y-2 ">
+                                        <div className="flex flex-row w-full gap-4">
+                                            <div className="grid lg:grid-cols-4 mt-3 w-full">
+                                                <div className="mb-3">
+                                                    <div className="sm:flex-row flex-col mb-3 center w-full">
+                                                        <input type="text" placeholder="Employee ID" className="form-input text-white-dark" value={employee_id} style={{ color: 'grey' }} readOnly />
+                                                    </div>
+                                                </div>
+                                                <div className="sm:flex-row flex-col mb-3 center w-full">
+                                                    <input
+                                                        type="text"
+                                                        placeholder="Contact Number"
+                                                        className="form-input text-white-dark"
+                                                        value={employee_contact}
+                                                        style={{ color: 'grey' }}
+                                                        readOnly
+                                                    />
+                                                </div>
+                                                <div className="sm:flex-row flex-col mb-3 center w-full">
+                                                    <input type="text" placeholder="Email" className="form-input text-white-dark" value={employee_mail} style={{ color: 'grey' }} readOnly />
+                                                </div>
 
+                                                <div className="sm:flex-row flex-col mb-3 center w-full">
+                                                    <input type="text" placeholder="Name" className="form-input text-white-dark" value={userName} style={{ color: 'grey' }} readOnly />
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
                     <hr></hr>
                     <br></br>
 

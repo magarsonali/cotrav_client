@@ -35,6 +35,7 @@ interface RowData {
     booking_id: string;
     pickup_location: string;
     pickup_datetime: string;
+    created_type:string;
     reference_no: string;
 }
 
@@ -75,6 +76,8 @@ const Taxi: React.FC = () => {
     const is_radio =localStorage.getItem(`${currentRole}_is_radio`);
     const is_outstation=localStorage.getItem(`${currentRole}_is_outstation`);
     const [loading, setloading] = useState(true);
+    const { state } = location || {};
+    const selectedIndex = state?.selectedIndex ?? 0;
     const handleIconClick = () => {
         // Optionally handle any logic with rowData
         setModal1(true); // Open the modal
@@ -585,7 +588,7 @@ const Taxi: React.FC = () => {
                         </div>
                     </div>
                 )}
-                    <Tab.Group>
+                      <Tab.Group defaultIndex={selectedIndex}>
                         <Tab.List className="font-bold mt-3 flex flex-wrap border-b border-white-light dark:border-[#191e3a] justify-center">
                             <Tab as={Fragment} key="current">
                                 {({ selected }) => (
@@ -709,14 +712,32 @@ const Taxi: React.FC = () => {
                                                         },
                                                         {
                                                             accessor: 'pickup_datetime',
-                                                            title: 'Pickup Date-Time',
+                                                            title: 'Booking Date|Time',
                                                             sortable: true,
                                                             render: (row) => {
                                                                 const isMobileView = window.innerWidth <= 768;
                                                                 if (isMobileView) {
                                                                     return (
                                                                         <div className="table-row">
-                                                                            <span className="label">Pickup Date-Time </span>
+                                                                            <span className="label">Booking Date|Time </span>
+                                                                            <span className="data">{row.booking_date}</span>
+                                                                        </div>
+                                                                    );
+                                                                } else {
+                                                                    return row.booking_date; // or return an empty string, or a different JSX element
+                                                                }
+                                                            },
+                                                        },
+                                                        {
+                                                            accessor: 'pickup_datetime',
+                                                            title: 'Pickup Date|Time',
+                                                            sortable: true,
+                                                            render: (row) => {
+                                                                const isMobileView = window.innerWidth <= 768;
+                                                                if (isMobileView) {
+                                                                    return (
+                                                                        <div className="table-row">
+                                                                            <span className="label">Pickup Date|Time </span>
                                                                             <span className="data">{row.pickup_datetime}</span>
                                                                         </div>
                                                                     );
@@ -740,6 +761,24 @@ const Taxi: React.FC = () => {
                                                                     );
                                                                 } else {
                                                                     return row.pickup_location; // or return an empty string, or a different JSX element
+                                                                }
+                                                            },
+                                                        },
+                                                        {
+                                                            accessor: 'drop_location',
+                                                            title: 'Drop Location',
+                                                            sortable: true,
+                                                            render: (row) => {
+                                                                const isMobileView = window.innerWidth <= 768;
+                                                                if (isMobileView) {
+                                                                    return (
+                                                                        <div className="table-row">
+                                                                            <span className="label">Drop Location </span>
+                                                                            <span className="data">{row.drop_location}</span>
+                                                                        </div>
+                                                                    );
+                                                                } else {
+                                                                    return row.drop_location; // or return an empty string, or a different JSX element
                                                                 }
                                                             },
                                                         },
@@ -926,14 +965,33 @@ const Taxi: React.FC = () => {
                                                         },
                                                         {
                                                             accessor: 'pickup_datetime',
-                                                            title: 'Pickup Date-Time',
+                                                            title: 'Booking Date|Time',
                                                             sortable: true,
                                                             render: (row) => {
                                                                 const isMobileView = window.innerWidth <= 768;
                                                                 if (isMobileView) {
                                                                     return (
                                                                         <div className="table-row">
-                                                                            <span className="label">Pickup Date-Time </span>
+                                                                            <span className="label">Booking Date|Time </span>
+                                                                            <span className="data">{row.booking_date}</span>
+                                                                        </div>
+                                                                    );
+                                                                } else {
+                                                                    return row.booking_date; // or return an empty string, or a different JSX element
+                                                                }
+                                                            },
+                                                        },
+                                                        
+                                                        {
+                                                            accessor: 'pickup_datetime',
+                                                            title: 'Pickup Date|Time',
+                                                            sortable: true,
+                                                            render: (row) => {
+                                                                const isMobileView = window.innerWidth <= 768;
+                                                                if (isMobileView) {
+                                                                    return (
+                                                                        <div className="table-row">
+                                                                            <span className="label">Pickup Date|Time </span>
                                                                             <span className="data">{row.pickup_datetime}</span>
                                                                         </div>
                                                                     );
@@ -957,6 +1015,24 @@ const Taxi: React.FC = () => {
                                                                     );
                                                                 } else {
                                                                     return row.pickup_location; // or return an empty string, or a different JSX element
+                                                                }
+                                                            },
+                                                        },
+                                                        {
+                                                            accessor: 'drop_location',
+                                                            title: 'Drop Location',
+                                                            sortable: true,
+                                                            render: (row) => {
+                                                                const isMobileView = window.innerWidth <= 768;
+                                                                if (isMobileView) {
+                                                                    return (
+                                                                        <div className="table-row">
+                                                                            <span className="label">Drop Location </span>
+                                                                            <span className="data">{row.drop_location}</span>
+                                                                        </div>
+                                                                    );
+                                                                } else {
+                                                                    return row.drop_location; // or return an empty string, or a different JSX element
                                                                 }
                                                             },
                                                         },
@@ -1146,14 +1222,32 @@ const Taxi: React.FC = () => {
                                                         },
                                                         {
                                                             accessor: 'pickup_datetime',
-                                                            title: 'Pickup Date-Time',
+                                                            title: 'Booking Date|Time',
                                                             sortable: true,
                                                             render: (row) => {
                                                                 const isMobileView = window.innerWidth <= 768;
                                                                 if (isMobileView) {
                                                                     return (
                                                                         <div className="table-row">
-                                                                            <span className="label">Pickup Date-Time </span>
+                                                                            <span className="label">Booking Date|Time </span>
+                                                                            <span className="data">{row.booking_date}</span>
+                                                                        </div>
+                                                                    );
+                                                                } else {
+                                                                    return row.booking_date; // or return an empty string, or a different JSX element
+                                                                }
+                                                            },
+                                                        },
+                                                        {
+                                                            accessor: 'pickup_datetime',
+                                                            title: 'Pickup Date|Time',
+                                                            sortable: true,
+                                                            render: (row) => {
+                                                                const isMobileView = window.innerWidth <= 768;
+                                                                if (isMobileView) {
+                                                                    return (
+                                                                        <div className="table-row">
+                                                                            <span className="label">Pickup Date|Time </span>
                                                                             <span className="data">{row.pickup_datetime}</span>
                                                                         </div>
                                                                     );
@@ -1177,6 +1271,24 @@ const Taxi: React.FC = () => {
                                                                     );
                                                                 } else {
                                                                     return row.pickup_location; // or return an empty string, or a different JSX element
+                                                                }
+                                                            },
+                                                        },
+                                                        {
+                                                            accessor: 'drop_location',
+                                                            title: 'Drop Location',
+                                                            sortable: true,
+                                                            render: (row) => {
+                                                                const isMobileView = window.innerWidth <= 768;
+                                                                if (isMobileView) {
+                                                                    return (
+                                                                        <div className="table-row">
+                                                                            <span className="label">Drop Location </span>
+                                                                            <span className="data">{row.drop_location}</span>
+                                                                        </div>
+                                                                    );
+                                                                } else {
+                                                                    return row.drop_location; // or return an empty string, or a different JSX element
                                                                 }
                                                             },
                                                         },
@@ -1371,14 +1483,32 @@ const Taxi: React.FC = () => {
                                                         },
                                                         {
                                                             accessor: 'pickup_datetime',
-                                                            title: 'Pickup Date-Time',
+                                                            title: 'Booking Date|Time',
                                                             sortable: true,
                                                             render: (row) => {
                                                                 const isMobileView = window.innerWidth <= 768;
                                                                 if (isMobileView) {
                                                                     return (
                                                                         <div className="table-row">
-                                                                            <span className="label">Pickup Date-Time </span>
+                                                                            <span className="label">Booking Date|Time </span>
+                                                                            <span className="data">{row.booking_date}</span>
+                                                                        </div>
+                                                                    );
+                                                                } else {
+                                                                    return row.booking_date; // or return an empty string, or a different JSX element
+                                                                }
+                                                            },
+                                                        },
+                                                        {
+                                                            accessor: 'pickup_datetime',
+                                                            title: 'Pickup Date|Time',
+                                                            sortable: true,
+                                                            render: (row) => {
+                                                                const isMobileView = window.innerWidth <= 768;
+                                                                if (isMobileView) {
+                                                                    return (
+                                                                        <div className="table-row">
+                                                                            <span className="label">Pickup Date|Time </span>
                                                                             <span className="data">{row.pickup_datetime}</span>
                                                                         </div>
                                                                     );
@@ -1402,6 +1532,24 @@ const Taxi: React.FC = () => {
                                                                     );
                                                                 } else {
                                                                     return row.pickup_location; // or return an empty string, or a different JSX element
+                                                                }
+                                                            },
+                                                        },
+                                                        {
+                                                            accessor: 'drop_location',
+                                                            title: 'Drop Location',
+                                                            sortable: true,
+                                                            render: (row) => {
+                                                                const isMobileView = window.innerWidth <= 768;
+                                                                if (isMobileView) {
+                                                                    return (
+                                                                        <div className="table-row">
+                                                                            <span className="label">Drop Location </span>
+                                                                            <span className="data">{row.drop_location}</span>
+                                                                        </div>
+                                                                    );
+                                                                } else {
+                                                                    return row.drop_location; // or return an empty string, or a different JSX element
                                                                 }
                                                             },
                                                         },

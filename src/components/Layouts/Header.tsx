@@ -159,32 +159,57 @@ const Header: React.FC = () => {
         // console.log('Role Data:', roleData);
 
         if (roleData && roleData.data?.access_token) {
-            localStorage.setItem('currentRole', newRole.toLowerCase());
-            localStorage.setItem('userRole', newRole.toLowerCase());
-            // console.log(currentRole);
-            localStorage.setItem(`${newRole.toLowerCase()}_access_token`, roleData.data.access_token);
-            localStorage.setItem(`${newRole.toLowerCase()}_emp_id`, roleData.data.emp_id);
-            localStorage.setItem(`${newRole.toLowerCase()}_id`, roleData.data.id);
-            localStorage.setItem(`${newRole.toLowerCase()}_is_local`, roleData.data.is_local);
-            localStorage.setItem(`${newRole.toLowerCase()}_has_assessment_codes`, roleData.data.has_assessment_codes);
-            localStorage.setItem(`${newRole.toLowerCase()}_has_auth_level`, roleData.data.has_auth_level);
-            localStorage.setItem(`${newRole.toLowerCase()}_has_single_employee`, roleData.data.has_single_employee);
-            localStorage.setItem(`${newRole.toLowerCase()}_is_outstation`, roleData.data.is_outstation);
-            localStorage.setItem(`${newRole.toLowerCase()}_is_radio`, roleData.data.is_radio);
-            localStorage.setItem(`${newRole.toLowerCase()}_is_bus`, roleData.data.is_bus);
-            localStorage.setItem(`${newRole.toLowerCase()}_is_train`, roleData.data.is_train);
-            localStorage.setItem(`${newRole.toLowerCase()}_is_flight`, roleData.data.is_flight);
-            localStorage.setItem(`${newRole.toLowerCase()}_is_hotel`, roleData.data.is_hotel);
-            localStorage.setItem(`${newRole.toLowerCase()}_admin_id`, roleData.data.admin_id);
-            localStorage.setItem(`${newRole.toLowerCase()}_subgroup_id`, roleData.data.subgroup_id);
-            localStorage.setItem(`${newRole.toLowerCase()}_group_id`, roleData.data.group_id);
-
-            setSelectedRole(newRole);
-            const path = `/${newRole.charAt(0).toUpperCase() + newRole.slice(1)}/Dashboard`;
-            // console.log('Navigating to:', path);
-            navigate(path);
-            setModal1(false);
-        } else {
+            const roleData = rolesData.find((role: { name: string }) => role.name.toLowerCase() === newRole.toLowerCase());
+            // console.log('Role Data:', roleData);
+            
+            if (roleData && roleData.data?.access_token) {
+                const lowerCaseRole = newRole.toLowerCase();
+            
+                // Set the dynamic role-related localStorage values
+                const roleValues = {
+                    currentRole: lowerCaseRole,
+                    userRole: lowerCaseRole,
+                    [`${lowerCaseRole}_access_token`]: roleData.data.access_token,
+                    [`${lowerCaseRole}_emp_id`]: roleData.data.emp_id,
+                    [`${lowerCaseRole}_id`]: roleData.data.id,
+                    [`${lowerCaseRole}employee_id`]: roleData.data.employee_id,
+                    [`${lowerCaseRole}_is_local`]: roleData.data.is_local,
+                    [`${lowerCaseRole}_has_assessment_codes`]: roleData.data.has_assessment_codes,
+                    [`${lowerCaseRole}_has_auth_level`]: roleData.data.has_auth_level,
+                    [`${lowerCaseRole}_has_single_employee`]: roleData.data.has_single_employee,
+                    [`${lowerCaseRole}_is_outstation`]: roleData.data.is_outstation,
+                    [`${lowerCaseRole}_is_radio`]: roleData.data.is_radio,
+                    [`${lowerCaseRole}_is_bus`]: roleData.data.is_bus,
+                    [`${lowerCaseRole}_is_train`]: roleData.data.is_train,
+                    [`${lowerCaseRole}_is_flight`]: roleData.data.is_flight,
+                    [`${lowerCaseRole}employee_is_flight`]: roleData.data.is_flight,
+                    [`${lowerCaseRole}_is_hotel`]: roleData.data.is_hotel,
+                    [`${lowerCaseRole}_admin_id`]: roleData.data.admin_id,
+                    [`${lowerCaseRole}_subgroup_id`]: roleData.data.subgroup_id,
+                    [`${lowerCaseRole}_group_id`]: roleData.data.group_id,
+                    [`${lowerCaseRole}_userName`]: roleData.data.employee_name,
+                    [`${lowerCaseRole}_userID`]: roleData.data.employee_id,
+                };
+            
+                // Set localStorage values and log them
+                Object.entries(roleValues).forEach(([key, value]) => {
+                    localStorage.setItem(key, value);
+                    console.log(`localStorage Key: ${key}, Value: ${value}`);
+                });
+            
+                setSelectedRole(newRole);
+            
+                // Navigate to the respective dashboard
+                const path = `/${newRole.charAt(0).toUpperCase() + newRole.slice(1)}/Dashboard`;
+                console.log('Navigating to:', path);
+                navigate(path);
+            
+                // Close the modal
+                setModal1(false);
+            }
+            
+        } 
+        else {
             alert(`You do not have access for the ${newRole.charAt(0).toUpperCase() + newRole.slice(1)} portal.`);
         }
     };

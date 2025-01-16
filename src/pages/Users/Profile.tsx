@@ -42,7 +42,8 @@ const Profile: React.FC = () => {
     });
     const isRtl = useSelector((state: IRootState) => state.themeConfig.rtlClass) === 'rtl' ? true : false;
     const access_token = localStorage.getItem('access_token');
-    const userName = localStorage.getItem('userName');
+    
+    
     const userEmail = localStorage.getItem('userEmail');
 
     const contact = localStorage.getItem('contact');
@@ -84,7 +85,7 @@ const Profile: React.FC = () => {
         setInputValues((prevValues) => ({ ...prevValues, [field]: value }));
     };
     const userRole = localStorage.getItem('userRole');
-
+    const userName = localStorage.getItem(`${userRole}_userName`) || '';
     const UserRole2 = localStorage.getItem('spoc_access_token');
     const UserRole3 = localStorage.getItem('approver1_access_token');
     const UserRole4 = localStorage.getItem('approver2_access_token');

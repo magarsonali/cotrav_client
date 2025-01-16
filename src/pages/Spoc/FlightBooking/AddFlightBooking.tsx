@@ -122,6 +122,7 @@ const AddTaxiBookings: React.FC = () => {
             setHasAsessementCodes(has_assessment_codes);
         }
     }, [currentRole]);
+
     const isRtl = useSelector((state: IRootState) => state.themeConfig.rtlClass) === 'rtl' ? true : false;
     const [reqerrors, setReqErrors] = useState<Partial<InputState>>({});
     const {

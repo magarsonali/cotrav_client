@@ -128,7 +128,10 @@ const AddTaxiBookings: React.FC = () => {
     const [has_auth_level, setHasAuthLevel] = useState<boolean | null>(null);
     const [has_auth_level2, setHasAuthLevel_2] = useState<boolean | null>(null);
     const [loading, setLoading] = useState(true);
-
+    const employee_mail = localStorage.getItem('userEmail') || '';
+    const employee_id = localStorage.getItem(`${currentRole}_userID`) || '';
+    const userName = localStorage.getItem('userName') || '';
+    const employee_contact = localStorage.getItem('contact') || '';
     // const [city, setCity] = useState<string>('');
     const isRtl = useSelector((state: IRootState) => state.themeConfig.rtlClass) === 'rtl' ? true : false;
     const [reqerrors, setReqErrors] = useState<Partial<InputState>>({});
@@ -425,7 +428,7 @@ const AddTaxiBookings: React.FC = () => {
                     if (response.ok && data.success === '1') {
                         const message = data.response.Message;
 
-                        navigate('/Employee/Flight', { state: { message } });
+                        navigate('/Employee/Flight', { state: { message, selectedIndex: 1 } });
                     } else {
                         const message2 = data.error;
                         alert(message2);
@@ -978,6 +981,45 @@ const AddTaxiBookings: React.FC = () => {
                                         {errors.departure_date && <p style={{ color: 'red', fontSize: '10px' }}>{String(errors.departure_date.message)}</p>}
                                     </div>
                                 </div>
+                                {Return && (
+                                    <div className="flex flex-row items-center w-full gap-4 mt-5">
+                                        <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-22">
+                                            Return Date<span>*</span>
+                                        </label>
+                                        <div className="sm:flex-row flex-col center w-full">
+                                            <Controller
+                                                name="Return_DateTime"
+                                                control={control}
+                                                defaultValue=""
+                                                rules={{ required: 'Choose the Pickup Date' }}
+                                                render={({ field }) => (
+                                                    <Flatpickr
+                                                        // data-enable-time
+                                                        options={{
+                                                            // enableTime: true,
+                                                            dateFormat: 'd-m-Y', // Update date format to DD-MM-YYYY
+
+                                                            // time_24hr: true, // Use 24-hour format
+                                                            position: isRtl ? 'auto right' : 'auto left',
+                                                            minDate: minDateTo,
+                                                        }}
+                                                        value={inputValues.Return_DateTime ? new Date(inputValues.Return_DateTime) : undefined}
+                                                        placeholder="DD-MM-YYYY"
+                                                        className="form-input"
+                                                        onChange={(dates2) => {
+                                                            if (dates2.length) {
+                                                                const selectedDate2 = formatDate(dates2[0]);
+                                                                handleInputChange('Return_DateTime', selectedDate2);
+                                                                field.onChange(selectedDate2);
+                                                            }
+                                                        }}
+                                                    />
+                                                )}
+                                            />
+                                            {errors.Return_DateTime && <p style={{ color: 'red', fontSize: '10px' }}>{String(errors.Return_DateTime.message)}</p>}
+                                        </div>
+                                    </div>
+                                )}
                                 <div className="flex flex-row items-center w-full gap-4 mt-5">
                                     <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                         Comment<span>*</span>
@@ -1081,47 +1123,41 @@ const AddTaxiBookings: React.FC = () => {
                                         </div>
                                     </div>
                                 )}
-                                {Return && (
-                                    <div className="flex flex-row items-center w-full gap-4 mt-5">
-                                        <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-22">
-                                            Return Date<span>*</span>
-                                        </label>
-                                        <div className="sm:flex-row flex-col center w-full">
-                                            <Controller
-                                                name="Return_DateTime"
-                                                control={control}
-                                                defaultValue=""
-                                                rules={{ required: 'Choose the Pickup Date' }}
-                                                render={({ field }) => (
-                                                    <Flatpickr
-                                                        // data-enable-time
-                                                        options={{
-                                                            // enableTime: true,
-                                                            dateFormat: 'd-m-Y', // Update date format to DD-MM-YYYY
-
-                                                            // time_24hr: true, // Use 24-hour format
-                                                            position: isRtl ? 'auto right' : 'auto left',
-                                                            minDate: minDateTo,
-                                                        }}
-                                                        value={inputValues.Return_DateTime ? new Date(inputValues.Return_DateTime) : undefined}
-                                                        placeholder="DD-MM-YYYY"
-                                                        className="form-input"
-                                                        onChange={(dates2) => {
-                                                            if (dates2.length) {
-                                                                const selectedDate2 = formatDate(dates2[0]);
-                                                                handleInputChange('Return_DateTime', selectedDate2);
-                                                                field.onChange(selectedDate2);
-                                                            }
-                                                        }}
-                                                    />
-                                                )}
-                                            />
-                                            {errors.Return_DateTime && <p style={{ color: 'red', fontSize: '10px' }}>{String(errors.Return_DateTime.message)}</p>}
-                                        </div>
-                                    </div>
-                                )}
+                              
                             </div>
                         </div>
+                        <div>
+                    <h5 className="heading_text font-bold dark:text-white-light ml-2 text-center">Employee Details</h5>
+                </div>
+                <br />
+                <div className="grid lg:grid-cols-1 p-2 Add_form space-y-2 ">
+                                        <div className="flex flex-row w-full gap-4">
+                                            <div className="grid lg:grid-cols-4 mt-3 w-full">
+                                                <div className="mb-3">
+                                                    <div className="sm:flex-row flex-col mb-3 center w-full">
+                                                        <input type="text" placeholder="Employee ID" className="form-input text-white-dark" value={employee_id} style={{ color: 'grey' }} readOnly />
+                                                    </div>
+                                                </div>
+                                                <div className="sm:flex-row flex-col mb-3 center w-full">
+                                                    <input
+                                                        type="text"
+                                                        placeholder="Contact Number"
+                                                        className="form-input text-white-dark"
+                                                        value={employee_contact}
+                                                        style={{ color: 'grey' }}
+                                                        readOnly
+                                                    />
+                                                </div>
+                                                <div className="sm:flex-row flex-col mb-3 center w-full">
+                                                    <input type="text" placeholder="Email" className="form-input text-white-dark" value={employee_mail} style={{ color: 'grey' }} readOnly />
+                                                </div>
+
+                                                <div className="sm:flex-row flex-col mb-3 center w-full">
+                                                    <input type="text" placeholder="Name" className="form-input text-white-dark" value={userName} style={{ color: 'grey' }} readOnly />
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
 
                         <hr />
                         <br />
