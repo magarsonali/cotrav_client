@@ -74,6 +74,18 @@ const LoginWithOTP = () => {
     }, [message]);
 
     useEffect(() => {
+        if (resendOtpMessage) {
+            setshowMessage(true);
+
+            const timer = setTimeout(() => {
+                setshowMessage(false);
+            }, 15000); // 5000 milliseconds = 5 seconds
+
+            return () => clearTimeout(timer); // Clean up timer on component unmount
+        }
+    }, []);
+
+    useEffect(() => {
         if (location.state?.message2) {
             setMessage2(location.state.message2);
             const fadeTimer = setTimeout(() => {
@@ -84,7 +96,7 @@ const LoginWithOTP = () => {
                     navigate(location.pathname, { replace: true, state: {} });
                 }, 1000);
                 return () => clearTimeout(removeMessageTimer);
-            }, 3000);
+            }, 10000);
             return () => clearTimeout(fadeTimer);
         }
     }, [location.state, navigate]);
@@ -169,11 +181,12 @@ const LoginWithOTP = () => {
                 setResendOtpMessage(null);
                 setShowOtp(true);
                 setShowResendOtp(false);
-                setMessage('Please enter the OTP sent to your email.');
+                setMessage('OTP has been sent to registered email id.');
                 setError('');
             } else {
-                setError('Email not found');
+                setError(responseData.error);
                 // setSelectUser(true);
+                // console.log(responseData.error)
             }
         } else {
             const currentTime = Date.now();
@@ -462,6 +475,7 @@ const LoginWithOTP = () => {
                                         <label htmlFor="OTP" className="text-sm">
                                             OTP
                                         </label>
+                                       
                                         <div className="relative text-white-dark">
                                             <input
                                                 id="OTP"
@@ -481,7 +495,7 @@ const LoginWithOTP = () => {
                                         {timeLeft !== null && (
                                             <div className="text-red-500 text-xs mt-2" style={{ textAlign: 'right' }}>
                                                 {timeLeft > 0 ? (
-                                                    `Resend OTP in ${formatTime(timeLeft)} `
+                                                    `Resend OTP in ${formatTime(timeLeft)}`
                                                 ) : (
                                                     <a
                                                         href="#"
@@ -496,6 +510,13 @@ const LoginWithOTP = () => {
                                                 )}
                                             </div>
                                         )}
+                                        
+                                    </div>
+                                )}
+    
+                               {  resendOtpMessage && (
+                                    <div className={`alert alert-success`} role="alert">
+                                        {resendOtpMessage}
                                     </div>
                                 )}
 

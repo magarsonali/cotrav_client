@@ -129,7 +129,9 @@ const AddTaxiBookings: React.FC = () => {
     const user_type = localStorage.getItem('userRole');
     const [reqerrors, setReqErrors] = useState<Partial<InputState>>({});
     const currentRole = localStorage.getItem('currentRole');
-
+    const [Modal1,setModal1] = useState(false);
+    const [Modal2,setModal2] = useState(false);
+    const [Modal3,setModal3] = useState(false);
     const [has_auth_level, setHasAuthLevel] = useState<boolean | null>(null);
 
     const [has_auth_level2, setHasAuthLevel_2] = useState<boolean | null>(null);
@@ -805,7 +807,7 @@ const AddTaxiBookings: React.FC = () => {
 
     const handleSubmit2 = async (e: any) => {
         e.preventDefault();
-        if (!validateForm2()) return;
+        // if (!validateForm2()) return;
 
         try {
             setButtonDisabled(true); // Disable the button
@@ -1011,7 +1013,7 @@ const AddTaxiBookings: React.FC = () => {
     const handleSubmit3 = async (e: any) => {
         e.preventDefault();
 
-        if (!validateForm3()) return;
+        // if (!validateForm3()) return;
         // console.log('hello');
 
         try {
@@ -1723,7 +1725,7 @@ const AddTaxiBookings: React.FC = () => {
             await Swal.fire({
                 // icon: 'success',
                 title: 'No Packages Available',
-                text: 'No Package of this city found. Please select another',
+                text: 'No Package of this city found. Please select another or Please contact to your admin',
                 padding: '2em',
                 customClass: 'sweet-alerts',
             });
@@ -2125,108 +2127,7 @@ const AddTaxiBookings: React.FC = () => {
         }
     };
 
-    // const onDateChange2 = (dates: any, dateStr: any, instance: any, field: any) => {
-    //     if (dates.length) {
-    //         const date = dates[0];
-    //         const now = new Date();
-    //         const isToday = date.getDate() === now.getDate() && date.getMonth() === now.getMonth() && date.getFullYear() === now.getFullYear();
-
-    //         // Round minutes to the nearest 5
-    //         const roundMinutes = (minutes: number) => {
-    //             return Math.ceil(minutes / 5) * 5;
-    //         };
-
-    //         if (isToday) {
-    //             const minTime = new Date(now.getTime() + 6 * 60 * 60 * 1000); // 6 hours from now
-    //             let roundedMinutes = roundMinutes(minTime.getMinutes());
-
-    //             // If rounded minutes are 60, increment the hour
-    //             if (roundedMinutes === 60) {
-    //                 minTime.setHours(minTime.getHours() + 1);
-    //                 roundedMinutes = 0;
-    //             }
-
-    //             minTime.setMinutes(roundedMinutes);
-    //             const minTimeString = `${minTime.getHours()}:${minTime.getMinutes().toString().padStart(2, '0')}`;
-
-    //             if (date.getTime() < minTime.getTime()) {
-    //                 date.setHours(minTime.getHours());
-    //                 date.setMinutes(minTime.getMinutes());
-    //                 instance.setDate(date, false); // Update date without triggering onChange
-    //             }
-    //             instance.set('minTime', minTimeString);
-    //         } else {
-    //             instance.set('minTime', '00:00');
-    //         }
-
-    //         // Round the selected date's minutes to the nearest 5
-    //         let selectedMinutes = roundMinutes(date.getMinutes());
-
-    //         // If selected minutes are 60, increment the hour
-    //         if (selectedMinutes === 60) {
-    //             date.setHours(date.getHours() + 1);
-    //             selectedMinutes = 0;
-    //         }
-
-    //         date.setMinutes(selectedMinutes);
-
-    //         const formattedDate = formatDate(date);
-    //         handleInputChange('pickupDateTime2', formattedDate);
-    //         field.onChange(formattedDate); // Call field.onChange with the formatted date
-    //     }
-    // };
-
-    // const onDateChange3 = (dates: any, dateStr: any, instance: any, field: any) => {
-    //     if (dates.length) {
-    //         const date = dates[0];
-    //         const now = new Date();
-    //         const isToday = date.getDate() === now.getDate() && date.getMonth() === now.getMonth() && date.getFullYear() === now.getFullYear();
-
-    //         // Round minutes to the nearest 5
-    //         const roundMinutes = (minutes: number) => {
-    //             return Math.ceil(minutes / 5) * 5;
-    //         };
-
-    //         if (isToday) {
-    //             const minTime = new Date(now.getTime() + 6 * 60 * 60 * 1000); // 6 hours from now
-    //             let roundedMinutes = roundMinutes(minTime.getMinutes());
-
-    //             // If rounded minutes are 60, increment the hour
-    //             if (roundedMinutes === 60) {
-    //                 minTime.setHours(minTime.getHours() + 1);
-    //                 roundedMinutes = 0;
-    //             }
-
-    //             minTime.setMinutes(roundedMinutes);
-    //             const minTimeString = `${minTime.getHours()}:${minTime.getMinutes().toString().padStart(2, '0')}`;
-
-    //             if (date.getTime() < minTime.getTime()) {
-    //                 date.setHours(minTime.getHours());
-    //                 date.setMinutes(minTime.getMinutes());
-    //                 instance.setDate(date, false); // Update date without triggering onChange
-    //             }
-    //             instance.set('minTime', minTimeString);
-    //         } else {
-    //             instance.set('minTime', '00:00');
-    //         }
-
-    //         // Round the selected date's minutes to the nearest 5
-    //         let selectedMinutes = roundMinutes(date.getMinutes());
-
-    //         // If selected minutes are 60, increment the hour
-    //         if (selectedMinutes === 60) {
-    //             date.setHours(date.getHours() + 1);
-    //             selectedMinutes = 0;
-    //         }
-
-    //         date.setMinutes(selectedMinutes);
-
-    //         const formattedDate = formatDate(date);
-    //         handleInputChange('pickupDateTime3', formattedDate);
-    //         field.onChange(formattedDate); // Call field.onChange with the formatted date
-    //     }
-    // };
-
+   
     const formatDate = (date: Date) => {
         const year = date.getFullYear();
         const month = String(date.getMonth() + 1).padStart(2, '0');
@@ -2280,6 +2181,8 @@ const AddTaxiBookings: React.FC = () => {
       };
     // console.log('emp',numberOfEmployees);
     return (
+        <div>
+
         <div className="panel" id="justify_pills">
             <div className="text-center">
                 <h5 className="heading_text font-bold dark:text-white-light ml-2">Add Taxi Booking</h5>
@@ -3673,6 +3576,7 @@ const AddTaxiBookings: React.FC = () => {
                     </Tab.Panels>
                 </Tab.Group>
             </div>
+        </div>
         </div>
     );
 };

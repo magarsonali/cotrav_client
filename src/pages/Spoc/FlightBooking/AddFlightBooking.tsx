@@ -1,6 +1,6 @@
 import React, { ChangeEvent, Fragment, useEffect, useRef, useState } from 'react';
 import IconCode from '../../../components/Icon/IconCode';
-import { Tab } from '@headlessui/react';
+import { Dialog, Tab, Transition } from '@headlessui/react';
 import ReactGoogleAutocomplete from 'react-google-autocomplete';
 import { API_BASE_URL } from '../../API';
 import Swal from 'sweetalert2';
@@ -16,6 +16,7 @@ import useAuth from '../../UseAuth';
 import IconLoader from '../../../components/Icon/IconLoader';
 import IconMinus from '../../../components/Icon/IconMinus';
 import IconPlus from '../../../components/Icon/IconPlus';
+import IconX from '../../../components/Icon/IconX';
 
 // import { Form, Input, useFormState } from 'informed';
 
@@ -98,7 +99,7 @@ const AddTaxiBookings: React.FC = () => {
     const [FromCity, setFromCity] = useState<string>('');
     const [ToCity, setToCity] = useState<string>('');
     const [value2, setValue2] = useState<any>(0);
-
+    const [Modal1,setModal1]=useState(false);
     const currentRole = localStorage.getItem('currentRole');
     const [is_flight, setIsFlight] = useState<boolean | null>(null);
     const [is_flight_0, setIsFlight_0] = useState<boolean | null>(null);
@@ -106,7 +107,7 @@ const AddTaxiBookings: React.FC = () => {
     const [has_auth_level, setHasAuthLevel] = useState<boolean | null>(null);
     const [has_auth_level2, setHasAuthLevel_2] = useState<boolean | null>(null);
     const [loading, setLoading] = useState(true);
-
+   
     useEffect(() => {
         if (currentRole) {
             const is_flight_0 = localStorage.getItem(`${currentRole}_is_flight`) == '0';
@@ -579,7 +580,7 @@ const AddTaxiBookings: React.FC = () => {
                     formData.append('trip_type', inputValues.Trip_Type);
                     formData.append('flight_type', inputValues.Flight_Type);
                     formData.append('seat_type', selectClass);
-                    formData.append('return_date', inputValues.Return_DateTime);
+                    formData.append('return_date',inputValues.Return_DateTime);
                     formData.append('send_sms', send_sms);
                     formData.append('send_email', send_email);
                     formData.append('no_of_seats', numberOfEmployees.toString());
@@ -725,6 +726,7 @@ const AddTaxiBookings: React.FC = () => {
                         });
                         return; // Stop execution if the locations are the same
                     }
+                    const departureDate = inputValues.departure_date.split(' ')[0];
                     formData.append('access_token', access_token);
                     formData.append('has_single_employee', hasSingleEmployee.toString());
                     formData.append('admin_id', admin_id);
@@ -734,7 +736,7 @@ const AddTaxiBookings: React.FC = () => {
                     formData.append('reason_booking', inputValues.bookingReason);
                     formData.append('from_city', FromCity);
                     formData.append('to_city', ToCity);
-                    formData.append('departure_date', inputValues.departure_date);
+                    formData.append('departure_date', departureDate);
                     formData.append('spoc_comment', inputValues.spoc_comment);
                     formData.append('preferred_flight', inputValues.Preferred);
                     formData.append('ass_code', inputValues.assessment_code);
@@ -751,7 +753,7 @@ const AddTaxiBookings: React.FC = () => {
                     const selectedEmployeeIds = employeeDetails
                         .filter(emp => emp) // Filter out null/undefined employee objects
                         .map(emp => (emp as Employee).id); // Extract employee IDs as array
-                    const departureDate = inputValues.departure_date.split(' ')[0];
+                    
                     const formDataForCheck = new URLSearchParams();
                     formDataForCheck.append('departure_date', departureDate);
                     formDataForCheck.append('employees', JSON.stringify(selectedEmployeeIds)); // Convert array to JSON format
@@ -925,64 +927,6 @@ const AddTaxiBookings: React.FC = () => {
     const [fromCityIsoCountry, setFromCityIsoCountry] = useState(''); // Add this state for ISO country
     const [ToCityIsoCountry, setToCityIsoCountry] = useState(''); // Add this state for ISO country
 
-    // const SortAirport = (searchQuery: string, setFromCity: (value: string) => void) => {
-    //     const autocompleteList = document.getElementById('autocomplete-list');
-    //     const searchInput = document.getElementById('searchInput');
-
-    //     if (!autocompleteList || !searchInput) {
-    //         console.error('Autocomplete list or search input element not found');
-    //         return;
-    //     }
-
-    //     // Clear previous autocomplete results
-    //     autocompleteList.innerHTML = '';
-    //     const query = String(searchQuery).trim();
-
-    //     // Return if the search query is empty
-    //     if (!query) {
-    //         // console.log('Empty search query, returning...');
-    //         return;
-    //     }
-
-    //     // Ensure rowAirport is defined and is an array
-    //     if (!Array.isArray(rowAirport) || rowAirport.length === 0) {
-    //         console.error('rowAirport is not an array or is undefined:', rowAirport);
-    //         return;
-    //     }
-
-    //     // Filter the airport data based on the search query
-    //     const filteredData = rowAirport.filter(
-    //         (airport: Airport) => airport.airport_municipality?.toLowerCase().includes(query.toLowerCase()) || airport.airport_iata_code?.toLowerCase().includes(query.toLowerCase())
-    //     );
-
-    //     // Handle no matching results
-    //     if (filteredData.length === 0) {
-    //         const noResultDiv = document.createElement('div');
-    //         noResultDiv.textContent = 'No results found';
-    //         autocompleteList.appendChild(noResultDiv);
-    //         return;
-    //     }
-
-    //     // Populate the dropdown with filtered data
-    //     filteredData.forEach((airport: any) => {
-    //         const optionDiv = document.createElement('div');
-    //         optionDiv.textContent = `${airport.airport_municipality} - ${airport.airport_name} (${airport.airport_iata_code})`;
-
-    //         // Add click event to select the option
-    //         optionDiv.addEventListener('click', function () {
-    //             const selectedText = optionDiv.textContent || '';
-    //             const selectedIsoCountry = airport.airport_iso_country; // Capture the airport_iso_country
-
-    //             (searchInput as HTMLInputElement).value = selectedText; // Set input value
-    //             setFromCity(selectedText); // Update state with the selected airport
-    //             setFromCityIsoCountry(selectedIsoCountry); // Update state with the selected airport's ISO country
-
-    //             autocompleteList.innerHTML = ''; // Clear the list after selection
-    //         });
-
-    //         autocompleteList.appendChild(optionDiv); // Add the option to the list
-    //     });
-    // };
     const SortAirport = (searchQuery: string, setFromCity: (value: string) => void) => {
         const autocompleteList = document.getElementById('autocomplete-list');
         const searchInput = document.getElementById('searchInput');
@@ -1112,64 +1056,6 @@ const AddTaxiBookings: React.FC = () => {
 
         autocompleteList.style.display = 'block'; // Show the list if there are results
     };
-    // const SortAirport2 = (searchQuery: string, setToCity: (value: string) => void) => {
-    //     const autocompleteList2 = document.getElementById('autocomplete-list2');
-    //     const searchInput2 = document.getElementById('searchInput2');
-
-    //     if (!autocompleteList2 || !searchInput2) {
-    //         console.error('Autocomplete list or search input element not found');
-    //         return;
-    //     }
-
-    //     // Clear previous autocomplete results
-    //     autocompleteList2.innerHTML = '';
-    //     const query = String(searchQuery).trim();
-
-    //     // Return if the search query is empty
-    //     if (!query) {
-    //         // console.log('Empty search query, returning...');
-    //         return;
-    //     }
-
-    //     // Ensure rowAirport is defined and is an array
-    //     if (!Array.isArray(rowAirport) || rowAirport.length === 0) {
-    //         console.error('rowAirport is not an array or is undefined:', rowAirport);
-    //         return;
-    //     }
-
-    //     // Filter the airport data based on the search query
-    //     const filteredData = rowAirport.filter(
-    //         (airport: Airport) => airport.airport_municipality?.toLowerCase().includes(query.toLowerCase()) || airport.airport_iata_code?.toLowerCase().includes(query.toLowerCase())
-    //     );
-
-    //     // Handle no matching results
-    //     if (filteredData.length === 0) {
-    //         const noResultDiv = document.createElement('div');
-    //         noResultDiv.textContent = 'No results found';
-    //         autocompleteList2.appendChild(noResultDiv);
-    //         return;
-    //     }
-
-    //     // Populate the dropdown with filtered data
-    //     filteredData.forEach((airport: any) => {
-    //         const optionDiv = document.createElement('div');
-    //         optionDiv.textContent = `${airport.airport_municipality} - ${airport.airport_name} (${airport.airport_iata_code})`;
-
-    //         // Add click event to select the option
-    //         optionDiv.addEventListener('click', function () {
-    //             const selectedText = optionDiv.textContent || '';
-    //             const selectedIsoCountry = airport.airport_iso_country; // Capture the airport_iso_country
-
-    //             (searchInput2 as HTMLInputElement).value = selectedText; // Set input value
-    //             setToCity(selectedText); // Update state with the selected airport
-    //             setToCityIsoCountry(selectedIsoCountry); // Update state with the selected airport's ISO country
-    //             console.log(ToCityIsoCountry)
-    //             autocompleteList2.innerHTML = ''; // Clear the list after selection
-    //         });
-
-    //         autocompleteList2.appendChild(optionDiv); // Add the option to the list
-    //     });
-    // };
     const selectStyles = {
         option: (styles: any, { isSelected }: any) => ({
             ...styles,
@@ -1365,7 +1251,163 @@ const AddTaxiBookings: React.FC = () => {
             cursor: 'pointer',
         }),
     };
+    function formatDate2(date: string | Date): string {
+        const options: Intl.DateTimeFormatOptions = { day: '2-digit', month: 'short', year: 'numeric' };
+        return new Date(date).toLocaleDateString('en-GB', options);
+    }
+
+    const [Departuredate,setdeparturedate]=useState('');
+   
+    const handleClear=()=>{
+        setModal1(false)
+    }
+    const preview = () => {
+        if (!validateForm(employeeDetails)) {
+            return false;
+        } else {
+            const departureDate = inputValues.departure_date.split(' ')[0];
+            setdeparturedate(departureDate);
+                        setModal1(true);
+        }
+    }
     return (
+        <div>
+            <div className="mb-5">
+                <Transition appear show={Modal1} as={Fragment}>
+                    <Dialog as="div" open={Modal1} onClose={() => { }}>
+                        <Transition.Child
+                            as={Fragment}
+                            enter="ease-out duration-300"
+                            enterFrom="opacity-0"
+                            enterTo="opacity-100"
+                            leave="ease-in duration-200"
+                            leaveFrom="opacity-100"
+                            leaveTo="opacity-0"
+                        >
+                            <div className="fixed inset-0" />
+                        </Transition.Child>
+
+                        <div className="fixed inset-0 z-[999] overflow-y-auto bg-[black]/60">
+                            <div className="testste flex min-h-screen items-start justify-center px-4" style={{ width: "50%", margin: "auto" }}>
+                                <Transition.Child
+                                    as={Fragment}
+                                    enter="ease-out duration-300"
+                                    enterFrom="opacity-0 scale-95"
+                                    enterTo="opacity-100 scale-100"
+                                    leave="ease-in duration-200"
+                                    leaveFrom="opacity-100 scale-100"
+                                    leaveTo="opacity-0 scale-95"
+                                >
+                                    <Dialog.Panel
+                                        as="div"
+                                        className="panel my-8 w-full max-w-lg overflow-hidden rounded-lg border-0 p-0 text-black dark:text-white-dark"
+                                    >
+                                        <div className="flex items-center justify-between bg-[#fbfbfb] px-5 py-3 dark:bg-[#121c2c]">
+                                            <div className="text-sm font-bold">Preview Booking Details</div>
+                                            <button
+                                                type="button"
+                                                className="text-white-dark hover:text-dark"
+                                                style={{ color: 'red' }}
+                                                onClick={() => { handleClear() }}
+                                            >
+                                                <IconX />
+                                            </button>
+                                        </div>
+                                        <div className="p-4">
+                                            <>
+                                                <div className='mb-2 flex justify-center'>
+                                                    <span style={{ fontSize: '12px', color: "green" }}>Please review the booking details before proceeding</span>
+                                                </div>
+                                                <table>
+                                                    <tbody>
+                                                        <tr>
+                                                            <td className='mb-2 mr-2 preview text-xs title'>Trip Type</td>
+                                                            <td className='mb-2 mr-2 preview text-xs'>{inputValues.Trip_Type}</td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td className='mb-2 mr-2 preview text-xs title'>Selected Class</td>
+                                                            <td className='mb-2 mr-2 preview text-xs'>{selectClass}</td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td className='mb-2 mr-2 preview text-xs title'>From City</td>
+                                                            <td className='mb-2 mr-2 preview text-xs'>{FromCity}</td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td className='mb-2 mr-2 preview text-xs title'>To City</td>
+                                                            <td className='mb-2 mr-2 preview text-xs'>{ToCity}</td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td className='mb-2 mr-2 preview text-xs title'>Flight Type</td>
+                                                            <td className='mb-2 mr-2 preview text-xs'>{inputValues.Flight_Type}</td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td className='mb-2 mr-2 preview text-xs title'>Departure Date</td>
+                                                            <td className='mb-2 mr-2 preview text-xs'>{formatDate2(Departuredate)   }</td>
+                                                        </tr>
+                                                        {Return && (
+                                                        <tr>
+                                                            <td className='mb-2 mr-2 preview text-xs title'>Return Date</td>
+                                                            <td className='mb-2 mr-2 preview text-xs'>{formatDate2(inputValues.Return_DateTime)}</td>
+                                                        </tr>
+                                                        )}
+                                                        <tr>
+                                                            <td className='mb-2 mr-2 preview text-xs title'>Preferred Flight</td>
+                                                            <td className='mb-2 mr-2 preview text-xs'>{inputValues.Preferred}</td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td className='mb-2 mr-2 preview text-xs title'>Comment</td>
+                                                            <td className='mb-2 mr-2 preview text-xs'>{inputValues.spoc_comment}</td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td className='mb-2 mr-2 preview text-xs title'>Booking Reason</td>
+                                                            <td className='mb-2 mr-2 preview text-xs'>{inputValues.bookingReason}</td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td className='mb-2 mr-2 preview text-xs title'>Employee Details</td>
+                                                            <td className='mb-2 mr-2 preview text-xs'>
+                                                                {employeeDetails
+                                                                    .filter((emp): emp is Employee => emp !== null && typeof emp === 'object')
+                                                                    .map((emp, index) => (
+                                                                        <div key={index}>
+                                                                            {emp.people_name} ({emp.people_contact})
+                                                                        </div>
+                                                                    ))}
+                                                            </td>
+                                                        </tr>
+
+                                                    </tbody>
+                                                </table>
+                                            </>
+
+
+
+                                            <div className="mt-4 flex items-center justify-end">
+                                                <button
+                                                    type="button"
+                                                    className="btn btn-danger danger test2 mr-2"
+                                                    onClick={() => { handleClear() }}
+
+                                                >
+                                                    Back
+                                                </button>
+                                                <button
+                                                    type="button"
+                                                    className="btn btn-success success test2"
+                                                    onClick={handleSubmit(OnSubmit)}
+                                                    disabled={buttonDisabled}
+                                                >
+                                                    Confirm
+                                                </button>
+
+                                            </div>
+                                        </div>
+                                    </Dialog.Panel>
+                                </Transition.Child>
+                            </div>
+                        </div>
+                    </Dialog>
+                </Transition>
+            </div>
         <div className="panel" id="justify_pills">
             {loading ? ( // Display loader if loading state is true
                 <div className="loader custom-loader item-center justify-center">
@@ -1375,7 +1417,7 @@ const AddTaxiBookings: React.FC = () => {
                 <>
                     <h5 className="heading_text font-bold dark:text-white-light ml-2 text-center">Add Flight Booking</h5>
 
-                    <form className="md:space-y-2 md:p-5 center " onSubmit={handleSubmit(OnSubmit)}>
+                    <form className="md:space-y-2 md:p-5 center " onSubmit={handleSubmit(preview)}>
                         <div className="grid lg:grid-cols-2 p-2 gap-5 Add_form">
                             <div className="lg:grid-rows-6">
                                 <div className="flex flex-row items-center w-full gap-4 mt-5">
@@ -1951,7 +1993,7 @@ const AddTaxiBookings: React.FC = () => {
                         {has_auth_level && is_flight && (
                             <div className="flex justify-center">
                                 <div>
-                                    <button type="submit" className="btn btn-primary mr-2 button_color" onClick={validateForm} disabled={buttonDisabled}>
+                                    <button type="submit" className="btn btn-primary mr-2 button_color"  disabled={buttonDisabled}>
                                         Send For Approval And Book
                                     </button>
                                 </div>
@@ -1960,7 +2002,7 @@ const AddTaxiBookings: React.FC = () => {
                         {has_auth_level2 && is_flight && (
                             <div className="flex justify-center">
                                 <div>
-                                    <button type="submit" className="btn btn-primary mr-2 button_color" onClick={validateForm} disabled={buttonDisabled}>
+                                    <button type="submit" className="btn btn-primary mr-2 button_color"  disabled={buttonDisabled}>
                                         Book Now
                                     </button>
                                 </div>
@@ -1969,6 +2011,7 @@ const AddTaxiBookings: React.FC = () => {
                     </form>
                 </>
             )}
+        </div>
         </div>
     );
 };

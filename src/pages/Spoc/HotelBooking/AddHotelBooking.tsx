@@ -1,6 +1,6 @@
 import React, { ChangeEvent, Fragment, useEffect, useState } from 'react';
 import IconCode from '../../../components/Icon/IconCode';
-import { Tab } from '@headlessui/react';
+import { Dialog, Tab, Transition } from '@headlessui/react';
 import ReactGoogleAutocomplete from 'react-google-autocomplete';
 import { API_BASE_URL } from '../../API';
 import Swal from 'sweetalert2';
@@ -13,6 +13,7 @@ import moment from 'moment';
 import { useSelector } from 'react-redux';
 import { IRootState } from '../../../store';
 import useAuth from '../../UseAuth';
+import IconX from '../../../components/Icon/IconX';
 
 interface InputState {
     From_city: string;
@@ -55,6 +56,7 @@ interface Employee {
     gender: string;
     id_proof_type: string;
     id_proof_no: string;
+    people_email:string;
 }
 
 interface City {
@@ -103,6 +105,7 @@ const AddHotelBookings: React.FC = () => {
     const [has_assessment_codes, setHasAsessementCodes] = useState<boolean | null>(null);
     const [has_auth_level, setHasAuthLevel] = useState<boolean | null>(null);
     const [has_auth_level2, setHasAuthLevel_2] = useState<boolean | null>(null);
+    const [Modal1,setModal1]=useState(false);
 
     useEffect(() => {
         if (currentRole) {
@@ -674,7 +677,7 @@ const AddHotelBookings: React.FC = () => {
     const OnSubmit = async (e: any) => {
         //  event.preventDefault();
 
-        if (!validateForm(employeeDetails)) return false;
+        // if (!validateForm(employeeDetails)) return false;
         try {
             setButtonDisabled(true); // Disable the button
             if (hasSingleEmployee === 0) {
@@ -720,13 +723,13 @@ const AddHotelBookings: React.FC = () => {
                             formData.append(`employee_id_${index + 1}`, (emp as Employee).id); // Assuming people_cid is the id
                             formData.append(`employee_name_${index + 1}`, (emp as Employee).people_name);
                             formData.append(`contact_${index + 1}`, (emp as Employee).people_contact);
-                            formData.append(`age_${index + 1}`, (emp as Employee).age);
+                            formData.append(`people_email_${index + 1}`, (emp as Employee).people_email);
                             formData.append(`gender_${index + 1}`, (emp as Employee).gender);
                             formData.append(`id_proof_type_${index + 1}`, (emp as Employee).id_proof_type);
                             formData.append(`id_proof_no_${index + 1}`, (emp as Employee).id_proof_no);
                         }
                     });
-                    // console.log('Form Data:', formData.toString());
+                    console.log('Form Data:', formData.toString());
                     // console.log(inputValues.pickupDateTime);
                     const confirmation = await Swal.fire({
                         title: 'Confirm Booking',
@@ -806,13 +809,13 @@ const AddHotelBookings: React.FC = () => {
                             formData.append(`employee_id_${index + 1}`, (emp as Employee).id); // Assuming people_cid is the id
                             formData.append(`employee_name_${index + 1}`, (emp as Employee).people_name);
                             formData.append(`contact_${index + 1}`, (emp as Employee).people_contact);
-                            formData.append(`age_${index + 1}`, (emp as Employee).age);
+                            formData.append(`people_email_${index + 1}`, (emp as Employee).people_email);
                             formData.append(`gender_${index + 1}`, (emp as Employee).gender);
                             formData.append(`id_proof_type_${index + 1}`, (emp as Employee).id_proof_type);
                             formData.append(`id_proof_no_${index + 1}`, (emp as Employee).id_proof_no);
                         }
                     });
-                    // console.log('Form Data:', formData.toString());
+                    console.log('Form Data:', formData.toString());
                     // console.log(inputValues.pickupDateTime);
                     const confirmation = await Swal.fire({
                         title: 'Confirm Booking',
@@ -880,7 +883,7 @@ const AddHotelBookings: React.FC = () => {
                     formData.append('preferred_hotel', inputValues.Preferred);
                     formData.append('employee_id_1', '');
                     formData.append('contact_1"', '');
-                    formData.append('age_1', '');
+                    formData.append('people_email_1', '');
                     formData.append('gender_1', '');
                     formData.append('id_proof_type_1', '');
                     formData.append('id_proof_no_1', '');
@@ -970,12 +973,159 @@ const AddHotelBookings: React.FC = () => {
         const fieldError = (errors.employeeDetails as FieldErrors<Employee>[] | undefined)?.[index]?.[field];
         return fieldError ? (fieldError.message as string) : null;
     };
-
+    const handleClear=()=>{
+        setModal1(false)
+    }
+    const preview = () => {
+        if (!validateForm(employeeDetails)) {
+            return false;
+        } else {
+             setModal1(true);
+        }
+    }
+    const formatDateTime = (dateTime: any) => {
+        const [date, time] = dateTime.split(' ');
+        const [year, month, day] = date.split('-');
+        return `${day}-${month}-${year} ${time}`;
+    };
     return (
+        <div>
+             <div className="mb-5">
+                <Transition appear show={Modal1} as={Fragment}>
+                    <Dialog as="div" open={Modal1} onClose={() => { }}>
+                        <Transition.Child
+                            as={Fragment}
+                            enter="ease-out duration-300"
+                            enterFrom="opacity-0"
+                            enterTo="opacity-100"
+                            leave="ease-in duration-200"
+                            leaveFrom="opacity-100"
+                            leaveTo="opacity-0"
+                        >
+                            <div className="fixed inset-0" />
+                        </Transition.Child>
+
+                        <div className="fixed inset-0 z-[999] overflow-y-auto bg-[black]/60">
+                            <div className="testste flex min-h-screen items-start justify-center px-4" style={{ width: "50%", margin: "auto" }}>
+                                <Transition.Child
+                                    as={Fragment}
+                                    enter="ease-out duration-300"
+                                    enterFrom="opacity-0 scale-95"
+                                    enterTo="opacity-100 scale-100"
+                                    leave="ease-in duration-200"
+                                    leaveFrom="opacity-100 scale-100"
+                                    leaveTo="opacity-0 scale-95"
+                                >
+                                    <Dialog.Panel
+                                        as="div"
+                                        className="panel my-8 w-full max-w-lg overflow-hidden rounded-lg border-0 p-0 text-black dark:text-white-dark"
+                                    >
+                                        <div className="flex items-center justify-between bg-[#fbfbfb] px-5 py-3 dark:bg-[#121c2c]">
+                                            <div className="text-sm font-bold">Preview Booking Details</div>
+                                            <button
+                                                type="button"
+                                                className="text-white-dark hover:text-dark"
+                                                style={{ color: 'red' }}
+                                                onClick={() => { handleClear() }}
+                                            >
+                                                <IconX />
+                                            </button>
+                                        </div>
+                                        <div className="p-4">
+                                            <>
+                                                <div className='mb-2 flex justify-center'>
+                                                    <span style={{ fontSize: '12px', color: "green" }}>Please review the booking details before proceeding</span>
+                                                </div>
+                                                <table>
+                                                    <tbody>
+                                                        <tr>
+                                                            <td className='mb-2 mr-2 preview text-xs title'>Visiting City</td>
+                                                            <td className='mb-2 mr-2 preview text-xs'>{inputValues.Location}</td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td className='mb-2 mr-2 preview text-xs title'>Check-in Date-Time</td>
+                                                            <td className='mb-2 mr-2 preview text-xs'>{formatDateTime(inputValues.check_in)}</td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td className='mb-2 mr-2 preview text-xs title'>Check-out Date-Time</td>
+                                                            <td className='mb-2 mr-2 preview text-xs'>{formatDateTime(inputValues.check_out)}</td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td className='mb-2 mr-2 preview text-xs title'>Near By Location</td>
+                                                            <td className='mb-2 mr-2 preview text-xs'>{inputValues.nearby_location}</td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td className='mb-2 mr-2 preview text-xs title'>Room Occupancy</td>
+                                                            <td className='mb-2 mr-2 preview text-xs'>{inputValues.room_occupancy}</td>
+                                                        </tr>
+                                                        {/* <tr>
+                                                            <td className='mb-2 mr-2 preview text-xs title'>Departure Date</td>
+                                                            <td className='mb-2 mr-2 preview text-xs'>{formatDate2(Departuredate)   }</td>
+                                                        </tr>
+                                                        {Return && (
+                                                        <tr>
+                                                            <td className='mb-2 mr-2 preview text-xs title'>Return Date</td>
+                                                            <td className='mb-2 mr-2 preview text-xs'>{formatDate2(inputValues.Return_DateTime)}</td>
+                                                        </tr>
+                                                        )} */}
+                                                        <tr>
+                                                            <td className='mb-2 mr-2 preview text-xs title'>Preferred Flight</td>
+                                                            <td className='mb-2 mr-2 preview text-xs'>{inputValues.Preferred}</td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td className='mb-2 mr-2 preview text-xs title'>Booking Reason</td>
+                                                            <td className='mb-2 mr-2 preview text-xs'>{inputValues.bookingReason}</td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td className='mb-2 mr-2 preview text-xs title'>Employee Details</td>
+                                                            <td className='mb-2 mr-2 preview text-xs'>
+                                                                {employeeDetails
+                                                                    .filter((emp): emp is Employee => emp !== null && typeof emp === 'object')
+                                                                    .map((emp, index) => (
+                                                                        <div key={index}>
+                                                                            {emp.people_name} ({emp.people_contact})
+                                                                        </div>
+                                                                    ))}
+                                                            </td>
+                                                        </tr>
+
+                                                    </tbody>
+                                                </table>
+                                            </>
+
+
+
+                                            <div className="mt-4 flex items-center justify-end">
+                                                <button
+                                                    type="button"
+                                                    className="btn btn-danger danger test2 mr-2"
+                                                    onClick={() => { handleClear() }}
+
+                                                >
+                                                    Back
+                                                </button>
+                                                <button
+                                                    type="button"
+                                                    className="btn btn-success success test2"
+                                                    onClick={handleSubmit(OnSubmit)}
+                                                    disabled={buttonDisabled}
+                                                >
+                                                    Confirm
+                                                </button>
+
+                                            </div>
+                                        </div>
+                                    </Dialog.Panel>
+                                </Transition.Child>
+                            </div>
+                        </div>
+                    </Dialog>
+                </Transition>
+            </div>
         <div className="panel" id="justify_pills">
             <h5 className="heading_text font-bold dark:text-white-light ml-2 text-center">Add Hotel Booking</h5>
 
-            <form className="md:space-y-2 md:p-5 center " onSubmit={handleSubmit(OnSubmit)}>
+            <form className="md:space-y-2 md:p-5 center " onSubmit={handleSubmit(preview)}>
                 <div className="grid lg:grid-cols-2 p-2 gap-5 Add_form">
                     <div className="lg:grid-rows-7">
                         {admin_id_1 && (
@@ -1479,14 +1629,14 @@ const AddHotelBookings: React.FC = () => {
                                                 </div>
                                                 <div className="sm:flex-row flex-col mb-3 center w-full">
                                                     <input
-                                                        id={`age${index + 1}`}
+                                                        id={`people_email${index + 1}`}
                                                         type="text"
                                                         placeholder="Age Of Passenger"
                                                         className="form-input"
-                                                        value={(employeeDetails[index] as Employee)?.age || 'NA'}
+                                                        value={(employeeDetails[index] as Employee)?.people_email || 'NA'}
                                                         // {...register(`employeeDetails[${index}].age`, { required: 'Enter the Age' })}
                                                         onChange={(e) => {
-                                                            handleChange(index, 'age', e.target.value);
+                                                            handleChange(index, 'people_email', e.target.value);
                                                         }}
                                                         onKeyDown={(e) => {
                                                             const key = e.key;
@@ -1544,7 +1694,7 @@ const AddHotelBookings: React.FC = () => {
                 {has_auth_level && is_hotel && (
                     <div className="flex justify-center mb-5 gap-20 mt-6">
                         <div>
-                            <button type="submit" className="btn btn-primary mr-2" onClick={validateForm} disabled={buttonDisabled}>
+                            <button type="submit" className="btn btn-primary mr-2"  disabled={buttonDisabled}>
                                 Send For Approval And Book
                             </button>
                         </div>
@@ -1553,13 +1703,14 @@ const AddHotelBookings: React.FC = () => {
                 {has_auth_level2 && is_hotel && (
                     <div className="flex justify-center">
                         <div>
-                            <button type="submit" className="btn btn-primary mr-2 button_color" onClick={validateForm} disabled={buttonDisabled}>
+                            <button type="submit" className="btn btn-primary mr-2 button_color"  disabled={buttonDisabled}>
                                 Book Now
                             </button>
                         </div>
                     </div>
                 )}
             </form>
+        </div>
         </div>
     );
 };

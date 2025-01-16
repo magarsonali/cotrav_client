@@ -114,7 +114,7 @@ const OrderSorting: React.FC = () => {
     const [Downloadpaid, setDownloadPaid] = useState([]);
 
     const access_token = localStorage.getItem('spoc_access_token');
-
+    const [download, setdownload] = useState('');
     const [search, setSearch] = useState('');
     const [sortStatus, setSortStatus] = useState<DataTableSortStatus>({ columnAccessor: 'reference_no', direction: 'asc' });
     const [loading, setLoading] = useState(true); // State to track loading
@@ -1204,6 +1204,11 @@ const OrderSorting: React.FC = () => {
             Comment1:''
         });
     };
+    const handleDownload = (value: any) => {
+        const newDownloadValue = value; // Update with your desired value
+        setdownload(newDownloadValue);
+        // console.log(`Download parameter set to: ${newDownloadValue}`);
+      };
     return (
         <div>
             <div className="mb-5">
@@ -1312,7 +1317,7 @@ const OrderSorting: React.FC = () => {
                                         <div className="p-5">
                                             <div className="flex sm:flex-row flex-col">
                                                 <label htmlFor="horizontalAssessmentCode" className="mb-0 sm:w-1/2 sm:ltr:mr-2 rtl:ml-2">
-                                                Rejection Reason
+                                                Rejection Reason*
                                                 </label>
                                                 <textarea
                                                     id="horizontalAssessmentCode"
@@ -1595,8 +1600,43 @@ const OrderSorting: React.FC = () => {
                     )}
                     {/* The rest of your component */}
                 </div>
+                <div className="flex  flex-col mb-5 gap-5 mt-6">
+          <div className="ltr:ml-auto rtl:mr-auto grid gap-4 grid-cols-1 sm:grid-cols-3 md:grid-cols-3 lg:grid-cols-3">
+            {download === '2' ? (
+              <form onSubmit={handleDownloadClick2}>
+                <button
+                  type="submit"
+                  className="btn btn-success test2 button_color custom-size-btn"
+                  disabled={buttonDisabled} // Disable button based on state
+                >
+                  Download&nbsp;Invoice&nbsp;Report
+                </button>
+              </form>
+            ) : (
+              <button
+                className="btn btn-success test2 button_color custom-size-btn"
+                onClick={() => setModal1(true)}
+              >
+                Download&nbsp;Booking&nbsp;Report
+              </button>
+            )}
+
+            <button
+              className="btn btn-success test2 button_color custom-size-btn"
+              onClick={handleAdd}
+            >
+              Add Bus Booking
+            </button>
+            <button
+              className="btn btn-dark test2 btn-sm custom-size-btn"
+              onClick={() => setModal2(true)}
+            >
+              Advance Search
+            </button>
+          </div>
+        </div>
                 {/* <h5 className="font-semibold text-xs dark:text-white-light">Taxi</h5> */}
-                <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5 mt-6">
+                {/* <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5 mt-6">
                 <div className="ltr:ml-auto rtl:mr-auto flex gap-2">
                         <button className="btn btn-success test2 mr-2 button_color" onClick={handleAdd}>
                             Add Taxi Booking
@@ -1605,7 +1645,7 @@ const OrderSorting: React.FC = () => {
               Advance Search
             </button>
                     </div>
-                </div>
+                </div> */}
                 <Tab.Group>
                     <Tab.List className="mt-3 flex flex-wrap justify-center border-b border-white-light dark:border-[#191e3a]">
                         <Tab as={Fragment}>
@@ -1614,6 +1654,7 @@ const OrderSorting: React.FC = () => {
                                     className={`${selected ? '!border-white-light !border-b-white nav-color theme_color !outline-none dark:!border-[#191e3a] dark:!border-b-black' : ''}
                                                     }
                                         } font-bold ' -mb-[1px] block border border-transparent p-3.5 py-2 hover:border-white-light hover:border-b-white dark:hover:border-[#191e3a] dark:hover:border-b-black`}
+                                        onClick={() => { handleDownload('1') }}
                                 >
                                     Taxi Bookings
                                 </button>
@@ -1625,7 +1666,8 @@ const OrderSorting: React.FC = () => {
                                     className={`${
                                         selected ? '!border-white-light !border-b-white nav-color theme_color !outline-none dark:!border-[#191e3a] dark:!border-b-black' : ''
                                     }  font-bold dark:hover:border-b-black' -mb-[1px] block border border-transparent p-3.5 py-2 hover:border-white-light hover:border-b-white dark:hover:border-[#191e3a]`}
-                                >
+                                    onClick={() => { handleDownload('2') }}
+                               >
                                     Taxi Invoice
                                 </button>
                             )}
@@ -1684,11 +1726,11 @@ const OrderSorting: React.FC = () => {
                                     <Tab.Panel>
                                         <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5 mt-6">
                                             <div className="ltr:ml-auto rtl:mr-auto flex gap-2">
-                                                <div>
+                                                {/* <div>
                                                     <button className="btn btn-success button_color test2 mr-2" onClick={() => setModal1(true)}>
                                                         Download&nbsp;Booking&nbsp;Report
                                                     </button>
-                                                </div>
+                                                </div> */}
                                                 <div>
                                                     <input type="text" className="form-input" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
                                                 </div>
@@ -1983,11 +2025,11 @@ const OrderSorting: React.FC = () => {
                                     <Tab.Panel>
                                         <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5 mt-6">
                                             <div className="ltr:ml-auto rtl:mr-auto flex gap-2">
-                                                <div>
+                                                {/* <div>
                                                     <button className="btn btn-success button_color test2 mr-2" onClick={() => setModal1(true)}>
                                                         Download&nbsp;Booking&nbsp;Report
                                                     </button>
-                                                </div>
+                                                </div> */}
 
                                                 <input type="text" className="form-input" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
                                             </div>
@@ -2225,11 +2267,11 @@ const OrderSorting: React.FC = () => {
                                     <Tab.Panel>
                                         <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5 mt-6">
                                             <div className="ltr:ml-auto rtl:mr-auto flex gap-2">
-                                                <div>
+                                                {/* <div>
                                                     <button className="btn btn-success button_color test2 mr-2" onClick={() => setModal1(true)}>
                                                         Download&nbsp;Booking&nbsp;Report
                                                     </button>
-                                                </div>
+                                                </div> */}
 
                                                 <input type="text" className="form-input" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
                                             </div>
@@ -2509,11 +2551,11 @@ const OrderSorting: React.FC = () => {
                                     <Tab.Panel>
                                         <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5 mt-6">
                                             <div className="ltr:ml-auto rtl:mr-auto flex gap-2">
-                                                <div>
+                                                {/* <div>
                                                     <button className="btn btn-success button_color test2 mr-2" onClick={() => setModal1(true)}>
                                                         Download&nbsp;Booking&nbsp;Report
                                                     </button>
-                                                </div>
+                                                </div> */}
 
                                                 <input type="text" className="form-input" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
                                             </div>
@@ -2842,7 +2884,7 @@ const OrderSorting: React.FC = () => {
                                     <Tab.Panel>
                                         <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5 mt-6">
                                             <div className="ltr:ml-auto rtl:mr-auto flex gap-2">
-                                                <form onSubmit={handleDownloadClick2}>
+                                                {/* <form onSubmit={handleDownloadClick2}>
                                                     <button
                                                         type="submit"
                                                         className="btn btn-success test2 button_color ltr:ml-4 rtl:mr-4 "
@@ -2850,7 +2892,7 @@ const OrderSorting: React.FC = () => {
                                                     >
                                                         Download&nbsp;Invoice&nbsp;Report
                                                     </button>
-                                                </form>
+                                                </form> */}
 
                                                 <input type="text" className="form-input" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
                                             </div>
@@ -3143,7 +3185,7 @@ const OrderSorting: React.FC = () => {
                                     <Tab.Panel>
                                         <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5 mt-6">
                                             <div className="ltr:ml-auto rtl:mr-auto flex gap-2">
-                                                <form onSubmit={handleDownloadClick2}>
+                                                {/* <form onSubmit={handleDownloadClick2}>
                                                     <button
                                                         type="submit"
                                                         className="btn btn-success test2 button_color ltr:ml-4 rtl:mr-4 "
@@ -3151,7 +3193,7 @@ const OrderSorting: React.FC = () => {
                                                     >
                                                         Download&nbsp;Invoice&nbsp;Report
                                                     </button>
-                                                </form>
+                                                </form> */}
                                                 <input type="text" className="form-input" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
                                             </div>
                                         </div>
@@ -3396,7 +3438,7 @@ const OrderSorting: React.FC = () => {
                                     <Tab.Panel>
                                         <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5 mt-6">
                                             <div className="ltr:ml-auto rtl:mr-auto flex gap-2">
-                                                <form onSubmit={handleDownloadClick2}>
+                                                {/* <form onSubmit={handleDownloadClick2}>
                                                     <button
                                                         type="submit"
                                                         className="btn btn-success test2 button_color ltr:ml-4 rtl:mr-4 "
@@ -3404,7 +3446,7 @@ const OrderSorting: React.FC = () => {
                                                     >
                                                         Download&nbsp;Invoice&nbsp;Report
                                                     </button>
-                                                </form>
+                                                </form> */}
 
                                                 <input type="text" className="form-input" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
                                             </div>
@@ -3646,7 +3688,7 @@ const OrderSorting: React.FC = () => {
                                     <Tab.Panel>
                                         <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5 mt-6">
                                             <div className="ltr:ml-auto rtl:mr-auto flex gap-2">
-                                                <form onSubmit={handleDownloadClick2}>
+                                                {/* <form onSubmit={handleDownloadClick2}>
                                                     <button
                                                         type="submit"
                                                         className="btn btn-success test2 button_color ltr:ml-4 rtl:mr-4 "
@@ -3654,7 +3696,7 @@ const OrderSorting: React.FC = () => {
                                                     >
                                                         Download&nbsp;Invoice&nbsp;Report
                                                     </button>
-                                                </form>
+                                                </form> */}
 
                                                 <input type="text" className="form-input" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
                                             </div>
@@ -3915,7 +3957,7 @@ const OrderSorting: React.FC = () => {
                                     <Tab.Panel>
                                         <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5 mt-6">
                                             <div className="ltr:ml-auto rtl:mr-auto flex gap-2">
-                                                <form onSubmit={handleDownloadClick2}>
+                                                {/* <form onSubmit={handleDownloadClick2}>
                                                     <button
                                                         type="submit"
                                                         className="btn btn-success test2 button_color ltr:ml-4 rtl:mr-4 "
@@ -3923,7 +3965,7 @@ const OrderSorting: React.FC = () => {
                                                     >
                                                         Download&nbsp;Invoice&nbsp;Report
                                                     </button>
-                                                </form>
+                                                </form> */}
 
                                                 <input type="text" className="form-input" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
                                             </div>
@@ -4136,7 +4178,7 @@ const OrderSorting: React.FC = () => {
                                     <Tab.Panel>
                                         <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5 mt-6">
                                             <div className="ltr:ml-auto rtl:mr-auto flex gap-2">
-                                                <form onSubmit={handleDownloadClick2}>
+                                                {/* <form onSubmit={handleDownloadClick2}>
                                                     <button
                                                         type="submit"
                                                         className="btn btn-success test2 button_color ltr:ml-4 rtl:mr-4 "
@@ -4144,7 +4186,7 @@ const OrderSorting: React.FC = () => {
                                                     >
                                                         Download&nbsp;Invoice&nbsp;Report
                                                     </button>
-                                                </form>
+                                                </form> */}
 
                                                 <input type="text" className="form-input" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
                                             </div>
