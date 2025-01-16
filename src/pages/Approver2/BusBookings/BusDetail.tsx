@@ -645,7 +645,10 @@ const ActiveUnassignedBusDetails: React.FC = () => {
                                                                     <td className="mb-5 mr-5 table-cell title">Pickup Date | Time</td>
                                                                     <td className="mb-5 mr-5 table-cell">{formatDate(rowData.date_of_journey)}</td>
                                                                 </tr>
-                                                               
+                                                                <tr>
+                                                                    <td className="mb-5 mr-5 table-cell title">Booking Rasied By</td>
+                                                                    <td className="mb-5 mr-5 table-cell">{rowData.created_type}</td>
+                                                                </tr>
                                                                 {has_assessment_codes && (
                                                                     <tr>
                                                                         <td className="mb-5 mr-5 table-cell title">Assessment Code</td>
@@ -798,7 +801,10 @@ const ActiveUnassignedBusDetails: React.FC = () => {
                                                                         <td className="mb-5 mr-5 table-cell title">Pickup Date | Time</td>
                                                                         <td className="mb-5 mr-5 table-cell">{formatDate(rowData.date_of_journey)}</td>
                                                                     </tr>
-                                                                    
+                                                                    <tr>
+                                                                    <td className="mb-5 mr-5 table-cell title">Booking Rasied By</td>
+                                                                    <td className="mb-5 mr-5 table-cell">{rowData.created_type}</td>
+                                                                </tr>
                                                                     {has_assessment_codes && (
                                                                         <tr>
                                                                             <td className="mb-5 mr-5 table-cell title">Assessment Code</td>
@@ -1069,7 +1075,10 @@ const ActiveUnassignedBusDetails: React.FC = () => {
                                                                     <td className="mb-5 mr-5 table-cell title">Pickup Date | Time</td>
                                                                     <td className="mb-5 mr-5 table-cell">{formatDate(rowData.date_of_journey)}</td>
                                                                 </tr>
-                                                               
+                                                                <tr>
+                                                                    <td className="mb-5 mr-5 table-cell title">Booking Rasied By</td>
+                                                                    <td className="mb-5 mr-5 table-cell">{rowData.created_type}</td>
+                                                                </tr>
                                                                 {has_assessment_codes && (
                                                                     <tr>
                                                                         <td className="mb-5 mr-5 table-cell title">Assessment Code</td>
@@ -1228,7 +1237,10 @@ const ActiveUnassignedBusDetails: React.FC = () => {
                                                                     <td className="mb-5 mr-5 table-cell title">Pickup Date | Time</td>
                                                                     <td className="mb-5 mr-5 table-cell">{formatDate(rowData.date_of_journey)}</td>
                                                                 </tr>
-                                                               
+                                                                <tr>
+                                                                    <td className="mb-5 mr-5 table-cell title">Booking Rasied By</td>
+                                                                    <td className="mb-5 mr-5 table-cell">{rowData.created_type}</td>
+                                                                </tr>
                                                                 {has_assessment_codes && (
                                                                     <tr>
                                                                         <td className="mb-5 mr-5 table-cell title">Assessment Code</td>
@@ -1384,7 +1396,10 @@ const ActiveUnassignedBusDetails: React.FC = () => {
                                                                     <td className="mb-5 mr-5 table-cell title">Pickup Date | Time</td>
                                                                     <td className="mb-5 mr-5 table-cell">{formatDate(rowData.date_of_journey)}</td>
                                                                 </tr>
-                                                               
+                                                                <tr>
+                                                                    <td className="mb-5 mr-5 table-cell title">Booking Rasied By</td>
+                                                                    <td className="mb-5 mr-5 table-cell">{rowData.created_type}</td>
+                                                                </tr>
                                                                 {has_assessment_codes && (
                                                                     <tr>
                                                                         <td className="mb-5 mr-5 table-cell title">Assessment Code</td>
@@ -1620,7 +1635,10 @@ const ActiveUnassignedBusDetails: React.FC = () => {
                                                                 <td className="mb-5 mr-5 table-cell title">Pickup Date | Time</td>
                                                                 <td className="mb-5 mr-5 table-cell">{formatDate(Data.date_of_journey)}</td>
                                                             </tr>
-                                                            
+                                                            <tr>
+                                                                    <td className="mb-5 mr-5 table-cell title">Booking Rasied By</td>
+                                                                    <td className="mb-5 mr-5 table-cell">{rowData.created_type}</td>
+                                                                </tr>
                                                             {has_assessment_codes && (
                                                                 <tr>
                                                                     <td className="mb-5 mr-5 table-cell title">Assessment Code</td>
@@ -1802,7 +1820,10 @@ const ActiveUnassignedBusDetails: React.FC = () => {
                                                                     <td className="mb-5 mr-5 table-cell title">Pickup Date | Time</td>
                                                                     <td className="mb-5 mr-5 table-cell">{formatDate(rowData.date_of_journey)}</td>
                                                                 </tr>
-                                                                
+                                                                <tr>
+                                                                    <td className="mb-5 mr-5 table-cell title">Booking Rasied By</td>
+                                                                    <td className="mb-5 mr-5 table-cell">{rowData.created_type}</td>
+                                                                </tr>
                                                                 {has_assessment_codes && (
                                                                     <tr>
                                                                         <td className="mb-5 mr-5 table-cell title">Assessment Code</td>
@@ -1954,7 +1975,10 @@ const ActiveUnassignedBusDetails: React.FC = () => {
                                                                     <td className="mb-5 mr-5 table-cell title">Pickup Date | Time</td>
                                                                     <td className="mb-5 mr-5 table-cell">{formatDate(Data.date_of_journey)}</td>
                                                                 </tr>
-                                                              
+                                                                <tr>
+                                                                    <td className="mb-5 mr-5 table-cell title">Booking Rasied By</td>
+                                                                    <td className="mb-5 mr-5 table-cell">{rowData.created_type}</td>
+                                                                </tr>
                                                                 {has_assessment_codes && (
                                                                     <tr>
                                                                         <td className="mb-5 mr-5 table-cell title">Assessment Code</td>
@@ -2115,7 +2139,10 @@ const ActiveUnassignedBusDetails: React.FC = () => {
                                                                         <td className="mb-5 mr-5 table-cell title">Pickup Date | Time</td>
                                                                         <td className="mb-5 mr-5 table-cell">{formatDate(rowData.date_of_journey)}</td>
                                                                     </tr>
-                                                                   
+                                                                    <tr>
+                                                                    <td className="mb-5 mr-5 table-cell title">Booking Rasied By</td>
+                                                                    <td className="mb-5 mr-5 table-cell">{rowData.created_type}</td>
+                                                                </tr>
                                                                     {has_assessment_codes && (
                                                                         <tr>
                                                                             <td className="mb-5 mr-5 table-cell title">Assessment Code</td>

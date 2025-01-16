@@ -107,7 +107,7 @@ const Flight: React.FC = () => {
     const [modal1, setModal1] = useState(false);
     const [modal2, setModal2] = useState(false);
     const [error, setError] = useState<string>('');
-   
+    const [download, setdownload] = useState('');
     const [InputValues, setInputValues] = useState<InputState>({
         fromdate: '',
         todate: '',
@@ -1074,6 +1074,11 @@ const Flight: React.FC = () => {
             date4: '',
         })
     }
+    const handleDownload = (value: any) => {
+        const newDownloadValue = value; // Update with your desired value
+        setdownload(newDownloadValue);
+        // console.log(`Download parameter set to: ${newDownloadValue}`);
+      };
     return (
         <div>
             <div className="mb-5">
@@ -1404,13 +1409,43 @@ const Flight: React.FC = () => {
                 </div>
             ) : ( */}
             <div className="panel">
-            <div className="flex md:items-center md:flex-row flex-col">
+            <div className="flex  flex-col mb-5 gap-5 mt-6">
+          <div className="ltr:ml-auto rtl:mr-auto grid gap-4 grid-cols-1 sm:grid-cols-2 md:grid-cols-2 lg:grid-cols-2">
+            {download === '2' ? (
+              <form onSubmit={handleDownloadClick2}>
+                <button
+                  type="submit"
+                  className="btn btn-success test2 button_color custom-size-btn"
+                  disabled={buttonDisabled} // Disable button based on state
+                >
+                  Download&nbsp;Invoice&nbsp;Report
+                </button>
+              </form>
+            ) : (
+              <button
+                className="btn btn-success test2 button_color custom-size-btn"
+                onClick={() => setModal1(true)}
+              >
+                Download&nbsp;Booking&nbsp;Report
+              </button>
+            )}
+
+            
+            <button
+              className="btn btn-dark test2 btn-sm custom-size-btn"
+              onClick={() => setModal2(true)}
+            >
+              Advance Search
+            </button>
+          </div>
+        </div>
+            {/* <div className="flex md:items-center md:flex-row flex-col">
                     <div className="ltr:ml-auto rtl:mr-auto">
                         <button className="btn btn-dark test2  btn-sm" onClick={() => setModal2(true)}>
                             Advance Search
                         </button>
                     </div>
-                </div>
+                </div> */}
                 {/* <h5 className="font-semibold text-xs dark:text-white-light">Taxi</h5> */}
                 <Tab.Group>
                     <Tab.List className="mt-3 flex flex-wrap justify-center border-b border-white-light dark:border-[#191e3a]">
@@ -1419,6 +1454,7 @@ const Flight: React.FC = () => {
                                 <button
                                     className={`${selected ? '!border-white-light !border-b-white nav-color theme_color !outline-none dark:!border-[#191e3a] dark:!border-b-black ' : ''}
                                     font-bold dark:hover:border-b-black' -mb-[1px] block border border-transparent p-3.5 py-2 hover:border-white-light hover:border-b-white text-xs`}
+                                    onClick={() => { handleDownload('1') }}
                                 >
                                     Flight Bookings
                                 </button>
@@ -1429,6 +1465,7 @@ const Flight: React.FC = () => {
                                 <button
                                     className={`${selected ? '!border-white-light !border-b-white nav-color theme_color !outline-none dark:!border-[#191e3a] dark:!border-b-black ' : ''}
                                     font-bold dark:hover:border-b-black' -mb-[1px] block border border-transparent p-3.5 py-2 hover:border-white-light hover:border-b-white text-xs`}
+                                    onClick={() => { handleDownload('2') }}
                                 >
                                     Flight Invoice
                                 </button>
@@ -1484,11 +1521,11 @@ const Flight: React.FC = () => {
                                     <Tab.Panel>
                                         <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5 mt-6">
                                             <div className="ltr:ml-auto rtl:mr-auto flex gap-2">
-                                                <div>
+                                                {/* <div>
                                                     <button className="btn btn-success button_color test2 mr-2" onClick={() => setModal1(true)}>
                                                         Download&nbsp;Booking&nbsp;Report
                                                     </button>
-                                                </div>
+                                                </div> */}
 
                                                 <input type="text" className="form-input" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
                                             </div>
@@ -1737,11 +1774,11 @@ const Flight: React.FC = () => {
                                     <Tab.Panel>
                                         <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5 mt-6">
                                             <div className="ltr:ml-auto rtl:mr-auto flex gap-2">
-                                                <div>
+                                                {/* <div>
                                                     <button className="btn btn-success button_color test2 mr-2" onClick={() => setModal1(true)}>
                                                         Download&nbsp;Booking&nbsp;Report
                                                     </button>
-                                                </div>
+                                                </div> */}
 
                                                 <input type="text" className="form-input" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
                                             </div>
@@ -1954,11 +1991,11 @@ const Flight: React.FC = () => {
                                     <Tab.Panel>
                                         <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5 mt-6">
                                             <div className="ltr:ml-auto rtl:mr-auto flex gap-2">
-                                                <div>
+                                                {/* <div>
                                                     <button className="btn btn-success button_color test2 mr-2" onClick={() => setModal1(true)}>
                                                         Download&nbsp;Booking&nbsp;Report
                                                     </button>
-                                                </div>
+                                                </div> */}
 
                                                 <input type="text" className="form-input" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
                                             </div>
@@ -2207,11 +2244,11 @@ const Flight: React.FC = () => {
                                     <Tab.Panel>
                                         <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5 mt-6">
                                             <div className="ltr:ml-auto rtl:mr-auto flex gap-2">
-                                                <div>
+                                                {/* <div>
                                                     <button className="btn btn-success button_color test2 mr-2" onClick={() => setModal1(true)}>
                                                         Download&nbsp;Booking&nbsp;Report
                                                     </button>
-                                                </div>
+                                                </div> */}
 
                                                 <input type="text" className="form-input" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
                                             </div>
@@ -2544,7 +2581,7 @@ const Flight: React.FC = () => {
                                     <Tab.Panel>
                                         <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5 mt-6">
                                             <div className="ltr:ml-auto rtl:mr-auto flex gap-2">
-                                                <form onSubmit={handleDownloadClick2}>
+                                                {/* <form onSubmit={handleDownloadClick2}>
                                                     <button
                                                         type="submit"
                                                         className="btn btn-success button_color test2 ltr:ml-4 rtl:mr-4 "
@@ -2552,7 +2589,7 @@ const Flight: React.FC = () => {
                                                     >
                                                         Download&nbsp;Invoice&nbsp;Report
                                                     </button>
-                                                </form>
+                                                </form> */}
 
                                                 <input type="text" className="form-input" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
                                             </div>
@@ -2799,7 +2836,7 @@ const Flight: React.FC = () => {
                                     <Tab.Panel>
                                         <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5 mt-6">
                                             <div className="ltr:ml-auto rtl:mr-auto flex gap-2">
-                                                <form onSubmit={handleDownloadClick2}>
+                                                {/* <form onSubmit={handleDownloadClick2}>
                                                     <button
                                                         type="submit"
                                                         className="btn btn-success button_color test2 ltr:ml-4 rtl:mr-4 "
@@ -2807,7 +2844,7 @@ const Flight: React.FC = () => {
                                                     >
                                                         Download&nbsp;Invoice&nbsp;Report
                                                     </button>
-                                                </form>
+                                                </form> */}
 
                                                 <input type="text" className="form-input" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
                                             </div>
@@ -3236,7 +3273,7 @@ const Flight: React.FC = () => {
                                     <Tab.Panel>
                                         <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5 mt-6">
                                             <div className="ltr:ml-auto rtl:mr-auto flex gap-2">
-                                                <form onSubmit={handleDownloadClick2}>
+                                                {/* <form onSubmit={handleDownloadClick2}>
                                                     <button
                                                         type="submit"
                                                         className="btn btn-success button_color test2 ltr:ml-4 rtl:mr-4 "
@@ -3244,7 +3281,7 @@ const Flight: React.FC = () => {
                                                     >
                                                         Download&nbsp;Invoice&nbsp;Report
                                                     </button>
-                                                </form>
+                                                </form> */}
 
                                                 <input type="text" className="form-input" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
                                             </div>
@@ -3527,7 +3564,7 @@ const Flight: React.FC = () => {
                                     <Tab.Panel>
                                         <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5 mt-6">
                                             <div className="ltr:ml-auto rtl:mr-auto flex gap-2">
-                                                <form onSubmit={handleDownloadClick2}>
+                                                {/* <form onSubmit={handleDownloadClick2}>
                                                     <button
                                                         type="submit"
                                                         className="btn btn-success button_color test2 ltr:ml-4 rtl:mr-4 "
@@ -3535,7 +3572,7 @@ const Flight: React.FC = () => {
                                                     >
                                                         Download&nbsp;Invoice&nbsp;Report
                                                     </button>
-                                                </form>
+                                                </form> */}
 
                                                 <input type="text" className="form-input" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
                                             </div>
@@ -3819,7 +3856,7 @@ const Flight: React.FC = () => {
                                     <Tab.Panel>
                                         <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5 mt-6">
                                             <div className="ltr:ml-auto rtl:mr-auto flex gap-2">
-                                                <form onSubmit={handleDownloadClick2}>
+                                                {/* <form onSubmit={handleDownloadClick2}>
                                                     <button
                                                         type="submit"
                                                         className="btn btn-success button_color test2 ltr:ml-4 rtl:mr-4 "
@@ -3827,7 +3864,7 @@ const Flight: React.FC = () => {
                                                     >
                                                         Download&nbsp;Invoice&nbsp;Report
                                                     </button>
-                                                </form>
+                                                </form> */}
 
                                                 <input type="text" className="form-input" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
                                             </div>
@@ -4080,7 +4117,7 @@ const Flight: React.FC = () => {
                                     <Tab.Panel>
                                         <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5 mt-6">
                                             <div className="ltr:ml-auto rtl:mr-auto flex gap-2">
-                                                <form onSubmit={handleDownloadClick2}>
+                                                {/* <form onSubmit={handleDownloadClick2}>
                                                     <button
                                                         type="submit"
                                                         className="btn btn-success button_color test2 ltr:ml-4 rtl:mr-4 "
@@ -4088,7 +4125,7 @@ const Flight: React.FC = () => {
                                                     >
                                                         Download&nbsp;Invoice&nbsp;Report
                                                     </button>
-                                                </form>
+                                                </form> */}
 
                                                 <input type="text" className="form-input" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
                                             </div>

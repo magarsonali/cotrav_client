@@ -1,6 +1,6 @@
 import React, { ChangeEvent, Fragment, useEffect, useState } from 'react';
 import IconCode from '../../../components/Icon/IconCode';
-import { Tab } from '@headlessui/react';
+import { Dialog, Tab, Transition } from '@headlessui/react';
 import ReactGoogleAutocomplete from 'react-google-autocomplete';
 import { API_BASE_URL } from '../../API';
 import Swal from 'sweetalert2';
@@ -18,6 +18,7 @@ import IconCalendar from '../../../components/Icon/IconCalendar';
 import { useSelector } from 'react-redux';
 import { IRootState } from '../../../store';
 import useAuth from '../../UseAuth';
+import IconX from '../../../components/Icon/IconX';
 // import 'flatpickr/dist/themes/material_.css'; // Import Flatpickr theme
 
 interface InputState {
@@ -79,6 +80,7 @@ interface Employee {
     id_proof_type: string;
     id_proof_no: string;
     people_name: string;
+    people_email:string;
 }
 const AddBusBookings: React.FC = () => {
     useAuth();
@@ -105,6 +107,10 @@ const AddBusBookings: React.FC = () => {
     const [has_assessment_codes, setHasAsessementCodes] = useState<boolean | null>(null);
     const [has_auth_level, setHasAuthLevel] = useState<boolean | null>(null);
     const [has_auth_level2, setHasAuthLevel_2] = useState<boolean | null>(null);
+    const [Modal1, setModal1] = useState(false);
+    const [pickupcity, setpickup] = useState('');
+    const [dropcity, setdrop] = useState('');
+    const [boardingcity, setboarding] = useState('');
 
     useEffect(() => {
         if (currentRole) {
@@ -387,8 +393,9 @@ const AddBusBookings: React.FC = () => {
         return text.replace(/[^\x00-\x7F]/g, '');
     };
     const [buttonDisabled, setButtonDisabled] = useState(false); // State to manage button disabled state
+
     const OnSubmit = async () => {
-        if (!validateForm(employeeDetails)) return false;
+        // if (!validateForm(employeeDetails)) return false;
         // console.log('hi');
 
         try {
@@ -397,14 +404,14 @@ const AddBusBookings: React.FC = () => {
                 if (access_token && admin_id && subgroup_id && group_id && user_type) {
                     const pickupLocationElement = document.getElementById('pickupLocation') as HTMLInputElement;
                     const pickup = pickupLocationElement.value;
-
+                    setpickup(pickup);
                     const DropLocationElement = document.getElementById('dropLocation') as HTMLInputElement;
                     const drop = DropLocationElement.value;
-
+                    setdrop(drop);
                     // console.log(drop);
                     const BoardingLocationElement = document.getElementById('boarding') as HTMLInputElement;
                     const Boarding = BoardingLocationElement.value;
-                  
+                    setboarding(Boarding);
                     if (pickup === drop) {
                         Swal.fire({
                             // icon: 'warning',
@@ -419,7 +426,7 @@ const AddBusBookings: React.FC = () => {
                     const send_sms = '1';
                     const send_email = '1';
                     const is_cotrav_taxivaxi = '1';
-                    const user_type='Spoc';
+                    const user_type = 'Spoc';
                     const formData = new URLSearchParams();
                     formData.append('has_single_employee', hasSingleEmployee.toString());
                     formData.append('access_token', access_token);
@@ -452,19 +459,19 @@ const AddBusBookings: React.FC = () => {
                     // const time_range = `${formattedPickupTimeTo}::${formattedPickupTimeFrom}`;
                     const time_range = `${formattedPickupTimeTo}::${formattedPickupTimeFrom}`;
                     formData.append('time_range', time_range);
-
+                    // console.log('Form Data:', formData.toString());
                     employeeDetails.forEach((emp, index) => {
                         if (emp) {
                             formData.append(`employee_id_${index + 1}`, (emp as Employee).id); // Assuming people_cid is the id
                             formData.append(`employee_name_${index + 1}`, (emp as Employee).people_name);
                             formData.append(`employee_contact_${index + 1}`, (emp as Employee).people_contact);
-                            formData.append(`age_${index + 1}`, (emp as Employee).age);
+                            formData.append(`people_email${index + 1}`, (emp as Employee).people_email);
                             formData.append(`gender_${index + 1}`, (emp as Employee).gender);
                             formData.append(`id_proof_type_${index + 1}`, (emp as Employee).id_proof_type);
                             formData.append(`id_proof_no_${index + 1}`, (emp as Employee).id_proof_no);
                         }
                     });
-                   
+
                     // console.log('hello');
                     // formData.forEach( (val, key) =>{
                     //     console.log(key + " : " + val);
@@ -517,12 +524,14 @@ const AddBusBookings: React.FC = () => {
                 if (access_token && admin_id && subgroup_id && group_id && user_type) {
                     const pickupLocationElement = document.getElementById('pickupLocation') as HTMLInputElement;
                     const pickup = pickupLocationElement.value;
-
+                    setpickup(pickup);
                     const DropLocationElement = document.getElementById('dropLocation') as HTMLInputElement;
                     const drop = DropLocationElement.value;
+                    setdrop(drop);
                     // console.log(drop);
                     const BoardingLocationElement = document.getElementById('boarding') as HTMLInputElement;
                     const Boarding = BoardingLocationElement.value;
+                    setboarding(Boarding);
                     if (pickup === drop) {
                         Swal.fire({
                             // icon: 'warning',
@@ -536,7 +545,7 @@ const AddBusBookings: React.FC = () => {
                     const send_sms = '1';
                     const send_email = '1';
                     const is_cotrav_taxivaxi = '1';
-                    const user_type='Spoc';
+                    const user_type = 'Spoc';
                     const formData = new URLSearchParams();
                     formData.append('has_single_employee', hasSingleEmployee.toString());
                     formData.append('access_token', access_token);
@@ -571,7 +580,7 @@ const AddBusBookings: React.FC = () => {
                     formData.append('employee_id_1', '');
                     formData.append('employee_name_1', '');
                     formData.append('contact_1"', '');
-                    formData.append('age_1', '');
+                    formData.append('people_email_1', '');
                     formData.append('gender_1', '');
                     formData.append('id_proof_type_1', '');
                     formData.append('id_proof_no_1', '');
@@ -693,7 +702,7 @@ const AddBusBookings: React.FC = () => {
             return updatedDetails;
         });
     };
-   
+
 
     // const handleEvent = (employeeIndex: number, people_name: string) => {
     //     if (selectedEmployees.has(people_name) && previousSelections[employeeIndex] !== people_name) {
@@ -745,13 +754,13 @@ const AddBusBookings: React.FC = () => {
     const [selectedDate, setSelectedDate] = useState(inputValues.pickup_time_from ? new Date(inputValues.pickup_time_from) : null);
 
     const getCurrentDateTime = () => {
-        
+
         return new Date().toISOString(); // Assuming you want the current date and time in ISO format
     };
     // const configureDatePicker = (instance: any) => {
     //     const now = new Date();
     //     const currentHour = now.getHours();
-    
+
     //     // Disable today's date if the time is after 6:00 PM
     //     const disableTodayAfterSix = (date: Date) => {
     //         const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
@@ -760,13 +769,13 @@ const AddBusBookings: React.FC = () => {
     //         }
     //         return false;
     //     };
-    
+
     //     instance.set('disable', [
     //         disableTodayAfterSix, // Disable today's date after 6 PM
     //     ]);
     // };
 
-    
+
 
     const onDateChange = (dates: any, dateStr: any, instance: any, field: any) => {
         if (dates.length) {
@@ -779,7 +788,7 @@ const AddBusBookings: React.FC = () => {
             // Check if 6 hours from now crosses midnight
             const crossesMidnight = sixHoursLater.getDate() !== now.getDate();
 
-          
+
             // const disableTodayAfterSix = (date: Date) => {
             //     const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
             //     if (currentHour >= 18) {
@@ -787,7 +796,7 @@ const AddBusBookings: React.FC = () => {
             //     }
             //     return false;
             // };
-        
+
             // instance.set('disable', [
             //     disableTodayAfterSix, // Disable today's date after 6 PM
             // ]);
@@ -899,110 +908,296 @@ const AddBusBookings: React.FC = () => {
     };
 
     const customStyles = {
-        option: (provided :any , state :any) => ({
-          ...provided,
-          fontSize: '10px', // Adjust font size
-          padding: '10px',  // Optional: Adjust padding
-          backgroundColor: state.isFocused ? '#f0f0f0' : 'white', // Highlight on hover
-          color: state.isFocused ? '#333' : '#000',               // Change text color
-          cursor: 'pointer',    
+        option: (provided: any, state: any) => ({
+            ...provided,
+            fontSize: '10px', // Adjust font size
+            padding: '10px',  // Optional: Adjust padding
+            backgroundColor: state.isFocused ? '#f0f0f0' : 'white', // Highlight on hover
+            color: state.isFocused ? '#333' : '#000',               // Change text color
+            cursor: 'pointer',
         }),
-      };
-
+    };
+    const handleClear = () => {
+        setModal1(false);
+    }
+    const preview = () => {
+        if (!validateForm(employeeDetails)) {
+            return false;
+        } else {
+            const pickupLocationElement = document.getElementById('pickupLocation') as HTMLInputElement;
+            const pickup = pickupLocationElement.value;
+            setpickup(pickup);
+            const DropLocationElement = document.getElementById('dropLocation') as HTMLInputElement;
+            const drop = DropLocationElement.value;
+            setdrop(drop);
+            // console.log(drop);
+            const BoardingLocationElement = document.getElementById('boarding') as HTMLInputElement;
+            const Boarding = BoardingLocationElement.value;
+            setboarding(Boarding);
+            setModal1(true);
+        }
+    }
     return (
-        <div className="panel" id="justify_pills">
-            <div className="text-center">
-                <h5 className="heading_text font-bold dark:text-white-light ml-2 text-center">Add Bus Booking</h5>
+        <div>
+            <div className="mb-5">
+                <Transition appear show={Modal1} as={Fragment}>
+                    <Dialog as="div" open={Modal1} onClose={() => { }}>
+                        <Transition.Child
+                            as={Fragment}
+                            enter="ease-out duration-300"
+                            enterFrom="opacity-0"
+                            enterTo="opacity-100"
+                            leave="ease-in duration-200"
+                            leaveFrom="opacity-100"
+                            leaveTo="opacity-0"
+                        >
+                            <div className="fixed inset-0" />
+                        </Transition.Child>
+
+                        <div className="fixed inset-0 z-[999] overflow-y-auto bg-[black]/60">
+                            <div className="testste flex min-h-screen items-start justify-center px-4" style={{ width: "50%", margin: "auto" }}>
+                                <Transition.Child
+                                    as={Fragment}
+                                    enter="ease-out duration-300"
+                                    enterFrom="opacity-0 scale-95"
+                                    enterTo="opacity-100 scale-100"
+                                    leave="ease-in duration-200"
+                                    leaveFrom="opacity-100 scale-100"
+                                    leaveTo="opacity-0 scale-95"
+                                >
+                                    <Dialog.Panel
+                                        as="div"
+                                        className="panel my-8 w-full max-w-lg overflow-hidden rounded-lg border-0 p-0 text-black dark:text-white-dark"
+                                    >
+                                        <div className="flex items-center justify-between bg-[#fbfbfb] px-5 py-3 dark:bg-[#121c2c]">
+                                            <div className="text-sm font-bold">Preview Booking Details</div>
+                                            <button
+                                                type="button"
+                                                className="text-white-dark hover:text-dark"
+                                                style={{ color: 'red' }}
+                                                onClick={() => { handleClear() }}
+                                            >
+                                                <IconX />
+                                            </button>
+                                        </div>
+                                        <div className="p-4">
+                                            <>
+                                                <div className='mb-2 flex justify-center'>
+                                                    <span style={{ fontSize: '12px', color: "green" }}>Please review the booking details before proceeding</span>
+                                                </div>
+                                                <table>
+                                                    <tbody>
+                                                        <tr>
+                                                            <td className='mb-2 mr-2 preview text-xs title'>Pickup city</td>
+                                                            <td className='mb-2 mr-2 preview text-xs'>{pickupcity}</td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td className='mb-2 mr-2 preview text-xs title'>Drop city</td>
+                                                            <td className='mb-2 mr-2 preview text-xs'>{dropcity}</td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td className='mb-2 mr-2 preview text-xs title'>Pickup Time Range</td>
+                                                            <td className='mb-2 mr-2 preview text-xs'>{formatDateTime(inputValues.pickup_time_from)}<br /> to<br /> {formatDateTime(inputValues.pickup_time_to)}</td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td className='mb-2 mr-2 preview text-xs title'>Boarding City</td>
+                                                            <td className='mb-2 mr-2 preview text-xs'>{boardingcity}</td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td className='mb-2 mr-2 preview text-xs title'>Bus Priority 1</td>
+                                                            <td className='mb-2 mr-2 preview text-xs'>{inputValues.busPriority_1}</td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td className='mb-2 mr-2 preview text-xs title'>Bus Priority 2</td>
+                                                            <td className='mb-2 mr-2 preview text-xs'>{inputValues.busPriority_2}</td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td className='mb-2 mr-2 preview text-xs title'>Bus Priority 3</td>
+                                                            <td className='mb-2 mr-2 preview text-xs'>{inputValues.busPriority_3}</td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td className='mb-2 mr-2 preview text-xs title'>Preferred Bus</td>
+                                                            <td className='mb-2 mr-2 preview text-xs'>{inputValues.Preferred}</td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td className='mb-2 mr-2 preview text-xs title'>Booking Reason</td>
+                                                            <td className='mb-2 mr-2 preview text-xs'>{inputValues.bookingReason}</td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td className='mb-2 mr-2 preview text-xs title'>Employee Details</td>
+                                                            <td className='mb-2 mr-2 preview text-xs'>
+                                                                {employeeDetails
+                                                                    .filter((emp): emp is Employee => emp !== null && typeof emp === 'object')
+                                                                    .map((emp, index) => (
+                                                                        <div key={index}>
+                                                                            {emp.people_name} ({emp.people_contact})
+                                                                        </div>
+                                                                    ))}
+                                                            </td>
+                                                        </tr>
+
+                                                    </tbody>
+                                                </table>
+                                            </>
+
+
+
+                                            <div className="mt-4 flex items-center justify-end">
+                                                <button
+                                                    type="button"
+                                                    className="btn btn-danger danger test2 mr-2"
+                                                    onClick={() => { handleClear() }}
+
+                                                >
+                                                    Back
+                                                </button>
+                                                <button
+                                                    type="button"
+                                                    className="btn btn-success success test2"
+                                                    onClick={handleSubmit(OnSubmit)}
+                                                    disabled={buttonDisabled}
+                                                >
+                                                    Confirm
+                                                </button>
+
+                                            </div>
+                                        </div>
+                                    </Dialog.Panel>
+                                </Transition.Child>
+                            </div>
+                        </div>
+                    </Dialog>
+                </Transition>
             </div>
-            <form className="md:space-y-0.5 md:p-5 center " onSubmit={handleSubmit(OnSubmit)}>
-                <div className="grid lg:grid-cols-2  p-2 gap-5 Add_form">
-                    <div className="lg:grid-rows-6  ">
-                        <div className="flex flex-row items-center w-full gap-4 mt-5">
-                            <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                Pickup City<span>*</span>
-                            </label>
-                            <div className="sm:flex-row flex-col center w-full">
-                                <Controller
-                                    name="pickupLocation"
-                                    control={control}
-                                    rules={{ required: 'Enter the Pickup Location' }}
-                                    render={({ field }) => (
-                                        <ReactGoogleAutocomplete
-                                            apiKey="AIzaSyCnfQ-TTa0kZzAPvcgc9qyorD34aIxaZhk"
-                                            language="en"
-                                            className="form-input"
-                                            id="pickupLocation"
-                                            onChange={(e: ChangeEvent<HTMLInputElement>) => {
-                                                handleInputChange('pickupLocation', e.target.value);
-                                                clearErrors('pickupLocation');
-                                            }}
-                                            onPlaceSelected={(place) => {
-                                                field.onChange(place);
-                                                createHandleSelect('pickupLocation', place);
-                                            }}
-                                            options={{
-                                                types: ['(cities)'], // Restrict to city names only
-                                                componentRestrictions: { country: 'in' },
-                                            }}
-                                            
-                                        />
-                                    )}
-                                />
-                                {errors.pickupLocation && <p style={{ color: 'red', fontSize: '10px' }}>{String(errors.pickupLocation.message)}</p>}
+            <div className="panel" id="justify_pills">
+                <div className="text-center">
+                    <h5 className="heading_text font-bold dark:text-white-light ml-2 text-center">Add Bus Booking</h5>
+                </div>
+                <form className="md:space-y-0.5 md:p-5 center " onSubmit={handleSubmit(preview)}>
+                    <div className="grid lg:grid-cols-2  p-2 gap-5 Add_form">
+                        <div className="lg:grid-rows-6  ">
+                            <div className="flex flex-row items-center w-full gap-4 mt-5">
+                                <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                    Pickup City<span>*</span>
+                                </label>
+                                <div className="sm:flex-row flex-col center w-full">
+                                    <Controller
+                                        name="pickupLocation"
+                                        control={control}
+                                        rules={{ required: 'Enter the Pickup Location' }}
+                                        render={({ field }) => (
+                                            <ReactGoogleAutocomplete
+                                                apiKey="AIzaSyCnfQ-TTa0kZzAPvcgc9qyorD34aIxaZhk"
+                                                language="en"
+                                                className="form-input"
+                                                id="pickupLocation"
+                                                onChange={(e: ChangeEvent<HTMLInputElement>) => {
+                                                    handleInputChange('pickupLocation', e.target.value);
+                                                    clearErrors('pickupLocation');
+                                                }}
+                                                onPlaceSelected={(place) => {
+                                                    field.onChange(place);
+                                                    createHandleSelect('pickupLocation', place);
+                                                }}
+                                                options={{
+                                                    types: ['(cities)'], // Restrict to city names only
+                                                    componentRestrictions: { country: 'in' },
+                                                }}
+
+                                            />
+                                        )}
+                                    />
+                                    {errors.pickupLocation && <p style={{ color: 'red', fontSize: '10px' }}>{String(errors.pickupLocation.message)}</p>}
+                                </div>
                             </div>
-                        </div>
 
-                        <div className="flex flex-row items-center w-full gap-4 mt-5">
-                            <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                Drop City/Location<span>*</span>
-                            </label>
-                            <div className="sm:flex-row flex-col center w-full">
-                                <Controller
-                                    name="dropLocation"
-                                    control={control}
-                                    rules={{ required: 'Enter the Drop Location' }}
-                                    render={({ field }) => (
-                                        <ReactGoogleAutocomplete
-                                            apiKey="AIzaSyCnfQ-TTa0kZzAPvcgc9qyorD34aIxaZhk"
-                                            language="en"
-                                            className="form-input"
-                                            id="dropLocation"
-                                            // value={inputValues.dropLocation}
-                                            // {...register('dropLocation', { required: 'Enter the Drop Location' })}
-                                            onChange={(e: ChangeEvent<HTMLInputElement>) => {
-                                                handleInputChange('dropLocation', e.target.value);
-                                                clearErrors('dropLocation');
-                                            }}
-                                            // country="country:in|country:ca" // Limit to India and Canada (optional)
-                                            onPlaceSelected={(place) => {
-                                                field.onChange(place);
-                                                createHandleSelect('dropLocation', place);
-                                            }}
-                                            options={{
-                                                types: ['geocode'],
-                                                componentRestrictions: { country: 'in' },
-                                            }}
-                                        />
-                                    )}
-                                />
+                            <div className="flex flex-row items-center w-full gap-4 mt-5">
+                                <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                    Drop City/Location<span>*</span>
+                                </label>
+                                <div className="sm:flex-row flex-col center w-full">
+                                    <Controller
+                                        name="dropLocation"
+                                        control={control}
+                                        rules={{ required: 'Enter the Drop Location' }}
+                                        render={({ field }) => (
+                                            <ReactGoogleAutocomplete
+                                                apiKey="AIzaSyCnfQ-TTa0kZzAPvcgc9qyorD34aIxaZhk"
+                                                language="en"
+                                                className="form-input"
+                                                id="dropLocation"
+                                                // value={inputValues.dropLocation}
+                                                // {...register('dropLocation', { required: 'Enter the Drop Location' })}
+                                                onChange={(e: ChangeEvent<HTMLInputElement>) => {
+                                                    handleInputChange('dropLocation', e.target.value);
+                                                    clearErrors('dropLocation');
+                                                }}
+                                                // country="country:in|country:ca" // Limit to India and Canada (optional)
+                                                onPlaceSelected={(place) => {
+                                                    field.onChange(place);
+                                                    createHandleSelect('dropLocation', place);
+                                                }}
+                                                options={{
+                                                    types: ['geocode'],
+                                                    componentRestrictions: { country: 'in' },
+                                                }}
+                                            />
+                                        )}
+                                    />
 
-                                {errors.dropLocation && <p style={{ color: 'red', fontSize: '10px' }}>{String(errors.dropLocation.message)}</p>}
+                                    {errors.dropLocation && <p style={{ color: 'red', fontSize: '10px' }}>{String(errors.dropLocation.message)}</p>}
+                                </div>
                             </div>
-                        </div>
-                        <div className="flex flex-row items-center w-full gap-4 mt-5">
-                            <label htmlFor="pickup_time_from" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                Pickup Time From<span>*</span>
-                            </label>
-                            <div className="sm:flex-row flex-col center w-full">
-                                <Controller
-                                    name="pickup_time_from"
-                                    control={control}
-                                    defaultValue="" // Default value
-                                    rules={{ required: 'Choose the Pickup Date' }}
-                                    render={({ field }) => {
-                                        const { onChange, onBlur, name, ref, value } = field;
+                            <div className="flex flex-row items-center w-full gap-4 mt-5">
+                                <label htmlFor="pickup_time_from" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                    Pickup Time From<span>*</span>
+                                </label>
+                                <div className="sm:flex-row flex-col center w-full">
+                                    <Controller
+                                        name="pickup_time_from"
+                                        control={control}
+                                        defaultValue="" // Default value
+                                        rules={{ required: 'Choose the Pickup Date' }}
+                                        render={({ field }) => {
+                                            const { onChange, onBlur, name, ref, value } = field;
 
-                                        return (
+                                            return (
+                                                <Flatpickr
+                                                    data-enable-time
+                                                    options={{
+                                                        enableTime: true,
+                                                        dateFormat: 'd-m-Y h:i K', // Update to 12-hour AM/PM format
+                                                        time_24hr: false, // Use 12-hour format with AM/PM
+                                                        position: isRtl ? 'auto right' : 'auto left',
+                                                        minDate: getCurrentDateTime(),
+                                                        onReady: (selectedDates, dateStr, instance) => setupDatePicker(instance),
+                                                        onChange: (dates, dateStr, instance) => { onDateChange(dates, dateStr, instance, field) },
+                                                    }}
+                                                    value={value || inputValues.pickup_time_from} // Set value once
+                                                    placeholder="DD-MM-YYYY"
+                                                    className="form-input"
+                                                    onChange={onChange} // Set onChange
+                                                    onBlur={onBlur} // Set onBlur
+                                                    name={name} // Set name
+                                                    ref={ref} // Set ref
+                                                />
+                                            );
+                                        }}
+                                    />
+                                    {errors.pickup_time_from && <p style={{ color: 'red', fontSize: '10px' }}>{String(errors.pickup_time_from.message)}</p>}
+                                </div>
+                            </div>
+                            <div className="flex flex-row items-center w-full gap-4 mt-5">
+                                <label htmlFor="pickup_time_to" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                    Pickup Time To<span>*</span>
+                                </label>
+                                <div className="sm:flex-row flex-col center w-full">
+                                    <Controller
+                                        name="pickup_time_to"
+                                        control={control}
+                                        defaultValue=""
+                                        rules={{ required: 'Choose the Pickup Date' }}
+                                        render={({ field }) => (
                                             <Flatpickr
                                                 data-enable-time
                                                 options={{
@@ -1010,467 +1205,432 @@ const AddBusBookings: React.FC = () => {
                                                     dateFormat: 'd-m-Y h:i K', // Update to 12-hour AM/PM format
                                                     time_24hr: false, // Use 12-hour format with AM/PM
                                                     position: isRtl ? 'auto right' : 'auto left',
-                                                    minDate: getCurrentDateTime(),
-                                                    onReady: (selectedDates, dateStr, instance) => setupDatePicker(instance),
-                                                    onChange: (dates, dateStr, instance) =>{onDateChange(dates, dateStr, instance, field) },
+                                                    minDate: minDateTo,
                                                 }}
-                                                value={value || inputValues.pickup_time_from} // Set value once
+                                                value={inputValues.pickup_time_to ? new Date(inputValues.pickup_time_to) : undefined}
                                                 placeholder="DD-MM-YYYY"
                                                 className="form-input"
-                                                onChange={onChange} // Set onChange
-                                                onBlur={onBlur} // Set onBlur
-                                                name={name} // Set name
-                                                ref={ref} // Set ref
-                                            />
-                                        );
-                                    }}
-                                />
-                                {errors.pickup_time_from && <p style={{ color: 'red', fontSize: '10px' }}>{String(errors.pickup_time_from.message)}</p>}
-                            </div>
-                        </div>
-                        <div className="flex flex-row items-center w-full gap-4 mt-5">
-                            <label htmlFor="pickup_time_to" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                Pickup Time To<span>*</span>
-                            </label>
-                            <div className="sm:flex-row flex-col center w-full">
-                                <Controller
-                                    name="pickup_time_to"
-                                    control={control}
-                                    defaultValue=""
-                                    rules={{ required: 'Choose the Pickup Date' }}
-                                    render={({ field }) => (
-                                        <Flatpickr
-                                            data-enable-time
-                                            options={{
-                                                enableTime: true,
-                                                dateFormat: 'd-m-Y h:i K', // Update to 12-hour AM/PM format
-                                                time_24hr: false, // Use 12-hour format with AM/PM
-                                                position: isRtl ? 'auto right' : 'auto left',
-                                                minDate: minDateTo,
-                                            }}
-                                            value={inputValues.pickup_time_to ? new Date(inputValues.pickup_time_to) : undefined}
-                                            placeholder="DD-MM-YYYY"
-                                            className="form-input"
-                                            onChange={(dates2) => {
-                                                if (dates2.length) {
-                                                    const selectedDate2 = formatDate(dates2[0]);
-                                                    handleInputChange('pickup_time_to', selectedDate2);
-                                                    field.onChange(selectedDate2);
-                                                }
-                                            }}
-                                        />
-                                    )}
-                                />
-                                {errors.pickup_time_to && <p style={{ color: 'red', fontSize: '10px' }}>{String(errors.pickup_time_to.message)}</p>}
-                            </div>
-                        </div>
-                        {has_assessment_codes && (
-                            <div className="flex flex-row items-center w-full gap-4 mt-5">
-                                <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                    Assessment Code / Project Code<span>*</span>
-                                </label>
-                                <div className="sm:flex-row flex-col center w-full">
-                                    <Controller
-                                        name="assessment_code"
-                                        control={control}
-                                        rules={{ required: 'Enter the Assessment Code' }}
-                                        render={({ field }) => (
-                                            <Select
-                                                id="assessment_code"
-                                                className="Select input text-white-dark"
-                                                // {...register('assessment_code', { required: 'Select the Assessment Code' })}
-                                                value={codeoptions.find((option) => option.value === inputValues.assessment_code)}
-                                                onChange={(selectedOption) => {
-                                                    handleCodeChange(selectedOption, 'assessment_code');
-                                                    field.onChange(selectedOption);
-                                                    clearErrors('assessment_code');
+                                                onChange={(dates2) => {
+                                                    if (dates2.length) {
+                                                        const selectedDate2 = formatDate(dates2[0]);
+                                                        handleInputChange('pickup_time_to', selectedDate2);
+                                                        field.onChange(selectedDate2);
+                                                    }
                                                 }}
-                                                options={codeoptions}
-                                                isClearable
-                                                placeholder="--Select--"
-                                                classNamePrefix="select"
-                                                styles={selectStyles}
                                             />
                                         )}
                                     />
-                                    {errors.assessment_code && <p style={{ color: 'red', fontSize: '10px' }}>{String(errors.assessment_code.message)}</p>}
+                                    {errors.pickup_time_to && <p style={{ color: 'red', fontSize: '10px' }}>{String(errors.pickup_time_to.message)}</p>}
                                 </div>
                             </div>
-                        )}
-                        <div className="flex flex-row items-center w-full gap-4 mt-5">
-                            <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                Boarding Point<span>*</span>
-                            </label>
-                            <div className="sm:flex-row flex-col center w-full">
-                                <Controller
-                                    name="boarding"
-                                    control={control}
-                                    rules={{ required: 'Enter the Boarding Location' }}
-                                    render={({ field }) => (
-                                        <ReactGoogleAutocomplete
-                                            apiKey="AIzaSyCnfQ-TTa0kZzAPvcgc9qyorD34aIxaZhk"
-                                            // language="en"
-                                            className="form-input"
-                                            id="boarding"
-                                            // value={inputValues.boarding}
-                                            // {...register('pickupLocation', { required: 'Enter the Pickup Location' })}
-                                            onChange={(e: ChangeEvent<HTMLInputElement>) => {
-                                                handleInputChange('boarding', e.target.value);
-                                                clearErrors('boarding');
-                                                clearErrors('boarding');
-                                            }}
-                                            // country="country:in|country:ca" // Limit to India and Canada (optional)
-                                            onPlaceSelected={(place) => {
-                                                field.onChange(place);
-                                                createHandleSelect('boarding', place);
-                                            }}
-                                            options={{
-                                                types: ['geocode'],
-                                                componentRestrictions: { country: 'in' },
-                                            }}
+                            {has_assessment_codes && (
+                                <div className="flex flex-row items-center w-full gap-4 mt-5">
+                                    <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                        Assessment Code / Project Code<span>*</span>
+                                    </label>
+                                    <div className="sm:flex-row flex-col center w-full">
+                                        <Controller
+                                            name="assessment_code"
+                                            control={control}
+                                            rules={{ required: 'Enter the Assessment Code' }}
+                                            render={({ field }) => (
+                                                <Select
+                                                    id="assessment_code"
+                                                    className="Select input text-white-dark"
+                                                    // {...register('assessment_code', { required: 'Select the Assessment Code' })}
+                                                    value={codeoptions.find((option) => option.value === inputValues.assessment_code)}
+                                                    onChange={(selectedOption) => {
+                                                        handleCodeChange(selectedOption, 'assessment_code');
+                                                        field.onChange(selectedOption);
+                                                        clearErrors('assessment_code');
+                                                    }}
+                                                    options={codeoptions}
+                                                    isClearable
+                                                    placeholder="--Select--"
+                                                    classNamePrefix="select"
+                                                    styles={selectStyles}
+                                                />
+                                            )}
+                                        />
+                                        {errors.assessment_code && <p style={{ color: 'red', fontSize: '10px' }}>{String(errors.assessment_code.message)}</p>}
+                                    </div>
+                                </div>
+                            )}
+                            <div className="flex flex-row items-center w-full gap-4 mt-5">
+                                <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                    Boarding Point<span>*</span>
+                                </label>
+                                <div className="sm:flex-row flex-col center w-full">
+                                    <Controller
+                                        name="boarding"
+                                        control={control}
+                                        rules={{ required: 'Enter the Boarding Location' }}
+                                        render={({ field }) => (
+                                            <ReactGoogleAutocomplete
+                                                apiKey="AIzaSyCnfQ-TTa0kZzAPvcgc9qyorD34aIxaZhk"
+                                                // language="en"
+                                                className="form-input"
+                                                id="boarding"
+                                                // value={inputValues.boarding}
+                                                // {...register('pickupLocation', { required: 'Enter the Pickup Location' })}
+                                                onChange={(e: ChangeEvent<HTMLInputElement>) => {
+                                                    handleInputChange('boarding', e.target.value);
+                                                    clearErrors('boarding');
+                                                    clearErrors('boarding');
+                                                }}
+                                                // country="country:in|country:ca" // Limit to India and Canada (optional)
+                                                onPlaceSelected={(place) => {
+                                                    field.onChange(place);
+                                                    createHandleSelect('boarding', place);
+                                                }}
+                                                options={{
+                                                    types: ['geocode'],
+                                                    componentRestrictions: { country: 'in' },
+                                                }}
                                             // onChange={(e: ChangeEvent<HTMLInputElement>) => {handleInputChange('pickupLocation', e.target.value);clearErrors('pickupLocation')}}
                                             // isSearchable={true}
                                             // onChange={()=>{ clearErrors('pickupLocation');}}
-                                        />
-                                    )}
-                                />
-                                {errors.boarding && <p style={{ color: 'red', fontSize: '10px' }}>{String(errors.boarding.message)}</p>}
-                            </div>
-                        </div>
-                        {hasSingleEmployee === 0 && (
-                            <div className="flex flex-row items-center w-full gap-4 mt-5">
-                                <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                    Number Of Employee<span>*</span>
-                                </label>
-                                <div className="sm:flex-row flex-col center w-full">
-                                    <select id="ctnSelect1" className="form-select text-white-dark" onChange={(e) => handleNumberOfEmployeesChange(e.target.value)}>
-                                        {Array.from({ length: Math.min(employee.length, 6) }, (_, index) => (
-                                            <option key={index + 1} value={index + 1}>
-                                                {index + 1}
-                                            </option>
-                                        ))}
-                                    </select>
-                                </div>
-                            </div>
-                        )}
-                    </div>
-
-                    <div className="lg:grid-rows-6 ">
-                        <div className="flex flex-row items-center w-full gap-4 mt-5">
-                            <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                Bus Type Priority 1<span>*</span>
-                            </label>
-                            <div className="sm:flex-row flex-col center w-full">
-                                <select
-                                    id="busPriority_1"
-                                    className="form-select text-white-dark"
-                                    value={inputValues.busPriority_1}
-                                    {...register('busPriority_1', { required: ' Select Bus Priority' })}
-                                    onChange={(e) => {
-                                        handleInputChange('busPriority_1', e.target.value);
-                                        clearErrors('busPriority_1');
-                                    }}
-                                    // onBlur={() => handleInputBlur('busPriority_1')}
-                                >
-                                    <option value="">--Select--</option>
-                                    <option value="AC Seater">AC Seater</option>
-                                    <option value="AC Sleeper">AC Sleeper</option>
-                                    <option value="NON AC Seater">NON AC Seater</option>
-                                    <option value="NON AC Sleeper">NON AC Sleeper</option>
-                                </select>
-                                {errors.busPriority_1 && <p style={{ color: 'red', fontSize: '10px' }}>{String(errors.busPriority_1.message)}</p>}
-                            </div>
-                        </div>
-                        <div className="flex flex-row items-center w-full gap-4 mt-5">
-                            <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                Bus Type Priority 2<span>*</span>
-                            </label>
-                            <div className="sm:flex-row flex-col center w-full">
-                                <select
-                                    id="busPriority_2"
-                                    className="form-select text-white-dark"
-                                    value={inputValues.busPriority_2}
-                                    {...register('busPriority_2', { required: 'Select Bus Priority' })}
-                                    onChange={(e) => {
-                                        handleInputChange('busPriority_2', e.target.value);
-                                        clearErrors('busPriority_2');
-                                    }}
-                                    // onBlur={() => handleInputBlur('busPriority_2')}
-                                >
-                                    <option value="">--Select--</option>
-                                    <option value="AC Seater">AC Seater</option>
-                                    <option value="AC Sleeper">AC Sleeper</option>
-                                    <option value="NON AC Seater">NON AC Seater</option>
-                                    <option value="NON AC Sleeper">NON AC Sleeper</option>
-                                </select>
-                                {errors.busPriority_2 && <p style={{ color: 'red', fontSize: '10px' }}>{String(errors.busPriority_2.message)}</p>}
-                            </div>
-                        </div>
-                        <div className="flex flex-row items-center w-full gap-4 mt-5">
-                            <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                Bus Type Priority 3<span>*</span>
-                            </label>
-                            <div className="sm:flex-row flex-col center w-full">
-                                <select
-                                    id="busPriority_3"
-                                    className="form-select text-white-dark"
-                                    value={inputValues.busPriority_3}
-                                    {...register('busPriority_3', { required: ' Select Bus Priority' })}
-                                    onChange={(e) => {
-                                        handleInputChange('busPriority_3', e.target.value);
-                                        clearErrors('busPriority_3');
-                                    }}
-                                    // onBlur={() => handleInputBlur('busPriority_3')}
-                                >
-                                    <option value="">--Select--</option>
-                                    <option value="AC Seater">AC Seater</option>
-                                    <option value="AC Sleeper">AC Sleeper</option>
-                                    <option value="NON AC Seater">NON AC Seater</option>
-                                    <option value="NON AC Sleeper">NON AC Sleeper</option>
-                                </select>
-                                {errors.busPriority_3 && <p style={{ color: 'red', fontSize: '10px' }}>{String(errors.busPriority_3.message)}</p>}
-                            </div>
-                        </div>
-                        <div className="flex flex-row items-center w-full gap-4 mt-5">
-                            <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                Preferred Bus (If Any)<span>*</span>
-                            </label>
-                            <div className="sm:flex-row flex-col center w-full">
-                                <input
-                                    id="Preferred"
-                                    type="text"
-                                    placeholder="Preferred Bus"
-                                    className="form-input"
-                                    value={inputValues.Preferred}
-                                    {...register('Preferred', { required: 'Enter the preferred Bus' })}
-                                    onChange={(e) => {
-                                        const value = e.target.value;
-                                        const alphanumericValue = value.replace(/[^a-zA-Z0-9 ]/g, '');
-                                        handleInputChange('Preferred', alphanumericValue);
-                                        // handleInputChange('Preferred', e.target.value);
-                                        clearErrors('Preferred');
-                                    }}
-                                    autoComplete="off"
-                                    // onBlur={() => handleInputBlur('Preferred')}
-                                />
-                                {errors.Preferred && <p style={{ color: 'red', fontSize: '10px' }}>{String(errors.Preferred.message)}</p>}
-                            </div>
-                        </div>
-                        {has_assessment_codes && (
-                            <div className="flex flex-row items-center w-full gap-4 mt-5">
-                                <label htmlFor="Assessment1" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                    Assessment City<span>*</span>
-                                </label>
-                                <div className="sm:flex-row flex-col center w-full ">
-                                    <Controller
-                                        name="assessment_city"
-                                        control={control}
-                                        rules={{ required: 'Enter the Assessment code' }}
-                                        render={({ field }) => (
-                                            <Select
-                                                id="assessment_city"
-                                                className="Select input text-white-dark"
-                                                {...register('assessment_city', { required: 'Select the Assessment City' })}
-                                                value={options.find((option) => option.value === inputValues.assessment_city)}
-                                                onChange={(selectedOption) => {
-                                                    handleCityChange(selectedOption, 'assessment_city');
-                                                    clearErrors('assessment_city');
-                                                    field.onChange(selectedOption);
-                                                }}
-                                                options={options}
-                                                isClearable
-                                                placeholder="--Select--"
-                                                classNamePrefix="select"
-                                                // message={formErrors.assessment_city}
-                                                styles={selectStyles}
                                             />
                                         )}
                                     />
-                                    {errors.assessment_city && <p style={{ color: 'red', fontSize: '10px' }}>{String(errors.assessment_city.message)}</p>}
+                                    {errors.boarding && <p style={{ color: 'red', fontSize: '10px' }}>{String(errors.boarding.message)}</p>}
                                 </div>
                             </div>
-                        )}
-                        <div className="flex flex-row items-center w-full gap-4 mt-5">
-                            <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                Booking Reason/ Comment<span>*</span>
-                            </label>
-                            <div className="sm:flex-row flex-col center w-full">
-                                <textarea
-                                    id="bookingReason"
-                                    // type="text"
-                                    placeholder="Reason/Comment For Booking"
-                                    className="textarea"
-                                    value={inputValues.bookingReason}
-                                    {...register('bookingReason', { required: 'Enter the Booking Reason' })}
-                                    onChange={(e) => {
-                                        const value = e.target.value;
-                                        const alphanumericValue = value.replace(/[^a-zA-Z0-9 ]/g, '');
-                                        handleInputChange('bookingReason', alphanumericValue);
-                                        // handleInputChange('bookingReason', e.target.value);
-                                        clearErrors('bookingReason');
-                                    }}
-                                    autoComplete="off"
+                            {hasSingleEmployee === 0 && (
+                                <div className="flex flex-row items-center w-full gap-4 mt-5">
+                                    <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                        Number Of Employee<span>*</span>
+                                    </label>
+                                    <div className="sm:flex-row flex-col center w-full">
+                                        <select id="ctnSelect1" className="form-select text-white-dark" onChange={(e) => handleNumberOfEmployeesChange(e.target.value)}>
+                                            {Array.from({ length: Math.min(employee.length, 6) }, (_, index) => (
+                                                <option key={index + 1} value={index + 1}>
+                                                    {index + 1}
+                                                </option>
+                                            ))}
+                                        </select>
+                                    </div>
+                                </div>
+                            )}
+                        </div>
+
+                        <div className="lg:grid-rows-6 ">
+                            <div className="flex flex-row items-center w-full gap-4 mt-5">
+                                <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                    Bus Type Priority 1<span>*</span>
+                                </label>
+                                <div className="sm:flex-row flex-col center w-full">
+                                    <select
+                                        id="busPriority_1"
+                                        className="form-select text-white-dark"
+                                        value={inputValues.busPriority_1}
+                                        {...register('busPriority_1', { required: ' Select Bus Priority' })}
+                                        onChange={(e) => {
+                                            handleInputChange('busPriority_1', e.target.value);
+                                            clearErrors('busPriority_1');
+                                        }}
+                                    // onBlur={() => handleInputBlur('busPriority_1')}
+                                    >
+                                        <option value="">--Select--</option>
+                                        <option value="AC Seater">AC Seater</option>
+                                        <option value="AC Sleeper">AC Sleeper</option>
+                                        <option value="NON AC Seater">NON AC Seater</option>
+                                        <option value="NON AC Sleeper">NON AC Sleeper</option>
+                                    </select>
+                                    {errors.busPriority_1 && <p style={{ color: 'red', fontSize: '10px' }}>{String(errors.busPriority_1.message)}</p>}
+                                </div>
+                            </div>
+                            <div className="flex flex-row items-center w-full gap-4 mt-5">
+                                <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                    Bus Type Priority 2<span>*</span>
+                                </label>
+                                <div className="sm:flex-row flex-col center w-full">
+                                    <select
+                                        id="busPriority_2"
+                                        className="form-select text-white-dark"
+                                        value={inputValues.busPriority_2}
+                                        {...register('busPriority_2', { required: 'Select Bus Priority' })}
+                                        onChange={(e) => {
+                                            handleInputChange('busPriority_2', e.target.value);
+                                            clearErrors('busPriority_2');
+                                        }}
+                                    // onBlur={() => handleInputBlur('busPriority_2')}
+                                    >
+                                        <option value="">--Select--</option>
+                                        <option value="AC Seater">AC Seater</option>
+                                        <option value="AC Sleeper">AC Sleeper</option>
+                                        <option value="NON AC Seater">NON AC Seater</option>
+                                        <option value="NON AC Sleeper">NON AC Sleeper</option>
+                                    </select>
+                                    {errors.busPriority_2 && <p style={{ color: 'red', fontSize: '10px' }}>{String(errors.busPriority_2.message)}</p>}
+                                </div>
+                            </div>
+                            <div className="flex flex-row items-center w-full gap-4 mt-5">
+                                <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                    Bus Type Priority 3<span>*</span>
+                                </label>
+                                <div className="sm:flex-row flex-col center w-full">
+                                    <select
+                                        id="busPriority_3"
+                                        className="form-select text-white-dark"
+                                        value={inputValues.busPriority_3}
+                                        {...register('busPriority_3', { required: ' Select Bus Priority' })}
+                                        onChange={(e) => {
+                                            handleInputChange('busPriority_3', e.target.value);
+                                            clearErrors('busPriority_3');
+                                        }}
+                                    // onBlur={() => handleInputBlur('busPriority_3')}
+                                    >
+                                        <option value="">--Select--</option>
+                                        <option value="AC Seater">AC Seater</option>
+                                        <option value="AC Sleeper">AC Sleeper</option>
+                                        <option value="NON AC Seater">NON AC Seater</option>
+                                        <option value="NON AC Sleeper">NON AC Sleeper</option>
+                                    </select>
+                                    {errors.busPriority_3 && <p style={{ color: 'red', fontSize: '10px' }}>{String(errors.busPriority_3.message)}</p>}
+                                </div>
+                            </div>
+                            <div className="flex flex-row items-center w-full gap-4 mt-5">
+                                <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                    Preferred Bus (If Any)<span>*</span>
+                                </label>
+                                <div className="sm:flex-row flex-col center w-full">
+                                    <input
+                                        id="Preferred"
+                                        type="text"
+                                        placeholder="Preferred Bus"
+                                        className="form-input"
+                                        value={inputValues.Preferred}
+                                        {...register('Preferred', { required: 'Enter the preferred Bus' })}
+                                        onChange={(e) => {
+                                            const value = e.target.value;
+                                            const alphanumericValue = value.replace(/[^a-zA-Z0-9 ]/g, '');
+                                            handleInputChange('Preferred', alphanumericValue);
+                                            // handleInputChange('Preferred', e.target.value);
+                                            clearErrors('Preferred');
+                                        }}
+                                        autoComplete="off"
+                                    // onBlur={() => handleInputBlur('Preferred')}
+                                    />
+                                    {errors.Preferred && <p style={{ color: 'red', fontSize: '10px' }}>{String(errors.Preferred.message)}</p>}
+                                </div>
+                            </div>
+                            {has_assessment_codes && (
+                                <div className="flex flex-row items-center w-full gap-4 mt-5">
+                                    <label htmlFor="Assessment1" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                        Assessment City<span>*</span>
+                                    </label>
+                                    <div className="sm:flex-row flex-col center w-full ">
+                                        <Controller
+                                            name="assessment_city"
+                                            control={control}
+                                            rules={{ required: 'Enter the Assessment code' }}
+                                            render={({ field }) => (
+                                                <Select
+                                                    id="assessment_city"
+                                                    className="Select input text-white-dark"
+                                                    {...register('assessment_city', { required: 'Select the Assessment City' })}
+                                                    value={options.find((option) => option.value === inputValues.assessment_city)}
+                                                    onChange={(selectedOption) => {
+                                                        handleCityChange(selectedOption, 'assessment_city');
+                                                        clearErrors('assessment_city');
+                                                        field.onChange(selectedOption);
+                                                    }}
+                                                    options={options}
+                                                    isClearable
+                                                    placeholder="--Select--"
+                                                    classNamePrefix="select"
+                                                    // message={formErrors.assessment_city}
+                                                    styles={selectStyles}
+                                                />
+                                            )}
+                                        />
+                                        {errors.assessment_city && <p style={{ color: 'red', fontSize: '10px' }}>{String(errors.assessment_city.message)}</p>}
+                                    </div>
+                                </div>
+                            )}
+                            <div className="flex flex-row items-center w-full gap-4 mt-5">
+                                <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                    Booking Reason/ Comment<span>*</span>
+                                </label>
+                                <div className="sm:flex-row flex-col center w-full">
+                                    <textarea
+                                        id="bookingReason"
+                                        // type="text"
+                                        placeholder="Reason/Comment For Booking"
+                                        className="textarea"
+                                        value={inputValues.bookingReason}
+                                        {...register('bookingReason', { required: 'Enter the Booking Reason' })}
+                                        onChange={(e) => {
+                                            const value = e.target.value;
+                                            const alphanumericValue = value.replace(/[^a-zA-Z0-9 ]/g, '');
+                                            handleInputChange('bookingReason', alphanumericValue);
+                                            // handleInputChange('bookingReason', e.target.value);
+                                            clearErrors('bookingReason');
+                                        }}
+                                        autoComplete="off"
                                     // onBlur={() => handleInputBlur('bookingReason')}
-                                />
-                                {errors.bookingReason && <p style={{ color: 'red', fontSize: '10px' }}>{String(errors.bookingReason.message)}</p>}
-                                {/* <div className="error test2 text-danger">{errors.bookingReason}</div> */}
+                                    />
+                                    {errors.bookingReason && <p style={{ color: 'red', fontSize: '10px' }}>{String(errors.bookingReason.message)}</p>}
+                                    {/* <div className="error test2 text-danger">{errors.bookingReason}</div> */}
+                                </div>
                             </div>
                         </div>
                     </div>
-                </div>
 
-                <hr></hr>
-                <br></br>
+                    <hr></hr>
+                    <br></br>
 
-                <div>
-                    {hasSingleEmployee === 0 && numberOfEmployees > 0 && (
-                        <>
-                            <div>
-                                <h5 className="heading_text font-bold dark:text-white-light ml-2 text-center">Employee Details</h5>
-                            </div>
-                            <br />
-                            <div className="grid lg:grid-cols-1 p-2 ">
-                                {[...Array(numberOfEmployees)].map((_, index) => {
-                                    const employeeKey = `employee${index + 1}` as keyof InputState;
-                                    // Filter options to exclude already selected employees
-                                    const availableOptions = employee
-                                        .filter((emp) => !selectedEmployees.has(emp.people_name) || emp.people_name === previousSelections[index])
-                                        .map((emp) => ({
-                                            value: emp.people_name,
-                                            label: `${emp.people_name} | ${emp.people_cid}`,
-                                        }));
+                    <div>
+                        {hasSingleEmployee === 0 && numberOfEmployees > 0 && (
+                            <>
+                                <div>
+                                    <h5 className="heading_text font-bold dark:text-white-light ml-2 text-center">Employee Details</h5>
+                                </div>
+                                <br />
+                                <div className="grid lg:grid-cols-1 p-2 ">
+                                    {[...Array(numberOfEmployees)].map((_, index) => {
+                                        const employeeKey = `employee${index + 1}` as keyof InputState;
+                                        // Filter options to exclude already selected employees
+                                        const availableOptions = employee
+                                            .filter((emp) => !selectedEmployees.has(emp.people_name) || emp.people_name === previousSelections[index])
+                                            .map((emp) => ({
+                                                value: emp.people_name,
+                                                label: `${emp.people_name} | ${emp.people_cid}`,
+                                            }));
 
-                                        
-                                    return (
-                                        <div key={index} className="flex flex-row w-full gap-4">
-                                            <label htmlFor={`employee${index + 1}`} className="mb-0 mt-3 label_width_employee sm:ltr:mr-2 rtl:ml-2">
-                                                Employee {index + 1} <span>*</span>
-                                            </label>
-                                            <div className="grid lg:grid-cols-4 mt-3 w-full">
-                                                <div className="mb-3">
-                                                    <Select
-                                                        id={`employee${index + 1}`}
-                                                        className="Select2"
-                                                        options={availableOptions}
-                                                        value={
-                                                            employeeDetails[index] && (employeeDetails[index] as Employee).people_name
-                                                                ? {
-                                                                      value: (employeeDetails[index] as Employee).people_name,
-                                                                      label: `${(employeeDetails[index] as Employee).people_name} | ${(employeeDetails[index] as Employee).people_cid}`,
-                                                                  }
-                                                                : null // Ensure `null` is used to clear the value
-                                                        }
-                                                        onChange={(selectedOption) => {
-                                                            const value = selectedOption?.value || null; // Get the selected value or null when cleared
-                                                            handleEvent(index, value); // Pass `null` to the handler when cleared
-                                                            clearAllErrors(index); // Clear any errors
-                                                        }}
-                                                        isSearchable
-                                                        isClearable
-                                                        menuPortalTarget={document.body}
-                                                        menuPlacement='auto'
-                                                        styles={customStyles}
-                                                    />
 
-                                                    {reqerrors[employeeKey] && <div className="error">{reqerrors[employeeKey]}</div>}
-                                                </div>
-
-                                                <div className="sm:flex-row flex-col mb-3 center w-full">
-                                                    <input
-                                                        id={`contact_number${index + 1}`}
-                                                        type="text"
-                                                        placeholder="Contact Number"
-                                                        className="form-input"
-                                                        style={{ color: 'grey' }}
-                                                        value={(employeeDetails[index] as Employee)?.people_contact || 'NA'}
-                                                        // {...register(`employeeDetails[${index}].people_contact`, { required: 'Enter the Contact No.', })}
-                                                        onChange={(e) => {
-                                                            handleChange(index, 'people_contact', e.target.value);
-                                                            // clearempErrors(contactKey);
-                                                        }}
-                                                        onKeyPress={handleKeypress}
-                                                        readOnly
-                                                    />
-
-                                                    {/* {reqerrors[contactKey] && <div className="error">{reqerrors[contactKey]}</div>} */}
-                                                </div>
-                                                <div className="sm:flex-row flex-col mb-3 center w-full">
-                                                    <input
-                                                        id={`age${index + 1}`}
-                                                        type="text"
-                                                        placeholder="Age Of Passenger"
-                                                        className="form-input"
-                                                        value={(employeeDetails[index] as Employee)?.age || 'NA'}
-                                                        // {...register(`employeeDetails[${index}].age`, { required: 'Enter the Age' })}
-                                                        onChange={(e) => {
-                                                            handleChange(index, 'age', e.target.value);
-                                                        }}
-                                                        onKeyDown={(e) => {
-                                                            const key = e.key;
-                                                            const value = (e.target as HTMLInputElement).value;
-
-                                                            // Allow digits, backspace, and delete keys
-                                                            if (!/^[0-9]$/.test(key) && key !== 'Backspace' && key !== 'Delete') {
-                                                                e.preventDefault();
-                                                            } else if (
-                                                                /^[0-9]$/.test(key) &&
-                                                                value.length >= 2 &&
-                                                                (e.target as HTMLInputElement).selectionStart === (e.target as HTMLInputElement).selectionEnd
-                                                            ) {
-                                                                e.preventDefault();
+                                        return (
+                                            <div key={index} className="flex flex-row w-full gap-4">
+                                                <label htmlFor={`employee${index + 1}`} className="mb-0 mt-3 label_width_employee sm:ltr:mr-2 rtl:ml-2">
+                                                    Employee {index + 1} <span>*</span>
+                                                </label>
+                                                <div className="grid lg:grid-cols-4 mt-3 w-full">
+                                                    <div className="mb-3">
+                                                        <Select
+                                                            id={`employee${index + 1}`}
+                                                            className="Select2"
+                                                            options={availableOptions}
+                                                            value={
+                                                                employeeDetails[index] && (employeeDetails[index] as Employee).people_name
+                                                                    ? {
+                                                                        value: (employeeDetails[index] as Employee).people_name,
+                                                                        label: `${(employeeDetails[index] as Employee).people_name} | ${(employeeDetails[index] as Employee).people_cid}`,
+                                                                    }
+                                                                    : null // Ensure `null` is used to clear the value
                                                             }
-                                                        }}
-                                                        style={{ color: 'grey' }}
-                                                        readOnly
-                                                    />
-                                                    {/* {reqerrors[ageKey] && <div className="error">{reqerrors[ageKey]}</div>} */}
-                                                </div>
-                                                <div className="sm:flex-row flex-col mb-3 center w-full">
-                                                    <input
-                                                        id={`gender${index + 1}`}
-                                                        className="form-input text-white-dark"
-                                                        placeholder="Gender"
-                                                        value={(employeeDetails[index] as Employee)?.gender || 'NA'}
-                                                        // {...register(`employeeDetails[${index}].gender`, { required: 'Select the Gender' })}
-                                                        onChange={(e) => {
-                                                            handleChange(index, 'gender', e.target.value);
-                                                        }}
-                                                        style={{ color: 'grey' }}
-                                                        readOnly
-                                                    />
+                                                            onChange={(selectedOption) => {
+                                                                const value = selectedOption?.value || null; // Get the selected value or null when cleared
+                                                                handleEvent(index, value); // Pass `null` to the handler when cleared
+                                                                clearAllErrors(index); // Clear any errors
+                                                            }}
+                                                            isSearchable
+                                                            isClearable
+                                                            menuPortalTarget={document.body}
+                                                            menuPlacement='auto'
+                                                            styles={customStyles}
+                                                        />
 
-                                                    {/* {reqerrors[genderKey] && <div className="error">{reqerrors[genderKey]}</div>} */}
+                                                        {reqerrors[employeeKey] && <div className="error">{reqerrors[employeeKey]}</div>}
+                                                    </div>
+
+                                                    <div className="sm:flex-row flex-col mb-3 center w-full">
+                                                        <input
+                                                            id={`contact_number${index + 1}`}
+                                                            type="text"
+                                                            placeholder="Contact Number"
+                                                            className="form-input"
+                                                            style={{ color: 'grey' }}
+                                                            value={(employeeDetails[index] as Employee)?.people_contact || 'NA'}
+                                                            // {...register(`employeeDetails[${index}].people_contact`, { required: 'Enter the Contact No.', })}
+                                                            onChange={(e) => {
+                                                                handleChange(index, 'people_contact', e.target.value);
+                                                                // clearempErrors(contactKey);
+                                                            }}
+                                                            onKeyPress={handleKeypress}
+                                                            readOnly
+                                                        />
+
+                                                        {/* {reqerrors[contactKey] && <div className="error">{reqerrors[contactKey]}</div>} */}
+                                                    </div>
+                                                    <div className="sm:flex-row flex-col mb-3 center w-full">
+                                                        <input
+                                                            id={`people_email${index + 1}`}
+                                                            type="text"
+                                                            placeholder="Email Of Passenger"
+                                                            className="form-input"
+                                                            value={(employeeDetails[index] as Employee)?.people_email || 'NA'}
+                                                            // {...register(`employeeDetails[${index}].age`, { required: 'Enter the Age' })}
+                                                            onChange={(e) => {
+                                                                handleChange(index, 'people_email', e.target.value);
+                                                            }}
+                                                            onKeyDown={(e) => {
+                                                                const key = e.key;
+                                                                const value = (e.target as HTMLInputElement).value;
+
+                                                                // Allow digits, backspace, and delete keys
+                                                                if (!/^[0-9]$/.test(key) && key !== 'Backspace' && key !== 'Delete') {
+                                                                    e.preventDefault();
+                                                                } else if (
+                                                                    /^[0-9]$/.test(key) &&
+                                                                    value.length >= 2 &&
+                                                                    (e.target as HTMLInputElement).selectionStart === (e.target as HTMLInputElement).selectionEnd
+                                                                ) {
+                                                                    e.preventDefault();
+                                                                }
+                                                            }}
+                                                            style={{ color: 'grey' }}
+                                                            readOnly
+                                                        />
+                                                        {/* {reqerrors[ageKey] && <div className="error">{reqerrors[ageKey]}</div>} */}
+                                                    </div>
+                                                    <div className="sm:flex-row flex-col mb-3 center w-full">
+                                                        <input
+                                                            id={`gender${index + 1}`}
+                                                            className="form-input text-white-dark"
+                                                            placeholder="Gender"
+                                                            value={(employeeDetails[index] as Employee)?.gender || 'NA'}
+                                                            // {...register(`employeeDetails[${index}].gender`, { required: 'Select the Gender' })}
+                                                            onChange={(e) => {
+                                                                handleChange(index, 'gender', e.target.value);
+                                                            }}
+                                                            style={{ color: 'grey' }}
+                                                            readOnly
+                                                        />
+
+                                                        {/* {reqerrors[genderKey] && <div className="error">{reqerrors[genderKey]}</div>} */}
+                                                    </div>
                                                 </div>
                                             </div>
-                                        </div>
-                                    );
-                                })}
-                            </div>
-                            <div className="grid lg:grid-cols-3 p-2 gap-5"></div>
-                        </>
-                    )}
-                </div>
-                {is_bus_0 && <h6 className="red-text text-center">You do not have access to request Bus Booking.</h6>}
+                                        );
+                                    })}
+                                </div>
+                                <div className="grid lg:grid-cols-3 p-2 gap-5"></div>
+                            </>
+                        )}
+                    </div>
+                    {is_bus_0 && <h6 className="red-text text-center">You do not have access to request Bus Booking.</h6>}
 
-                {has_auth_level && is_bus && (
-                    <div className="flex justify-center">
-                        <div>
-                            <button type="submit" className="btn btn-primary mr-2 button_color" onClick={validateForm} disabled={buttonDisabled}>
-                                Send For Approval And Book
-                            </button>
+                    {has_auth_level && is_bus && (
+                        <div className="flex justify-center">
+                            <div>
+                                <button type="submit" className="btn btn-primary mr-2 button_color" disabled={buttonDisabled}>
+                                    Send For Approval And Book
+                                </button>
+                            </div>
                         </div>
-                    </div>
-                )}
-                {has_auth_level2 && is_bus && (
-                    <div className="flex justify-center">
-                        <div>
-                            <button type="submit" className="btn btn-primary mr-2 button_color" onClick={validateForm} disabled={buttonDisabled}>
-                                Book Now
-                            </button>
+                    )}
+                    {has_auth_level2 && is_bus && (
+                        <div className="flex justify-center">
+                            <div>
+                                <button type="submit" className="btn btn-primary mr-2 button_color" disabled={buttonDisabled}>
+                                    Book Now
+                                </button>
+                            </div>
                         </div>
-                    </div>
-                )}
-            </form>
+                    )}
+                </form>
+            </div>
         </div>
     );
 };

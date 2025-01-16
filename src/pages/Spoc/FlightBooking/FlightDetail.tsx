@@ -1091,7 +1091,7 @@ const ActiveUnassignedFlightDetail: React.FC = () => {
                                             <div className="p-5">
                                                 <div className="flex flex-row items-center w-full gap-4">
                                                     <label htmlFor="horizontalAssessmentCode" className="mb-0 sm:w-1/2 sm:ltr:mr-2 rtl:ml-2">
-                                                        Rejection Reason
+                                                        Rejection Reason*
                                                     </label>
                                                     <input
                                                         id="horizontalAssessmentCode"

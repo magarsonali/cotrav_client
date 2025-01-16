@@ -946,7 +946,7 @@ const Detail: React.FC = () => {
                                                 <div className="p-5">
                                                     <div className="flex flex-row items-center w-full gap-4">
                                                         <label htmlFor="horizontalAssessmentCode" className="mb-0 sm:w-1/2 sm:ltr:mr-2 rtl:ml-2">
-                                                            Rejection Reason
+                                                            Rejection Reason*
                                                         </label>
                                                         <input
                                                             id="horizontalAssessmentCode"
@@ -1419,27 +1419,7 @@ const Detail: React.FC = () => {
                                                             </div>
                                                         </div>
                                                     )}
-                                                    <div className="py-4 px-6  md:py-6 md:px-5 lg:py-4 lg:px-5 ">
-                                                        <div className=" w-full bg-white card_shadow  rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none">
-                                                            <div className="py-7 px-6 cards-top-border">
-                                                                <h5 className="theme text-[#3b3f5c] text-sm  mb-4 dark:text-white-light">COMMENTS</h5>
-                                                                <div className="overflow-x-auto whitespace-nowrap table-bordered table-striped">
-                                                                    <table className="w-full table-auto table-striped">
-                                                                        <tbody>
-                                                                            <tr>
-                                                                                <td className="mb-5 mr-5 table-cell title">Client Comment</td>
-                                                                                <td className="mb-5 mr-5 table-cell">{rowData.comment_client || 'NA'}</td>
-                                                                            </tr>
-                                                                            <tr>
-                                                                                <td className="mb-5 mr-5 table-cell title">Cotrav Reply</td>
-                                                                                <td className="mb-5 mr-5 table-cell">{rowData.taxivaxi_comment || 'NA'}</td>
-                                                                            </tr>
-                                                                        </tbody>
-                                                                    </table>
-                                                                </div>
-                                                            </div>
-                                                        </div>
-                                                    </div>
+                                                
                                                 </div>
                                                 <div>
                                                     {Data && (
@@ -1672,27 +1652,7 @@ const Detail: React.FC = () => {
                                                             </div>
                                                         </div>
                                                     )}
-                                                    <div className="py-4 px-6  md:py-6 md:px-5 lg:py-4 lg:px-5 ">
-                                                        <div className=" w-full bg-white card_shadow  rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none">
-                                                            <div className="py-7 px-6 cards-top-border">
-                                                                <h5 className="theme text-[#3b3f5c] text-sm  mb-4 dark:text-white-light">COMMENTS</h5>
-                                                                <div className="overflow-x-auto whitespace-nowrap table-bordered table-striped">
-                                                                    <table className="w-full table-auto table-striped">
-                                                                        <tbody>
-                                                                            <tr>
-                                                                                <td className="mb-5 mr-5 table-cell title">Client Comment</td>
-                                                                                <td className="mb-5 mr-5 table-cell">{rowData.comment_client || 'NA'}</td>
-                                                                            </tr>
-                                                                            <tr>
-                                                                                <td className="mb-5 mr-5 table-cell title">Cotrav Reply</td>
-                                                                                <td className="mb-5 mr-5 table-cell">{rowData.taxivaxi_comment || 'NA'}</td>
-                                                                            </tr>
-                                                                        </tbody>
-                                                                    </table>
-                                                                </div>
-                                                            </div>
-                                                        </div>
-                                                    </div>
+                                                  
                                                 </div>
 
                                                 <div>
@@ -1920,27 +1880,7 @@ const Detail: React.FC = () => {
                                                             </div>
                                                         </div>
                                                     </div>
-                                                    <div className="py-4 px-6  md:py-6 md:px-5 lg:py-4 lg:px-5 ">
-                                                        <div className="w-full bg-white card_shadow  rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none">
-                                                            <div className="py-7 px-6 cards-top-border">
-                                                                <h5 className="theme text-[#3b3f5c] text-sm  mb-4 dark:text-white-light">COMMENTS</h5>
-                                                                <div className="overflow-x-auto whitespace-nowrap table-bordered table-striped">
-                                                                    <table className="w-full table-auto table-striped">
-                                                                        <tbody>
-                                                                            <tr>
-                                                                                <td className="mb-5 mr-5 table-cell title">Client Comment</td>
-                                                                                <td className="mb-5 mr-5 table-cell">{rowData.comment_client || 'NA'}</td>
-                                                                            </tr>
-                                                                            <tr>
-                                                                                <td className="mb-5 mr-5 table-cell title">Cotrav Reply</td>
-                                                                                <td className="mb-5 mr-5 table-cell">{rowData.taxivaxi_comment || 'NA'}</td>
-                                                                            </tr>
-                                                                        </tbody>
-                                                                    </table>
-                                                                </div>
-                                                            </div>
-                                                        </div>
-                                                    </div>
+                                                    
                                                 </div>
                                                 <div>
                                                     {Data && (

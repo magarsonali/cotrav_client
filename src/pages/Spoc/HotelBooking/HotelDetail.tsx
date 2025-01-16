@@ -1062,7 +1062,7 @@ const ActveUnassignHotelDetail: React.FC = () => {
                                         <div className="p-5">
                                             <div className="flex sm:flex-row flex-col center">
                                                 <label htmlFor="horizontalAssessmentCode" className="mb-0 sm:w-1/2 sm:ltr:mr-2 rtl:ml-2">
-                                                    Rejection Reason
+                                                    Rejection Reason*
                                                 </label>
                                                 <textarea
                                                     id="horizontalAssessmentCode"

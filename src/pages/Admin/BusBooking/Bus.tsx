@@ -87,7 +87,7 @@ const Bus: React.FC = () => {
     const [correactionRecords, setCorreactionRecords] = useState<RowData[]>([]);
     const [unpaidRecords, setUnpaidRecords] = useState<RowData[]>([]);
     const [paidRecords, setPaidRecords] = useState<RowData[]>([]);
-
+    const [download, setdownload] = useState('');
     const [unassignedRecordsData, setUnAssignedRecordsData] = useState<RowData[]>([]);
     const [assignedRecordsData, setAssignedRecordsData] = useState<RowData[]>([]);
     const [archivedRecordsData, setArchivedRecordsData] = useState<RowData[]>([]);
@@ -453,15 +453,15 @@ const Bus: React.FC = () => {
             setLoading(false); // Ensure loading state is set to false in case of error
         }
     };
-   
- 
-
-   
-   
-  
 
 
-    
+
+
+
+
+
+
+
 
     useEffect(() => {
         fetchbooking();
@@ -964,7 +964,7 @@ const Bus: React.FC = () => {
                         Swal.fire({
                             title: 'Booking Approved',
                             html: `<span style="color: green;">The booking has been successfully approved</span><br/><span style="color:blue;">Booking ID: ${referenceNo}</span>`,
-                            
+
                             icon: 'success',
                             customClass: 'sweet-alerts',
                         });
@@ -1051,10 +1051,10 @@ const Bus: React.FC = () => {
                                 const iconElement = document.querySelector('.swal2-icon.no-circle') as HTMLElement;
                                 if (iconElement) {
                                     iconElement.style.borderColor = 'red'; // Set the border color of the icon
-                                   
+
                                 }
                             },
-                      
+
                         }).then((result) => {
                             if (result.isConfirmed) {
                                 window.location.reload(); // Reload the page after the user clicks "OK"
@@ -1092,9 +1092,9 @@ const Bus: React.FC = () => {
             prn_no: '',
         });
     };
-   
+
     const handleSearch = () => {
-        const { reference_no1, prn_no, date1, spoc_name1,city } = InputValues;
+        const { reference_no1, prn_no, date1, spoc_name1, city } = InputValues;
         // console.log(date);
         // Check if all fields are empty
         if (!reference_no1 && !date1 && !spoc_name1 && !city && !prn_no) {
@@ -1106,9 +1106,14 @@ const Bus: React.FC = () => {
             });
             return; // Stop further execution
         }
-    
+
         // Navigate if at least one field is filled
         navigate(`/admin/bus/SearchBus`, { state: { InputValues } });
+    };
+    const handleDownload = (value: any) => {
+        const newDownloadValue = value; // Update with your desired value
+        setdownload(newDownloadValue);
+        // console.log(`Download parameter set to: ${newDownloadValue}`);
     };
     return (
         <div>
@@ -1154,7 +1159,7 @@ const Bus: React.FC = () => {
                                                 <textarea
                                                     id="horizontalAssessmentCode"
                                                     // type="text"
-                                                     placeholder="Enter rejection reason"
+                                                    placeholder="Enter rejection reason"
                                                     value={InputValues.Comment}
                                                     onChange={(e) => handleInputChange('Comment', e.target.value)}
                                                     className="textarea"
@@ -1193,8 +1198,8 @@ const Bus: React.FC = () => {
                             <div className="fixed inset-0" />
                         </Transition.Child>
                         <div className="fixed inset-0 z-[999] overflow-y-auto bg-[black]/60">
-                          
-                        <div className="flex min-h-screen items-start justify-center px-4" style={{ width: '30%', margin: 'auto' }}>
+
+                            <div className="flex min-h-screen items-start justify-center px-4" style={{ width: '30%', margin: 'auto' }}>
                                 <Transition.Child
                                     as={Fragment}
                                     enter="ease-out duration-300"
@@ -1256,27 +1261,27 @@ const Bus: React.FC = () => {
                                                         <option value="service_date">Service Date</option>
                                                     </select>
                                                 </div>
-{has_assessment_codes && (
-                                                <div className="flex flex-row items-center w-full gap-4">
-                                                    <label htmlFor="horizontalAssessmentCode" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                                        Select Assessment Code
-                                                    </label>
-                                                    <select
-                                                        id="ctnSelect1"
-                                                        className="form-select text-white-dark"
-                                                        value={InputValues.Assessment_code}
-                                                        onChange={(e) => handleInputChange('Assessment_code', e.target.value)}
-                                                    >
-                                                        <option value="">--Select Assessment / Project--</option>
-                                                        {assessment.length > 0 &&
-                                                            assessment.map((Assessment_code) => (
-                                                                <option key={Assessment_code.id} value={Assessment_code.assessment_code}>
-                                                                    {Assessment_code.assessment_code}
-                                                                </option>
-                                                            ))}
-                                                    </select>
-                                                </div>
-)}
+                                                {has_assessment_codes && (
+                                                    <div className="flex flex-row items-center w-full gap-4">
+                                                        <label htmlFor="horizontalAssessmentCode" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                                            Select Assessment Code
+                                                        </label>
+                                                        <select
+                                                            id="ctnSelect1"
+                                                            className="form-select text-white-dark"
+                                                            value={InputValues.Assessment_code}
+                                                            onChange={(e) => handleInputChange('Assessment_code', e.target.value)}
+                                                        >
+                                                            <option value="">--Select Assessment / Project--</option>
+                                                            {assessment.length > 0 &&
+                                                                assessment.map((Assessment_code) => (
+                                                                    <option key={Assessment_code.id} value={Assessment_code.assessment_code}>
+                                                                        {Assessment_code.assessment_code}
+                                                                    </option>
+                                                                ))}
+                                                        </select>
+                                                    </div>
+                                                )}
                                                 {error && <div className="text-red-500">{error}</div>}
                                                 <div className="mt-8 flex items-center justify-end">
                                                     <button type="button" className="btn btn-danger danger test2" onClick={handleClear}>
@@ -1287,7 +1292,7 @@ const Bus: React.FC = () => {
                                                         className="btn btn-primary test2 button_color ltr:ml-4 rtl:mr-4"
                                                         disabled={buttonDisabled} // Disable button based on state
                                                     >
-                                                        Download 
+                                                        Download
                                                     </button>
                                                 </div>
                                             </form>
@@ -1373,27 +1378,27 @@ const Bus: React.FC = () => {
                                                     />
                                                 </div>
                                                 <div className="flex sm:flex-row flex-col">
-                                                        <label htmlFor="horizontalPassword" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                                            Journey Date
-                                                        </label>
-                                                        <Flatpickr
-                                                            data-enable-time
-                                                            options={{
-                                                                enableTime: false, // Disable time selection
-                                                                dateFormat: 'd-m-Y', // Show as DD-MM-YYYY
-                                                                position: isRtl ? 'auto right' : 'auto left',
-                                                            }}
-                                                            value={InputValues.date1 ? new Date(InputValues.date1) : ''} // Ensure value is a valid Date or an empty string
-                                                            onChange={(date: Date[]) => {
-                                                                // Format the date as 'YYYY-MM-DD' and update the state
-                                                                const formattedDate = format(date[0], 'yyyy-MM-dd'); // Convert to 'YYYY-MM-DD'
-                                                                handleInputChange('date1', formattedDate); // Pass the formatted date to the handler
-                                                            }}
-                                                            placeholder="dd-mm-yyyy"
-                                                            className="form-input text-white-dark"
-                                                        />
-                                                    </div>
-                                               
+                                                    <label htmlFor="horizontalPassword" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                                        Journey Date
+                                                    </label>
+                                                    <Flatpickr
+                                                        data-enable-time
+                                                        options={{
+                                                            enableTime: false, // Disable time selection
+                                                            dateFormat: 'd-m-Y', // Show as DD-MM-YYYY
+                                                            position: isRtl ? 'auto right' : 'auto left',
+                                                        }}
+                                                        value={InputValues.date1 ? new Date(InputValues.date1) : ''} // Ensure value is a valid Date or an empty string
+                                                        onChange={(date: Date[]) => {
+                                                            // Format the date as 'YYYY-MM-DD' and update the state
+                                                            const formattedDate = format(date[0], 'yyyy-MM-dd'); // Convert to 'YYYY-MM-DD'
+                                                            handleInputChange('date1', formattedDate); // Pass the formatted date to the handler
+                                                        }}
+                                                        placeholder="dd-mm-yyyy"
+                                                        className="form-input text-white-dark"
+                                                    />
+                                                </div>
+
                                                 <div className="flex sm:flex-row flex-col">
                                                     <label htmlFor="horizontalPassword" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                                         SPOC Name
@@ -1441,14 +1446,44 @@ const Bus: React.FC = () => {
                     <IconLoader className="w-full h-12 animate-[spin_2s_linear_infinite] inline-block align-middle ltr:ml-2 rtl:mr-2 shrink-0" />
                 </div>
             ) : ( */}
+
             <div className="panel">
-                <div className="flex md:items-center md:flex-row flex-col">
+                <div className="flex  flex-col mb-5 gap-5 mt-6">
+                    <div className="ltr:ml-auto rtl:mr-auto grid gap-4 grid-cols-1 sm:grid-cols-2 md:grid-cols-2 lg:grid-cols-2 ">
+                        {download === '2' ? (
+                            <form onSubmit={handleDownloadClick2}>
+                                <button
+                                    type="submit"
+                                    className="btn btn-success test2 button_color custom-size-btn"
+                                    disabled={buttonDisabled} // Disable button based on state
+                                >
+                                    Download&nbsp;Invoice&nbsp;Report
+                                </button>
+                            </form>
+                        ) : (
+                            <div>
+                                <button className="btn btn-success button_color test2 mr-2" onClick={() => setModal1(true)}>
+                                    Download&nbsp;Booking&nbsp;Report
+                                </button>
+                            </div>
+                        )}
+
+
+                        <button
+                            className="btn btn-dark test2 btn-sm custom-size-btn"
+                            onClick={() => setModal2(true)}
+                        >
+                            Advance Search
+                        </button>
+                    </div>
+                </div>
+                {/* <div className="flex md:items-center md:flex-row flex-col">
                     <div className="ltr:ml-auto rtl:mr-auto">
                         <button className="btn btn-dark test2  btn-sm" onClick={() => setModal2(true)}>
                             Advance Search
                         </button>
                     </div>
-                </div>
+                </div> */}
                 <Tab.Group>
                     <Tab.List className="mt-3 flex  justify-center border-b border-white-light dark:border-[#191e3a]">
                         <Tab as={Fragment}>
@@ -1456,6 +1491,7 @@ const Bus: React.FC = () => {
                                 <button
                                     className={`${selected ? '!border-white-light !border-b-white nav-color theme_color !outline-none dark:!border-[#191e3a] dark:!border-b-black ' : ''}
                                  font-bold dark:hover:border-b-black' -mb-[1px] block border border-transparent p-3.5 py-2 hover:border-white-light hover:border-b-white text-xs`}
+                                    onClick={() => { handleDownload('1') }}
                                 >
                                     Bus Bookings
                                 </button>
@@ -1466,6 +1502,7 @@ const Bus: React.FC = () => {
                                 <button
                                     className={`${selected ? '!border-white-light !border-b-white nav-color theme_color !outline-none dark:!border-[#191e3a] dark:!border-b-black ' : ''}
                                                     font-bold dark:hover:border-b-black' -mb-[1px] block border border-transparent p-3.5 py-2 hover:border-white-light hover:border-b-white text-xs`}
+                                    onClick={() => { handleDownload('2') }}
                                 >
                                     Bus Invoice
                                 </button>
@@ -1521,11 +1558,11 @@ const Bus: React.FC = () => {
                                     <Tab.Panel>
                                         <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5 mt-6">
                                             <div className="ltr:ml-auto rtl:mr-auto flex gap-2">
-                                                <div>
+                                                {/* <div>
                                                     <button className="btn btn-success button_color test2 mr-2" onClick={() => setModal1(true)}>
                                                         Download&nbsp;Booking&nbsp;Report
                                                     </button>
-                                                </div>
+                                                </div> */}
 
                                                 <input type="text" className="form-input" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
                                             </div>
@@ -1752,11 +1789,11 @@ const Bus: React.FC = () => {
                                     <Tab.Panel>
                                         <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5 mt-6">
                                             <div className="ltr:ml-auto rtl:mr-auto flex gap-2">
-                                                <div>
+                                                {/* <div>
                                                     <button className="btn btn-success button_color test2 mr-2" onClick={() => setModal1(true)}>
                                                         Download&nbsp;Booking&nbsp;Report
                                                     </button>
-                                                </div>
+                                                </div> */}
 
                                                 <input type="text" className="form-input" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
                                             </div>
@@ -1942,11 +1979,11 @@ const Bus: React.FC = () => {
                                     <Tab.Panel>
                                         <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5 mt-6">
                                             <div className="ltr:ml-auto rtl:mr-auto flex gap-2">
-                                                <div>
+                                                {/* <div>
                                                     <button className="btn btn-success button_color test2 mr-2" onClick={() => setModal1(true)}>
                                                         Download&nbsp;Booking&nbsp;Report
                                                     </button>
-                                                </div>
+                                                </div> */}
 
                                                 <input type="text" className="form-input" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
                                             </div>
@@ -2172,11 +2209,11 @@ const Bus: React.FC = () => {
                                     <Tab.Panel>
                                         <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5 mt-6">
                                             <div className="ltr:ml-auto rtl:mr-auto flex gap-2">
-                                                <div>
+                                                {/* <div>
                                                     <button className="btn btn-success button_color test2 mr-2" onClick={() => setModal1(true)}>
                                                         Download&nbsp;Booking&nbsp;Report
                                                     </button>
-                                                </div>
+                                                </div> */}
 
                                                 <input type="text" className="form-input" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
                                             </div>
@@ -2409,9 +2446,8 @@ const Bus: React.FC = () => {
                                     <Tab as={Fragment}>
                                         {({ selected }) => (
                                             <button
-                                                className={`tab-button${
-                                                    selected ? '!border-white-light !border-b-white nav-color theme_color !outline-none dark:!border-[#191e3a] dark:!border-b-black' : ''
-                                                }font-bold dark:hover:border-b-black -mb-[1px] block border border-transparent  lg:p-3.5 lg:py-2 lg:p-2 p-1 hover:border-white-light hover:border-b-white text-xs`}
+                                                className={`tab-button${selected ? '!border-white-light !border-b-white nav-color theme_color !outline-none dark:!border-[#191e3a] dark:!border-b-black' : ''
+                                                    }font-bold dark:hover:border-b-black -mb-[1px] block border border-transparent  lg:p-3.5 lg:py-2 lg:p-2 p-1 hover:border-white-light hover:border-b-white text-xs`}
                                                 onClick={() => handleTabClick('1')}
                                             >
                                                 Unbilled | Pending SPOC Approval
@@ -2421,9 +2457,8 @@ const Bus: React.FC = () => {
                                     <Tab as={Fragment}>
                                         {({ selected }) => (
                                             <button
-                                                className={`tab-button${
-                                                    selected ? '!border-white-light !border-b-white nav-color theme_color !outline-none dark:!border-[#191e3a] dark:!border-b-black' : ''
-                                                }  font-bold dark:hover:border-b-black -mb-[1px] block border border-transparent  lg:p-3.5 lg:py-2 lg:p-2 p-1 hover:border-white-light hover:border-b-white text-xs`}
+                                                className={`tab-button${selected ? '!border-white-light !border-b-white nav-color theme_color !outline-none dark:!border-[#191e3a] dark:!border-b-black' : ''
+                                                    }  font-bold dark:hover:border-b-black -mb-[1px] block border border-transparent  lg:p-3.5 lg:py-2 lg:p-2 p-1 hover:border-white-light hover:border-b-white text-xs`}
                                                 onClick={() => handleTabClick('2')}
                                             >
                                                 Unbilled | Pending Admin Approval
@@ -2433,9 +2468,8 @@ const Bus: React.FC = () => {
                                     <Tab as={Fragment}>
                                         {({ selected }) => (
                                             <button
-                                                className={`tab-button${
-                                                    selected ? '!border-white-light !border-b-white nav-color theme_color !outline-none dark:!border-[#191e3a] dark:!border-b-black' : ''
-                                                } font-bold dark:hover:border-b-black -mb-[1px] block border border-transparent  lg:p-3.5 lg:py-2 lg:p-2 p-1 hover:border-white-light hover:border-b-white text-xs`}
+                                                className={`tab-button${selected ? '!border-white-light !border-b-white nav-color theme_color !outline-none dark:!border-[#191e3a] dark:!border-b-black' : ''
+                                                    } font-bold dark:hover:border-b-black -mb-[1px] block border border-transparent  lg:p-3.5 lg:py-2 lg:p-2 p-1 hover:border-white-light hover:border-b-white text-xs`}
                                                 onClick={() => handleTabClick('6')}
                                             >
                                                 Unbilled | Cleared For Billing
@@ -2445,9 +2479,8 @@ const Bus: React.FC = () => {
                                     <Tab as={Fragment}>
                                         {({ selected }) => (
                                             <button
-                                                className={`tab-button${
-                                                    selected ? '!border-white-light !border-b-white nav-color theme_color !outline-none dark:!border-[#191e3a] dark:!border-b-black' : ''
-                                                }  font-bold dark:hover:border-b-black -mb-[1px] block border border-transparent  lg:p-3.5 lg:py-2 lg:p-2 p-1 hover:border-white-light hover:border-b-white text-xs`}
+                                                className={`tab-button${selected ? '!border-white-light !border-b-white nav-color theme_color !outline-none dark:!border-[#191e3a] dark:!border-b-black' : ''
+                                                    }  font-bold dark:hover:border-b-black -mb-[1px] block border border-transparent  lg:p-3.5 lg:py-2 lg:p-2 p-1 hover:border-white-light hover:border-b-white text-xs`}
                                                 onClick={() => handleTabClick('3')}
                                             >
                                                 Pending | Under Correction / Comments
@@ -2457,9 +2490,8 @@ const Bus: React.FC = () => {
                                     <Tab as={Fragment}>
                                         {({ selected }) => (
                                             <button
-                                                className={`tab-button${
-                                                    selected ? '!border-white-light !border-b-white nav-color theme_color !outline-none dark:!border-[#191e3a] dark:!border-b-black ' : ''
-                                                } font-bold 
+                                                className={`tab-button${selected ? '!border-white-light !border-b-white nav-color theme_color !outline-none dark:!border-[#191e3a] dark:!border-b-black ' : ''
+                                                    } font-bold 
                                             dark:hover:border-b-black' -mb-[1px] block border border-transparent  lg:p-3.5 lg:py-2 lg:p-2 p-1 hover:border-white-light hover:border-b-white text-xs`}
                                                 onClick={() => handleTabClick('4')}
                                             >
@@ -2470,9 +2502,8 @@ const Bus: React.FC = () => {
                                     <Tab as={Fragment}>
                                         {({ selected }) => (
                                             <button
-                                                className={`tab-button${
-                                                    selected ? '!border-white-light !border-b-white nav-color theme_color !outline-none dark:!border-[#191e3a] dark:!border-b-black ' : ''
-                                                } font-bold
+                                                className={`tab-button${selected ? '!border-white-light !border-b-white nav-color theme_color !outline-none dark:!border-[#191e3a] dark:!border-b-black ' : ''
+                                                    } font-bold
                                             dark:hover:border-b-black' -mb-[1px] block border border-transparent lg:p-3.5 lg:py-2 lg:p-2 p-1 hover:border-white-light hover:border-b-white text-xs`}
                                                 onClick={() => handleTabClick('5')}
                                             >
@@ -2485,7 +2516,7 @@ const Bus: React.FC = () => {
                                     <Tab.Panel>
                                         <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5 mt-6">
                                             <div className="ltr:ml-auto rtl:mr-auto flex gap-2">
-                                                <form onSubmit={handleDownloadClick2}>
+                                                {/* <form onSubmit={handleDownloadClick2}>
                                                     <button
                                                         type="submit"
                                                         className="btn btn-success button_color test2 ltr:ml-4 rtl:mr-4 "
@@ -2493,7 +2524,7 @@ const Bus: React.FC = () => {
                                                     >
                                                         Download&nbsp;Invoice&nbsp;Report
                                                     </button>
-                                                </form>
+                                                </form> */}
 
                                                 <input type="text" className="form-input" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
                                             </div>
@@ -2735,7 +2766,7 @@ const Bus: React.FC = () => {
                                     <Tab.Panel>
                                         <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5 mt-6">
                                             <div className="ltr:ml-auto rtl:mr-auto flex gap-2">
-                                                <form onSubmit={handleDownloadClick2}>
+                                                {/* <form onSubmit={handleDownloadClick2}>
                                                     <button
                                                         type="submit"
                                                         className="btn btn-success button_color test2 ltr:ml-4 rtl:mr-4 "
@@ -2743,7 +2774,7 @@ const Bus: React.FC = () => {
                                                     >
                                                         Download&nbsp;Invoice&nbsp;Report
                                                     </button>
-                                                </form>
+                                                </form> */}
 
                                                 <input type="text" className="form-input" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
                                             </div>
@@ -3119,7 +3150,7 @@ const Bus: React.FC = () => {
                                     <Tab.Panel>
                                         <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5 mt-6">
                                             <div className="ltr:ml-auto rtl:mr-auto flex gap-2">
-                                                <form onSubmit={handleDownloadClick2}>
+                                                {/* <form onSubmit={handleDownloadClick2}>
                                                     <button
                                                         type="submit"
                                                         className="btn btn-success button_color test2 ltr:ml-4 rtl:mr-4 "
@@ -3127,7 +3158,7 @@ const Bus: React.FC = () => {
                                                     >
                                                         Download&nbsp;Invoice&nbsp;Report
                                                     </button>
-                                                </form>
+                                                </form> */}
 
                                                 <input type="text" className="form-input" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
                                             </div>
@@ -3386,7 +3417,7 @@ const Bus: React.FC = () => {
                                     <Tab.Panel>
                                         <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5 mt-6">
                                             <div className="ltr:ml-auto rtl:mr-auto flex gap-2">
-                                                <form onSubmit={handleDownloadClick2}>
+                                                {/* <form onSubmit={handleDownloadClick2}>
                                                     <button
                                                         type="submit"
                                                         className="btn btn-success button_color test2 ltr:ml-4 rtl:mr-4 "
@@ -3394,7 +3425,7 @@ const Bus: React.FC = () => {
                                                     >
                                                         Download&nbsp;Invoice&nbsp;Report
                                                     </button>
-                                                </form>
+                                                </form> */}
 
                                                 <input type="text" className="form-input" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
                                             </div>
@@ -3655,7 +3686,7 @@ const Bus: React.FC = () => {
                                     <Tab.Panel>
                                         <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5 mt-6">
                                             <div className="ltr:ml-auto rtl:mr-auto flex gap-2">
-                                                <form onSubmit={handleDownloadClick2}>
+                                                {/* <form onSubmit={handleDownloadClick2}>
                                                     <button
                                                         type="submit"
                                                         className="btn btn-success button_color test2 ltr:ml-4 rtl:mr-4 "
@@ -3663,7 +3694,7 @@ const Bus: React.FC = () => {
                                                     >
                                                         Download&nbsp;Invoice&nbsp;Report
                                                     </button>
-                                                </form>
+                                                </form> */}
 
                                                 <input type="text" className="form-input" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
                                             </div>
@@ -3896,7 +3927,7 @@ const Bus: React.FC = () => {
                                     <Tab.Panel>
                                         <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5 mt-6">
                                             <div className="ltr:ml-auto rtl:mr-auto flex gap-2">
-                                                <form onSubmit={handleDownloadClick2}>
+                                                {/* <form onSubmit={handleDownloadClick2}>
                                                     <button
                                                         type="submit"
                                                         className="btn btn-success button_color test2 ltr:ml-4 rtl:mr-4 "
@@ -3904,7 +3935,7 @@ const Bus: React.FC = () => {
                                                     >
                                                         Download&nbsp;Invoice&nbsp;Report
                                                     </button>
-                                                </form>
+                                                </form> */}
 
                                                 <input type="text" className="form-input" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
                                             </div>

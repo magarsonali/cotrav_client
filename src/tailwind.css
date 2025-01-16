@@ -338,6 +338,9 @@ hover:text-primary hover:before:!bg-primary ltr:before:mr-2 rtl:before:ml-2 dark
     .btn-gradient {
         @apply bg-gradient-to-r from-[#785eff] to-[#bf5eff] hover:to-[#bf5eff] hover:from-[#785eff] text-white;
     }
+    .btn{
+        line-height: normal !important;
+    }
 
     /* Badge */
     .badge {
