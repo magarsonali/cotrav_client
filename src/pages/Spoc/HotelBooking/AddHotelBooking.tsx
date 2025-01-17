@@ -1069,7 +1069,7 @@ const AddHotelBookings: React.FC = () => {
                                                         </tr>
                                                         )} */}
                                                         <tr>
-                                                            <td className='mb-2 mr-2 preview text-xs title'>Preferred Flight</td>
+                                                            <td className='mb-2 mr-2 preview text-xs title'>Preferred Hotel</td>
                                                             <td className='mb-2 mr-2 preview text-xs'>{inputValues.Preferred}</td>
                                                         </tr>
                                                         <tr>

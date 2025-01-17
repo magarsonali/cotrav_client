@@ -1625,7 +1625,7 @@ const OrderSorting: React.FC = () => {
               className="btn btn-success test2 button_color custom-size-btn"
               onClick={handleAdd}
             >
-              Add Bus Booking
+              Add Taxi Booking
             </button>
             <button
               className="btn btn-dark test2 btn-sm custom-size-btn"

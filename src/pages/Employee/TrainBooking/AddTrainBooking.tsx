@@ -1,6 +1,6 @@
 import React, { ChangeEvent, Fragment, useEffect, useState } from 'react';
 import IconCode from '../../../components/Icon/IconCode';
-import { Tab } from '@headlessui/react';
+import { Dialog, Tab, Transition } from '@headlessui/react';
 import ReactGoogleAutocomplete from 'react-google-autocomplete';
 import { API_BASE_URL } from '../../API';
 import Swal from 'sweetalert2';
@@ -15,6 +15,7 @@ import { useSelector } from 'react-redux';
 import { IRootState } from '../../../store';
 import useAuth from '../../UseAuth';
 import { Autocomplete } from '@mantine/core';
+import IconX from '../../../components/Icon/IconX';
 interface InputState {
     from_station: string;
     to_station: string;
@@ -93,7 +94,7 @@ const AddTrainBookings : React.FC = () => {
     // const [hasSingleEmployee, setHasSingleEmployee] = useState<number | null>(null);
     const [is_train,setIsTrain]=useState<boolean | null >(null);
     const [is_train_0,setIsTrain_0]=useState<boolean | null >(null);
-   
+   const [modal1,setModal1] =useState(false);
     const employee_mail = localStorage.getItem('userEmail') || '';
     const employee_id = localStorage.getItem(`${currentRole}_userID`) || '';
     const userName = localStorage.getItem('userName') || '';
@@ -675,18 +676,169 @@ const selectStyles = {
     }),
   };
    
-   
+  const requiredFields = ["from_station","to_station","pickup_time_from","pickup_time_to","Boarding","coach_priority_1","coach_priority_2","coach_priority_3","Preferred","bookingReason"];
+
+  // Check if all required fields are filled
+  const checkAllFieldsFilled = () => {
+      const values = watch();
+      if (has_assessment_codes && !values.assessment_code && !values.assessment_city) return false;
+      return requiredFields.every((field) => values[field]);
+  };
+
+  // Watch changes to field values and update modal1 state
   
-    //   const getErrorMessage = (index: number, field: keyof Employee) => {
-    //     const fieldError = (errors.employeeDetails as FieldErrors<Employee>[] | undefined)?.[index]?.[field];
-    //     return fieldError ? (fieldError.message as string) : null;
-    // };
+const preview=()=>{
+ 
+      if (checkAllFieldsFilled()) {
+          setModal1(true);
+      } else {
+          setModal1(false);
+      }
+  } 
+  
+  const handleClear =()=>{
+    setModal1(false);
+  }
+   const formatForApi = (dateString: string) => {
+           // Moment parsing and formatting to match the API's required format
+           return moment(dateString, 'DD-MM-YYYY hh:mm ').format('DD-MM-YYYY HH:mm');
+       }; 
     return (
+        <div>
+                       <div className="mb-5">
+                <Transition appear show={modal1} as={Fragment}>
+                    <Dialog as="div" open={modal1} onClose={() => { }}>
+                        <Transition.Child
+                            as={Fragment}
+                            enter="ease-out duration-300"
+                            enterFrom="opacity-0"
+                            enterTo="opacity-100"
+                            leave="ease-in duration-200"
+                            leaveFrom="opacity-100"
+                            leaveTo="opacity-0"
+                        >
+                            <div className="fixed inset-0" />
+                        </Transition.Child>
+
+                        <div className="fixed inset-0 z-[999] overflow-y-auto bg-[black]/60">
+                            <div className="testste flex min-h-screen items-start justify-center px-4" style={{ width: "50%", margin: "auto" }}>
+                                <Transition.Child
+                                    as={Fragment}
+                                    enter="ease-out duration-300"
+                                    enterFrom="opacity-0 scale-95"
+                                    enterTo="opacity-100 scale-100"
+                                    leave="ease-in duration-200"
+                                    leaveFrom="opacity-100 scale-100"
+                                    leaveTo="opacity-0 scale-95"
+                                >
+                                    <Dialog.Panel
+                                        as="div"
+                                        className="panel my-8 w-full max-w-lg overflow-hidden rounded-lg border-0 p-0 text-black dark:text-white-dark"
+                                    >
+                                        <div className="flex items-center justify-between bg-[#fbfbfb] px-5 py-3 dark:bg-[#121c2c]">
+                                            <div className="text-sm font-bold">Preview Booking Details</div>
+                                            <button
+                                                type="button"
+                                                className="text-white-dark hover:text-dark"
+                                                style={{ color: 'red' }}
+                                                onClick={() => { handleClear() }}
+                                            >
+                                                <IconX />
+                                            </button>
+                                        </div>
+                                        <div className="p-4">
+                                            <>
+                                                <div className='mb-2 flex justify-center'>
+                                                    <span style={{ fontSize: '12px', color: "green" }}>Please review the booking details before proceeding</span>
+                                                </div>
+                                                <table>
+                                                <tbody>
+                                                <tr>
+                                                            <td className='mb-2 mr-2 preview text-xs title'>From Station</td>
+                                                            <td className='mb-2 mr-2 preview text-xs'>{FromCity}</td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td className='mb-2 mr-2 preview text-xs title'>To Station</td>
+                                                            <td className='mb-2 mr-2 preview text-xs'>{ToCity}</td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td className='mb-2 mr-2 preview text-xs title'>Pickup Time From</td>
+                                                            <td className='mb-2 mr-2 preview text-xs'>{formatForApi(inputValues.pickup_time_from)}</td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td className='mb-2 mr-2 preview text-xs title'>Pickup Time To</td>
+                                                            <td className='mb-2 mr-2 preview text-xs'>{formatForApi(inputValues.pickup_time_to)}</td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td className='mb-2 mr-2 preview text-xs title'>Boarding Station</td>
+                                                            <td className='mb-2 mr-2 preview text-xs'>{inputValues.boarding}</td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td className='mb-2 mr-2 preview text-xs title'>Coach Type Priority 1</td>
+                                                            <td className='mb-2 mr-2 preview text-xs'>{inputValues.coach_priority_1}</td>
+                                                        </tr>
+                                                       
+                                                        <tr>
+                                                            <td className='mb-2 mr-2 preview text-xs title'>Coach Type Priority 1</td>
+                                                            <td className='mb-2 mr-2 preview text-xs'>{inputValues.coach_priority_2}</td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td className='mb-2 mr-2 preview text-xs title'>Coach Type Priority 1</td>
+                                                            <td className='mb-2 mr-2 preview text-xs'>{inputValues.coach_priority_3}</td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td className='mb-2 mr-2 preview text-xs title'>Preferred Train</td>
+                                                            <td className='mb-2 mr-2 preview text-xs'>{inputValues.Preferred}</td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td className='mb-2 mr-2 preview text-xs title'>Booking Reason</td>
+                                                            <td className='mb-2 mr-2 preview text-xs'>{inputValues.bookingReason}</td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td className='mb-2 mr-2 preview text-xs title'>Employee Details</td>
+                                                            <td className='mb-2 mr-2 preview text-xs'>
+                                                                {userName}({employee_contact})
+                                                            </td>
+                                                        </tr>
+
+                                                    </tbody>
+                                                </table>
+                                            </>
+
+
+
+                                            <div className="mt-4 flex items-center justify-end">
+                                                <button
+                                                    type="button"
+                                                    className="btn btn-danger danger test2 mr-2"
+                                                    onClick={() => { handleClear() }}
+
+                                                >
+                                                    Back
+                                                </button>
+                                                <button
+                                                    type="button"
+                                                    className="btn btn-success success test2"
+                                                    onClick={(OnSubmit)}
+                                                    disabled={buttonDisabled}
+                                                >
+                                                    Confirm
+                                                </button>
+
+                                            </div>
+                                        </div>
+                                    </Dialog.Panel>
+                                </Transition.Child>
+                            </div>
+                        </div>
+                    </Dialog>
+                </Transition>
+            </div>
         <div className="panel" id="justify_pills">
             <div className="text-center">
                 <h5 className="heading_text font-bold dark:text-white-light ml-2 text-center">Add Train Bookings</h5>
             </div>
-            <form className="md:space-y-2 ml-3 " onSubmit={handleSubmit(OnSubmit)}>
+            <form className="md:space-y-2 ml-3 " onSubmit={handleSubmit(preview)}>
                 <div className="grid lg:grid-cols-2  p-2 gap-5 Add_form">
                     <div className='lg:grid-rows-6 '>
                     <div className="flex flex-row items-center w-full gap-4 mt-5">
@@ -1105,7 +1257,7 @@ const selectStyles = {
                 {/* {has_auth_level && is_train && ( */}
                                     <div className="flex justify-center">
                                         <div>
-                                            <button type="submit" className="btn btn-primary mr-2 button_color" onClick={validateForm}   disabled={buttonDisabled} >
+                                            <button type="submit" className="btn btn-primary mr-2 button_color"    disabled={buttonDisabled} >
                                                 Send For Approval And Book
                                             </button>
                                         </div>
@@ -1121,6 +1273,7 @@ const selectStyles = {
                                     </div>
                                 )} */}
             </form>
+        </div>
         </div>
     );
 }

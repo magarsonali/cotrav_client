@@ -71,6 +71,7 @@ interface Employee {
     gender: string;
     id_proof_type: string;
     id_proof_no: string;
+    people_email:string;
 }
 interface AssessmentOption {
     value: string;
@@ -123,7 +124,6 @@ const AddTaxiBookings: React.FC = () => {
             setHasAsessementCodes(has_assessment_codes);
         }
     }, [currentRole]);
-
     const isRtl = useSelector((state: IRootState) => state.themeConfig.rtlClass) === 'rtl' ? true : false;
     const [reqerrors, setReqErrors] = useState<Partial<InputState>>({});
     const {
@@ -541,7 +541,7 @@ const AddTaxiBookings: React.FC = () => {
     }
 
     const OnSubmit = async () => {
-        if (!validateForm(employeeDetails)) return false;
+        // if (!validateForm(employeeDetails)) return false;
         try {
             setButtonDisabled(true); // Disable the button
 
@@ -591,7 +591,7 @@ const AddTaxiBookings: React.FC = () => {
                             formData.append(`employee_id_${index + 1}`, (emp as Employee).id); // Assuming people_cid is the id
                             formData.append(`employee_name_${index + 1}`, (emp as Employee).people_name);
                             formData.append(`employee_contact_${index + 1}`, (emp as Employee).people_contact);
-                            formData.append(`age_${index + 1}`, (emp as Employee).age);
+                            formData.append(`people_email_${index + 1}`, (emp as Employee).people_email);
                             formData.append(`gender_${index + 1}`, (emp as Employee).gender);
                             formData.append(`id_proof_type_${index + 1}`, (emp as Employee).id_proof_type);
                             formData.append(`id_proof_no_${index + 1}`, (emp as Employee).id_proof_no);
@@ -1934,14 +1934,14 @@ const AddTaxiBookings: React.FC = () => {
                                                     </div>
                                                     <div className="sm:flex-row flex-col mb-3 center w-full">
                                                         <input
-                                                            id={`age${index + 1}`}
+                                                            id={`people_email${index + 1}`}
                                                             type="text"
                                                             placeholder="Age Of Passenger"
                                                             className="form-input text-white-dark"
-                                                            value={(employeeDetails[index] as Employee)?.age || 'NA'}
+                                                            value={(employeeDetails[index] as Employee)?.people_email || 'NA'}
                                                             // {...register(`employeeDetails[${index}].age`, { required: 'Enter the Age' })}
                                                             onChange={(e) => {
-                                                                handleChange(index, 'age', e.target.value);
+                                                                handleChange(index, 'people_email', e.target.value);
                                                             }}
                                                             onKeyDown={(e) => {
                                                                 const key = e.key;
