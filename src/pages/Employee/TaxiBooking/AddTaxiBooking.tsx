@@ -2,7 +2,7 @@ import React, { ChangeEvent, Fragment, useEffect, useState } from 'react';
 import IconCode from '../../../components/Icon/IconCode';
 // import { GoogleComponent } from 'react-google-autocomplete';
 import { Field, Form, Formik } from 'formik';
-import { Tab } from '@headlessui/react';
+import { Dialog, Tab, Transition } from '@headlessui/react';
 import ReactGoogleAutocomplete from 'react-google-autocomplete';
 import IconX from '../../../components/Icon/IconX';
 import Swal from 'sweetalert2';
@@ -17,6 +17,7 @@ import moment from 'moment';
 import { useSelector } from 'react-redux';
 import { IRootState } from '../../../store';
 import useAuth from '../../UseAuth';
+import { preventDefault } from '@fullcalendar/core/internal';
 interface InputState {
     [key: string]: any;
     pickupLocation: string;
@@ -143,8 +144,11 @@ const AddTaxiBookings: React.FC = () => {
     const emp_is_radio = localStorage.getItem(`${currentRole}_is_radio`);
     const employee_mail = localStorage.getItem('userEmail') || '';
     const employee_id = localStorage.getItem(`${currentRole}_userID`) || '';
-    const userName = localStorage.getItem('userName') || '';
+    const userName = localStorage.getItem(`${currentRole}_userName`) || '';
     const employee_contact = localStorage.getItem('contact') || '';
+    const [modal1,setModal1]=useState(false);
+    const[modal2,setModal2]=useState(false);
+    const[modal3,setModal3]=useState(false);
     const {
         register,
         setValue,
@@ -288,11 +292,16 @@ const AddTaxiBookings: React.FC = () => {
     };
     const [selectedPackage, setSelectedPackage] = useState('');
     const [selectedPackage2, setSelectedPackage2] = useState('');
+    const [selectedpackagename1,setselectedpackagename1] = useState('');
+    const [selectedpackagename2,setselectedpackagename2] = useState('');
 
     const handleselected = (e: any) => {
         const selectedId = e.target.value;
         setSelectedPackage(selectedId);
+        const selectedPackage = packages.find((pkg) => pkg.id === selectedId);
 
+        // Set the package name if a valid package is selected
+        setselectedpackagename1(selectedPackage ? selectedPackage.package_name : '');
         setInputValues((prevValues) => ({
             ...prevValues,
             selectedPackage: selectedId,
@@ -308,7 +317,10 @@ const AddTaxiBookings: React.FC = () => {
     const handleselected2 = (e: any) => {
         const selectedId2 = e.target.value;
         setSelectedPackage2(selectedId2);
+        const selectedPackage = packages2.find((pkg) => pkg.id === selectedId2);
 
+        // Set the package name if a valid package is selected
+        setselectedpackagename2(selectedPackage ? selectedPackage.package_name : '');
         setInputValues((prevValues) => ({
             ...prevValues,
             selectedPackage2: selectedId2,
@@ -422,13 +434,18 @@ const AddTaxiBookings: React.FC = () => {
     const [employeeOptions, setEmployeeOptions] = useState<number[]>([1]);
     const [employeeOptions2, setEmployeeOptions2] = useState<number[]>([1]);
     const [employeeOptions3, setEmployeeOptions3] = useState<number[]>([1]);
-    const validateForm = () => {
+    const validateForm = (e:any) => {
+        e.preventDefault();
         let valid = true;
         const newErrors: Partial<InputState> = {};
 
         // Static validation
-        if (!inputValues.pickupCity) newErrors.pickupCity = 'Select Pickup City';
-        if (!inputValues.taxiType) newErrors.taxiType = 'Select Taxi Type';
+        if (!inputValues.pickupCity) {newErrors.pickupCity = 'Select Pickup City';
+            valid = false;
+        }
+        if (!inputValues.taxiType) {newErrors.taxiType = 'Select Taxi Type';
+            valid = false;
+        }
         if (!inputValues.pickupLocation) {
             newErrors.pickupLocation = 'Pickup Location is required';
             valid = false;
@@ -438,81 +455,141 @@ const AddTaxiBookings: React.FC = () => {
             valid = false;
         }
         if (has_assessment_codes) {
-            if (!inputValues.assessment_city) newErrors.assessment_city = 'Select Assessment City';
-            if (!inputValues.assessment_code) newErrors.assessment_code = 'Select Assessment Code';
+            if (!inputValues.assessment_city) {newErrors.assessment_city = 'Select Assessment City';
+                valid = false;
+            }
+            if (!inputValues.assessment_code) {newErrors.assessment_code = 'Select Assessment Code';
+                valid = false;
+            }
         }
         if (Employee_admin_id) {
-            if (!inputValues.selectReason) newErrors.selectReason = 'Select Boking Reason ';
+            if (!inputValues.selectReason) {newErrors.selectReason = 'Select Boking Reason ';
+                valid = false;
+            }
         }
-        if (!inputValues.selectedPackage) newErrors.selectedPackage = 'Select Package';
-        if (!inputValues.bookingReason) newErrors.bookingReason = 'Enter Booking Reason';
-        if (!inputValues.dropLocation2) newErrors.dropLocation2 = 'Select Drop City';
+        if (!inputValues.selectedPackage) {newErrors.selectedPackage = 'Select Package';
+            valid = false;
+        }
+        if (!inputValues.bookingReason) {newErrors.bookingReason = 'Enter Booking Reason';
+            valid = false;
+        }
+        if (!inputValues.dropLocation2) {newErrors.dropLocation2 = 'Select Drop City';
+            valid = false;
+        }
         // Dynamic employee validation
 
         setReqErrors(newErrors);
+        if(valid){
+            
+            setModal1(true)
+        }
         return Object.keys(newErrors).length === 0;
     };
 
-    const validateForm2 = () => {
+    const validateForm2 = (e:any) => {
+        e.preventDefault();
         let valid = true;
         const newErrors: Partial<InputState> = {};
 
         // Static validation
-        if (!inputValues.pickupCity2) newErrors.pickupCity2 = 'Select Pickup City';
-        if (!inputValues.taxiType2) newErrors.taxiType2 = 'Select Taxi Type';
-        if (!inputValues.dropLocation) newErrors.dropLocation = 'Select Drop City';
-        if (!inputValues.numberOfDays2) newErrors.numberOfDays2 = 'Enter The Days';
+        if (!inputValues.pickupCity2) {newErrors.pickupCity2 = 'Select Pickup City';
+            valid = false;
+        }
+        if (!inputValues.taxiType2) {newErrors.taxiType2 = 'Select Taxi Type';
+            valid = false;
+        }
+        if (!inputValues.dropLocation) {newErrors.dropLocation = 'Select Drop City';
+            valid = false;
+        }
+        if (!inputValues.numberOfDays2) {newErrors.numberOfDays2 = 'Enter The Days';
+            valid = false;
+        }
         if (!inputValues.pickupLocation2) {
             newErrors.pickupLocation2 = 'Pickup Location is required';
             valid = false;
         }
-        if (!inputValues.pickupDateTime2) newErrors.pickupDateTime2 = 'Enter Pickup Date';
+        if (!inputValues.pickupDateTime2) {newErrors.pickupDateTime2 = 'Enter Pickup Date';
+            valid = false;
+        }
         if (has_assessment_codes) {
-            if (!inputValues.assessment_city2) newErrors.assessment_city2 = 'Select Assessment City';
-            if (!inputValues.assessment_code2) newErrors.assessment_code2 = 'Select Assessment Code';
+            if (!inputValues.assessment_city2) {newErrors.assessment_city2 = 'Select Assessment City';
+                valid = false;
+            }
+            if (!inputValues.assessment_code2) {newErrors.assessment_code2 = 'Select Assessment Code';
+                valid = false;
+            }
         }
 
-        if (!inputValues.selectedPackage2) newErrors.selectedPackage2 = 'Select Package';
-        if (!inputValues.bookingReason2) newErrors.bookingReason2 = 'Enter Booking Reason';
+        if (!inputValues.selectedPackage2) {newErrors.selectedPackage2 = 'Select Package';
+            valid = false;
+        }
+        if (!inputValues.bookingReason2) {newErrors.bookingReason2 = 'Enter Booking Reason';
+            valid = false;
+        }
 
         // Dynamic employee validation
         if (Employee_admin_id) {
-            if (!inputValues.selectReason2) newErrors.selectReason2 = 'Select Boking Reason ';
+            if (!inputValues.selectReason2) {newErrors.selectReason2 = 'Select Booking Reason ';
+                valid = false;
+            }
         }
 
         setReqErrors(newErrors);
+        if(valid){
+            
+            setModal2(true)
+        }
         return Object.keys(newErrors).length === 0;
     };
-    const validateForm3 = () => {
+    const validateForm3 = (event:any) => {
+        event.preventDefault();
         let valid = true;
         const newErrors: Partial<InputState> = {};
 
         // Static validation
-        if (!inputValues.pickupCity3) newErrors.pickupCity3 = 'Select Pickup City';
+        if (!inputValues.pickupCity3) {newErrors.pickupCity3 = 'Select Pickup City';
+            valid = false;
+        }
 
-        if (!inputValues.dropLocation3) newErrors.dropLocation3 = 'Select Drop City';
+        if (!inputValues.dropLocation3) {newErrors.dropLocation3 = 'Select Drop City';
+            valid = false;
+        }
         if (!inputValues.pickupLocation3) {
             newErrors.pickupLocation3 = 'Pickup Location is required';
             valid = false;
         }
-        if (!inputValues.bookingReason3) newErrors.bookingReason3 = 'Enter Booking Reason';
-        if (!inputValues.pickupDateTime3) newErrors.pickupDateTime3 = 'Enter Pickup Date';
+        if (!inputValues.bookingReason3) {newErrors.bookingReason3 = 'Enter Booking Reason';
+            valid = false;
+        }
+        if (!inputValues.pickupDateTime3) {newErrors.pickupDateTime3 = 'Enter Pickup Date';
+            valid = false;
+        }
         if (has_assessment_codes) {
-            if (!inputValues.assessment_city3) newErrors.assessment_city3 = 'Select Assessment City';
-            if (!inputValues.assessment_code3) newErrors.assessment_code3 = 'Select Assessment Code';
+            if (!inputValues.assessment_city3) {newErrors.assessment_city3 = 'Select Assessment City';
+                valid = false;
+            }
+            if (!inputValues.assessment_code3) {newErrors.assessment_code3 = 'Select Assessment Code';
+                valid = false;
+            }
         }
 
         if (Employee_admin_id) {
-            if (!inputValues.selectReason3) newErrors.selectReason3 = 'Select Boking Reason ';
+            if (!inputValues.selectReason3) {newErrors.selectReason3 = 'Select Booking Reason ';
+                valid = false;
+            }
         }
 
         setReqErrors(newErrors);
+        if(valid){
+            
+            setModal3(true)
+        }
         return Object.keys(newErrors).length === 0;
     };
     const [buttonDisabled, setButtonDisabled] = useState(false); // State to manage button disabled state
-    const handleSubmit = async (event: any) => {
-        event.preventDefault();
-        if (!validateForm()) return;
+    const handleSubmit = async () => {
+       
+        // if (!validateForm()) return;
         // if (!validateForm(employeeDetails)) return;
 
         // console.log('hello');
@@ -610,9 +687,9 @@ const AddTaxiBookings: React.FC = () => {
         }
     };
 
-    const handleSubmit2 = async (e: any) => {
-        e.preventDefault();
-        if (!validateForm2()) return;
+    const handleSubmit2 = async () => {
+        // e.preventDefault();
+        // if (!validateForm2()) return;
 
         try {
             setButtonDisabled(true); // Disable the button
@@ -707,10 +784,10 @@ const AddTaxiBookings: React.FC = () => {
             setButtonDisabled(false); // Re-enable the button once the action is complete
         }
     };
-    const handleSubmit3 = async (e: any) => {
-        e.preventDefault();
+    const handleSubmit3 = async () => {
+        // e.preventDefault();
 
-        if (!validateForm3()) return;
+        // if (!validateForm3()) return;
         // console.log('hello');
 
         try {
@@ -845,9 +922,13 @@ const AddTaxiBookings: React.FC = () => {
             console.error('Error fetching cities:', error);
         }
     };
+    const[Pickupcity1,setpickupcity1]=useState('');
+    const[Pickupcity2,setpickupcity2]=useState('');
+    const[Pickupcity3,setpickupcity3]=useState('');
     const handlePickupChange = (selectedOption: SingleValue<codeOption>, fieldName: string) => {
         if (selectedOption) {
             setInputValues({ ...inputValues, pickupCity: selectedOption.value });
+            setpickupcity1(selectedOption ? selectedOption.label : '');
         } else {
             // Handle the case when the selection is cleared
             setInputValues({ ...inputValues, pickupCity: '' });
@@ -864,6 +945,7 @@ const AddTaxiBookings: React.FC = () => {
     const handlePickupChange1 = (selectedOption: SingleValue<codeOption>, fieldName: string) => {
         if (selectedOption) {
             setInputValues({ ...inputValues, pickupCity2: selectedOption.value });
+            setpickupcity2(selectedOption ? selectedOption.label : '');
         } else {
             // Handle the case when the selection is cleared
             setInputValues({ ...inputValues, pickupCity2: '' });
@@ -879,6 +961,7 @@ const AddTaxiBookings: React.FC = () => {
     const handlePickupChange3 = (selectedOption: SingleValue<codeOption>, fieldName: string) => {
         if (selectedOption) {
             setInputValues({ ...inputValues, pickupCity3: selectedOption.value });
+            setpickupcity3(selectedOption ? selectedOption.label : '');
         } else {
             // Handle the case when the selection is cleared
             setInputValues({ ...inputValues, pickupCity3: '' });
@@ -1419,7 +1502,390 @@ const AddTaxiBookings: React.FC = () => {
             color: 'black', // Change text color of selected option in input box
         }),
     };
+    const formatDateTimeToDDMMYYYYHHMM = (dateTimeString: string): string => {
+        const date = new Date(dateTimeString); // Convert the string to a Date object
+    
+        const day = String(date.getDate()).padStart(2, '0'); // Get the day with leading zero
+        const month = String(date.getMonth() + 1).padStart(2, '0'); // Get the month (0-indexed) with leading zero
+        const year = String(date.getFullYear()); // Get the full year
+    
+        const hours = String(date.getHours()).padStart(2, '0'); // Get the hours with leading zero
+        const minutes = String(date.getMinutes()).padStart(2, '0'); // Get the minutes with leading zero
+    
+        return `${day}-${month}-${year} ${hours}:${minutes}`; // Combine into ddmmyyyy hhmm format
+    };
+    const handleClear=()=>{
+        setModal1(false);
+        setModal2(false);
+        setModal3(false);
+    }
     return (
+        <div>
+             <div className="mb-5">
+                <Transition appear show={modal1} as={Fragment}>
+                    <Dialog as="div" open={modal1} onClose={() => { }}>
+                        <Transition.Child
+                            as={Fragment}
+                            enter="ease-out duration-300"
+                            enterFrom="opacity-0"
+                            enterTo="opacity-100"
+                            leave="ease-in duration-200"
+                            leaveFrom="opacity-100"
+                            leaveTo="opacity-0"
+                        >
+                            <div className="fixed inset-0" />
+                        </Transition.Child>
+
+                        <div className="fixed inset-0 z-[999] overflow-y-auto bg-[black]/60">
+                            <div className="testste flex min-h-screen items-start justify-center px-4" style={{ width: "50%", margin: "auto" }}>
+                                <Transition.Child
+                                    as={Fragment}
+                                    enter="ease-out duration-300"
+                                    enterFrom="opacity-0 scale-95"
+                                    enterTo="opacity-100 scale-100"
+                                    leave="ease-in duration-200"
+                                    leaveFrom="opacity-100 scale-100"
+                                    leaveTo="opacity-0 scale-95"
+                                >
+                                    <Dialog.Panel
+                                        as="div"
+                                        className="panel my-8 w-full max-w-lg overflow-hidden rounded-lg border-0 p-0 text-black dark:text-white-dark"
+                                    >
+                                        <div className="flex items-center justify-between bg-[#fbfbfb] px-5 py-3 dark:bg-[#121c2c]">
+                                            <div className="text-sm font-bold">Preview Booking Details</div>
+                                            <button
+                                                type="button"
+                                                className="text-white-dark hover:text-dark"
+                                                style={{ color: 'red' }}
+                                                onClick={() => { handleClear() }}
+                                            >
+                                                <IconX />
+                                            </button>
+                                        </div>
+                                        <div className="p-4">
+                                            <>
+                                                <div className='mb-2 flex justify-center'>
+                                                    <span style={{ fontSize: '12px', color: "green" }}>Please review the booking details before proceeding</span>
+                                                </div>
+                                                <table>
+                                                    <tbody>
+                                                        <tr>
+                                                            <td className='mb-2 mr-2 preview text-xs title'>Pickup city</td>
+                                                            <td className='mb-2 mr-2 preview text-xs'>{Pickupcity1}</td>
+                                                        </tr>
+                                                        {/* <tr>
+                                                            <td className='mb-2 mr-2 preview text-xs title'>Taxi Type </td>
+                                                            <td className='mb-2 mr-2 preview text-xs'>{selectedTaxiName1}</td>
+                                                        </tr> */}
+                                                        <tr>
+                                                            <td className='mb-2 mr-2 preview text-xs title'>Pickup Location</td>
+                                                            <td className='mb-2 mr-2 preview text-xs'>{inputValues.pickupLocation}</td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td className='mb-2 mr-2 preview text-xs title'>Drop Location</td>
+                                                            <td className='mb-2 mr-2 preview text-xs'>{inputValues.dropLocation2}</td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td className='mb-2 mr-2 preview text-xs title'>Pickup Date-Time</td>
+                                                            <td className='mb-2 mr-2 preview text-xs'>{formatDateTimeToDDMMYYYYHHMM(inputValues.pickupDateTime)}</td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td className='mb-2 mr-2 preview text-xs title'>Selected Package</td>
+                                                            <td className='mb-2 mr-2 preview text-xs'>{selectedpackagename1}</td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td className='mb-2 mr-2 preview text-xs title'>Booking Reason</td>
+                                                            <td className='mb-2 mr-2 preview text-xs'>{inputValues.bookingReason}</td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td className='mb-2 mr-2 preview text-xs title'>Employee Detail</td>
+                                                            <td className='mb-2 mr-2 preview text-xs'>{userName}({employee_contact})</td>
+                                                        </tr>
+                                                        {/* <tr>
+                                                            <td className='mb-2 mr-2 preview text-xs title'>Booking Reason</td>
+                                                            <td className='mb-2 mr-2 preview text-xs'>{inputValues.bookingReason}</td>
+                                                        </tr> */}
+                                                        
+
+                                                    </tbody>
+                                                </table>
+                                            </>
+
+
+
+                                            <div className="mt-4 flex items-center justify-end">
+                                                <button
+                                                    type="button"
+                                                    className="btn btn-danger danger test2 mr-2"
+                                                    onClick={() => { handleClear() }}
+
+                                                >
+                                                    Back
+                                                </button>
+                                                <button
+                                                    type="button"
+                                                    className="btn btn-success success test2"
+                                                    onClick={(handleSubmit)}
+                                                    disabled={buttonDisabled}
+                                                >
+                                                    Confirm
+                                                </button>
+
+                                            </div>
+                                        </div>
+                                    </Dialog.Panel>
+                                </Transition.Child>
+                            </div>
+                        </div>
+                    </Dialog>
+                </Transition>
+            </div>
+            <div className="mb-5">
+                <Transition appear show={modal2} as={Fragment}>
+                    <Dialog as="div" open={modal2} onClose={() => { }}>
+                        <Transition.Child
+                            as={Fragment}
+                            enter="ease-out duration-300"
+                            enterFrom="opacity-0"
+                            enterTo="opacity-100"
+                            leave="ease-in duration-200"
+                            leaveFrom="opacity-100"
+                            leaveTo="opacity-0"
+                        >
+                            <div className="fixed inset-0" />
+                        </Transition.Child>
+
+                        <div className="fixed inset-0 z-[999] overflow-y-auto bg-[black]/60">
+                            <div className="testste flex min-h-screen items-start justify-center px-4" style={{ width: "50%", margin: "auto" }}>
+                                <Transition.Child
+                                    as={Fragment}
+                                    enter="ease-out duration-300"
+                                    enterFrom="opacity-0 scale-95"
+                                    enterTo="opacity-100 scale-100"
+                                    leave="ease-in duration-200"
+                                    leaveFrom="opacity-100 scale-100"
+                                    leaveTo="opacity-0 scale-95"
+                                >
+                                    <Dialog.Panel
+                                        as="div"
+                                        className="panel my-8 w-full max-w-lg overflow-hidden rounded-lg border-0 p-0 text-black dark:text-white-dark"
+                                    >
+                                        <div className="flex items-center justify-between bg-[#fbfbfb] px-5 py-3 dark:bg-[#121c2c]">
+                                            <div className="text-sm font-bold">Preview Booking Details</div>
+                                            <button
+                                                type="button"
+                                                className="text-white-dark hover:text-dark"
+                                                style={{ color: 'red' }}
+                                                onClick={() => { handleClear() }}
+                                            >
+                                                <IconX />
+                                            </button>
+                                        </div>
+                                        <div className="p-4">
+                                            <>
+                                                <div className='mb-2 flex justify-center'>
+                                                    <span style={{ fontSize: '12px', color: "green" }}>Please review the booking details before proceeding</span>
+                                                </div>
+                                                <table>
+                                                    <tbody>
+                                                        <tr>
+                                                            <td className='mb-2 mr-2 preview text-xs title'>Pickup city</td>
+                                                            <td className='mb-2 mr-2 preview text-xs'>{Pickupcity2}</td>
+                                                        </tr>
+                                                        {/* <tr>
+                                                            <td className='mb-2 mr-2 preview text-xs title'>Taxi Type </td>
+                                                            <td className='mb-2 mr-2 preview text-xs'>{selectedTaxiName1}</td>
+                                                        </tr> */}
+                                                        <tr>
+                                                            <td className='mb-2 mr-2 preview text-xs title'>Pickup Location</td>
+                                                            <td className='mb-2 mr-2 preview text-xs'>{inputValues.pickupLocation2}</td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td className='mb-2 mr-2 preview text-xs title'>Drop Location</td>
+                                                            <td className='mb-2 mr-2 preview text-xs'>{inputValues.dropLocation}</td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td className='mb-2 mr-2 preview text-xs title'>Pickup Date-Time</td>
+                                                            <td className='mb-2 mr-2 preview text-xs'>{formatDateTimeToDDMMYYYYHHMM(inputValues.pickupDateTime2)}</td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td className='mb-2 mr-2 preview text-xs title'>Selected Package</td>
+                                                            <td className='mb-2 mr-2 preview text-xs'>{selectedpackagename2}</td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td className='mb-2 mr-2 preview text-xs title'>Booking Reason</td>
+                                                            <td className='mb-2 mr-2 preview text-xs'>{inputValues.bookingReason2}</td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td className='mb-2 mr-2 preview text-xs title'>Employee Detail</td>
+                                                            <td className='mb-2 mr-2 preview text-xs'>{userName}({employee_contact})</td>
+                                                        </tr>
+                                                        {/* <tr>
+                                                            <td className='mb-2 mr-2 preview text-xs title'>Preferred Bus</td>
+                                                            <td className='mb-2 mr-2 preview text-xs'>{inputValues.Preferred}</td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td className='mb-2 mr-2 preview text-xs title'>Booking Reason</td>
+                                                            <td className='mb-2 mr-2 preview text-xs'>{inputValues.bookingReason}</td>
+                                                        </tr> */}
+                                                     
+
+                                                    </tbody>
+                                                </table>
+                                            </>
+
+
+
+                                            <div className="mt-4 flex items-center justify-end">
+                                                <button
+                                                    type="button"
+                                                    className="btn btn-danger danger test2 mr-2"
+                                                    onClick={() => { handleClear() }}
+
+                                                >
+                                                    Back
+                                                </button>
+                                                <button
+                                                    type="button"
+                                                    className="btn btn-success success test2"
+                                                    onClick={(handleSubmit2)}
+                                                    disabled={buttonDisabled}
+                                                >
+                                                    Confirm
+                                                </button>
+
+                                            </div>
+                                        </div>
+                                    </Dialog.Panel>
+                                </Transition.Child>
+                            </div>
+                        </div>
+                    </Dialog>
+                </Transition>
+            </div>
+            <div className="mb-5">
+                <Transition appear show={modal3} as={Fragment}>
+                    <Dialog as="div" open={modal3} onClose={() => { }}>
+                        <Transition.Child
+                            as={Fragment}
+                            enter="ease-out duration-300"
+                            enterFrom="opacity-0"
+                            enterTo="opacity-100"
+                            leave="ease-in duration-200"
+                            leaveFrom="opacity-100"
+                            leaveTo="opacity-0"
+                        >
+                            <div className="fixed inset-0" />
+                        </Transition.Child>
+
+                        <div className="fixed inset-0 z-[999] overflow-y-auto bg-[black]/60">
+                            <div className="testste flex min-h-screen items-start justify-center px-4" style={{ width: "50%", margin: "auto" }}>
+                                <Transition.Child
+                                    as={Fragment}
+                                    enter="ease-out duration-300"
+                                    enterFrom="opacity-0 scale-95"
+                                    enterTo="opacity-100 scale-100"
+                                    leave="ease-in duration-200"
+                                    leaveFrom="opacity-100 scale-100"
+                                    leaveTo="opacity-0 scale-95"
+                                >
+                                    <Dialog.Panel
+                                        as="div"
+                                        className="panel my-8 w-full max-w-lg overflow-hidden rounded-lg border-0 p-0 text-black dark:text-white-dark"
+                                    >
+                                        <div className="flex items-center justify-between bg-[#fbfbfb] px-5 py-3 dark:bg-[#121c2c]">
+                                            <div className="text-sm font-bold">Preview Booking Details</div>
+                                            <button
+                                                type="button"
+                                                className="text-white-dark hover:text-dark"
+                                                style={{ color: 'red' }}
+                                                onClick={() => { handleClear() }}
+                                            >
+                                                <IconX />
+                                            </button>
+                                        </div>
+                                        <div className="p-4">
+                                            <>
+                                                <div className='mb-2 flex justify-center'>
+                                                    <span style={{ fontSize: '12px', color: "green" }}>Please review the booking details before proceeding</span>
+                                                </div>
+                                                <table>
+                                                    <tbody>
+                                                        <tr>
+                                                            <td className='mb-2 mr-2 preview text-xs title'>Pickup city</td>
+                                                            <td className='mb-2 mr-2 preview text-xs'>{Pickupcity3}</td>
+                                                        </tr>
+                                                        {/* <tr>
+                                                            <td className='mb-2 mr-2 preview text-xs title'>Taxi Type </td>
+                                                            <td className='mb-2 mr-2 preview text-xs'>{selectedTaxiName1}</td>
+                                                        </tr> */}
+                                                        <tr>
+                                                            <td className='mb-2 mr-2 preview text-xs title'>Pickup Location</td>
+                                                            <td className='mb-2 mr-2 preview text-xs'>{inputValues.pickupLocation3}</td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td className='mb-2 mr-2 preview text-xs title'>Drop Location</td>
+                                                            <td className='mb-2 mr-2 preview text-xs'>{inputValues.dropLocation3}</td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td className='mb-2 mr-2 preview text-xs title'>Pickup Date-Time</td>
+                                                            <td className='mb-2 mr-2 preview text-xs'>{formatDateTimeToDDMMYYYYHHMM(inputValues.pickupDateTime3)}</td>
+                                                        </tr>
+                                                        {/* <tr>
+                                                            <td className='mb-2 mr-2 preview text-xs title'>Selected Package</td>
+                                                            <td className='mb-2 mr-2 preview text-xs'>{selectedpackagename2}</td>
+                                                        </tr> */}
+                                                        <tr>
+                                                            <td className='mb-2 mr-2 preview text-xs title'>Booking Reason</td>
+                                                            <td className='mb-2 mr-2 preview text-xs'>{inputValues.bookingReason3}</td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td className='mb-2 mr-2 preview text-xs title'>Employee Detail</td>
+                                                            <td className='mb-2 mr-2 preview text-xs'>{userName}({employee_contact})</td>
+                                                        </tr>
+                                                        {/* <tr>
+                                                            <td className='mb-2 mr-2 preview text-xs title'>Preferred Bus</td>
+                                                            <td className='mb-2 mr-2 preview text-xs'>{inputValues.Preferred}</td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td className='mb-2 mr-2 preview text-xs title'>Booking Reason</td>
+                                                            <td className='mb-2 mr-2 preview text-xs'>{inputValues.bookingReason}</td>
+                                                        </tr> */}
+                                                        
+
+                                                    </tbody>
+                                                </table>
+                                            </>
+
+
+
+                                            <div className="mt-4 flex items-center justify-end">
+                                                <button
+                                                    type="button"
+                                                    className="btn btn-danger danger test2 mr-2"
+                                                    onClick={() => { handleClear() }}
+
+                                                >
+                                                    Back
+                                                </button>
+                                                <button
+                                                    type="button"
+                                                    className="btn btn-success success test2"
+                                                    onClick={(handleSubmit3)}
+                                                    disabled={buttonDisabled}
+                                                >
+                                                    Confirm
+                                                </button>
+
+                                            </div>
+                                        </div>
+                                    </Dialog.Panel>
+                                </Transition.Child>
+                            </div>
+                        </div>
+                    </Dialog>
+                </Transition>
+            </div>
         <div className="panel" id="justify_pills">
             <div className="text-center">
                 <h5 className="heading_text font-bold dark:text-white-light ml-2">Add Taxi Booking</h5>
@@ -1844,7 +2310,7 @@ const AddTaxiBookings: React.FC = () => {
                                     {/* {has_auth_level && is_local && ( */}
                                     <div className="flex justify-center">
                                         <div>
-                                            <button type="submit" className="btn btn-primary mr-2 button_color" onClick={handleSubmit} disabled={buttonDisabled}>
+                                            <button type="submit" className="btn btn-primary mr-2 button_color" onClick={validateForm} disabled={buttonDisabled}>
                                                 Send For Approval And Book
                                             </button>
                                         </div>
@@ -1864,7 +2330,7 @@ const AddTaxiBookings: React.FC = () => {
                         )}
                         {emp_is_outstation == '1' && (
                             <Tab.Panel>
-                                <form className="md:space-y-0.5 ml-3 " onSubmit={handleSubmit2}>
+                                <form className="md:space-y-0.5 ml-3 " onSubmit={validateForm2}>
                                     <div className="grid lg:grid-cols-2  p-2 gap-5 Add_form">
                                         <div className="lg:grid-rows-6 ">
                                             {Employee_admin_id && (
@@ -2220,7 +2686,7 @@ const AddTaxiBookings: React.FC = () => {
                         )}
                         {Employee_admin_id && emp_is_radio == '1' && (
                             <Tab.Panel>
-                                <form className="space-y-0.5 ml-3 " onSubmit={handleSubmit3}>
+                                <form className="space-y-0.5 ml-3 " onSubmit={validateForm3}>
                                     <div className="grid lg:grid-cols-2  p-2 gap-5 Add_form">
                                         <div className="lg:grid-rows-6 ">
                                             {Employee_admin_id && (
@@ -2510,6 +2976,7 @@ const AddTaxiBookings: React.FC = () => {
                     </Tab.Panels>
                 </Tab.Group>
             </div>
+        </div>
         </div>
     );
 };

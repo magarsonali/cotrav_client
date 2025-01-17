@@ -106,7 +106,10 @@ const AddBusBookings: React.FC = () => {
     const[pickup,setpickup] =useState('');
     const [drop,setdrop]=useState('');
     const [isChecked, setIsChecked] = useState(false);  
-     
+    const employee_mail = localStorage.getItem('userEmail') || '';
+    const employee_id = localStorage.getItem(`${currentRole}_userID`) || '';
+    const userName = localStorage.getItem('userName') || '';
+    const employee_contact = localStorage.getItem('contact') || '';
 
     const isRtl = useSelector((state: IRootState) => state.themeConfig.rtlClass) === 'rtl' ? true : false;
     // console.log(group_id);
@@ -176,7 +179,7 @@ const AddBusBookings: React.FC = () => {
     };
 
     //validationfor employee details
-    const validateForm = (Details: any) => {
+    const validateForm = (e:any) => {
         let valid = true;
         const newErrors: Partial<InputState> = {};
 
@@ -329,11 +332,11 @@ const AddBusBookings: React.FC = () => {
                 const PickcupLocationElement = document.getElementById('pickupLocation') as HTMLInputElement;
                 const Pickup = PickcupLocationElement.value;
                 setpickup(Pickup);
-                console.log(pickup)
+                // console.log(pickup)
                 const DropocationElement = document.getElementById('dropLocation') as HTMLInputElement;
                 const Drop = DropocationElement.value;
                 setdrop(Drop);
-                console.log(drop)
+                // console.log(drop)
                 const BoardingLocationElement = document.getElementById('boarding') as HTMLInputElement;
                 const Boarding = BoardingLocationElement.value;
                 if (Pickup === Drop) {
@@ -418,7 +421,7 @@ const AddBusBookings: React.FC = () => {
                         const message = data.response.Message;
                         // console.log(message);
 
-                        navigate('/Employee/Bus', { state: { message } });
+                        navigate('/Employee/Bus', { state: { message, selectedIndex: 1 } });
                     } else {
                         const message2 = data.error;
                         alert(message2);
@@ -433,8 +436,6 @@ const AddBusBookings: React.FC = () => {
             setButtonDisabled(false); // Re-enable the button once the action is complete
         }
     };
-const allFieldsFilled =inputValues.Preferred&&inputValues.boarding&&inputValues.bookingReason&&inputValues.busPriority_1&&inputValues.busPriority_2
-&&inputValues.busPriority_3&&inputValues.pickup_time_from&&inputValues.pickup_time_to;
 
     const [selectedEmployees, setSelectedEmployees] = useState<Set<string>>(new Set());
     const [previousSelections, setPreviousSelections] = useState<Array<string | null>>([]);
@@ -573,10 +574,28 @@ const allFieldsFilled =inputValues.Preferred&&inputValues.boarding&&inputValues.
         setModal1(false);
         setIsChecked(true);
     }
+    const requiredFields = ["boarding","pickupLocation","dropLocation","pickup_time_from","pickup_time_to","busPriority_1","busPriority_2","busPriority_3","Preferred","bookingReason"];
 
+    // Check if all required fields are filled
+    const checkAllFieldsFilled = () => {
+        const values = watch();
+        if (has_assessment_codes && !values.assessment_code && !values.assessment_city) return false;
+        return requiredFields.every((field) => values[field]);
+    };
+
+    // Watch changes to field values and update modal1 state
+    
+const preview=()=>{
+   
+        if (checkAllFieldsFilled()) {
+            setModal1(true);
+        } else {
+            setModal1(false);
+        }
+    }
     return (
         <>
-            <div className="mb-5">
+                     <div className="mb-5">
                 <Transition appear show={modal1} as={Fragment}>
                     <Dialog as="div" open={modal1} onClose={() => { }}>
                         <Transition.Child
@@ -607,110 +626,86 @@ const allFieldsFilled =inputValues.Preferred&&inputValues.boarding&&inputValues.
                                         className="panel my-8 w-full max-w-lg overflow-hidden rounded-lg border-0 p-0 text-black dark:text-white-dark"
                                     >
                                         <div className="flex items-center justify-between bg-[#fbfbfb] px-5 py-3 dark:bg-[#121c2c]">
-                                            <div className="text-sm font-bold">Booking Details</div>
-                                            {/* <button
+                                            <div className="text-sm font-bold">Preview Booking Details</div>
+                                            <button
                                                 type="button"
                                                 className="text-white-dark hover:text-dark"
                                                 style={{ color: 'red' }}
-                                                onClick={() => {
-                                                    const checkbox = document.getElementById("previewed") as HTMLInputElement;
-                                                    const errorMessage = document.getElementById("error-message");
-
-                                                    if (checkbox.checked) {
-                                                        handleClear(); // Call the close function if checked
-                                                    } else if (errorMessage) {
-                                                        errorMessage.classList.remove("hidden"); // Show error message
-                                                    }
-                                                }}
+                                                onClick={() => { handleClear() }}
                                             >
                                                 <IconX />
-                                            </button> */}
+                                            </button>
                                         </div>
                                         <div className="p-4">
                                             <>
-                                            <div className='mb-2 flex justify-center'>
-                                            <span style={{fontSize:'12px' ,color:"green"}}>Please review the booking details before proceeding</span>
-                                            </div>
-                                            <table>
+                                                <div className='mb-2 flex justify-center'>
+                                                    <span style={{ fontSize: '12px', color: "green" }}>Please review the booking details before proceeding</span>
+                                                </div>
+                                                <table>
                                                 <tbody>
-                                                    <tr>
-                                                        <td className='mb-2 mr-2 preview text-xs title'>Pickup city</td>
-                                                        <td className='mb-2 mr-2 preview text-xs'>{pickup}</td>
-                                                    </tr>
-                                                    <tr>
-                                                        <td className='mb-2 mr-2 preview text-xs title'>Drop city</td>
-                                                        <td className='mb-2 mr-2 preview text-xs'>{drop}</td>
-                                                    </tr>
-                                                    <tr>
-                                                        <td className='mb-2 mr-2 preview text-xs title'>Pickup Time Range</td>
-                                                        <td className='mb-2 mr-2 preview text-xs'>{formatDateTime(inputValues.pickup_time_from)}<br/> to<br/> {formatDateTime(inputValues.pickup_time_to)}</td>
-                                                    </tr>
-                                                    <tr>
-                                                        <td className='mb-2 mr-2 preview text-xs title'>Boarding City</td>
-                                                        <td className='mb-2 mr-2 preview text-xs'>{inputValues.boarding}</td>
-                                                    </tr>
-                                                    <tr>
-                                                        <td className='mb-2 mr-2 preview text-xs title'>Bus Priority 1</td>
-                                                        <td className='mb-2 mr-2 preview text-xs'>{inputValues.busPriority_1}</td>
-                                                    </tr>
-                                                    <tr>
-                                                        <td className='mb-2 mr-2 preview text-xs title'>Bus Priority 2</td>
-                                                        <td className='mb-2 mr-2 preview text-xs'>{inputValues.busPriority_2}</td>
-                                                    </tr>
-                                                    <tr>
-                                                        <td className='mb-2 mr-2 preview text-xs title'>Bus Priority 3</td>
-                                                        <td className='mb-2 mr-2 preview text-xs'>{inputValues.busPriority_3}</td>
-                                                    </tr>
-                                                    <tr>
-                                                        <td className='mb-2 mr-2 preview text-xs title'>Preferred Bus</td>
-                                                        <td className='mb-2 mr-2 preview text-xs'>{inputValues.Preferred}</td>
-                                                    </tr>
-                                                    <tr>
-                                                        <td className='mb-2 mr-2 preview text-xs title'>Booking Reason</td>
-                                                        <td className='mb-2 mr-2 preview text-xs'>{inputValues.bookingReason}</td>
-                                                    </tr>
-                                                    
-                                                </tbody>
-                                            </table>
+                                                        <tr>
+                                                            <td className='mb-2 mr-2 preview text-xs title'>Pickup city</td>
+                                                            <td className='mb-2 mr-2 preview text-xs'>{pickup}</td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td className='mb-2 mr-2 preview text-xs title'>Drop city</td>
+                                                            <td className='mb-2 mr-2 preview text-xs'>{drop}</td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td className='mb-2 mr-2 preview text-xs title'>Pickup Time Range</td>
+                                                            <td className='mb-2 mr-2 preview text-xs'>{formatDateTime(inputValues.pickup_time_from)}<br /> to<br /> {formatDateTime(inputValues.pickup_time_to)}</td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td className='mb-2 mr-2 preview text-xs title'>Boarding City</td>
+                                                            <td className='mb-2 mr-2 preview text-xs'>{inputValues.boarding}</td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td className='mb-2 mr-2 preview text-xs title'>Bus Priority 1</td>
+                                                            <td className='mb-2 mr-2 preview text-xs'>{inputValues.busPriority_1}</td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td className='mb-2 mr-2 preview text-xs title'>Bus Priority 2</td>
+                                                            <td className='mb-2 mr-2 preview text-xs'>{inputValues.busPriority_2}</td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td className='mb-2 mr-2 preview text-xs title'>Bus Priority 3</td>
+                                                            <td className='mb-2 mr-2 preview text-xs'>{inputValues.busPriority_3}</td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td className='mb-2 mr-2 preview text-xs title'>Preferred Bus</td>
+                                                            <td className='mb-2 mr-2 preview text-xs'>{inputValues.Preferred}</td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td className='mb-2 mr-2 preview text-xs title'>Booking Reason</td>
+                                                            <td className='mb-2 mr-2 preview text-xs'>{inputValues.bookingReason}</td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td className='mb-2 mr-2 preview text-xs title'>Employee Details</td>
+                                                            <td className='mb-2 mr-2 preview text-xs'>
+                                                                {userName}({employee_contact})
+                                                            </td>
+                                                        </tr>
+
+                                                    </tbody>
+                                                </table>
                                             </>
-                                            <label className="flex justify-center mt-2">
-                                                <input
-                                                    type="checkbox"
-                                                    id="previewed"
-                                                    className="form-checkbox outline-primary mr-2"
-                                                    onChange={() => {
-                                                        const errorMessage = document.getElementById("error-message");
-                                                        if (errorMessage) {
-                                                            errorMessage.classList.add("hidden"); // Hide error message when checkbox is checked
-                                                        }
-                                                    }}
-                                                />
-                                                <h1>I have Confirmed my booking details</h1>
-                                            </label>
-                                            <div className=' flex justify-center'>
-                                            <span
-                                                id="error-message"
-                                                className="text-red-500 mt-2 hidden"
-                                                style={{ color: 'red', fontSize: '10px' }}
-                                            >
-                                                Please confirm the booking details.
-                                            </span>
-                                            </div>
+
+
 
                                             <div className="mt-4 flex items-center justify-end">
                                                 <button
                                                     type="button"
-                                                    className="btn btn-success success test2"
-                                                    onClick={() => {
-                                                        const checkbox = document.getElementById("previewed") as HTMLInputElement;
-                                                        const errorMessage = document.getElementById("error-message");
+                                                    className="btn btn-danger danger test2 mr-2"
+                                                    onClick={() => { handleClear() }}
 
-                                                        if (checkbox.checked) {
-                                                            handleClear(); // Call the close function if checked
-                                                        } else if (errorMessage) {
-                                                            errorMessage.classList.remove("hidden"); // Show error message
-                                                        }
-                                                    }}
+                                                >
+                                                    Back
+                                                </button>
+                                                <button
+                                                    type="button"
+                                                    className="btn btn-success success test2"
+                                                    onClick={(OnSubmit)}
+                                                    disabled={buttonDisabled}
                                                 >
                                                     Confirm
                                                 </button>
@@ -728,7 +723,7 @@ const allFieldsFilled =inputValues.Preferred&&inputValues.boarding&&inputValues.
                 <div className="text-center">
                     <h5 className="heading_text font-bold dark:text-white-light ml-2 text-center">Add Bus Booking</h5>
                 </div>
-                <form className="md:space-y-0.5 ml-3 " onSubmit={handleSubmit(OnSubmit)}>
+                <form className="md:space-y-0.5 ml-3 " onSubmit={handleSubmit(preview)} >
                     <div className="grid lg:grid-cols-2  p-2 gap-5 Add_form">
                         <div className="lg:grid-rows-6  ">
                             <div className="flex flex-row items-center w-full gap-4 mt-5">
@@ -1089,7 +1084,38 @@ const allFieldsFilled =inputValues.Preferred&&inputValues.boarding&&inputValues.
                             </div>
                         </div>
                     </div>
+                    <div>
+                    <h5 className="heading_text font-bold dark:text-white-light ml-2 text-center">Employee Details</h5>
+                </div>
+                <br />
+                <div className="grid lg:grid-cols-1 p-2 Add_form space-y-2 ">
+                                        <div className="flex flex-row w-full gap-4">
+                                            <div className="grid lg:grid-cols-4 mt-3 w-full">
+                                                <div className="mb-3">
+                                                    <div className="sm:flex-row flex-col mb-3 center w-full">
+                                                        <input type="text" placeholder="Employee ID" className="form-input text-white-dark" value={employee_id} style={{ color: 'grey' }} readOnly />
+                                                    </div>
+                                                </div>
+                                                <div className="sm:flex-row flex-col mb-3 center w-full">
+                                                    <input
+                                                        type="text"
+                                                        placeholder="Contact Number"
+                                                        className="form-input text-white-dark"
+                                                        value={employee_contact}
+                                                        style={{ color: 'grey' }}
+                                                        readOnly
+                                                    />
+                                                </div>
+                                                <div className="sm:flex-row flex-col mb-3 center w-full">
+                                                    <input type="text" placeholder="Email" className="form-input text-white-dark" value={employee_mail} style={{ color: 'grey' }} readOnly />
+                                                </div>
 
+                                                <div className="sm:flex-row flex-col mb-3 center w-full">
+                                                    <input type="text" placeholder="Name" className="form-input text-white-dark" value={userName} style={{ color: 'grey' }} readOnly />
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
                     <hr></hr>
                     <br></br>
 
@@ -1098,16 +1124,9 @@ const allFieldsFilled =inputValues.Preferred&&inputValues.boarding&&inputValues.
                     {/* {has_auth_level && is_bus && ( */}
                     <div className="flex  justify-center">
                         <div className='flex-col'>
-                            {/* {allFieldsFilled&&(
+                           
                         <div>
-                        <label>
-                            <input type="checkbox" className="form-checkbox outline-primary" checked={isChecked} disabled />
-                            <a style={{ color: 'blue', cursor: 'pointer' }} onClick={() => setModal1(true)}>Preview Booking Details</a>
-                        </label>
-                        </div>
-                            )} */}
-                        <div>
-                            <button type="submit" className="btn btn-primary mr-2 button_color" onClick={validateForm} disabled={buttonDisabled}>
+                            <button type="submit" className="btn btn-primary mr-2 button_color"  disabled={buttonDisabled}>
                                 Send For Approval And Book
                             </button>
                         </div>
