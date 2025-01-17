@@ -17,7 +17,7 @@ import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faCancel, faCheckCircle, faExclamationCircle, faHotel, faPlaneDeparture } from '@fortawesome/free-solid-svg-icons';
 interface Passenger {
     people_cid: string;
-    budget: string
+    budget: string;
     people_name: string;
     people_email: string;
     people_contact: string;
@@ -29,7 +29,7 @@ interface Passenger {
 
 interface PackageData {
     budget: string;
-    total_budget:string;
+    total_budget: string;
     save_upto: string;
     taxivaxi_reject_time: string;
     auth_reject_time: string;
@@ -64,10 +64,10 @@ interface PackageData {
     rating: string;
     issue_type: string;
     feedback_comment: string;
-    booking_date:string;
-    auth_accept_time:string;
-    taxivaxi_accept_time:string;
-    taxivaxi_assign_time:string;
+    booking_date: string;
+    auth_accept_time: string;
+    taxivaxi_accept_time: string;
+    taxivaxi_assign_time: string;
     Feedback_Details: FeedbackDetails[];
 }
 interface Invoice {
@@ -92,10 +92,10 @@ type FeedbackDetails = {
     issue_types: string;
     // feedback_detail: string;
     feedback_comment: string;
-    feedback_detail: string
+    feedback_detail: string;
     user_name: string;
     average_rating: string;
-}
+};
 const ActiveUnassignedHotelDetail: React.FC = () => {
     useAuth();
     const location = useLocation();
@@ -109,6 +109,7 @@ const ActiveUnassignedHotelDetail: React.FC = () => {
     const has_assessment_codes = localStorage.getItem('employee_has_assessment_codes') == '1';
     const has_auth_level = localStorage.getItem('employee_has_auth_level') == '1';
     const emp_id = localStorage.getItem('employee_emp_id');
+    const Employee_admin_id = localStorage.getItem('employee_admin_id') == '1';
     const [reference, setReference] = useState('');
     const [booking_ids, setBooking_id] = useState('');
     const [feedbackTypes, setFeedbackTypes] = useState<FeedbackType[]>([]);
@@ -119,8 +120,8 @@ const ActiveUnassignedHotelDetail: React.FC = () => {
     const [rating, setRating] = useState(0); // Track selected rating
     const [Comment, setComment] = useState('');
     const [modal1, setModal1] = useState(false);
-     const [BookingStatus, setBookingStatus] =useState('');
-    const [userFeedback, setuserfeedback] = useState<FeedbackDetails[]>([])
+    const [BookingStatus, setBookingStatus] = useState('');
+    const [userFeedback, setuserfeedback] = useState<FeedbackDetails[]>([]);
     //    console.log(emp_id);
     const issues = (e: any) => {
         setIssueType(e);
@@ -437,7 +438,7 @@ const ActiveUnassignedHotelDetail: React.FC = () => {
 
     const handleClear = async () => {
         setModal1(false);
-    }
+    };
     const JourneyDate = (dateString: string) => {
         const date = new Date(dateString);
         const options: Intl.DateTimeFormatOptions = {
@@ -453,125 +454,146 @@ const ActiveUnassignedHotelDetail: React.FC = () => {
     };
     const renderTimeline = () => {
         const steps = [];
-        
-      
-    // Booking Date
-    steps.push(
-        <div className="timeline-step timeline" key="booking">
-           <FontAwesomeIcon icon={faCheckCircle} fill='Green' style={{ height: '30px' ,color:'#785eff'}}/>
-            <div className="timeline-circle mt-2" style={{color:'#785eff'}}>Booking Date</div>
-            <div className="timeline-text">{JourneyDate(Data?.booking_date || 'NA')}</div>
-        </div>
-    );
 
-    // Arrow and Icon for Pending for Approval
-    if (BookingStatus === 'Pending for Approval') {
+        // Booking Date
         steps.push(
-            <div className="timeline-step " key="pending-approval">
-                <div className="timeline-arrow" style={{backgroundColor:"orange"}}></div>
-                <div className='timeline'>
-                <FontAwesomeIcon icon={faExclamationCircle} fill='orange' style={{ height: '30px' ,color:'orange'}}/>
-                <div className="timeline-circle mt-2 ml-2"style={{color:'orange'}}>Approved Date</div>
-                <div className="timeline-text" >Pending</div>
+            <div className="timeline-step timeline" key="booking">
+                <FontAwesomeIcon icon={faCheckCircle} fill="Green" style={{ height: '30px', color: '#785eff' }} />
+                <div className="timeline-circle mt-2" style={{ color: '#785eff' }}>
+                    Booking Date
                 </div>
+                <div className="timeline-text">{JourneyDate(Data?.booking_date || 'NA')}</div>
             </div>
         );
-    }
 
-    // Approved Date with Icon and Arrow
-    if (BookingStatus === 'Approved' || BookingStatus === 'Assigned and Invoice Created' || BookingStatus === 'Rejected By Cotrav' || BookingStatus === 'Accepted By Cotrav' || BookingStatus === ' Assigned' || BookingStatus === 'Booking Requested') {
-        steps.push(
-            
-            <div className="timeline-step" key="approved">
-                  {/* <FaStopCircle fill='#785eff' /> */}
-                <div className="timeline-arrow" style={{backgroundColor:"green"}}></div>
-              <div className='timeline'>
-              <FontAwesomeIcon icon={faCheckCircle} fill='Green' style={{ height: '30px' ,color:'orange'}}/>
-                <div className="timeline-circle mt-2 ml-2" style={{color:'orange'}}>Approved Date</div>
-                <div className="timeline-text">{JourneyDate(Data?.auth_accept_time || "")}</div>
+        // Arrow and Icon for Pending for Approval
+        if (BookingStatus === 'Pending for Approval') {
+            steps.push(
+                <div className="timeline-step " key="pending-approval">
+                    <div className="timeline-arrow" style={{ backgroundColor: 'orange' }}></div>
+                    <div className="timeline">
+                        <FontAwesomeIcon icon={faExclamationCircle} fill="orange" style={{ height: '30px', color: 'orange' }} />
+                        <div className="timeline-circle mt-2 ml-2" style={{ color: 'orange' }}>
+                            Approved Date
+                        </div>
+                        <div className="timeline-text">Pending</div>
+                    </div>
                 </div>
-            </div>
-        );
-    }
+            );
+        }
 
-    // Rejected Date with Icon and Arrow
-    if (BookingStatus === 'Rejected By Cotrav') {
-        steps.push(
-            <div className="timeline-step" key="rejected">
-                {/* <FaStopCircle fill='#785eff' /> */}
-                <div className="timeline-arrow" style={{backgroundColor:"red"}}></div>
-                <div className='timeline'>
-                <FontAwesomeIcon icon={faCancel} fill='red' style={{ height: '25px' ,color:'red'}}/>
-                <div className="timeline-circle timeline ml-2 mt-2" style={{color:'Red'}}>Cotrav Rejected Date</div>
-                <div className="timeline-text">{JourneyDate(Data?.taxivaxi_reject_time || '')}</div>
+        // Approved Date with Icon and Arrow
+        if (
+            BookingStatus === 'Approved' ||
+            BookingStatus === 'Assigned and Invoice Created' ||
+            BookingStatus === 'Rejected By Cotrav' ||
+            BookingStatus === 'Accepted By Cotrav' ||
+            BookingStatus === ' Assigned' ||
+            BookingStatus === 'Booking Requested'
+        ) {
+            steps.push(
+                <div className="timeline-step" key="approved">
+                    {/* <FaStopCircle fill='#785eff' /> */}
+                    <div className="timeline-arrow" style={{ backgroundColor: 'green' }}></div>
+                    <div className="timeline">
+                        <FontAwesomeIcon icon={faCheckCircle} fill="Green" style={{ height: '30px', color: 'orange' }} />
+                        <div className="timeline-circle mt-2 ml-2" style={{ color: 'orange' }}>
+                            Approved Date
+                        </div>
+                        <div className="timeline-text">{JourneyDate(Data?.auth_accept_time || '')}</div>
+                    </div>
                 </div>
-            </div>
-        );
-    }
+            );
+        }
 
-    // Accepted by Cotrav Date with Icon and Arrow
-    if (BookingStatus === 'Accepted By Cotrav' || BookingStatus === 'Assigned' || BookingStatus === 'Assigned and Invoice Created') {
-        steps.push(
-            <div className="timeline-step" key="accepted-by-cotrav">
-                <div className="timeline-arrow" style={{backgroundColor:"green"}}></div>
-                <div className='timeline'>
-                <FontAwesomeIcon icon={faCheckCircle} fill='Green' style={{ height: '30px' ,color:'blue'}}/>
-                <div className="timeline-circle timeline mt-2 ml-2" style={{color:'Blue'}}>Cotrav Accepted Date</div>
-                <div className="timeline-text">{JourneyDate(Data?.taxivaxi_accept_time || 'NA')}</div>
+        // Rejected Date with Icon and Arrow
+        if (BookingStatus === 'Rejected By Cotrav') {
+            steps.push(
+                <div className="timeline-step" key="rejected">
+                    {/* <FaStopCircle fill='#785eff' /> */}
+                    <div className="timeline-arrow" style={{ backgroundColor: 'red' }}></div>
+                    <div className="timeline">
+                        <FontAwesomeIcon icon={faCancel} fill="red" style={{ height: '25px', color: 'red' }} />
+                        <div className="timeline-circle timeline ml-2 mt-2" style={{ color: 'Red' }}>
+                            Cotrav Rejected Date
+                        </div>
+                        <div className="timeline-text">{JourneyDate(Data?.taxivaxi_reject_time || '')}</div>
+                    </div>
                 </div>
-            </div>
-        );
-    }
-    if ( BookingStatus === 'Assigned' || BookingStatus === 'Assigned and Invoice Created') {
-        steps.push(
-            <div className="timeline-step" key="assigned">
-                <div className="timeline-arrow" style={{backgroundColor:"green"}}></div>
-                {/* <FaTaxi fill='#785eff' /> */}
-                <div className='timeline'>
-                <FontAwesomeIcon icon={faHotel} fill='Green' style={{ height: '25px' ,color:'green'}}/>
-                <div className="timeline-circle timeline mt-2 ml-2" style={{color:'green'}}>Assigned Date</div>
-                <div className="timeline-text">{JourneyDate(Data?.taxivaxi_assign_time || 'NA')}</div>
-                </div>
-            </div>
-        );
-    }
-    // Cancelled by SPOC Date with Icon and Arrow
-    if (BookingStatus === 'Cancelled By SPOC') {
-        steps.push(
-            <div className="timeline-step" key="cancelled-by-spoc">
-                <div className="timeline-arrow" style={{backgroundColor:"red"}}></div>
-                {/* <FaStopCircle fill='#785eff' /> */}
-                <div className='timeline'>
-                <FontAwesomeIcon icon={faCancel} fill='red' style={{ height: '25px' ,color:'red'}}/>
-                <div className="timeline-circle timeline mt-2 ml-2"style={{color:'Red'}}>Spoc Cancelled Date</div>
-                <div className="timeline-text">{JourneyDate(Data?.spoc_cancel_date || "")}</div>
-                </div>
-            </div>
-        );
-    }
+            );
+        }
 
-    // Rejected by Approver Date with Icon and Arrow
-    if (BookingStatus === 'Rejected By Approver') {
-        steps.push(
-            <div className="timeline-step" key="rejected-by-approver">
-                <div className="timeline-arrow " style={{backgroundColor:"red"}}></div>
-               
-                {/* <FaStopCircle fill='#785eff' /> */}
-                <div className='timeline'>
-                <FontAwesomeIcon icon={faCancel} fill='red' style={{ height: '25px' ,color:'red'}}/>
-                <div className="timeline-circle timeline mt-2 ml-2" style={{color:'red'}}>Approver Rejected Date</div>
-                <div className="timeline-text">{JourneyDate(Data?.auth_reject_time || '')}</div>
+        // Accepted by Cotrav Date with Icon and Arrow
+        if (BookingStatus === 'Accepted By Cotrav' || BookingStatus === 'Assigned' || BookingStatus === 'Assigned and Invoice Created') {
+            steps.push(
+                <div className="timeline-step" key="accepted-by-cotrav">
+                    <div className="timeline-arrow" style={{ backgroundColor: 'green' }}></div>
+                    <div className="timeline">
+                        <FontAwesomeIcon icon={faCheckCircle} fill="Green" style={{ height: '30px', color: 'blue' }} />
+                        <div className="timeline-circle timeline mt-2 ml-2" style={{ color: 'Blue' }}>
+                            Cotrav Accepted Date
+                        </div>
+                        <div className="timeline-text">{JourneyDate(Data?.taxivaxi_accept_time || 'NA')}</div>
+                    </div>
                 </div>
-            </div>
-                    );
-    }
+            );
+        }
+        if (BookingStatus === 'Assigned' || BookingStatus === 'Assigned and Invoice Created') {
+            steps.push(
+                <div className="timeline-step" key="assigned">
+                    <div className="timeline-arrow" style={{ backgroundColor: 'green' }}></div>
+                    {/* <FaTaxi fill='#785eff' /> */}
+                    <div className="timeline">
+                        <FontAwesomeIcon icon={faHotel} fill="Green" style={{ height: '25px', color: 'green' }} />
+                        <div className="timeline-circle timeline mt-2 ml-2" style={{ color: 'green' }}>
+                            Assigned Date
+                        </div>
+                        <div className="timeline-text">{JourneyDate(Data?.taxivaxi_assign_time || 'NA')}</div>
+                    </div>
+                </div>
+            );
+        }
+        // Cancelled by SPOC Date with Icon and Arrow
+        if (BookingStatus === 'Cancelled By SPOC') {
+            steps.push(
+                <div className="timeline-step" key="cancelled-by-spoc">
+                    <div className="timeline-arrow" style={{ backgroundColor: 'red' }}></div>
+                    {/* <FaStopCircle fill='#785eff' /> */}
+                    <div className="timeline">
+                        <FontAwesomeIcon icon={faCancel} fill="red" style={{ height: '25px', color: 'red' }} />
+                        <div className="timeline-circle timeline mt-2 ml-2" style={{ color: 'Red' }}>
+                            Spoc Cancelled Date
+                        </div>
+                        <div className="timeline-text">{JourneyDate(Data?.spoc_cancel_date || '')}</div>
+                    </div>
+                </div>
+            );
+        }
 
-    return steps;
-};
+        // Rejected by Approver Date with Icon and Arrow
+        if (BookingStatus === 'Rejected By Approver') {
+            steps.push(
+                <div className="timeline-step" key="rejected-by-approver">
+                    <div className="timeline-arrow " style={{ backgroundColor: 'red' }}></div>
+
+                    {/* <FaStopCircle fill='#785eff' /> */}
+                    <div className="timeline">
+                        <FontAwesomeIcon icon={faCancel} fill="red" style={{ height: '25px', color: 'red' }} />
+                        <div className="timeline-circle timeline mt-2 ml-2" style={{ color: 'red' }}>
+                            Approver Rejected Date
+                        </div>
+                        <div className="timeline-text">{JourneyDate(Data?.auth_reject_time || '')}</div>
+                    </div>
+                </div>
+            );
+        }
+
+        return steps;
+    };
     return (
         <div>
-            <div className='flex flex-wrap justify-center '>
-             <div className="timeline-container lg:p-5 sm:p-2 md:p-3 mt-1">{renderTimeline()}</div>
+            <div className="flex flex-wrap justify-center ">
+                <div className="timeline-container lg:p-5 sm:p-2 md:p-3 mt-1">{renderTimeline()}</div>
             </div>
             {Data && (
                 <div>
@@ -631,15 +653,12 @@ const ActiveUnassignedHotelDetail: React.FC = () => {
                                                                             ))}
                                                                         </div>
                                                                     ) : (
-                                                                        userFeedback.filter((feedback: any) => feedback.user_id === emp_id)
+                                                                        userFeedback
+                                                                            .filter((feedback: any) => feedback.user_id === emp_id)
                                                                             .map((feedback: any) => (
                                                                                 <div key={feedback.user_id} className="flex gap-3">
                                                                                     {[1, 2, 3, 4, 5].map((starValue) => (
-                                                                                        <FaStar
-                                                                                            key={starValue}
-                                                                                            size={23}
-                                                                                            color={starValue <= feedback.rating ? '#FFD700' : '#C0C0C0'}
-                                                                                        />
+                                                                                        <FaStar key={starValue} size={23} color={starValue <= feedback.rating ? '#FFD700' : '#C0C0C0'} />
                                                                                     ))}
                                                                                 </div>
                                                                             ))
@@ -652,7 +671,7 @@ const ActiveUnassignedHotelDetail: React.FC = () => {
                                                                 <tr>
                                                                     <td className="text-sm title">Issue Type</td>
                                                                     <td className="text-xs">
-                                                                        {userFeedback.every((feedback) => feedback.user_id !== emp_id) || userFeedback.length === 0 ?(
+                                                                        {userFeedback.every((feedback) => feedback.user_id !== emp_id) || userFeedback.length === 0 ? (
                                                                             <select id="ctnSelect1" className="form-select text-white-dark" onChange={(e) => setSelectedFeedback(e.target.value)}>
                                                                                 <option value="">--Select One--</option>
                                                                                 {feedbackTypes.map((feedback, index) => (
@@ -662,9 +681,12 @@ const ActiveUnassignedHotelDetail: React.FC = () => {
                                                                                 ))}
                                                                             </select>
                                                                         ) : (
-                                                                            userFeedback.filter((feedback: any) => feedback.user_id === emp_id)
+                                                                            userFeedback
+                                                                                .filter((feedback: any) => feedback.user_id === emp_id)
                                                                                 .map((feedback: any) => (
-                                                                                    <div key={feedback.user_id} className="text-xs">{feedback.issue_types}</div>
+                                                                                    <div key={feedback.user_id} className="text-xs">
+                                                                                        {feedback.issue_types}
+                                                                                    </div>
                                                                                 ))
                                                                         )}
                                                                     </td>
@@ -677,7 +699,11 @@ const ActiveUnassignedHotelDetail: React.FC = () => {
                                                                     <td className="text-sm title">Reason</td>
                                                                     <td className="text-xs">
                                                                         {userFeedback.every((feedback) => feedback.user_id !== emp_id) || userFeedback.length === 0 ? (
-                                                                            <select id="ctnSelect2" className="form-select text-white-dark" onChange={(e) => setSelectedFeedbackDetails(e.target.value)}>
+                                                                            <select
+                                                                                id="ctnSelect2"
+                                                                                className="form-select text-white-dark"
+                                                                                onChange={(e) => setSelectedFeedbackDetails(e.target.value)}
+                                                                            >
                                                                                 <option value="">--Select One--</option>
                                                                                 {feedbackDetails.map((detail, index) => (
                                                                                     <option key={index} value={detail.id}>
@@ -686,9 +712,12 @@ const ActiveUnassignedHotelDetail: React.FC = () => {
                                                                                 ))}
                                                                             </select>
                                                                         ) : (
-                                                                            userFeedback.filter((feedback: any) => feedback.user_id === emp_id)
+                                                                            userFeedback
+                                                                                .filter((feedback: any) => feedback.user_id === emp_id)
                                                                                 .map((feedback: any) => (
-                                                                                    <div key={feedback.user_id} className="text-xs">{feedback.feedback_detail}</div>
+                                                                                    <div key={feedback.user_id} className="text-xs">
+                                                                                        {feedback.feedback_detail}
+                                                                                    </div>
                                                                                 ))
                                                                         )}
                                                                     </td>
@@ -702,9 +731,12 @@ const ActiveUnassignedHotelDetail: React.FC = () => {
                                                                     {userFeedback.every((feedback) => feedback.user_id !== emp_id) || userFeedback.length === 0 ? (
                                                                         <textarea id="comment" placeholder="Enter your remark" className="textarea" onChange={(e) => handlecomment(e.target.value)} />
                                                                     ) : (
-                                                                        userFeedback.filter((feedback: any) => feedback.user_id === emp_id)
+                                                                        userFeedback
+                                                                            .filter((feedback: any) => feedback.user_id === emp_id)
                                                                             .map((feedback: any) => (
-                                                                                <div key={feedback.user_id} className="text-xs">{feedback.comment}</div>
+                                                                                <div key={feedback.user_id} className="text-xs">
+                                                                                    {feedback.comment}
+                                                                                </div>
                                                                             ))
                                                                     )}
                                                                 </td>
@@ -757,7 +789,11 @@ const ActiveUnassignedHotelDetail: React.FC = () => {
                                                             <FaStar
                                                                 key={starValue}
                                                                 size={15}
-                                                                color={starValue <= Number(userFeedback.filter((feedback: any) => feedback.user_id === emp_id).map((feedback: any) => feedback.rating)[0]) ? '#FFD700' : '#C0C0C0'}
+                                                                color={
+                                                                    starValue <= Number(userFeedback.filter((feedback: any) => feedback.user_id === emp_id).map((feedback: any) => feedback.rating)[0])
+                                                                        ? '#FFD700'
+                                                                        : '#C0C0C0'
+                                                                }
                                                             />
                                                         ))}
                                                     </div>
@@ -787,21 +823,25 @@ const ActiveUnassignedHotelDetail: React.FC = () => {
                                                                         </tr>
                                                                         <tr>
                                                                             <td className="mb-5 mr-5 table-cell title">Approval Date | Time</td>
-                                                                            <td className="mb-5 mr-5 table-cell"> {Data.auth_accept_time === '0000-00-00 00:00:00'  ? 'NA' : formatDate(Data.auth_accept_time)}</td>
+                                                                            <td className="mb-5 mr-5 table-cell">
+                                                                                {' '}
+                                                                                {Data.auth_accept_time === '0000-00-00 00:00:00' ? 'NA' : formatDate(Data.auth_accept_time)}
+                                                                            </td>
                                                                         </tr>
                                                                         <tr>
                                                                             <td className="mb-5 mr-5 table-cell title">Booking Status</td>
                                                                             <td className={`mb-5 mr-5 table-cell title ${getStatusClass(rowData.status)}`}>{rowData.status}</td>
                                                                         </tr>
-
-                                                                        <tr>
-                                                                            <td className="mb-5 mr-5 table-cell title">Room Type Requested</td>
-                                                                            <td className="mb-5 mr-5 table-cell">
-                                                                                {rowData.room_type_name}
-                                                                                <br />
-                                                                                {Data.room_type_2_name}
-                                                                            </td>
-                                                                        </tr>
+                                                                        {Employee_admin_id && (
+                                                                            <tr>
+                                                                                <td className="mb-5 mr-5 table-cell title">Room Type Requested</td>
+                                                                                <td className="mb-5 mr-5 table-cell">
+                                                                                    {rowData.room_type_name}
+                                                                                    <br />
+                                                                                    {Data.room_type_2_name}
+                                                                                </td>
+                                                                            </tr>
+                                                                        )}
                                                                         <tr>
                                                                             <td className="mb-5 mr-5 table-cell title">Location</td>
                                                                             <td className="mb-5 mr-5 table-cell">{rowData.city}</td>
@@ -824,9 +864,9 @@ const ActiveUnassignedHotelDetail: React.FC = () => {
                                                                             <td className="mb-5 mr-5 table-cell">{rowData.days}</td>
                                                                         </tr>
                                                                         <tr>
-                                                                    <td className="mb-5 mr-5 table-cell title">Booking Rasied By</td>
-                                                                    <td className="mb-5 mr-5 table-cell">{rowData.created_type}</td>
-                                                                </tr>
+                                                                            <td className="mb-5 mr-5 table-cell title">Booking Rasied By</td>
+                                                                            <td className="mb-5 mr-5 table-cell">{rowData.created_type}</td>
+                                                                        </tr>
                                                                         {has_assessment_codes && (
                                                                             <tr>
                                                                                 <td className="mb-5 mr-5 table-cell title">Assessment Code / Project Code:</td>
@@ -1001,9 +1041,9 @@ const ActiveUnassignedHotelDetail: React.FC = () => {
                                                                             <td className="mb-5 mr-5 table-cell">{rowData.days}</td>
                                                                         </tr>
                                                                         <tr>
-                                                                    <td className="mb-5 mr-5 table-cell title">Booking Rasied By</td>
-                                                                    <td className="mb-5 mr-5 table-cell">{rowData.created_type}</td>
-                                                                </tr>
+                                                                            <td className="mb-5 mr-5 table-cell title">Booking Rasied By</td>
+                                                                            <td className="mb-5 mr-5 table-cell">{rowData.created_type}</td>
+                                                                        </tr>
                                                                         {has_assessment_codes && (
                                                                             <tr>
                                                                                 <td className="mb-5 mr-5 table-cell title">Assessment Code / Project Code:</td>
@@ -1146,20 +1186,25 @@ const ActiveUnassignedHotelDetail: React.FC = () => {
                                                                         </tr>
                                                                         <tr>
                                                                             <td className="mb-5 mr-5 table-cell title">Approval Date | Time</td>
-                                                                            <td className="mb-5 mr-5 table-cell"> {Data.auth_accept_time === '0000-00-00 00:00:00'  ? 'NA' : formatDate(Data.auth_accept_time)}</td>
+                                                                            <td className="mb-5 mr-5 table-cell">
+                                                                                {' '}
+                                                                                {Data.auth_accept_time === '0000-00-00 00:00:00' ? 'NA' : formatDate(Data.auth_accept_time)}
+                                                                            </td>
                                                                         </tr>
                                                                         <tr>
                                                                             <td className="mb-5 mr-5 table-cell title">Booking Status</td>
                                                                             <td className={`mb-5 mr-5 table-cell title ${getStatusClass(rowData.status)}`}>{rowData.status}</td>
                                                                         </tr>
-                                                                        <tr>
-                                                                            <td className="mb-5 mr-5 table-cell title">Room Type Requested</td>
-                                                                            <td className="mb-5 mr-5 table-cell">
-                                                                                {rowData.room_type_name}
-                                                                                <br />
-                                                                                {Data.room_type_2_name}
-                                                                            </td>
-                                                                        </tr>
+                                                                        {Employee_admin_id && (
+                                                                            <tr>
+                                                                                <td className="mb-5 mr-5 table-cell title">Room Type Requested</td>
+                                                                                <td className="mb-5 mr-5 table-cell">
+                                                                                    {rowData.room_type_name}
+                                                                                    <br />
+                                                                                    {Data.room_type_2_name}
+                                                                                </td>
+                                                                            </tr>
+                                                                        )}
                                                                         <tr>
                                                                             <td className="mb-5 mr-5 table-cell title">Location</td>
                                                                             <td className="mb-5 mr-5 table-cell">{rowData.city}</td>
@@ -1182,9 +1227,9 @@ const ActiveUnassignedHotelDetail: React.FC = () => {
                                                                             <td className="mb-5 mr-5 table-cell">{rowData.days}</td>
                                                                         </tr>
                                                                         <tr>
-                                                                    <td className="mb-5 mr-5 table-cell title">Booking Rasied By</td>
-                                                                    <td className="mb-5 mr-5 table-cell">{rowData.created_type}</td>
-                                                                </tr>
+                                                                            <td className="mb-5 mr-5 table-cell title">Booking Rasied By</td>
+                                                                            <td className="mb-5 mr-5 table-cell">{rowData.created_type}</td>
+                                                                        </tr>
                                                                         {has_assessment_codes && (
                                                                             <tr>
                                                                                 <td className="mb-5 mr-5 table-cell title">Assessment Code / Project Code:</td>
@@ -1329,20 +1374,25 @@ const ActiveUnassignedHotelDetail: React.FC = () => {
                                                                         </tr>
                                                                         <tr>
                                                                             <td className="mb-5 mr-5 table-cell title">Approval Date | Time</td>
-                                                                            <td className="mb-5 mr-5 table-cell"> {Data.auth_accept_time === '0000-00-00 00:00:00'  ? 'NA' : formatDate(Data.auth_accept_time)}</td>
+                                                                            <td className="mb-5 mr-5 table-cell">
+                                                                                {' '}
+                                                                                {Data.auth_accept_time === '0000-00-00 00:00:00' ? 'NA' : formatDate(Data.auth_accept_time)}
+                                                                            </td>
                                                                         </tr>
                                                                         <tr>
                                                                             <td className="mb-5 mr-5 table-cell title">Booking Status</td>
                                                                             <td className={`mb-5 mr-5 table-cell title ${getStatusClass(rowData.status)}`}>{rowData.status}</td>
                                                                         </tr>
-                                                                        <tr>
-                                                                            <td className="mb-5 mr-5 table-cell title">Room Type Requested</td>
-                                                                            <td className="mb-5 mr-5 table-cell">
-                                                                                {rowData.room_type_name}
-                                                                                <br />
-                                                                                {Data.room_type_2_name}
-                                                                            </td>
-                                                                        </tr>
+                                                                        {Employee_admin_id && (
+                                                                            <tr>
+                                                                                <td className="mb-5 mr-5 table-cell title">Room Type Requested</td>
+                                                                                <td className="mb-5 mr-5 table-cell">
+                                                                                    {rowData.room_type_name}
+                                                                                    <br />
+                                                                                    {Data.room_type_2_name}
+                                                                                </td>
+                                                                            </tr>
+                                                                        )}
                                                                         <tr>
                                                                             <td className="mb-5 mr-5 table-cell title">Location</td>
                                                                             <td className="mb-5 mr-5 table-cell">{rowData.city}</td>
@@ -1365,9 +1415,9 @@ const ActiveUnassignedHotelDetail: React.FC = () => {
                                                                             <td className="mb-5 mr-5 table-cell">{rowData.days}</td>
                                                                         </tr>
                                                                         <tr>
-                                                                    <td className="mb-5 mr-5 table-cell title">Booking Rasied By</td>
-                                                                    <td className="mb-5 mr-5 table-cell">{rowData.created_type}</td>
-                                                                </tr>
+                                                                            <td className="mb-5 mr-5 table-cell title">Booking Rasied By</td>
+                                                                            <td className="mb-5 mr-5 table-cell">{rowData.created_type}</td>
+                                                                        </tr>
                                                                         {has_assessment_codes && (
                                                                             <tr>
                                                                                 <td className="mb-5 mr-5 table-cell title">Assessment Code / Project Code:</td>
@@ -1512,7 +1562,10 @@ const ActiveUnassignedHotelDetail: React.FC = () => {
                                                                         </tr>
                                                                         <tr>
                                                                             <td className="mb-5 mr-5 table-cell title">Approval Date | Time</td>
-                                                                            <td className="mb-5 mr-5 table-cell"> {Data.auth_accept_time === '0000-00-00 00:00:00'  ? 'NA' : formatDate(Data.auth_accept_time)}</td>
+                                                                            <td className="mb-5 mr-5 table-cell">
+                                                                                {' '}
+                                                                                {Data.auth_accept_time === '0000-00-00 00:00:00' ? 'NA' : formatDate(Data.auth_accept_time)}
+                                                                            </td>
                                                                         </tr>
                                                                         <tr>
                                                                             <td className="mb-5 mr-5 table-cell title">Booking Status</td>
@@ -1526,14 +1579,16 @@ const ActiveUnassignedHotelDetail: React.FC = () => {
                                                                             <td className="mb-5 mr-5 table-cell title">Rejection Date | Time</td>
                                                                             <td className="mb-5 mr-5 table-cell">{formatDate(Data.spoc_cancel_date)}</td>
                                                                         </tr>
-                                                                        <tr>
-                                                                            <td className="mb-5 mr-5 table-cell title">Room Type Requested</td>
-                                                                            <td className="mb-5 mr-5 table-cell">
-                                                                                {rowData.room_type_name}
-                                                                                <br />
-                                                                                {Data.room_type_2_name}
-                                                                            </td>
-                                                                        </tr>
+                                                                        {Employee_admin_id && (
+                                                                            <tr>
+                                                                                <td className="mb-5 mr-5 table-cell title">Room Type Requested</td>
+                                                                                <td className="mb-5 mr-5 table-cell">
+                                                                                    {rowData.room_type_name}
+                                                                                    <br />
+                                                                                    {Data.room_type_2_name}
+                                                                                </td>
+                                                                            </tr>
+                                                                        )}
                                                                         <tr>
                                                                             <td className="mb-5 mr-5 table-cell title">Location</td>
                                                                             <td className="mb-5 mr-5 table-cell">{rowData.city}</td>
@@ -1556,9 +1611,9 @@ const ActiveUnassignedHotelDetail: React.FC = () => {
                                                                             <td className="mb-5 mr-5 table-cell">{rowData.days}</td>
                                                                         </tr>
                                                                         <tr>
-                                                                    <td className="mb-5 mr-5 table-cell title">Booking Rasied By</td>
-                                                                    <td className="mb-5 mr-5 table-cell">{rowData.created_type}</td>
-                                                                </tr>
+                                                                            <td className="mb-5 mr-5 table-cell title">Booking Rasied By</td>
+                                                                            <td className="mb-5 mr-5 table-cell">{rowData.created_type}</td>
+                                                                        </tr>
                                                                         {has_assessment_codes && (
                                                                             <tr>
                                                                                 <td className="mb-5 mr-5 table-cell title">Assessment Code / Project Code:</td>
@@ -1717,14 +1772,16 @@ const ActiveUnassignedHotelDetail: React.FC = () => {
                                                                             <td className="mb-5 mr-5 table-cell title">Rejection Date | Time</td>
                                                                             <td className="mb-5 mr-5 table-cell">{formatDate(Data.auth_reject_time)}</td>
                                                                         </tr>
-                                                                        <tr>
-                                                                            <td className="mb-5 mr-5 table-cell title">Room Type Requested</td>
-                                                                            <td className="mb-5 mr-5 table-cell">
-                                                                                {rowData.room_type_name}
-                                                                                <br />
-                                                                                {Data.room_type_2_name}
-                                                                            </td>
-                                                                        </tr>
+                                                                        {Employee_admin_id && (
+                                                                            <tr>
+                                                                                <td className="mb-5 mr-5 table-cell title">Room Type Requested</td>
+                                                                                <td className="mb-5 mr-5 table-cell">
+                                                                                    {rowData.room_type_name}
+                                                                                    <br />
+                                                                                    {Data.room_type_2_name}
+                                                                                </td>
+                                                                            </tr>
+                                                                        )}
                                                                         <tr>
                                                                             <td className="mb-5 mr-5 table-cell title">Location</td>
                                                                             <td className="mb-5 mr-5 table-cell">{rowData.city}</td>
@@ -1747,9 +1804,9 @@ const ActiveUnassignedHotelDetail: React.FC = () => {
                                                                             <td className="mb-5 mr-5 table-cell">{rowData.days}</td>
                                                                         </tr>
                                                                         <tr>
-                                                                    <td className="mb-5 mr-5 table-cell title">Booking Rasied By</td>
-                                                                    <td className="mb-5 mr-5 table-cell">{rowData.created_type}</td>
-                                                                </tr>
+                                                                            <td className="mb-5 mr-5 table-cell title">Booking Rasied By</td>
+                                                                            <td className="mb-5 mr-5 table-cell">{rowData.created_type}</td>
+                                                                        </tr>
                                                                         {has_assessment_codes && (
                                                                             <tr>
                                                                                 <td className="mb-5 mr-5 table-cell title">Assessment Code / Project Code:</td>
@@ -1895,12 +1952,16 @@ const ActiveUnassignedHotelDetail: React.FC = () => {
                                                                             </tr>
                                                                             <tr>
                                                                                 <td className="mb-5 mr-5 table-cell title">Approval Date | Time</td>
-                                                                                <td className="mb-5 mr-5 table-cell"> {Data.auth_accept_time === '0000-00-00 00:00:00'  ? 'NA' : formatDate(Data.auth_accept_time)}</td>
+                                                                                <td className="mb-5 mr-5 table-cell">
+                                                                                    {' '}
+                                                                                    {Data.auth_accept_time === '0000-00-00 00:00:00' ? 'NA' : formatDate(Data.auth_accept_time)}
+                                                                                </td>
                                                                             </tr>
                                                                             <tr>
                                                                                 <td className="mb-5 mr-5 table-cell title">Booking Status</td>
                                                                                 <td className={`mb-5 mr-5 table-cell title ${getStatusClass(rowData.status)}`}>{rowData.status}</td>
                                                                             </tr>
+                                                                            {Employee_admin_id && (
                                                                             <tr>
                                                                                 <td className="mb-5 mr-5 table-cell title">Room Type Requested</td>
                                                                                 <td className="mb-5 mr-5 table-cell">
@@ -1909,6 +1970,7 @@ const ActiveUnassignedHotelDetail: React.FC = () => {
                                                                                     {Data.room_type_2_name}
                                                                                 </td>
                                                                             </tr>
+                                                                        )}
                                                                             <tr>
                                                                                 <td className="mb-5 mr-5 table-cell title">Location</td>
                                                                                 <td className="mb-5 mr-5 table-cell">{rowData.city}</td>
@@ -1931,9 +1993,9 @@ const ActiveUnassignedHotelDetail: React.FC = () => {
                                                                                 <td className="mb-5 mr-5 table-cell">{rowData.days}</td>
                                                                             </tr>
                                                                             <tr>
-                                                                    <td className="mb-5 mr-5 table-cell title">Booking Rasied By</td>
-                                                                    <td className="mb-5 mr-5 table-cell">{rowData.created_type}</td>
-                                                                </tr>
+                                                                                <td className="mb-5 mr-5 table-cell title">Booking Rasied By</td>
+                                                                                <td className="mb-5 mr-5 table-cell">{rowData.created_type}</td>
+                                                                            </tr>
                                                                             {has_assessment_codes && (
                                                                                 <tr>
                                                                                     <td className="mb-5 mr-5 table-cell title">Assessment Code / Project Code:</td>
@@ -1984,7 +2046,6 @@ const ActiveUnassignedHotelDetail: React.FC = () => {
                                                                             <td className="mb-5 mr-5 table-cell title">Voucher Number</td>
                                                                             <td className="mb-5 mr-5 table-cell">{rowData.voucher_number}</td>
                                                                         </tr>
-
                                                                     </tbody>
                                                                 </table>
                                                             </div>
@@ -2047,7 +2108,6 @@ const ActiveUnassignedHotelDetail: React.FC = () => {
                                                         </div>
                                                     </div>
                                                 )}
-
                                             </div>
                                             <div>
                                                 <div className=" py-4 px-6  md:py-6 md:px-5 lg:py-4 lg:px-5  ">
@@ -2118,12 +2178,16 @@ const ActiveUnassignedHotelDetail: React.FC = () => {
                                                                             </tr>
                                                                             <tr>
                                                                                 <td className="mb-5 mr-5 table-cell title">Approval Date | Time</td>
-                                                                                <td className="mb-5 mr-5 table-cell"> {Data.auth_accept_time === '0000-00-00 00:00:00'  ? 'NA' : formatDate(Data.auth_accept_time)}</td>
+                                                                                <td className="mb-5 mr-5 table-cell">
+                                                                                    {' '}
+                                                                                    {Data.auth_accept_time === '0000-00-00 00:00:00' ? 'NA' : formatDate(Data.auth_accept_time)}
+                                                                                </td>
                                                                             </tr>
                                                                             <tr>
                                                                                 <td className="mb-5 mr-5 table-cell title">Booking Status</td>
                                                                                 <td className={`mb-5 mr-5 table-cell title ${getStatusClass(rowData.status)}`}>{rowData.status}</td>
                                                                             </tr>
+                                                                            {Employee_admin_id && (
                                                                             <tr>
                                                                                 <td className="mb-5 mr-5 table-cell title">Room Type Requested</td>
                                                                                 <td className="mb-5 mr-5 table-cell">
@@ -2132,6 +2196,7 @@ const ActiveUnassignedHotelDetail: React.FC = () => {
                                                                                     {Data.room_type_2_name}
                                                                                 </td>
                                                                             </tr>
+                                                                        )}
                                                                             <tr>
                                                                                 <td className="mb-5 mr-5 table-cell title">Location</td>
                                                                                 <td className="mb-5 mr-5 table-cell">{rowData.city}</td>
@@ -2154,9 +2219,9 @@ const ActiveUnassignedHotelDetail: React.FC = () => {
                                                                                 <td className="mb-5 mr-5 table-cell">{rowData.days}</td>
                                                                             </tr>
                                                                             <tr>
-                                                                    <td className="mb-5 mr-5 table-cell title">Booking Rasied By</td>
-                                                                    <td className="mb-5 mr-5 table-cell">{rowData.created_type}</td>
-                                                                </tr>
+                                                                                <td className="mb-5 mr-5 table-cell title">Booking Rasied By</td>
+                                                                                <td className="mb-5 mr-5 table-cell">{rowData.created_type}</td>
+                                                                            </tr>
                                                                             {has_assessment_codes && (
                                                                                 <tr>
                                                                                     <td className="mb-5 mr-5 table-cell title">Assessment Code / Project Code:</td>
@@ -2230,7 +2295,6 @@ const ActiveUnassignedHotelDetail: React.FC = () => {
                                                         </div>
                                                     </div>
                                                 )}
-
                                             </div>
                                             <div>
                                                 <div className=" py-4 px-6  md:py-6 md:px-5 lg:py-4 lg:px-5  ">
@@ -2264,7 +2328,6 @@ const ActiveUnassignedHotelDetail: React.FC = () => {
                                                                             <td className="mb-5 mr-5 table-cell title">Voucher Number</td>
                                                                             <td className="mb-5 mr-5 table-cell">{rowData.voucher_number}</td>
                                                                         </tr>
-
                                                                     </tbody>
                                                                 </table>
                                                             </div>
@@ -2302,13 +2365,13 @@ const ActiveUnassignedHotelDetail: React.FC = () => {
                                                                                 <td className="mb-5 mr-5 table-cell">{Data.invoice_status_str}</td>
                                                                             </tr>
                                                                             <tr>
-                                                                                    <td className="mb-5 mr-5 table-cell title">Total Budget</td>
-                                                                                    <td className="mb-5 mr-5 table-cell">{Data.total_budget}</td>
-                                                                                </tr>
-                                                                                <tr>
-                                                                                    <td className="mb-5 mr-5 table-cell title">Saved Amount</td>
-                                                                                    <td className="mb-5 mr-5 table-cell">{Data.save_upto}</td>
-                                                                                </tr>
+                                                                                <td className="mb-5 mr-5 table-cell title">Total Budget</td>
+                                                                                <td className="mb-5 mr-5 table-cell">{Data.total_budget}</td>
+                                                                            </tr>
+                                                                            <tr>
+                                                                                <td className="mb-5 mr-5 table-cell title">Saved Amount</td>
+                                                                                <td className="mb-5 mr-5 table-cell">{Data.save_upto}</td>
+                                                                            </tr>
                                                                         </tbody>
                                                                     )}
                                                                 </table>
@@ -2339,7 +2402,6 @@ const ActiveUnassignedHotelDetail: React.FC = () => {
                                                         </div>
                                                     </div>
                                                 </div>
-
                                             </div>
                                             <div>
                                                 <div className=" py-4 px-6  md:py-6 md:px-5 lg:py-4 lg:px-5  ">
@@ -2382,7 +2444,6 @@ const ActiveUnassignedHotelDetail: React.FC = () => {
                                                                                     <td className="mb-5 mr-5 table-cell title">Your Budget</td>
                                                                                     <td className="mb-5 mr-5 table-cell">{passenger.budget}</td>
                                                                                 </tr> */}
-                                                                                
                                                                             </tbody>
                                                                         </React.Fragment>
                                                                     ))}
@@ -2414,7 +2475,10 @@ const ActiveUnassignedHotelDetail: React.FC = () => {
                                                                         </tr>
                                                                         <tr>
                                                                             <td className="mb-5 mr-5 table-cell title">Approval Date | Time</td>
-                                                                            <td className="mb-5 mr-5 table-cell"> {Data.auth_accept_time === '0000-00-00 00:00:00' ? 'NA' : formatDate(Data.auth_accept_time)}</td>
+                                                                            <td className="mb-5 mr-5 table-cell">
+                                                                                {' '}
+                                                                                {Data.auth_accept_time === '0000-00-00 00:00:00' ? 'NA' : formatDate(Data.auth_accept_time)}
+                                                                            </td>
                                                                         </tr>
                                                                         <tr>
                                                                             <td className="mb-5 mr-5 table-cell title">Booking Status</td>
@@ -2428,14 +2492,16 @@ const ActiveUnassignedHotelDetail: React.FC = () => {
                                                                             <td className="mb-5 mr-5 table-cell title">Rejection Date | Time</td>
                                                                             <td className="mb-5 mr-5 table-cell">{formatDate(Data.taxivaxi_reject_time)}</td>
                                                                         </tr>
-                                                                        <tr>
-                                                                            <td className="mb-5 mr-5 table-cell title">Room Type Requested</td>
-                                                                            <td className="mb-5 mr-5 table-cell">
-                                                                                {rowData.room_type_name}
-                                                                                <br />
-                                                                                {Data.room_type_2_name}
-                                                                            </td>
-                                                                        </tr>
+                                                                        {Employee_admin_id && (
+                                                                            <tr>
+                                                                                <td className="mb-5 mr-5 table-cell title">Room Type Requested</td>
+                                                                                <td className="mb-5 mr-5 table-cell">
+                                                                                    {rowData.room_type_name}
+                                                                                    <br />
+                                                                                    {Data.room_type_2_name}
+                                                                                </td>
+                                                                            </tr>
+                                                                        )}
                                                                         <tr>
                                                                             <td className="mb-5 mr-5 table-cell title">Location</td>
                                                                             <td className="mb-5 mr-5 table-cell">{rowData.city}</td>
@@ -2458,9 +2524,9 @@ const ActiveUnassignedHotelDetail: React.FC = () => {
                                                                             <td className="mb-5 mr-5 table-cell">{rowData.days}</td>
                                                                         </tr>
                                                                         <tr>
-                                                                    <td className="mb-5 mr-5 table-cell title">Booking Rasied By</td>
-                                                                    <td className="mb-5 mr-5 table-cell">{rowData.created_type}</td>
-                                                                </tr>
+                                                                            <td className="mb-5 mr-5 table-cell title">Booking Rasied By</td>
+                                                                            <td className="mb-5 mr-5 table-cell">{rowData.created_type}</td>
+                                                                        </tr>
                                                                         {has_assessment_codes && (
                                                                             <tr>
                                                                                 <td className="mb-5 mr-5 table-cell title">Assessment Code / Project Code:</td>
@@ -2605,7 +2671,10 @@ const ActiveUnassignedHotelDetail: React.FC = () => {
                                                                         </tr>
                                                                         <tr>
                                                                             <td className="mb-5 mr-5 table-cell title">Approval Date | Time</td>
-                                                                            <td className="mb-5 mr-5 table-cell"> {Data.auth_accept_time === '0000-00-00 00:00:00'  ? 'NA' : formatDate(Data.auth_accept_time)}</td>
+                                                                            <td className="mb-5 mr-5 table-cell">
+                                                                                {' '}
+                                                                                {Data.auth_accept_time === '0000-00-00 00:00:00' ? 'NA' : formatDate(Data.auth_accept_time)}
+                                                                            </td>
                                                                         </tr>
                                                                         <tr>
                                                                             <td className="mb-5 mr-5 table-cell title">Booking Status</td>
@@ -2615,14 +2684,16 @@ const ActiveUnassignedHotelDetail: React.FC = () => {
                                                                             <td className="mb-5 mr-5 table-cell title">Rejection Reason</td>
                                                                             <td className="mb-5 mr-5 table-cell">{rowData.taxivaxi_reject_reason}</td>
                                                                         </tr>
-                                                                        <tr>
-                                                                            <td className="mb-5 mr-5 table-cell title">Room Type Requested</td>
-                                                                            <td className="mb-5 mr-5 table-cell">
-                                                                                {rowData.room_type_name}
-                                                                                <br />
-                                                                                {Data.room_type_2_name}
-                                                                            </td>
-                                                                        </tr>
+                                                                        {Employee_admin_id && (
+                                                                            <tr>
+                                                                                <td className="mb-5 mr-5 table-cell title">Room Type Requested</td>
+                                                                                <td className="mb-5 mr-5 table-cell">
+                                                                                    {rowData.room_type_name}
+                                                                                    <br />
+                                                                                    {Data.room_type_2_name}
+                                                                                </td>
+                                                                            </tr>
+                                                                        )}
                                                                         <tr>
                                                                             <td className="mb-5 mr-5 table-cell title">Location</td>
                                                                             <td className="mb-5 mr-5 table-cell">{rowData.city}</td>
@@ -2645,9 +2716,9 @@ const ActiveUnassignedHotelDetail: React.FC = () => {
                                                                             <td className="mb-5 mr-5 table-cell">{rowData.days}</td>
                                                                         </tr>
                                                                         <tr>
-                                                                    <td className="mb-5 mr-5 table-cell title">Booking Rasied By</td>
-                                                                    <td className="mb-5 mr-5 table-cell">{rowData.created_type}</td>
-                                                                </tr>
+                                                                            <td className="mb-5 mr-5 table-cell title">Booking Rasied By</td>
+                                                                            <td className="mb-5 mr-5 table-cell">{rowData.created_type}</td>
+                                                                        </tr>
                                                                         {has_assessment_codes && (
                                                                             <tr>
                                                                                 <td className="mb-5 mr-5 table-cell title">Assessment Code / Project Code:</td>

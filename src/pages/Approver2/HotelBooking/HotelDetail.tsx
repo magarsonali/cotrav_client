@@ -530,11 +530,11 @@ const ActiveUnassignedHotelDetail: React.FC = () => {
                                                             <td className="mb-5 mr-5 table-cell">{rowData.preferred_hotel}</td>
                                                         </tr>
                                                         <tr>
-                                                             <td className="mb-5 mr-5 table-cell title">Check in-date |Time </td>
+                                                             <td className="mb-5 mr-5 table-cell title">Check in-Date |Time </td>
                                                             <td className="mb-5 mr-5 table-cell">{formatDate(rowData.arrival_datetime)}</td>
                                                         </tr>
                                                         <tr>
-                                                           <td className="mb-5 mr-5 table-cell title">Check out-date |Time </td>
+                                                           <td className="mb-5 mr-5 table-cell title">Check out-Date |Time </td>
                                                             <td className="mb-5 mr-5 table-cell">{formatDate(rowData.dep_datetime)}</td>
                                                         </tr>
                                                         <tr>
@@ -686,11 +686,11 @@ const ActiveUnassignedHotelDetail: React.FC = () => {
                                                             <td className="mb-5 mr-5 table-cell">{rowData.preferred_hotel}</td>
                                                         </tr>
                                                         <tr>
-                                                             <td className="mb-5 mr-5 table-cell title">Check in-date |Time </td>
+                                                             <td className="mb-5 mr-5 table-cell title">Check in-Date |Time </td>
                                                             <td className="mb-5 mr-5 table-cell">{formatDate(rowData.arrival_datetime)}</td>
                                                         </tr>
                                                         <tr>
-                                                           <td className="mb-5 mr-5 table-cell title">Check out-date |Time </td>
+                                                           <td className="mb-5 mr-5 table-cell title">Check out-Date |Time </td>
                                                             <td className="mb-5 mr-5 table-cell">{formatDate(rowData.dep_datetime)}</td>
                                                         </tr>
                                                         <tr>
@@ -842,11 +842,11 @@ const ActiveUnassignedHotelDetail: React.FC = () => {
                                                             <td className="mb-5 mr-5 table-cell">{rowData.preferred_hotel}</td>
                                                         </tr>
                                                         <tr>
-                                                             <td className="mb-5 mr-5 table-cell title">Check in-date |Time </td>
+                                                             <td className="mb-5 mr-5 table-cell title">Check in-Date |Time </td>
                                                             <td className="mb-5 mr-5 table-cell">{formatDate(rowData.arrival_datetime)}</td>
                                                         </tr>
                                                         <tr>
-                                                           <td className="mb-5 mr-5 table-cell title">Check out-date |Time </td>
+                                                           <td className="mb-5 mr-5 table-cell title">Check out-Date |Time </td>
                                                             <td className="mb-5 mr-5 table-cell">{formatDate(rowData.dep_datetime)}</td>
                                                         </tr>
                                                         <tr>
@@ -998,11 +998,11 @@ const ActiveUnassignedHotelDetail: React.FC = () => {
                                                             <td className="mb-5 mr-5 table-cell">{rowData.preferred_hotel}</td>
                                                         </tr>
                                                         <tr>
-                                                             <td className="mb-5 mr-5 table-cell title">Check in-date |Time </td>
+                                                             <td className="mb-5 mr-5 table-cell title">Check in-Date |Time </td>
                                                             <td className="mb-5 mr-5 table-cell">{formatDate(rowData.arrival_datetime)}</td>
                                                         </tr>
                                                         <tr>
-                                                           <td className="mb-5 mr-5 table-cell title">Check out-date |Time </td>
+                                                           <td className="mb-5 mr-5 table-cell title">Check out-Date |Time </td>
                                                             <td className="mb-5 mr-5 table-cell">{formatDate(rowData.dep_datetime)}</td>
                                                         </tr>
                                                         <tr>
@@ -1162,11 +1162,11 @@ const ActiveUnassignedHotelDetail: React.FC = () => {
                                                             <td className="mb-5 mr-5 table-cell">{rowData.preferred_hotel}</td>
                                                         </tr>
                                                         <tr>
-                                                             <td className="mb-5 mr-5 table-cell title">Check in-date |Time </td>
+                                                             <td className="mb-5 mr-5 table-cell title">Check in-Date |Time </td>
                                                             <td className="mb-5 mr-5 table-cell">{formatDate(rowData.arrival_datetime)}</td>
                                                         </tr>
                                                         <tr>
-                                                           <td className="mb-5 mr-5 table-cell title">Check out-date |Time </td>
+                                                           <td className="mb-5 mr-5 table-cell title">Check out-Date |Time </td>
                                                             <td className="mb-5 mr-5 table-cell">{formatDate(rowData.dep_datetime)}</td>
                                                         </tr>
                                                         <tr>
@@ -1326,11 +1326,11 @@ const ActiveUnassignedHotelDetail: React.FC = () => {
                                                             <td className="mb-5 mr-5 table-cell">{rowData.preferred_hotel}</td>
                                                         </tr>
                                                         <tr>
-                                                             <td className="mb-5 mr-5 table-cell title">Check in-date |Time </td>
+                                                             <td className="mb-5 mr-5 table-cell title">Check in-Date |Time </td>
                                                             <td className="mb-5 mr-5 table-cell">{formatDate(rowData.arrival_datetime)}</td>
                                                         </tr>
                                                         <tr>
-                                                           <td className="mb-5 mr-5 table-cell title">Check out-date |Time </td>
+                                                           <td className="mb-5 mr-5 table-cell title">Check out-Date |Time </td>
                                                             <td className="mb-5 mr-5 table-cell">{formatDate(rowData.dep_datetime)}</td>
                                                         </tr>
                                                         <tr>
@@ -1482,11 +1482,11 @@ const ActiveUnassignedHotelDetail: React.FC = () => {
                                                             <td className="mb-5 mr-5 table-cell">{rowData.preferred_hotel}</td>
                                                         </tr>
                                                         <tr>
-                                                             <td className="mb-5 mr-5 table-cell title">Check in-date |Time </td>
+                                                             <td className="mb-5 mr-5 table-cell title">Check in-Date |Time </td>
                                                             <td className="mb-5 mr-5 table-cell">{formatDate(rowData.arrival_datetime)}</td>
                                                         </tr>
                                                         <tr>
-                                                           <td className="mb-5 mr-5 table-cell title">Check out-date |Time </td>
+                                                           <td className="mb-5 mr-5 table-cell title">Check out-Date |Time </td>
                                                             <td className="mb-5 mr-5 table-cell">{formatDate(rowData.dep_datetime)}</td>
                                                         </tr>
                                                         <tr>
@@ -1681,11 +1681,11 @@ const ActiveUnassignedHotelDetail: React.FC = () => {
                                                                 <td className="mb-5 mr-5 table-cell">{rowData.preferred_hotel}</td>
                                                             </tr>
                                                             <tr>
-                                                                 <td className="mb-5 mr-5 table-cell title">Check in-date |Time </td>
+                                                                 <td className="mb-5 mr-5 table-cell title">Check in-Date |Time </td>
                                                                 <td className="mb-5 mr-5 table-cell">{formatDate(rowData.arrival_datetime)}</td>
                                                             </tr>
                                                             <tr>
-                                                               <td className="mb-5 mr-5 table-cell title">Check out-date |Time </td>
+                                                               <td className="mb-5 mr-5 table-cell title">Check out-Date |Time </td>
                                                                 <td className="mb-5 mr-5 table-cell">{formatDate(rowData.dep_datetime)}</td>
                                                             </tr>
                                                             <tr>
@@ -1947,11 +1947,11 @@ const ActiveUnassignedHotelDetail: React.FC = () => {
                                                                 <td className="mb-5 mr-5 table-cell">{rowData.preferred_hotel}</td>
                                                             </tr>
                                                             <tr>
-                                                                 <td className="mb-5 mr-5 table-cell title">Check in-date |Time </td>
+                                                                 <td className="mb-5 mr-5 table-cell title">Check in-Date |Time </td>
                                                                 <td className="mb-5 mr-5 table-cell">{formatDate(rowData.arrival_datetime)}</td>
                                                             </tr>
                                                             <tr>
-                                                               <td className="mb-5 mr-5 table-cell title">Check out-date |Time </td>
+                                                               <td className="mb-5 mr-5 table-cell title">Check out-Date |Time </td>
                                                                 <td className="mb-5 mr-5 table-cell">{formatDate(rowData.dep_datetime)}</td>
                                                             </tr>
                                                             <tr>
@@ -2206,11 +2206,11 @@ const ActiveUnassignedHotelDetail: React.FC = () => {
                                                             <td className="mb-5 mr-5 table-cell">{rowData.preferred_hotel}</td>
                                                         </tr>
                                                         <tr>
-                                                             <td className="mb-5 mr-5 table-cell title">Check in-date |Time </td>
+                                                             <td className="mb-5 mr-5 table-cell title">Check in-Date |Time </td>
                                                             <td className="mb-5 mr-5 table-cell">{formatDate(rowData.arrival_datetime)}</td>
                                                         </tr>
                                                         <tr>
-                                                           <td className="mb-5 mr-5 table-cell title">Check out-date |Time </td>
+                                                           <td className="mb-5 mr-5 table-cell title">Check out-Date |Time </td>
                                                             <td className="mb-5 mr-5 table-cell">{formatDate(rowData.dep_datetime)}</td>
                                                         </tr>
                                                         <tr>
@@ -2370,11 +2370,11 @@ const ActiveUnassignedHotelDetail: React.FC = () => {
                                                             <td className="mb-5 mr-5 table-cell">{rowData.preferred_hotel}</td>
                                                         </tr>
                                                         <tr>
-                                                             <td className="mb-5 mr-5 table-cell title">Check in-date |Time </td>
+                                                             <td className="mb-5 mr-5 table-cell title">Check in-Date |Time </td>
                                                             <td className="mb-5 mr-5 table-cell">{formatDate(rowData.arrival_datetime)}</td>
                                                         </tr>
                                                         <tr>
-                                                           <td className="mb-5 mr-5 table-cell title">Check out-date |Time </td>
+                                                           <td className="mb-5 mr-5 table-cell title">Check out-Date |Time </td>
                                                             <td className="mb-5 mr-5 table-cell">{formatDate(rowData.dep_datetime)}</td>
                                                         </tr>
                                                         <tr>
@@ -2530,11 +2530,11 @@ const ActiveUnassignedHotelDetail: React.FC = () => {
                                                             <td className="mb-5 mr-5 table-cell">{rowData.preferred_hotel}</td>
                                                         </tr>
                                                         <tr>
-                                                             <td className="mb-5 mr-5 table-cell title">Check in-date |Time </td>
+                                                             <td className="mb-5 mr-5 table-cell title">Check in-Date |Time </td>
                                                             <td className="mb-5 mr-5 table-cell">{formatDate(rowData.arrival_datetime)}</td>
                                                         </tr>
                                                         <tr>
-                                                           <td className="mb-5 mr-5 table-cell title">Check out-date |Time </td>
+                                                           <td className="mb-5 mr-5 table-cell title">Check out-Date |Time </td>
                                                             <td className="mb-5 mr-5 table-cell">{formatDate(rowData.dep_datetime)}</td>
                                                         </tr>
                                                         <tr>

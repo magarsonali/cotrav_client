@@ -37,6 +37,8 @@ interface RowData {
     pickup_datetime: string;
     created_type:string;
     reference_no: string;
+    drop_location:string;
+    booking_date:string;
 }
 
 const Taxi: React.FC = () => {

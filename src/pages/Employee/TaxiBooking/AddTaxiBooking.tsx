@@ -1742,7 +1742,7 @@ const AddTaxiBookings: React.FC = () => {
                                             </div>
                                             <div className="flex flex-row items-center w-full gap-4 mt-5">
                                                 <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                                    Pickup DateTime<span>*</span>
+                                                    Pickup Date|Time<span>*</span>
                                                 </label>
                                                 <div className="sm:flex-row flex-col center w-full">
                                                     <Controller
@@ -2048,7 +2048,7 @@ const AddTaxiBookings: React.FC = () => {
                                             </div>
                                             <div className="flex flex-row items-center w-full gap-4 mt-5">
                                                 <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                                    Pickup DateTime<span>*</span>
+                                                    Pickup Date|Time<span>*</span>
                                                 </label>
                                                 <div className="sm:flex-row flex-col center w-full">
                                                     <Controller
@@ -2358,7 +2358,7 @@ const AddTaxiBookings: React.FC = () => {
                                         <div className="lg:grid-rows-6 ">
                                             <div className="flex flex-row items-center w-full gap-4 mt-3">
                                                 <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                                    Pickup DateTime<span>*</span>
+                                                    Pickup Date|Time<span>*</span>
                                                 </label>
                                                 <div className="sm:flex-row flex-col center w-full">
                                                     <Controller
