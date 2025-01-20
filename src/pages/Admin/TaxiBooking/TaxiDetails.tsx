@@ -1028,12 +1028,12 @@ const Detail: React.FC = () => {
                                                                             </tr>
                                                                             <tr>
                                                                                 <td className="mb-5 mr-5 table-cell title">Booking Rasied By</td>
-                                                                                <td className="mb-5 mr-5 table-cell">{rowData.created_type}</td>
+                                                                                <td className="mb-5 mr-5 table-cell">{rowData.created_type || 'NA'}</td>
                                                                             </tr>
                                                                             {has_assessment_codes && (
                                                                                 <tr>
-                                                                                    <td className="mb-5 mr-5 table-cell title">Assessment Code</td>
-                                                                                    <td className="mb-5 mr-5 table-cell">{rowData.ass_code}</td>
+                                                                                    <td className="mb-5 mr-5 table-cell title">Assessment Code / Project Code</td>
+                                                                                    <td className="mb-5 mr-5 table-cell">{rowData.ass_code || 'NA'}</td>
                                                                                 </tr>
                                                                             )}
                                                                             <tr>
@@ -1304,12 +1304,12 @@ const Detail: React.FC = () => {
                                                                             </tr>
                                                                             <tr>
                                                                                 <td className="mb-5 mr-5 table-cell title">Booking Rasied By</td>
-                                                                                <td className="mb-5 mr-5 table-cell">{rowData.created_type}</td>
+                                                                                <td className="mb-5 mr-5 table-cell">{rowData.created_type || 'NA'}</td>
                                                                             </tr>
                                                                             {has_assessment_codes && (
                                                                                 <tr>
-                                                                                    <td className="mb-5 mr-5 table-cell title">Assessment Code</td>
-                                                                                    <td className="mb-5 mr-5 table-cell">{rowData.ass_code}</td>
+                                                                                    <td className="mb-5 mr-5 table-cell title">Assessment Code / Project Code</td>
+                                                                                    <td className="mb-5 mr-5 table-cell">{rowData.ass_code || 'NA'}</td>
                                                                                 </tr>
                                                                             )}
                                                                             <tr>
@@ -1542,12 +1542,12 @@ const Detail: React.FC = () => {
                                                                             </tr>
                                                                             <tr>
                                                                                 <td className="mb-5 mr-5 table-cell title">Booking Rasied By</td>
-                                                                                <td className="mb-5 mr-5 table-cell">{rowData.created_type}</td>
+                                                                                <td className="mb-5 mr-5 table-cell">{rowData.created_type || 'NA'}</td>
                                                                             </tr>
                                                                             {has_assessment_codes && (
                                                                                 <tr>
-                                                                                    <td className="mb-5 mr-5 table-cell title">Assessment Code</td>
-                                                                                    <td className="mb-5 mr-5 table-cell">{rowData.ass_code}</td>
+                                                                                    <td className="mb-5 mr-5 table-cell title">Assessment Code / Project Code</td>
+                                                                                    <td className="mb-5 mr-5 table-cell">{rowData.ass_code || 'NA'}</td>
                                                                                 </tr>
                                                                             )}
                                                                             <tr>
@@ -1780,12 +1780,12 @@ const Detail: React.FC = () => {
                                                                             </tr>
                                                                             <tr>
                                                                                 <td className="mb-5 mr-5 table-cell title">Booking Rasied By</td>
-                                                                                <td className="mb-5 mr-5 table-cell">{rowData.created_type}</td>
+                                                                                <td className="mb-5 mr-5 table-cell">{rowData.created_type || 'NA'}</td>
                                                                             </tr>
                                                                             {has_assessment_codes && (
                                                                                 <tr>
-                                                                                    <td className="mb-5 mr-5 table-cell title">Assessment Code</td>
-                                                                                    <td className="mb-5 mr-5 table-cell">{rowData.ass_code}</td>
+                                                                                    <td className="mb-5 mr-5 table-cell title">Assessment Code / Project Code</td>
+                                                                                    <td className="mb-5 mr-5 table-cell">{rowData.ass_code || 'NA'}</td>
                                                                                 </tr>
                                                                             )}
                                                                             <tr>
@@ -2023,12 +2023,12 @@ const Detail: React.FC = () => {
                                                                                 </tr>
                                                                                 <tr>
                                                                                     <td className="mb-5 mr-5 table-cell title">Booking Rasied By</td>
-                                                                                    <td className="mb-5 mr-5 table-cell">{rowData.created_type}</td>
+                                                                                    <td className="mb-5 mr-5 table-cell">{rowData.created_type || 'NA'}</td>
                                                                                 </tr>
                                                                                 {has_assessment_codes && (
                                                                                     <tr>
-                                                                                        <td className="mb-5 mr-5 table-cell title">Assessment Code</td>
-                                                                                        <td className="mb-5 mr-5 table-cell">{rowData.ass_code}</td>
+                                                                                        <td className="mb-5 mr-5 table-cell title">Assessment Code / Project Code</td>
+                                                                                        <td className="mb-5 mr-5 table-cell">{rowData.ass_code || 'NA'}</td>
                                                                                     </tr>
                                                                                 )}
                                                                                 <tr>
@@ -2302,13 +2302,13 @@ const Detail: React.FC = () => {
                                                                             </tr>
                                                                             <tr>
                                                                                 <td className="mb-5 mr-5 table-cell title">Booking Rasied By</td>
-                                                                                <td className="mb-5 mr-5 table-cell">{rowData.created_type}</td>
+                                                                                <td className="mb-5 mr-5 table-cell">{rowData.created_type || 'NA'}</td>
                                                                             </tr>
 
                                                                             {has_assessment_codes && (
                                                                                 <tr>
-                                                                                    <td className="mb-5 mr-5 table-cell title">Assessment Code</td>
-                                                                                    <td className="mb-5 mr-5 table-cell">{rowData.ass_code}</td>
+                                                                                    <td className="mb-5 mr-5 table-cell title">Assessment Code / Project Code</td>
+                                                                                    <td className="mb-5 mr-5 table-cell">{rowData.ass_code || 'NA'}</td>
                                                                                 </tr>
                                                                             )}
                                                                             <tr>

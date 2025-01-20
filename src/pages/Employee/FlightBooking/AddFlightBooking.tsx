@@ -656,23 +656,23 @@ const AddTaxiBookings: React.FC = () => {
         filteredData.forEach((airport: any) => {
             const optionDiv = document.createElement('div');
             optionDiv.textContent = `${airport.airport_municipality} - ${airport.airport_name} (${airport.airport_iata_code})`;
-    
+   
             // Add click event to select the option
             optionDiv.addEventListener('click', () => {
                 const selectedText = optionDiv.textContent || '';
                 const selectedIsoCountry = airport.airport_iso_country; // Capture the airport_iso_country
-    
+   
                 (searchInput as HTMLInputElement).value = selectedText; // Set input value
                 setFromCity(selectedText); // Update state with the selected airport
                 setFromCityIsoCountry(selectedIsoCountry); // Update state with the selected airport's ISO country
-    
+   
                 autocompleteList.innerHTML = ''; // Clear the list after selection
                 autocompleteList.style.display = 'none'; // Hide the dropdown
             });
-    
+   
             autocompleteList.appendChild(optionDiv); // Add the option to the list
         });
-    
+   
         autocompleteList.style.display = 'block'; // Show the list if there are results
     };
     const SortAirport2 = (searchQuery: string, setToCity: (value: string) => void) => {
@@ -720,23 +720,23 @@ const AddTaxiBookings: React.FC = () => {
         filteredData.forEach((airport: any) => {
             const optionDiv = document.createElement('div');
             optionDiv.textContent = `${airport.airport_municipality} - ${airport.airport_name} (${airport.airport_iata_code})`;
-    
+   
             // Add click event to select the option
             optionDiv.addEventListener('click', () => {
                 const selectedText = optionDiv.textContent || '';
                 const selectedIsoCountry = airport.airport_iso_country; // Capture the airport_iso_country
-    
+   
                 (searchInput2 as HTMLInputElement).value = selectedText; // Set input value
                 setToCity(selectedText); // Update state with the selected airport
                 setToCityIsoCountry(selectedIsoCountry); // Update state with the selected airport's ISO country
-    
+   
                 autocompleteList2.innerHTML = ''; // Clear the list after selection
                 autocompleteList2.style.display = 'none'; // Hide the dropdown
             });
-    
+   
             autocompleteList2.appendChild(optionDiv); // Add the option to the list
         });
-    
+   
         autocompleteList2.style.display = 'block'; // Show the list if there are results
     };
    const handleClear=()=>{
@@ -748,18 +748,18 @@ const AddTaxiBookings: React.FC = () => {
    // Check if all required fields are filled
    const checkAllFieldsFilled = () => {
        const values = watch();
-    
+   
        if (has_assessment_codes && !values.assessment_code && !values.assessment_city) return false;
        if(Return && !values.Return_DateTime) return false;
      
        return requiredFields.every((field) => values[field]);
-    
+   
    };
 
    // Watch changes to field values and update modal1 state
    
 const preview=()=>{
-  
+ 
        if (checkAllFieldsFilled()) {
            setModal1(true);
        } else {
