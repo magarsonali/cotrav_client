@@ -2335,6 +2335,9 @@ const AddTaxiBookings: React.FC = () => {
                                     <div className="grid lg:grid-cols-1 p-2 Add_form space-y-2 ">
                                         <div className="flex flex-row w-full gap-4">
                                             <div className="grid lg:grid-cols-4 mt-3 w-full">
+                                            <div className="sm:flex-row flex-col mb-3 center w-full">
+                                                    <input type="text" placeholder="Name" className="form-input text-white-dark" value={userName} style={{ color: 'grey' }} readOnly />
+                                                </div>
                                                 <div className="mb-3">
                                                     <div className="sm:flex-row flex-col mb-3 center w-full">
                                                         <input type="text" placeholder="Employee ID" className="form-input text-white-dark" value={employee_id} style={{ color: 'grey' }} readOnly />
@@ -2354,9 +2357,7 @@ const AddTaxiBookings: React.FC = () => {
                                                     <input type="text" placeholder="Email" className="form-input text-white-dark" value={employee_mail} style={{ color: 'grey' }} readOnly />
                                                 </div>
 
-                                                <div className="sm:flex-row flex-col mb-3 center w-full">
-                                                    <input type="text" placeholder="Name" className="form-input text-white-dark" value={userName} style={{ color: 'grey' }} readOnly />
-                                                </div>
+                                              
                                             </div>
                                         </div>
                                     </div>
@@ -2690,6 +2691,9 @@ const AddTaxiBookings: React.FC = () => {
                                     <div className="grid lg:grid-cols-1 p-2 Add_form space-y-2 ">
                                         <div className="flex flex-row w-full gap-4">
                                             <div className="grid lg:grid-cols-4 mt-3 w-full">
+                                            <div className="sm:flex-row flex-col mb-3 center w-full">
+                                                    <input type="text" placeholder="Name" className="form-input text-white-dark" value={userName} style={{ color: 'grey' }} readOnly />
+                                                </div>
                                                 <div className="mb-3">
                                                     <div className="sm:flex-row flex-col mb-3 center w-full">
                                                         <input type="text" placeholder="Employee ID" className="form-input text-white-dark" value={employee_id} style={{ color: 'grey' }} readOnly />
@@ -2709,9 +2713,6 @@ const AddTaxiBookings: React.FC = () => {
                                                     <input type="text" placeholder="Email" className="form-input text-white-dark" value={employee_mail} style={{ color: 'grey' }} readOnly />
                                                 </div>
 
-                                                <div className="sm:flex-row flex-col mb-3 center w-full">
-                                                    <input type="text" placeholder="Name" className="form-input text-white-dark" value={userName} style={{ color: 'grey' }} readOnly />
-                                                </div>
                                             </div>
                                         </div>
                                     </div>
@@ -2980,6 +2981,9 @@ const AddTaxiBookings: React.FC = () => {
 <div className="grid lg:grid-cols-1 p-2 Add_form space-y-2 ">
                                         <div className="flex flex-row w-full gap-4">
                                             <div className="grid lg:grid-cols-4 mt-3 w-full">
+                                            <div className="sm:flex-row flex-col mb-3 center w-full">
+                                                    <input type="text" placeholder="Name" className="form-input text-white-dark" value={userName} style={{ color: 'grey' }} readOnly />
+                                                </div>
                                                 <div className="mb-3">
                                                     <div className="sm:flex-row flex-col mb-3 center w-full">
                                                         <input type="text" placeholder="Employee ID" className="form-input text-white-dark" value={employee_id} style={{ color: 'grey' }} readOnly />
@@ -2999,9 +3003,6 @@ const AddTaxiBookings: React.FC = () => {
                                                     <input type="text" placeholder="Email" className="form-input text-white-dark" value={employee_mail} style={{ color: 'grey' }} readOnly />
                                                 </div>
 
-                                                <div className="sm:flex-row flex-col mb-3 center w-full">
-                                                    <input type="text" placeholder="Name" className="form-input text-white-dark" value={userName} style={{ color: 'grey' }} readOnly />
-                                                </div>
                                             </div>
                                         </div>
                                     </div>

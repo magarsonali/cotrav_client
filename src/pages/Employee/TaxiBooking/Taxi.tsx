@@ -675,6 +675,25 @@ const Taxi: React.FC = () => {
                                                                 }
                                                             },
                                                         },
+                                                        
+                                                        {
+                                                            accessor: 'tour_type',
+                                                            title: 'Usage Type	',
+                                                            sortable: true,
+                                                            render: (row) => {
+                                                                const isMobileView = window.innerWidth <= 768; // adjust the breakpoint value as needed
+                                                                if (isMobileView) {
+                                                                    return (
+                                                                        <div className="table-row">
+                                                                            <span className="label">Usage Type</span>
+                                                                            <span className="data">{row.tour_type}</span>
+                                                                        </div>
+                                                                    );
+                                                                } else {
+                                                                    return row.tour_type; // or return an empty string, or a different JSX element
+                                                                }
+                                                            },
+                                                        },
                                                         {
                                                             accessor: 'created_type',
                                                             title: 'Raised by	',
@@ -925,6 +944,25 @@ const Taxi: React.FC = () => {
                                                                     );
                                                                 } else {
                                                                     return row.reference_no; // or return an empty string, or a different JSX element
+                                                                }
+                                                            },
+                                                        },
+                                                        
+                                                        {
+                                                            accessor: 'tour_type',
+                                                            title: 'Usage Type	',
+                                                            sortable: true,
+                                                            render: (row) => {
+                                                                const isMobileView = window.innerWidth <= 768; // adjust the breakpoint value as needed
+                                                                if (isMobileView) {
+                                                                    return (
+                                                                        <div className="table-row">
+                                                                            <span className="label">Usage Type</span>
+                                                                            <span className="data">{row.tour_type}</span>
+                                                                        </div>
+                                                                    );
+                                                                } else {
+                                                                    return row.tour_type; // or return an empty string, or a different JSX element
                                                                 }
                                                             },
                                                         },
@@ -1182,6 +1220,25 @@ const Taxi: React.FC = () => {
                                                                     );
                                                                 } else {
                                                                     return row.reference_no; // or return an empty string, or a different JSX element
+                                                                }
+                                                            },
+                                                        },
+                                                        
+                                                        {
+                                                            accessor: 'tour_type',
+                                                            title: 'Usage Type	',
+                                                            sortable: true,
+                                                            render: (row) => {
+                                                                const isMobileView = window.innerWidth <= 768; // adjust the breakpoint value as needed
+                                                                if (isMobileView) {
+                                                                    return (
+                                                                        <div className="table-row">
+                                                                            <span className="label">Usage Type</span>
+                                                                            <span className="data">{row.tour_type}</span>
+                                                                        </div>
+                                                                    );
+                                                                } else {
+                                                                    return row.tour_type; // or return an empty string, or a different JSX element
                                                                 }
                                                             },
                                                         },
@@ -1443,6 +1500,25 @@ const Taxi: React.FC = () => {
                                                                     );
                                                                 } else {
                                                                     return row.reference_no; // or return an empty string, or a different JSX element
+                                                                }
+                                                            },
+                                                        },
+                                                        
+                                                        {
+                                                            accessor: 'tour_type',
+                                                            title: 'Usage Type	',
+                                                            sortable: true,
+                                                            render: (row) => {
+                                                                const isMobileView = window.innerWidth <= 768; // adjust the breakpoint value as needed
+                                                                if (isMobileView) {
+                                                                    return (
+                                                                        <div className="table-row">
+                                                                            <span className="label">Usage Type</span>
+                                                                            <span className="data">{row.tour_type}</span>
+                                                                        </div>
+                                                                    );
+                                                                } else {
+                                                                    return row.tour_type; // or return an empty string, or a different JSX element
                                                                 }
                                                             },
                                                         },
