@@ -757,23 +757,7 @@ const AddBusBookings: React.FC = () => {
 
         return new Date().toISOString(); // Assuming you want the current date and time in ISO format
     };
-    // const configureDatePicker = (instance: any) => {
-    //     const now = new Date();
-    //     const currentHour = now.getHours();
-
-    //     // Disable today's date if the time is after 6:00 PM
-    //     const disableTodayAfterSix = (date: Date) => {
-    //         const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-    //         if (currentHour >= 18) {
-    //             return date.getTime() === today.getTime();
-    //         }
-    //         return false;
-    //     };
-
-    //     instance.set('disable', [
-    //         disableTodayAfterSix, // Disable today's date after 6 PM
-    //     ]);
-    // };
+    
 
 
 
@@ -789,17 +773,6 @@ const AddBusBookings: React.FC = () => {
             const crossesMidnight = sixHoursLater.getDate() !== now.getDate();
 
 
-            // const disableTodayAfterSix = (date: Date) => {
-            //     const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-            //     if (currentHour >= 18) {
-            //         return date.getTime() === today.getTime();
-            //     }
-            //     return false;
-            // };
-
-            // instance.set('disable', [
-            //     disableTodayAfterSix, // Disable today's date after 6 PM
-            // ]);
 
             const isToday = date.getDate() === now.getDate() && date.getMonth() === now.getMonth() && date.getFullYear() === now.getFullYear();
 
@@ -869,8 +842,7 @@ const AddBusBookings: React.FC = () => {
     useEffect(() => {
         if (inputValues.pickup_time_from) {
             const minDate = formatDateTime(inputValues.pickup_time_from);
-            // Set the minDate to the same day as pickup_time_from
-            // minDate.setHours(0, 0, 0, 0);
+         
             setMinDateTo(minDate);
             // console.log(minDate)
         } else {
@@ -1195,17 +1167,18 @@ const AddBusBookings: React.FC = () => {
                                     <Controller
                                         name="pickup_time_to"
                                         control={control}
-                                        defaultValue=""
+                                        defaultValue={minDateTo}
                                         rules={{ required: 'Choose the Pickup Date' }}
                                         render={({ field }) => (
                                             <Flatpickr
                                                 data-enable-time
                                                 options={{
+                                                    noCalendar: true,
                                                     enableTime: true,
                                                     dateFormat: 'd-m-Y h:i K', // Update to 12-hour AM/PM format
                                                     time_24hr: false, // Use 12-hour format with AM/PM
                                                     position: isRtl ? 'auto right' : 'auto left',
-                                                    minDate: minDateTo,
+                                                    minDate: minDateTo,   
                                                 }}
                                                 value={inputValues.pickup_time_to ? new Date(inputValues.pickup_time_to) : undefined}
                                                 placeholder="DD-MM-YYYY"

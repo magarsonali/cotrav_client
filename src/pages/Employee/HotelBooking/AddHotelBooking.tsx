@@ -103,7 +103,7 @@ const AddHotelBookings: React.FC = () => {
     const [is_hotel_0, setIsHotel_0] = useState<boolean | null>(null);
     const employee_mail = localStorage.getItem('userEmail') || '';
     const employee_id = localStorage.getItem(`${currentRole}_userID`) || '';
-    const userName = localStorage.getItem('userName') || '';
+    const userName = localStorage.getItem(`${currentRole}_userName`) || '';
     const employee_contact = localStorage.getItem('contact') || '';
 
     const {
@@ -768,7 +768,7 @@ const AddHotelBookings: React.FC = () => {
     }
 
     const handleClear = () => {
-        setModal1(true);
+        setModal1(false);
     }
     const formatDateTime = (dateTime: any) => {
         const [date, time] = dateTime.split(' ');
@@ -837,6 +837,10 @@ const AddHotelBookings: React.FC = () => {
                                                             <td className='mb-2 mr-2 preview text-xs title'>Check-out Date-Time</td>
                                                             <td className='mb-2 mr-2 preview text-xs'>{formatForApi(inputValues.check_out)}</td>
                                                         </tr>
+                                                        <tr>
+                                                            <td className='mb-2 mr-2 preview text-xs title'>No. of Nights</td>
+                                                            <td className='mb-2 mr-2 preview text-xs'>{inputValues.number_of_days}</td>
+                                                        </tr>
                                                         {Employee_admin_id &&(
                                                         <tr>
                                                             <td className='mb-2 mr-2 preview text-xs title'>From City</td>
@@ -851,6 +855,7 @@ const AddHotelBookings: React.FC = () => {
                                                             <td className='mb-2 mr-2 preview text-xs title'>Room Occupancy</td>
                                                             <td className='mb-2 mr-2 preview text-xs'>{inputValues.room_occupancy}</td>
                                                         </tr>
+
                                                         {Employee_admin_id &&(
                                                         <><tr>
                                                                 <td className='mb-2 mr-2 preview text-xs title'>Room Type 1</td>
@@ -858,6 +863,15 @@ const AddHotelBookings: React.FC = () => {
                                                             </tr><tr>
                                                                     <td className='mb-2 mr-2 preview text-xs title'>Room Type 2</td>
                                                                     <td className='mb-2 mr-2 preview text-xs'>{inputValues.Room_type2}</td>
+                                                                </tr></>
+                                                        )}
+                                                          {has_assessment_codes &&(
+                                                        <><tr>
+                                                                <td className='mb-2 mr-2 preview text-xs title'>Assessment City</td>
+                                                                <td className='mb-2 mr-2 preview text-xs'>{inputValues.assessment_city}</td>
+                                                            </tr><tr>
+                                                                    <td className='mb-2 mr-2 preview text-xs title'>Assessment Code</td>
+                                                                    <td className='mb-2 mr-2 preview text-xs'>{inputValues.assessment_code}</td>
                                                                 </tr></>
                                                         )}
                                                         <tr>
