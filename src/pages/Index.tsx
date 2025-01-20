@@ -156,6 +156,40 @@ const LoginWithOTP = () => {
             setError('You must accept the terms and conditions.');
             return;
         }
+         // Get OS, browser, and version details
+    const userAgent = navigator.userAgent;
+    let os = 'Unknown OS';
+    let browser = 'Unknown Browser';
+    let version = 'Unknown Version';
+
+    // Detect OS
+    if (userAgent.includes('Windows')) os = 'Windows';
+    else if (userAgent.includes('Macintosh')) os = 'Mac';
+    else if (userAgent.includes('Linux')) os = 'Linux';
+    else if (userAgent.includes('Android')) os = 'Android';
+    else if (userAgent.includes('iPhone') || userAgent.includes('iPad')) os = 'iOS';
+
+    // Detect Browser
+    // Detect Browser
+if (userAgent.includes('Edg/')) {
+    browser = 'Edge';
+    version = userAgent.match(/Edg\/([0-9.]+)/)?.[1] || 'Unknown Version';
+} else if (userAgent.includes('Chrome')) {
+    browser = 'Chrome';
+    version = userAgent.match(/Chrome\/([0-9.]+)/)?.[1] || 'Unknown Version';
+} else if (userAgent.includes('Firefox')) {
+    browser = 'Firefox';
+    version = userAgent.match(/Firefox\/([0-9.]+)/)?.[1] || 'Unknown Version';
+} else if (userAgent.includes('Safari') && !userAgent.includes('Chrome')) {
+    browser = 'Safari';
+    version = userAgent.match(/Version\/([0-9.]+)/)?.[1] || 'Unknown Version';
+} else if (userAgent.includes('MSIE') || userAgent.includes('Trident')) {
+    browser = 'Internet Explorer';
+    version = userAgent.match(/(MSIE\s|rv:)([0-9.]+)/)?.[2] || 'Unknown Version';
+}
+
+    const osBrowserVersion = `${os}_${browser}_${version}`;
+    // console.log(osBrowserVersion);
 
         if (!emailValidated) {
             // Email Verification (Sending OTP)
@@ -166,6 +200,7 @@ const LoginWithOTP = () => {
                 },
                 body: new URLSearchParams({
                     email: email,
+                    os_browser_version : osBrowserVersion,
                 }).toString(),
             });
 
