@@ -463,7 +463,7 @@ const AddTaxiBookings: React.FC = () => {
             }
         }
         if (Employee_admin_id) {
-            if (!inputValues.selectReason) {newErrors.selectReason = 'Select Boking Reason ';
+            if (!inputValues.selectReason) {newErrors.selectReason = 'Select Booking Reason ';
                 valid = false;
             }
         }
@@ -1136,7 +1136,7 @@ const AddTaxiBookings: React.FC = () => {
     };
 
     const [packages, setPackage] = useState<Package[]>([]);
-    const [suggestedPackage, setSuggestedPackage] = useState<Package[]>([]);
+    const [suggestedPackage, setSuggestedPackage] = useState([]);
 
     const showAlert = async (type: number) => {
         if (type === 1) {
@@ -1569,6 +1569,12 @@ const AddTaxiBookings: React.FC = () => {
                                                 </div>
                                                 <table>
                                                     <tbody>
+                                                    {Employee_admin_id &&(
+                                                        <tr>
+                                                            <td className='mb-2 mr-2 preview text-xs title'> Select Booking Reason </td>
+                                                            <td className='mb-2 mr-2 preview text-xs'>{inputValues.selectReason}</td>
+                                                        </tr>
+                                                        )}
                                                         <tr>
                                                             <td className='mb-2 mr-2 preview text-xs title'>Pickup city</td>
                                                             <td className='mb-2 mr-2 preview text-xs'>{Pickupcity1}</td>
@@ -1589,7 +1595,32 @@ const AddTaxiBookings: React.FC = () => {
                                                             <td className='mb-2 mr-2 preview text-xs title'>Pickup Date-Time</td>
                                                             <td className='mb-2 mr-2 preview text-xs'>{formatDateTimeToDDMMYYYYHHMM(inputValues.pickupDateTime)}</td>
                                                         </tr>
+                                                        {has_assessment_codes &&(
+                                                        <><tr>
+                                                                <td className='mb-2 mr-2 preview text-xs title'>Assessment City</td>
+                                                                <td className='mb-2 mr-2 preview text-xs'>{inputValues.assessment_city}</td>
+                                                            </tr><tr>
+                                                                    <td className='mb-2 mr-2 preview text-xs title'>Assessment Code</td>
+                                                                    <td className='mb-2 mr-2 preview text-xs'>{inputValues.assessment_code}</td>
+                                                                </tr></>
+                                                        )}
+                                                        {Employee_admin_id && (
+                                                        <>
+                                                         <tr>
+                                                            <td className='mb-2 mr-2 preview text-xs title'>Suggested Package</td>
+                                                            <td className='mb-2 mr-2 preview text-xs'>{suggestedPackage}</td>
+                                                        </tr>
                                                         <tr>
+                                                            <td className='mb-2 mr-2 preview text-xs title'> Expected kms Usage</td>
+                                                            <td className='mb-2 mr-2 preview text-xs'>{inputValues.expectedKmsUsage}</td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td className='mb-2 mr-2 preview text-xs title'>Expected Hours Usage</td>
+                                                            <td className='mb-2 mr-2 preview text-xs'>{inputValues.expectedHoursUsage}</td>
+                                                        </tr>
+                                                        </>
+                                                        )}
+                                                         <tr>
                                                             <td className='mb-2 mr-2 preview text-xs title'>Selected Package</td>
                                                             <td className='mb-2 mr-2 preview text-xs'>{selectedpackagename1}</td>
                                                         </tr>
@@ -1688,14 +1719,17 @@ const AddTaxiBookings: React.FC = () => {
                                                 </div>
                                                 <table>
                                                     <tbody>
+                                                        {Employee_admin_id &&(
+                                                        <tr>
+                                                            <td className='mb-2 mr-2 preview text-xs title'> Select Booking Reason </td>
+                                                            <td className='mb-2 mr-2 preview text-xs'>{inputValues.selectReason2}</td>
+                                                        </tr>
+                                                        )}
                                                         <tr>
                                                             <td className='mb-2 mr-2 preview text-xs title'>Pickup city</td>
                                                             <td className='mb-2 mr-2 preview text-xs'>{Pickupcity2}</td>
                                                         </tr>
-                                                        {/* <tr>
-                                                            <td className='mb-2 mr-2 preview text-xs title'>Taxi Type </td>
-                                                            <td className='mb-2 mr-2 preview text-xs'>{selectedTaxiName1}</td>
-                                                        </tr> */}
+                                                        
                                                         <tr>
                                                             <td className='mb-2 mr-2 preview text-xs title'>Pickup Location</td>
                                                             <td className='mb-2 mr-2 preview text-xs'>{inputValues.pickupLocation2}</td>
@@ -1708,6 +1742,15 @@ const AddTaxiBookings: React.FC = () => {
                                                             <td className='mb-2 mr-2 preview text-xs title'>Pickup Date-Time</td>
                                                             <td className='mb-2 mr-2 preview text-xs'>{formatDateTimeToDDMMYYYYHHMM(inputValues.pickupDateTime2)}</td>
                                                         </tr>
+                                                        {has_assessment_codes &&(
+                                                        <><tr>
+                                                                <td className='mb-2 mr-2 preview text-xs title'>Assessment City</td>
+                                                                <td className='mb-2 mr-2 preview text-xs'>{inputValues.assessment_city2}</td>
+                                                            </tr><tr>
+                                                                    <td className='mb-2 mr-2 preview text-xs title'>Assessment Code</td>
+                                                                    <td className='mb-2 mr-2 preview text-xs'>{inputValues.assessment_code2}</td>
+                                                                </tr></>
+                                                        )}
                                                         <tr>
                                                             <td className='mb-2 mr-2 preview text-xs title'>Selected Package</td>
                                                             <td className='mb-2 mr-2 preview text-xs'>{selectedpackagename2}</td>
@@ -1811,6 +1854,12 @@ const AddTaxiBookings: React.FC = () => {
                                                 </div>
                                                 <table>
                                                     <tbody>
+                                                    {Employee_admin_id &&(
+                                                        <tr>
+                                                            <td className='mb-2 mr-2 preview text-xs title'> Select Booking Reason </td>
+                                                            <td className='mb-2 mr-2 preview text-xs'>{inputValues.selectReason3}</td>
+                                                        </tr>
+                                                        )}
                                                         <tr>
                                                             <td className='mb-2 mr-2 preview text-xs title'>Pickup city</td>
                                                             <td className='mb-2 mr-2 preview text-xs'>{Pickupcity3}</td>
@@ -1831,6 +1880,15 @@ const AddTaxiBookings: React.FC = () => {
                                                             <td className='mb-2 mr-2 preview text-xs title'>Pickup Date-Time</td>
                                                             <td className='mb-2 mr-2 preview text-xs'>{formatDateTimeToDDMMYYYYHHMM(inputValues.pickupDateTime3)}</td>
                                                         </tr>
+                                                        {has_assessment_codes &&(
+                                                        <><tr>
+                                                                <td className='mb-2 mr-2 preview text-xs title'>Assessment City</td>
+                                                                <td className='mb-2 mr-2 preview text-xs'>{inputValues.assessment_city3}</td>
+                                                            </tr><tr>
+                                                                    <td className='mb-2 mr-2 preview text-xs title'>Assessment Code</td>
+                                                                    <td className='mb-2 mr-2 preview text-xs'>{inputValues.assessment_code3}</td>
+                                                                </tr></>
+                                                        )}
                                                         {/* <tr>
                                                             <td className='mb-2 mr-2 preview text-xs title'>Selected Package</td>
                                                             <td className='mb-2 mr-2 preview text-xs'>{selectedpackagename2}</td>
@@ -2333,7 +2391,7 @@ const AddTaxiBookings: React.FC = () => {
                                 <form className="md:space-y-0.5 ml-3 " onSubmit={validateForm2}>
                                     <div className="grid lg:grid-cols-2  p-2 gap-5 Add_form">
                                         <div className="lg:grid-rows-6 ">
-                                            {Employee_admin_id && (
+                                            {/* {Employee_admin_id && ( */}
                                                 <div className="flex flex-row items-center w-full gap-4 mt-5">
                                                     <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                                         Select Booking Reason<span>*</span>
@@ -2358,7 +2416,7 @@ const AddTaxiBookings: React.FC = () => {
                                                         {reqerrors.selectReason2 && <div className="error">{reqerrors.selectReason2}</div>}
                                                     </div>
                                                 </div>
-                                            )}
+                                            {/* )} */}
                                             <div className="flex flex-row items-center w-full gap-4 mt-5">
                                                 <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                                     Pickup City<span>*</span>

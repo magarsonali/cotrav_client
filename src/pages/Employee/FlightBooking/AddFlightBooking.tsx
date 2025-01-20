@@ -131,7 +131,7 @@ const AddTaxiBookings: React.FC = () => {
     const [loading, setLoading] = useState(true);
     const employee_mail = localStorage.getItem('userEmail') || '';
     const employee_id = localStorage.getItem(`${currentRole}_userID`) || '';
-    const userName = localStorage.getItem('userName') || '';
+    const userName = localStorage.getItem(`${currentRole}_userName`) || '';
     const employee_contact = localStorage.getItem('contact') || '';
     // const [city, setCity] = useState<string>('');
     const isRtl = useSelector((state: IRootState) => state.themeConfig.rtlClass) === 'rtl' ? true : false;
@@ -840,6 +840,15 @@ const preview=()=>{
                                                             <td className='mb-2 mr-2 preview text-xs title'>Return Date</td>
                                                             <td className='mb-2 mr-2 preview text-xs'>{formatDate2(inputValues.Return_DateTime)}</td>
                                                         </tr>
+                                                        )}
+                                                          {has_assessment_codes &&(
+                                                        <><tr>
+                                                                <td className='mb-2 mr-2 preview text-xs title'>Assessment City</td>
+                                                                <td className='mb-2 mr-2 preview text-xs'>{inputValues.assessment_city}</td>
+                                                            </tr><tr>
+                                                                    <td className='mb-2 mr-2 preview text-xs title'>Assessment Code</td>
+                                                                    <td className='mb-2 mr-2 preview text-xs'>{inputValues.assessment_code}</td>
+                                                                </tr></>
                                                         )}
                                                         <tr>
                                                             <td className='mb-2 mr-2 preview text-xs title'>Preferred Flight</td>

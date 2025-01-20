@@ -1080,16 +1080,28 @@ const AddHotelBookings: React.FC = () => {
                                                             <td className='mb-2 mr-2 preview text-xs title'>Room Occupancy</td>
                                                             <td className='mb-2 mr-2 preview text-xs'>{inputValues.room_occupancy}</td>
                                                         </tr>
-                                                        {/* <tr>
-                                                            <td className='mb-2 mr-2 preview text-xs title'>Departure Date</td>
-                                                            <td className='mb-2 mr-2 preview text-xs'>{formatDate2(Departuredate)   }</td>
-                                                        </tr>
-                                                        {Return && (
+                                                        {admin_id_1 &&(
+                                                            <>
                                                         <tr>
-                                                            <td className='mb-2 mr-2 preview text-xs title'>Return Date</td>
-                                                            <td className='mb-2 mr-2 preview text-xs'>{formatDate2(inputValues.Return_DateTime)}</td>
+                                                            <td className='mb-2 mr-2 preview text-xs title'>Room Type 1</td>
+                                                            <td className='mb-2 mr-2 preview text-xs'>{inputValues.Room_type1}</td>
                                                         </tr>
-                                                        )} */}
+                                                  
+                                                        <tr>
+                                                            <td className='mb-2 mr-2 preview text-xs title'>Room Type 2</td>
+                                                            <td className='mb-2 mr-2 preview text-xs'>{inputValues.Room_type2}</td>
+                                                        </tr>
+                                                        </>
+                                                        )}
+                                                          {has_assessment_codes &&(
+                                                        <><tr>
+                                                                <td className='mb-2 mr-2 preview text-xs title'>Assessment City</td>
+                                                                <td className='mb-2 mr-2 preview text-xs'>{inputValues.assessment_city}</td>
+                                                            </tr><tr>
+                                                                    <td className='mb-2 mr-2 preview text-xs title'>Assessment Code</td>
+                                                                    <td className='mb-2 mr-2 preview text-xs'>{inputValues.assessment_code}</td>
+                                                                </tr></>
+                                                        )}
                                                         <tr>
                                                             <td className='mb-2 mr-2 preview text-xs title'>Preferred Hotel</td>
                                                             <td className='mb-2 mr-2 preview text-xs'>{inputValues.Preferred}</td>
@@ -1531,8 +1543,8 @@ const AddHotelBookings: React.FC = () => {
                                         // onBlur={() => handleInputBlur('Room_type1')}
                                     >
                                         <option value="">--select--</option>
-                                        <option value="1">Bucket 0</option>
-                                        <option value="2">Bucket 1</option>
+                                        <option value="Bucket 0">Bucket 0</option>
+                                        <option value="Bucket 1">Bucket 1</option>
                                     </select>
                                     {errors.Room_type1 && <p style={{ color: 'red', fontSize: '10px' }}>{String(errors.Room_type1.message)}</p>}
                                 </div>

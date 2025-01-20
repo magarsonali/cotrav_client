@@ -2291,6 +2291,12 @@ const AddTaxiBookings: React.FC = () => {
                                                 </div>
                                                 <table>
                                                     <tbody>
+                                                    {spoc_admin_id &&(
+                                                        <tr>
+                                                            <td className='mb-2 mr-2 preview text-xs title'> Select Booking Reason </td>
+                                                            <td className='mb-2 mr-2 preview text-xs'>{inputValues.selectReason}</td>
+                                                        </tr>
+                                                        )}
                                                         <tr>
                                                             <td className='mb-2 mr-2 preview text-xs title'>Pickup city</td>
                                                             <td className='mb-2 mr-2 preview text-xs'>{Pickupcity1}</td>
@@ -2311,10 +2317,35 @@ const AddTaxiBookings: React.FC = () => {
                                                             <td className='mb-2 mr-2 preview text-xs title'>Pickup Date-Time</td>
                                                             <td className='mb-2 mr-2 preview text-xs'>{inputValues.pickupDateTime}</td>
                                                         </tr>
+                                                        {/* {Employee_admin_id && (
+                                                        <>
+                                                         <tr>
+                                                            <td className='mb-2 mr-2 preview text-xs title'>Suggested Package</td>
+                                                            <td className='mb-2 mr-2 preview text-xs'>{suggestedPackage}</td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td className='mb-2 mr-2 preview text-xs title'> Expected kms Usage</td>
+                                                            <td className='mb-2 mr-2 preview text-xs'>{inputValues.expectedKmsUsage}</td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td className='mb-2 mr-2 preview text-xs title'>Expected Hours Usage</td>
+                                                            <td className='mb-2 mr-2 preview text-xs'>{inputValues.expectedHoursUsage}</td>
+                                                        </tr>
+                                                        </>
+                                                        )} */}
                                                         <tr>
                                                             <td className='mb-2 mr-2 preview text-xs title'>Selected Package</td>
                                                             <td className='mb-2 mr-2 preview text-xs'>{selectedpackagename1}</td>
                                                         </tr>
+                                                        {has_assessment_codes &&(
+                                                        <><tr>
+                                                                <td className='mb-2 mr-2 preview text-xs title'>Assessment City</td>
+                                                                <td className='mb-2 mr-2 preview text-xs'>{inputValues.assessment_city}</td>
+                                                            </tr><tr>
+                                                                    <td className='mb-2 mr-2 preview text-xs title'>Assessment Code</td>
+                                                                    <td className='mb-2 mr-2 preview text-xs'>{inputValues.assessment_code}</td>
+                                                                </tr></>
+                                                        )}
                                                         <tr>
                                                             <td className='mb-2 mr-2 preview text-xs title'>Booking Reason</td>
                                                             <td className='mb-2 mr-2 preview text-xs'>{inputValues.bookingReason}</td>
