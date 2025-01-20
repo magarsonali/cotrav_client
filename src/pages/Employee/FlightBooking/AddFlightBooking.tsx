@@ -836,36 +836,36 @@ const handleTrvaelPolicy = () => {
                                                 {employee_is_hotel && (
                                                     <tr>
                                                         <td className="border border-gray-300 text-xs px-4 py-2">Accommodation</td>
-                                                        <td className="border border-gray-300 text-xs px-4 py-2">₹[Hotel_Max_Limit] per night</td>
-                                                        <td className="border border-gray-300 text-xs px-4 py-2">Stay at company-approved hotels within this limit</td>
+                                                        <td className="border border-gray-300 text-xs px-4 py-2">NA</td>
+                                                        <td className="border border-gray-300 text-xs px-4 py-2">NA</td>
                                                     </tr>
                                                 )}
                                                 {employee_is_flight && (
                                                     <tr>
                                                         <td className="border border-gray-300 text-xs px-4 py-2">Flights</td>
-                                                        <td className="border border-gray-300 text-xs px-4 py-2">₹[Flight_Max_Limit] per tript</td>
-                                                        <td className="border border-gray-300 text-xs px-4 py-2">₹[Flight_Max_Limit] per trip</td>
+                                                        <td className="border border-gray-300 text-xs px-4 py-2">NA</td>
+                                                        <td className="border border-gray-300 text-xs px-4 py-2">NA</td>
                                                     </tr>
                                                 )}
                                                 {(employee_is_local || employee_is_outstation || employee_is_radio) && (
                                                     <tr>
                                                         <td className="border border-gray-300 text-xs px-4 py-2">Cab/Car Rentals</td>
-                                                        <td className="border border-gray-300 text-xs px-4 py-2">₹[Cab_Max_Limit] per trip</td>
-                                                        <td className="border border-gray-300 text-xs px-4 py-2">Permitted Types: (e.g., Sedan, SUV)</td>
+                                                        <td className="border border-gray-300 text-xs px-4 py-2">NA</td>
+                                                        <td className="border border-gray-300 text-xs px-4 py-2">NA</td>
                                                     </tr>
                                                 )}
                                                 {employee_is_train && (
                                                     <tr>
                                                         <td className="border border-gray-300 text-xs px-4 py-2">Train Travel</td>
-                                                        <td className="border border-gray-300 text-xs px-4 py-2">₹[Train_Max_Limit] per trip</td>
-                                                        <td className="border border-gray-300 text-xs px-4 py-2">Eligible Class: (e.g., AC 2-Tier)</td>
+                                                        <td className="border border-gray-300 text-xs px-4 py-2">NA</td>
+                                                        <td className="border border-gray-300 text-xs px-4 py-2">NA</td>
                                                     </tr>
                                                 )}
                                                 {employee_is_bus && (
                                                     <tr>
                                                         <td className="border border-gray-300 text-xs px-4 py-2">Bus Travel</td>
-                                                        <td className="border border-gray-300 text-xs px-4 py-2">₹[Bus_Max_Limit] per trip</td>
-                                                        <td className="border border-gray-300 text-xs px-4 py-2">Permitted Categories: (e.g., AC, Sleeper)</td>
+                                                        <td className="border border-gray-300 text-xs px-4 py-2">NA</td>
+                                                        <td className="border border-gray-300 text-xs px-4 py-2">NA</td>
                                                     </tr>
                                                 )}
                                             </tbody>
