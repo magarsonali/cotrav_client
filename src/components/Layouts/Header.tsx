@@ -189,7 +189,7 @@ const Header: React.FC = () => {
                     [`${lowerCaseRole}_group_id`]: roleData.data.group_id,
                     [`${lowerCaseRole}_userName`]: roleData.data.employee_name,
                     [`${lowerCaseRole}_userID`]: roleData.data.employee_id,
-                    [`${lowerCaseRole}_company_name`]: roleData.data.corportae_name,
+                    [`${lowerCaseRole}_company_name`]: roleData.data.corporate_name,
                 };
             
                 // Set localStorage values and log them

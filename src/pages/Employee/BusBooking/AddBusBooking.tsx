@@ -94,7 +94,7 @@ const AddBusBookings: React.FC = () => {
     const [asseCity, setAsseCity] = useState<Assessment_city[]>([]);
     const [employee, setEmployee] = useState<Employee[]>([]);
     const [modal1, setModal1] = useState(false);
-    const [modal2, setModal2] = useState(false);
+   
     const [reqerrors, setReqErrors] = useState<Partial<InputState>>({});
     // const isRtl = useSelector((state: IRootState) => state.themeConfig.rtlClass) === 'rtl' ? true : false;
     const currentRole = localStorage.getItem('currentRole');
@@ -109,9 +109,16 @@ const AddBusBookings: React.FC = () => {
     const employee_mail = localStorage.getItem('userEmail') || '';
     const employee_id = localStorage.getItem(`${currentRole}_userID`) || '';
     const userName = localStorage.getItem(`${currentRole}_userName`) || '';
-    const company_name = localStorage.getItem('company_name') || '';
     const employee_contact = localStorage.getItem('contact') || '';
-
+    const employee_is_bus = localStorage.getItem('employee_is_bus')=='1';
+    const employee_is_flight = localStorage.getItem('employee_is_flight')=='1';
+    const employee_is_hotel = localStorage.getItem('employee_is_hotel')=='1';
+    const employee_is_local = localStorage.getItem('employee_is_local')=='1';
+    const employee_is_outstation = localStorage.getItem('employee_is_outstation')=='1';
+    const employee_is_radio = localStorage.getItem('employee_is_radio')=='1';
+    const employee_is_train = localStorage.getItem('employee_is_train')=='1';
+    const company_name = localStorage.getItem(`${currentRole}_company_name`) || '';
+    const [modal2, setModal2] = useState(false);
     const isRtl = useSelector((state: IRootState) => state.themeConfig.rtlClass) === 'rtl' ? true : false;
     // console.log(group_id);
     useEffect(() => {
@@ -654,32 +661,41 @@ const AddBusBookings: React.FC = () => {
                                                 </tr>
 
                                                 <tbody className="table_border">
+                                                    {employee_is_hotel && (
                                                     <tr>
                                                         <td className="border border-gray-300 text-xs px-4 py-2">Accommodation</td>
                                                         <td className="border border-gray-300 text-xs px-4 py-2">₹[Hotel_Max_Limit] per night</td>
                                                         <td className="border border-gray-300 text-xs px-4 py-2">Stay at company-approved hotels within this limit</td>
                                                     </tr>
-
+                                                    )}
+                                                {employee_is_flight && (
                                                     <tr>
                                                         <td className="border border-gray-300 text-xs px-4 py-2">Flights</td>
                                                         <td className="border border-gray-300 text-xs px-4 py-2">₹[Flight_Max_Limit] per tript</td>
                                                         <td className="border border-gray-300 text-xs px-4 py-2">₹[Flight_Max_Limit] per trip</td>
                                                     </tr>
+                                                )}
+                                                 {(employee_is_local || employee_is_outstation || employee_is_radio) && (
                                                     <tr>
                                                         <td className="border border-gray-300 text-xs px-4 py-2">Cab/Car Rentals</td>
                                                         <td className="border border-gray-300 text-xs px-4 py-2">₹[Cab_Max_Limit] per trip</td>
                                                         <td className="border border-gray-300 text-xs px-4 py-2">Permitted Types: (e.g., Sedan, SUV)</td>
                                                     </tr>
+                                                    )}
+                                                    {employee_is_train && (
                                                     <tr>
                                                         <td className="border border-gray-300 text-xs px-4 py-2">Train Travel</td>
                                                         <td className="border border-gray-300 text-xs px-4 py-2">₹[Train_Max_Limit] per trip</td>
                                                         <td className="border border-gray-300 text-xs px-4 py-2">Eligible Class: (e.g., AC 2-Tier)</td>
-                                                    </tr>
+                                                    </tr> 
+                                                    )}
+                                                    {employee_is_bus && (
                                                     <tr>
                                                         <td className="border border-gray-300 text-xs px-4 py-2">Bus Travel</td>
                                                         <td className="border border-gray-300 text-xs px-4 py-2">₹[Bus_Max_Limit] per trip</td>
                                                         <td className="border border-gray-300 text-xs px-4 py-2">Permitted Categories: (e.g., AC, Sleeper)</td>
                                                     </tr>
+                                                    )}
                                                 </tbody>
                                             </table>
                                             <br></br>
@@ -707,26 +723,34 @@ const AddBusBookings: React.FC = () => {
                                             </p><br></br>
                                             <table className="table-auto w-full">
                                             <tbody className="">
+                                                {employee_is_flight && (
                                                 <tr className="">
                                                     <th className="border border-gray-300 text-xs px-4 py-2">Flight</th>
                                                     <td className="border border-gray-300 text-xs px-4 py-2">flight@cotrav.co</td>
                                                     
                                                 </tr>
+                                                )}
+                                                {employee_is_hotel && (
                                                 <tr className="">
                                                     <th className="border border-gray-300 text-xs px-4 py-2">Hotel</th>
                                                     <td className="border border-gray-300 text-xs px-4 py-2">hotel@cotrav.co</td>
                                                     
                                                 </tr>
+                                                )}
+                                              {(employee_is_local || employee_is_outstation || employee_is_radio) && (
                                                 <tr className="">
                                                     <th className="border border-gray-300 text-xs px-4 py-2">Cab</th>
                                                     <td className="border border-gray-300 text-xs px-4 py-2">cab@cotrav.co</td>
                                                     
                                                 </tr>
+                                                )}
+                                                {(employee_is_bus || employee_is_train) && (
                                                 <tr className="">
                                                     <th className="border border-gray-300 text-xs px-4 py-2">Bus/Train</th>
                                                     <td className="border border-gray-300 text-xs px-4 py-2">ticketing@cotrav.co</td>
                                                     
                                                 </tr>
+                                                )}
 
                                                
                                                   
@@ -746,9 +770,9 @@ const AddBusBookings: React.FC = () => {
                                                 >
                                                     Back
                                                 </button>
-                                                <button type="button" className="btn btn-success success test2" onClick={OnSubmit} disabled={buttonDisabled}>
+                                                {/* <button type="button" className="btn btn-success success test2" onClick={OnSubmit} disabled={buttonDisabled}>
                                                     Confirm
-                                                </button>
+                                                </button> */}
                                             </div>
                                         </div>
                                     </Dialog.Panel>

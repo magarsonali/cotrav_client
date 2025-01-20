@@ -105,6 +105,16 @@ const AddHotelBookings: React.FC = () => {
     const employee_id = localStorage.getItem(`${currentRole}_userID`) || '';
     const userName = localStorage.getItem(`${currentRole}_userName`) || '';
     const employee_contact = localStorage.getItem('contact') || '';
+     const employee_is_bus = localStorage.getItem('employee_is_bus')=='1';
+        const employee_is_flight = localStorage.getItem('employee_is_flight')=='1';
+        const employee_is_hotel = localStorage.getItem('employee_is_hotel')=='1';
+        const employee_is_local = localStorage.getItem('employee_is_local')=='1';
+        const employee_is_outstation = localStorage.getItem('employee_is_outstation')=='1';
+        const employee_is_radio = localStorage.getItem('employee_is_radio')=='1';
+        const employee_is_train = localStorage.getItem('employee_is_train')=='1';
+        const company_name = localStorage.getItem(`${currentRole}_company_name`) || '';
+        console.log(currentRole);
+        const [modal2, setModal2] = useState(false);
 
     const {
         register,
@@ -770,14 +780,197 @@ const AddHotelBookings: React.FC = () => {
 
     const handleClear = () => {
         setModal1(false);
+        setModal2(false);
     }
     const formatDateTime = (dateTime: any) => {
         const [date, time] = dateTime.split(' ');
         const [year, month, day] = date.split('-');
         return `${day}-${month}-${year} ${time}`;
     };
+    const handleTrvaelPolicy = () => {
+        setModal2(true);
+    };
     return (
         <div>
+             <div className="mb-5">
+                <Transition appear show={modal2} as={Fragment}>
+                    <Dialog as="div" open={modal2} onClose={() => {}}>
+                        <Transition.Child
+                            as={Fragment}
+                            enter="ease-out duration-300"
+                            enterFrom="opacity-0"
+                            enterTo="opacity-100"
+                            leave="ease-in duration-200"
+                            leaveFrom="opacity-100"
+                            leaveTo="opacity-0"
+                        >
+                            <div className="fixed inset-0" />
+                        </Transition.Child>
+
+                        <div className="fixed inset-0 z-[999] overflow-y-auto bg-[black]/60">
+                            <div className="testste flex min-h-screen items-start justify-center px-4">
+                                <Transition.Child
+                                    as={Fragment}
+                                    enter="ease-out duration-300"
+                                    enterFrom="opacity-0 scale-95"
+                                    enterTo="opacity-100 scale-100"
+                                    leave="ease-in duration-200"
+                                    leaveFrom="opacity-100 scale-100"
+                                    leaveTo="opacity-0 scale-95"
+                                >
+                                    <Dialog.Panel as="div" className="panel my-8 w-full max-w-lg overflow-hidden rounded-lg border-0 p-0 text-black dark:text-white-dark">
+                                        <div className="flex items-center justify-between bg-[#fbfbfb] px-5 py-3 dark:bg-[#121c2c]">
+                                            <div className="text-sm font-bold">Travel Policy Overview</div>
+                                            <button
+                                                type="button"
+                                                className="text-white-dark hover:text-dark"
+                                                style={{ color: 'red' }}
+                                                onClick={() => {
+                                                    handleClear();
+                                                }}
+                                            >
+                                                <IconX />
+                                            </button>
+                                        </div>
+                                        <div className="p-4">
+                                            <p className="text-sm font-semibold">Welcome, {userName}!</p>
+                                           
+                                            <p className="text-xs">
+                                                Here’s a snapshot of your travel policy as defined by <span className="font-bold">{company_name} </span>. These guidelines ensure your travel bookings
+                                                comply with your organization’s policies while leveraging the seamless booking experience powered by <span className="font-bold">CoTrav</span>
+                                            </p>
+                                            <br></br>
+                                            <h6 className="font-semibold text-sm">Your Travel Policy Details</h6>
+                                            {/* <br></br> */}
+                                            <table className="table-auto w-full">
+                                                <tr className="">
+                                                    <th className="border border-gray-300 text-xs px-4 py-2">Booking Type</th>
+                                                    <th className="border border-gray-300 text-xs px-4 py-2">Maximum Limit</th>
+                                                    <th className="border border-gray-300 text-xs px-4 py-2">Eligibility/Details</th>
+                                                </tr>
+
+                                                <tbody className="table_border">
+                                                    {employee_is_hotel && (
+                                                    <tr>
+                                                        <td className="border border-gray-300 text-xs px-4 py-2">Accommodation</td>
+                                                        <td className="border border-gray-300 text-xs px-4 py-2">₹[Hotel_Max_Limit] per night</td>
+                                                        <td className="border border-gray-300 text-xs px-4 py-2">Stay at company-approved hotels within this limit</td>
+                                                    </tr>
+                                                    )}
+                                                {employee_is_flight && (
+                                                    <tr>
+                                                        <td className="border border-gray-300 text-xs px-4 py-2">Flights</td>
+                                                        <td className="border border-gray-300 text-xs px-4 py-2">₹[Flight_Max_Limit] per tript</td>
+                                                        <td className="border border-gray-300 text-xs px-4 py-2">₹[Flight_Max_Limit] per trip</td>
+                                                    </tr>
+                                                )}
+                                                 {(employee_is_local || employee_is_outstation || employee_is_radio) && (
+                                                    <tr>
+                                                        <td className="border border-gray-300 text-xs px-4 py-2">Cab/Car Rentals</td>
+                                                        <td className="border border-gray-300 text-xs px-4 py-2">₹[Cab_Max_Limit] per trip</td>
+                                                        <td className="border border-gray-300 text-xs px-4 py-2">Permitted Types: (e.g., Sedan, SUV)</td>
+                                                    </tr>
+                                                    )}
+                                                    {employee_is_train && (
+                                                    <tr>
+                                                        <td className="border border-gray-300 text-xs px-4 py-2">Train Travel</td>
+                                                        <td className="border border-gray-300 text-xs px-4 py-2">₹[Train_Max_Limit] per trip</td>
+                                                        <td className="border border-gray-300 text-xs px-4 py-2">Eligible Class: (e.g., AC 2-Tier)</td>
+                                                    </tr> 
+                                                    )}
+                                                    {employee_is_bus && (
+                                                    <tr>
+                                                        <td className="border border-gray-300 text-xs px-4 py-2">Bus Travel</td>
+                                                        <td className="border border-gray-300 text-xs px-4 py-2">₹[Bus_Max_Limit] per trip</td>
+                                                        <td className="border border-gray-300 text-xs px-4 py-2">Permitted Categories: (e.g., AC, Sleeper)</td>
+                                                    </tr>
+                                                    )}
+                                                </tbody>
+                                            </table>
+                                            <br></br>
+                                            <h6 className="font-semibold">Important Notes</h6>
+                                            <ul className="text-xs list-disc pl-5">
+                                                <li>
+                                                    These policies are set by <span className="font-bold">{company_name}</span> and enforced through <span className="font-bold">CoTrav</span> to ensure
+                                                    compliance and convenience.
+                                                </li>
+                                                <li>
+                                                    For exceptions or special approvals, kindly contact your Travel Manager or the Approvals Team at <span className="font-bold">{company_name}</span>.
+                                                </li>
+                                                <li>
+                                                    All bookings made through the <span className="font-bold">CoTrav</span> portal are monitored for alignment with your company policy to enable smooth
+                                                    approvals and reimbursements.
+                                                </li>
+                                            </ul>
+
+                                            <br></br>
+
+                                            <h6 className="font-semibold">Need Help?</h6>
+                                            <p className="text-xs">
+                                                For support with booking or understanding your travel policy, feel free to reach out to your{' '}
+                                                <span className="font-bold"> CoTrav Relationship Manage</span> or <span className="font-bold">Support Team at </span>:
+                                            </p><br></br>
+                                            <table className="table-auto w-full">
+                                            <tbody className="">
+                                                {employee_is_flight && (
+                                                <tr className="">
+                                                    <th className="border border-gray-300 text-xs px-4 py-2">Flight</th>
+                                                    <td className="border border-gray-300 text-xs px-4 py-2">flight@cotrav.co</td>
+                                                    
+                                                </tr>
+                                                )}
+                                                {employee_is_hotel && (
+                                                <tr className="">
+                                                    <th className="border border-gray-300 text-xs px-4 py-2">Hotel</th>
+                                                    <td className="border border-gray-300 text-xs px-4 py-2">hotel@cotrav.co</td>
+                                                    
+                                                </tr>
+                                                )}
+                                              {(employee_is_local || employee_is_outstation || employee_is_radio) && (
+                                                <tr className="">
+                                                    <th className="border border-gray-300 text-xs px-4 py-2">Cab</th>
+                                                    <td className="border border-gray-300 text-xs px-4 py-2">cab@cotrav.co</td>
+                                                    
+                                                </tr>
+                                                )}
+                                                {(employee_is_bus || employee_is_train) && (
+                                                <tr className="">
+                                                    <th className="border border-gray-300 text-xs px-4 py-2">Bus/Train</th>
+                                                    <td className="border border-gray-300 text-xs px-4 py-2">ticketing@cotrav.co</td>
+                                                    
+                                                </tr>
+                                                )}
+
+                                               
+                                                  
+                                                    </tbody>
+                                                    </table>
+                                                    <br>
+                                                    </br>
+                                                    <p className='text-xs'>Travel responsibly and enjoy your journey!</p>
+
+                                            <div className="mt-4 flex items-center justify-end">
+                                                <button
+                                                    type="button"
+                                                    className="btn btn-danger danger test2 mr-2"
+                                                    onClick={() => {
+                                                        handleClear();
+                                                    }}
+                                                >
+                                                    Back
+                                                </button>
+                                                {/* <button type="button" className="btn btn-success success test2" onClick={OnSubmit} disabled={buttonDisabled}>
+                                                    Confirm
+                                                </button> */}
+                                            </div>
+                                        </div>
+                                    </Dialog.Panel>
+                                </Transition.Child>
+                            </div>
+                        </div>
+                    </Dialog>
+                </Transition>
+            </div>
             <div className="mb-5">
                 <Transition appear show={modal1} as={Fragment}>
                     <Dialog as="div" open={modal1} onClose={() => { }}>
@@ -1382,6 +1575,10 @@ const AddHotelBookings: React.FC = () => {
                     <br></br>
 
                     <div></div>
+                    <div className="text-center">
+                        <input type="checkbox" className="form-checkbox w-3 h-3" onClick={handleTrvaelPolicy} />
+                        Travel Policy
+                    </div>
                     {is_hotel_0 && <h6 className="red-text text-center">You do not have access to request Hotel Booking.</h6>}
 
                     {/* {has_auth_level && is_hotel && ( */}
