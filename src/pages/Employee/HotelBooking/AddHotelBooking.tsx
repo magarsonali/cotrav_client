@@ -486,8 +486,9 @@ const AddHotelBookings: React.FC = () => {
     };
     const formatForApi = (dateString: string) => {
         // Moment parsing and formatting to match the API's required format
-        return moment(dateString, 'DD-MM-YYYY hh:mm ').format('YYYY-MM-DD HH:mm');
+        return moment(dateString, 'DD-MM-YYYY hh:mm A').format('YYYY-MM-DD HH:mm');
     };
+    
 
     // console.log('Check-in:', inputValues.check_in);
     // console.log('Check-out:', inputValues.check_out);
@@ -538,7 +539,7 @@ const AddHotelBookings: React.FC = () => {
                 formData.append('city_id', selectedCityId || '');
                 formData.append('is_cotrav_taxivaxi', is_cotrav_taxivaxi);
 
-                console.log('Form Data:', formData.toString());
+                // console.log('Form Data:', formData.toString());
                 // console.log(inputValues.pickupDateTime);
                 const confirmation = await Swal.fire({
                     title: 'Confirm Booking',
@@ -745,7 +746,7 @@ const AddHotelBookings: React.FC = () => {
         const fieldError = (errors.employeeDetails as FieldErrors<Employee>[] | undefined)?.[index]?.[field];
         return fieldError ? (fieldError.message as string) : null;
     };
-    const requiredFields = ["Location", "check_in", "check_out", "number_of_days", "nearby_location", "Preferred", "bookingReason"];
+    const requiredFields = ["Location", "number_of_days", "nearby_location", "Preferred", "bookingReason"];
 
     // Check if all required fields are filled
     const checkAllFieldsFilled = () => {
@@ -1004,7 +1005,7 @@ const AddHotelBookings: React.FC = () => {
                                             />
                                         )}
                                     />
-                                    {errors.check_in && <p style={{ color: 'red', fontSize: '10px' }}>{String(errors.check_in.message)}</p>}
+                                    {/* {errors.check_in && <p style={{ color: 'red', fontSize: '10px' }}>{String(errors.check_in.message)}</p>} */}
                                 </div>
                             </div>
 
@@ -1016,14 +1017,14 @@ const AddHotelBookings: React.FC = () => {
                                     <Controller
                                         name="check_out"
                                         control={control}
-                                        rules={{
-                                            //   required: 'Choose the Check-out Date',
-                                            //   validate: (value) => {
-                                            //     const checkOut = moment(value, 'DD-MM-YYYY hh:mm A');
-                                            //     const checkIn = moment(inputValues.check_in, 'DD-MM-YYYY hh:mm A');
-                                            //     return checkOut.isAfter(checkIn.add(1, 'hour')) || 'Check-out must be at least 1 hour after Check-in';
-                                            //   },
-                                        }}
+                                        // rules={{
+                                        //       required: 'Choose the Check-out Date',
+                                        //       validate: (value) => {
+                                        //         const checkOut = moment(value, 'DD-MM-YYYY hh:mm A');
+                                        //         const checkIn = moment(inputValues.check_in, 'DD-MM-YYYY hh:mm A');
+                                        //         return checkOut.isAfter(checkIn.add(1, 'hour')) || 'Check-out must be at least 1 hour after Check-in';
+                                        //       },
+                                        // }}
                                         render={({ field }) => (
                                             <Flatpickr
                                                 options={{
@@ -1044,7 +1045,7 @@ const AddHotelBookings: React.FC = () => {
                                             />
                                         )}
                                     />
-                                    {errors.check_out && <p style={{ color: 'red', fontSize: '10px' }}>{String(errors.check_out.message)}</p>}
+                                    {/* {errors.check_out && <p style={{ color: 'red', fontSize: '10px' }}>{String(errors.check_out.message)}</p>} */}
                                 </div>
                             </div>
 
