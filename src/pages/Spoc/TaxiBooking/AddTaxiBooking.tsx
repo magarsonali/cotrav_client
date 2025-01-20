@@ -1757,7 +1757,7 @@ const AddTaxiBookings: React.FC = () => {
     };
 
     const [packages, setPackage] = useState<Package[]>([]);
-    const [suggestedPackage, setSuggestedPackage] = useState<Package[]>([]);
+    const [suggestedPackage, setSuggestedPackage] = useState([]);
 
     const showAlert = async (type: number) => {
         if (type === 1) {
@@ -2317,7 +2317,7 @@ const AddTaxiBookings: React.FC = () => {
                                                             <td className='mb-2 mr-2 preview text-xs title'>Pickup Date-Time</td>
                                                             <td className='mb-2 mr-2 preview text-xs'>{inputValues.pickupDateTime}</td>
                                                         </tr>
-                                                        {/* {Employee_admin_id && (
+                                                        {spoc_admin_id && (
                                                         <>
                                                          <tr>
                                                             <td className='mb-2 mr-2 preview text-xs title'>Suggested Package</td>
@@ -2332,7 +2332,7 @@ const AddTaxiBookings: React.FC = () => {
                                                             <td className='mb-2 mr-2 preview text-xs'>{inputValues.expectedHoursUsage}</td>
                                                         </tr>
                                                         </>
-                                                        )} */}
+                                                        )}
                                                         <tr>
                                                             <td className='mb-2 mr-2 preview text-xs title'>Selected Package</td>
                                                             <td className='mb-2 mr-2 preview text-xs'>{selectedpackagename1}</td>
@@ -2452,6 +2452,12 @@ const AddTaxiBookings: React.FC = () => {
                                                 </div>
                                                 <table>
                                                     <tbody>
+                                                    {spoc_admin_id &&(
+                                                        <tr>
+                                                            <td className='mb-2 mr-2 preview text-xs title'> Select Booking Reason </td>
+                                                            <td className='mb-2 mr-2 preview text-xs'>{inputValues.selectReason2}</td>
+                                                        </tr>
+                                                        )}
                                                         <tr>
                                                             <td className='mb-2 mr-2 preview text-xs title'>Pickup city</td>
                                                             <td className='mb-2 mr-2 preview text-xs'>{Pickupcity2}</td>
@@ -2472,6 +2478,15 @@ const AddTaxiBookings: React.FC = () => {
                                                             <td className='mb-2 mr-2 preview text-xs title'>Pickup Date-Time</td>
                                                             <td className='mb-2 mr-2 preview text-xs'>{inputValues.pickupDateTime2}</td>
                                                         </tr>
+                                                        {has_assessment_codes &&(
+                                                        <><tr>
+                                                                <td className='mb-2 mr-2 preview text-xs title'>Assessment City</td>
+                                                                <td className='mb-2 mr-2 preview text-xs'>{inputValues.assessment_city2}</td>
+                                                            </tr><tr>
+                                                                    <td className='mb-2 mr-2 preview text-xs title'>Assessment Code</td>
+                                                                    <td className='mb-2 mr-2 preview text-xs'>{inputValues.assessment_code2}</td>
+                                                                </tr></>
+                                                        )}
                                                         <tr>
                                                             <td className='mb-2 mr-2 preview text-xs title'>Selected Package</td>
                                                             <td className='mb-2 mr-2 preview text-xs'>{selectedpackagename2}</td>
@@ -2582,6 +2597,12 @@ const AddTaxiBookings: React.FC = () => {
                                                 </div>
                                                 <table>
                                                     <tbody>
+                                                    {spoc_admin_id &&(
+                                                        <tr>
+                                                            <td className='mb-2 mr-2 preview text-xs title'> Select Booking Reason </td>
+                                                            <td className='mb-2 mr-2 preview text-xs'>{inputValues.selectReason3}</td>
+                                                        </tr>
+                                                        )}
                                                         <tr>
                                                             <td className='mb-2 mr-2 preview text-xs title'>Pickup city</td>
                                                             <td className='mb-2 mr-2 preview text-xs'>{Pickupcity3}</td>
@@ -2606,6 +2627,15 @@ const AddTaxiBookings: React.FC = () => {
                                                             <td className='mb-2 mr-2 preview text-xs title'>Selected Package</td>
                                                             <td className='mb-2 mr-2 preview text-xs'>{selectedpackagename2}</td>
                                                         </tr> */}
+                                                           {has_assessment_codes &&(
+                                                        <><tr>
+                                                                <td className='mb-2 mr-2 preview text-xs title'>Assessment City</td>
+                                                                <td className='mb-2 mr-2 preview text-xs'>{inputValues.assessment_city3}</td>
+                                                            </tr><tr>
+                                                                    <td className='mb-2 mr-2 preview text-xs title'>Assessment Code</td>
+                                                                    <td className='mb-2 mr-2 preview text-xs'>{inputValues.assessment_code3}</td>
+                                                                </tr></>
+                                                        )}
                                                         <tr>
                                                             <td className='mb-2 mr-2 preview text-xs title'>Booking Reason</td>
                                                             <td className='mb-2 mr-2 preview text-xs'>{inputValues.bookingReason3}</td>
