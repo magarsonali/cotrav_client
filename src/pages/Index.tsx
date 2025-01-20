@@ -296,6 +296,7 @@ if (userAgent.includes('Edg/')) {
                 localStorage.setItem('employee_userName', roleData.employee_name);
                 localStorage.setItem('userEmail', roleData.employee_email);
                 localStorage.setItem('contact', roleData.employee_contact);
+                localStorage.setItem('employee_company_name', roleData.corporate_name);
                 localStorage.setItem('currentRole', 'employee');
                 // console.log(roleData.employee_id);
                 navigate('/Employee/Dashboard', { replace: true });
@@ -326,6 +327,7 @@ if (userAgent.includes('Edg/')) {
                 localStorage.setItem('currentRole', 'spoc');
                 localStorage.setItem('spoc_userName', roleData.employee_name);
                 localStorage.setItem('userEmail', roleData.email);
+                localStorage.setItem('spoc_company_name', roleData.corporate_name);
                 localStorage.setItem('contact', roleData.user_contact);
     // console.log(roleData.id);
                 navigate('/Spoc/Dashboard', { replace: true });
@@ -339,6 +341,7 @@ if (userAgent.includes('Edg/')) {
                 localStorage.setItem('contact', roleData.contact_no);
                 localStorage.setItem('spoc_access_token', roleData.access_token);
                 localStorage.setItem('userRole', 'approver1');
+                localStorage.setItem('approver1_company_name', roleData.corporate_name);
                 localStorage.setItem('approver1_admin_id', roleData.admin_id);
     
                 navigate('/Approver1/Dashboard', { replace: true });
@@ -350,6 +353,7 @@ if (userAgent.includes('Edg/')) {
                 localStorage.setItem('approver2_userName', roleData.employee_name);
                 localStorage.setItem('userEmail', roleData.email);
                 localStorage.setItem('contact', roleData.contact_no);
+                localStorage.setItem('approver2_company_name', roleData.corporate_name);
                 localStorage.setItem('approver2_access_token', roleData.access_token);
                 localStorage.setItem('userRole', 'approver2');
                 localStorage.setItem('approver2_admin_id', roleData.admin_id);
@@ -365,6 +369,7 @@ if (userAgent.includes('Edg/')) {
                 localStorage.setItem('token_timestamp', Date.now().toString());
                 localStorage.setItem('admin_admin_id', roleData.admin_id);
                 localStorage.setItem('userRole', 'admin');
+                localStorage.setItem('admin_company_name', roleData.corporate_name);
                 localStorage.setItem('has_assessment_codes', roleData.has_assessment_codes);
                 localStorage.setItem('admin_has_auth_level',roleData.has_auth_level);
                 navigate('/Admin/Dashboard', { replace: true });
