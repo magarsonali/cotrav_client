@@ -26,6 +26,8 @@ interface Passenger {
 }
 
 interface PackageData {
+    assessment_code: string;
+    created_type: null;
     taxivaxi_reject_time: string;
     auth_reject_time: string;
     spoc_cancel_date: string;
@@ -812,7 +814,7 @@ useEffect(() => {
                                                                 <tr>
                                                                     <td className="mb-5 mr-5 table-cell title">Approval Date | Time</td>
                                                                     <td className="mb-5 mr-5 table-cell">
-                                                                        {Data.auth_accept_time === '0000-00-00 00:00:00' || 'null'? 'NA' : formatDate(Data.auth_accept_time)}
+                                                                       {Data.auth_accept_time === '0000-00-00 00:00:00' || Data.auth_accept_time === 'NA' || Data.auth_accept_time === null ? 'NA' : formatDate(Data.auth_accept_time)}
                                                                     </td>
                                                                 </tr>
                                                                 <tr>
@@ -847,15 +849,21 @@ useEffect(() => {
                                                                     <td className="mb-5 mr-5 table-cell">{formatDateTime(rowData.time_range)}</td>
                                                                 </tr>
                                                                 <tr>
-                                                                    <td className="mb-5 mr-5 table-cell title">Booking Rasied By</td>
-                                                                    <td className="mb-5 mr-5 table-cell">{rowData.created_type}</td>
-                                                                </tr>
-                                                                {has_assessment_codes && (
-                                                                    <tr>
-                                                                        <td className="mb-5 mr-5 table-cell title">Assessment Code / Project Code:</td>
-                                                                        <td className="mb-5 mr-5 table-cell">{rowData.assessment_code}</td>
+                                                                        <td className="mb-5 mr-5 table-cell title">Booking Rasied By</td>
+                                                                        <td className="mb-5 mr-5 table-cell">
+                                                                            {Data.created_type === null || Data.created_type === 'NA' || Data.created_type === '' ? 'NA' : Data.created_type}
+                                                                        </td>
                                                                     </tr>
-                                                                )}
+                                                                    {has_assessment_codes && (
+                                                                        <tr>
+                                                                            <td className="mb-5 mr-5 table-cell title">Assessment Code</td>
+                                                                            <td className="mb-5 mr-5 table-cell">
+                                                                                {Data.assessment_code === null || Data.assessment_code === 'NA' || Data.assessment_code === ''
+                                                                                    ? 'NA'
+                                                                                    : Data.assessment_code}
+                                                                            </td>
+                                                                        </tr>
+                                                                    )}
                                                                 <tr>
                                                                     <td className="mb-5 mr-5 table-cell title">Booking Reason</td>
                                                                     <td className="mb-5 mr-5 table-cell">{rowData.reason_of_booking}</td>
@@ -990,7 +998,7 @@ useEffect(() => {
                                                                 <tr> 
                                                                     <td className="mb-5 mr-5 table-cell title">Approval Date | Time</td>
                                                                     <td className="mb-5 mr-5 table-cell">
-                                                                        {Data.auth_accept_time === '0000-00-00 00:00:00' || 'null'? 'NA' : formatDate(Data.auth_accept_time)}
+                                                                       {Data.auth_accept_time === '0000-00-00 00:00:00' || Data.auth_accept_time === 'NA' || Data.auth_accept_time === null ? 'NA' : formatDate(Data.auth_accept_time)}
                                                                     </td>
                                                                 </tr>
                                                                 <tr>
@@ -1025,15 +1033,21 @@ useEffect(() => {
                                                                     <td className="mb-5 mr-5 table-cell">{formatDateTime(rowData.time_range)}</td>
                                                                 </tr>
                                                                 <tr>
-                                                                    <td className="mb-5 mr-5 table-cell title">Booking Rasied By</td>
-                                                                    <td className="mb-5 mr-5 table-cell">{rowData.created_type}</td>
-                                                                </tr>
-                                                                {has_assessment_codes && (
-                                                                    <tr>
-                                                                        <td className="mb-5 mr-5 table-cell title">Assessment Code / Project Code:</td>
-                                                                        <td className="mb-5 mr-5 table-cell">{rowData.assessment_code}</td>
+                                                                        <td className="mb-5 mr-5 table-cell title">Booking Rasied By</td>
+                                                                        <td className="mb-5 mr-5 table-cell">
+                                                                            {Data.created_type === null || Data.created_type === 'NA' || Data.created_type === '' ? 'NA' : Data.created_type}
+                                                                        </td>
                                                                     </tr>
-                                                                )}
+                                                                    {has_assessment_codes && (
+                                                                        <tr>
+                                                                            <td className="mb-5 mr-5 table-cell title">Assessment Code</td>
+                                                                            <td className="mb-5 mr-5 table-cell">
+                                                                                {Data.assessment_code === null || Data.assessment_code === 'NA' || Data.assessment_code === ''
+                                                                                    ? 'NA'
+                                                                                    : Data.assessment_code}
+                                                                            </td>
+                                                                        </tr>
+                                                                    )}
                                                                 <tr>
                                                                     <td className="mb-5 mr-5 table-cell title">Booking Reason</td>
                                                                     <td className="mb-5 mr-5 table-cell">{rowData.reason_of_booking}</td>
@@ -1169,7 +1183,7 @@ useEffect(() => {
                                                                 <tr>
                                                                     <td className="mb-5 mr-5 table-cell title ">Approval Date | Time</td>
                                                                     <td className="mb-5 mr-5 table-cell">
-                                                                        {Data.auth_accept_time === '0000-00-00 00:00:00' || 'null'? 'NA' : formatDate(Data.auth_accept_time)}
+                                                                       {Data.auth_accept_time === '0000-00-00 00:00:00' || Data.auth_accept_time === 'NA' || Data.auth_accept_time === null ? 'NA' : formatDate(Data.auth_accept_time)}
                                                                     </td>
                                                                 </tr>
                                                                 <tr>
@@ -1204,15 +1218,21 @@ useEffect(() => {
                                                                     <td className="mb-5 mr-5 table-cell">{formatDateTime(rowData.time_range)}</td>
                                                                 </tr>
                                                                 <tr>
-                                                                    <td className="mb-5 mr-5 table-cell title">Booking Rasied By</td>
-                                                                    <td className="mb-5 mr-5 table-cell">{rowData.created_type}</td>
-                                                                </tr>
-                                                                {has_assessment_codes && (
-                                                                    <tr>
-                                                                        <td className="mb-5 mr-5 table-cell title">Assessment Code / Project Code:</td>
-                                                                        <td className="mb-5 mr-5 table-cell">{rowData.assessment_code}</td>
+                                                                        <td className="mb-5 mr-5 table-cell title">Booking Rasied By</td>
+                                                                        <td className="mb-5 mr-5 table-cell">
+                                                                            {Data.created_type === null || Data.created_type === 'NA' || Data.created_type === '' ? 'NA' : Data.created_type}
+                                                                        </td>
                                                                     </tr>
-                                                                )}
+                                                                    {has_assessment_codes && (
+                                                                        <tr>
+                                                                            <td className="mb-5 mr-5 table-cell title">Assessment Code</td>
+                                                                            <td className="mb-5 mr-5 table-cell">
+                                                                                {Data.assessment_code === null || Data.assessment_code === 'NA' || Data.assessment_code === ''
+                                                                                    ? 'NA'
+                                                                                    : Data.assessment_code}
+                                                                            </td>
+                                                                        </tr>
+                                                                    )}
                                                                 <tr>
                                                                     <td className="mb-5 mr-5 table-cell title">Booking Reason</td>
                                                                     <td className="mb-5 mr-5 table-cell">{rowData.reason_of_booking}</td>
@@ -1392,15 +1412,21 @@ useEffect(() => {
                                                                     <td className="mb-5 mr-5 table-cell">{formatDateTime(rowData.time_range)}</td>
                                                                 </tr>
                                                                 <tr>
-                                                                    <td className="mb-5 mr-5 table-cell title">Booking Rasied By</td>
-                                                                    <td className="mb-5 mr-5 table-cell">{rowData.created_type}</td>
-                                                                </tr>
-                                                                {has_assessment_codes && (
-                                                                    <tr>
-                                                                        <td className="mb-5 mr-5 table-cell title">Assessment Code / Project Code:</td>
-                                                                        <td className="mb-5 mr-5 table-cell">{rowData.assessment_code}</td>
+                                                                        <td className="mb-5 mr-5 table-cell title">Booking Rasied By</td>
+                                                                        <td className="mb-5 mr-5 table-cell">
+                                                                            {Data.created_type === null || Data.created_type === 'NA' || Data.created_type === '' ? 'NA' : Data.created_type}
+                                                                        </td>
                                                                     </tr>
-                                                                )}
+                                                                    {has_assessment_codes && (
+                                                                        <tr>
+                                                                            <td className="mb-5 mr-5 table-cell title">Assessment Code</td>
+                                                                            <td className="mb-5 mr-5 table-cell">
+                                                                                {Data.assessment_code === null || Data.assessment_code === 'NA' || Data.assessment_code === ''
+                                                                                    ? 'NA'
+                                                                                    : Data.assessment_code}
+                                                                            </td>
+                                                                        </tr>
+                                                                    )}
                                                                 <tr>
                                                                     <td className="mb-5 mr-5 table-cell title">Booking Reason</td>
                                                                     <td className="mb-5 mr-5 table-cell">{rowData.reason_of_booking}</td>
@@ -1537,7 +1563,7 @@ useEffect(() => {
                                                                 <tr>
                                                                     <td className="mb-5 mr-5 table-cell title">Approval Date | Time</td>
                                                                     <td className="mb-5 mr-5 table-cell">
-                                                                        {Data.auth_accept_time === '0000-00-00 00:00:00' || 'null'? 'NA' : formatDate(Data.auth_accept_time)}
+                                                                       {Data.auth_accept_time === '0000-00-00 00:00:00' || Data.auth_accept_time === 'NA' || Data.auth_accept_time === null ? 'NA' : formatDate(Data.auth_accept_time)}
                                                                     </td>
                                                                 </tr>
                                                                 <tr>
@@ -1580,15 +1606,21 @@ useEffect(() => {
                                                                     <td className="mb-5 mr-5 table-cell">{formatDateTime(rowData.time_range)}</td>
                                                                 </tr>
                                                                 <tr>
-                                                                    <td className="mb-5 mr-5 table-cell title">Booking Rasied By</td>
-                                                                    <td className="mb-5 mr-5 table-cell">{rowData.created_type}</td>
-                                                                </tr>
-                                                                {has_assessment_codes && (
-                                                                    <tr>
-                                                                        <td className="mb-5 mr-5 table-cell title">Assessment Code / Project Code:</td>
-                                                                        <td className="mb-5 mr-5 table-cell">{rowData.assessment_code}</td>
+                                                                        <td className="mb-5 mr-5 table-cell title">Booking Rasied By</td>
+                                                                        <td className="mb-5 mr-5 table-cell">
+                                                                            {Data.created_type === null || Data.created_type === 'NA' || Data.created_type === '' ? 'NA' : Data.created_type}
+                                                                        </td>
                                                                     </tr>
-                                                                )}
+                                                                    {has_assessment_codes && (
+                                                                        <tr>
+                                                                            <td className="mb-5 mr-5 table-cell title">Assessment Code</td>
+                                                                            <td className="mb-5 mr-5 table-cell">
+                                                                                {Data.assessment_code === null || Data.assessment_code === 'NA' || Data.assessment_code === ''
+                                                                                    ? 'NA'
+                                                                                    : Data.assessment_code}
+                                                                            </td>
+                                                                        </tr>
+                                                                    )}
                                                                 <tr>
                                                                     <td className="mb-5 mr-5 table-cell title">Booking Reason</td>
                                                                     <td className="mb-5 mr-5 table-cell">{rowData.reason_of_booking}</td>
@@ -1724,7 +1756,8 @@ useEffect(() => {
                                                                     </tr>
                                                                     <tr>
                                                                         <td className="mb-5 mr-5 table-cell title">Approval Date | Time </td>
-                                                                        <td className="mb-5 mr-5 table-cell">{formatDate(rowData.auth_accept_time)}</td>
+                                                                        {Data.auth_accept_time === '0000-00-00 00:00:00' || Data.auth_accept_time === 'NA' || Data.auth_accept_time === null ? 'NA' : formatDate(Data.auth_accept_time)}
+
                                                                     </tr>
                                                                     <tr>
                                                                         <td className="mb-5 mr-5 table-cell title">Booking Status</td>
@@ -1773,14 +1806,20 @@ useEffect(() => {
                                                                             </td>
                                                                         </tr>
                                                                     )}
-                                                                 <tr>
-                                                                    <td className="mb-5 mr-5 table-cell title">Booking Rasied By</td>
-                                                                    <td className="mb-5 mr-5 table-cell">{rowData.created_type}</td>
-                                                                </tr>
+                                                                  <tr>
+                                                                        <td className="mb-5 mr-5 table-cell title">Booking Rasied By</td>
+                                                                        <td className="mb-5 mr-5 table-cell">
+                                                                            {Data.created_type === null || Data.created_type === 'NA' || Data.created_type === '' ? 'NA' : Data.created_type}
+                                                                        </td>
+                                                                    </tr>
                                                                     {has_assessment_codes && (
                                                                         <tr>
-                                                                            <td className="mb-5 mr-5 table-cell title">Assessment Code / Project Code:</td>
-                                                                            <td className="mb-5 mr-5 table-cell">{rowData.assessment_code}</td>
+                                                                            <td className="mb-5 mr-5 table-cell title">Assessment Code</td>
+                                                                            <td className="mb-5 mr-5 table-cell">
+                                                                                {Data.assessment_code === null || Data.assessment_code === 'NA' || Data.assessment_code === ''
+                                                                                    ? 'NA'
+                                                                                    : Data.assessment_code}
+                                                                            </td>
                                                                         </tr>
                                                                     )}
                                                                     <tr>
@@ -2030,7 +2069,7 @@ useEffect(() => {
                                                                 <tr>
                                                                     <td className="mb-5 mr-5 table-cell title">Approval Date | Time</td>
                                                                     <td className="mb-5 mr-5 table-cell">
-                                                                        {rowData.auth_accept_time === '0000-00-00 00:00:00' || 'null'? 'NA' : formatDate(rowData.auth_accept_time)}
+                                                                       {Data.auth_accept_time === '0000-00-00 00:00:00' || Data.auth_accept_time === 'NA' || Data.auth_accept_time === null ? 'NA' : formatDate(Data.auth_accept_time)}
                                                                     </td>
                                                                 </tr>
                                                                 <tr>
@@ -2073,15 +2112,21 @@ useEffect(() => {
                                                                     <td className="mb-5 mr-5 table-cell">{formatDateTime(rowData.time_range)}</td>
                                                                 </tr>
                                                                 <tr>
-                                                                    <td className="mb-5 mr-5 table-cell title">Booking Rasied By</td>
-                                                                    <td className="mb-5 mr-5 table-cell">{rowData.created_type}</td>
-                                                                </tr>
-                                                                {has_assessment_codes && (
-                                                                    <tr>
-                                                                        <td className="mb-5 mr-5 table-cell title">Assessment Code / Project Code:</td>
-                                                                        <td className="mb-5 mr-5 table-cell">{rowData.assessment_code}</td>
+                                                                        <td className="mb-5 mr-5 table-cell title">Booking Rasied By</td>
+                                                                        <td className="mb-5 mr-5 table-cell">
+                                                                            {Data.created_type === null || Data.created_type === 'NA' || Data.created_type === '' ? 'NA' : Data.created_type}
+                                                                        </td>
                                                                     </tr>
-                                                                )}
+                                                                    {has_assessment_codes && (
+                                                                        <tr>
+                                                                            <td className="mb-5 mr-5 table-cell title">Assessment Code</td>
+                                                                            <td className="mb-5 mr-5 table-cell">
+                                                                                {Data.assessment_code === null || Data.assessment_code === 'NA' || Data.assessment_code === ''
+                                                                                    ? 'NA'
+                                                                                    : Data.assessment_code}
+                                                                            </td>
+                                                                        </tr>
+                                                                    )}
                                                                 <tr>
                                                                     <td className="mb-5 mr-5 table-cell title">Booking Reason</td>
                                                                     <td className="mb-5 mr-5 table-cell">{rowData.reason_of_booking}</td>
