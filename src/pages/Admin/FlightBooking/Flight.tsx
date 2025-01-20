@@ -1296,6 +1296,9 @@ const Flight: React.FC = () => {
                                             </button>
                                         </div>
                                         <div className="p-5">
+                                        <div className='mb-2 space-y-5 ml-2 item-center '>
+                                            <h1 style={{fontSize:'11px',color:'blue'}}>Please search using one parameter</h1>
+                                            </div>
                                         <form className="space-y-5 ml-2 item-center">
                                         <div className="flex sm:flex-row flex-col">
                                         <label htmlFor="bookingflight" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">

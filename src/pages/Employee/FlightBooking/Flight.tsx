@@ -703,19 +703,19 @@ const Flight: React.FC = () => {
                                                       return row.from_city; // or return an empty string, or a different JSX element
                                                     }
                                                   }},
-                                                  { accessor: 'to_city', title: 'To', sortable: true, render: (row) => {
-                                                    const isMobileView = window.innerWidth <= 768;
+                                                  { accessor: 'to_city', title: 'To City', sortable: true, render: (row) => {
+                                                    const isMobileView = window.innerWidth <= 768; // adjust the breakpoint value as needed
                                                     if (isMobileView) {
                                                       return (
                                                         <div className="table-row">
-                                                          <span className="label">To </span>
+                                                          <span className="label">To</span>
                                                           <span className="data">{row.to_city}</span>
                                                         </div>
                                                       );
                                                     } else {
                                                       return row.to_city; // or return an empty string, or a different JSX element
                                                     }
-                                                  } },
+                                                  }, },
                                                 { accessor: 'status_company', title: 'Client Approval Status', sortable: true,
                                                  render: (rowData) => {
                                                         const isMobileView = window.innerWidth <= 768;
@@ -909,19 +909,19 @@ const Flight: React.FC = () => {
                                                       return row.from_city; // or return an empty string, or a different JSX element
                                                     }
                                                   }},
-                                                  { accessor: 'to_city', title: 'To', sortable: true, render: (row) => {
-                                                    const isMobileView = window.innerWidth <= 768;
+                                                  { accessor: 'to_city', title: 'To City', sortable: true, render: (row) => {
+                                                    const isMobileView = window.innerWidth <= 768; // adjust the breakpoint value as needed
                                                     if (isMobileView) {
                                                       return (
                                                         <div className="table-row">
-                                                          <span className="label">To </span>
+                                                          <span className="label">To</span>
                                                           <span className="data">{row.to_city}</span>
                                                         </div>
                                                       );
                                                     } else {
                                                       return row.to_city; // or return an empty string, or a different JSX element
                                                     }
-                                                  } },
+                                                  }, },
                                                 { accessor: 'status_company', title: 'Client Approval Status', sortable: true,
                                                     render: (rowData) => {
                                                         const isMobileView = window.innerWidth <= 768;
@@ -1119,19 +1119,19 @@ const Flight: React.FC = () => {
                                                       return row.from_city; // or return an empty string, or a different JSX element
                                                     }
                                                   } },
-                                                  { accessor: 'to_city', title: 'To', sortable: true, render: (row) => {
-                                                    const isMobileView = window.innerWidth <= 768;
+                                                  { accessor: 'to_city', title: 'To City', sortable: true, render: (row) => {
+                                                    const isMobileView = window.innerWidth <= 768; // adjust the breakpoint value as needed
                                                     if (isMobileView) {
                                                       return (
                                                         <div className="table-row">
-                                                          <span className="label">To </span>
+                                                          <span className="label">To</span>
                                                           <span className="data">{row.to_city}</span>
                                                         </div>
                                                       );
                                                     } else {
                                                       return row.to_city; // or return an empty string, or a different JSX element
                                                     }
-                                                  } },
+                                                  }, },
                                                 { accessor: 'status_company', title: 'Client Approval Status', sortable: true , 
                                                     render: (rowData) => {
                                                         const isMobileView = window.innerWidth <= 768;
@@ -1331,19 +1331,19 @@ const Flight: React.FC = () => {
                                                       return row.from_city; // or return an empty string, or a different JSX element
                                                     }
                                                   } },
-                                                  { accessor: 'to_city', title: 'To', sortable: true, render: (row) => {
-                                                    const isMobileView = window.innerWidth <= 768;
+                                                  { accessor: 'to_city', title: 'To City', sortable: true, render: (row) => {
+                                                    const isMobileView = window.innerWidth <= 768; // adjust the breakpoint value as needed
                                                     if (isMobileView) {
                                                       return (
                                                         <div className="table-row">
-                                                          <span className="label">To </span>
+                                                          <span className="label">To</span>
                                                           <span className="data">{row.to_city}</span>
                                                         </div>
                                                       );
                                                     } else {
                                                       return row.to_city; // or return an empty string, or a different JSX element
                                                     }
-                                                  } },
+                                                  }, },
                                                 { accessor: 'status_company', title: 'Client Approval Status', sortable: true ,
                                                     render: (rowData) => {
                                                         const isMobileView = window.innerWidth <= 768;

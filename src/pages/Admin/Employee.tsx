@@ -1033,7 +1033,7 @@ const Employee: React.FC = () => {
                                                     </label>
                                                     <Select
                                                         id="serviceTypeSelect"
-                                                        className="Select input"
+                                                        className="Select input service-height"
                                                         // onChange={handleInputChange}
                                                         options={serviceTypeOptions}
                                                         isSearchable={true}
@@ -1310,7 +1310,7 @@ const Employee: React.FC = () => {
                                                     </label>
                                                     <Select
                                                         id="serviceTypeSelect"
-                                                        className="Select input"
+                                                        className="Select input "
                                                         // onChange={handleInputChange}
                                                         // onChange={handleChange}
                                                         options={serviceTypeOptions}
