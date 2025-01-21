@@ -1033,6 +1033,22 @@ const AddTrainBookings: React.FC = () => {
                         setModal1(true);
         }
     }
+    function formatDatePreivew(input:any) {
+        const date = new Date(input);
+    
+        // Format day, month, year
+        const day = date.getDate();
+        const month = date.toLocaleString('en-US', { month: 'short' });
+        const year = date.getFullYear();
+    
+        // Format time
+        const hours = date.getHours();
+        const minutes = date.getMinutes().toString().padStart(2, '0');
+        const period = hours >= 12 ? 'PM' : 'AM';
+        const formattedHours = hours % 12 || 12; // Convert 24-hour to 12-hour format
+    
+        return `${day} ${month} ${year} | ${formattedHours}:${minutes} ${period}`;
+    }
     return (
         <div>
              <div className="mb-5">
@@ -1093,11 +1109,11 @@ const AddTrainBookings: React.FC = () => {
                                                         </tr>
                                                         <tr>
                                                             <td className='mb-2 mr-2 preview text-xs title'>Pickup Time From</td>
-                                                            <td className='mb-2 mr-2 preview text-xs'>{inputValues.pickup_time_from}</td>
+                                                            <td className='mb-2 mr-2 preview text-xs'>{formatDatePreivew(inputValues.pickup_time_from)}</td>
                                                         </tr>
                                                         <tr>
                                                             <td className='mb-2 mr-2 preview text-xs title'>Pickup Time To</td>
-                                                            <td className='mb-2 mr-2 preview text-xs'>{inputValues.pickup_time_to}</td>
+                                                            <td className='mb-2 mr-2 preview text-xs'>{formatDatePreivew(inputValues.pickup_time_to)}</td>
                                                         </tr>
                                                         <tr>
                                                             <td className='mb-2 mr-2 preview text-xs title'>Boarding Station</td>

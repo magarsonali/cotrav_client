@@ -458,7 +458,7 @@ const ActveUnassignBustDetail: React.FC = () => {
         const formattedStart = formatDateTimePart(parts[0]);
         const formattedEnd = formatDateTimePart(parts[1]);
 
-        return `${formattedEnd} To ${formattedStart}`; // Join the two formatted parts with "To", and place the earlier date first
+        return <span>{formattedEnd} <br/>To<br/> {formattedStart}</span>; // Join the two formatted parts with "To", and place the earlier date first
     };
 
     const formatDate = (dateString: string) => {

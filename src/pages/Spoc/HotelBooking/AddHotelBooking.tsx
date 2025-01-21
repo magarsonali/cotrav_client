@@ -1005,60 +1005,72 @@ const AddHotelBookings: React.FC = () => {
              setModal1(true);
         }
     }
-    const formatDateTime = (dateString: string) => {
-        const date = new Date(dateString);
-
-        if (isNaN(date.getTime())) {
-            return 'Invalid date'; // Handle invalid date strings
-        }
-
-        const dateOptions: Intl.DateTimeFormatOptions = {
-            day: '2-digit',
-            month: 'short',
-            year: 'numeric',
-        };
-
-        const timeOptions: Intl.DateTimeFormatOptions = {
-            hour: '2-digit',
-            minute: '2-digit',
-            hour12: true, // 12-hour format with AM/PM
-        };
-
-        // Format the date and time
-        const formattedDate = date.toLocaleDateString('en-GB', dateOptions).replace(',', '');
-        const formattedTime = date.toLocaleTimeString('en-GB', timeOptions);
-
-        // Regex to check if the input string has the correct date and time format
-        const dateRegex = /^\d{2}\s\w{3}\s\d{4}$/; // e.g., 09 Aug 2024
-        const timeRegex = /^\d{2}:\d{2}\s(?:AM|PM)$/i; // e.g., 12:36 PM
-        const dateTimeRegex = /^\d{2}\s\w{3}\s\d{4}\s-\s\d{2}:\d{2}\s(?:AM|PM)$/i; // e.g., 09 Aug 2024 - 12:36 PM
-
-        // Convert the input date string to the expected format
-        const inputDate = new Date(dateString);
-        const inputFormattedDate = inputDate.toLocaleDateString('en-GB', dateOptions).replace(',', '');
-        const inputFormattedTime = inputDate.toLocaleTimeString('en-GB', timeOptions);
-
-        // If the entire string is properly formatted, return it
-        if (dateTimeRegex.test(`${inputFormattedDate} - ${inputFormattedTime}`)) {
-            return `${inputFormattedDate} | ${inputFormattedTime}`;
-        }
-
-        // If only the date part is formatted correctly
-        const [datePart, timePart] = dateString.split(' ');
-
-        if (dateRegex.test(formattedDate)) {
-            // If time is properly formatted, return the date with the given time
-            if (timePart && timeRegex.test(formattedTime)) {
-                return `${formattedDate} | ${formattedTime}`;
-            } else {
-                // Otherwise, return the date with the corrected time
-                return `${formattedDate}| ${formattedTime}`;
-            }
-        }
-
-        // If neither date nor time are in the correct format, return the fully formatted date and time
-        return `${formattedDate} | ${formattedTime}`;
+    const formatDateTime = (dateTime: any) => {
+        const [date, time] = dateTime.split(' ');
+        const [year, month, day] = date.split('-');
+        return `${day}-${month}-${year} ${time}`;
     };
+    function formatDatePreview(input: string): string {
+        try {
+            // Check if input is valid
+            if (!input || typeof input !== 'string') {
+                throw new Error('Invalid input: Expected a non-empty string.');
+            }
+    
+            // Split the input into date and time parts
+            const parts = input.split(' ');
+            if (parts.length !== 3) {
+                throw new Error('Invalid input format: Expected "DD-MM-YYYY HH:MM AM/PM".');
+            }
+    
+            const [datePart, time, meridian] = parts;
+    
+            // Validate date part
+            const dateParts = datePart.split('-');
+            if (dateParts.length !== 3) {
+                throw new Error('Invalid date format: Expected "DD-MM-YYYY".');
+            }
+    
+            const [day, month, year] = dateParts.map((part) => parseInt(part, 10));
+    
+            // Validate time part
+            const timeParts = time.split(':');
+            if (timeParts.length !== 2) {
+                throw new Error('Invalid time format: Expected "HH:MM".');
+            }
+    
+            const [hours, minutes] = timeParts.map((part) => parseInt(part, 10));
+    
+            if (!meridian || (meridian.toUpperCase() !== 'AM' && meridian.toUpperCase() !== 'PM')) {
+                throw new Error('Invalid time meridian: Expected "AM" or "PM".');
+            }
+    
+            // Convert hours to 24-hour format
+            const hour24 =
+                meridian.toUpperCase() === 'PM' && hours !== 12
+                    ? hours + 12
+                    : meridian.toUpperCase() === 'AM' && hours === 12
+                    ? 0
+                    : hours;
+    
+            const date = new Date(year, month - 1, day, hour24, minutes);
+    
+            // Format day, month, year
+            const formattedDay = date.getDate();
+            const formattedMonth = date.toLocaleString('en-US', { month: 'short' });
+            const formattedYear = date.getFullYear();
+    
+            // Format time
+            const formattedHours = date.getHours() % 12 || 12; // Convert to 12-hour format
+            const formattedMinutes = date.getMinutes().toString().padStart(2, '0');
+            const formattedPeriod = date.getHours() >= 12 ? 'pm' : 'am';
+    
+            return `${formattedDay} ${formattedMonth} ${formattedYear} | ${formattedHours}:${formattedMinutes} ${formattedPeriod}`;
+        } catch (error) {
+            console.error('Error formatting date:', error);
+            return 'Invalid Date';
+        }
+    }
     return (
         <div>
              <div className="mb-5">
@@ -1115,11 +1127,11 @@ const AddHotelBookings: React.FC = () => {
                                                         </tr>
                                                         <tr>
                                                             <td className='mb-2 mr-2 preview text-xs title'>Check-in Date-Time</td>
-                                                            <td className='mb-2 mr-2 preview text-xs'>{formatDateTime(inputValues.check_in)}</td>
+                                                            <td className='mb-2 mr-2 preview text-xs'>{formatDatePreview(inputValues.check_in)}</td>
                                                         </tr>
                                                         <tr>
                                                             <td className='mb-2 mr-2 preview text-xs title'>Check-out Date-Time</td>
-                                                            <td className='mb-2 mr-2 preview text-xs'>{formatDateTime(inputValues.check_out)}</td>
+                                                            <td className='mb-2 mr-2 preview text-xs'>{formatDatePreview(inputValues.check_out)}</td>
                                                         </tr>
                                                         <tr>
                                                             <td className='mb-2 mr-2 preview text-xs title'>Near By Location</td>

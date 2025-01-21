@@ -113,7 +113,7 @@ const AddHotelBookings: React.FC = () => {
         const employee_is_radio = localStorage.getItem('employee_is_radio')=='1';
         const employee_is_train = localStorage.getItem('employee_is_train')=='1';
         const company_name = localStorage.getItem(`${currentRole}_company_name`) || '';
-        console.log(currentRole);
+        // console.log(currentRole);
         const [modal2, setModal2] = useState(false);
 
     const {
@@ -790,6 +790,68 @@ const AddHotelBookings: React.FC = () => {
     const handleTrvaelPolicy = () => {
         setModal2(true);
     };
+    // console.log(formatDatePreview(inputValues.check_in))
+    function formatDatePreview(input: string): string {
+        try {
+            // Check if input is valid
+            if (!input || typeof input !== 'string') {
+                throw new Error('Invalid input: Expected a non-empty string.');
+            }
+    
+            // Split the input into date and time parts
+            const parts = input.split(' ');
+            if (parts.length !== 3) {
+                throw new Error('Invalid input format: Expected "DD-MM-YYYY HH:MM AM/PM".');
+            }
+    
+            const [datePart, time, meridian] = parts;
+    
+            // Validate date part
+            const dateParts = datePart.split('-');
+            if (dateParts.length !== 3) {
+                throw new Error('Invalid date format: Expected "DD-MM-YYYY".');
+            }
+    
+            const [day, month, year] = dateParts.map((part) => parseInt(part, 10));
+    
+            // Validate time part
+            const timeParts = time.split(':');
+            if (timeParts.length !== 2) {
+                throw new Error('Invalid time format: Expected "HH:MM".');
+            }
+    
+            const [hours, minutes] = timeParts.map((part) => parseInt(part, 10));
+    
+            if (!meridian || (meridian.toUpperCase() !== 'AM' && meridian.toUpperCase() !== 'PM')) {
+                throw new Error('Invalid time meridian: Expected "AM" or "PM".');
+            }
+    
+            // Convert hours to 24-hour format
+            const hour24 =
+                meridian.toUpperCase() === 'PM' && hours !== 12
+                    ? hours + 12
+                    : meridian.toUpperCase() === 'AM' && hours === 12
+                    ? 0
+                    : hours;
+    
+            const date = new Date(year, month - 1, day, hour24, minutes);
+    
+            // Format day, month, year
+            const formattedDay = date.getDate();
+            const formattedMonth = date.toLocaleString('en-US', { month: 'short' });
+            const formattedYear = date.getFullYear();
+    
+            // Format time
+            const formattedHours = date.getHours() % 12 || 12; // Convert to 12-hour format
+            const formattedMinutes = date.getMinutes().toString().padStart(2, '0');
+            const formattedPeriod = date.getHours() >= 12 ? 'pm' : 'am';
+    
+            return `${formattedDay} ${formattedMonth} ${formattedYear} | ${formattedHours}:${formattedMinutes} ${formattedPeriod}`;
+        } catch (error) {
+            console.error('Error formatting date:', error);
+            return 'Invalid Date';
+        }
+    }
     return (
         <div>
              <div className="mb-5">
@@ -1025,11 +1087,11 @@ const AddHotelBookings: React.FC = () => {
                                                         </tr>
                                                         <tr>
                                                             <td className='mb-2 mr-2 preview text-xs title'>Check-in Date-Time</td>
-                                                            <td className='mb-2 mr-2 preview text-xs'>{formatForApi(inputValues.check_in)}</td>
+                                                            <td className='mb-2 mr-2 preview text-xs'>{formatDatePreview(inputValues.check_in)}</td>
                                                         </tr>
                                                         <tr>
                                                             <td className='mb-2 mr-2 preview text-xs title'>Check-out Date-Time</td>
-                                                            <td className='mb-2 mr-2 preview text-xs'>{formatForApi(inputValues.check_out)}</td>
+                                                            <td className='mb-2 mr-2 preview text-xs'>{formatDatePreview(inputValues.check_out)}</td>
                                                         </tr>
                                                         <tr>
                                                             <td className='mb-2 mr-2 preview text-xs title'>No. of Nights</td>

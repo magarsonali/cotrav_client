@@ -1512,18 +1512,22 @@ const AddTaxiBookings: React.FC = () => {
             color: 'black', // Change text color of selected option in input box
         }),
     };
-    const formatDateTimeToDDMMYYYYHHMM = (dateTimeString: string): string => {
-        const date = new Date(dateTimeString); // Convert the string to a Date object
+    function formatDatePreivew(input:any) {
+        const date = new Date(input);
     
-        const day = String(date.getDate()).padStart(2, '0'); // Get the day with leading zero
-        const month = String(date.getMonth() + 1).padStart(2, '0'); // Get the month (0-indexed) with leading zero
-        const year = String(date.getFullYear()); // Get the full year
+        // Format day, month, year
+        const day = date.getDate();
+        const month = date.toLocaleString('en-US', { month: 'short' });
+        const year = date.getFullYear();
     
-        const hours = String(date.getHours()).padStart(2, '0'); // Get the hours with leading zero
-        const minutes = String(date.getMinutes()).padStart(2, '0'); // Get the minutes with leading zero
+        // Format time
+        const hours = date.getHours();
+        const minutes = date.getMinutes().toString().padStart(2, '0');
+        const period = hours >= 12 ? 'PM' : 'AM';
+        const formattedHours = hours % 12 || 12; // Convert 24-hour to 12-hour format
     
-        return `${day}-${month}-${year} ${hours}:${minutes}`; // Combine into ddmmyyyy hhmm format
-    };
+        return `${day} ${month} ${year} | ${formattedHours}:${minutes} ${period}`;
+    }
     const handleClear=()=>{
         setModal1(false);
         setModal2(false);
@@ -1785,8 +1789,8 @@ const AddTaxiBookings: React.FC = () => {
                                                             <td className='mb-2 mr-2 preview text-xs'>{inputValues.dropLocation2}</td>
                                                         </tr>
                                                         <tr>
-                                                            <td className='mb-2 mr-2 preview text-xs title'>Pickup Date-Time</td>
-                                                            <td className='mb-2 mr-2 preview text-xs'>{formatDateTimeToDDMMYYYYHHMM(inputValues.pickupDateTime)}</td>
+                                                            <td className='mb-2 mr-2 preview text-xs title'>Pickup Date | Time</td>
+                                                            <td className='mb-2 mr-2 preview text-xs'>{formatDatePreivew(inputValues.pickupDateTime)}</td>
                                                         </tr>
                                                         {has_assessment_codes &&(
                                                         <><tr>
@@ -1932,8 +1936,8 @@ const AddTaxiBookings: React.FC = () => {
                                                             <td className='mb-2 mr-2 preview text-xs'>{inputValues.dropLocation}</td>
                                                         </tr>
                                                         <tr>
-                                                            <td className='mb-2 mr-2 preview text-xs title'>Pickup Date-Time</td>
-                                                            <td className='mb-2 mr-2 preview text-xs'>{formatDateTimeToDDMMYYYYHHMM(inputValues.pickupDateTime2)}</td>
+                                                            <td className='mb-2 mr-2 preview text-xs title'>Pickup Date | Time</td>
+                                                            <td className='mb-2 mr-2 preview text-xs'>{formatDatePreivew(inputValues.pickupDateTime2)}</td>
                                                         </tr>
                                                         {has_assessment_codes &&(
                                                         <><tr>
@@ -2070,8 +2074,8 @@ const AddTaxiBookings: React.FC = () => {
                                                             <td className='mb-2 mr-2 preview text-xs'>{inputValues.dropLocation3}</td>
                                                         </tr>
                                                         <tr>
-                                                            <td className='mb-2 mr-2 preview text-xs title'>Pickup Date-Time</td>
-                                                            <td className='mb-2 mr-2 preview text-xs'>{formatDateTimeToDDMMYYYYHHMM(inputValues.pickupDateTime3)}</td>
+                                                            <td className='mb-2 mr-2 preview text-xs title'>Pickup Date | Time</td>
+                                                            <td className='mb-2 mr-2 preview text-xs'>{formatDatePreivew(inputValues.pickupDateTime3)}</td>
                                                         </tr>
                                                         {has_assessment_codes &&(
                                                         <><tr>
