@@ -25,6 +25,7 @@ interface InputState {
     Comment: string;
 }
 interface PackageData {
+    auth_accept_time: string;
     taxivaxi_reject_time: string;
     auth_reject_time: string;
     spoc_cancel_date: string;
@@ -205,7 +206,7 @@ const ActiveUnassignedTrainDetail: React.FC = () => {
         const formattedStart = formatDateTimePart(parts[0]);
         const formattedEnd = formatDateTimePart(parts[1]);
 
-        return `${formattedEnd} To ${formattedStart}`; // Join the two formatted parts with "To", and place the earlier date first
+        return <span>{formattedEnd}<br/> To<br/>  {formattedStart}</span>; // Join the two formatted parts with "To", and place the earlier date first
     };
     const [modal1, setModal1] = useState(false);
     const [bookingIds, setBookingIds] = useState<number[]>([]);
@@ -557,9 +558,7 @@ const ActiveUnassignedTrainDetail: React.FC = () => {
                                                             <tr>
                                                                 <td className="mb-5 mr-5 table-cell title ">Approval Date | Time</td>
                                                                 <td className="mb-5 mr-5 table-cell">
-                                                                    {rowData.auth_accept_time === '0000-00-00 00:00:00' || rowData.auth_accept_time === null
-                                                                        ? 'NA'
-                                                                        : formatDate(rowData.auth_accept_time)}
+                                                                {Data.auth_accept_time === '0000-00-00 00:00:00' || Data.auth_accept_time === 'NA' || Data.auth_accept_time === null ? 'NA' : formatDate(Data.auth_accept_time)}
                                                                 </td>
                                                             </tr>
                                                             <tr>
@@ -711,9 +710,7 @@ const ActiveUnassignedTrainDetail: React.FC = () => {
                                                             <tr>
                                                                 <td className="mb-5 mr-5 table-cell title ">Approval Date | Time</td>
                                                                 <td className="mb-5 mr-5 table-cell">
-                                                                    {rowData.auth_accept_time === '0000-00-00 00:00:00' || rowData.auth_accept_time === null
-                                                                        ? 'NA'
-                                                                        : formatDate(rowData.auth_accept_time)}
+                                                                {Data.auth_accept_time === '0000-00-00 00:00:00' || Data.auth_accept_time === 'NA' || Data.auth_accept_time === null ? 'NA' : formatDate(Data.auth_accept_time)}
                                                                 </td>
                                                             </tr>
                                                             <tr>
@@ -865,9 +862,7 @@ const ActiveUnassignedTrainDetail: React.FC = () => {
                                                             <tr>
                                                                 <td className="mb-5 mr-5 table-cell title ">Approval Date | Time</td>
                                                                 <td className="mb-5 mr-5 table-cell">
-                                                                    {rowData.auth_accept_time === '0000-00-00 00:00:00' || rowData.auth_accept_time === null
-                                                                        ? 'NA'
-                                                                        : formatDate(rowData.auth_accept_time)}
+                                                                {Data.auth_accept_time === '0000-00-00 00:00:00' || Data.auth_accept_time === 'NA' || Data.auth_accept_time === null ? 'NA' : formatDate(Data.auth_accept_time)}
                                                                 </td>
                                                             </tr>
                                                             <tr>
@@ -1182,9 +1177,7 @@ const ActiveUnassignedTrainDetail: React.FC = () => {
                                                             <tr>
                                                                 <td className="mb-5 mr-5 table-cell title ">Approval Date | Time</td>
                                                                 <td className="mb-5 mr-5 table-cell">
-                                                                    {rowData.auth_accept_time === '0000-00-00 00:00:00' || rowData.auth_accept_time === null
-                                                                        ? 'NA'
-                                                                        : formatDate(rowData.auth_accept_time)}
+                                                                {Data.auth_accept_time === '0000-00-00 00:00:00' || Data.auth_accept_time === 'NA' || Data.auth_accept_time === null ? 'NA' : formatDate(Data.auth_accept_time)}
                                                                 </td>
                                                             </tr>
                                                             <tr>
@@ -1345,7 +1338,7 @@ const ActiveUnassignedTrainDetail: React.FC = () => {
                                                                 </tr>
                                                                 <tr>
                                                                     <td className="mb-5 mr-5 table-cell title">Approval Date | Time </td>
-                                                                    <td className="mb-5 mr-5 table-cell">{formatDate(rowData.auth_accept_time)}</td>
+                                                                    <td className="mb-5 mr-5 table-cell">{Data.auth_accept_time === '0000-00-00 00:00:00' || Data.auth_accept_time === 'NA' || Data.auth_accept_time === null ? 'NA' : formatDate(Data.auth_accept_time)}</td>
                                                                 </tr>
                                                                 <tr>
                                                                  <td className="mb-5 mr-5 table-cell title ">Booking Status</td>
@@ -1628,9 +1621,7 @@ const ActiveUnassignedTrainDetail: React.FC = () => {
                                                             <tr>
                                                                 <td className="mb-5 mr-5 table-cell title ">Approval Date | Time</td>
                                                                 <td className="mb-5 mr-5 table-cell">
-                                                                    {rowData.auth_accept_time === '0000-00-00 00:00:00' || rowData.auth_accept_time === null
-                                                                        ? 'NA'
-                                                                        : formatDate(rowData.auth_accept_time)}
+                                                                {Data.auth_accept_time === '0000-00-00 00:00:00' || Data.auth_accept_time === 'NA' || Data.auth_accept_time === null ? 'NA' : formatDate(Data.auth_accept_time)}
                                                                 </td>
                                                             </tr>
                                                             <tr>
