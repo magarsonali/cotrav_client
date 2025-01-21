@@ -1822,7 +1822,7 @@ const OrderSorting: React.FC = () => {
                                                                         </div>
                                                                     );
                                                                 } else {
-                                                                    return row.created_type; // or return an empty string, or a different JSX element
+                                                                    return row.created_type || 'NA'; // or return an empty string, or a different JSX element
                                                                 }
                                                             },
                                                         },
@@ -2124,7 +2124,7 @@ const OrderSorting: React.FC = () => {
                                                                         </div>
                                                                     );
                                                                 } else {
-                                                                    return row.created_type; // or return an empty string, or a different JSX element
+                                                                    return row.created_type || 'NA'; // or return an empty string, or a different JSX element
                                                                 }
                                                             },
                                                         },
@@ -2325,7 +2325,7 @@ const OrderSorting: React.FC = () => {
                                                                         </div>
                                                                     );
                                                                 } else {
-                                                                    return row.created_type; // or return an empty string, or a different JSX element
+                                                                    return row.created_type || 'NA'; // or return an empty string, or a different JSX element
                                                                 }
                                                             },
                                                         },
@@ -2560,7 +2560,7 @@ const OrderSorting: React.FC = () => {
                                                                         </div>
                                                                     );
                                                                 } else {
-                                                                    return row.created_type; // or return an empty string, or a different JSX element
+                                                                    return row.created_type || 'NA'; // or return an empty string, or a different JSX element
                                                                 }
                                                             },
                                                         },
@@ -2881,7 +2881,7 @@ const OrderSorting: React.FC = () => {
                                                                         </div>
                                                                     );
                                                                 } else {
-                                                                    return row.created_type; // or return an empty string, or a different JSX element
+                                                                    return row.created_type || 'NA'; // or return an empty string, or a different JSX element
                                                                 }
                                                             },
                                                         },
@@ -3174,7 +3174,7 @@ const OrderSorting: React.FC = () => {
                                                                         </div>
                                                                     );
                                                                 } else {
-                                                                    return row.created_type; // or return an empty string, or a different JSX element
+                                                                    return row.created_type || 'NA'; // or return an empty string, or a different JSX element
                                                                 }
                                                             },
                                                         },
@@ -3411,7 +3411,7 @@ const OrderSorting: React.FC = () => {
                                                                         </div>
                                                                     );
                                                                 } else {
-                                                                    return row.created_type; // or return an empty string, or a different JSX element
+                                                                    return row.created_type || 'NA'; // or return an empty string, or a different JSX element
                                                                 }
                                                             },
                                                         },
@@ -3664,7 +3664,7 @@ const OrderSorting: React.FC = () => {
                                                                         </div>
                                                                     );
                                                                 } else {
-                                                                    return row.created_type; // or return an empty string, or a different JSX element
+                                                                    return row.created_type || 'NA'; // or return an empty string, or a different JSX element
                                                                 }
                                                             },
                                                         },
@@ -3918,7 +3918,7 @@ const OrderSorting: React.FC = () => {
                                                                         </div>
                                                                     );
                                                                 } else {
-                                                                    return row.created_type; // or return an empty string, or a different JSX element
+                                                                    return row.created_type || 'NA'; // or return an empty string, or a different JSX element
                                                                 }
                                                             },
                                                         },
@@ -4143,7 +4143,7 @@ const OrderSorting: React.FC = () => {
                                                                         </div>
                                                                     );
                                                                 } else {
-                                                                    return row.created_type; // or return an empty string, or a different JSX element
+                                                                    return row.created_type || 'NA'; // or return an empty string, or a different JSX element
                                                                 }
                                                             },
                                                         },

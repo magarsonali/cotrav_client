@@ -1031,47 +1031,47 @@ const Flight: React.FC = () => {
         );
     };
     const renderActionButton = (rowData: any) => {
-      if (rowData.is_flight_options_available === '1') {
-          return (
-              <button
-                  className="btn btn-primary details-button"
-                  onClick={() => {
-                      handleDetailsButtonClick(rowData);
-                  }}
-              >
-                  Flight Details
-              </button>
-          );
-      }
-      //  else if (rowData.is_approved === '1') {
-      //     return (
-      //         <button
-      //             className="btn btn-primary details-button"
-      //             onClick={() => {
-      //                 handleDetailsButtonClick(rowData);
-      //             }}
-      //         >
-      //             Reselect Flight Details
-      //         </button>
-      //     );
-      // }
-       else {
-          return null;
-      }
-  };
-  
-    const [modal6, setModal6] = useState(false);
-    const [flightOptions, setFlightOptions] = useState<FlightOption[]>([]);
+        // Check if any value in isApprovedstats is "1"
+        const hasApproved = isApprovedstats.some((status) => status === '1');
     
-    const handleDetailsButtonClick = async (rowData: any) => {
+        if (hasApproved) {
+            // Hide the button if any flight is approved
+            return null;
+        }
+    
+        if (rowData.is_flight_options_available === '1') {
+            return (
+                <button
+                    className="btn btn-primary details-button"
+                    onClick={() => {
+                        setModal6(true);
+                        // handleDetailsButtonClick(rowData); // Call the function with rowData
+                    }}
+                >
+                    Flight Details
+                </button>
+            );
+        } else {
+            return null;
+        }
+    };
+  
+    const [isApprovedstats, setIsApproved] = useState<string[]>([]);
+    const [flightOptions, setFlightOptions] = useState<FlightOption[]>([]);
+    const [modal6, setModal6] = useState(false);
+    useEffect(() => {
+        // Fetch data from API
+        handleDetailsButtonClick();
+    }, []);
+  
+    const handleDetailsButtonClick = async (rowData?: any) => {
         try {
             if (access_token) {
                 const booking_id = rowData.id;
                 const formData = new URLSearchParams();
                 formData.append('access_token', access_token);
                 formData.append('booking_id', booking_id);
-
-                // console.log(formData.toString());
+    
                 const response = await fetch(`${API_BASE_URL}/flights/getCotravFlightOptions`, {
                     method: 'POST',
                     headers: {
@@ -1079,18 +1079,24 @@ const Flight: React.FC = () => {
                     },
                     body: formData.toString(),
                 });
-
+    
                 if (!response.ok) {
                     throw new Error('Network response was not ok');
                 }
-
+    
                 const responseData = await response.json();
                 const data = responseData.data;
+    
+                // Extract approval statuses and update state
+                const data2 = data.map((flight: any) => flight.is_approved);
+                console.log("Approval Statuses:", data2);
+                setIsApproved(data2);
+    
                 setFlightOptions(data);
-                setModal6(true);
+                // setModal6(true);
             }
         } catch (error) {
-            // console.error('Error fetching data:', error);
+            console.error('Error fetching data:', error);
         }
     };
     const [selectedFlights, setSelectedFlights] = useState<string[]>([]);
