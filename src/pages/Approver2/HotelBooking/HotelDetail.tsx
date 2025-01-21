@@ -28,6 +28,7 @@ interface InputState {
 }
 
 interface PackageData {
+    auth_accept_time: string;
     taxivaxi_reject_time: string;
     auth_reject_time: string;
     spoc_cancel_date: string;
@@ -200,7 +201,7 @@ const ActiveUnassignedHotelDetail: React.FC = () => {
                 });
 
                 if (confirmation.isConfirmed) {
-                    const response = await fetch(`${API_BASE_URL}/hotels/acceptAuthoneHotelBooking`, {
+                    const response = await fetch(`${API_BASE_URL}/hotels/acceptAuthtwoHotelBooking`, {
                         method: 'POST',
                         headers: {
                             'Content-Type': 'application/x-www-form-urlencoded',
@@ -265,7 +266,7 @@ const ActiveUnassignedHotelDetail: React.FC = () => {
 
                 if (confirmation.isConfirmed) {
                     const response = await fetch(
-                        `${API_BASE_URL}/hotels/rejectAuthoneHotelBooking
+                        `${API_BASE_URL}/hotels/rejectAuthtwoHotelBooking
 `,
                         {
                             method: 'POST',
@@ -349,7 +350,7 @@ const ActiveUnassignedHotelDetail: React.FC = () => {
                                     </button>
                                 </>
                             )}
-                            {Data.booking_status == 'Approved' && rowData.status_auth_taxivaxi == '0' && (
+                            {Data.status == 'Approved' && rowData.status_auth_taxivaxi == '0' && (
                                 <>
                                     <button type="submit" className="btn btn-outline-danger" onClick={() => setModal1(true)}>
                                         Reject
@@ -505,7 +506,9 @@ const ActiveUnassignedHotelDetail: React.FC = () => {
                                                         <tr>
                                                            <td className="mb-5 mr-5 table-cell title">Approval Date | Time </td>
                                                             <td className="mb-5 mr-5 table-cell">
-                                                                {rowData.auth_accept_time === '0000-00-00 00:00:00' || rowData.auth_accept_time === null ? 'NA' : formatDate(rowData.auth_accept_time)}
+                                                            {Data.auth_accept_time === '0000-00-00 00:00:00' || Data.auth_accept_time === 'NA' || Data.auth_accept_time === null || Data.auth_accept_time === '1970-01-01 05:30:00'?
+                                                                                     'NA'
+                                                                                    : formatDate(Data.auth_accept_time)}
                                                             </td>
                                                         </tr>
                                                         <tr>
@@ -661,7 +664,9 @@ const ActiveUnassignedHotelDetail: React.FC = () => {
                                                         <tr>
                                                            <td className="mb-5 mr-5 table-cell title">Approval Date | Time </td>
                                                             <td className="mb-5 mr-5 table-cell">
-                                                                {rowData.auth_accept_time === '0000-00-00 00:00:00' || rowData.auth_accept_time === null ? 'NA' : formatDate(rowData.auth_accept_time)}
+                                                            {Data.auth_accept_time === '0000-00-00 00:00:00' || Data.auth_accept_time === 'NA' || Data.auth_accept_time === null || Data.auth_accept_time === '1970-01-01 05:30:00'?
+                                                                                     'NA'
+                                                                                    : formatDate(Data.auth_accept_time)}
                                                             </td>
                                                         </tr>
                                                         <tr>
@@ -817,7 +822,9 @@ const ActiveUnassignedHotelDetail: React.FC = () => {
                                                         <tr>
                                                            <td className="mb-5 mr-5 table-cell title">Approval Date | Time </td>
                                                             <td className="mb-5 mr-5 table-cell">
-                                                                {rowData.auth_accept_time === '0000-00-00 00:00:00' || rowData.auth_accept_time === null ? 'NA' : formatDate(rowData.auth_accept_time)}
+                                                            {Data.auth_accept_time === '0000-00-00 00:00:00' || Data.auth_accept_time === 'NA' || Data.auth_accept_time === null || Data.auth_accept_time === '1970-01-01 05:30:00'?
+                                                                                     'NA'
+                                                                                    : formatDate(Data.auth_accept_time)}
                                                             </td>
                                                         </tr>
                                                         <tr>
@@ -973,7 +980,9 @@ const ActiveUnassignedHotelDetail: React.FC = () => {
                                                         <tr>
                                                            <td className="mb-5 mr-5 table-cell title">Approval Date | Time </td>
                                                             <td className="mb-5 mr-5 table-cell">
-                                                                {rowData.auth_accept_time === '0000-00-00 00:00:00' || rowData.auth_accept_time === null ? 'NA' : formatDate(rowData.auth_accept_time)}
+                                                            {Data.auth_accept_time === '0000-00-00 00:00:00' || Data.auth_accept_time === 'NA' || Data.auth_accept_time === null || Data.auth_accept_time === '1970-01-01 05:30:00'?
+                                                                                     'NA'
+                                                                                    : formatDate(Data.auth_accept_time)}
                                                             </td>
                                                         </tr>
                                                         <tr>
@@ -1129,7 +1138,9 @@ const ActiveUnassignedHotelDetail: React.FC = () => {
                                                         <tr>
                                                            <td className="mb-5 mr-5 table-cell title">Approval Date | Time </td>
                                                             <td className="mb-5 mr-5 table-cell">
-                                                                {rowData.auth_accept_time === '0000-00-00 00:00:00' || rowData.auth_accept_time === null ? 'NA' : formatDate(rowData.auth_accept_time)}
+                                                            {Data.auth_accept_time === '0000-00-00 00:00:00' || Data.auth_accept_time === 'NA' || Data.auth_accept_time === null || Data.auth_accept_time === '1970-01-01 05:30:00'?
+                                                                                     'NA'
+                                                                                    : formatDate(Data.auth_accept_time)}
                                                             </td>
                                                         </tr>
                                                         <tr>
@@ -1457,7 +1468,9 @@ const ActiveUnassignedHotelDetail: React.FC = () => {
                                                         <tr>
                                                            <td className="mb-5 mr-5 table-cell title">Approval Date | Time </td>
                                                             <td className="mb-5 mr-5 table-cell">
-                                                                {rowData.auth_accept_time === '0000-00-00 00:00:00' || rowData.auth_accept_time === null ? 'NA' : formatDate(rowData.auth_accept_time)}
+                                                            {Data.auth_accept_time === '0000-00-00 00:00:00' || Data.auth_accept_time === 'NA' || Data.auth_accept_time === null || Data.auth_accept_time === '1970-01-01 05:30:00'?
+                                                                                     'NA'
+                                                                                    : formatDate(Data.auth_accept_time)}
                                                             </td>
                                                         </tr>
                                                         <tr>
@@ -1654,9 +1667,9 @@ const ActiveUnassignedHotelDetail: React.FC = () => {
                                                             <tr>
                                                                <td className="mb-5 mr-5 table-cell title">Approval Date | Time </td>
                                                                 <td className="mb-5 mr-5 table-cell">
-                                                                    {rowData.auth_accept_time === '0000-00-00 00:00:00' || rowData.auth_accept_time === null
-                                                                        ? 'NA'
-                                                                        : formatDate(rowData.auth_accept_time)}
+                                                                {Data.auth_accept_time === '0000-00-00 00:00:00' || Data.auth_accept_time === 'NA' || Data.auth_accept_time === null || Data.auth_accept_time === '1970-01-01 05:30:00'?
+                                                                                     'NA'
+                                                                                    : formatDate(Data.auth_accept_time)}
                                                                 </td>
                                                             </tr>
                                                             {/* <tr>
@@ -1916,9 +1929,9 @@ const ActiveUnassignedHotelDetail: React.FC = () => {
                                                             <tr>
                                                                <td className="mb-5 mr-5 table-cell title">Approval Date | Time </td>
                                                                 <td className="mb-5 mr-5 table-cell">
-                                                                    {rowData.auth_accept_time === '0000-00-00 00:00:00' || rowData.auth_accept_time === null
-                                                                        ? 'NA'
-                                                                        : formatDate(rowData.auth_accept_time)}
+                                                                {Data.auth_accept_time === '0000-00-00 00:00:00' || Data.auth_accept_time === 'NA' || Data.auth_accept_time === null || Data.auth_accept_time === '1970-01-01 05:30:00'?
+                                                                                     'NA'
+                                                                                    : formatDate(Data.auth_accept_time)}
                                                                 </td>
                                                             </tr>
                                                             <tr>
@@ -2181,7 +2194,9 @@ const ActiveUnassignedHotelDetail: React.FC = () => {
                                                         <tr>
                                                            <td className="mb-5 mr-5 table-cell title">Approval Date | Time </td>
                                                             <td className="mb-5 mr-5 table-cell">
-                                                                {rowData.auth_accept_time === '0000-00-00 00:00:00' || rowData.auth_accept_time === null ? 'NA' : formatDate(rowData.auth_accept_time)}
+                                                            {Data.auth_accept_time === '0000-00-00 00:00:00' || Data.auth_accept_time === 'NA' || Data.auth_accept_time === null || Data.auth_accept_time === '1970-01-01 05:30:00'?
+                                                                                     'NA'
+                                                                                    : formatDate(Data.auth_accept_time)}
                                                             </td>
                                                         </tr>
                                                         <tr>
@@ -2337,7 +2352,9 @@ const ActiveUnassignedHotelDetail: React.FC = () => {
                                                         <tr>
                                                            <td className="mb-5 mr-5 table-cell title">Approval Date | Time </td>
                                                             <td className="mb-5 mr-5 table-cell">
-                                                                {rowData.auth_accept_time === '0000-00-00 00:00:00' || rowData.auth_accept_time === null ? 'NA' : formatDate(rowData.auth_accept_time)}
+                                                            {Data.auth_accept_time === '0000-00-00 00:00:00' || Data.auth_accept_time === 'NA' || Data.auth_accept_time === null || Data.auth_accept_time === '1970-01-01 05:30:00'?
+                                                                                     'NA'
+                                                                                    : formatDate(Data.auth_accept_time)}
                                                             </td>
                                                         </tr>
                                                         <tr>
@@ -2501,7 +2518,9 @@ const ActiveUnassignedHotelDetail: React.FC = () => {
                                                         <tr>
                                                            <td className="mb-5 mr-5 table-cell title">Approval Date | Time </td>
                                                             <td className="mb-5 mr-5 table-cell">
-                                                                {rowData.auth_accept_time === '0000-00-00 00:00:00' || rowData.auth_accept_time === null ? 'NA' : formatDate(rowData.auth_accept_time)}
+                                                            {Data.auth_accept_time === '0000-00-00 00:00:00' || Data.auth_accept_time === 'NA' || Data.auth_accept_time === null || Data.auth_accept_time === '1970-01-01 05:30:00'?
+                                                                                     'NA'
+                                                                                    : formatDate(Data.auth_accept_time)}
                                                             </td>
                                                         </tr>
                                                         <tr>

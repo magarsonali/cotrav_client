@@ -878,7 +878,7 @@ const ActiveUnassignedFlightDetail: React.FC = () => {
                                                                     </tr>
                                                                     {has_assessment_codes && (
                                                                         <tr>
-                                                                            <td className="mb-5 mr-5 table-cell title">Assessment Code</td>
+                                                                            <td className="mb-5 mr-5 table-cell title">Assessment Code / Project Code</td>
                                                                             <td className="mb-5 mr-5 table-cell">
                                                                                 {Data.assessment_code === null || Data.assessment_code === 'NA' || Data.assessment_code === ''
                                                                                     ? 'NA'
@@ -1090,7 +1090,7 @@ const ActiveUnassignedFlightDetail: React.FC = () => {
                                                                     </tr>
                                                                     {has_assessment_codes && (
                                                                         <tr>
-                                                                            <td className="mb-5 mr-5 table-cell title">Assessment Code</td>
+                                                                            <td className="mb-5 mr-5 table-cell title">Assessment Code / Project Code</td>
                                                                             <td className="mb-5 mr-5 table-cell">
                                                                                 {Data.assessment_code === null || Data.assessment_code === 'NA' || Data.assessment_code === ''
                                                                                     ? 'NA'
@@ -1264,7 +1264,7 @@ const ActiveUnassignedFlightDetail: React.FC = () => {
                                                                     </tr>
                                                                     {has_assessment_codes && (
                                                                         <tr>
-                                                                            <td className="mb-5 mr-5 table-cell title">Assessment Code</td>
+                                                                            <td className="mb-5 mr-5 table-cell title">Assessment Code / Project Code</td>
                                                                             <td className="mb-5 mr-5 table-cell">
                                                                                 {Data.assessment_code === null || Data.assessment_code === 'NA' || Data.assessment_code === ''
                                                                                     ? 'NA'
@@ -1459,7 +1459,7 @@ const ActiveUnassignedFlightDetail: React.FC = () => {
                                                                     </tr>
                                                                     {has_assessment_codes && (
                                                                         <tr>
-                                                                            <td className="mb-5 mr-5 table-cell title">Assessment Code</td>
+                                                                            <td className="mb-5 mr-5 table-cell title">Assessment Code / Project Code</td>
                                                                             <td className="mb-5 mr-5 table-cell">
                                                                                 {Data.assessment_code === null || Data.assessment_code === 'NA' || Data.assessment_code === ''
                                                                                     ? 'NA'
@@ -1854,7 +1854,7 @@ const ActiveUnassignedFlightDetail: React.FC = () => {
                                                                     </tr>
                                                                     {has_assessment_codes && (
                                                                         <tr>
-                                                                            <td className="mb-5 mr-5 table-cell title">Assessment Code</td>
+                                                                            <td className="mb-5 mr-5 table-cell title">Assessment Code / Project Code</td>
                                                                             <td className="mb-5 mr-5 table-cell">
                                                                                 {Data.assessment_code === null || Data.assessment_code === 'NA' || Data.assessment_code === ''
                                                                                     ? 'NA'
@@ -2257,7 +2257,7 @@ const ActiveUnassignedFlightDetail: React.FC = () => {
                                                                     </tr>
                                                                     {has_assessment_codes && (
                                                                         <tr>
-                                                                            <td className="mb-5 mr-5 table-cell title">Assessment Code</td>
+                                                                            <td className="mb-5 mr-5 table-cell title">Assessment Code / Project Code</td>
                                                                             <td className="mb-5 mr-5 table-cell">
                                                                                 {Data.assessment_code === null || Data.assessment_code === 'NA' || Data.assessment_code === ''
                                                                                     ? 'NA'
@@ -2451,7 +2451,7 @@ const ActiveUnassignedFlightDetail: React.FC = () => {
                                                                     </tr>
                                                                     {has_assessment_codes && (
                                                                         <tr>
-                                                                            <td className="mb-5 mr-5 table-cell title">Assessment Code</td>
+                                                                            <td className="mb-5 mr-5 table-cell title">Assessment Code / Project Code</td>
                                                                             <td className="mb-5 mr-5 table-cell">
                                                                                 {Data.assessment_code === null || Data.assessment_code === 'NA' || Data.assessment_code === ''
                                                                                     ? 'NA'
@@ -2645,7 +2645,7 @@ const ActiveUnassignedFlightDetail: React.FC = () => {
                                                                     </tr>
                                                                     {has_assessment_codes && (
                                                                         <tr>
-                                                                            <td className="mb-5 mr-5 table-cell title">Assessment Code</td>
+                                                                            <td className="mb-5 mr-5 table-cell title">Assessment Code / Project Code</td>
                                                                             <td className="mb-5 mr-5 table-cell">
                                                                                 {Data.assessment_code === null || Data.assessment_code === 'NA' || Data.assessment_code === ''
                                                                                     ? 'NA'

@@ -39,6 +39,7 @@ interface RowData {
     reference_no: string;
     drop_location:string;
     booking_date:string;
+    tour_type:string;
 }
 
 const Taxi: React.FC = () => {

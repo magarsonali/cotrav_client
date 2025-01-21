@@ -1037,7 +1037,7 @@ const handleTrvaelPolicy = () => {
                                                                     <td className='mb-2 mr-2 preview text-xs title'>Assessment City</td>
                                                                     <td className='mb-2 mr-2 preview text-xs'>{inputValues.assessment_city}</td>
                                                                 </tr><tr>
-                                                                        <td className='mb-2 mr-2 preview text-xs title'>Assessment Code</td>
+                                                                        <td className='mb-2 mr-2 preview text-xs title'>Assessment Code / Project Code</td>
                                                                         <td className='mb-2 mr-2 preview text-xs'>{inputValues.assessment_code}</td>
                                                                     </tr></>
                                                             )}
@@ -1447,13 +1447,13 @@ const handleTrvaelPolicy = () => {
                                         {has_assessment_codes && (
                                             <div className="flex flex-row items-center w-full gap-4 mt-5">
                                                 <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                                    Assessment Code<span>*</span>
+                                                    Assessment Code / Project Code<span>*</span>
                                                 </label>
                                                 <div className="sm:flex-row flex-col center w-full">
                                                     <Controller
                                                         name="assessment_code"
                                                         control={control}
-                                                        rules={{ required: 'Select the Assessment Code' }}
+                                                        rules={{ required: 'Select the Assessment Code / Project Code' }}
                                                         render={({ field }) => (
                                                             <Select
                                                                 id="assessment_code"
@@ -1485,10 +1485,14 @@ const handleTrvaelPolicy = () => {
                                     <div className="flex flex-row w-full gap-4">
                                         <div className="grid lg:grid-cols-4 mt-3 w-full">
                                             <div className="mb-3">
-                                                <div className="sm:flex-row flex-col mb-3 center w-full">
+                                            <div className="sm:flex-row flex-col mb-3 center w-full">
+                                                <input type="text" placeholder="Name" className="form-input text-white-dark" value={userName} style={{ color: 'grey' }} readOnly />
+                                            </div>
+                                                
+                                            </div>
+                                            <div className="sm:flex-row flex-col mb-3 center w-full">
                                                     <input type="text" placeholder="Employee ID" className="form-input text-white-dark" value={employee_id} style={{ color: 'grey' }} readOnly />
                                                 </div>
-                                            </div>
                                             <div className="sm:flex-row flex-col mb-3 center w-full">
                                                 <input
                                                     type="text"
@@ -1502,9 +1506,7 @@ const handleTrvaelPolicy = () => {
                                                 <input type="text" placeholder="Email" className="form-input text-white-dark" value={employee_mail} style={{ color: 'grey' }} readOnly />
                                             </div>
 
-                                            <div className="sm:flex-row flex-col mb-3 center w-full">
-                                                <input type="text" placeholder="Name" className="form-input text-white-dark" value={userName} style={{ color: 'grey' }} readOnly />
-                                            </div>
+                                            
                                         </div>
                                     </div>
                                 </div>

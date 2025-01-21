@@ -1816,7 +1816,7 @@ setAcceptIds((prevIds) => [...prevIds, id]);
                                                                         </div>
                                                                     );
                                                                 } else {
-                                                                    return row.created_type; // or return an empty string, or a different JSX element
+                                                                    return row.created_type || 'NA'; // or return an empty string, or a different JSX element
                                                                 }
                                                             },
                                                         },
@@ -1856,7 +1856,7 @@ setAcceptIds((prevIds) => [...prevIds, id]);
                                                                 </div>
                                                               );
                                                             } else {
-                                                              return row.drop_location; // or return an empty string, or a different JSX element
+                                                              return row.drop_location || 'NA'; // or return an empty string, or a different JSX element
                                                             }
                                                           },},
                                                         { accessor: 'booking_date', title: 'Booking date | Time	', sortable: true, render: (row) => {
@@ -2086,7 +2086,7 @@ setAcceptIds((prevIds) => [...prevIds, id]);
                                                                         </div>
                                                                     );
                                                                 } else {
-                                                                    return row.created_type; // or return an empty string, or a different JSX element
+                                                                    return row.created_type || 'NA'; // or return an empty string, or a different JSX element
                                                                 }
                                                             },
                                                         },
@@ -2116,7 +2116,7 @@ setAcceptIds((prevIds) => [...prevIds, id]);
                                                               return row.pickup_location; // or return an empty string, or a different JSX element
                                                             }
                                                           }, },
-                                                        { accessor: 'drop_location', title: 'Drop Location', sortable: true, render: (row) => {
+                                                       { accessor: 'drop_location', title: 'Drop Location', sortable: true , render: (row) => {
                                                             const isMobileView = window.innerWidth <= 768;
                                                             if (isMobileView) {
                                                               return (
@@ -2126,9 +2126,9 @@ setAcceptIds((prevIds) => [...prevIds, id]);
                                                                 </div>
                                                               );
                                                             } else {
-                                                              return row.drop_location; // or return an empty string, or a different JSX element
+                                                              return row.drop_location || 'NA'; // or return an empty string, or a different JSX element
                                                             }
-                                                          }, },
+                                                          },},
                                                         { accessor: 'booking_date', title: 'Booking date | Time	', sortable: true, render: (row) => {
                                                             const isMobileView = window.innerWidth <= 768;
                                                             if (isMobileView) {
@@ -2276,7 +2276,7 @@ setAcceptIds((prevIds) => [...prevIds, id]);
                                                                         </div>
                                                                     );
                                                                 } else {
-                                                                    return row.created_type; // or return an empty string, or a different JSX element
+                                                                    return row.created_type || 'NA'; // or return an empty string, or a different JSX element
                                                                 }
                                                             },
                                                         },
@@ -2316,7 +2316,7 @@ setAcceptIds((prevIds) => [...prevIds, id]);
                                                                 </div>
                                                               );
                                                             } else {
-                                                              return row.drop_location; // or return an empty string, or a different JSX element
+                                                              return row.drop_location || 'NA'; // or return an empty string, or a different JSX element
                                                             }
                                                           },},
                                                         { accessor: 'booking_date', title: 'Booking date | Time	', sortable: true ,render: (row) => {
@@ -2514,7 +2514,7 @@ setAcceptIds((prevIds) => [...prevIds, id]);
                                                                         </div>
                                                                     );
                                                                 } else {
-                                                                    return row.created_type; // or return an empty string, or a different JSX element
+                                                                    return row.created_type || 'NA'; // or return an empty string, or a different JSX element
                                                                 }
                                                             },
                                                         },
@@ -2544,7 +2544,7 @@ setAcceptIds((prevIds) => [...prevIds, id]);
                                                               return row.pickup_location; // or return an empty string, or a different JSX element
                                                             }
                                                           },},
-                                                        { accessor: 'drop_location', title: 'Drop Location', sortable: true, render: (row) => {
+                                                       { accessor: 'drop_location', title: 'Drop Location', sortable: true , render: (row) => {
                                                             const isMobileView = window.innerWidth <= 768;
                                                             if (isMobileView) {
                                                               return (
@@ -2554,9 +2554,9 @@ setAcceptIds((prevIds) => [...prevIds, id]);
                                                                 </div>
                                                               );
                                                             } else {
-                                                              return row.drop_location; // or return an empty string, or a different JSX element
+                                                              return row.drop_location || 'NA'; // or return an empty string, or a different JSX element
                                                             }
-                                                          }, },
+                                                          },},
                                                         { accessor: 'booking_date', title: 'Booking date | Time	', sortable: true, render: (row) => {
                                                             const isMobileView = window.innerWidth <= 768;
                                                             if (isMobileView) {
@@ -2805,7 +2805,7 @@ setAcceptIds((prevIds) => [...prevIds, id]);
                                                                         </div>
                                                                     );
                                                                 } else {
-                                                                    return row.created_type; // or return an empty string, or a different JSX element
+                                                                    return row.created_type || 'NA'; // or return an empty string, or a different JSX element
                                                                 }
                                                             },
                                                         },
@@ -2845,7 +2845,7 @@ setAcceptIds((prevIds) => [...prevIds, id]);
                                                                 </div>
                                                               );
                                                             } else {
-                                                              return row.drop_location; // or return an empty string, or a different JSX element
+                                                              return row.drop_location || 'NA'; // or return an empty string, or a different JSX element
                                                             }
                                                           },},
                                                         { accessor: 'booking_date', title: 'Booking date | Time	', sortable: true ,render: (row) => {
@@ -2987,7 +2987,7 @@ setAcceptIds((prevIds) => [...prevIds, id]);
                                                                         </div>
                                                                     );
                                                                 } else {
-                                                                    return row.created_type; // or return an empty string, or a different JSX element
+                                                                    return row.created_type || 'NA'; // or return an empty string, or a different JSX element
                                                                 }
                                                             },
                                                         },
@@ -3017,7 +3017,7 @@ setAcceptIds((prevIds) => [...prevIds, id]);
                                                               return row.pickup_location; // or return an empty string, or a different JSX element
                                                             }
                                                           },},
-                                                        { accessor: 'drop_location', title: 'Drop Location', sortable: true, render: (row) => {
+                                                       { accessor: 'drop_location', title: 'Drop Location', sortable: true , render: (row) => {
                                                             const isMobileView = window.innerWidth <= 768;
                                                             if (isMobileView) {
                                                               return (
@@ -3027,9 +3027,9 @@ setAcceptIds((prevIds) => [...prevIds, id]);
                                                                 </div>
                                                               );
                                                             } else {
-                                                              return row.drop_location; // or return an empty string, or a different JSX element
+                                                              return row.drop_location || 'NA'; // or return an empty string, or a different JSX element
                                                             }
-                                                          }, },
+                                                          },},
                                                         { accessor: 'booking_date', title: 'Booking date | Time	', sortable: true,  render: (row) => {
                                                             const isMobileView = window.innerWidth <= 768;
                                                             if (isMobileView) {
@@ -3182,7 +3182,7 @@ setAcceptIds((prevIds) => [...prevIds, id]);
                                                                         </div>
                                                                     );
                                                                 } else {
-                                                                    return row.created_type; // or return an empty string, or a different JSX element
+                                                                    return row.created_type || 'NA'; // or return an empty string, or a different JSX element
                                                                 }
                                                             },
                                                         },
@@ -3377,7 +3377,7 @@ setAcceptIds((prevIds) => [...prevIds, id]);
                                                                         </div>
                                                                     );
                                                                 } else {
-                                                                    return row.created_type; // or return an empty string, or a different JSX element
+                                                                    return row.created_type || 'NA'; // or return an empty string, or a different JSX element
                                                                 }
                                                             },
                                                         },
@@ -3586,7 +3586,7 @@ setAcceptIds((prevIds) => [...prevIds, id]);
                                                                         </div>
                                                                     );
                                                                 } else {
-                                                                    return row.created_type; // or return an empty string, or a different JSX element
+                                                                    return row.created_type || 'NA'; // or return an empty string, or a different JSX element
                                                                 }
                                                             },
                                                         },
@@ -3769,7 +3769,7 @@ setAcceptIds((prevIds) => [...prevIds, id]);
                                                                         </div>
                                                                     );
                                                                 } else {
-                                                                    return row.created_type; // or return an empty string, or a different JSX element
+                                                                    return row.created_type || 'NA'; // or return an empty string, or a different JSX element
                                                                 }
                                                             },
                                                         },

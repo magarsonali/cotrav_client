@@ -1241,9 +1241,10 @@ const Detail: React.FC = () => {
                                                                                 <td className="mb-5 mr-5 table-cell title">Approval Date | Time</td>
 
                                                                                 <td className="mb-5 mr-5 table-cell">
-                                                                                    {rowData.approved_date === '0000-00-00 00:00:00' || rowData.approved_date === null
-                                                                                        ? 'NA'
-                                                                                        : formatDate(rowData.approved_date)}
+                                                                                {rowData.approved_date === '0000-00-00 00:00:00' || rowData.approved_date === 'NA' || rowData.approved_date === null || rowData.approved_date === '1970-01-01 05:30:00'?
+                                                                                     'NA'
+                                                                                    : formatDate(rowData.approved_date)}
+                                                                                    
                                                                                 </td>
                                                                             </tr>
                                                                             <tr>
@@ -1499,9 +1500,9 @@ const Detail: React.FC = () => {
                                                                             <tr>
                                                                                 <td className="mb-5 mr-5 table-cell title">Approval Date | Time</td>
                                                                                 <td className="mb-5 mr-5 table-cell">
-                                                                                    {rowData.approved_date === '0000-00-00 00:00:00' || rowData.approved_date === null
-                                                                                        ? 'NA'
-                                                                                        : formatDate(rowData.approved_date)}
+                                                                                {rowData.approved_date === '0000-00-00 00:00:00' || rowData.approved_date === 'NA' || rowData.approved_date === null || rowData.approved_date === '1970-01-01 05:30:00'?
+                                                                                     'NA'
+                                                                                    : formatDate(rowData.approved_date)}
                                                                                 </td>
                                                                             </tr>
                                                                             )}
@@ -1962,9 +1963,9 @@ const Detail: React.FC = () => {
                                                                                     <tr>
                                                                                         <td className="mb-5 mr-5 table-cell title">Approval Date | Time</td>
                                                                                         <td className="mb-5 mr-5 table-cell">
-                                                                                            {rowData.approved_date === '0000-00-00 00:00:00' || rowData.approved_date === null
-                                                                                                ? 'NA'
-                                                                                                : formatDate(rowData.approved_date)}
+                                                                                        {rowData.approved_date === '0000-00-00 00:00:00' || rowData.approved_date === 'NA' || rowData.approved_date === null || rowData.approved_date === '1970-01-01 05:30:00'?
+                                                                                     'NA'
+                                                                                    : formatDate(rowData.approved_date)}
                                                                                         </td>
                                                                                     </tr>
                                                                                     <tr>
@@ -2688,9 +2689,9 @@ const Detail: React.FC = () => {
                                                                                 <tr>
                                                                                     <td className="mb-5 mr-5 table-cell title">Approval Date | Time</td>
                                                                                     <td className="mb-5 mr-5 table-cell">
-                                                                                        {rowData.approved_date === '0000-00-00 00:00:00' || rowData.approved_date === null
-                                                                                            ? 'NA'
-                                                                                            : formatDate(rowData.approved_date)}
+                                                                                    {rowData.approved_date === '0000-00-00 00:00:00' || rowData.approved_date === 'NA' || rowData.approved_date === null || rowData.approved_date === '1970-01-01 05:30:00'?
+                                                                                     'NA'
+                                                                                    : formatDate(rowData.approved_date)}
                                                                                     </td>
                                                                                 </tr>
                                                                                 <tr>

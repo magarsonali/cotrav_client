@@ -1064,7 +1064,7 @@ const AddHotelBookings: React.FC = () => {
                                                                 <td className='mb-2 mr-2 preview text-xs title'>Assessment City</td>
                                                                 <td className='mb-2 mr-2 preview text-xs'>{inputValues.assessment_city}</td>
                                                             </tr><tr>
-                                                                    <td className='mb-2 mr-2 preview text-xs title'>Assessment Code</td>
+                                                                    <td className='mb-2 mr-2 preview text-xs title'>Assessment Code / Project Code</td>
                                                                     <td className='mb-2 mr-2 preview text-xs'>{inputValues.assessment_code}</td>
                                                                 </tr></>
                                                         )}
@@ -1457,7 +1457,7 @@ const AddHotelBookings: React.FC = () => {
                             {has_assessment_codes && (
                                 <div className="flex flex-row items-center w-full gap-4 mt-5">
                                     <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                        Assessment Code<span>*</span>
+                                        Assessment Code / Project Code<span>*</span>
                                     </label>
                                     <div className="sm:flex-row flex-col center w-full">
                                         <Controller
@@ -1469,7 +1469,7 @@ const AddHotelBookings: React.FC = () => {
                                                     id="code"
                                                     className="Select input text-white-dark"
                                                     value={options.find((option) => option.value === inputValues.assessment_code)}
-                                                    // {...register('code', { required: 'Select the Assessment Code' })}
+                                                    // {...register('code', { required: 'Select the Assessment Code / Project Code' })}
                                                     onChange={(selectedOption) => {
                                                         handleCodeChange(selectedOption, 'assessment_code');
                                                         field.onChange(selectedOption);
