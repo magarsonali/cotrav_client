@@ -705,11 +705,11 @@ const Taxi: React.FC = () => {
                                                                     return (
                                                                         <div className="table-row">
                                                                             <span className="label">Rasied by</span>
-                                                                            <span className="data">{row.created_type}</span>
+                                                                            <span className="data">{row.created_type|| 'NA'}</span>
                                                                         </div>
                                                                     );
                                                                 } else {
-                                                                    return row.created_type; // or return an empty string, or a different JSX element
+                                                                    return row.created_type|| 'NA'; // or return an empty string, or a different JSX element
                                                                 }
                                                             },
                                                         },
@@ -796,11 +796,11 @@ const Taxi: React.FC = () => {
                                                                     return (
                                                                         <div className="table-row">
                                                                             <span className="label">Drop Location </span>
-                                                                            <span className="data">{row.drop_location}</span>
+                                                                            <span className="data">{row.drop_location|| 'NA'}</span>
                                                                         </div>
                                                                     );
                                                                 } else {
-                                                                    return row.drop_location; // or return an empty string, or a different JSX element
+                                                                    return row.drop_location|| 'NA'; // or return an empty string, or a different JSX element
                                                                 }
                                                             },
                                                         },
@@ -977,11 +977,11 @@ const Taxi: React.FC = () => {
                                                                     return (
                                                                         <div className="table-row">
                                                                             <span className="label">Rasied by</span>
-                                                                            <span className="data">{row.created_type}</span>
+                                                                            <span className="data">{row.created_type|| 'NA'}</span>
                                                                         </div>
                                                                     );
                                                                 } else {
-                                                                    return row.created_type; // or return an empty string, or a different JSX element
+                                                                    return row.created_type|| 'NA'; // or return an empty string, or a different JSX element
                                                                 }
                                                             },
                                                         },
@@ -1069,11 +1069,11 @@ const Taxi: React.FC = () => {
                                                                     return (
                                                                         <div className="table-row">
                                                                             <span className="label">Drop Location </span>
-                                                                            <span className="data">{row.drop_location}</span>
+                                                                            <span className="data">{row.drop_location|| 'NA'}</span>
                                                                         </div>
                                                                     );
                                                                 } else {
-                                                                    return row.drop_location; // or return an empty string, or a different JSX element
+                                                                    return row.drop_location|| 'NA'; // or return an empty string, or a different JSX element
                                                                 }
                                                             },
                                                         },
@@ -1253,11 +1253,11 @@ const Taxi: React.FC = () => {
                                                                     return (
                                                                         <div className="table-row">
                                                                             <span className="label">Rasied by</span>
-                                                                            <span className="data">{row.created_type}</span>
+                                                                            <span className="data">{row.created_type|| 'NA'}</span>
                                                                         </div>
                                                                     );
                                                                 } else {
-                                                                    return row.created_type; // or return an empty string, or a different JSX element
+                                                                    return row.created_type|| 'NA'; // or return an empty string, or a different JSX element
                                                                 }
                                                             },
                                                         },
@@ -1344,11 +1344,11 @@ const Taxi: React.FC = () => {
                                                                     return (
                                                                         <div className="table-row">
                                                                             <span className="label">Drop Location </span>
-                                                                            <span className="data">{row.drop_location}</span>
+                                                                            <span className="data">{row.drop_location|| 'NA'}</span>
                                                                         </div>
                                                                     );
                                                                 } else {
-                                                                    return row.drop_location; // or return an empty string, or a different JSX element
+                                                                    return row.drop_location|| 'NA'; // or return an empty string, or a different JSX element
                                                                 }
                                                             },
                                                         },
@@ -1533,11 +1533,11 @@ const Taxi: React.FC = () => {
                                                                     return (
                                                                         <div className="table-row">
                                                                             <span className="label">Rasied by</span>
-                                                                            <span className="data">{row.created_type}</span>
+                                                                            <span className="data">{row.created_type|| 'NA'}</span>
                                                                         </div>
                                                                     );
                                                                 } else {
-                                                                    return row.created_type; // or return an empty string, or a different JSX element
+                                                                    return row.created_type|| 'NA'; // or return an empty string, or a different JSX element
                                                                 }
                                                             },
                                                         },
@@ -1624,11 +1624,11 @@ const Taxi: React.FC = () => {
                                                                     return (
                                                                         <div className="table-row">
                                                                             <span className="label">Drop Location </span>
-                                                                            <span className="data">{row.drop_location}</span>
+                                                                            <span className="data">{row.drop_location|| 'NA'}</span>
                                                                         </div>
                                                                     );
                                                                 } else {
-                                                                    return row.drop_location; // or return an empty string, or a different JSX element
+                                                                    return row.drop_location|| 'NA'; // or return an empty string, or a different JSX element
                                                                 }
                                                             },
                                                         },

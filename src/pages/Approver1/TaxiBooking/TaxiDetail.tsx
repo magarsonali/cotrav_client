@@ -636,7 +636,7 @@ const Detail: React.FC = () => {
                                                             <tr>
                                                                <td className="mb-5 mr-5 table-cell title">Approval Date | Time</td>
                                                                 <td className="mb-5 mr-5 table-cell">
-                                                                    {rowData.approved_date === '0000-00-00 00:00:00' || rowData.approved_date === null ? 'NA' : formatDate(rowData.approved_date)}
+                                                                {Data.approved_date === '0000-00-00 00:00:00' || Data.approved_date === 'NA' || Data.approved_date === null ? 'NA' : formatDate(Data.approved_date)}
                                                                 </td>
                                                             </tr>
                                                             <tr>
@@ -875,7 +875,7 @@ const Detail: React.FC = () => {
                                                             <tr>
                                                                <td className="mb-5 mr-5 table-cell title">Approval Date | Time</td>
                                                                 <td className="mb-5 mr-5 table-cell">
-                                                                    {rowData.approved_date === '0000-00-00 00:00:00' || rowData.approved_date === null ? 'NA' : formatDate(rowData.approved_date)}
+                                                                {Data.approved_date === '0000-00-00 00:00:00' || Data.approved_date === 'NA' || Data.approved_date === null ? 'NA' : formatDate(Data.approved_date)}
                                                                 </td>
                                                             </tr>
                                                             )}
@@ -1077,7 +1077,7 @@ const Detail: React.FC = () => {
                                                             <tr>
                                                                <td className="mb-5 mr-5 table-cell title">Approval Date | Time</td>
                                                                 <td className="mb-5 mr-5 table-cell">
-                                                                    {rowData.approved_date === '0000-00-00 00:00:00' || rowData.approved_date === null ? 'NA' : formatDate(rowData.approved_date)}
+                                                                {Data.approved_date === '0000-00-00 00:00:00' || Data.approved_date === 'NA' || Data.approved_date === null ? 'NA' : formatDate(Data.approved_date)}
                                                                 </td>
                                                             </tr>
                                                             <tr>
@@ -1331,7 +1331,7 @@ const Detail: React.FC = () => {
                                                             <tr>
                                                                <td className="mb-5 mr-5 table-cell title">Approval Date | Time</td>
                                                                 <td className="mb-5 mr-5 table-cell">
-                                                                    {rowData.approved_date === '0000-00-00 00:00:00' || rowData.approved_date === null ? 'NA' : formatDate(rowData.approved_date)}
+                                                                {Data.approved_date === '0000-00-00 00:00:00' || Data.approved_date === 'NA' || Data.approved_date === null ? 'NA' : formatDate(Data.approved_date)}
                                                                 </td>
                                                             </tr>
                                                             <tr>
@@ -1520,7 +1520,7 @@ const Detail: React.FC = () => {
                                                         </tr>
                                                         <tr>
                                                            <td className="mb-5 mr-5 table-cell title">Approval Date | Time</td>
-                                                            <td className="mb-5 mr-5 table-cell">{rowData.approved_date ? formatDate(rowData.approved_date) : 'NA'}</td>
+                                                            <td className="mb-5 mr-5 table-cell"> {Data.approved_date === '0000-00-00 00:00:00' || Data.approved_date === 'NA' || Data.approved_date === null ? 'NA' : formatDate(Data.approved_date)}</td>
                                                         </tr>
                                                         <tr>
                                                                <td className="mb-5 mr-5 table-cell title">Booking Status</td>
@@ -2377,7 +2377,7 @@ const Detail: React.FC = () => {
                                                             <tr>
                                                                <td className="mb-5 mr-5 table-cell title">Approval Date | Time</td>
                                                                 <td className="mb-5 mr-5 table-cell">
-                                                                    {rowData.approved_date === '0000-00-00 00:00:00' || rowData.approved_date === null ? 'NA' : formatDate(rowData.approved_date)}
+                                                                {Data.approved_date === '0000-00-00 00:00:00' || Data.approved_date === 'NA' || Data.approved_date === null ? 'NA' : formatDate(Data.approved_date)}
                                                                 </td>
                                                             </tr>
                                                             <tr>
