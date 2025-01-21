@@ -1572,11 +1572,11 @@ const Flight: React.FC = () => {
                                                                     return (
                                                                         <div className="table-row">
                                                                             <span className="label">Rasied by</span>
-                                                                            <span className="data">{row.created_type}</span>
+                                                                            <span className="data">{row.created_type|| 'NA'}</span>
                                                                         </div>
                                                                     );
                                                                 } else {
-                                                                    return row.created_type; // or return an empty string, or a different JSX element
+                                                                    return row.created_type|| 'NA'; // or return an empty string, or a different JSX element
                                                                 }
                                                             },
                                                         },
@@ -1825,11 +1825,11 @@ const Flight: React.FC = () => {
                                                                     return (
                                                                         <div className="table-row">
                                                                             <span className="label">Rasied by</span>
-                                                                            <span className="data">{row.created_type}</span>
+                                                                            <span className="data">{row.created_type|| 'NA'}</span>
                                                                         </div>
                                                                     );
                                                                 } else {
-                                                                    return row.created_type; // or return an empty string, or a different JSX element
+                                                                    return row.created_type|| 'NA'; // or return an empty string, or a different JSX element
                                                                 }
                                                             },
                                                         },
@@ -2042,11 +2042,11 @@ const Flight: React.FC = () => {
                                                                     return (
                                                                         <div className="table-row">
                                                                             <span className="label">Rasied by</span>
-                                                                            <span className="data">{row.created_type}</span>
+                                                                            <span className="data">{row.created_type|| 'NA'}</span>
                                                                         </div>
                                                                     );
                                                                 } else {
-                                                                    return row.created_type; // or return an empty string, or a different JSX element
+                                                                    return row.created_type|| 'NA'; // or return an empty string, or a different JSX element
                                                                 }
                                                             },
                                                         },
@@ -2295,11 +2295,11 @@ const Flight: React.FC = () => {
                                                                     return (
                                                                         <div className="table-row">
                                                                             <span className="label">Rasied by</span>
-                                                                            <span className="data">{row.created_type}</span>
+                                                                            <span className="data">{row.created_type|| 'NA'}</span>
                                                                         </div>
                                                                     );
                                                                 } else {
-                                                                    return row.created_type; // or return an empty string, or a different JSX element
+                                                                    return row.created_type|| 'NA'; // or return an empty string, or a different JSX element
                                                                 }
                                                             },
                                                         },
@@ -2636,11 +2636,11 @@ const Flight: React.FC = () => {
                                                                     return (
                                                                         <div className="table-row">
                                                                             <span className="label">Rasied by</span>
-                                                                            <span className="data">{row.created_type}</span>
+                                                                            <span className="data">{row.created_type|| 'NA'}</span>
                                                                         </div>
                                                                     );
                                                                 } else {
-                                                                    return row.created_type; // or return an empty string, or a different JSX element
+                                                                    return row.created_type|| 'NA'; // or return an empty string, or a different JSX element
                                                                 }
                                                             },
                                                         },
@@ -2891,11 +2891,11 @@ const Flight: React.FC = () => {
                                                                     return (
                                                                         <div className="table-row">
                                                                             <span className="label">Rasied by</span>
-                                                                            <span className="data">{row.created_type}</span>
+                                                                            <span className="data">{row.created_type|| 'NA'}</span>
                                                                         </div>
                                                                     );
                                                                 } else {
-                                                                    return row.created_type; // or return an empty string, or a different JSX element
+                                                                    return row.created_type|| 'NA'; // or return an empty string, or a different JSX element
                                                                 }
                                                             },
                                                         },
@@ -3328,11 +3328,11 @@ const Flight: React.FC = () => {
                                                                     return (
                                                                         <div className="table-row">
                                                                             <span className="label">Rasied by</span>
-                                                                            <span className="data">{row.created_type}</span>
+                                                                            <span className="data">{row.created_type|| 'NA'}</span>
                                                                         </div>
                                                                     );
                                                                 } else {
-                                                                    return row.created_type; // or return an empty string, or a different JSX element
+                                                                    return row.created_type|| 'NA'; // or return an empty string, or a different JSX element
                                                                 }
                                                             },
                                                         },
@@ -3619,11 +3619,11 @@ const Flight: React.FC = () => {
                                                                     return (
                                                                         <div className="table-row">
                                                                             <span className="label">Rasied by</span>
-                                                                            <span className="data">{row.created_type}</span>
+                                                                            <span className="data">{row.created_type|| 'NA'}</span>
                                                                         </div>
                                                                     );
                                                                 } else {
-                                                                    return row.created_type; // or return an empty string, or a different JSX element
+                                                                    return row.created_type|| 'NA'; // or return an empty string, or a different JSX element
                                                                 }
                                                             },
                                                         },
@@ -3911,11 +3911,11 @@ const Flight: React.FC = () => {
                                                                     return (
                                                                         <div className="table-row">
                                                                             <span className="label">Rasied by</span>
-                                                                            <span className="data">{row.created_type}</span>
+                                                                            <span className="data">{row.created_type|| 'NA'}</span>
                                                                         </div>
                                                                     );
                                                                 } else {
-                                                                    return row.created_type; // or return an empty string, or a different JSX element
+                                                                    return row.created_type|| 'NA'; // or return an empty string, or a different JSX element
                                                                 }
                                                             },
                                                         },
@@ -4172,11 +4172,11 @@ const Flight: React.FC = () => {
                                                                     return (
                                                                         <div className="table-row">
                                                                             <span className="label">Rasied by</span>
-                                                                            <span className="data">{row.created_type}</span>
+                                                                            <span className="data">{row.created_type|| 'NA'}</span>
                                                                         </div>
                                                                     );
                                                                 } else {
-                                                                    return row.created_type; // or return an empty string, or a different JSX element
+                                                                    return row.created_type|| 'NA'; // or return an empty string, or a different JSX element
                                                                 }
                                                             },
                                                         },

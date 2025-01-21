@@ -22,6 +22,7 @@ interface Passenger {
     // Add other properties if needed
 }
 interface PackageData {
+    auth_accept_time: string;
     spoc_cancel_reason: string;
     cancel_reason: string;
     pickup_datetime: any;
@@ -260,7 +261,8 @@ const Detail: React.FC = () => {
                     const responseData = await response.json();
                     const data = responseData.response.BookingDetail;
                     const ref = data.reference_no;
-                    // console.log(ref);
+                    setData(data);
+                    console.log(data.booking_status);
                     setBookingStatus(data.booking_status);
                     setReference(ref);
                     setRowData(data);
@@ -277,7 +279,7 @@ const Detail: React.FC = () => {
                     const bookings = responseData.response.BookingDetail.People;
                     setStatus(status);
                     setInvoice(id);
-                    setData(data);
+                   
                     // console.log(id)
                     setPassengerData(bookings);
 
@@ -944,14 +946,16 @@ const Detail: React.FC = () => {
                                                                                 <td className="mb-5 mr-5 table-cell title">Booking Date | Time</td>
                                                                                 <td className="mb-5 mr-5 table-cell">{formatDate(rowData.booking_date)}</td>
                                                                             </tr>
-                                                                            {Data.booking_status == 'Rejected By Cotrav' || Data.booking_status == 'Approved' || Data.booking_status == 'Cancelled By SPOC' || Data.booking_status == 'Accepted By Cotrav' && (
+                                                                            {/* {Data.booking_status == 'Rejected By Cotrav' || rowData.booking_status == 'Approved' || Data.booking_status == 'Cancelled By SPOC' || Data.booking_status == 'Accepted By Cotrav' || Data.booking_status=='Pending for Approval' && ( */}
+                                                                                {Data.booking_status !== 'Rejected By Approver' &&(
                                                                                 <tr>
                                                                                     <td className="mb-5 mr-5 table-cell title">Approval Date | Time</td>
                                                                                     <td className="mb-5 mr-5 table-cell">
-                                                                                        {rowData.approved_date === '0000-00-00 00:00:00' || rowData.approved_date === null ? 'NA' : formatDate(rowData.approved_date)}
+                                                                                    {Data.approved_date === '0000-00-00 00:00:00' || Data.approved_date === 'NA' || Data.approved_date === null ? 'NA' : formatDate(Data.approved_date)}
                                                                                     </td>
                                                                                 </tr>
-                                                                            )}
+                                                                                )}
+                                                                            {/* )} */}
                                                                             <tr>
                                                                                 <td className="mb-5 mr-5 table-cell title">Booking Status</td>
                                                                                 <td className={`mb-5 mr-5 table-cell title ${getStatusClass(Data.booking_status)}`}>{Data.booking_status}</td>
@@ -1493,7 +1497,7 @@ const Detail: React.FC = () => {
                                                                             <tr>
                                                                                 <td className="mb-5 mr-5 table-cell title">Approval Date | Time</td>
                                                                                 <td className="mb-5 mr-5 table-cell">
-                                                                                    {rowData.approved_date === '0000-00-00 00:00:00' || rowData.approved_date === null ? 'NA' : formatDate(rowData.approved_date)}
+                                                                                {Data.approved_date === '0000-00-00 00:00:00' || Data.approved_date === 'NA' || Data.approved_date === null ? 'NA' : formatDate(Data.approved_date)}
                                                                                 </td>
                                                                             </tr>
                                                                             <tr>
@@ -1731,7 +1735,7 @@ const Detail: React.FC = () => {
                                                                             <tr>
                                                                                 <td className="mb-5 mr-5 table-cell title">Approval Date | Time</td>
                                                                                 <td className="mb-5 mr-5 table-cell">
-                                                                                    {rowData.approved_date === '0000-00-00 00:00:00' || rowData.approved_date === null ? 'NA' : formatDate(rowData.approved_date)}
+                                                                                {Data.approved_date === '0000-00-00 00:00:00' || Data.approved_date === 'NA' || Data.approved_date === null ? 'NA' : formatDate(Data.approved_date)}
                                                                                 </td>
                                                                             </tr>
                                                                             <tr>
@@ -1974,9 +1978,7 @@ const Detail: React.FC = () => {
                                                                                 <tr>
                                                                                     <td className="mb-5 mr-5 table-cell title">Approval Date | Time</td>
                                                                                     <td className="mb-5 mr-5 table-cell">
-                                                                                        {rowData.approved_date === '0000-00-00 00:00:00' || rowData.approved_date === null
-                                                                                            ? 'NA'
-                                                                                            : formatDate(rowData.approved_date)}
+                                                                                    {Data.approved_date === '0000-00-00 00:00:00' || Data.approved_date === 'NA' || Data.approved_date === null ? 'NA' : formatDate(Data.approved_date)}
                                                                                     </td>
                                                                                 </tr>
                                                                                 <tr>
@@ -2254,7 +2256,7 @@ const Detail: React.FC = () => {
                                                                             <tr>
                                                                                 <td className="mb-5 mr-5 table-cell title">Approval Date | Time</td>
                                                                                 <td className="mb-5 mr-5 table-cell">
-                                                                                    {rowData.approved_date === '0000-00-00 00:00:00' || rowData.approved_date === null ? 'NA' : formatDate(rowData.approved_date)}
+                                                                                {Data.approved_date === '0000-00-00 00:00:00' || Data.approved_date === 'NA' || Data.approved_date === null ? 'NA' : formatDate(Data.auth_accept_time)}
                                                                                 </td>
                                                                             </tr>
                                                                             <tr>
