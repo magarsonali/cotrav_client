@@ -599,7 +599,16 @@ const AddTrainBookings: React.FC = () => {
                 // }
             }
         }
-
+        if (FromCity === ToCity) {
+            Swal.fire({
+                // icon: 'warning',
+                title: 'Invalid Selection',
+                text: 'From and To Station cannot be the same. Please select different Station.',
+                confirmButtonText: 'OK',
+                customClass: 'sweet-alerts',
+            });
+            return; // Stop execution if the locations are the same
+        }
         setReqErrors(newErrors);
         return Object.keys(newErrors).length === 0;
     };
@@ -631,7 +640,7 @@ const AddTrainBookings: React.FC = () => {
     const [buttonDisabled, setButtonDisabled] = useState(false);
 
     const OnSubmit = async () => {
-        if (!validateForm(employeeDetails)) return false;
+        // if (!validateForm(employeeDetails)) return false;
         try {
             setButtonDisabled(true); // Disable the button
             if (hasSingleEmployee === 0) {
@@ -641,16 +650,7 @@ const AddTrainBookings: React.FC = () => {
                     const user_type='Spoc';
                     const is_cotrav_taxivaxi = '1';
                     const formData = new URLSearchParams();
-                    if (FromCity === ToCity) {
-                        Swal.fire({
-                            // icon: 'warning',
-                            title: 'Invalid Selection',
-                            text: 'From and To Station cannot be the same. Please select different Station.',
-                            confirmButtonText: 'OK',
-                            customClass: 'sweet-alerts',
-                        });
-                        return; // Stop execution if the locations are the same
-                    }
+                    
                     formData.append('access_token', access_token);
                     formData.append('has_single_employee', hasSingleEmployee.toString());
                     formData.append('admin_id', admin_id);
@@ -749,16 +749,7 @@ const AddTrainBookings: React.FC = () => {
                     const send_email = '1';
                     const user_type='Spoc';
                     formData.append('access_token', access_token);
-                    if (FromCity === ToCity) {
-                        Swal.fire({
-                            // icon: 'warning',
-                            title: 'Invalid Selection',
-                            text: 'From and To Station cannot be the same. Please select different Station.',
-                            confirmButtonText: 'OK',
-                            customClass: 'sweet-alerts',
-                        });
-                        return; // Stop execution if the locations are the same
-                    }
+                   
                     formData.append('has_single_employee', hasSingleEmployee.toString());
                     formData.append('admin_id', admin_id);
                     formData.append('user', user_type);
@@ -1108,11 +1099,11 @@ const AddTrainBookings: React.FC = () => {
                                                             <td className='mb-2 mr-2 preview text-xs'>{ToCity}</td>
                                                         </tr>
                                                         <tr>
-                                                            <td className='mb-2 mr-2 preview text-xs title'>Pickup Time From</td>
+                                                            <td className='mb-2 mr-2 preview text-xs title'>Departue Time From</td>
                                                             <td className='mb-2 mr-2 preview text-xs'>{formatDatePreivew(inputValues.pickup_time_from)}</td>
                                                         </tr>
                                                         <tr>
-                                                            <td className='mb-2 mr-2 preview text-xs title'>Pickup Time To</td>
+                                                            <td className='mb-2 mr-2 preview text-xs title'>Departure Time To</td>
                                                             <td className='mb-2 mr-2 preview text-xs'>{formatDatePreivew(inputValues.pickup_time_to)}</td>
                                                         </tr>
                                                         <tr>
@@ -1310,7 +1301,7 @@ const AddTrainBookings: React.FC = () => {
                         </div>
                         <div className="flex flex-row items-center w-full gap-4 mt-5">
                             <label htmlFor="pickup_time_from" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                Pickup Time From<span>*</span>
+                                Departure Time From<span>*</span>
                             </label>
                             <div className="sm:flex-row flex-col center w-full">
                                 <Controller
@@ -1349,7 +1340,7 @@ const AddTrainBookings: React.FC = () => {
                         </div>
                         <div className="flex flex-row items-center w-full gap-4 mt-5">
                             <label htmlFor="pickup_time_to" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                Pickup Time To<span>*</span>
+                                Departure Time To<span>*</span>
                             </label>
                             <div className="sm:flex-row flex-col center w-full">
                                 <Controller
@@ -1361,7 +1352,6 @@ const AddTrainBookings: React.FC = () => {
                                         <Flatpickr
                                             data-enable-time
                                             options={{
-                                                noCalendar: true,
                                                 enableTime: true,
                                                 dateFormat: 'd-m-Y h:i K', // Update to 12-hour AM/PM format
                                                 time_24hr: false, // Use 12-hour format with AM/PM

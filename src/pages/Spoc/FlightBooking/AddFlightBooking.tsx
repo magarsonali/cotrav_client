@@ -427,7 +427,16 @@ const AddTaxiBookings: React.FC = () => {
     const validateForm = (Details: any) => {
         let valid = true;
         const newErrors: Partial<InputState> = {};
-
+        if (FromCity === ToCity) {
+            Swal.fire({
+                // icon: 'warning',
+                title: 'Invalid Selection',
+                text: 'From and To Airport cannot be the same. Please select different Airport.',
+                confirmButtonText: 'OK',
+                customClass: 'sweet-alerts',
+            });
+            return; // Stop execution if the locations are the same
+        }
         // Dynamic employee validation
         if (hasSingleEmployee === 0) {
             for (let i = 0; i < numberOfEmployees; i++) {
@@ -553,16 +562,16 @@ const AddTaxiBookings: React.FC = () => {
                     const is_cotrav_taxivaxi = '1';
                     const user_type='Spoc';
                     const formData = new URLSearchParams();
-                    if (FromCity === ToCity) {
-                        Swal.fire({
-                            // icon: 'warning',
-                            title: 'Invalid Selection',
-                            text: 'From and To Airport cannot be the same. Please select different Airport.',
-                            confirmButtonText: 'OK',
-                            customClass: 'sweet-alerts',
-                        });
-                        return; // Stop execution if the locations are the same
-                    }
+                    // if (FromCity === ToCity) {
+                    //     Swal.fire({
+                    //         // icon: 'warning',
+                    //         title: 'Invalid Selection',
+                    //         text: 'From and To Airport cannot be the same. Please select different Airport.',
+                    //         confirmButtonText: 'OK',
+                    //         customClass: 'sweet-alerts',
+                    //     });
+                    //     return; // Stop execution if the locations are the same
+                    // }
                     const departureDate = inputValues.departure_date.split(' ')[0];
                     formData.append('access_token', access_token);
                     formData.append('has_single_employee', hasSingleEmployee.toString());
@@ -717,16 +726,7 @@ const AddTaxiBookings: React.FC = () => {
                     const is_cotrav_taxivaxi = '1';
                     const user_type='Spoc';
                     const formData = new URLSearchParams();
-                    if (FromCity === ToCity) {
-                        Swal.fire({
-                            // icon: 'warning',
-                            title: 'Invalid Selection',
-                            text: 'From and To Airport cannot be the same. Please select different Airport.',
-                            confirmButtonText: 'OK',
-                            customClass: 'sweet-alerts',
-                        });
-                        return; // Stop execution if the locations are the same
-                    }
+                   
                     const departureDate = inputValues.departure_date.split(' ')[0];
                     formData.append('access_token', access_token);
                     formData.append('has_single_employee', hasSingleEmployee.toString());
