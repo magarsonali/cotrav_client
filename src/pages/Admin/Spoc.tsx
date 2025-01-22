@@ -468,6 +468,13 @@ const Admin_id = localStorage.getItem('admin_admin_id')=='1';
                 });
 
                 if (confirmation.isConfirmed) {
+                    const confirmation = await Swal.fire({
+                        title: ' Please re-login to the portal',
+                        confirmButtonColor: '#008000',
+                        confirmButtonText: 'ok',
+                        customClass: 'sweet-alerts',
+                    });
+                    if(confirmation.isConfirmed){
                     const response = await fetch(`${API_BASE_URL}/editSpoc`, {
                         method: 'POST',
                         headers: {
@@ -519,6 +526,7 @@ const Admin_id = localStorage.getItem('admin_admin_id')=='1';
                             text: message2, // Your error message
                         });
                     }
+                }
                 }
             }
         } catch (error) {

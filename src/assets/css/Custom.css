@@ -909,3 +909,7 @@ margin-left: auto;
 .custom-size-btn {
     width: 160px !important;
 }
+.css-select-13cymwt-control{
+height: 48px !important;
+z-index: 9999;
+}

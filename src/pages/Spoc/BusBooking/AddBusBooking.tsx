@@ -221,6 +221,22 @@ const AddBusBookings: React.FC = () => {
                 }
             }
         }
+        const pickupLocationElement = document.getElementById('pickupLocation') as HTMLInputElement;
+        const pickup = pickupLocationElement.value;
+        setpickup(pickup);
+        const DropLocationElement = document.getElementById('dropLocation') as HTMLInputElement;
+        const drop = DropLocationElement.value;
+        setdrop(drop);
+        if (pickup === drop) {
+            Swal.fire({
+                // icon: 'warning',
+                title: 'Invalid Selection',
+                text: 'Pickup and Drop City cannot be the same. Please select different locations.',
+                confirmButtonText: 'OK',
+                customClass: 'sweet-alerts',
+            });
+            return; // Stop execution if the locations are the same
+        }
 
         setReqErrors(newErrors);
         return Object.keys(newErrors).length === 0;
@@ -408,20 +424,20 @@ const AddBusBookings: React.FC = () => {
                     const DropLocationElement = document.getElementById('dropLocation') as HTMLInputElement;
                     const drop = DropLocationElement.value;
                     setdrop(drop);
-                    // console.log(drop);
+                    console.log(drop);
                     const BoardingLocationElement = document.getElementById('boarding') as HTMLInputElement;
                     const Boarding = BoardingLocationElement.value;
                     setboarding(Boarding);
-                    if (pickup === drop) {
-                        Swal.fire({
-                            // icon: 'warning',
-                            title: 'Invalid Selection',
-                            text: 'Pickup and Drop locations cannot be the same. Please select different locations.',
-                            confirmButtonText: 'OK',
-                            customClass: 'sweet-alerts',
-                        });
-                        return; // Stop execution if the locations are the same
-                    }
+                    // if (pickup === drop) {
+                    //     Swal.fire({
+                    //         // icon: 'warning',
+                    //         title: 'Invalid Selection',
+                    //         text: 'Pickup and Drop locations cannot be the same. Please select different locations.',
+                    //         confirmButtonText: 'OK',
+                    //         customClass: 'sweet-alerts',
+                    //     });
+                    //     return; // Stop execution if the locations are the same
+                    // }
                     // console.log(drop);
                     const send_sms = '1';
                     const send_email = '1';
@@ -532,16 +548,7 @@ const AddBusBookings: React.FC = () => {
                     const BoardingLocationElement = document.getElementById('boarding') as HTMLInputElement;
                     const Boarding = BoardingLocationElement.value;
                     setboarding(Boarding);
-                    if (pickup === drop) {
-                        Swal.fire({
-                            // icon: 'warning',
-                            title: 'Invalid Selection',
-                            text: 'Pickup and Drop locations cannot be the same. Please select different locations.',
-                            confirmButtonText: 'OK',
-                            customClass: 'sweet-alerts',
-                        });
-                        return; // Stop execution if the locations are the same
-                    }
+                 
                     const send_sms = '1';
                     const send_email = '1';
                     const is_cotrav_taxivaxi = '1';
@@ -1199,7 +1206,6 @@ const AddBusBookings: React.FC = () => {
                                             <Flatpickr
                                                 data-enable-time
                                                 options={{
-                                                    noCalendar: true,
                                                     enableTime: true,
                                                     dateFormat: 'd-m-Y h:i K', // Update to 12-hour AM/PM format
                                                     time_24hr: false, // Use 12-hour format with AM/PM

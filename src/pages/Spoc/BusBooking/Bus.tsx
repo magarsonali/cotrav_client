@@ -102,7 +102,7 @@ const Bus: React.FC = () => {
   const access_token = localStorage.getItem("spoc_access_token");
 
   const [search, setSearch] = useState('');
-  const [sortStatus, setSortStatus] = useState<DataTableSortStatus>({ columnAccessor: 'reference_no', direction: 'asc' });
+  const [sortStatus, setSortStatus] = useState<DataTableSortStatus>({ columnAccessor: 'booking_datetime', direction: 'desc' });
 
   const [loading, setLoading] = useState(true); // State to track loading
   const location = useLocation();
