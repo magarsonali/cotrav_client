@@ -107,6 +107,7 @@ const ActiveUnassignedBusDetails: React.FC = () => {
     const [currentBookingIndex, setCurrentBookingIndex] = useState(index);
     const [fetchBookingId, setFetchBookingId] = useState<number | null>(null);
     const { bookingId } = location.state || {};
+    const user_type = localStorage.getItem('userRole');
     // console.log(bookingId);
     useEffect(() => {
         const fetchData = async () => {
@@ -117,9 +118,10 @@ const ActiveUnassignedBusDetails: React.FC = () => {
                 const booking_id = bookingId || rowData?.id;
     
                 // Proceed with API call only if access_token and booking_id are available
-                if (access_token && booking_id) {
+                if (access_token && booking_id && user_type) {
                     const formData = new URLSearchParams();
                     formData.append('access_token', access_token);
+                    formData.append('user_type', user_type);
                     formData.append('booking_id', booking_id);
     
                     const response = await fetch(`${API_BASE_URL}/bus/viewBusBookingTaxivaxi`, {

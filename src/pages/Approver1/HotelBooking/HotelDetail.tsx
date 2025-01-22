@@ -68,18 +68,20 @@ const ActiveUnassignedHotelDetail: React.FC = () => {
     const [loading, setLoading] = useState(true); // State to track loading
     const access_token = localStorage.getItem('approver1_access_token');
     const [InvoiceData, setInvoiceData] = useState<Invoice[]>([]);
+    const user_type = localStorage.getItem('userRole');
     const has_assessment_codes = localStorage.getItem('approver1_has_assessment_codes') == '1';
     useEffect(() => {
         const fetchData = async () => {
             try {
                 setLoading(true); // Set loading state to true while fetching data
-                if (access_token) {
+                if (access_token && user_type) {
                     // const access_token = '9183df851e2d7d5ee6fe409d287d70d8';
                     const booking_id = rowData.id;
                     //console.log(booking_id);
                     const formData = new URLSearchParams();
                     formData.append('access_token', access_token);
                     formData.append('booking_id', booking_id);
+                    formData.append('user_type', user_type);
 
                     const response = await fetch(`${API_BASE_URL}/hotels/viewHotelBooking`, {
                         method: 'POST',

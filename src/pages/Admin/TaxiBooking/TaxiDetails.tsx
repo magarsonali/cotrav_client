@@ -117,6 +117,7 @@ const Detail: React.FC = () => {
     const [modal2, setModal2] = useState(false);
     const has_assessment_codes = localStorage.getItem('admin_has_assessment_codes') == '1';
     const [userFeedback, setuserfeedback] = useState<FeedbackDetails[]>([])
+    const user_type = localStorage.getItem('userRole');
     const [InputValues, setInputValues] = useState<InputState>({
         Comment: '',
     });
@@ -239,12 +240,14 @@ const Detail: React.FC = () => {
                 // console.log('Use Effect')
                 setLoading(true); // Set loading state to true while fetching data
 
-                if (access_token) {
+                if (access_token && user_type) {
                     const booking_id: any = paramsId.id;
 
                     const formData = new URLSearchParams();
                     formData.append('access_token', access_token);
+                    formData.append('user_type', user_type);
                     formData.append('booking_id', booking_id);
+
 
                     const response = await fetch(`${API_BASE_URL}/taxis/viewBookingTaxivaxi`, {
                         method: 'POST',

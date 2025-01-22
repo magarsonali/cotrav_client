@@ -159,6 +159,7 @@ const Detail: React.FC = () => {
     const [isuueType, setIssueType] = useState<string>('--Select One--');
     const [rating, setRating] = useState(0); // Track selected rating
     const [Comment, setComment] = useState('');
+    const user_type = localStorage.getItem('userRole');
     const [userFeedback, setUserfeedback] = useState<FeedbackDetails[]>([])
     const handleInputChange = (field: string, value: any) => {
         setInputValues((prevValues) => ({ ...prevValues, [field]: value }));
@@ -418,13 +419,13 @@ const Detail: React.FC = () => {
         const fetchData = async () => {
             try {
                 setLoading(true);
-                if (access_token && paramsId?.id) {
+                if (access_token && paramsId?.id && user_type) {
                     const booking_id = paramsId.id;
 
                     const formData = new URLSearchParams();
                     formData.append('access_token', access_token);
                     formData.append('booking_id', booking_id);
-
+                    formData.append('user_type', user_type);
                     const response = await fetch(`${API_BASE_URL}/trains/viewTrainBookingTaxivaxi`, {
                         method: 'POST',
                         headers: {

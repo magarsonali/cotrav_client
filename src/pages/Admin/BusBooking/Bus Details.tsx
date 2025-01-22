@@ -101,6 +101,7 @@ const ActiveUnassignBusDetail: React.FC = () => {
         Comment: '',
     });
     const handleInputChange = (field: string, value: any) => {
+        
         setInputValues((prevValues) => ({ ...prevValues, [field]: value }));
     };
     const [currentBookingIndex, setCurrentBookingIndex] = useState(index);
@@ -108,6 +109,7 @@ const ActiveUnassignBusDetail: React.FC = () => {
     const [bookingIds, setBookingIds] = useState<number[]>([]); // Explicitly specify type here
     const [Ticket, setTicket] = useState('');
     const [BookingStatus, setBookingStatus] = useState('');
+    const user_type = localStorage.getItem('userRole');
 
     // const bookingIds = id;
     // console.log(bookingIds);
@@ -208,11 +210,12 @@ const ActiveUnassignBusDetail: React.FC = () => {
         const fetchData = async () => {
             try {
                 setLoading(true);
-                if (access_token) {
+                if (access_token && user_type ) {
                     const booking_id: any = paramsId.id;
 
                     const formData = new URLSearchParams();
                     formData.append('access_token', access_token);
+                    formData.append('user_type', user_type);
                     formData.append('booking_id', booking_id);
 
                     const response = await fetch(`${API_BASE_URL}/bus/viewBusBookingTaxivaxi`, {

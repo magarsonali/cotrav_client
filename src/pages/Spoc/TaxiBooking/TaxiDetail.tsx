@@ -184,6 +184,7 @@ const Detail: React.FC = () => {
     const [rating, setRating] = useState(0); // Track selected rating
     const [spocrating, setspocrating] = useState('');
     const [BookingStatus, setBookingStatus] =useState('');
+    const user_type = localStorage.getItem('userRole');
     useEffect(() => {
         // Fetch data from API
         unbilliedData();
@@ -323,12 +324,13 @@ const Detail: React.FC = () => {
             try {
                 setLoading(true); // Set loading state to true while fetching data
 
-                if (access_token) {
+                if (access_token && user_type) {
                     const booking_id: any = paramsId.id;
                     //console.log(booking_id);
                     const formData = new URLSearchParams();
                     formData.append('access_token', access_token);
                     formData.append('booking_id', booking_id);
+                    formData.append('user_type', user_type);
                     // console.log(formData.toString());
                     const response = await fetch(`${API_BASE_URL}/taxis/viewBookingTaxivaxi`, {
                         method: 'POST',

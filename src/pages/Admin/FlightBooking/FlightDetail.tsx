@@ -118,6 +118,7 @@ const ActiveUnassignFlightDetail: React.FC = () => {
     const has_assessment_codes = localStorage.getItem('admin_has_assessment_codes') == '1';
     const [userFeedback, setuserfeedback] = useState<FeedbackDetails[]>([]);
     const [BookingStatus, setBookingStatus] = useState('');
+    const user_type = localStorage.getItem('userRole');
     const [InputValues, setInputValues] = useState<InputState>({
         Comment: '',
     });
@@ -239,13 +240,14 @@ const ActiveUnassignFlightDetail: React.FC = () => {
         const fetchData = async () => {
             try {
                 setLoading(true); // Set loading state to true while fetching data
-                if (access_token) {
+                if (access_token && user_type) {
                     const booking_id: any = paramsId.id;
 
                     //console.log(booking_id);
                     const formData = new URLSearchParams();
                     formData.append('access_token', access_token);
                     formData.append('booking_id', booking_id);
+                    formData.append('user_type', user_type);
 
                     const response = await fetch(`${API_BASE_URL}/flights/viewFlightBooking`, {
                         method: 'POST',

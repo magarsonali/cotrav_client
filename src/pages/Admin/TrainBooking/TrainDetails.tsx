@@ -130,6 +130,7 @@ const ActiveUnassignTrainDetail: React.FC = () => {
     const [Ticket, setTicket] = useState('');
     const [BookingStatus, setBookingStatus] = useState('');
     const [userFeedback, setuserfeedback] = useState<FeedbackDetails[]>([]);
+    const user_type = localStorage.getItem('userRole');
     // const bookingIds = id;
     // console.log(bookingIds);
     useEffect(() => {
@@ -229,12 +230,13 @@ const ActiveUnassignTrainDetail: React.FC = () => {
         const fetchData = async () => {
             try {
                 setLoading(true); // Set loading state to true while fetching data
-                if (access_token) {
+                if (access_token && user_type) {
                     const booking_id: any = paramsId.id;
                     //console.log(booking_id);
                     const formData = new URLSearchParams();
                     formData.append('access_token', access_token);
                     formData.append('booking_id', booking_id);
+                    formData.append('user_type', user_type);
 
                     const response = await fetch(`${API_BASE_URL}/trains/viewTrainBookingTaxivaxi`, {
                         method: 'POST',

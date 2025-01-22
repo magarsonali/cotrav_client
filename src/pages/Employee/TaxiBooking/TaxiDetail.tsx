@@ -135,6 +135,7 @@ const ActiveUnassignedTaxiDetail: React.FC = () => {
     const [Comment, setComment] = useState('');
     const [userFeedback, setuserfeedback] = useState<FeedbackDetails[]>([]);
     const [BookingStatus, setBookingStatus] = useState('');
+    const user_type = localStorage.getItem('userRole');
     // console.log(emp_id);
     const issues = (e: any) => {
         setIssueType(e);
@@ -152,13 +153,14 @@ const ActiveUnassignedTaxiDetail: React.FC = () => {
         const fetchData = async () => {
             try {
                 setLoading(true); // Set loading state to true while fetching data
-                if (access_token) {
+                if (access_token && user_type) {
                     // const access_token = '9183df851e2d7d5ee6fe409d287d70d8';
                     const booking_id = rowData.booking_id;
                     //console.log(booking_id);
                     const formData = new URLSearchParams();
                     formData.append('access_token', access_token);
                     formData.append('booking_id', booking_id);
+                    formData.append('user_type', user_type);
 
                     const response = await fetch(`${API_BASE_URL}/taxis/viewBookingTaxivaxi`, {
                         method: 'POST',

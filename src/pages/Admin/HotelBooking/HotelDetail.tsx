@@ -123,6 +123,7 @@ const ActiveUnassignHotelDetail: React.FC = () => {
     const [fetchBookingId, setFetchBookingId] = useState<number | null>(null); // Change to single number
     const [bookingIds, setBookingIds] = useState<number[]>([]); // Explicitly specify type here
     const [Ticket, setTicket] = useState('');
+    const user_type = localStorage.getItem('userRole');
     // const bookingIds = id;
     // console.log(bookingIds);
     useEffect(() => {
@@ -224,12 +225,13 @@ const ActiveUnassignHotelDetail: React.FC = () => {
         const fetchData = async () => {
             try {
                 setLoading(true); // Set loading state to true while fetching data
-                if (access_token) {
+                if (access_token && user_type) {
                     const booking_id: any = paramsId.id;
 
                     const formData = new URLSearchParams();
                     formData.append('access_token', access_token);
                     formData.append('booking_id', booking_id);
+                    formData.append('user_type', user_type);
                     // console.log(formData.toString());
                     const response = await fetch(`${API_BASE_URL}/hotels/viewHotelBooking`, {
                         method: 'POST',
