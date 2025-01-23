@@ -409,16 +409,7 @@ const [buttonDisabled, setButtonDisabled] = useState(false);
            
                 if (access_token && admin_id && subgroup_id && group_id && user_type) {
                     const formData = new URLSearchParams();
-                    if (FromCity === ToCity) {
-                        Swal.fire({
-                            // icon: 'warning',
-                            title: 'Invalid Selection',
-                            text: 'From and To Station cannot be the same. Please select different Station.',
-                            confirmButtonText: 'OK',
-                            customClass: 'sweet-alerts',
-                        });
-                        return; // Stop execution if the locations are the same
-                    }
+                    
                     const send_sms='1';
                     const send_email ='1';
                     const is_cotrav_taxivaxi = '1';
@@ -699,6 +690,16 @@ const selectStyles = {
 const preview=()=>{
  
       if (checkAllFieldsFilled()) {
+        if (FromCity === ToCity) {
+            Swal.fire({
+                // icon: 'warning',
+                title: 'Invalid Selection',
+                text: 'From and To Station cannot be the same. Please select different Station.',
+                confirmButtonText: 'OK',
+                customClass: 'sweet-alerts',
+            });
+            return; // Stop execution if the locations are the same
+        }
           setModal1(true);
       } else {
           setModal1(false);
@@ -970,11 +971,11 @@ const preview=()=>{
                                                             <td className='mb-2 mr-2 preview text-xs'>{ToCity}</td>
                                                         </tr>
                                                         <tr>
-                                                            <td className='mb-2 mr-2 preview text-xs title'>Pickup Time From</td>
+                                                            <td className='mb-2 mr-2 preview text-xs title'>Departure Time From</td>
                                                             <td className='mb-2 mr-2 preview text-xs'>{formatDatePreivew(inputValues.pickup_time_from)}</td>
                                                         </tr>
                                                         <tr>
-                                                            <td className='mb-2 mr-2 preview text-xs title'>Pickup Time To</td>
+                                                            <td className='mb-2 mr-2 preview text-xs title'>Departure Time To</td>
                                                             <td className='mb-2 mr-2 preview text-xs'>{formatDatePreivew(inputValues.pickup_time_to)}</td>
                                                         </tr>
                                                         <tr>
@@ -1141,7 +1142,7 @@ const preview=()=>{
                     </div>
                     <div className="flex flex-row items-center w-full gap-4 mt-5">
                         <label htmlFor="pickup_time_from" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                            Pickup Time From<span>*</span>
+                            Departure Time From<span>*</span>
                         </label>
                         <div className="sm:flex-row flex-col center w-full">
                             <Controller
@@ -1179,7 +1180,7 @@ const preview=()=>{
                     </div>
                     <div className="flex flex-row items-center w-full gap-4 mt-5">
                         <label htmlFor="pickup_time_to" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                            Pickup Time To<span>*</span>
+                            Departure Time To<span>*</span>
                         </label>
                         <div className="sm:flex-row flex-col center w-full">
                             <Controller

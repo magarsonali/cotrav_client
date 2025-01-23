@@ -26,6 +26,25 @@ interface Passenger {
 }
 
 interface PackageData {
+    reference_no:string;
+    coach_type_priority_1:string;
+    coach_type_priority_2:string;
+    coach_type_priority_3:string;
+    from_city:string;
+    to_city:string;
+    boarding_point:string;
+    reason_of_booking:string;
+    user_name:string;
+    user_contact:string;
+    preferred_trains:string;
+    comment_client:string;
+    comment_taxivaxi:string;
+    coach_type_allocated:string;
+    train_name:string;
+    train_number:string;
+    quota:string;
+    pnr_number:string;
+    taxivaxi_comment:string;
     assessment_code: string;
     created_type: null;
     taxivaxi_reject_time: string;
@@ -807,7 +826,7 @@ useEffect(() => {
                                                             <tbody>
                                                                 <tr>
                                                                     <td className="mb-5 mr-5 table-cell title">Booking ID</td>
-                                                                    <td className="mb-5 mr-5 table-cell">{rowData.reference_no}</td>
+                                                                    <td className="mb-5 mr-5 table-cell">{Data.reference_no}</td>
                                                                 </tr>
                                                                 <tr>
                                                                     <td className="mb-5 mr-5 table-cell title">Booking Date | Time</td>
@@ -826,29 +845,29 @@ useEffect(() => {
                                                                 <tr>
                                                                     <td className="mb-5 mr-5 table-cell title">Coach Priority Requested </td>
                                                                     <td className="mb-5 mr-5 table-cell">
-                                                                        {rowData.coach_type_priority_1}
+                                                                        {Data.coach_type_priority_1}
                                                                         <br />
-                                                                        {rowData.coach_type_priority_2}
+                                                                        {Data.coach_type_priority_2}
                                                                         <br />
-                                                                        {rowData.coach_type_priority_3}
+                                                                        {Data.coach_type_priority_3}
                                                                     </td>
                                                                 </tr>
                                                                 <tr>
                                                                     <td className="mb-5 mr-5 table-cell title">Pickup City</td>
-                                                                    <td className="mb-5 mr-5 table-cell">{rowData.from_city}</td>
+                                                                    <td className="mb-5 mr-5 table-cell">{Data.from_city}</td>
                                                                 </tr>
 
                                                                 <tr>
                                                                     <td className="mb-5 mr-5 table-cell title">Drop City</td>
-                                                                    <td className="mb-5 mr-5 table-cell">{rowData.to_city}</td>
+                                                                    <td className="mb-5 mr-5 table-cell">{Data.to_city}</td>
                                                                 </tr>
                                                                 <tr>
                                                                     <td className="mb-5 mr-5 table-cell title">Preferred Boarding Point</td>
-                                                                    <td className="mb-5 mr-5 table-cell">{rowData.boarding_point}</td>
+                                                                    <td className="mb-5 mr-5 table-cell">{Data.boarding_point}</td>
                                                                 </tr>
                                                                 <tr>
                                                                     <td className="mb-5 mr-5 table-cell title">Pickup Date | Time</td>
-                                                                    <td className="mb-5 mr-5 table-cell">{formatDateTime(rowData.time_range)}</td>
+                                                                    <td className="mb-5 mr-5 table-cell">{formatDateTime(Data.time_range)}</td>
                                                                 </tr>
                                                                 <tr>
                                                                         <td className="mb-5 mr-5 table-cell title">Booking Rasied By</td>
@@ -868,7 +887,7 @@ useEffect(() => {
                                                                     )}
                                                                 <tr>
                                                                     <td className="mb-5 mr-5 table-cell title">Booking Reason</td>
-                                                                    <td className="mb-5 mr-5 table-cell">{rowData.reason_of_booking}</td>
+                                                                    <td className="mb-5 mr-5 table-cell">{Data.reason_of_booking}</td>
                                                                 </tr>
                                                             </tbody>
                                                         </table>
@@ -933,11 +952,11 @@ useEffect(() => {
                                         <tbody>
                                             <tr>
                                                 <td className="mb-5 mr-5 table-cell title">Name</td>
-                                                <td className="mb-5 mr-5 table-cell">{rowData.user_name}</td>
+                                                <td className="mb-5 mr-5 table-cell">{Data.user_name}</td>
                                             </tr>
                                             <tr>
                                                 <td className="mb-5 mr-5 table-cell title">Contact</td>
-                                                <td className="mb-5 mr-5 table-cell">{rowData.user_contact}</td>
+                                                <td className="mb-5 mr-5 table-cell">{Data.user_contact}</td>
                                             </tr>
                                             <tr>
                                                 <td className="mb-5 mr-5 table-cell title">Email</td>
@@ -991,7 +1010,7 @@ useEffect(() => {
                                                             <tbody>
                                                                 <tr>
                                                                     <td className="mb-5 mr-5 table-cell title ">Booking ID</td>
-                                                                    <td className="mb-5 mr-5 table-cell">{rowData.reference_no}</td>
+                                                                    <td className="mb-5 mr-5 table-cell">{Data.reference_no}</td>
                                                                 </tr>
                                                                 <tr>
                                                                     <td className="mb-5 mr-5 table-cell title">Booking Date | Time</td>
@@ -1010,29 +1029,29 @@ useEffect(() => {
                                                                 <tr>
                                                                     <td className="mb-5 mr-5 table-cell title">Coach Priority Requested </td>
                                                                     <td className="mb-5 mr-5 table-cell">
-                                                                        {rowData.coach_type_priority_1}
+                                                                        {Data.coach_type_priority_1}
                                                                         <br />
-                                                                        {rowData.coach_type_priority_2}
+                                                                        {Data.coach_type_priority_2}
                                                                         <br />
-                                                                        {rowData.coach_type_priority_3}
+                                                                        {Data.coach_type_priority_3}
                                                                     </td>
                                                                 </tr>
                                                                 <tr>
                                                                     <td className="mb-5 mr-5 table-cell title">Pickup City</td>
-                                                                    <td className="mb-5 mr-5 table-cell">{rowData.from_city}</td>
+                                                                    <td className="mb-5 mr-5 table-cell">{Data.from_city}</td>
                                                                 </tr>
 
                                                                 <tr>
                                                                     <td className="mb-5 mr-5 table-cell title">Drop City</td>
-                                                                    <td className="mb-5 mr-5 table-cell">{rowData.to_city}</td>
+                                                                    <td className="mb-5 mr-5 table-cell">{Data.to_city}</td>
                                                                 </tr>
                                                                 <tr>
                                                                     <td className="mb-5 mr-5 table-cell title">Preferred Boarding Point</td>
-                                                                    <td className="mb-5 mr-5 table-cell">{rowData.boarding_point}</td>
+                                                                    <td className="mb-5 mr-5 table-cell">{Data.boarding_point}</td>
                                                                 </tr>
                                                                 <tr>
                                                                     <td className="mb-5 mr-5 table-cell title">Pickup Date | Time</td>
-                                                                    <td className="mb-5 mr-5 table-cell">{formatDateTime(rowData.time_range)}</td>
+                                                                    <td className="mb-5 mr-5 table-cell">{formatDateTime(Data.time_range)}</td>
                                                                 </tr>
                                                                 <tr>
                                                                         <td className="mb-5 mr-5 table-cell title">Booking Rasied By</td>
@@ -1052,7 +1071,7 @@ useEffect(() => {
                                                                     )}
                                                                 <tr>
                                                                     <td className="mb-5 mr-5 table-cell title">Booking Reason</td>
-                                                                    <td className="mb-5 mr-5 table-cell">{rowData.reason_of_booking}</td>
+                                                                    <td className="mb-5 mr-5 table-cell">{Data.reason_of_booking}</td>
                                                                 </tr>
                                                             </tbody>
                                                         </table>
@@ -1118,11 +1137,11 @@ useEffect(() => {
                                         <tbody>
                                             <tr>
                                                 <td className="mb-5 mr-5 table-cell title">Name</td>
-                                                <td className="mb-5 mr-5 table-cell">{rowData.user_name}</td>
+                                                <td className="mb-5 mr-5 table-cell">{Data.user_name}</td>
                                             </tr>
                                             <tr>
                                                 <td className="mb-5 mr-5 table-cell title">Contact</td>
-                                                <td className="mb-5 mr-5 table-cell">{rowData.user_contact}</td>
+                                                <td className="mb-5 mr-5 table-cell">{Data.user_contact}</td>
                                             </tr>
                                             <tr>
                                                 <td className="mb-5 mr-5 table-cell title">Email</td>
@@ -1176,7 +1195,7 @@ useEffect(() => {
                                                             <tbody>
                                                                 <tr>
                                                                     <td className="mb-5 mr-5 table-cell title">Booking ID</td>
-                                                                    <td className="mb-5 mr-5 table-cell">{rowData.reference_no}</td>
+                                                                    <td className="mb-5 mr-5 table-cell">{Data.reference_no}</td>
                                                                 </tr>
                                                                 <tr>
                                                                     <td className="mb-5 mr-5 table-cell title">Booking Date | Time</td>
@@ -1195,29 +1214,29 @@ useEffect(() => {
                                                                 <tr>
                                                                     <td className="mb-5 mr-5 table-cell title">Coach Priority Requested </td>
                                                                     <td className="mb-5 mr-5 table-cell">
-                                                                        {rowData.coach_type_priority_1}
+                                                                        {Data.coach_type_priority_1}
                                                                         <br />
-                                                                        {rowData.coach_type_priority_2}
+                                                                        {Data.coach_type_priority_2}
                                                                         <br />
-                                                                        {rowData.coach_type_priority_3}
+                                                                        {Data.coach_type_priority_3}
                                                                     </td>
                                                                 </tr>
                                                                 <tr>
                                                                     <td className="mb-5 mr-5 table-cell title">Pickup City</td>
-                                                                    <td className="mb-5 mr-5 table-cell">{rowData.from_city}</td>
+                                                                    <td className="mb-5 mr-5 table-cell">{Data.from_city}</td>
                                                                 </tr>
 
                                                                 <tr>
                                                                     <td className="mb-5 mr-5 table-cell title">Drop City</td>
-                                                                    <td className="mb-5 mr-5 table-cell">{rowData.to_city}</td>
+                                                                    <td className="mb-5 mr-5 table-cell">{Data.to_city}</td>
                                                                 </tr>
                                                                 <tr>
                                                                     <td className="mb-5 mr-5 table-cell title">Preferred Boarding Point</td>
-                                                                    <td className="mb-5 mr-5 table-cell">{rowData.boarding_point}</td>
+                                                                    <td className="mb-5 mr-5 table-cell">{Data.boarding_point}</td>
                                                                 </tr>
                                                                 <tr>
                                                                     <td className="mb-5 mr-5 table-cell title">Pickup Date | Time</td>
-                                                                    <td className="mb-5 mr-5 table-cell">{formatDateTime(rowData.time_range)}</td>
+                                                                    <td className="mb-5 mr-5 table-cell">{formatDateTime(Data.time_range)}</td>
                                                                 </tr>
                                                                 <tr>
                                                                         <td className="mb-5 mr-5 table-cell title">Booking Rasied By</td>
@@ -1237,7 +1256,7 @@ useEffect(() => {
                                                                     )}
                                                                 <tr>
                                                                     <td className="mb-5 mr-5 table-cell title">Booking Reason</td>
-                                                                    <td className="mb-5 mr-5 table-cell">{rowData.reason_of_booking}</td>
+                                                                    <td className="mb-5 mr-5 table-cell">{Data.reason_of_booking}</td>
                                                                 </tr>
                                                             </tbody>
                                                         </table>
@@ -1303,11 +1322,11 @@ useEffect(() => {
                                         <tbody>
                                             <tr>
                                                 <td className="mb-5 mr-5 table-cell title">Name</td>
-                                                <td className="mb-5 mr-5 table-cell">{rowData.user_name}</td>
+                                                <td className="mb-5 mr-5 table-cell">{Data.user_name}</td>
                                             </tr>
                                             <tr>
                                                 <td className="mb-5 mr-5 table-cell title">Contact</td>
-                                                <td className="mb-5 mr-5 table-cell">{rowData.user_contact}</td>
+                                                <td className="mb-5 mr-5 table-cell">{Data.user_contact}</td>
                                             </tr>
                                             <tr>
                                                 <td className="mb-5 mr-5 table-cell title">Email</td>
@@ -1362,7 +1381,7 @@ useEffect(() => {
                                                             <tbody>
                                                                 <tr>
                                                                     <td className="mb-5 mr-5 table-cell title">Booking ID</td>
-                                                                    <td className="mb-5 mr-5 table-cell">{rowData.reference_no}</td>
+                                                                    <td className="mb-5 mr-5 table-cell">{Data.reference_no}</td>
                                                                 </tr>
                                                                 <tr>
                                                                     <td className="mb-5 mr-5 table-cell title">Booking Date | Time</td>
@@ -1389,29 +1408,29 @@ useEffect(() => {
                                                                 <tr>
                                                                     <td className="mb-5 mr-5 table-cell title">Coach Priority Requested </td>
                                                                     <td className="mb-5 mr-5 table-cell">
-                                                                        {rowData.coach_type_priority_1}
+                                                                        {Data.coach_type_priority_1}
                                                                         <br />
-                                                                        {rowData.coach_type_priority_2}
+                                                                        {Data.coach_type_priority_2}
                                                                         <br />
-                                                                        {rowData.coach_type_priority_3}
+                                                                        {Data.coach_type_priority_3}
                                                                     </td>
                                                                 </tr>
                                                                 <tr>
                                                                     <td className="mb-5 mr-5 table-cell title">Pickup City</td>
-                                                                    <td className="mb-5 mr-5 table-cell">{rowData.from_city}</td>
+                                                                    <td className="mb-5 mr-5 table-cell">{Data.from_city}</td>
                                                                 </tr>
 
                                                                 <tr>
                                                                     <td className="mb-5 mr-5 table-cell title">Drop City</td>
-                                                                    <td className="mb-5 mr-5 table-cell">{rowData.to_city}</td>
+                                                                    <td className="mb-5 mr-5 table-cell">{Data.to_city}</td>
                                                                 </tr>
                                                                 <tr>
                                                                     <td className="mb-5 mr-5 table-cell title">Preferred Boarding Point</td>
-                                                                    <td className="mb-5 mr-5 table-cell">{rowData.boarding_point}</td>
+                                                                    <td className="mb-5 mr-5 table-cell">{Data.boarding_point}</td>
                                                                 </tr>
                                                                 <tr>
                                                                     <td className="mb-5 mr-5 table-cell title">Pickup Date | Time</td>
-                                                                    <td className="mb-5 mr-5 table-cell">{formatDateTime(rowData.time_range)}</td>
+                                                                    <td className="mb-5 mr-5 table-cell">{formatDateTime(Data.time_range)}</td>
                                                                 </tr>
                                                                 <tr>
                                                                         <td className="mb-5 mr-5 table-cell title">Booking Rasied By</td>
@@ -1431,7 +1450,7 @@ useEffect(() => {
                                                                     )}
                                                                 <tr>
                                                                     <td className="mb-5 mr-5 table-cell title">Booking Reason</td>
-                                                                    <td className="mb-5 mr-5 table-cell">{rowData.reason_of_booking}</td>
+                                                                    <td className="mb-5 mr-5 table-cell">{Data.reason_of_booking}</td>
                                                                 </tr>
                                                             </tbody>
                                                         </table>
@@ -1497,11 +1516,11 @@ useEffect(() => {
                                         <tbody>
                                             <tr>
                                                 <td className="mb-5 mr-5 table-cell title">Name</td>
-                                                <td className="mb-5 mr-5 table-cell">{rowData.user_name}</td>
+                                                <td className="mb-5 mr-5 table-cell">{Data.user_name}</td>
                                             </tr>
                                             <tr>
                                                 <td className="mb-5 mr-5 table-cell title">Contact</td>
-                                                <td className="mb-5 mr-5 table-cell">{rowData.user_contact}</td>
+                                                <td className="mb-5 mr-5 table-cell">{Data.user_contact}</td>
                                             </tr>
                                             <tr>
                                                 <td className="mb-5 mr-5 table-cell title">Email</td>
@@ -1556,7 +1575,7 @@ useEffect(() => {
                                                             <tbody>
                                                                 <tr>
                                                                     <td className="mb-5 mr-5 table-cell title">Booking ID</td>
-                                                                    <td className="mb-5 mr-5 table-cell">{rowData.reference_no}</td>
+                                                                    <td className="mb-5 mr-5 table-cell">{Data.reference_no}</td>
                                                                 </tr>
                                                                 <tr>
                                                                     <td className="mb-5 mr-5 table-cell title">Booking Date | Time</td>
@@ -1583,29 +1602,29 @@ useEffect(() => {
                                                                 <tr>
                                                                     <td className="mb-5 mr-5 table-cell title">Coach Priority Requested </td>
                                                                     <td className="mb-5 mr-5 table-cell">
-                                                                        {rowData.coach_type_priority_1}
+                                                                        {Data.coach_type_priority_1}
                                                                         <br />
-                                                                        {rowData.coach_type_priority_2}
+                                                                        {Data.coach_type_priority_2}
                                                                         <br />
-                                                                        {rowData.coach_type_priority_3}
+                                                                        {Data.coach_type_priority_3}
                                                                     </td>
                                                                 </tr>
                                                                 <tr>
                                                                     <td className="mb-5 mr-5 table-cell title">Pickup City</td>
-                                                                    <td className="mb-5 mr-5 table-cell">{rowData.from_city}</td>
+                                                                    <td className="mb-5 mr-5 table-cell">{Data.from_city}</td>
                                                                 </tr>
 
                                                                 <tr>
                                                                     <td className="mb-5 mr-5 table-cell title">Drop City</td>
-                                                                    <td className="mb-5 mr-5 table-cell">{rowData.to_city}</td>
+                                                                    <td className="mb-5 mr-5 table-cell">{Data.to_city}</td>
                                                                 </tr>
                                                                 <tr>
                                                                     <td className="mb-5 mr-5 table-cell title">Preferred Boarding Point</td>
-                                                                    <td className="mb-5 mr-5 table-cell">{rowData.boarding_point}</td>
+                                                                    <td className="mb-5 mr-5 table-cell">{Data.boarding_point}</td>
                                                                 </tr>
                                                                 <tr>
                                                                     <td className="mb-5 mr-5 table-cell title">Pickup Date | Time</td>
-                                                                    <td className="mb-5 mr-5 table-cell">{formatDateTime(rowData.time_range)}</td>
+                                                                    <td className="mb-5 mr-5 table-cell">{formatDateTime(Data.time_range)}</td>
                                                                 </tr>
                                                                 <tr>
                                                                         <td className="mb-5 mr-5 table-cell title">Booking Rasied By</td>
@@ -1625,7 +1644,7 @@ useEffect(() => {
                                                                     )}
                                                                 <tr>
                                                                     <td className="mb-5 mr-5 table-cell title">Booking Reason</td>
-                                                                    <td className="mb-5 mr-5 table-cell">{rowData.reason_of_booking}</td>
+                                                                    <td className="mb-5 mr-5 table-cell">{Data.reason_of_booking}</td>
                                                                 </tr>
                                                             </tbody>
                                                         </table>
@@ -1691,11 +1710,11 @@ useEffect(() => {
                                         <tbody>
                                             <tr>
                                                 <td className="mb-5 mr-5 table-cell title">Name</td>
-                                                <td className="mb-5 mr-5 table-cell">{rowData.user_name}</td>
+                                                <td className="mb-5 mr-5 table-cell">{Data.user_name}</td>
                                             </tr>
                                             <tr>
                                                 <td className="mb-5 mr-5 table-cell title">Contact</td>
-                                                <td className="mb-5 mr-5 table-cell">{rowData.user_contact}</td>
+                                                <td className="mb-5 mr-5 table-cell">{Data.user_contact}</td>
                                             </tr>
                                             <tr>
                                                 <td className="mb-5 mr-5 table-cell title">Email</td>
@@ -1750,7 +1769,7 @@ useEffect(() => {
                                                                 <tbody>
                                                                     <tr>
                                                                         <td className="mb-5 mr-5 table-cell title">Booking ID</td>
-                                                                        <td className="mb-5 mr-5 table-cell">{rowData.reference_no}</td>
+                                                                        <td className="mb-5 mr-5 table-cell">{Data.reference_no}</td>
                                                                     </tr>
                                                                     <tr>
                                                                         <td className="mb-5 mr-5 table-cell title">Booking Date | Time </td>
@@ -1772,29 +1791,29 @@ useEffect(() => {
                                                                     <tr>
                                                                         <td className="mb-5 mr-5 table-cell title">Coach Priority Requested </td>
                                                                         <td className="mb-5 mr-5 table-cell">
-                                                                            {rowData.coach_type_priority_1}
+                                                                            {Data.coach_type_priority_1}
                                                                             <br />
-                                                                            {rowData.coach_type_priority_2}
+                                                                            {Data.coach_type_priority_2}
                                                                             <br />
-                                                                            {rowData.coach_type_priority_3}
+                                                                            {Data.coach_type_priority_3}
                                                                         </td>
                                                                     </tr>
 
                                                                     <tr>
                                                                         <td className="mb-5 mr-5 table-cell title">Pickup Location</td>
-                                                                        <td className="mb-5 mr-5 table-cell">{rowData.from_city}</td>
+                                                                        <td className="mb-5 mr-5 table-cell">{Data.from_city}</td>
                                                                     </tr>
                                                                     <tr>
                                                                         <td className="mb-5 mr-5 table-cell title">Drop Location</td>
-                                                                        <td className="mb-5 mr-5 table-cell">{rowData.to_city}</td>
+                                                                        <td className="mb-5 mr-5 table-cell">{Data.to_city}</td>
                                                                     </tr>
                                                                     <tr>
                                                                         <td className="mb-5 mr-5 table-cell title">Preferred Boarding Point</td>
-                                                                        <td className="mb-5 mr-5 table-cell">{rowData.boarding_point}</td>
+                                                                        <td className="mb-5 mr-5 table-cell">{Data.boarding_point}</td>
                                                                     </tr>
                                                                     <tr>
                                                                         <td className="mb-5 mr-5 table-cell title" >Preferred Trains</td>
-                                                                        <td className="mb-5 mr-5 table-cell">{rowData.preferred_trains}</td>
+                                                                        <td className="mb-5 mr-5 table-cell">{Data.preferred_trains}</td>
                                                                     </tr>
                                                                     {Data && (
                                                                         <tr>
@@ -1826,7 +1845,7 @@ useEffect(() => {
                                                                     )}
                                                                     <tr>
                                                                         <td className="mb-5 mr-5 table-cell title">Booking Reason</td>
-                                                                        <td className="mb-5 mr-5 table-cell">{rowData.reason_of_booking}</td>
+                                                                        <td className="mb-5 mr-5 table-cell">{Data.reason_of_booking}</td>
                                                                     </tr>
                                                                 </tbody>
                                                             </table>
@@ -1843,11 +1862,11 @@ useEffect(() => {
                                                                 <tbody>
                                                                     <tr>
                                                                         <td className="mb-5 mr-5 table-cell title">Company Comment</td>
-                                                                        <td className="mb-5 mr-5 table-cell">{rowData.comment_client || 'NA'}</td>
+                                                                        <td className="mb-5 mr-5 table-cell">{Data.comment_client || 'NA'}</td>
                                                                     </tr>
                                                                     <tr>
                                                                         <td className="mb-5 mr-5 table-cell title">Cotrav Reply</td>
-                                                                        <td className="mb-5 mr-5 table-cell">{rowData.comment_taxivaxi || 'NA'}</td>
+                                                                        <td className="mb-5 mr-5 table-cell">{Data.comment_taxivaxi || 'NA'}</td>
                                                                     </tr>
                                                                 </tbody>
                                                             </table>
@@ -1866,31 +1885,31 @@ useEffect(() => {
                                                                 <tbody>
                                                                     <tr>
                                                                         <td className="mb-5 mr-5 table-cell title">Assign Date | Time</td>
-                                                                        <td className="mb-5 mr-5 table-cell">{formatDate(rowData.taxivaxi_assign_time)}</td>
+                                                                        <td className="mb-5 mr-5 table-cell">{formatDate(Data.taxivaxi_assign_time)}</td>
                                                                     </tr>
                                                                     <tr>
                                                                         <td className="mb-5 mr-5 table-cell title">Coach Type</td>
-                                                                        <td className="mb-5 mr-5 table-cell">{rowData.coach_type_allocated}</td>
+                                                                        <td className="mb-5 mr-5 table-cell">{Data.coach_type_allocated}</td>
                                                                     </tr>
                                                                     <tr>
                                                                         <td className="mb-5 mr-5 table-cell title">Train Name</td>
-                                                                        <td className="mb-5 mr-5 table-cell">{rowData.train_name}</td>
+                                                                        <td className="mb-5 mr-5 table-cell">{Data.train_name}</td>
                                                                     </tr>
                                                                     <tr>
                                                                         <td className="mb-5 mr-5 table-cell title">Train Number</td>
-                                                                        <td className="mb-5 mr-5 table-cell">{rowData.train_number}</td>
+                                                                        <td className="mb-5 mr-5 table-cell">{Data.train_number}</td>
                                                                     </tr>
                                                                     <tr>
                                                                         <td className="mb-5 mr-5 table-cell title">Quota Used</td>
-                                                                        <td className="mb-5 mr-5 table-cell">{rowData.quota}</td>
+                                                                        <td className="mb-5 mr-5 table-cell">{Data.quota}</td>
                                                                     </tr>
                                                                     <tr>
                                                                         <td className="mb-5 mr-5 table-cell title">PRN Number</td>
-                                                                        <td className="mb-5 mr-5 table-cell">{rowData.pnr_number}</td>
+                                                                        <td className="mb-5 mr-5 table-cell">{Data.pnr_number}</td>
                                                                     </tr>
                                                                     <tr>
                                                                         <td className="mb-5 mr-5 table-cell title">Boarding Point</td>
-                                                                        <td className="mb-5 mr-5 table-cell">{rowData.boarding_point}</td>
+                                                                        <td className="mb-5 mr-5 table-cell">{Data.boarding_point}</td>
                                                                     </tr>
                                                                     <tr>
                                                                         <td className="mb-5 mr-5 table-cell title">Boarding Date Time </td>
@@ -1956,11 +1975,11 @@ useEffect(() => {
                                                                     <tbody>
                                                                         <tr>
                                                                             <td className="mb-5 mr-5 table-cell title">Name</td>
-                                                                            <td className="mb-5 mr-5 table-cell">{rowData.user_name}</td>
+                                                                            <td className="mb-5 mr-5 table-cell">{Data.user_name}</td>
                                                                         </tr>
                                                                         <tr>
                                                                             <td className="mb-5 mr-5 table-cell title">Contact</td>
-                                                                            <td className="mb-5 mr-5 table-cell">{rowData.user_contact}</td>
+                                                                            <td className="mb-5 mr-5 table-cell">{Data.user_contact}</td>
                                                                         </tr>
                                                                         {Data && (
                                                                             <tr>
@@ -2062,7 +2081,7 @@ useEffect(() => {
                                                             <tbody>
                                                                 <tr>
                                                                     <td className="mb-5 mr-5 table-cell title">Booking ID</td>
-                                                                    <td className="mb-5 mr-5 table-cell">{rowData.reference_no}</td>
+                                                                    <td className="mb-5 mr-5 table-cell">{Data.reference_no}</td>
                                                                 </tr>
                                                                 <tr>
                                                                     <td className="mb-5 mr-5 table-cell title">Booking Date | Time</td>
@@ -2080,7 +2099,7 @@ useEffect(() => {
                                                                 </tr>
                                                                 <tr>
                                                                     <td className="mb-5 mr-5 table-cell title">Rejection Reason</td>
-                                                                    <td className="mb-5 mr-5 table-cell">{rowData.taxivaxi_comment}</td>
+                                                                    <td className="mb-5 mr-5 table-cell">{Data.taxivaxi_comment}</td>
                                                                 </tr>
                                                                 <tr>
                                                                     <td className="mb-5 mr-5 table-cell title">Rejection Date | Time</td>
@@ -2089,29 +2108,29 @@ useEffect(() => {
                                                                 <tr>
                                                                     <td className="mb-5 mr-5 table-cell title">Coach Priority Requested </td>
                                                                     <td className="mb-5 mr-5 table-cell">
-                                                                        {rowData.coach_type_priority_1}
+                                                                        {Data.coach_type_priority_1}
                                                                         <br />
-                                                                        {rowData.coach_type_priority_2}
+                                                                        {Data.coach_type_priority_2}
                                                                         <br />
-                                                                        {rowData.coach_type_priority_3}
+                                                                        {Data.coach_type_priority_3}
                                                                     </td>
                                                                 </tr>
                                                                 <tr>
                                                                     <td className="mb-5 mr-5 table-cell title">Pickup City</td>
-                                                                    <td className="mb-5 mr-5 table-cell">{rowData.from_city}</td>
+                                                                    <td className="mb-5 mr-5 table-cell">{Data.from_city}</td>
                                                                 </tr>
 
                                                                 <tr>
                                                                     <td className="mb-5 mr-5 table-cell title">Drop City</td>
-                                                                    <td className="mb-5 mr-5 table-cell">{rowData.to_city}</td>
+                                                                    <td className="mb-5 mr-5 table-cell">{Data.to_city}</td>
                                                                 </tr>
                                                                 <tr>
                                                                     <td className="mb-5 mr-5 table-cell title">Preferred Boarding Point</td>
-                                                                    <td className="mb-5 mr-5 table-cell">{rowData.boarding_point}</td>
+                                                                    <td className="mb-5 mr-5 table-cell">{Data.boarding_point}</td>
                                                                 </tr>
                                                                 <tr>
                                                                     <td className="mb-5 mr-5 table-cell title">Pickup Date | Time</td>
-                                                                    <td className="mb-5 mr-5 table-cell">{formatDateTime(rowData.time_range)}</td>
+                                                                    <td className="mb-5 mr-5 table-cell">{formatDateTime(Data.time_range)}</td>
                                                                 </tr>
                                                                 <tr>
                                                                         <td className="mb-5 mr-5 table-cell title">Booking Rasied By</td>
@@ -2131,7 +2150,7 @@ useEffect(() => {
                                                                     )}
                                                                 <tr>
                                                                     <td className="mb-5 mr-5 table-cell title">Booking Reason</td>
-                                                                    <td className="mb-5 mr-5 table-cell">{rowData.reason_of_booking}</td>
+                                                                    <td className="mb-5 mr-5 table-cell">{Data.reason_of_booking}</td>
                                                                 </tr>
                                                             </tbody>
                                                         </table>
@@ -2197,11 +2216,11 @@ useEffect(() => {
                                         <tbody>
                                             <tr>
                                                 <td className="mb-5 mr-5 table-cell title">Name</td>
-                                                <td className="mb-5 mr-5 table-cell">{rowData.user_name}</td>
+                                                <td className="mb-5 mr-5 table-cell">{Data.user_name}</td>
                                             </tr>
                                             <tr>
                                                 <td className="mb-5 mr-5 table-cell title">Contact</td>
-                                                <td className="mb-5 mr-5 table-cell">{rowData.user_contact}</td>
+                                                <td className="mb-5 mr-5 table-cell">{Data.user_contact}</td>
                                             </tr>
                                             <tr>
                                                 <td className="mb-5 mr-5 table-cell title">Email</td>

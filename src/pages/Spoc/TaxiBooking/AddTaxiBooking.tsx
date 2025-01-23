@@ -796,7 +796,7 @@ const AddTaxiBookings: React.FC = () => {
                 formData.append('has_single_employee', hasSingleEmployee);
                 formData.append('admin_id', admin_id);
                 formData.append('days', days);
-                formData.append('user_type', user_type);
+                formData.append('user', user_type);
                 formData.append('group_id', group_id);
                 formData.append('subgroup_id', subgroup_id);
                 formData.append('tour_type', tour_type);
@@ -980,7 +980,7 @@ const AddTaxiBookings: React.FC = () => {
                 formData.append('has_single_employee', hasSingleEmployee.toString());
                 formData.append('access_token', access_token);
                 formData.append('admin_id', admin_id);
-                formData.append('user_type', user_type);
+                formData.append('user', user_type);
                 formData.append('group_id', group_id);
                 formData.append('subgroup_id', subgroup_id);
                 formData.append('tour_type', tour_type);
@@ -1079,7 +1079,7 @@ const AddTaxiBookings: React.FC = () => {
                     formData.append('access_token', access_token);
                     formData.append('days', days);
                     formData.append('admin_id', admin_id);
-                    formData.append('user_type', user_type);
+                    formData.append('user', user_type);
                     formData.append('group_id', group_id);
                     formData.append('subgroup_id', subgroup_id);
                     formData.append('tour_type', tour_type);
@@ -1165,7 +1165,7 @@ const AddTaxiBookings: React.FC = () => {
                 formData.append('access_token', access_token);
                 formData.append('days', days);
                 formData.append('admin_id', admin_id);
-                formData.append('user_type', user_type);
+                formData.append('user', user_type);
                 formData.append('group_id', group_id);
                 formData.append('subgroup_id', subgroup_id);
                 formData.append('tour_type', tour_type);
@@ -2759,7 +2759,7 @@ const AddTaxiBookings: React.FC = () => {
                                 </button>
                             )}
                         </Tab>
-                        {spoc_admin_id && (
+                        {/* {spoc_admin_id && ( */}
                             <Tab as={Fragment}>
                                 {({ selected }) => (
                                     <button
@@ -2771,7 +2771,7 @@ const AddTaxiBookings: React.FC = () => {
                                     </button>
                                 )}
                             </Tab>
-                         )} 
+                         {/* )}  */}
                     </Tab.List>
                     <Tab.Panels>
                         <Tab.Panel>
