@@ -25,6 +25,12 @@ interface Passenger {
     // Add other properties if needed
 }
 interface PackageData {
+    taxivaxi_reject_time: string;
+    comment_taxivaxi: string;
+    auth_reject_time: string;
+    spoc_cancel_date: string;
+    spoc_cancel_reason: string;
+    created_type: string;
     rate_name: string; // Add other properties as needed
     kms: string; // Add other properties as needed
     hours: string;
@@ -384,7 +390,7 @@ const ActiveUnassignedFlightDetail: React.FC = () => {
                                     </button>
                                 </>
                             )}
-                            {/* {Data.booking_status == 'Rejected By Approver' && rowData.status_auth_taxivaxi == '0' &&(
+                            {/* {Data.booking_status == 'Rejected By Approver' && Data.status_auth_taxivaxi == '0' &&(
                     <>
                        <button type='submit' className='btn btn-outline-success' onClick={Approve}>
                              Approve
@@ -512,7 +518,7 @@ const ActiveUnassignedFlightDetail: React.FC = () => {
                 <div>
                     {Data&&(
                 <div className="flex flex-wrap justify-center ">
-                    {rowData.status == 'Approved' && (
+                    {Data.status == 'Approved' && (
                         <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-3">
                             <div className="py-4 px-6  md:py-6 md:px-5 lg:py-4 lg:px-5 ">
                                 <div className="w-full bg-white card_shadow  rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
@@ -523,11 +529,11 @@ const ActiveUnassignedFlightDetail: React.FC = () => {
                                                 <tbody>
                                                     <tr>
                                                         <td className="mb-5 mr-5 table-cell title">Booking ID</td>
-                                                        <td className="mb-5 mr-5 table-cell">{rowData.reference_no}</td>
+                                                        <td className="mb-5 mr-5 table-cell">{Data.reference_no}</td>
                                                     </tr>
                                                     <tr>
                                                         <td className="mb-5 mr-5 table-cell title">Booking Date | Time</td>
-                                                        <td className="mb-5 mr-5 table-cell">{formatDate(rowData.booking_datetime)}</td>
+                                                        <td className="mb-5 mr-5 table-cell">{formatDate(Data.booking_datetime)}</td>
                                                     </tr>
                                                     <tr>
                                                         <td className="mb-5 mr-5 table-cell title">Approval Date | Time </td>
@@ -535,57 +541,57 @@ const ActiveUnassignedFlightDetail: React.FC = () => {
                                                     </tr>
                                                     <tr>
                                                         <td className="mb-5 mr-5 table-cell title">Booking Status</td>
-                                                        <td className={`mb-5 mr-5 table-cell title ${getStatusClass(rowData.status)}`}>{rowData.status}</td>
+                                                        <td className={`mb-5 mr-5 table-cell title ${getStatusClass(Data.status)}`}>{Data.status}</td>
                                                     </tr>
                                                     <tr>
                                                         <td className="mb-5 mr-5 table-cell title">Usage Type</td>
-                                                        <td className="mb-5 mr-5 table-cell">{rowData.usage_type}</td>
+                                                        <td className="mb-5 mr-5 table-cell">{Data.usage_type}</td>
                                                     </tr>
                                                     <tr>
                                                         <td className="mb-5 mr-5 table-cell title">From</td>
-                                                        <td className="mb-5 mr-5 table-cell">{rowData.from_city}</td>
+                                                        <td className="mb-5 mr-5 table-cell">{Data.from_city}</td>
                                                     </tr>
                                                     <tr>
                                                         <td className="mb-5 mr-5 table-cell title">To</td>
-                                                        <td className="mb-5 mr-5 table-cell">{rowData.to_city}</td>
+                                                        <td className="mb-5 mr-5 table-cell">{Data.to_city}</td>
                                                     </tr>
                                                     <tr>
                                                         <td className="mb-5 mr-5 table-cell title ">Flight Type</td>
-                                                        <td className="mb-5 mr-5 table-cell">{rowData.flight_type}</td>
+                                                        <td className="mb-5 mr-5 table-cell">{Data.flight_type}</td>
                                                     </tr>
                                                     <tr>
                                                         <td className="mb-5 mr-5 table-cell title">Trip Type</td>
-                                                        <td className="mb-5 mr-5 table-cell">{rowData.trip_type}</td>
+                                                        <td className="mb-5 mr-5 table-cell">{Data.trip_type}</td>
                                                     </tr>
                                                     <tr>
                                                         <td className="mb-5 mr-5 table-cell title">Seat Type </td>
-                                                        <td className="mb-5 mr-5 table-cell">{rowData.seat_type}</td>
+                                                        <td className="mb-5 mr-5 table-cell">{Data.seat_type}</td>
                                                     </tr>
                                                     <tr>
                                                         <td className="mb-5 mr-5 table-cell title">Preferred Flight</td>
-                                                        <td className="mb-5 mr-5 table-cell">{rowData.preferred_flight}</td>
+                                                        <td className="mb-5 mr-5 table-cell">{Data.preferred_flight}</td>
                                                     </tr>
                                                    <tr>
                                                          <td className="mb-5 mr-5 table-cell title">Departure Date </td>
-                                                        <td className="mb-5 mr-5 table-cell">{formatDate2(rowData.departure_date)}</td>
+                                                        <td className="mb-5 mr-5 table-cell">{formatDate2(Data.departure_date)}</td>
                                                     </tr>
                                                     <tr>
                                                                     <td className="mb-5 mr-5 table-cell title">Booking Rasied By</td>
-                                                                    <td className="mb-5 mr-5 table-cell">{rowData.created_type || 'NA'}</td>
+                                                                    <td className="mb-5 mr-5 table-cell">{Data.created_type || 'NA'}</td>
                                                                 </tr>
                                                     {/* <tr>
                                                 <td className="mb-5 mr-5 table-cell">Booking Status</td>
-                                                <td className="mb-5 mr-5 table-cell">{rowData.status}</td>
+                                                <td className="mb-5 mr-5 table-cell">{Data.status}</td>
                                             </tr> */}
                                                     {has_assessment_codes && (
                                                         <tr>
                                                             <td className="mb-5 mr-5 table-cell title">Assessment Code / Project Code</td>
-                                                            <td className="mb-5 mr-5 table-cell">{rowData.assessment_code || 'NA'}</td>
+                                                            <td className="mb-5 mr-5 table-cell">{Data.assessment_code || 'NA'}</td>
                                                         </tr>
                                                     )}
                                                     <tr>
                                                         <td className="mb-5 mr-5 table-cell title">Booking Reason</td>
-                                                        <td className="mb-5 mr-5 table-cell">{rowData.reason_of_booking}</td>
+                                                        <td className="mb-5 mr-5 table-cell">{Data.reason_of_booking}</td>
                                                     </tr>
                                                 </tbody>
                                             </table>
@@ -651,11 +657,11 @@ const ActiveUnassignedFlightDetail: React.FC = () => {
                                                         <tbody>
                                                             <tr>
                                                                 <td className="mb-5 mr-5 table-cell title">Name</td>
-                                                                <td className="mb-5 mr-5 table-cell">{rowData.user_name}</td>
+                                                                <td className="mb-5 mr-5 table-cell">{Data.user_name}</td>
                                                             </tr>
                                                             <tr>
                                                                 <td className="mb-5 mr-5 table-cell title">Contact</td>
-                                                                <td className="mb-5 mr-5 table-cell">{rowData.user_contact}</td>
+                                                                <td className="mb-5 mr-5 table-cell">{Data.user_contact}</td>
                                                             </tr>
                                                             <tr>
                                                                 <td className="mb-5 mr-5 table-cell title">Email</td>
@@ -671,7 +677,7 @@ const ActiveUnassignedFlightDetail: React.FC = () => {
                             </div>
                         </div>
                     )}
-                    {rowData.status == 'Cancelled By SPOC' && (
+                    {Data.status == 'Cancelled By SPOC' && (
                         <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-3">
                             <div className="py-4 px-6  md:py-6 md:px-5 lg:py-4 lg:px-5 ">
                                 <div className="w-full bg-white card_shadow  rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
@@ -683,11 +689,11 @@ const ActiveUnassignedFlightDetail: React.FC = () => {
                                                     <tbody>
                                                         <tr>
                                                             <td className="mb-5 mr-5 table-cell title">Booking ID</td>
-                                                            <td className="mb-5 mr-5 table-cell">{rowData.reference_no}</td>
+                                                            <td className="mb-5 mr-5 table-cell">{Data.reference_no}</td>
                                                         </tr>
                                                         <tr>
                                                             <td className="mb-5 mr-5 table-cell title">Booking Date | Time</td>
-                                                            <td className="mb-5 mr-5 table-cell">{formatDate(rowData.booking_datetime)}</td>
+                                                            <td className="mb-5 mr-5 table-cell">{formatDate(Data.booking_datetime)}</td>
                                                         </tr>
                                                         <tr>
                                                             <td className="mb-5 mr-5 table-cell title">Approval Date | Time </td>
@@ -695,35 +701,35 @@ const ActiveUnassignedFlightDetail: React.FC = () => {
                                                         </tr>
                                                         <tr>
                                                             <td className="mb-5 mr-5 table-cell title">Booking Status</td>
-                                                            <td className={`mb-5 mr-5 table-cell title ${getStatusClass(rowData.status)}`}>{rowData.status}</td>
+                                                            <td className={`mb-5 mr-5 table-cell title ${getStatusClass(Data.status)}`}>{Data.status}</td>
                                                         </tr>
                                                         <tr>
                                                             <td className="mb-5 mr-5 table-cell title">Rejection Reason</td>
-                                                            <td className="mb-5 mr-5 table-cell">{rowData.spoc_cancel_reason || 'NA'}</td>
+                                                            <td className="mb-5 mr-5 table-cell">{Data.spoc_cancel_reason || 'NA'}</td>
                                                         </tr>
                                                         <tr>
                                                                     <td className="mb-5 mr-5 table-cell title">Rejection Date | Time</td>
-                                                                    <td className="mb-5 mr-5 table-cell">{formatDate(rowData.spoc_cancel_date)}</td>
+                                                                    <td className="mb-5 mr-5 table-cell">{formatDate(Data.spoc_cancel_date)}</td>
                                                                 </tr>
                                                             
 
-                                                        <tr>
+                                                        {/* <tr>
                                                             <td className="mb-5 mr-5 table-cell title">Booking Email</td>
                                                             <td className="mb-5 mr-5 table-cell">
                                                                 {rowData.booking_email ? rowData.booking_email : <span style={{ color: 'red' }}>Email not attached</span>}
                                                             </td>
-                                                        </tr>
+                                                        </tr> */}
                                                         <tr>
                                                             <td className="mb-5 mr-5 table-cell title">Usage Type</td>
                                                             <td className="mb-5 mr-5 table-cell">{Data.usage_type}</td>
                                                         </tr>
                                                         <tr>
                                                             <td className="mb-5 mr-5 table-cell title">From</td>
-                                                            <td className="mb-5 mr-5 table-cell">{rowData.from_city}</td>
+                                                            <td className="mb-5 mr-5 table-cell">{Data.from_city}</td>
                                                         </tr>
                                                         <tr>
                                                             <td className="mb-5 mr-5 table-cell title">To</td>
-                                                            <td className="mb-5 mr-5 table-cell">{rowData.to_city}</td>
+                                                            <td className="mb-5 mr-5 table-cell">{Data.to_city}</td>
                                                         </tr>
                                                         <tr>
                                                             <td className="mb-5 mr-5 table-cell title">Flight Type</td>
@@ -735,7 +741,7 @@ const ActiveUnassignedFlightDetail: React.FC = () => {
                                                         </tr>
                                                         <tr> 
                                                             <td className="mb-5 mr-5 table-cell title">Seat Type </td>
-                                                            <td className="mb-5 mr-5 table-cell">{rowData.seat_type}</td>
+                                                            <td className="mb-5 mr-5 table-cell">{Data.seat_type}</td>
                                                         </tr>
                                                         <tr>
                                                             <td className="mb-5 mr-5 table-cell title">Preferred Flight</td>
@@ -743,11 +749,11 @@ const ActiveUnassignedFlightDetail: React.FC = () => {
                                                         </tr>
                                                         <tr>
                                                             <td className="mb-5 mr-5 table-cell title">Departure Date</td>
-                                                            <td className="mb-5 mr-5 table-cell">{formatDate(rowData.departure_date)}</td>
+                                                            <td className="mb-5 mr-5 table-cell">{formatDate(Data.departure_date)}</td>
                                                         </tr>
                                                         <tr>
                                                                     <td className="mb-5 mr-5 table-cell title">Booking Rasied By</td>
-                                                                    <td className="mb-5 mr-5 table-cell">{rowData.created_type || 'NA'}</td>
+                                                                    <td className="mb-5 mr-5 table-cell">{Data.created_type || 'NA'}</td>
                                                                 </tr>
                                                         {has_assessment_codes && (
                                                             <tr>
@@ -823,11 +829,11 @@ const ActiveUnassignedFlightDetail: React.FC = () => {
                                                     <tbody>
                                                         <tr>
                                                             <td className="mb-5 mr-5 table-cell title">Name</td>
-                                                            <td className="mb-5 mr-5 table-cell">{rowData.user_name}</td>
+                                                            <td className="mb-5 mr-5 table-cell">{Data.user_name}</td>
                                                         </tr>
                                                         <tr>
                                                             <td className="mb-5 mr-5 table-cell title">Contact</td>
-                                                            <td className="mb-5 mr-5 table-cell">{rowData.user_contact}</td>
+                                                            <td className="mb-5 mr-5 table-cell">{Data.user_contact}</td>
                                                         </tr>
                                                         {Data && (
                                                             <tr>
@@ -844,7 +850,7 @@ const ActiveUnassignedFlightDetail: React.FC = () => {
                             </div>
                         </div>
                     )}
-                    {rowData.status == 'Rejected By Approver' && (
+                    {Data.status == 'Rejected By Approver' && (
                         <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-3">
                             <div className="py-4 px-6  md:py-6 md:px-5 lg:py-4 lg:px-5 ">
                                 <div className="w-full bg-white card_shadow  rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
@@ -855,11 +861,11 @@ const ActiveUnassignedFlightDetail: React.FC = () => {
                                                 <tbody>
                                                     <tr>
                                                         <td className="mb-5 mr-5 table-cell title">Booking ID</td>
-                                                        <td className="mb-5 mr-5 table-cell">{rowData.reference_no}</td>
+                                                        <td className="mb-5 mr-5 table-cell">{Data.reference_no}</td>
                                                     </tr>
                                                     <tr>
                                                         <td className="mb-5 mr-5 table-cell title">Booking Date | Time</td>
-                                                        <td className="mb-5 mr-5 table-cell">{formatDate(rowData.booking_datetime)}</td>
+                                                        <td className="mb-5 mr-5 table-cell">{formatDate(Data.booking_datetime)}</td>
                                                     </tr>
                                                     {/* <tr>
                                                         <td className="mb-5 mr-5 table-cell title">Approval Date | Time </td>
@@ -867,7 +873,7 @@ const ActiveUnassignedFlightDetail: React.FC = () => {
                                                     </tr> */}
                                                     <tr>
                                                         <td className="mb-5 mr-5 table-cell title">Booking Status</td>
-                                                        <td className={`mb-5 mr-5 table-cell title ${getStatusClass(rowData.status)}`}>{rowData.status}</td>
+                                                        <td className={`mb-5 mr-5 table-cell title ${getStatusClass(Data.status)}`}>{Data.status}</td>
                                                     </tr>
                                                     {Data && (
                                                     <><tr>
@@ -875,55 +881,55 @@ const ActiveUnassignedFlightDetail: React.FC = () => {
                                                                                 <td className="mb-5 mr-5 table-cell">{Data.auth_reject_reason}</td>
                                                                             </tr><tr>
                                                                                     <td className="mb-5 mr-5 table-cell title">Rejection Date | Time</td>
-                                                                                    <td className="mb-5 mr-5 table-cell">{formatDate(rowData.auth_reject_time)}</td>
+                                                                                    <td className="mb-5 mr-5 table-cell">{formatDate(Data.auth_reject_time)}</td>
                                                                                 </tr></>
                                            
                                                     )}
                                                     <tr>
                                                         <td className="mb-5 mr-5 table-cell title">Usage Type</td>
-                                                        <td className="mb-5 mr-5 table-cell">{rowData.usage_type}</td>
+                                                        <td className="mb-5 mr-5 table-cell">{Data.usage_type}</td>
                                                     </tr>
                                                     <tr>
                                                         <td className="mb-5 mr-5 table-cell title">From</td>
-                                                        <td className="mb-5 mr-5 table-cell">{rowData.from_city}</td>
+                                                        <td className="mb-5 mr-5 table-cell">{Data.from_city}</td>
                                                     </tr>
                                                     <tr>
                                                         <td className="mb-5 mr-5 table-cell title">To</td>
-                                                        <td className="mb-5 mr-5 table-cell">{rowData.to_city}</td>
+                                                        <td className="mb-5 mr-5 table-cell">{Data.to_city}</td>
                                                     </tr>
                                                     <tr>
                                                         <td className="mb-5 mr-5 table-cell title ">Flight Type</td>
-                                                        <td className="mb-5 mr-5 table-cell">{rowData.flight_type}</td>
+                                                        <td className="mb-5 mr-5 table-cell">{Data.flight_type}</td>
                                                     </tr>
                                                     <tr>
                                                         <td className="mb-5 mr-5 table-cell title">Trip Type</td>
-                                                        <td className="mb-5 mr-5 table-cell">{rowData.trip_type}</td>
+                                                        <td className="mb-5 mr-5 table-cell">{Data.trip_type}</td>
                                                     </tr>
                                                     <tr>
                                                         <td className="mb-5 mr-5 table-cell title">Seat Type </td>
-                                                        <td className="mb-5 mr-5 table-cell">{rowData.seat_type}</td>
+                                                        <td className="mb-5 mr-5 table-cell">{Data.seat_type}</td>
                                                     </tr>
                                                     <tr>
                                                         <td className="mb-5 mr-5 table-cell title">Preferred Flight</td>
-                                                        <td className="mb-5 mr-5 table-cell">{rowData.preferred_flight}</td>
+                                                        <td className="mb-5 mr-5 table-cell">{Data.preferred_flight}</td>
                                                     </tr>
                                                    <tr>
                                                          <td className="mb-5 mr-5 table-cell title">Departure Date </td>
-                                                        <td className="mb-5 mr-5 table-cell">{formatDate2(rowData.departure_date)}</td>
+                                                        <td className="mb-5 mr-5 table-cell">{formatDate2(Data.departure_date)}</td>
                                                     </tr>
                                                     <tr>
                                                                     <td className="mb-5 mr-5 table-cell title">Booking Rasied By</td>
-                                                                    <td className="mb-5 mr-5 table-cell">{rowData.created_type || 'NA'}</td>
+                                                                    <td className="mb-5 mr-5 table-cell">{Data.created_type || 'NA'}</td>
                                                                 </tr>
                                                     {has_assessment_codes && (
                                                         <tr>
                                                             <td className="mb-5 mr-5 table-cell title">Assessment Code / Project Code</td>
-                                                            <td className="mb-5 mr-5 table-cell">{rowData.assessment_code || 'NA'}</td>
+                                                            <td className="mb-5 mr-5 table-cell">{Data.assessment_code || 'NA'}</td>
                                                         </tr>
                                                     )}
                                                     <tr>
                                                         <td className="mb-5 mr-5 table-cell title">Booking Reason</td>
-                                                        <td className="mb-5 mr-5 table-cell">{rowData.reason_of_booking}</td>
+                                                        <td className="mb-5 mr-5 table-cell">{Data.reason_of_booking}</td>
                                                     </tr>
                                                 </tbody>
                                             </table>
@@ -989,11 +995,11 @@ const ActiveUnassignedFlightDetail: React.FC = () => {
                                                         <tbody>
                                                             <tr>
                                                                 <td className="mb-5 mr-5 table-cell title">Name</td>
-                                                                <td className="mb-5 mr-5 table-cell">{rowData.user_name}</td>
+                                                                <td className="mb-5 mr-5 table-cell">{Data.user_name}</td>
                                                             </tr>
                                                             <tr>
                                                                 <td className="mb-5 mr-5 table-cell title">Contact</td>
-                                                                <td className="mb-5 mr-5 table-cell">{rowData.user_contact}</td>
+                                                                <td className="mb-5 mr-5 table-cell">{Data.user_contact}</td>
                                                             </tr>
                                                             <tr>
                                                                 <td className="mb-5 mr-5 table-cell title">Email</td>
@@ -1010,7 +1016,7 @@ const ActiveUnassignedFlightDetail: React.FC = () => {
                         </div>
                     )}
 
-                    {rowData.status == 'Invoice Created' && rowData.invoice_status_str !== 'Billed' && (
+                    {Data.status == 'Invoice Created' && Data.invoice_status_str !== 'Billed' && (
                         <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-3">
                             <div>
                             <div className="py-4 px-6  md:py-6 md:px-5 lg:py-4 lg:px-5 ">
@@ -1022,11 +1028,11 @@ const ActiveUnassignedFlightDetail: React.FC = () => {
                                                 <tbody>
                                                     <tr>
                                                         <td className="mb-5 mr-5 table-cell title">Booking ID</td>
-                                                        <td className="mb-5 mr-5 table-cell">{rowData.reference_no}</td>
+                                                        <td className="mb-5 mr-5 table-cell">{Data.reference_no}</td>
                                                     </tr>
                                                     <tr>
                                                         <td className="mb-5 mr-5 table-cell title">Booking Date | Time </td>
-                                                        <td className="mb-5 mr-5 table-cell">{formatDate(rowData.booking_datetime)}</td>
+                                                        <td className="mb-5 mr-5 table-cell">{formatDate(Data.booking_datetime)}</td>
                                                     </tr>
                                                     <tr>
                                                         <td className="mb-5 mr-5 table-cell title">Approval Date | Time </td>
@@ -1034,53 +1040,53 @@ const ActiveUnassignedFlightDetail: React.FC = () => {
                                                     </tr>
                                                     <tr>
                                                         <td className="mb-5 mr-5 table-cell title">Booking Status</td>
-                                                        <td className={`mb-5 mr-5 table-cell title ${getStatusClass(rowData.status)}`}>{rowData.status}</td>
+                                                        <td className={`mb-5 mr-5 table-cell title ${getStatusClass(Data.status)}`}>{Data.status}</td>
                                                     </tr>
                                                     <tr>
                                                         <td className="mb-5 mr-5 table-cell title">Usage Type</td>
-                                                        <td className="mb-5 mr-5 table-cell">{rowData.usage_type}</td>
+                                                        <td className="mb-5 mr-5 table-cell">{Data.usage_type}</td>
                                                     </tr>
                                                     <tr>
                                                         <td className="mb-5 mr-5 table-cell title">From</td>
-                                                        <td className="mb-5 mr-5 table-cell">{rowData.from_city}</td>
+                                                        <td className="mb-5 mr-5 table-cell">{Data.from_city}</td>
                                                     </tr>
                                                     <tr>
                                                         <td className="mb-5 mr-5 table-cell title">To</td>
-                                                        <td className="mb-5 mr-5 table-cell">{rowData.to_city}</td>
+                                                        <td className="mb-5 mr-5 table-cell">{Data.to_city}</td>
                                                     </tr>
                                                     <tr>
                                                         <td className="mb-5 mr-5 table-cell title">Flight Type</td>
-                                                        <td className="mb-5 mr-5 table-cell">{rowData.flight_type}</td>
+                                                        <td className="mb-5 mr-5 table-cell">{Data.flight_type}</td>
                                                     </tr>
                                                     <tr>
                                                         <td className="mb-5 mr-5 table-cell title">Trip Type</td>
-                                                        <td className="mb-5 mr-5 table-cell">{rowData.trip_type}</td>
+                                                        <td className="mb-5 mr-5 table-cell">{Data.trip_type}</td>
                                                     </tr>
                                                     <tr>
                                                         <td className="mb-5 mr-5 table-cell title">Seat Type </td>
-                                                        <td className="mb-5 mr-5 table-cell">{rowData.seat_type}</td>
+                                                        <td className="mb-5 mr-5 table-cell">{Data.seat_type}</td>
                                                     </tr>
                                                     <tr>
                                                         <td className="mb-5 mr-5 table-cell title">Preferred Flight</td>
-                                                        <td className="mb-5 mr-5 table-cell">{rowData.preferred_flight}</td>
+                                                        <td className="mb-5 mr-5 table-cell">{Data.preferred_flight}</td>
                                                     </tr>
                                                    <tr>
                                                          <td className="mb-5 mr-5 table-cell title">Departure Date </td>
-                                                        <td className="mb-5 mr-5 table-cell">{formatDate2(rowData.departure_date)}</td>
+                                                        <td className="mb-5 mr-5 table-cell">{formatDate2(Data.departure_date)}</td>
                                                     </tr>
                                                     <tr>
                                                                     <td className="mb-5 mr-5 table-cell title">Booking Rasied By</td>
-                                                                    <td className="mb-5 mr-5 table-cell">{rowData.created_type || 'NA'}</td>
+                                                                    <td className="mb-5 mr-5 table-cell">{Data.created_type || 'NA'}</td>
                                                                 </tr>
                                                     {has_assessment_codes && (
                                                         <tr>
                                                             <td className="mb-5 mr-5 table-cell title">Assessment Code / Project Code</td>
-                                                            <td className="mb-5 mr-5 table-cell">{rowData.assessment_code || 'NA'}</td>
+                                                            <td className="mb-5 mr-5 table-cell">{Data.assessment_code || 'NA'}</td>
                                                         </tr>
                                                     )}
                                                     <tr>
                                                         <td className="mb-5 mr-5 table-cell title">Booking Reason</td>
-                                                        <td className="mb-5 mr-5 table-cell">{rowData.reason_of_booking}</td>
+                                                        <td className="mb-5 mr-5 table-cell">{Data.reason_of_booking}</td>
                                                     </tr>
                                                 </tbody>
                                             </table>
@@ -1098,7 +1104,7 @@ const ActiveUnassignedFlightDetail: React.FC = () => {
                                                     <tbody>
                                                         <tr>
                                                             <td className="mb-5 mr-5 table-cell title">Name </td>
-                                                            <td className="mb-5 mr-5 table-cell">{rowData.user_name}</td>
+                                                            <td className="mb-5 mr-5 table-cell">{Data.user_name}</td>
                                                         </tr>
                                                         {Data && (
                                                             <tr>
@@ -1108,7 +1114,7 @@ const ActiveUnassignedFlightDetail: React.FC = () => {
                                                         )}
                                                         <tr>
                                                             <td className="mb-5 mr-5 table-cell title">Contact</td>
-                                                            <td className="mb-5 mr-5 table-cell">{rowData.user_contact}</td>
+                                                            <td className="mb-5 mr-5 table-cell">{Data.user_contact}</td>
                                                         </tr>
                                                     </tbody>
                                                 </table>
@@ -1125,11 +1131,11 @@ const ActiveUnassignedFlightDetail: React.FC = () => {
                                                     <tbody>
                                                         <tr>
                                                             <td className="mb-5 mr-5 table-cell title">Client Comment</td>
-                                                            <td className="mb-5 mr-5 table-cell">{rowData.comment_client || 'NA'}</td>
+                                                            <td className="mb-5 mr-5 table-cell">{Data.comment_client || 'NA'}</td>
                                                         </tr>
                                                         <tr>
                                                             <td className="mb-5 mr-5 table-cell title">Cotrav Reply</td>
-                                                            <td className="mb-5 mr-5 table-cell">{rowData.taxivaxi_comment || 'NA'}</td>
+                                                            <td className="mb-5 mr-5 table-cell">{Data.taxivaxi_comment || 'NA'}</td>
                                                         </tr>
                                                     </tbody>
                                                 </table>
@@ -1270,7 +1276,7 @@ const ActiveUnassignedFlightDetail: React.FC = () => {
                                                         <tbody>
                                                             <tr>
                                                                 <td className="mb-5 mr-5 table-cell title">Invoice Date | Time</td>
-                                                                <td className="mb-5 mr-5 table-cell">{formatDate(rowData.created)}</td>
+                                                                <td className="mb-5 mr-5 table-cell">{formatDate(Data.created)}</td>
                                                             </tr>
                                                             {Data && (
                                                                 <tr>
@@ -1365,7 +1371,7 @@ const ActiveUnassignedFlightDetail: React.FC = () => {
                         </div>
                     )}
 
-                    {rowData.status == 'Assigned' && (
+                    {Data.status == 'Assigned' && (
                         <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-3">
                             <div>
                             <div className="py-4 px-6  md:py-6 md:px-5 lg:py-4 lg:px-5 ">
@@ -1377,11 +1383,11 @@ const ActiveUnassignedFlightDetail: React.FC = () => {
                                                 <tbody>
                                                     <tr>
                                                         <td className="mb-5 mr-5 table-cell title">Booking ID</td>
-                                                        <td className="mb-5 mr-5 table-cell">{rowData.reference_no}</td>
+                                                        <td className="mb-5 mr-5 table-cell">{Data.reference_no}</td>
                                                     </tr>
                                                     <tr>
                                                         <td className="mb-5 mr-5 table-cell title">Booking Date | Time</td>
-                                                        <td className="mb-5 mr-5 table-cell">{formatDate(rowData.booking_datetime)}</td>
+                                                        <td className="mb-5 mr-5 table-cell">{formatDate(Data.booking_datetime)}</td>
                                                     </tr>
                                                     <tr>
                                                         <td className="mb-5 mr-5 table-cell title">Approval Date | Time </td>
@@ -1389,53 +1395,53 @@ const ActiveUnassignedFlightDetail: React.FC = () => {
                                                     </tr>
                                                     <tr>
                                                         <td className="mb-5 mr-5 table-cell title">Booking Status</td>
-                                                        <td className={`mb-5 mr-5 table-cell title ${getStatusClass(rowData.status)}`}>{rowData.status}</td>
+                                                        <td className={`mb-5 mr-5 table-cell title ${getStatusClass(Data.status)}`}>{Data.status}</td>
                                                     </tr>
                                                     <tr>
                                                         <td className="mb-5 mr-5 table-cell title">Usage Type</td>
-                                                        <td className="mb-5 mr-5 table-cell">{rowData.usage_type}</td>
+                                                        <td className="mb-5 mr-5 table-cell">{Data.usage_type}</td>
                                                     </tr>
                                                     <tr>
                                                         <td className="mb-5 mr-5 table-cell title">From</td>
-                                                        <td className="mb-5 mr-5 table-cell">{rowData.from_city}</td>
+                                                        <td className="mb-5 mr-5 table-cell">{Data.from_city}</td>
                                                     </tr>
                                                     <tr>
                                                         <td className="mb-5 mr-5 table-cell title">To</td>
-                                                        <td className="mb-5 mr-5 table-cell">{rowData.to_city}</td>
+                                                        <td className="mb-5 mr-5 table-cell">{Data.to_city}</td>
                                                     </tr>
                                                     <tr>
                                                         <td className="mb-5 mr-5 table-cell title">Flight Type</td>
-                                                        <td className="mb-5 mr-5 table-cell">{rowData.flight_type}</td>
+                                                        <td className="mb-5 mr-5 table-cell">{Data.flight_type}</td>
                                                     </tr>
                                                     <tr>
                                                         <td className="mb-5 mr-5 table-cell title">Trip Type</td>
-                                                        <td className="mb-5 mr-5 table-cell">{rowData.trip_type}</td>
+                                                        <td className="mb-5 mr-5 table-cell">{Data.trip_type}</td>
                                                     </tr>
                                                     <tr>
                                                         <td className="mb-5 mr-5 table-cell title">Seat Type </td>
-                                                        <td className="mb-5 mr-5 table-cell">{rowData.seat_type}</td>
+                                                        <td className="mb-5 mr-5 table-cell">{Data.seat_type}</td>
                                                     </tr>
                                                     <tr>
                                                         <td className="mb-5 mr-5 table-cell title">Preferred Flight</td>
-                                                        <td className="mb-5 mr-5 table-cell">{rowData.preferred_flight}</td>
+                                                        <td className="mb-5 mr-5 table-cell">{Data.preferred_flight}</td>
                                                     </tr>
                                                    <tr>
                                                          <td className="mb-5 mr-5 table-cell title">Departure Date </td>
-                                                        <td className="mb-5 mr-5 table-cell">{formatDate2(rowData.departure_date)}</td>
+                                                        <td className="mb-5 mr-5 table-cell">{formatDate2(Data.departure_date)}</td>
                                                     </tr>
                                                     <tr>
                                                                     <td className="mb-5 mr-5 table-cell title">Booking Rasied By</td>
-                                                                    <td className="mb-5 mr-5 table-cell">{rowData.created_type || 'NA'}</td>
+                                                                    <td className="mb-5 mr-5 table-cell">{Data.created_type || 'NA'}</td>
                                                                 </tr>
                                                     {has_assessment_codes && (
                                                         <tr>
                                                             <td className="mb-5 mr-5 table-cell title">Assessment Code / Project Code</td>
-                                                            <td className="mb-5 mr-5 table-cell">{rowData.assessment_code || 'NA'}</td>
+                                                            <td className="mb-5 mr-5 table-cell">{Data.assessment_code || 'NA'}</td>
                                                         </tr>
                                                     )}
                                                     <tr>
                                                         <td className="mb-5 mr-5 table-cell title">Booking Reason</td>
-                                                        <td className="mb-5 mr-5 table-cell">{rowData.reason_of_booking}</td>
+                                                        <td className="mb-5 mr-5 table-cell">{Data.reason_of_booking}</td>
                                                     </tr>
                                                 </tbody>
                                             </table>
@@ -1453,11 +1459,11 @@ const ActiveUnassignedFlightDetail: React.FC = () => {
                                                         <tbody>
                                                             <tr>
                                                                 <td className="mb-5 mr-5 table-cell title">Name</td>
-                                                                <td className="mb-5 mr-5 table-cell">{rowData.user_name}</td>
+                                                                <td className="mb-5 mr-5 table-cell">{Data.user_name}</td>
                                                             </tr>
                                                             <tr>
                                                                 <td className="mb-5 mr-5 table-cell title">Contact</td>
-                                                                <td className="mb-5 mr-5 table-cell">{rowData.user_contact}</td>
+                                                                <td className="mb-5 mr-5 table-cell">{Data.user_contact}</td>
                                                             </tr>
                                                             <tr>
                                                                 <td className="mb-5 mr-5 table-cell title">Email</td>
@@ -1602,11 +1608,11 @@ const ActiveUnassignedFlightDetail: React.FC = () => {
                                                     <tbody>
                                                         <tr>
                                                             <td className="mb-5 mr-5 table-cell title">Client Comment</td>
-                                                            <td className="mb-5 mr-5 table-cell">{rowData.comment_client || 'NA'}</td>
+                                                            <td className="mb-5 mr-5 table-cell">{Data.comment_client || 'NA'}</td>
                                                         </tr>
                                                         <tr>
                                                             <td className="mb-5 mr-5 table-cell title ">Cotrav Reply</td>
-                                                            <td className="mb-5 mr-5 table-cell">{rowData.comment_taxivaxi || 'NA'}</td>
+                                                            <td className="mb-5 mr-5 table-cell">{Data.comment_taxivaxi || 'NA'}</td>
                                                         </tr>
                                                     </tbody>
                                                 </table>
@@ -1672,7 +1678,7 @@ const ActiveUnassignedFlightDetail: React.FC = () => {
                             </div>
                         </div>
                     )}
-                    {rowData.status == 'Rejected By Cotrav' && (
+                    {Data.status == 'Rejected By Cotrav' && (
                         <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-3">
                             <div className="py-4 px-6  md:py-6 md:px-5 lg:py-4 lg:px-5 ">
                                 <div className="w-full bg-white card_shadow  rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
@@ -1683,11 +1689,11 @@ const ActiveUnassignedFlightDetail: React.FC = () => {
                                                 <tbody>
                                                     <tr>
                                                         <td className="mb-5 mr-5 table-cell title">Booking ID</td>
-                                                        <td className="mb-5 mr-5 table-cell">{rowData.reference_no}</td>
+                                                        <td className="mb-5 mr-5 table-cell">{Data.reference_no}</td>
                                                     </tr>
                                                     <tr>
                                                         <td className="mb-5 mr-5 table-cell title">Booking Date | Time</td>
-                                                        <td className="mb-5 mr-5 table-cell">{formatDate(rowData.booking_datetime)}</td>
+                                                        <td className="mb-5 mr-5 table-cell">{formatDate(Data.booking_datetime)}</td>
                                                     </tr>
                                                     <tr>
                                                         <td className="mb-5 mr-5 table-cell title">Approval Date | Time </td>
@@ -1695,61 +1701,61 @@ const ActiveUnassignedFlightDetail: React.FC = () => {
                                                     </tr>
                                                     <tr>
                                                         <td className="mb-5 mr-5 table-cell title">Booking Status</td>
-                                                        <td className={`mb-5 mr-5 table-cell title ${getStatusClass(rowData.status)}`}>{rowData.status}</td>
+                                                        <td className={`mb-5 mr-5 table-cell title ${getStatusClass(Data.status)}`}>{Data.status}</td>
                                                     </tr>
                                                     <tr>
                                                         <td className="mb-5 mr-5 table-cell title">Rejection Reason</td>
-                                                        <td className="mb-5 mr-5 table-cell">{rowData.taxivaxi_comment}</td>
+                                                        <td className="mb-5 mr-5 table-cell">{Data.taxivaxi_comment}</td>
                                                     </tr>
                                                     <tr>
                                                                     <td className="mb-5 mr-5 table-cell title">Rejection Date | Time</td>
-                                                                    <td className="mb-5 mr-5 table-cell">{formatDate(rowData.taxivaxi_reject_time)}</td>
+                                                                    <td className="mb-5 mr-5 table-cell">{formatDate(Data.taxivaxi_reject_time)}</td>
                                                                 </tr>
                                                     <tr>
                                                         <td className="mb-5 mr-5 table-cell title">Usage Type</td>
-                                                        <td className="mb-5 mr-5 table-cell">{rowData.usage_type}</td>
+                                                        <td className="mb-5 mr-5 table-cell">{Data.usage_type}</td>
                                                     </tr>
                                                     <tr>
                                                         <td className="mb-5 mr-5 table-cell title">From</td>
-                                                        <td className="mb-5 mr-5 table-cell">{rowData.from_city}</td>
+                                                        <td className="mb-5 mr-5 table-cell">{Data.from_city}</td>
                                                     </tr>
                                                     <tr>
                                                         <td className="mb-5 mr-5 table-cell title">To</td>
-                                                        <td className="mb-5 mr-5 table-cell">{rowData.to_city}</td>
+                                                        <td className="mb-5 mr-5 table-cell">{Data.to_city}</td>
                                                     </tr>
                                                     <tr>
                                                         <td className="mb-5 mr-5 table-cell title">Flight Type</td>
-                                                        <td className="mb-5 mr-5 table-cell">{rowData.flight_type}</td>
+                                                        <td className="mb-5 mr-5 table-cell">{Data.flight_type}</td>
                                                     </tr>
                                                     <tr>
                                                         <td className="mb-5 mr-5 table-cell title">Trip Type</td>
-                                                        <td className="mb-5 mr-5 table-cell">{rowData.trip_type}</td>
+                                                        <td className="mb-5 mr-5 table-cell">{Data.trip_type}</td>
                                                     </tr>
                                                     <tr>
                                                         <td className="mb-5 mr-5 table-cell title">Seat Type </td>
-                                                        <td className="mb-5 mr-5 table-cell">{rowData.seat_type}</td>
+                                                        <td className="mb-5 mr-5 table-cell">{Data.seat_type}</td>
                                                     </tr>
                                                     <tr>
                                                         <td className="mb-5 mr-5 table-cell title">Preferred Flight</td>
-                                                        <td className="mb-5 mr-5 table-cell">{rowData.preferred_flight}</td>
+                                                        <td className="mb-5 mr-5 table-cell">{Data.preferred_flight}</td>
                                                     </tr>
                                                    <tr>
                                                          <td className="mb-5 mr-5 table-cell title">Departure Date </td>
-                                                        <td className="mb-5 mr-5 table-cell">{formatDate2(rowData.departure_date)}</td>
+                                                        <td className="mb-5 mr-5 table-cell">{formatDate2(Data.departure_date)}</td>
                                                     </tr>
                                                     <tr>
                                                                     <td className="mb-5 mr-5 table-cell title">Booking Rasied By</td>
-                                                                    <td className="mb-5 mr-5 table-cell">{rowData.created_type || 'NA'}</td>
+                                                                    <td className="mb-5 mr-5 table-cell">{Data.created_type || 'NA'}</td>
                                                                 </tr>
                                                     {has_assessment_codes && (
                                                         <tr>
                                                             <td className="mb-5 mr-5 table-cell title">Assessment Code / Project Code</td>
-                                                            <td className="mb-5 mr-5 table-cell">{rowData.assessment_code || 'NA'}</td>
+                                                            <td className="mb-5 mr-5 table-cell">{Data.assessment_code || 'NA'}</td>
                                                         </tr>
                                                     )}
                                                     <tr>
                                                         <td className="mb-5 mr-5 table-cell title">Booking Reason</td>
-                                                        <td className="mb-5 mr-5 table-cell">{rowData.reason_of_booking}</td>
+                                                        <td className="mb-5 mr-5 table-cell">{Data.reason_of_booking}</td>
                                                     </tr>
                                                 </tbody>
                                             </table>
@@ -1815,11 +1821,11 @@ const ActiveUnassignedFlightDetail: React.FC = () => {
                                                         <tbody>
                                                             <tr>
                                                                 <td className="mb-5 mr-5 table-cell title">Name</td>
-                                                                <td className="mb-5 mr-5 table-cell">{rowData.user_name}</td>
+                                                                <td className="mb-5 mr-5 table-cell">{Data.user_name}</td>
                                                             </tr>
                                                             <tr>
                                                                 <td className="mb-5 mr-5 table-cell title">Contact</td>
-                                                                <td className="mb-5 mr-5 table-cell">{rowData.user_contact}</td>
+                                                                <td className="mb-5 mr-5 table-cell">{Data.user_contact}</td>
                                                             </tr>
                                                             <tr>
                                                                 <td className="mb-5 mr-5 table-cell title">Email</td>
@@ -1835,7 +1841,7 @@ const ActiveUnassignedFlightDetail: React.FC = () => {
                             </div>
                         </div>
                     )}
-                    {rowData.status == 'Accepted By Cotrav' && (
+                    {Data.status == 'Accepted By Cotrav' && (
                         <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-3">
                             <div className="py-4 px-6  md:py-6 md:px-5 lg:py-4 lg:px-5 ">
                                 <div className="w-full bg-white card_shadow  rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
@@ -1846,11 +1852,11 @@ const ActiveUnassignedFlightDetail: React.FC = () => {
                                                 <tbody>
                                                     <tr>
                                                         <td className="mb-5 mr-5 table-cell title">Booking ID</td>
-                                                        <td className="mb-5 mr-5 table-cell">{rowData.reference_no}</td>
+                                                        <td className="mb-5 mr-5 table-cell">{Data.reference_no}</td>
                                                     </tr>
                                                     <tr>
                                                         <td className="mb-5 mr-5 table-cell title">Booking Date | Time</td>
-                                                        <td className="mb-5 mr-5 table-cell">{formatDate(rowData.booking_datetime)}</td>
+                                                        <td className="mb-5 mr-5 table-cell">{formatDate(Data.booking_datetime)}</td>
                                                     </tr>
                                                     <tr>
                                                         <td className="mb-5 mr-5 table-cell title">Approval Date | Time </td>
@@ -1858,53 +1864,53 @@ const ActiveUnassignedFlightDetail: React.FC = () => {
                                                     </tr>
                                                     <tr>
                                                         <td className="mb-5 mr-5 table-cell title">Booking Status</td>
-                                                        <td className={`mb-5 mr-5 table-cell title ${getStatusClass(rowData.status)}`}>{rowData.status}</td>
+                                                        <td className={`mb-5 mr-5 table-cell title ${getStatusClass(Data.status)}`}>{Data.status}</td>
                                                     </tr>
                                                     <tr>
                                                         <td className="mb-5 mr-5 table-cell title">Usage Type</td>
-                                                        <td className="mb-5 mr-5 table-cell">{rowData.usage_type}</td>
+                                                        <td className="mb-5 mr-5 table-cell">{Data.usage_type}</td>
                                                     </tr>
                                                     <tr>
                                                         <td className="mb-5 mr-5 table-cell title">From</td>
-                                                        <td className="mb-5 mr-5 table-cell">{rowData.from_city}</td>
+                                                        <td className="mb-5 mr-5 table-cell">{Data.from_city}</td>
                                                     </tr>
                                                     <tr>
                                                         <td className="mb-5 mr-5 table-cell title">To</td>
-                                                        <td className="mb-5 mr-5 table-cell">{rowData.to_city}</td>
+                                                        <td className="mb-5 mr-5 table-cell">{Data.to_city}</td>
                                                     </tr>
                                                     <tr>
                                                         <td className="mb-5 mr-5 table-cell title">Flight Type</td>
-                                                        <td className="mb-5 mr-5 table-cell">{rowData.flight_type}</td>
+                                                        <td className="mb-5 mr-5 table-cell">{Data.flight_type}</td>
                                                     </tr>
                                                     <tr>
                                                         <td className="mb-5 mr-5 table-cell title">Trip Type</td>
-                                                        <td className="mb-5 mr-5 table-cell">{rowData.trip_type}</td>
+                                                        <td className="mb-5 mr-5 table-cell">{Data.trip_type}</td>
                                                     </tr>
                                                     <tr>
                                                         <td className="mb-5 mr-5 table-cell title">Seat Type </td>
-                                                        <td className="mb-5 mr-5 table-cell">{rowData.seat_type}</td>
+                                                        <td className="mb-5 mr-5 table-cell">{Data.seat_type}</td>
                                                     </tr>
                                                     <tr>
                                                         <td className="mb-5 mr-5 table-cell title">Preferred Flight</td>
-                                                        <td className="mb-5 mr-5 table-cell">{rowData.preferred_flight}</td>
+                                                        <td className="mb-5 mr-5 table-cell">{Data.preferred_flight}</td>
                                                     </tr>
                                                    <tr>
                                                          <td className="mb-5 mr-5 table-cell title">Departure Date </td>
-                                                        <td className="mb-5 mr-5 table-cell">{formatDate2(rowData.departure_date)}</td>
+                                                        <td className="mb-5 mr-5 table-cell">{formatDate2(Data.departure_date)}</td>
                                                     </tr>
                                                     <tr>
                                                                     <td className="mb-5 mr-5 table-cell title">Booking Rasied By</td>
-                                                                    <td className="mb-5 mr-5 table-cell">{rowData.created_type || 'NA'}</td>
+                                                                    <td className="mb-5 mr-5 table-cell">{Data.created_type || 'NA'}</td>
                                                                 </tr>
                                                     {has_assessment_codes && (
                                                         <tr>
                                                             <td className="mb-5 mr-5 table-cell title">Assessment Code / Project Code</td>
-                                                            <td className="mb-5 mr-5 table-cell">{rowData.assessment_code} || 'NA'</td>
+                                                            <td className="mb-5 mr-5 table-cell">{Data.assessment_code} || 'NA'</td>
                                                         </tr>
                                                     )}
                                                     <tr>
                                                         <td className="mb-5 mr-5 table-cell title">Booking Reason</td>
-                                                        <td className="mb-5 mr-5 table-cell">{rowData.reason_of_booking}</td>
+                                                        <td className="mb-5 mr-5 table-cell">{Data.reason_of_booking}</td>
                                                     </tr>
                                                 </tbody>
                                             </table>
@@ -1970,11 +1976,11 @@ const ActiveUnassignedFlightDetail: React.FC = () => {
                                                         <tbody>
                                                             <tr>
                                                                 <td className="mb-5 mr-5 table-cell title">Name</td>
-                                                                <td className="mb-5 mr-5 table-cell">{rowData.user_name}</td>
+                                                                <td className="mb-5 mr-5 table-cell">{Data.user_name}</td>
                                                             </tr>
                                                             <tr>
                                                                 <td className="mb-5 mr-5 table-cell title">Contact</td>
-                                                                <td className="mb-5 mr-5 table-cell">{rowData.user_contact}</td>
+                                                                <td className="mb-5 mr-5 table-cell">{Data.user_contact}</td>
                                                             </tr>
                                                             <tr>
                                                                 <td className="mb-5 mr-5 table-cell title">Email</td>
@@ -1990,7 +1996,7 @@ const ActiveUnassignedFlightDetail: React.FC = () => {
                             </div>
                         </div>
                     )}
-                    {rowData.status == 'Pending for Approval' && (
+                    {Data.status == 'Pending for Approval' && (
                         <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-3">
                             <div className="py-4 px-6  md:py-6 md:px-5 lg:py-4 lg:px-5 ">
                                 <div className="w-full bg-white card_shadow  rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
@@ -2001,11 +2007,11 @@ const ActiveUnassignedFlightDetail: React.FC = () => {
                                                 <tbody>
                                                     <tr>
                                                         <td className="mb-5 mr-5 table-cell title">Booking ID</td>
-                                                        <td className="mb-5 mr-5 table-cell">{rowData.reference_no}</td>
+                                                        <td className="mb-5 mr-5 table-cell">{Data.reference_no}</td>
                                                     </tr>
                                                     <tr>
                                                         <td className="mb-5 mr-5 table-cell title">Booking Date | Time</td>
-                                                        <td className="mb-5 mr-5 table-cell">{formatDate(rowData.booking_datetime)}</td>
+                                                        <td className="mb-5 mr-5 table-cell">{formatDate(Data.booking_datetime)}</td>
                                                     </tr>
                                                     <tr>
                                                         <td className="mb-5 mr-5 table-cell title">Approval Date | Time </td>
@@ -2013,53 +2019,53 @@ const ActiveUnassignedFlightDetail: React.FC = () => {
                                                     </tr>
                                                     <tr>
                                                         <td className="mb-5 mr-5 table-cell title">Booking Status</td>
-                                                        <td className={`mb-5 mr-5 table-cell title ${getStatusClass(rowData.status)}`}>{rowData.status}</td>
+                                                        <td className={`mb-5 mr-5 table-cell title ${getStatusClass(Data.status)}`}>{Data.status}</td>
                                                     </tr>
                                                     <tr>
                                                         <td className="mb-5 mr-5 table-cell title">Usage Type</td>
-                                                        <td className="mb-5 mr-5 table-cell">{rowData.usage_type}</td>
+                                                        <td className="mb-5 mr-5 table-cell">{Data.usage_type}</td>
                                                     </tr>
                                                     <tr>
                                                         <td className="mb-5 mr-5 table-cell title">From</td>
-                                                        <td className="mb-5 mr-5 table-cell">{rowData.from_city}</td>
+                                                        <td className="mb-5 mr-5 table-cell">{Data.from_city}</td>
                                                     </tr>
                                                     <tr>
                                                         <td className="mb-5 mr-5 table-cell title">To</td>
-                                                        <td className="mb-5 mr-5 table-cell">{rowData.to_city}</td>
+                                                        <td className="mb-5 mr-5 table-cell">{Data.to_city}</td>
                                                     </tr>
                                                     <tr>
                                                         <td className="mb-5 mr-5 table-cell title">Flight Type</td>
-                                                        <td className="mb-5 mr-5 table-cell">{rowData.flight_type}</td>
+                                                        <td className="mb-5 mr-5 table-cell">{Data.flight_type}</td>
                                                     </tr>
                                                     <tr>
                                                         <td className="mb-5 mr-5 table-cell title">Trip Type</td>
-                                                        <td className="mb-5 mr-5 table-cell">{rowData.trip_type}</td>
+                                                        <td className="mb-5 mr-5 table-cell">{Data.trip_type}</td>
                                                     </tr>
                                                     <tr>
                                                         <td className="mb-5 mr-5 table-cell title">Seat Type </td>
-                                                        <td className="mb-5 mr-5 table-cell">{rowData.seat_type}</td>
+                                                        <td className="mb-5 mr-5 table-cell">{Data.seat_type}</td>
                                                     </tr>
                                                     <tr>
                                                         <td className="mb-5 mr-5 table-cell title">Preferred Flight</td>
-                                                        <td className="mb-5 mr-5 table-cell">{rowData.preferred_flight}</td>
+                                                        <td className="mb-5 mr-5 table-cell">{Data.preferred_flight}</td>
                                                     </tr>
                                                    <tr>
                                                          <td className="mb-5 mr-5 table-cell title">Departure Date </td>
-                                                        <td className="mb-5 mr-5 table-cell">{formatDate2(rowData.departure_date)}</td>
+                                                        <td className="mb-5 mr-5 table-cell">{formatDate2(Data.departure_date)}</td>
                                                     </tr>
                                                     <tr>
                                                                     <td className="mb-5 mr-5 table-cell title">Booking Rasied By</td>
-                                                                    <td className="mb-5 mr-5 table-cell">{rowData.created_type || 'NA'}</td>
+                                                                    <td className="mb-5 mr-5 table-cell">{Data.created_type || 'NA'}</td>
                                                                 </tr>
                                                     {has_assessment_codes && (
                                                         <tr>
                                                             <td className="mb-5 mr-5 table-cell title">Assessment Code / Project Code </td>
-                                                            <td className="mb-5 mr-5 table-cell">{rowData.assessment_code || 'NA'}</td>
+                                                            <td className="mb-5 mr-5 table-cell">{Data.assessment_code || 'NA'}</td>
                                                         </tr>
                                                     )}
                                                     <tr>
                                                         <td className="mb-5 mr-5 table-cell title">Booking Reason</td>
-                                                        <td className="mb-5 mr-5 table-cell">{rowData.reason_of_booking}</td>
+                                                        <td className="mb-5 mr-5 table-cell">{Data.reason_of_booking}</td>
                                                     </tr>
                                                 </tbody>
                                             </table>
@@ -2125,11 +2131,11 @@ const ActiveUnassignedFlightDetail: React.FC = () => {
                                                         <tbody>
                                                             <tr>
                                                                 <td className="mb-5 mr-5 table-cell title">Name</td>
-                                                                <td className="mb-5 mr-5 table-cell">{rowData.user_name}</td>
+                                                                <td className="mb-5 mr-5 table-cell">{Data.user_name}</td>
                                                             </tr>
                                                             <tr>
                                                                 <td className="mb-5 mr-5 table-cell title">Contact</td>
-                                                                <td className="mb-5 mr-5 table-cell">{rowData.user_contact}</td>
+                                                                <td className="mb-5 mr-5 table-cell">{Data.user_contact}</td>
                                                             </tr>
                                                             <tr>
                                                                 <td className="mb-5 mr-5 table-cell title">Email</td>

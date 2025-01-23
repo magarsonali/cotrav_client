@@ -211,3 +211,10 @@
 .apexcharts-menu-icon, .apexcharts-reset-icon, .apexcharts-zoom-icon{
     display: none !important;
 }
+.profile-photo{
+    width: 25%;
+    height: 20%;
+}
+.profile-text{
+    margin-top: -10px !important;
+}

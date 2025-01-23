@@ -60,7 +60,8 @@ const Header: React.FC = () => {
 
     const userRole = localStorage.getItem('userRole');
     const [modal1, setModal1] = useState(false);
-    const userName = localStorage.getItem('userName');
+
+     const userName = localStorage.getItem(`${userRole}_userName`) || '';
     const userEmail = localStorage.getItem('userEmail');
     const has_assessment_codes = localStorage.getItem('has_assessment_codes') == '1';
     const has_auth_level = localStorage.getItem('admin_has_auth_level') == '1';

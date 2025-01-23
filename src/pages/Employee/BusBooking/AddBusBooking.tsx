@@ -764,7 +764,7 @@ const AddBusBookings: React.FC = () => {
                                                 {(employee_is_bus || employee_is_train) && (
                                                 <tr className="">
                                                     <th className="border border-gray-300 text-xs px-4 py-2">Bus/Train</th>
-                                                    <td className="border border-gray-300 text-xs px-4 py-2">ticketing@cotrav.co</td>
+                                                    <td className="border border-gray-300 text-xs px-4 py-2">bus-train@cotrav.co</td>
                                                     
                                                 </tr>
                                                 )}
