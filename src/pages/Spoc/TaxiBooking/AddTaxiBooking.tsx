@@ -468,29 +468,29 @@ const AddTaxiBookings: React.FC = () => {
         const newErrors: Partial<InputState> = {};
 
         // Static validation
-        if (!inputValues.pickupCity) newErrors.pickupCity = 'Select Pickup City';
-        if (!inputValues.taxiType) newErrors.taxiType = 'Select Taxi Type';
+        if (!inputValues.pickupCity) {newErrors.pickupCity = 'Select Pickup City';  valid = false;}
+        if (!inputValues.taxiType) {newErrors.taxiType = 'Select Taxi Type'; valid = false;}
         if (!inputValues.pickupLocation) {
             newErrors.pickupLocation = 'Pickup Location is required';
             valid = false;
         }
         if (spoc_admin_id) {
-            if (!inputValues.dropLocation2) newErrors.dropLocation2 = 'Select Drop City';
+            if (!inputValues.dropLocation2) {newErrors.dropLocation2 = 'Select Drop City'; valid = false;}
         }
         if (!inputValues.pickupDateTime) {
             newErrors.pickupDateTime = 'Enter Pickup Date';
             valid = false;
         }
         if (has_assessment_codes) {
-            if (!inputValues.assessment_city) newErrors.assessment_city = 'Select Assessment City';
-            if (!inputValues.assessment_code) newErrors.assessment_code = 'Select Assessment Code';
+            if (!inputValues.assessment_city) {newErrors.assessment_city = 'Select Assessment City'; valid = false;}
+            if (!inputValues.assessment_code) {newErrors.assessment_code = 'Select Assessment Code'; valid = false;}
         }
         if (spoc_admin_id) {
-            if (!inputValues.selectReason) newErrors.selectReason = 'Select Booking Reason';
+            if (!inputValues.selectReason) {newErrors.selectReason = 'Select Booking Reason'; valid = false;}
         }
 
-        if (!inputValues.selectedPackage) newErrors.selectedPackage = 'Select Package';
-        if (!inputValues.bookingReason) newErrors.bookingReason = 'Enter Booking Reason';
+        if (!inputValues.selectedPackage) {newErrors.selectedPackage = 'Select Package'; valid = false;}
+        if (!inputValues.bookingReason) {newErrors.bookingReason = 'Enter Booking Reason'; valid = false;}
 
         // Dynamic employee validation
         if (hasSingleEmployee === 0) {
@@ -514,6 +514,22 @@ const AddTaxiBookings: React.FC = () => {
         }
 
         setReqErrors(newErrors);
+        if(Object.keys(newErrors).length === 0){
+        const PickcupLocationElement = document.getElementById('PickupLocation1') as HTMLInputElement;
+        const Pickup = PickcupLocationElement.value;
+        const DropLocationElement = document.getElementById('dropLocation2') as HTMLInputElement;
+        const Drop = DropLocationElement.value;
+          if (Pickup === Drop) {
+                                Swal.fire({
+                                    // icon: 'warning',
+                                    title: 'Invalid Selection',
+                                    text: 'Pickup and Drop locations cannot be the same. Please select different locations.',
+                                    confirmButtonText: 'OK',
+                                    customClass: 'sweet-alerts',
+                                });
+                                return; // Stop execution if the locations are the same
+                            }
+                        }
         if(valid){
             
             setModal1(true)
@@ -526,27 +542,28 @@ const AddTaxiBookings: React.FC = () => {
         event.preventDefault();
         let valid = true;
         const newErrors: Partial<InputState> = {};
-
+       
         // Static validation
-        if (!inputValues.pickupCity2) newErrors.pickupCity2 = 'Select Pickup City';
-        if (!inputValues.taxiType2) newErrors.taxiType2 = 'Select Taxi Type';
-        if (!inputValues.dropLocation) newErrors.dropLocation = 'Select Drop City';
-        if (!inputValues.numberOfDays2) newErrors.numberOfDays2 = 'Enter The Days';
+        if (!inputValues.pickupCity2) {newErrors.pickupCity2 = 'Select Pickup City'; valid = false;}
+        if (!inputValues.taxiType2) {newErrors.taxiType2 = 'Select Taxi Type'; valid = false;}
+        if (!inputValues.dropLocation) {newErrors.dropLocation = 'Select Drop City'; valid = false;}
+        if (!inputValues.numberOfDays2) {newErrors.numberOfDays2 = 'Enter The Days';  valid = false;}
         if (spoc_admin_id) {
-            if (!inputValues.selectReason2) newErrors.selectReason2 = 'Select Boking Reason ';
+            if (!inputValues.selectReason2) {newErrors.selectReason2 = 'Select Booking Reason '; valid = false;}
         }
         if (!inputValues.pickupLocation2) {
             newErrors.pickupLocation2 = 'Pickup Location is required';
             valid = false;
         }
-        if (!inputValues.pickupDateTime2) newErrors.pickupDateTime2 = 'Enter Pickup Date';
+        if (!inputValues.pickupDateTime2) {newErrors.pickupDateTime2 = 'Enter Pickup Date'; valid = false;}
         if (has_assessment_codes) {
-            if (!inputValues.assessment_city2) newErrors.assessment_city2 = 'Select Assessment City';
-            if (!inputValues.assessment_code2) newErrors.assessment_code2 = 'Select Assessment Code';
+            if (!inputValues.assessment_city2) {newErrors.assessment_city2 = 'Select Assessment City'; valid = false;}
+            if (!inputValues.assessment_code2) 
+                {newErrors.assessment_code2 = 'Select Assessment Code'; valid = false;}
         }
 
-        if (!inputValues.selectedPackage2) newErrors.selectedPackage2 = 'Select Package';
-        if (!inputValues.bookingReason2) newErrors.bookingReason2 = 'Enter Booking Reason';
+        if (!inputValues.selectedPackage2) {newErrors.selectedPackage2 = 'Select Package'; valid = false;}
+        if (!inputValues.bookingReason2) {newErrors.bookingReason2 = 'Enter Booking Reason'; valid = false;}
 
         // Dynamic employee validation
         if (hasSingleEmployee === 0) {
@@ -560,17 +577,29 @@ const AddTaxiBookings: React.FC = () => {
                     newErrors[employeeKey2] = `Select Employee ${i + 1}`;
                     valid = false;
                 }
-                // if (employee && (!employee.people_contact || employee.people_contact.trim() === '')) {
-                //     newErrors[contactKey2] = `Enter Contact Number ${i + 1}`;
-                //     valid = false;
-                // } else if (employee && employee.people_contact && !/^\d{10}$/.test(employee.people_contact.trim())) {
-                //     newErrors[contactKey2] = `Contact Number ${i + 1} must be exactly 10 digits`;
-                //     valid = false;
-                // }
+               
             }
         }
-
+    
         setReqErrors(newErrors);
+        console.log(reqerrors)
+        if(Object.keys(newErrors).length === 0){
+        const PickcupLocationElement = document.getElementById('PickupLocation2') as HTMLInputElement;
+        const Pickup = PickcupLocationElement.value;
+        // console.log(Pickup);
+        const DropLocationElement = document.getElementById('droplocation1') as HTMLInputElement;
+        const Drop = DropLocationElement.value; 
+         if (Pickup === Drop) {
+            Swal.fire({
+                // icon: 'warning',
+                title: 'Invalid Selection',
+                text: 'Pickup and Drop locations cannot be the same. Please select different locations.',
+                confirmButtonText: 'OK',
+                customClass: 'sweet-alerts',
+            });
+            return; // Stop execution if the locations are the same
+        }
+    }
         if(valid){
             
             setModal2(true)
@@ -583,21 +612,21 @@ const AddTaxiBookings: React.FC = () => {
         const newErrors: Partial<InputState> = {};
 
         // Static validation
-        if (!inputValues.pickupCity3) newErrors.pickupCity3 = 'Select Pickup City';
+        if (!inputValues.pickupCity3) {newErrors.pickupCity3 = 'Select Pickup City'; valid = false;}
 
-        if (!inputValues.dropLocation3) newErrors.dropLocation3 = 'Select Drop City';
+        if (!inputValues.dropLocation3) {newErrors.dropLocation3 = 'Select Drop City'; valid = false;}
         if (!inputValues.pickupLocation3) {
             newErrors.pickupLocation3 = 'Pickup Location is required';
             valid = false;
         }
-        if (!inputValues.bookingReason3) newErrors.bookingReason3 = 'Enter Booking Reason';
-        if (!inputValues.pickupDateTime3) newErrors.pickupDateTime3 = 'Enter Pickup Date';
+        if (!inputValues.bookingReason3) {newErrors.bookingReason3 = 'Enter Booking Reason'; valid = false;}
+        if (!inputValues.pickupDateTime3) {newErrors.pickupDateTime3 = 'Enter Pickup Date'; valid = false;}
         if (has_assessment_codes) {
-            if (!inputValues.assessment_city3) newErrors.assessment_city3 = 'Select Assessment City';
-            if (!inputValues.assessment_code3) newErrors.assessment_code3 = 'Select Assessment Code';
+            if (!inputValues.assessment_city3) {newErrors.assessment_city3 = 'Select Assessment City'; valid = false;}
+            if (!inputValues.assessment_code3) {newErrors.assessment_code3 = 'Select Assessment Code'; valid = false;}
         }
         if (spoc_admin_id) {
-            if (!inputValues.selectReason3) newErrors.selectReason3 = 'Select Boking Reason ';
+            if (!inputValues.selectReason3) {newErrors.selectReason3 = 'Select Boking Reason '; valid = false;}
         }
 
         // Dynamic employee validation
@@ -623,6 +652,23 @@ const AddTaxiBookings: React.FC = () => {
         }
 
         setReqErrors(newErrors);
+        if(Object.keys(newErrors).length === 0){
+        const PickcupLocationElement = document.getElementById('PickupLocation3') as HTMLInputElement;
+        const Pickup = PickcupLocationElement.value;
+        // console.log(Pickup);
+        const DropLocationElement = document.getElementById('droplocation2') as HTMLInputElement;
+        const Drop = DropLocationElement.value; 
+         if (Pickup === Drop) {
+            Swal.fire({
+                // icon: 'warning',
+                title: 'Invalid Selection',
+                text: 'Pickup and Drop locations cannot be the same. Please select different locations.',
+                confirmButtonText: 'OK',
+                customClass: 'sweet-alerts',
+            });
+            return; // Stop execution if the locations are the same
+        }
+    }
         if(valid){
             
             setModal3(true)
@@ -643,16 +689,7 @@ const AddTaxiBookings: React.FC = () => {
                     const Pickup = PickcupLocationElement.value;
                     const DropLocationElement = document.getElementById('dropLocation2') as HTMLInputElement;
                     const Drop = DropLocationElement.value;
-                      if (Pickup === Drop) {
-                                            Swal.fire({
-                                                // icon: 'warning',
-                                                title: 'Invalid Selection',
-                                                text: 'Pickup and Drop locations cannot be the same. Please select different locations.',
-                                                confirmButtonText: 'OK',
-                                                customClass: 'sweet-alerts',
-                                            });
-                                            return; // Stop execution if the locations are the same
-                                        }
+                 
                     // console.log(Pickup);
                     const tour_type = '1';
                     const days = '0';
@@ -745,16 +782,7 @@ const AddTaxiBookings: React.FC = () => {
                 const DropLocationElement = document.getElementById('dropLocation2') as HTMLInputElement;
                 const Drop = DropLocationElement.value;
 
-                if (Pickup === Drop) {
-                    Swal.fire({
-                        // icon: 'warning',
-                        title: 'Invalid Selection',
-                        text: 'Pickup and Drop locations cannot be the same. Please select different locations.',
-                        confirmButtonText: 'OK',
-                        customClass: 'sweet-alerts',
-                    });
-                    return; // Stop execution if the locations are the same
-                }
+               
                 const tour_type = '1';
                 const days = '0';
                 const send_sms = '1';
@@ -848,16 +876,7 @@ const AddTaxiBookings: React.FC = () => {
                     // console.log(Pickup);
                     const DropLocationElement = document.getElementById('droplocation1') as HTMLInputElement;
                     const Drop = DropLocationElement.value;
-                    if (Pickup === Drop) {
-                        Swal.fire({
-                            // icon: 'warning',
-                            title: 'Invalid Selection',
-                            text: 'Pickup and Drop locations cannot be the same. Please select different locations.',
-                            confirmButtonText: 'OK',
-                            customClass: 'sweet-alerts',
-                        });
-                        return; // Stop execution if the locations are the same
-                    }
+                  
                     // console.log(Drop);
                     const tour_type = '2';
                     const send_sms = '1';
@@ -948,16 +967,7 @@ const AddTaxiBookings: React.FC = () => {
                 // console.log(Pickup);
                 const DropLocationElement = document.getElementById('droplocation1') as HTMLInputElement;
                 const Drop = DropLocationElement.value;
-                if (Pickup === Drop) {
-                    Swal.fire({
-                        // icon: 'warning',
-                        title: 'Invalid Selection',
-                        text: 'Pickup and Drop locations cannot be the same. Please select different locations.',
-                        confirmButtonText: 'OK',
-                        customClass: 'sweet-alerts',
-                    });
-                    return; // Stop execution if the locations are the same
-                }
+              
                 const tour_type = '2';
 
                 // const user_type  ='userRole';
@@ -1056,16 +1066,7 @@ const AddTaxiBookings: React.FC = () => {
                     const DropLocationElement = document.getElementById('droplocation2') as HTMLInputElement;
                     const Drop = DropLocationElement.value;
 
-                    if (Pickup === Drop) {
-                        Swal.fire({
-                            // icon: 'warning',
-                            title: 'Invalid Selection',
-                            text: 'Pickup and Drop locations cannot be the same. Please select different locations.',
-                            confirmButtonText: 'OK',
-                            customClass: 'sweet-alerts',
-                        });
-                        return; // Stop execution if the locations are the same
-                    }
+                  
                     // console.log(Pickup);
                     const tour_type = '0';
                     const send_sms = '1';
@@ -1660,6 +1661,21 @@ const AddTaxiBookings: React.FC = () => {
             }));
         }
     };
+    const handleCodeChange3 = (selectedOption: SingleValue<codeOption>, fieldName: string) => {
+        if (selectedOption) {
+            setInputValues({ ...inputValues, assessment_code3: selectedOption.value });
+        } else {
+            // Handle the case when the selection is cleared
+            setInputValues({ ...inputValues, assessment_code3: '' });
+        }
+        if (selectedOption) {
+            clearErrors(fieldName);
+            setReqErrors((prevErrors) => ({
+                ...prevErrors,
+                [fieldName]: '',
+            }));
+        }
+    };
     useEffect(() => {
         fetchAssCities();
     }, []);
@@ -1717,6 +1733,21 @@ const AddTaxiBookings: React.FC = () => {
         } else {
             // Handle the case when the selection is cleared
             setInputValues({ ...inputValues, assessment_city2: '' });
+        }
+        if (selectedOption) {
+            clearErrors(fieldName);
+            setReqErrors((prevErrors) => ({
+                ...prevErrors,
+                [fieldName]: '',
+            }));
+        }
+    };
+    const handleCityChange3= (selectedOption: SingleValue<AssessmentOption>, fieldName: string) => {
+        if (selectedOption) {
+            setInputValues({ ...inputValues, assessment_city3: selectedOption.value });
+        } else {
+            // Handle the case when the selection is cleared
+            setInputValues({ ...inputValues, assessment_city3: '' });
         }
         if (selectedOption) {
             clearErrors(fieldName);
@@ -2227,6 +2258,7 @@ const AddTaxiBookings: React.FC = () => {
       const handleClear = () => {
         setModal1(false);
         setModal2(false);
+        setModal3(false);
     }
     function formatDatePreivew(input:any) {
         const date = new Date(input);
@@ -3789,9 +3821,9 @@ const AddTaxiBookings: React.FC = () => {
                                                 </label>
                                                 <div className="sm:flex-row flex-col center w-full">
                                                     <Controller
-                                                        name="assessment_code2"
+                                                        name="assessment_code3"
                                                         control={control}
-                                                        rules={{ required: 'Enter the Assessment Code' }}
+                                                        // rules={{ required: 'Enter the Assessment Code' }}
                                                         render={({ field }) => (
                                                             <Select
                                                                 id="assessment_code2"
@@ -3799,7 +3831,7 @@ const AddTaxiBookings: React.FC = () => {
                                                                 // {...register('assessment_code', { required: 'Select the Assessment Code' })}
                                                                 value={codeoptions.find((option) => option.value === inputValues.assessment_code3)}
                                                                 onChange={(selectedOption) => {
-                                                                    handleCodeChange2(selectedOption, 'assessment_code3');
+                                                                    handleCodeChange3(selectedOption, 'assessment_code3');
                                                                     field.onChange(selectedOption);
                                                                     clearErrors('assessment_code3');
                                                                 }}
@@ -3909,15 +3941,15 @@ const AddTaxiBookings: React.FC = () => {
                                                     <Controller
                                                         name="assessment_city3"
                                                         control={control}
-                                                        rules={{ required: 'Enter the Assessment code' }}
+                                                        // rules={{ required: 'Enter the Assessment code' }}
                                                         render={({ field }) => (
                                                             <Select
-                                                                id="assessment_city2"
+                                                                id="assessment_city3"
                                                                 className="Select input text-white-dark"
                                                                 {...register('assessment_city3', { required: 'Select the Assessment City' })}
                                                                 value={options.find((option) => option.value === inputValues.assessment_city3)}
                                                                 onChange={(selectedOption) => {
-                                                                    handleCityChange2(selectedOption, 'assessment_city3');
+                                                                    handleCityChange3(selectedOption, 'assessment_city3');
                                                                     clearErrors('assessment_city3');
                                                                     field.onChange(selectedOption);
                                                                 }}

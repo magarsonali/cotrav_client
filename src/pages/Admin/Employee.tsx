@@ -335,8 +335,19 @@ const Employee: React.FC = () => {
             has_booking_access: [], // Clear the error by setting it to an empty array
         }));
     };
-    
-    
+    const containerClass = selectedIds.length > 0 ? "mb-4" : "";
+    const stylecustom = {
+        control: (base: any, state: any) => ({
+            ...base,
+            minHeight: selectedIds.length > 4 ? "48px" : "25px", // Adjust height
+            overflowY: "auto", // Allow scrolling if needed
+        }),
+        valueContainer: (base: any) => ({
+            ...base,
+            maxHeight: "100px", // Limit max height for selected values
+            overflowY: selectedIds.length > 4 ? "auto" : "hidden", // Enable scrolling
+        }),
+    };
     
     // console.log(selectedIds);
 
@@ -386,7 +397,15 @@ const Employee: React.FC = () => {
                     customClass: 'sweet-alerts',
                 });
 
+
                 if (confirmation.isConfirmed) {
+                    const confirmation = await Swal.fire({
+                        title: ' Please re-login to the portal',
+                        confirmButtonColor: '#008000',
+                        confirmButtonText: 'ok',
+                        customClass: 'sweet-alerts',
+                    });
+                    if(confirmation.isConfirmed){
                     if (response.ok && data.success === '1') {
                         const message = data.response.message; // Corrected access to the success message
                         // console.log('Success Message:', message);
@@ -402,6 +421,7 @@ const Employee: React.FC = () => {
                             text: message2, // Your error message
                         });
                     }
+                }
                     // console.log(data);
                 }
             }
@@ -1027,7 +1047,10 @@ const Employee: React.FC = () => {
                                                         required
                                                     />
                                                 </div>
-                                                <div className="flex flex-row items-center w-full gap-4">
+                                                <div className="flex flex-row items-center w-full gap-4"
+                                                  style={{
+                                                    marginBottom: selectedIds.length > 4 ? "16px" : "0", // Dynamically adjust margin
+                                                }}>
                                                     <label htmlFor="serviceTypeSelect" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                                         Select Service Types
                                                     </label>
@@ -1040,7 +1063,7 @@ const Employee: React.FC = () => {
                                                         menuPlacement='auto'
                                                         placeholder="Select Service Types"
                                                         isMulti={true} // Enable multiple selection
-                                                        // styles={customStyles}
+                                                        styles={stylecustom}
                                                         onChange={handleSelectChange}
                                                         defaultValue={defaultSelectedOptions}
 
@@ -1310,18 +1333,12 @@ const Employee: React.FC = () => {
                                                     </label>
                                                     <Select
                                                         id="serviceTypeSelect"
-                                                        className="Select input "
-                                                        // onChange={handleInputChange}
-                                                        // onChange={handleChange}
+                                                        className="Select input css-select-13cymwt-control"
                                                         options={serviceTypeOptions}
                                                         isSearchable={true}
                                                         menuPlacement='auto'
                                                         placeholder="Select Service Types"
                                                         isMulti={true} // Enable multiple selection
-                                                        // styles={customStyles}
-                                                        // value={serviceTypeOptions.filter(option =>
-                                                        //     inputValues.has_booking_access.includes(option.value)
-                                                        // )}
                                                         onChange={handleSelectChange}
 
 
