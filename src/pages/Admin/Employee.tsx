@@ -347,6 +347,15 @@ const Employee: React.FC = () => {
             maxHeight: "100px", // Limit max height for selected values
             overflowY: selectedIds.length > 4 ? "auto" : "hidden", // Enable scrolling
         }),
+        option: (base: any, state: any) => ({
+            ...base,
+            fontSize: "12px", // Set font size for option text
+            color: state.isSelected ? "white" : "black", // Adjust text color based on selection
+            backgroundColor: state.isSelected ? "#007BFF" : "white", // Adjust background color for selected option
+            "&:hover": {
+              backgroundColor: "#f0f0f0", // Background color on hover
+            },
+          }),
     };
     
     // console.log(selectedIds);
@@ -1056,7 +1065,7 @@ const Employee: React.FC = () => {
                                                     </label>
                                                     <Select
                                                         id="serviceTypeSelect"
-                                                        className="Select input service-height"
+                                                        className="selectwidth"
                                                         // onChange={handleInputChange}
                                                         options={serviceTypeOptions}
                                                         isSearchable={true}
@@ -1333,13 +1342,14 @@ const Employee: React.FC = () => {
                                                     </label>
                                                     <Select
                                                         id="serviceTypeSelect"
-                                                        className="Select input css-select-13cymwt-control"
+                                                        className="selectwidth"
                                                         options={serviceTypeOptions}
                                                         isSearchable={true}
                                                         menuPlacement='auto'
                                                         placeholder="Select Service Types"
                                                         isMulti={true} // Enable multiple selection
                                                         onChange={handleSelectChange}
+                                                        styles={stylecustom}
 
 
                                                     />

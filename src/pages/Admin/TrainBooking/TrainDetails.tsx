@@ -26,6 +26,8 @@ interface PackageData {
     rate_name: string; // Add other properties as needed
     kms: string; // Add other properties as needed
     hours: string;
+    spoc_cancel_reason:string;
+    created_type:string;
     km_rate: string;
     hour_rate: string;
     pnr_number: string;
@@ -1000,7 +1002,7 @@ const ActiveUnassignTrainDetail: React.FC = () => {
                                                                             </tr>
                                                                             <tr>
                                                                                 <td className="mb-5 mr-5 table-cell title">Rejection Reason</td>
-                                                                                <td className="mb-5 mr-5 table-cell">{rowData.spoc_cancel_reason || 'NA'}</td>
+                                                                                <td className="mb-5 mr-5 table-cell">{Data.spoc_cancel_reason || 'NA'}</td>
                                                                             </tr>
 
                                                                             <tr>
@@ -1057,7 +1059,7 @@ const ActiveUnassignTrainDetail: React.FC = () => {
                                                                             )}
                                                                             <tr>
                                                                                 <td className="mb-5 mr-5 table-cell title">Booking Rasied By</td>
-                                                                                <td className="mb-5 mr-5 table-cell">{rowData.created_type || 'NA'}</td>
+                                                                                <td className="mb-5 mr-5 table-cell">{Data.created_type || 'NA'}</td>
                                                                             </tr>
                                                                             {has_assessment_codes && (
                                                                                 <tr>
@@ -1196,7 +1198,7 @@ const ActiveUnassignTrainDetail: React.FC = () => {
                                                                             </tr>
                                                                             <tr>
                                                                                 <td className="mb-5 mr-5 table-cell title">Booking Status</td>
-                                                                                <td className={`mb-5 mr-5 table-cell title ${getStatusClass(Data.booking_status)}`}>{rowData.booking_status}</td>
+                                                                                <td className={`mb-5 mr-5 table-cell title ${getStatusClass(Data.booking_status)}`}>{Data.booking_status}</td>
                                                                             </tr>
                                                                             <tr>
                                                                                 <td className="mb-5 mr-5 table-cell title">Coach Priority Requested</td>
@@ -1235,7 +1237,7 @@ const ActiveUnassignTrainDetail: React.FC = () => {
 
                                                                             <tr>
                                                                                 <td className="mb-5 mr-5 table-cell title">Booking Rasied By</td>
-                                                                                <td className="mb-5 mr-5 table-cell">{rowData.created_type || 'NA'}</td>
+                                                                                <td className="mb-5 mr-5 table-cell">{Data.created_type || 'NA'}</td>
                                                                             </tr>
                                                                             {has_assessment_codes && (
                                                                                 <tr>
@@ -1553,7 +1555,7 @@ const ActiveUnassignTrainDetail: React.FC = () => {
                                                                         )}
                                                                         <tr>
                                                                             <td className="mb-5 mr-5 table-cell title">Booking Rasied By</td>
-                                                                            <td className="mb-5 mr-5 table-cell">{rowData.created_type  || 'NA'}</td>
+                                                                            <td className="mb-5 mr-5 table-cell">{Data.created_type  || 'NA'}</td>
                                                                         </tr>
                                                                         {has_assessment_codes && (
                                                                             <tr>
@@ -1727,7 +1729,7 @@ const ActiveUnassignTrainDetail: React.FC = () => {
                                                                         )}
                                                                         <tr>
                                                                             <td className="mb-5 mr-5 table-cell title">Booking Rasied By</td>
-                                                                            <td className="mb-5 mr-5 table-cell">{rowData.created_type || 'NA'}</td>
+                                                                            <td className="mb-5 mr-5 table-cell">{Data.created_type || 'NA'}</td>
                                                                         </tr>
                                                                         {has_assessment_codes && (
                                                                             <tr>
@@ -1901,7 +1903,7 @@ const ActiveUnassignTrainDetail: React.FC = () => {
                                                                         )}
                                                                         <tr>
                                                                             <td className="mb-5 mr-5 table-cell title">Booking Rasied By</td>
-                                                                            <td className="mb-5 mr-5 table-cell">{rowData.created_type || 'NA'}</td>
+                                                                            <td className="mb-5 mr-5 table-cell">{Data.created_type || 'NA'}</td>
                                                                         </tr>
                                                                         {has_assessment_codes && (
                                                                             <tr>
@@ -2007,11 +2009,11 @@ const ActiveUnassignTrainDetail: React.FC = () => {
                                                                     <tbody>
                                                                         <tr>
                                                                             <td className="mb-5 mr-5 table-cell title">Booking ID</td>
-                                                                            <td className="mb-5 mr-5 table-cell">{rowData.reference_no}</td>
+                                                                            <td className="mb-5 mr-5 table-cell">{Data.reference_no}</td>
                                                                         </tr>
                                                                         <tr>
                                                                             <td className="mb-5 mr-5 table-cell title">Booking Date | Time </td>
-                                                                            <td className="mb-5 mr-5 table-cell">{formatDate(rowData.booking_datetime)}</td>
+                                                                            <td className="mb-5 mr-5 table-cell">{formatDate(Data.booking_datetime)}</td>
                                                                         </tr>
                                                                         {/* <tr>
                                                                 <td className="mb-5 mr-5 table-cell title">Approval Date | Time </td>
@@ -2045,29 +2047,29 @@ const ActiveUnassignTrainDetail: React.FC = () => {
                                                                         <tr>
                                                                             <td className="mb-5 mr-5 table-cell title">Coach Priority Requested </td>
                                                                             <td className="mb-5 mr-5 table-cell">
-                                                                                {rowData.coach_type_priority_1}
+                                                                                {Data.coach_type_priority_1}
                                                                                 <br />
-                                                                                {rowData.coach_type_priority_2}
+                                                                                {Data.coach_type_priority_2}
                                                                                 <br />
-                                                                                {rowData.coach_type_priority_3}
+                                                                                {Data.coach_type_priority_3}
                                                                             </td>
                                                                         </tr>
 
                                                                         <tr>
                                                                             <td className="mb-5 mr-5 table-cell title">Pickup Location</td>
-                                                                            <td className="mb-5 mr-5 table-cell">{rowData.from_city}</td>
+                                                                            <td className="mb-5 mr-5 table-cell">{Data.from_city}</td>
                                                                         </tr>
                                                                         <tr>
                                                                             <td className="mb-5 mr-5 table-cell title">Drop Location</td>
-                                                                            <td className="mb-5 mr-5 table-cell">{rowData.to_city}</td>
+                                                                            <td className="mb-5 mr-5 table-cell">{Data.to_city}</td>
                                                                         </tr>
                                                                         <tr>
                                                                             <td className="mb-5 mr-5 table-cell title">Preferred Boarding Point</td>
-                                                                            <td className="mb-5 mr-5 table-cell">{rowData.boarding_point}</td>
+                                                                            <td className="mb-5 mr-5 table-cell">{Data.boarding_point}</td>
                                                                         </tr>
                                                                         <tr>
                                                                             <td className="mb-5 mr-5 table-cell title">Preferred Trains</td>
-                                                                            <td className="mb-5 mr-5 table-cell">{rowData.preferred_trains}</td>
+                                                                            <td className="mb-5 mr-5 table-cell">{Data.preferred_trains}</td>
                                                                         </tr>
 
                                                                         {Data && (
@@ -2080,17 +2082,17 @@ const ActiveUnassignTrainDetail: React.FC = () => {
                                                                         )}
                                                                         <tr>
                                                                             <td className="mb-5 mr-5 table-cell title">Booking Rasied By</td>
-                                                                            <td className="mb-5 mr-5 table-cell">{rowData.created_type || 'NA'}</td>
+                                                                            <td className="mb-5 mr-5 table-cell">{Data.created_type || 'NA'}</td>
                                                                         </tr>
                                                                         {has_assessment_codes && (
                                                                             <tr>
                                                                                 <td className="mb-5 mr-5 table-cell title">Assessment Code / Project Code</td>
-                                                                                <td className="mb-5 mr-5 table-cell">{rowData.assessment_code || 'NA'}</td>
+                                                                                <td className="mb-5 mr-5 table-cell">{Data.assessment_code || 'NA'}</td>
                                                                             </tr>
                                                                         )}
                                                                         <tr>
                                                                             <td className="mb-5 mr-5 table-cell title">Booking Reason</td>
-                                                                            <td className="mb-5 mr-5 table-cell">{rowData.reason_of_booking}</td>
+                                                                            <td className="mb-5 mr-5 table-cell">{Data.reason_of_booking}</td>
                                                                         </tr>
                                                                     </tbody>
                                                                 </table>
@@ -2202,7 +2204,7 @@ const ActiveUnassignTrainDetail: React.FC = () => {
                                                                         </tr>
                                                                         <tr>
                                                                             <td className="mb-5 mr-5 table-cell title">Rejection Reason</td>
-                                                                            <td className="mb-5 mr-5 table-cell">{rowData.taxivaxi_comment}</td>
+                                                                            <td className="mb-5 mr-5 table-cell">{Data.taxivaxi_comment}</td>
                                                                         </tr>
                                                                         <tr>
                                                                             <td className="mb-5 mr-5 table-cell title">Rejection Date | Time</td>
@@ -2237,7 +2239,7 @@ const ActiveUnassignTrainDetail: React.FC = () => {
                                                                         </tr>
                                                                         <tr>
                                                                             <td className="mb-5 mr-5 table-cell title">Booking Rasied By</td>
-                                                                            <td className="mb-5 mr-5 table-cell">{rowData.created_type || 'NA'}</td>
+                                                                            <td className="mb-5 mr-5 table-cell">{Data.created_type || 'NA'}</td>
                                                                         </tr>
                                                                         {has_assessment_codes && (
                                                                             <tr>

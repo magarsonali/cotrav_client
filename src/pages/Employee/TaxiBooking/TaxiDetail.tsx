@@ -44,7 +44,11 @@ interface Passenger {
 }
 
 interface PackageData {
-    created_type: null;
+    created_type: string;
+    reference_no:string;
+    tour_type:string;
+    pickup_location:string;
+    drop_location:string;
     user_cancel_date: string;
     user_id: boolean;
     feedback_detail: string;
@@ -814,7 +818,7 @@ const ActiveUnassignedTaxiDetail: React.FC = () => {
                                 <div className="flex flex-wrap justify-center  ">
                                     {Data && (
                                         <div>
-                                            {rowData.status == 'Cancelled By TaxiVaxi' && (
+                                            {Data.status == 'Cancelled By TaxiVaxi' && (
                                                 <div className="grid md:grid-cols-3 lg:grid-cols-3">
                                                     <div>
                                                         <div className="py-4 px-6  md:py-6 md:px-5 lg:py-4 lg:px-5 ">
@@ -826,7 +830,7 @@ const ActiveUnassignedTaxiDetail: React.FC = () => {
                                                                             <tbody>
                                                                                 <tr>
                                                                                     <td className="mb-5 mr-5 table-cell title">Booking ID</td>
-                                                                                    <td className="mb-5 mr-5 table-cell">{rowData.reference_no}</td>
+                                                                                    <td className="mb-5 mr-5 table-cell">{Data.reference_no}</td>
                                                                                 </tr>
                                                                                 {Employee_admin_id && (
                                                                                     <tr>
@@ -853,13 +857,13 @@ const ActiveUnassignedTaxiDetail: React.FC = () => {
                                                                                 </tr>
                                                                                 <tr>
                                                                                     <td className="mb-5 mr-5 table-cell title">Usage Type</td>
-                                                                                    <td className="mb-5 mr-5 table-cell">{rowData.tour_type}</td>
+                                                                                    <td className="mb-5 mr-5 table-cell">{Data.tour_type}</td>
                                                                                 </tr>
 
                                                                                 {(Package === 'Local' || Package === 'Outstation') && (
                                                                                     <tr>
                                                                                         <td className="mb-5 mr-5 table-cell title">Taxi Type</td>
-                                                                                        <td className="mb-5 mr-5 table-cell">{rowData.taxi_type_name}</td>
+                                                                                        <td className="mb-5 mr-5 table-cell">{Data.taxi_type_name}</td>
                                                                                     </tr>
                                                                                 )}
                                                                                 {Package === 'Local' && (
@@ -876,11 +880,11 @@ const ActiveUnassignedTaxiDetail: React.FC = () => {
 
                                                                                 <tr>
                                                                                     <td className="mb-5 mr-5 table-cell title">Pickup Location</td>
-                                                                                    <td className="mb-5 mr-5 table-cell">{rowData.pickup_location}</td>
+                                                                                    <td className="mb-5 mr-5 table-cell">{Data.pickup_location}</td>
                                                                                 </tr>
                                                                                 <tr>
                                                                                     <td className="mb-5 mr-5 table-cell title">Drop Location</td>
-                                                                                    <td className="mb-5 mr-5 table-cell">{rowData.drop_location || 'NA'}</td>
+                                                                                    <td className="mb-5 mr-5 table-cell">{Data.drop_location || 'NA'}</td>
                                                                                 </tr>
                                                                                 <tr>
                                                                                     <td className="mb-5 mr-5 table-cell title">Pickup Date | Time</td>
@@ -1069,7 +1073,7 @@ const ActiveUnassignedTaxiDetail: React.FC = () => {
                                                                             <tbody>
                                                                                 <tr>
                                                                                     <td className="mb-5 mr-5 table-cell title">Booking ID</td>
-                                                                                    <td className="mb-5 mr-5 table-cell">{rowData.reference_no}</td>
+                                                                                    <td className="mb-5 mr-5 table-cell">{Data.reference_no}</td>
                                                                                 </tr>
                                                                                 {Employee_admin_id && (
                                                                                     <tr>
@@ -1132,7 +1136,7 @@ const ActiveUnassignedTaxiDetail: React.FC = () => {
                                                                                 )}
                                                                                 <tr>
                                                                                     <td className="mb-5 mr-5 table-cell title">Usage Type</td>
-                                                                                    <td className="mb-5 mr-5 table-cell">{rowData.tour_type}</td>
+                                                                                    <td className="mb-5 mr-5 table-cell">{Data.tour_type}</td>
                                                                                 </tr>
 
                                                                                 {(Package === 'Local' || Package === 'Outstation') && (
@@ -1155,12 +1159,12 @@ const ActiveUnassignedTaxiDetail: React.FC = () => {
 
                                                                                 <tr>
                                                                                     <td className="mb-5 mr-5 table-cell title">Pickup Location</td>
-                                                                                    <td className="mb-5 mr-5 table-cell">{rowData.pickup_location}</td>
+                                                                                    <td className="mb-5 mr-5 table-cell">{Data.pickup_location}</td>
                                                                                 </tr>
                                                                                 {/* {Package === 'Outstation' &&( */}
                                                                                 <tr>
                                                                                     <td className="mb-5 mr-5 table-cell title">Drop Location</td>
-                                                                                    <td className="mb-5 mr-5 table-cell">{rowData.drop_location || 'NA'}</td>
+                                                                                    <td className="mb-5 mr-5 table-cell">{Data.drop_location || 'NA'}</td>
                                                                                 </tr>
                                                                                 {/* )} */}
                                                                                 <tr>
@@ -1312,7 +1316,7 @@ const ActiveUnassignedTaxiDetail: React.FC = () => {
                                                                             <tbody>
                                                                                 <tr>
                                                                                     <td className="mb-5 mr-5 table-cell title">Booking ID</td>
-                                                                                    <td className="mb-5 mr-5 table-cell">{rowData.reference_no}</td>
+                                                                                    <td className="mb-5 mr-5 table-cell">{Data.reference_no}</td>
                                                                                 </tr>
                                                                                 {Employee_admin_id && (
                                                                                     <tr>
@@ -1336,18 +1340,18 @@ const ActiveUnassignedTaxiDetail: React.FC = () => {
                                                                                 {Data.booking_status == 'Rejected By Approver' && (
                                                                                     <tr>
                                                                                         <td className="mb-5 mr-5 table-cell title">Rejection Reason</td>
-                                                                                        <td className="mb-5 mr-5 table-cell">{rowData.cancel_reason}</td>
+                                                                                        <td className="mb-5 mr-5 table-cell">{Data.cancel_reason}</td>
                                                                                     </tr>
                                                                                 )}
                                                                                 <tr>
                                                                                     <td className="mb-5 mr-5 table-cell title">Usage Type</td>
-                                                                                    <td className="mb-5 mr-5 table-cell">{rowData.tour_type}</td>
+                                                                                    <td className="mb-5 mr-5 table-cell">{Data.tour_type}</td>
                                                                                 </tr>
 
                                                                                 {(Package === 'Local' || Package === 'Outstation') && (
                                                                                     <tr>
                                                                                         <td className="mb-5 mr-5 table-cell title">Taxi Type</td>
-                                                                                        <td className="mb-5 mr-5 table-cell">{rowData.taxi_type_name}</td>
+                                                                                        <td className="mb-5 mr-5 table-cell">{Data.taxi_type_name}</td>
                                                                                     </tr>
                                                                                 )}
                                                                                 {Package === 'Local' && (
@@ -1364,12 +1368,12 @@ const ActiveUnassignedTaxiDetail: React.FC = () => {
 
                                                                                 <tr>
                                                                                     <td className="mb-5 mr-5 table-cell title">Pickup Location</td>
-                                                                                    <td className="mb-5 mr-5 table-cell">{rowData.pickup_location}</td>
+                                                                                    <td className="mb-5 mr-5 table-cell">{Data.pickup_location}</td>
                                                                                 </tr>
                                                                                 {/* {Package === 'Outstation' &&( */}
                                                                                 <tr>
                                                                                     <td className="mb-5 mr-5 table-cell title">Drop Location</td>
-                                                                                    <td className="mb-5 mr-5 table-cell">{rowData.drop_location || 'NA'}</td>
+                                                                                    <td className="mb-5 mr-5 table-cell">{Data.drop_location || 'NA'}</td>
                                                                                 </tr>
                                                                                 {/* )} */}
                                                                                 <tr>
@@ -1521,7 +1525,7 @@ const ActiveUnassignedTaxiDetail: React.FC = () => {
                                                                             <tbody>
                                                                                 <tr>
                                                                                     <td className="mb-5 mr-5 table-cell title">Booking ID</td>
-                                                                                    <td className="mb-5 mr-5 table-cell">{rowData.reference_no}</td>
+                                                                                    <td className="mb-5 mr-5 table-cell">{Data.reference_no}</td>
                                                                                 </tr>
                                                                                 {Employee_admin_id && (
                                                                                     <tr>
@@ -1548,13 +1552,13 @@ const ActiveUnassignedTaxiDetail: React.FC = () => {
                                                                                 </tr>
                                                                                 <tr>
                                                                                     <td className="mb-5 mr-5 table-cell title">Usage Type</td>
-                                                                                    <td className="mb-5 mr-5 table-cell">{rowData.tour_type}</td>
+                                                                                    <td className="mb-5 mr-5 table-cell">{Data.tour_type}</td>
                                                                                 </tr>
 
                                                                                 {(Package === 'Local' || Package === 'Outstation') && (
                                                                                     <tr>
                                                                                         <td className="mb-5 mr-5 table-cell title">Taxi Type</td>
-                                                                                        <td className="mb-5 mr-5 table-cell">{rowData.taxi_type_name}</td>
+                                                                                        <td className="mb-5 mr-5 table-cell">{Data.taxi_type_name}</td>
                                                                                     </tr>
                                                                                 )}
                                                                                 {Package === 'Local' && (
@@ -1571,12 +1575,12 @@ const ActiveUnassignedTaxiDetail: React.FC = () => {
 
                                                                                 <tr>
                                                                                     <td className="mb-5 mr-5 table-cell title">Pickup Location</td>
-                                                                                    <td className="mb-5 mr-5 table-cell">{rowData.pickup_location}</td>
+                                                                                    <td className="mb-5 mr-5 table-cell">{Data.pickup_location}</td>
                                                                                 </tr>
                                                                                 {/* {Package === 'Outstation' &&( */}
                                                                                 <tr>
                                                                                     <td className="mb-5 mr-5 table-cell title">Drop Location</td>
-                                                                                    <td className="mb-5 mr-5 table-cell">{rowData.drop_location || 'NA'}</td>
+                                                                                    <td className="mb-5 mr-5 table-cell">{Data.drop_location || 'NA'}</td>
                                                                                 </tr>
                                                                                 {/* )} */}
                                                                                 <tr>
@@ -1728,7 +1732,7 @@ const ActiveUnassignedTaxiDetail: React.FC = () => {
                                                                             <tbody>
                                                                                 <tr>
                                                                                     <td className="mb-5 mr-5 table-cell title">Booking ID</td>
-                                                                                    <td className="mb-5 mr-5 table-cell">{rowData.reference_no}</td>
+                                                                                    <td className="mb-5 mr-5 table-cell">{Data.reference_no}</td>
                                                                                 </tr>
                                                                                 {Employee_admin_id && (
                                                                                     <tr>
@@ -1756,7 +1760,7 @@ const ActiveUnassignedTaxiDetail: React.FC = () => {
 
                                                                                 <tr>
                                                                                     <td className="mb-5 mr-5 table-cell title">Usage Type</td>
-                                                                                    <td className="mb-5 mr-5 table-cell">{rowData.tour_type}</td>
+                                                                                    <td className="mb-5 mr-5 table-cell">{Data.tour_type}</td>
                                                                                 </tr>
 
                                                                                 {(Package === 'Local' || Package === 'Outstation') && (
@@ -1779,12 +1783,12 @@ const ActiveUnassignedTaxiDetail: React.FC = () => {
 
                                                                                 <tr>
                                                                                     <td className="mb-5 mr-5 table-cell title">Pickup Location</td>
-                                                                                    <td className="mb-5 mr-5 table-cell">{rowData.pickup_location}</td>
+                                                                                    <td className="mb-5 mr-5 table-cell">{Data.pickup_location}</td>
                                                                                 </tr>
                                                                                 {/* {Package === 'Outstation' &&( */}
                                                                                 <tr>
                                                                                     <td className="mb-5 mr-5 table-cell title">Drop Location</td>
-                                                                                    <td className="mb-5 mr-5 table-cell">{rowData.drop_location || 'NA'}</td>
+                                                                                    <td className="mb-5 mr-5 table-cell">{Data.drop_location || 'NA'}</td>
                                                                                 </tr>
                                                                                 {/* )} */}
                                                                                 <tr>
