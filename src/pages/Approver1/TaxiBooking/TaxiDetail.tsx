@@ -1,6 +1,6 @@
 import { right } from '@popperjs/core';
 import React, { Fragment, useEffect, useState } from 'react';
-import { useLocation } from 'react-router-dom';
+import { useLocation, useNavigate, useParams } from 'react-router-dom';
 import { API_BASE_URL } from '../../API';
 import Swal from 'sweetalert2';
 import useAuth from '../../UseAuth';
@@ -8,6 +8,8 @@ import IconLoader from '../../../components/Icon/IconLoader';
 import IconShare from '../../../components/Icon/IconShare';
 import { Dialog, Transition } from '@headlessui/react';
 import IconX from '../../../components/Icon/IconX';
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import { faLock } from '@fortawesome/free-solid-svg-icons';
 interface InputState {
     comment: string;
     issue_type: string;
@@ -92,7 +94,9 @@ interface PackageData {
 const Detail: React.FC = () => {
     useAuth();
     const location = useLocation();
+    var paramId=useParams();
     const rowData = location.state?.rowData;
+    const navigate =useNavigate();
     const [passengerData, setPassengerData] = useState<Passenger[]>([]);
     const [Data, setData] = useState<PackageData>();
     const access_token = localStorage.getItem('approver1_access_token');
@@ -103,8 +107,9 @@ const Detail: React.FC = () => {
     const [status, setStatus] = useState(''); 
     const [Package, setPackage] = useState('');
     const [Comment, setComment] = useState('');
+    const [Pickupdate, setPickupdate] = useState('');
     const user_type = localStorage.getItem('userRole');
-
+    const [Apierror , setApierror] =useState('');
     // const [loading, setloading] = useState(true);
     const issues = (e: any) => {
         setIssueType(e);
@@ -125,7 +130,7 @@ const Detail: React.FC = () => {
 
                 if (access_token && user_type) {
                     // const access_token = '9183df851e2d7d5ee6fe409d287d70d8';
-                    const booking_id = rowData.id;
+                    const booking_id :any = paramId.id;
                     //console.log(booking_id);
                     const formData = new URLSearchParams();
                     formData.append('access_token', access_token);
@@ -145,8 +150,14 @@ const Detail: React.FC = () => {
                     }
 
                     const responseData = await response.json();
+                    if(responseData.success == '0'){
+                        setApierror(responseData.error);
+                        console.log(responseData.error)
+                    }
                     // console.log(responseData);
                     const data = responseData.response.BookingDetail;
+                    const pickupdatetime=data.pickup_datetime;
+                    setPickupdate(pickupdatetime);
                     const packages = data.tour_type_name;
                     setPackage(packages);
                     const bookings = responseData.response.BookingDetail.People;
@@ -162,10 +173,10 @@ const Detail: React.FC = () => {
             }
         };
 
-        if (rowData) {
+        if (paramId.id) {
             fetchData();
         }
-    }, [rowData]);
+    }, [paramId.id]);
     const handlesubmit = async () => {
         try {
             if (access_token) {
@@ -474,7 +485,7 @@ const Detail: React.FC = () => {
     const renderNavigationButtons = () => {
         const data = bookingIds.length-1;
        
-        const journeyDate = new Date(rowData.pickup_datetime);
+        const journeyDate = new Date(Pickupdate);
         const currentDate = new Date();
      
         // console.log(rowData.date_of_journey);
@@ -524,6 +535,9 @@ const Detail: React.FC = () => {
           rating: '',
         })
       }
+    const Apierrorpage =()=>{
+        navigate(`/Approver_1/Taxi`);
+    } 
     return (
         <div className="panel">
              <div className="mb-1">
@@ -617,6 +631,17 @@ const Detail: React.FC = () => {
             
         <div>
             <div className="flex flex-wrap justify-center  ">
+            {Apierror == 'You are not authorized to view or manage this booking.' &&(
+                     <div className='p-2'>
+                     <div>
+                     <img src="/assets/images/Access Denied-05.png" alt="File not available" className="w-full h-full" />
+                     </div>
+                       
+                        <div className='flex justify-center'>
+                        <button className='btn btn-success button_color justify-center' onClick={()=>Apierrorpage()} > GO BACK</button>
+                        </div>
+                    </div>
+                )}
                 {Data && (
                     <div>
                         {Data.status == 'Cancelled By TaxiVaxi' && (
@@ -659,7 +684,7 @@ const Detail: React.FC = () => {
                                                             </tr> */}
                                                             <tr>
                                                                <td className="mb-5 mr-5 table-cell title">Usage Type</td>
-                                                                <td className="mb-5 mr-5 table-cell">{Data.tour_type}</td>
+                                                                <td className="mb-5 mr-5 table-cell">{Data.tour_type_name}</td>
                                                             </tr>
 
                                                            {(Package === 'Local' || Package === 'Outstation') && (
@@ -920,7 +945,7 @@ const Detail: React.FC = () => {
                                                                     )}
                                                             <tr>
                                                                <td className="mb-5 mr-5 table-cell title">Usage Type</td>
-                                                                <td className="mb-5 mr-5 table-cell">{Data.tour_type}</td>
+                                                                <td className="mb-5 mr-5 table-cell">{Data.tour_type_name}</td>
                                                             </tr>
                                                            {(Package === 'Local' || Package === 'Outstation') && (
                                                                 <tr>
@@ -1101,7 +1126,7 @@ const Detail: React.FC = () => {
                                                                      
                                                             <tr>
                                                                <td className="mb-5 mr-5 table-cell title">Usage Type</td>
-                                                                <td className="mb-5 mr-5 table-cell">{Data.tour_type}</td>
+                                                                <td className="mb-5 mr-5 table-cell">{Data.tour_type_name}</td>
                                                             </tr>
                                                            {(Package === 'Local' || Package === 'Outstation') && (
                                                                 <tr>
@@ -1348,7 +1373,7 @@ const Detail: React.FC = () => {
                                                             </tr>
                                                             <tr>
                                                                <td className="mb-5 mr-5 table-cell title">Usage Type</td>
-                                                                <td className="mb-5 mr-5 table-cell">{Data.tour_type}</td>
+                                                                <td className="mb-5 mr-5 table-cell">{Data.tour_type_name}</td>
                                                             </tr>
                                                            {(Package === 'Local' || Package === 'Outstation') && (
                                                                 <tr>
@@ -2395,7 +2420,7 @@ const Detail: React.FC = () => {
                                                             </tr>
                                                             <tr>
                                                                <td className="mb-5 mr-5 table-cell title">Usage Type</td>
-                                                                <td className="mb-5 mr-5 table-cell">{Data.tour_type}</td>
+                                                                <td className="mb-5 mr-5 table-cell">{Data.tour_type_name}</td>
                                                             </tr>
                                                            {(Package === 'Local' || Package === 'Outstation') && (
                                                                 <tr>

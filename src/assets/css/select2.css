@@ -46,3 +46,13 @@ padding: 0px !important;
 .css-19bb58m{
     margin: -3px !important;
 }
+
+.css-t3ipsp-control:hover{
+    border-color: #785eff !important;
+    z-index: 999999 !important;
+}
+.css-t3ipsp-control{
+    border-color: #785eff !important;
+    box-shadow: 0 0 0 1px #785eff !important;
+    z-index: 9999999;
+}

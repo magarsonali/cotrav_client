@@ -1,5 +1,5 @@
 import React, { Fragment } from 'react';
-import { useLocation } from 'react-router-dom';
+import { useLocation, useNavigate, useParams } from 'react-router-dom';
 import { DataTable, DataTableSortStatus } from 'mantine-datatable';
 import { useDispatch, useSelector } from 'react-redux';
 import { IRootState } from '../../../store';
@@ -12,6 +12,8 @@ import IconLoader from '../../../components/Icon/IconLoader';
 import Swal from 'sweetalert2';
 import IconX from '../../../components/Icon/IconX';
 import { Dialog, Transition } from '@headlessui/react';
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import { faLock } from '@fortawesome/free-solid-svg-icons';
 interface Passenger {
     people_cid: string;
     people_name: string;
@@ -67,22 +69,26 @@ const ActiveUnassignedTrainDetail: React.FC = () => {
     useAuth();
     const location = useLocation();
     const rowData = location.state?.rowData;
+    const paramsId =useParams();
+    const navigate =useNavigate();
     const [passengerData, setPassengerData] = useState<Passenger[]>([]);
     // const [companyData, setCompanyData] = useState<Company[]>([]);
     const [InvoiceData, setInvoiceData] = useState<Invoice[]>([]);
     
     const [Data, setData] = useState<PackageData>();
     const [loading, setLoading] = useState(true); // State to track loading
+    const [journeydate, setjourneydate] = useState('');
     const access_token = localStorage.getItem('approver1_access_token');
     const user_type = localStorage.getItem('userRole');
     const has_assessment_codes = localStorage.getItem('approver1_has_assessment_codes') == '1';
+    const [Apierror , setApierror] =useState('');
     useEffect(() => {
         const fetchData = async () => {
             try {
                 setLoading(true); // Set loading state to true while fetching data
                 if (access_token && user_type) {
                     // const access_token = '9183df851e2d7d5ee6fe409d287d70d8';
-                    const booking_id = rowData.id;
+                    const booking_id:any = paramsId.id;
                     //console.log(booking_id);
                     const formData = new URLSearchParams();
                     formData.append('access_token', access_token);
@@ -102,11 +108,17 @@ const ActiveUnassignedTrainDetail: React.FC = () => {
                     }
 
                     const responseData = await response.json();
+                    if(responseData.success == '0'){
+                        setApierror(responseData.error);
+                        console.log(Apierror)
+                    }
                     const data = responseData.response.BookingDetail;
                     // console.log(data);
                     const bookings = responseData.response.BookingDetail.People;
                     const Invoice = responseData.response.BookingDetail.InvoiceDetail;
-                    // console.log(Invoice);
+                    const journey=data.date_of_journey;
+                    setjourneydate(journey)
+                    console.log(journey);
                     setInvoiceData(Invoice);
                     setData(data);
                     setPassengerData(bookings);
@@ -118,10 +130,10 @@ const ActiveUnassignedTrainDetail: React.FC = () => {
             }
         };
 
-        if (rowData) {
+        if (paramsId.id) {
             fetchData();
         }
-    }, [rowData]);
+    }, [paramsId.id]);
 
     const formatDate = (dateString: string) => {
         const date = new Date(dateString);
@@ -379,7 +391,7 @@ const ActiveUnassignedTrainDetail: React.FC = () => {
     const renderNavigationButtons = () => {
         const data = bookingIds.length-1;
        
-        const journeyDate = new Date(rowData.date_of_journey);
+        const journeyDate = new Date(journeydate);
         // console.log(journeyDate);
         const currentDate = new Date();
      
@@ -458,8 +470,22 @@ const ActiveUnassignedTrainDetail: React.FC = () => {
                 return 'text-black'; // default color
         }
     };
+    const Apierrorpage =()=>{
+        navigate(`/Approver_1/Train`);
+    }
     return (
         <div className="panel">
+                 {Apierror == 'You are not authorized to view or manage this booking.' &&(
+                     <div className='p-2'>
+                     <div>
+                     <img src="/assets/images/Access Denied-05.png" alt="File not available" className="w-full h-full" />
+                     </div>
+                        
+                        <div className='flex justify-center'>
+                        <button className='btn btn-success button_color justify-center' onClick={()=>Apierrorpage()} > GO BACK</button>
+                        </div>
+                    </div>
+                )}
             <div className="mb-1">
         <Transition appear show={modal1} as={Fragment}>
             <Dialog as="div" open={modal1} onClose={() => setModal1(false)}>

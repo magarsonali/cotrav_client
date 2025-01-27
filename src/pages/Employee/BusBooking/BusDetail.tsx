@@ -1,5 +1,5 @@
 import React, { Fragment } from 'react';
-import { useLocation } from 'react-router-dom';
+import { useLocation, useNavigate, useParams } from 'react-router-dom';
 import { DataTable, DataTableSortStatus } from 'mantine-datatable';
 import { useDispatch, useSelector } from 'react-redux';
 import { IRootState } from '../../../store';
@@ -14,7 +14,8 @@ import { FaStar } from 'react-icons/fa';
 import { Dialog, Transition } from '@headlessui/react';
 import IconX from '../../../components/Icon/IconX';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faBusSimple, faCancel, faCheck, faCheckCircle, faExclamationCircle } from '@fortawesome/free-solid-svg-icons';
+import { faBusSimple, faCancel, faCheck, faCheckCircle, faExclamationCircle, faLock, faStopCircle } from '@fortawesome/free-solid-svg-icons';
+import { parseMarker } from '@fullcalendar/core/internal';
 interface Passenger {
     seat_no: string;
     people_cid: string;
@@ -113,6 +114,8 @@ const ActiveUnassignedBusDetails: React.FC = () => {
     useAuth();
     const location = useLocation();
     const rowData = location.state?.rowData;
+    var paramsId = useParams();
+    const navigate=useNavigate();
     const [passengerData, setPassengerData] = useState<Passenger[]>([]);
     // const [companyData, setCompanyData] = useState<Company[]>([]);
     const [Data, setData] = useState<PackageData>();
@@ -135,6 +138,7 @@ const ActiveUnassignedBusDetails: React.FC = () => {
     const [modal1, setModal1] = useState(false);
     const [BookingStatus, setBookingStatus] = useState('');
     const user_type = localStorage.getItem('userRole');
+    const [Apierror , setApierror] =useState('');
     const issues = (e: any) => {
         setIssueType(e);
         // console.log(e);
@@ -153,7 +157,7 @@ const ActiveUnassignedBusDetails: React.FC = () => {
                 setLoading(true); // Set loading state to true while fetching data
                 if (access_token && user_type) {
                     // const access_token = '9183df851e2d7d5ee6fe409d287d70d8';
-                    const booking_id = rowData.booking_id;
+                    const booking_id : any = paramsId.booking_id;
                     //console.log(booking_id);
                     const formData = new URLSearchParams();
                     formData.append('access_token', access_token);
@@ -173,7 +177,10 @@ const ActiveUnassignedBusDetails: React.FC = () => {
                     }
 
                     const responseData = await response.json();
-                    console.log(responseData);
+                    if(responseData.success == '0'){
+                        setApierror(responseData.error);
+                        console.log(responseData.error)
+                    }
                     const data = responseData.response.BookingDetail;
                     setBookingStatus(data.booking_status);
                     const ref = data.reference_no;
@@ -189,7 +196,12 @@ const ActiveUnassignedBusDetails: React.FC = () => {
                     setPassengerData(bookings);
                     setInvoiceData(Invoice);
                     const userfeedback = data.Feedback_details;
+                    
                     setuserfeedback(userfeedback);
+                    if(responseData.success == '0'){
+                        setApierror(responseData.error);
+                        console.log(responseData.error)
+                    }
                     setLoading(false); // Set loading state to true while fetching data
                 }
             } catch (error) {
@@ -198,10 +210,10 @@ const ActiveUnassignedBusDetails: React.FC = () => {
             }
         };
 
-        if (rowData) {
+        if (paramsId.booking_id) {
             fetchData();
         }
-    }, [rowData]);
+    }, [paramsId.booking_id]);
 
     //FEEDBACK
     const handlesubmit = async () => {
@@ -519,6 +531,9 @@ const ActiveUnassignedBusDetails: React.FC = () => {
         const steps = [];
 
         // Booking Date
+        if(BookingStatus === 'Pending for Approval' || BookingStatus === 'Rejected By Approver'||BookingStatus === 'Cancelled By SPOC' || BookingStatus === 'Invoice Cancelled' ||
+            BookingStatus === 'Approved' || BookingStatus === 'Assigned' || BookingStatus === 'Rejected By Cotrav' || BookingStatus === 'Accepted By Cotrav'
+        ){
         steps.push(
             <div className="timeline-step timeline" key="booking">
                 <FontAwesomeIcon icon={faCheckCircle} fill="Green" style={{ height: '30px', color: '#785eff' }} />
@@ -528,7 +543,7 @@ const ActiveUnassignedBusDetails: React.FC = () => {
                 <div className="timeline-text">{JourneyDate(Data?.booking_datetime || 'NA')}</div>
             </div>
         );
-
+    }
         // Arrow and Icon for Pending for Approval
         if (BookingStatus === 'Pending for Approval') {
             steps.push(
@@ -646,9 +661,25 @@ const ActiveUnassignedBusDetails: React.FC = () => {
 
         return steps;
     };
+
+    //After error then navigate
+    const Apierrorpage =()=>{
+        navigate(`/Employee/Bus`);
+    }
     return (
         <div>
             <div className="flex flex-wrap justify-center ">
+            {Apierror == 'You are not authorized to view or manage this booking.' &&(
+                    <div className='p-2'>
+                    <div>
+                    <img src="/assets/images/Access Denied-05.png" alt="File not available" className="w-full h-full" />
+                    </div>
+                       
+                        <div className='flex justify-center'>
+                        <button className='btn btn-success button_color justify-center' onClick={()=>Apierrorpage()} > GO BACK</button>
+                        </div>
+                    </div>
+                )}
                 <div className="timeline-container lg:p-5 sm:p-2 md:p-3 mt-1">{renderTimeline()}</div>
             </div>
             {Data && (
@@ -1186,7 +1217,7 @@ const ActiveUnassignedBusDetails: React.FC = () => {
 
                                             <div>
                                                 <div className="py-4 px-6  md:py-6 md:px-5 lg:py-4 lg:px-5">
-                                                    <div className=" w-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
+                                                    <div className=" w-full bg-white card_shadow rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
                                                         <div className="py-7 px-6 cards-top-border">
                                                             <h5 className="theme text-[#3b3f5c] text-sm  mb-4 dark:text-white-light">ASSIGNED BUS DETAILS</h5>
                                                             <div className=" overflow-x-auto whitespace-nowrap table-bordered table-striped">
@@ -1232,7 +1263,7 @@ const ActiveUnassignedBusDetails: React.FC = () => {
                                                     </div>
                                                 </div>
                                                 <div className="py-4 px-6  md:py-6 md:px-5 lg:py-4 lg:px-5">
-                                                    <div className=" w-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
+                                                    <div className=" w-full bg-white card_shadow rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
                                                         <div className="py-5 px-6 cards-top-border">
                                                             <h5 className="theme text-[#3b3f5c] text-sm  mb-4 dark:text-white-light">COMPANY BILLING DETAILS</h5>
                                                             <div className=" overflow-x-auto whitespace-nowrap table-bordered table-striped">
@@ -1279,7 +1310,7 @@ const ActiveUnassignedBusDetails: React.FC = () => {
                                                     </div>
                                                 </div>
                                                 <div className="py-4 px-6  md:py-6 md:px-5 lg:py-4 lg:px-5">
-                                                    <div className=" w-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
+                                                    <div className=" w-full bg-white card_shadow rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
                                                         <div className="py-7 px-6 cards-top-border">
                                                             <h5 className="theme text-[#3b3f5c] text-sm  mb-4 dark:text-white-light">COMMENTS</h5>
                                                             <div className=" overflow-x-auto whitespace-nowrap table-bordered table-striped">

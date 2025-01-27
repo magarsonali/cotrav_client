@@ -1,5 +1,5 @@
 import React, { Fragment } from 'react';
-import { useLocation, useNavigate } from 'react-router-dom';
+import { useLocation, useNavigate, useParams } from 'react-router-dom';
 import { DataTable, DataTableSortStatus } from 'mantine-datatable';
 import { useDispatch, useSelector } from 'react-redux';
 import { IRootState } from '../../../store';
@@ -101,6 +101,7 @@ const ActiveUnassignedBusDetails: React.FC = () => {
     const location = useLocation();
     const { index, id } = location.state || {};
     const rowData = location.state?.rowData;
+    const ParamsId= useParams();
     const [passengerData, setPassengerData] = useState<Passenger[]>([]);
     // const [companyData, setCompanyData] = useState<Company[]>([]);
     const navigate = useNavigate();
@@ -117,6 +118,7 @@ const ActiveUnassignedBusDetails: React.FC = () => {
     const [fetchBookingId, setFetchBookingId] = useState<number | null>(null);
     const user_type = localStorage.getItem('userRole');
    const { bookingId } = location.state || {};
+   const [Apierror , setApierror] =useState('');
        // console.log(bookingId);
        useEffect(() => {
            const fetchData = async () => {
@@ -124,7 +126,7 @@ const ActiveUnassignedBusDetails: React.FC = () => {
                    setLoading(true); // Set loading state to true while fetching data
        
                    // Determine the booking_id to use: prefer bookingId, else fall back to rowData.id
-                   const booking_id = bookingId || rowData?.id;
+                   const booking_id:any = ParamsId.id;
        
                    // Proceed with API call only if access_token and booking_id are available
                    if (access_token && booking_id && user_type) {
@@ -146,6 +148,11 @@ const ActiveUnassignedBusDetails: React.FC = () => {
                        }
        
                        const responseData = await response.json();
+                       if(responseData.success == '0'){
+                        const error=responseData.error
+                        setApierror(error);
+                        // console.log(error)
+                    }
                        const data = responseData.response.BookingDetail;
                       
        
@@ -178,10 +185,10 @@ const ActiveUnassignedBusDetails: React.FC = () => {
            };
        
            // Trigger fetchData when rowData changes, ensuring it's not undefined
-           if (rowData || bookingId) {
+           if (ParamsId.id) {
                fetchData();
            }
-       }, [rowData, bookingId, access_token]); // Dependency array ensures useEffect runs when any of these values change
+       }, [rowData, ParamsId.id, access_token]); // Dependency array ensures useEffect runs when any of these values change
        
     const formatDate = (dateString: string) => {
         const date = new Date(dateString);
@@ -516,6 +523,9 @@ const ActiveUnassignedBusDetails: React.FC = () => {
                 return 'text-black'; // default color
         }
     };
+    const Apierrorpage =()=>{
+        navigate(`/Approver_2/Bus`);
+    }
     return (
         <div className="panel">
             <div className="mb-1">
@@ -584,6 +594,17 @@ const ActiveUnassignedBusDetails: React.FC = () => {
                     </Dialog>
                 </Transition>
             </div>
+            {Apierror == 'You are not authorized to view or manage this booking.' &&(
+                   <div className='p-2'>
+                   <div>
+                   <img src="/assets/images/Access Denied-05.png" alt="File not available" className="w-full h-full" />
+                   </div>
+                    
+                        <div className='flex justify-center'>
+                        <button className='btn btn-success button_color justify-center' onClick={()=>Apierrorpage()} > GO BACK</button>
+                        </div>
+                    </div>
+                )}
             {Data && (
                 <>
                     {renderNavigationButtons()}

@@ -7,7 +7,7 @@ import Swal from 'sweetalert2';
 import { Dialog, Transition } from '@headlessui/react';
 import IconLoader from '../../../components/Icon/IconLoader';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faArrowLeft, faArrowRight, faCab, faCancel, faCheckCircle, faExclamationCircle } from '@fortawesome/free-solid-svg-icons';
+import { faArrowLeft, faArrowRight, faCab, faCancel, faCheckCircle, faExclamationCircle, faLock } from '@fortawesome/free-solid-svg-icons';
 import { FaStar } from 'react-icons/fa';
 interface InputState {
     Comment: string;
@@ -126,6 +126,7 @@ const Detail: React.FC = () => {
     useAuth();
     const location = useLocation();
     const { index, id } = location.state || {};
+    const navigate=useNavigate();
     // console.log(index);
     const [rowData, setRowData] = useState(location.state?.rowData);
     const [passengerData, setPassengerData] = useState<Passenger[]>([]);
@@ -142,11 +143,12 @@ const Detail: React.FC = () => {
     const [invoice_id, setInvoice] = useState('');
     const [Package, setPackage] = useState('');
     const [tour_type_name, setTaxiName] = useState('');
-    const navigate = useNavigate();
+   
     const [loading, setLoading] = useState(true); // State to track loading
     const [modal1, setModal1] = useState(false);
     const has_assessment_codes = localStorage.getItem('spoc_has_assessment_codes') == '1';
     const has_auth_level = localStorage.getItem('spoc_has_auth_level') === '1';
+    const [Apierror , setApierror] =useState('');
     // console.log(has_auth_level);
 
     var paramsId = useParams(); // Destructure 'id' from the params
@@ -348,6 +350,10 @@ const Detail: React.FC = () => {
                     }
 
                     const responseData = await response.json();
+                    if(responseData.success == '0'){
+                        setApierror(responseData.error);
+                        console.log(responseData.error)
+                    }
                     const data = responseData.response.BookingDetail;
                     setBookingStatus(data.booking_status);
                     // console.log(data);
@@ -794,6 +800,9 @@ const Detail: React.FC = () => {
         
       
     // Booking Date
+    if(BookingStatus === 'Pending for Approval' || BookingStatus === 'Rejected By Approver'||BookingStatus === 'Cancelled By SPOC' || BookingStatus === 'Invoice Cancelled' ||
+        BookingStatus === 'Approved' || BookingStatus === 'Assigned' || BookingStatus === 'Rejected By Cotrav' || BookingStatus === 'Accepted By Cotrav'
+    ){
     steps.push(
         <div className="timeline-step timeline" key="booking">
            <FontAwesomeIcon icon={faCheckCircle} fill='Green' style={{ height: '30px' ,color:'#785eff'}}/>
@@ -801,6 +810,7 @@ const Detail: React.FC = () => {
             <div className="timeline-text">{JourneyDate(Data?.booking_date || 'NA')}</div>
         </div>
     );
+}
 
     // Arrow and Icon for Pending for Approval
     if (BookingStatus === 'Pending for Approval') {
@@ -908,10 +918,24 @@ const Detail: React.FC = () => {
 
     return steps;
 };
+const Apierrorpage =()=>{
+    navigate(`/Spoc/Taxi`);
+}
     return (
         <div className="panel">
             {status === '1' && renderNavigationButtons()}
             <div className='flex flex-wrap justify-center '>
+            {Apierror == 'You are not authorized to view or manage this booking.' &&(
+                     <div className='p-2'>
+                     <div>
+                     <img src="/assets/images/Access Denied-05.png" alt="File not available" className="w-full h-full" />
+                     </div>
+                       
+                        <div className='flex justify-center'>
+                        <button className='btn btn-success button_color justify-center' onClick={()=>Apierrorpage()} > GO BACK</button>
+                        </div>
+                    </div>
+                )}
              <div className="timeline-container lg:p-5 sm:p-2 md:p-3 mt-1">{renderTimeline()}</div>
             </div>
             {Data && (

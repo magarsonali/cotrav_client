@@ -10,7 +10,7 @@ import { setPageTitle } from '../../../store/themeConfigSlice';
 import useAuth from '../../UseAuth';
 import IconLoader from '../../../components/Icon/IconLoader';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faArrowLeft, faArrowRight } from '@fortawesome/free-solid-svg-icons';
+import { faArrowLeft, faArrowRight, faLock } from '@fortawesome/free-solid-svg-icons';
 import Swal from 'sweetalert2';
 import { Dialog, Transition } from '@headlessui/react';
 import IconX from '../../../components/Icon/IconX';
@@ -109,6 +109,7 @@ const ActiveUnassignedBusDetails: React.FC = () => {
     useAuth();
     const location = useLocation();
     const { index, id } = location.state || {};
+    var paramsId=useParams();
     const rowData = location.state?.rowData;
     const [passengerData, setPassengerData] = useState<Passenger[]>([]);
     // const [companyData, setCompanyData] = useState<Company[]>([]);
@@ -126,6 +127,7 @@ const ActiveUnassignedBusDetails: React.FC = () => {
     const [fetchBookingId, setFetchBookingId] = useState<number | null>(null);
     const { bookingId } = location.state || {};
     const user_type = localStorage.getItem('userRole');
+    const [Apierror , setApierror] =useState('');
     // console.log(bookingId);
     useEffect(() => {
         const fetchData = async () => {
@@ -133,7 +135,7 @@ const ActiveUnassignedBusDetails: React.FC = () => {
                 setLoading(true); // Set loading state to true while fetching data
 
                 // Determine the booking_id to use: prefer bookingId, else fall back to rowData.id
-                const booking_id = bookingId || rowData?.id;
+                const booking_id : any =paramsId.id;
 
                 // Proceed with API call only if access_token and booking_id are available
                 if (access_token && booking_id && user_type) {
@@ -155,8 +157,13 @@ const ActiveUnassignedBusDetails: React.FC = () => {
                     }
 
                     const responseData = await response.json();
+                    if(responseData.success == '0'){
+                        const error=responseData.error
+                        setApierror(error);
+                        console.log(error)
+                    }
                     const data = responseData.response.BookingDetail;
-                    console.log(data);
+                    // console.log(data);
 
                     const bookings = responseData.response.BookingDetail.People;
                     const Invoice = responseData.response.BookingDetail.InvoiceDetail;
@@ -181,16 +188,16 @@ const ActiveUnassignedBusDetails: React.FC = () => {
                     setLoading(false);
                 }
             } catch (error) {
-                console.error('Error fetching data:', error);
+                // console.error('Error fetching data:', error);
                 setLoading(false); // Set loading state to false if there's an error
             }
         };
 
         // Trigger fetchData when rowData changes, ensuring it's not undefined
-        if (rowData || bookingId) {
+        if (paramsId.id|| bookingId) {
             fetchData();
         }
-    }, [rowData, bookingId, access_token]); // Dependency array ensures useEffect runs when any of these values change
+    }, [paramsId.id, bookingId, access_token]); // Dependency array ensures useEffect runs when any of these values change
 
     const formatDate = (dateString: string) => {
         const date = new Date(dateString);
@@ -531,8 +538,22 @@ const ActiveUnassignedBusDetails: React.FC = () => {
                 return 'text-black'; // default color
         }
     };
+    const Apierrorpage =()=>{
+        navigate(`/Approver_1/Bus`);
+    }
     return (
         <div className="panel">
+                 {Apierror == 'You are not authorized to view or manage this booking.' &&(
+                   <div className='p-2'>
+                   <div>
+                   <img src="/assets/images/Access Denied-05.png" alt="File not available" className="w-full h-full" />
+                   </div>
+                    
+                        <div className='flex justify-center'>
+                        <button className='btn btn-success button_color justify-center' onClick={()=>Apierrorpage()} > GO BACK</button>
+                        </div>
+                    </div>
+                )}
             <div className="mb-1">
                 <Transition appear show={modal1} as={Fragment}>
                     <Dialog as="div" open={modal1} onClose={() => setModal1(false)}>
@@ -610,6 +631,7 @@ const ActiveUnassignedBusDetails: React.FC = () => {
                             </div>
                         ) : (
                             <div className="flex flex-wrap justify-center ">
+                               
                                 {Data.booking_status == 'Approved' && (
                                     <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-3">
                                         <div className="py-4 px-6  md:py-6 md:px-5 lg:py-4 lg:px-5 ">

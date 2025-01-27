@@ -1,5 +1,5 @@
 import React, { Fragment } from 'react';
-import { useLocation, useNavigate } from 'react-router-dom';
+import { useLocation, useNavigate, useParams } from 'react-router-dom';
 import { DataTable, DataTableSortStatus } from 'mantine-datatable';
 import { useDispatch, useSelector } from 'react-redux';
 import { IRootState } from '../../../store';
@@ -10,7 +10,7 @@ import { setPageTitle } from '../../../store/themeConfigSlice';
 import useAuth from '../../UseAuth';
 import IconLoader from '../../../components/Icon/IconLoader';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faArrowLeft, faArrowRight } from '@fortawesome/free-solid-svg-icons';
+import { faArrowLeft, faArrowRight, faLock } from '@fortawesome/free-solid-svg-icons';
 import Swal from 'sweetalert2';
 import { Dialog, Transition } from '@headlessui/react';
 import IconX from '../../../components/Icon/IconX';
@@ -84,6 +84,8 @@ interface InputState {
 const ActiveUnassignedFlightDetail: React.FC = () => {
     useAuth();
     const location = useLocation();
+    const navigate = useNavigate();
+    var ParamId = useParams();
     const rowData = location.state?.rowData;
     const [passengerData, setPassengerData] = useState<Passenger[]>([]);
     const [Data, setData] = useState<PackageData>();
@@ -93,15 +95,17 @@ const ActiveUnassignedFlightDetail: React.FC = () => {
     const access_token = localStorage.getItem('approver1_access_token');
     const has_assessment_codes = localStorage.getItem('approver1_has_assessment_codes') == '1';
     const [Ticket, setTicket] = useState<any[]>([]);
+    const [departuredate, setdeparturedate] = useState('');
     const [reference, setReference] = useState('');
     const approver1_admin_id = localStorage.getItem('approver1_admin_id');
     const user_type = localStorage.getItem('userRole');
+    const [Apierror , setApierror] =useState('');
     useEffect(() => {
         const fetchData = async () => {
             try {
                 setLoading(true); // Set loading state to true while fetching data
                 if (access_token && user_type) {
-                    const booking_id = rowData.id;
+                    const booking_id:any = ParamId.id;
 
                     const formData = new URLSearchParams();
                     formData.append('access_token', access_token);
@@ -121,13 +125,19 @@ const ActiveUnassignedFlightDetail: React.FC = () => {
                     }
 
                     const responseData = await response.json();
+                    if(responseData.success == '0'){
+                        setApierror(responseData.error);
+                        console.log(responseData.error)
+                    }
                     const data = responseData.response.BookingDetail;
                     const status = data.status;
 
                     // console.log(status);
 
                     const bookings = responseData.response.BookingDetail.People;
-
+                    const DD=data.departure_date;
+                    setdeparturedate(DD);
+                    // console.log(departuredate)
                     setData(data);
                     setPassengerData(bookings);
                     if (status === 'Assigned' || status === 'Invoice Created') {
@@ -147,10 +157,10 @@ const ActiveUnassignedFlightDetail: React.FC = () => {
             }
         };
 
-        if (rowData) {
+        if (ParamId.id) {
             fetchData();
         }
-    }, [rowData]);
+    }, [ParamId.id]);
     const formatDate = (dateString: string) => {
         const date = new Date(dateString);
 
@@ -361,7 +371,7 @@ const ActiveUnassignedFlightDetail: React.FC = () => {
     const renderNavigationButtons = () => {
         const data = bookingIds.length - 1;
 
-        const journeyDate = new Date(rowData.departure_date);
+        const journeyDate = new Date(departuredate);
         // console.log(journeyDate);
         const currentDate = new Date();
 
@@ -439,7 +449,9 @@ const ActiveUnassignedFlightDetail: React.FC = () => {
                 return 'text-black'; // default color
         }
     };
-
+    const Apierrorpage =()=>{
+        navigate(`/Approver_1/Flight`);
+    }
     return (
         <div className="panel">
             <div className="mb-1">
@@ -508,6 +520,16 @@ const ActiveUnassignedFlightDetail: React.FC = () => {
                     </Dialog>
                 </Transition>
             </div>
+            {Apierror == 'You are not authorized to view or manage this booking.' &&(
+                    <div className='p-2'>
+                    <div>
+                    <img src="/assets/images/Access Denied-05.png" alt="File not available" className="w-full h-full" />
+                    </div>
+                        <div className='flex justify-center'>
+                        <button className='btn btn-success button_color justify-center' onClick={()=>Apierrorpage()} > GO BACK</button>
+                        </div>
+                    </div>
+                )}
 
             {renderNavigationButtons()}
             {loading ? ( // Display loader if loading state is true

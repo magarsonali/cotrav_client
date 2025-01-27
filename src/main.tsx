@@ -34,15 +34,5 @@ ReactDOM.createRoot(document.getElementById('root') as HTMLElement).render(
     </React.StrictMode>
 );
 
-// ReactDOM.createRoot(document.getElementById('root') as HTMLElement).render(
-//     <React.StrictMode>
-//       <ErrorBoundary>
-//         <React.Suspense fallback={<div>Loading...</div>}>
-//           <Provider store={store}>
-//             <RouterProvider router={router} />
-//           </Provider>
-//         </React.Suspense>
-//       </ErrorBoundary>
-//     </React.StrictMode>
-//   );
+
 

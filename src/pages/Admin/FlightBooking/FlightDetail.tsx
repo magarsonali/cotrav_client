@@ -4,7 +4,7 @@ import { API_BASE_URL } from '../../API';
 import useAuth from '../../UseAuth';
 import IconLoader from '../../../components/Icon/IconLoader';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faArrowLeft, faArrowRight, faCancel, faCheckCircle, faExclamationCircle, faPlaneDeparture } from '@fortawesome/free-solid-svg-icons';
+import { faArrowLeft, faArrowRight, faCancel, faCheckCircle, faExclamationCircle, faLock, faPlaneDeparture } from '@fortawesome/free-solid-svg-icons';
 import Swal from 'sweetalert2';
 import { Dialog, Transition } from '@headlessui/react';
 import IconX from '../../../components/Icon/IconX';
@@ -122,6 +122,7 @@ const ActiveUnassignFlightDetail: React.FC = () => {
     const [userFeedback, setuserfeedback] = useState<FeedbackDetails[]>([]);
     const [BookingStatus, setBookingStatus] = useState('');
     const user_type = localStorage.getItem('userRole');
+    const [Apierror , setApierror] =useState('');
     const [InputValues, setInputValues] = useState<InputState>({
         Comment: '',
     });
@@ -265,6 +266,10 @@ const ActiveUnassignFlightDetail: React.FC = () => {
                     }
 
                     const responseData = await response.json();
+                    if(responseData.success == '0'){
+                        setApierror(responseData.error);
+                        console.log(responseData.error)
+                    }
                     // console.log(responseData);
 
                     const data = responseData.response.BookingDetail;
@@ -580,6 +585,9 @@ const ActiveUnassignFlightDetail: React.FC = () => {
 
 
         // Booking Date
+        if(BookingStatus === 'Pending for Approval'|| BookingStatus === 'Rejected By Approver' ||BookingStatus === 'Cancelled By SPOC' || BookingStatus === 'Invoice Cancelled' ||
+            BookingStatus === 'Approved' || BookingStatus === 'Assigned' || BookingStatus === 'Rejected By Cotrav' || BookingStatus === 'Accepted By Cotrav'
+        ){
         steps.push(
             <div className="timeline-step timeline" key="booking">
                 <FontAwesomeIcon icon={faCheckCircle} fill='Green' style={{ height: '30px', color: '#785eff' }} />
@@ -587,7 +595,7 @@ const ActiveUnassignFlightDetail: React.FC = () => {
                 <div className="timeline-text">{JourneyDate(Data?.booking_datetime || 'NA')}</div>
             </div>
         );
-
+    }
         // Arrow and Icon for Pending for Approval
         if (BookingStatus === 'Pending for Approval') {
             steps.push(
@@ -692,11 +700,28 @@ const ActiveUnassignFlightDetail: React.FC = () => {
 
         return steps;
     };
+    const Apierrorpage =()=>{
+        navigate(`/Admin/Flight`);
+    }
     // Render details using rowData...
     return (
         <div className="panel">
             {status2 === '2' && renderNavigationButtons()}
             <div className='flex flex-wrap justify-center '>
+            {Apierror == 'You are not authorized to view or manage this booking.' &&(
+                    <div className='p-2'>
+                    <div>
+                    <img src="/assets/images/Access Denied-05.png" alt="File not available" className="w-full h-full" />
+                    </div>
+                        {/* <div className='flex justify-center pt-10'>
+                        <h6 style={{color:'red',fontSize:'20px'}}>Access Denied</h6>
+                        </div>
+                        <p style={{fontSize:'16px'}}>{Apierror}</p>  */}
+                        <div className='flex justify-center'>
+                        <button className='btn btn-success button_color justify-center' onClick={()=>Apierrorpage()} > GO BACK</button>
+                        </div>
+                    </div>
+                )}
                 <div className="timeline-container lg:p-5 sm:p-2 md:p-3 mt-1">{renderTimeline()}</div>
             </div>
             <div className="mb-1">

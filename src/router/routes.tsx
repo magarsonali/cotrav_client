@@ -3,6 +3,7 @@ import { lazy } from 'react';
 
 const Index = lazy(() => import('../pages/Index'));
 const Signup = lazy(() => import('../pages/signup'));
+const NotFound = lazy(() => import('../pages/Pages/NotFound'));
 //ADMIN
 const Admindashboard = lazy (() => import('../pages/Admin/AdminDashboard'));
 const AdminTaxi = lazy(() => import('../pages/Admin/TaxiBooking/Taxi'));
@@ -429,6 +430,11 @@ const routes = [
         element: <Signup/>,
         // layout: 'blank',
     },
+    // {
+    //     path: '*',
+    //     element: <NotFound/>,
+    //     // layout: 'blank',
+    // },
     //spoc
     {
         path: '/Spoc/Dashboard',

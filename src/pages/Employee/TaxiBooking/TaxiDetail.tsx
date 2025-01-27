@@ -1,5 +1,5 @@
 import React, { Fragment } from 'react';
-import { useLocation } from 'react-router-dom';
+import { useLocation, useNavigate, useParams } from 'react-router-dom';
 import { DataTable, DataTableSortStatus } from 'mantine-datatable';
 import { useDispatch, useSelector } from 'react-redux';
 import { IRootState } from '../../../store';
@@ -28,6 +28,7 @@ import {
     faCheckCircle,
     faExclamationCircle,
     faGreaterThan,
+    faLock,
     faWarning,
 } from '@fortawesome/free-solid-svg-icons';
 import IconArrowForward from '../../../components/Icon/IconArrowForward';
@@ -44,6 +45,7 @@ interface Passenger {
 }
 
 interface PackageData {
+    tour_type_name:string;
     created_type: string;
     reference_no:string;
     tour_type:string;
@@ -116,6 +118,8 @@ const ActiveUnassignedTaxiDetail: React.FC = () => {
     useAuth();
     const location = useLocation();
     const rowData = location.state?.rowData;
+    const navigate =useNavigate();
+    var paramsId = useParams();
     const [passengerData, setPassengerData] = useState<Passenger[]>([]);
     // const [companyData, setCompanyData] = useState<Company[]>([]);
     const [Data, setData] = useState<PackageData>();
@@ -140,6 +144,7 @@ const ActiveUnassignedTaxiDetail: React.FC = () => {
     const [userFeedback, setuserfeedback] = useState<FeedbackDetails[]>([]);
     const [BookingStatus, setBookingStatus] = useState('');
     const user_type = localStorage.getItem('userRole');
+    const [Apierror , setApierror] =useState('');
     // console.log(emp_id);
     const issues = (e: any) => {
         setIssueType(e);
@@ -159,13 +164,14 @@ const ActiveUnassignedTaxiDetail: React.FC = () => {
                 setLoading(true); // Set loading state to true while fetching data
                 if (access_token && user_type) {
                     // const access_token = '9183df851e2d7d5ee6fe409d287d70d8';
-                    const booking_id = rowData.booking_id;
-                    //console.log(booking_id);
+                    const booking_id:any=paramsId.booking_id;
+                    // const booking_id = rowData.booking_id;
+                   
                     const formData = new URLSearchParams();
                     formData.append('access_token', access_token);
                     formData.append('booking_id', booking_id);
                     formData.append('user_type', user_type);
-
+                    console.log(formData.toString())
                     const response = await fetch(`${API_BASE_URL}/taxis/viewBookingTaxivaxi`, {
                         method: 'POST',
                         headers: {
@@ -179,7 +185,10 @@ const ActiveUnassignedTaxiDetail: React.FC = () => {
                     }
 
                     const responseData = await response.json();
-
+                    if(responseData.success == '0'){
+                        setApierror(responseData.error);
+                        // console.log(responseData.error)
+                    }
                     const data = responseData.response.BookingDetail;
                     const ref = data.reference_no;
 
@@ -211,10 +220,10 @@ const ActiveUnassignedTaxiDetail: React.FC = () => {
             }
         };
 
-        if (rowData) {
+        if (paramsId.booking_id) {
             fetchData();
         }
-    }, [rowData]);
+    }, [paramsId.booking_id]);
 
     //FEEDBACK
 
@@ -472,6 +481,9 @@ const ActiveUnassignedTaxiDetail: React.FC = () => {
         const steps = [];
 
         // Booking Date
+        if(BookingStatus === 'Pending for Approval'|| BookingStatus === 'Rejected By Approver' ||BookingStatus === 'Cancelled By SPOC' || BookingStatus === 'Invoice Cancelled' ||
+            BookingStatus === 'Approved' || BookingStatus === 'Assigned' || BookingStatus === 'Rejected By Cotrav' || BookingStatus === 'Accepted By Cotrav'
+        ){
         steps.push(
             <div className="timeline-step timeline" key="booking">
                 <FontAwesomeIcon icon={faCheckCircle} fill="Green" style={{ height: '30px', color: '#785eff' }} />
@@ -481,7 +493,7 @@ const ActiveUnassignedTaxiDetail: React.FC = () => {
                 <div className="timeline-text">{JourneyDate(Data?.booking_date || 'NA')}</div>
             </div>
         );
-
+    }
         // Arrow and Icon for Pending for Approval
         if (BookingStatus === 'Pending for Approval') {
             steps.push(
@@ -601,9 +613,23 @@ const ActiveUnassignedTaxiDetail: React.FC = () => {
 
         return steps;
     };
+    const Apierrorpage =()=>{
+        navigate(`/Employee/Taxi`);
+    }
     return (
         <div>
             <div className="flex flex-wrap justify-center ">
+            {Apierror == 'You are not authorized to view or manage this booking.' &&(
+                     <div className='p-2'>
+                     <div>
+                     <img src="/assets/images/Access Denied-05.png" alt="File not available" className="w-full h-full" />
+                     </div>
+                        
+                        <div className='flex justify-center'>
+                        <button className='btn btn-success button_color justify-center' onClick={()=>Apierrorpage()} > GO BACK</button>
+                        </div>
+                    </div>
+                )}
                 <div className="timeline-container lg:p-5 sm:p-2 md:p-3 mt-1">{renderTimeline()}</div>
             </div>
             {Data && (
@@ -857,7 +883,7 @@ const ActiveUnassignedTaxiDetail: React.FC = () => {
                                                                                 </tr>
                                                                                 <tr>
                                                                                     <td className="mb-5 mr-5 table-cell title">Usage Type</td>
-                                                                                    <td className="mb-5 mr-5 table-cell">{Data.tour_type}</td>
+                                                                                    <td className="mb-5 mr-5 table-cell">{Data.tour_type_name}</td>
                                                                                 </tr>
 
                                                                                 {(Package === 'Local' || Package === 'Outstation') && (
@@ -1136,7 +1162,7 @@ const ActiveUnassignedTaxiDetail: React.FC = () => {
                                                                                 )}
                                                                                 <tr>
                                                                                     <td className="mb-5 mr-5 table-cell title">Usage Type</td>
-                                                                                    <td className="mb-5 mr-5 table-cell">{Data.tour_type}</td>
+                                                                                    <td className="mb-5 mr-5 table-cell">{Data.tour_type_name}</td>
                                                                                 </tr>
 
                                                                                 {(Package === 'Local' || Package === 'Outstation') && (
@@ -1345,7 +1371,7 @@ const ActiveUnassignedTaxiDetail: React.FC = () => {
                                                                                 )}
                                                                                 <tr>
                                                                                     <td className="mb-5 mr-5 table-cell title">Usage Type</td>
-                                                                                    <td className="mb-5 mr-5 table-cell">{Data.tour_type}</td>
+                                                                                    <td className="mb-5 mr-5 table-cell">{Data.tour_type_name}</td>
                                                                                 </tr>
 
                                                                                 {(Package === 'Local' || Package === 'Outstation') && (
@@ -1552,7 +1578,7 @@ const ActiveUnassignedTaxiDetail: React.FC = () => {
                                                                                 </tr>
                                                                                 <tr>
                                                                                     <td className="mb-5 mr-5 table-cell title">Usage Type</td>
-                                                                                    <td className="mb-5 mr-5 table-cell">{Data.tour_type}</td>
+                                                                                    <td className="mb-5 mr-5 table-cell">{Data.tour_type_name}</td>
                                                                                 </tr>
 
                                                                                 {(Package === 'Local' || Package === 'Outstation') && (
@@ -1760,7 +1786,7 @@ const ActiveUnassignedTaxiDetail: React.FC = () => {
 
                                                                                 <tr>
                                                                                     <td className="mb-5 mr-5 table-cell title">Usage Type</td>
-                                                                                    <td className="mb-5 mr-5 table-cell">{Data.tour_type}</td>
+                                                                                    <td className="mb-5 mr-5 table-cell">{Data.tour_type_name}</td>
                                                                                 </tr>
 
                                                                                 {(Package === 'Local' || Package === 'Outstation') && (

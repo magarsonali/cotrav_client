@@ -10,7 +10,7 @@ import IconArrowBackward from '../../../components/Icon/IconArrowBackward';
 import IconArrowForward from '../../../components/Icon/IconArrowForward';
 import IconArrowLeft from '../../../components/Icon/IconArrowLeft';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faArrowLeft, faArrowRight, faCab, faCancel, faCheckCircle, faExclamationCircle } from '@fortawesome/free-solid-svg-icons';
+import { faArrowLeft, faArrowRight, faCab, faCancel, faCheckCircle, faExclamationCircle, faLock } from '@fortawesome/free-solid-svg-icons';
 import { FaStar } from 'react-icons/fa';
 interface Passenger {
     people_cid: string;
@@ -137,6 +137,7 @@ const Detail: React.FC = () => {
     const has_assessment_codes = localStorage.getItem('admin_has_assessment_codes') == '1';
     const [userFeedback, setuserfeedback] = useState<FeedbackDetails[]>([])
     const user_type = localStorage.getItem('userRole');
+    const [Apierror , setApierror] =useState('');
     const [InputValues, setInputValues] = useState<InputState>({
         Comment: '',
     });
@@ -266,7 +267,7 @@ const Detail: React.FC = () => {
                     formData.append('access_token', access_token);
                     formData.append('user_type', user_type);
                     formData.append('booking_id', booking_id);
-
+                    console.log(formData.toString())
 
                     const response = await fetch(`${API_BASE_URL}/taxis/viewBookingTaxivaxi`, {
                         method: 'POST',
@@ -281,6 +282,10 @@ const Detail: React.FC = () => {
                     }
 
                     const responseData = await response.json();
+                    if(responseData.success == '0'){
+                        setApierror(responseData.error);
+                        // console.log(responseData.error)
+                    }
                     const data = responseData.response.BookingDetail;
                     const ref = data.reference_no;
                     setData(data);
@@ -608,14 +613,16 @@ const Detail: React.FC = () => {
 
 
         // Booking Date
-        steps.push(
+        if(BookingStatus === 'Pending for Approval'|| BookingStatus === 'Rejected By Approver' ||BookingStatus === 'Cancelled By SPOC' || BookingStatus === 'Invoice Cancelled' ||
+            BookingStatus === 'Approved' || BookingStatus === 'Assigned' || BookingStatus === 'Rejected By Cotrav' || BookingStatus === 'Accepted By Cotrav'
+        ){steps.push(
             <div className="timeline-step timeline" key="booking">
                 <FontAwesomeIcon icon={faCheckCircle} fill='Green' style={{ height: '30px', color: '#785eff' }} />
                 <div className="timeline-circle mt-2" style={{ color: '#785eff' }}>Booking Date</div>
                 <div className="timeline-text">{JourneyDate(Data?.booking_date || 'NA')}</div>
             </div>
         );
-
+    }
         // Arrow and Icon for Pending for Approval
         if (BookingStatus === 'Pending for Approval') {
             steps.push(
@@ -722,10 +729,27 @@ const Detail: React.FC = () => {
 
         return steps;
     };
+    const Apierrorpage =()=>{
+        navigate(`/Admin/Taxi`);
+    }
     return (
         <div className="panel">
             {status === '2' && renderNavigationButtons()}
             <div className='flex flex-wrap justify-center '>
+            {Apierror == 'You are not authorized to view or manage this booking.' &&(
+                    <div className='p-2'>
+                        <div>
+                        <img src="/assets/images/Access Denied-05.png" alt="File not available" className="w-full h-full" />
+                        </div>
+                        {/* <div className='flex justify-center pt-10'>
+                        <h6 style={{color:'red',fontSize:'20px'}}>Access Denied</h6>
+                        </div>
+                        <p style={{fontSize:'16px'}}>{Apierror}</p>  */}
+                        <div className='flex justify-center'>
+                        <button className='btn btn-success button_color justify-center' onClick={()=>Apierrorpage()} > GO BACK</button>
+                        </div>
+                    </div>
+                )}
                 <div className="timeline-container lg:p-5 sm:p-2 md:p-3 mt-1">{renderTimeline()}</div>
             </div>
             <div className="mb-1">

@@ -1,5 +1,5 @@
 import React, { Fragment } from 'react';
-import { useLocation, useNavigate } from 'react-router-dom';
+import { useLocation, useNavigate, useParams } from 'react-router-dom';
 import { DataTable, DataTableSortStatus } from 'mantine-datatable';
 import { useDispatch, useSelector } from 'react-redux';
 import { IRootState } from '../../../store';
@@ -85,7 +85,8 @@ interface Invoice {
 const ActiveUnassignedHotelDetail: React.FC = () => {
     useAuth();
     const location = useLocation();
-
+    const ParamsId =useParams();
+    const navigate =useNavigate();
     const rowData = location.state?.rowData;
     const [passengerData, setPassengerData] = useState<Passenger[]>([]);
     // const [companyData, setCompanyData] = useState<Company[]>([]);
@@ -95,13 +96,15 @@ const ActiveUnassignedHotelDetail: React.FC = () => {
     const [InvoiceData, setInvoiceData] = useState<Invoice[]>([]);
     const user_type = localStorage.getItem('userRole');
     const has_assessment_codes = localStorage.getItem('approver2_has_assessment_codes') == '1';
+    const [ArrivalDate,setArrivaleDate]= useState('');
+    const [Apierror , setApierror] =useState('');
     useEffect(() => {
         const fetchData = async () => {
             try {
                 setLoading(true); // Set loading state to true while fetching data
                 if (access_token && user_type) {
                     // const access_token = '9183df851e2d7d5ee6fe409d287d70d8';
-                    const booking_id = rowData.id;
+                    const booking_id :any = ParamsId.id;
                     //console.log(booking_id);
                     const formData = new URLSearchParams();
                     formData.append('access_token', access_token);
@@ -121,7 +124,14 @@ const ActiveUnassignedHotelDetail: React.FC = () => {
                     }
 
                     const responseData = await response.json();
+                    if(responseData.success == '0'){
+                        const error=responseData.error
+                        setApierror(error);
+                        console.log(error)
+                    }
                     const data = responseData.response.BookingDetail;
+                    const Arrival = data.arrival_datetime;
+                    setArrivaleDate(Arrival);
                     // console.log(data);
                     const bookings = responseData.response.BookingDetail.People;
                     const Invoice = responseData.response.BookingDetail.InvoiceDetail;
@@ -138,10 +148,10 @@ const ActiveUnassignedHotelDetail: React.FC = () => {
             }
         };
 
-        if (rowData) {
+        if (ParamsId.id) {
             fetchData();
         }
-    }, [rowData]);
+    }, [ParamsId.id]);
 
     const formatDate = (dateString: string) => {
         const date = new Date(dateString);
@@ -353,7 +363,7 @@ const ActiveUnassignedHotelDetail: React.FC = () => {
     const renderNavigationButtons = () => {
         const data = bookingIds.length - 1;
 
-        const journeyDate = new Date(rowData.arrival_datetime);
+        const journeyDate = new Date(ArrivalDate);
         // console.log(journeyDate);
         const currentDate = new Date();
 
@@ -435,6 +445,9 @@ const ActiveUnassignedHotelDetail: React.FC = () => {
                 return 'text-black'; // default color
         }
     };
+    const Apierrorpage =()=>{
+        navigate(`/Approver_2/Hotel`);
+    }
     return (
         <div className="panel">
             {renderNavigationButtons()}
@@ -504,7 +517,17 @@ const ActiveUnassignedHotelDetail: React.FC = () => {
                     </Dialog>
                 </Transition>
             </div>
-
+            {Apierror == 'You are not authorized to view or manage this booking.' &&(
+                   <div className='p-2'>
+                   <div>
+                   <img src="/assets/images/Access Denied-05.png" alt="File not available" className="w-full h-full" />
+                   </div>
+                    
+                        <div className='flex justify-center'>
+                        <button className='btn btn-success button_color justify-center' onClick={()=>Apierrorpage()} > GO BACK</button>
+                        </div>
+                    </div>
+                )}
             {loading ? ( // Display loader if loading state is true
                 <div className="loader custom-loader item-center justify-center">
                     <IconLoader className="w-full h-12 animate-[spin_2s_linear_infinite] inline-block align-middle ltr:ml-2 rtl:mr-2 shrink-0" />

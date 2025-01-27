@@ -1085,27 +1085,7 @@ const preview=()=>{
 
                                         <div id="autocomplete-list" className="autocomplete-items text-xs"></div>
                                         </div>
-                                        {/* <Controller
-                                            name="from_city"
-                                            control={control}
-                                            rules={{ required: 'Select the Station' }}
-                                            render={({ field }) => (
-                                                <Select
-                                                    id="from_city"
-                                                    className="Select text-white-dark"
-                                                    value={Stationoption.find(option => option.value === inputValues.from_city)}
-                                                    onChange={(selectedOption) => {
-                                                        handleFromStationChange(selectedOption, 'from_city');
-                                                        field.onChange(selectedOption);
-                                                        clearErrors('from_city');
-                                                    } }
-                                                    onFocus={fetchStation} // Fetch station options when the field is focused
-                                                    options={Stationoption} // Use the fetched and formatted station options
-                                                    isClearable
-                                                    placeholder="--Select--"
-                                                    classNamePrefix="select"
-                                                    styles={selectStyles} />
-                                            )} /> */}
+                                      
 
                                         {errors.from_station && <p style={{ color: 'red', fontSize: '10px' }}>{String(errors.from_station.message)}</p>}
                                     </div>

@@ -733,7 +733,7 @@ const Taxi: React.FC = () => {
                                                             },
                                                         },
                                                         {
-                                                            accessor: 'pickup_datetime',
+                                                            accessor: 'booking date',
                                                             title: 'Booking Date|Time',
                                                             sortable: true,
                                                             render: (row) => {
@@ -1005,7 +1005,7 @@ const Taxi: React.FC = () => {
                                                             },
                                                         },
                                                         {
-                                                            accessor: 'pickup_datetime',
+                                                            accessor: 'bookingdate',
                                                             title: 'Booking Date|Time',
                                                             sortable: true,
                                                             render: (row) => {
@@ -1281,7 +1281,7 @@ const Taxi: React.FC = () => {
                                                             },
                                                         },
                                                         {
-                                                            accessor: 'pickup_datetime',
+                                                            accessor: 'booking date',
                                                             title: 'Booking Date|Time',
                                                             sortable: true,
                                                             render: (row) => {
@@ -1561,7 +1561,7 @@ const Taxi: React.FC = () => {
                                                             },
                                                         },
                                                         {
-                                                            accessor: 'pickup_datetime',
+                                                            accessor: 'booking date',
                                                             title: 'Booking Date|Time',
                                                             sortable: true,
                                                             render: (row) => {

@@ -989,7 +989,7 @@ const AddBusBookings: React.FC = () => {
                                             <ReactGoogleAutocomplete
                                                 apiKey="AIzaSyDhNKv2nSAgOoF7-O2zfQrgvYxSy4PDT2c"
                                                 language="en"
-                                                className="form-input text-white-dark border border-gray-300 shadow-sm w-full  focus:ring-1 focus:ring-[#785eff] focus:outline-none"
+                                                className="form-input text-white-dark border border-gray-300 card_shadow w-full  focus:ring-1 focus:ring-[#785eff] focus:outline-none"
                                                 id="pickupLocation"
                                                 // value={inputValues.pickupLocation}
                                                 // {...register('pickupLocation', { required: 'Enter the Pickup Location' })}
@@ -1025,7 +1025,7 @@ const AddBusBookings: React.FC = () => {
                                             <ReactGoogleAutocomplete
                                                 apiKey="AIzaSyCnfQ-TTa0kZzAPvcgc9qyorD34aIxaZhk"
                                                 language="en"
-                                                className="form-input text-white-dark border border-gray-300 shadow-sm w-full  focus:ring-1 focus:ring-[#785eff] focus:outline-none"
+                                                className="form-input text-white-dark border border-gray-300 card_shadow w-full  focus:ring-1 focus:ring-[#785eff] focus:outline-none"
                                                 id="dropLocation"
                                                 // value={inputValues.dropLocation}
                                                 // {...register('dropLocation', { required: 'Enter the Drop Location' })}
@@ -1075,7 +1075,7 @@ const AddBusBookings: React.FC = () => {
                                                     }}
                                                     value={value || inputValues.pickup_time_from} // Set value once
                                                     placeholder="DD-MM-YYYY"
-                                                    className="form-input text-white-dark border border-gray-300 shadow-sm w-full  focus:ring-1 focus:ring-[#785eff] focus:outline-none"
+                                                    className="form-input text-white-dark border border-gray-300 card_shadow w-full  focus:ring-1 focus:ring-[#785eff] focus:outline-none"
                                                     onChange={onChange} // Set onChange
                                                     onBlur={onBlur} // Set onBlur
                                                     name={name} // Set name
@@ -1109,7 +1109,7 @@ const AddBusBookings: React.FC = () => {
                                                 }}
                                                 value={inputValues.pickup_time_to ? new Date(inputValues.pickup_time_to) : undefined}
                                                 placeholder="DD-MM-YYYY"
-                                                className="form-input text-white-dark border border-gray-300 shadow-sm w-full focus:ring-1 focus:ring-[#785eff] focus:outline-none"
+                                                className="form-input text-white-dark border border-gray-300 card_shadow w-full focus:ring-1 focus:ring-[#785eff] focus:outline-none"
                                                 onChange={(dates2) => {
                                                     if (dates2.length) {
                                                         const selectedDate2 = formatDate(dates2[0]);
@@ -1137,7 +1137,7 @@ const AddBusBookings: React.FC = () => {
                                             render={({ field }) => (
                                                 <Select
                                                     id="assessment_code"
-                                                    className="Select shadow-sm  focus:ring-1 focus:ring-[#785eff] focus:outline-none"
+                                                    className="Select card_shadow  focus:ring-1 focus:ring-[#785eff] focus:outline-none"
                                                     value={codeoptions.find((option) => option.value === inputValues.assessment_code)}
                                                     onChange={(selectedOption) => {
                                                         handleCodeChange(selectedOption, 'assessment_code'), field.onChange(selectedOption);
@@ -1168,7 +1168,7 @@ const AddBusBookings: React.FC = () => {
                                             <ReactGoogleAutocomplete
                                                 apiKey="AIzaSyCnfQ-TTa0kZzAPvcgc9qyorD34aIxaZhk"
                                                 language="en"
-                                                className="form-input text-white-dark border border-gray-300 shadow-sm w-full  focus:ring-1 focus:ring-[#785eff] focus:outline-none"
+                                                className="form-input text-white-dark border border-gray-300 card_shadow w-full  focus:ring-1 focus:ring-[#785eff] focus:outline-none"
                                                 id="boarding"
                                                 // value={inputValues.boarding}
                                                 // {...register('pickupLocation', { required: 'Enter the Pickup Location' })}
@@ -1202,7 +1202,7 @@ const AddBusBookings: React.FC = () => {
                                 <div className="sm:flex-row flex-col center w-full">
                                     <select
                                         id="busPriority_1"
-                                        className="form-select text-white-dark border border-gray-300 shadow-sm w-full  focus:ring-1 focus:ring-[#785eff] focus:outline-none"
+                                        className="form-select text-white-dark border border-gray-300 card_shadow w-full  focus:ring-1 focus:ring-[#785eff] focus:outline-none"
                                         value={inputValues.busPriority_1}
                                         {...register('busPriority_1', { required: ' Select Bus Priority' })}
                                         onChange={(e) => {
@@ -1226,7 +1226,7 @@ const AddBusBookings: React.FC = () => {
                                 <div className="sm:flex-row flex-col center w-full">
                                     <select
                                         id="busPriority_2"
-                                        className="form-select text-white-dark border border-gray-300 shadow-sm w-full  focus:ring-1 focus:ring-[#785eff] focus:outline-none"
+                                        className="form-select text-white-dark border border-gray-300 card_shadow w-full  focus:ring-1 focus:ring-[#785eff] focus:outline-none"
                                         value={inputValues.busPriority_2}
                                         {...register('busPriority_2', { required: 'Select Bus Priority' })}
                                         onChange={(e) => {
@@ -1250,7 +1250,7 @@ const AddBusBookings: React.FC = () => {
                                 <div className="sm:flex-row flex-col center w-full">
                                     <select
                                         id="busPriority_3"
-                                        className="form-select text-white-dark border border-gray-300  shadow-sm w-full  focus:ring-1 focus:ring-[#785eff] focus:outline-none"
+                                        className="form-select text-white-dark border border-gray-300  card_shadow w-full  focus:ring-1 focus:ring-[#785eff] focus:outline-none"
                                         value={inputValues.busPriority_3}
                                         {...register('busPriority_3', { required: ' Select Bus Priority' })}
                                         onChange={(e) => {
@@ -1276,7 +1276,7 @@ const AddBusBookings: React.FC = () => {
                                         id="Preferred"
                                         type="text"
                                         placeholder="Preferred Bus"
-                                        className="form-input border border-gray-300 shadow-sm w-full  focus:ring-1 focus:ring-[#785eff] focus:outline-none"
+                                        className="form-input border border-gray-300 card_shadow w-full  focus:ring-1 focus:ring-[#785eff] focus:outline-none"
                                         value={inputValues.Preferred}
                                         {...register('Preferred', { required: 'Enter the preferred Bus' })}
                                         onChange={(e) => {
@@ -1303,7 +1303,7 @@ const AddBusBookings: React.FC = () => {
                                             render={({ field }) => (
                                                 <Select
                                                     id="assessment_city"
-                                                    className="Select_assessment input shadow-sm  focus:ring-1 focus:ring-[#785eff] focus:outline-none"
+                                                    className="Select_assessment input card_shadow  focus:ring-1 focus:ring-[#785eff] focus:outline-none"
                                                     {...register('assessment_city', { required: 'Select the Assessment City' })}
                                                     value={options.find((option) => option.value === inputValues.assessment_city)}
                                                     onChange={(selectedOption) => {
@@ -1333,7 +1333,7 @@ const AddBusBookings: React.FC = () => {
                                         id="bookingReason"
                                         // type="text"
                                         placeholder="Reason/Comment For Booking"
-                                        className="textarea text-white-dark border border-gray-300 shadow-sm  focus:ring-1 focus:ring-[#785eff] focus:outline-none"
+                                        className="textarea text-white-dark border border-gray-300 card_shadow  focus:ring-1 focus:ring-[#785eff] focus:outline-none"
                                         value={inputValues.bookingReason}
                                         {...register('bookingReason', { required: 'Enter the Booking Reason' })}
                                         onChange={(e) => {
@@ -1358,18 +1358,18 @@ const AddBusBookings: React.FC = () => {
                         <div className="flex flex-row w-full gap-4">
                             <div className="grid lg:grid-cols-4 mt-3 w-full">
                                 <div className="sm:flex-row flex-col mb-3 center w-full">
-                                    <input type="text" placeholder="Name" className="form-input text-white-dark" value={userName} style={{ color: 'grey' }} readOnly />
+                                    <input type="text" placeholder="Name" className="form-input text-white-dark border border-gray-300 card_shadow w-full  focus:ring-1 focus:ring-[#785eff] focus:outline-none" value={userName} style={{ color: 'grey' }} readOnly />
                                 </div>
                                 <div className="mb-3">
                                     <div className="sm:flex-row flex-col mb-3 center w-full">
-                                        <input type="text" placeholder="Employee ID" className="form-input text-white-dark" value={employee_id} style={{ color: 'grey' }} readOnly />
+                                        <input type="text" placeholder="Employee ID" className="form-input text-white-dark border border-gray-300 card_shadow w-full  focus:ring-1 focus:ring-[#785eff] focus:outline-none" value={employee_id} style={{ color: 'grey' }} readOnly />
                                     </div>
                                 </div>
                                 <div className="sm:flex-row flex-col mb-3 center w-full">
-                                    <input type="text" placeholder="Contact Number" className="form-input text-white-dark" value={employee_contact} style={{ color: 'grey' }} readOnly />
+                                    <input type="text" placeholder="Contact Number" className="form-input text-white-dark border border-gray-300 card_shadow w-full  focus:ring-1 focus:ring-[#785eff] focus:outline-none" value={employee_contact} style={{ color: 'grey' }} readOnly />
                                 </div>
                                 <div className="sm:flex-row flex-col mb-3 center w-full">
-                                    <input type="text" placeholder="Email" className="form-input text-white-dark" value={employee_mail} style={{ color: 'grey' }} readOnly />
+                                    <input type="text" placeholder="Email" className="form-input text-white-dark border border-gray-300 card_shadow w-full  focus:ring-1 focus:ring-[#785eff] focus:outline-none" value={employee_mail} style={{ color: 'grey' }} readOnly />
                                 </div>
 
 

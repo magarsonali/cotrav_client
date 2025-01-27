@@ -1,14 +1,15 @@
 import React, { Fragment, useEffect, useState } from 'react';
-import { useLocation } from 'react-router-dom';
+import { useLocation, useNavigate, useParams } from 'react-router-dom';
 import { API_BASE_URL } from '../../API';
 import useAuth from '../../UseAuth';
 import IconLoader from '../../../components/Icon/IconLoader';
 import Swal from 'sweetalert2';
-import { FaStar } from 'react-icons/fa';
+import { FaLock, FaStar } from 'react-icons/fa';
 import { Dialog, Transition } from '@headlessui/react';
 import IconX from '../../../components/Icon/IconX';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faCancel, faCheckCircle, faExclamationCircle, faPlane, faPlaneCircleCheck, faPlaneDeparture } from '@fortawesome/free-solid-svg-icons';
+import { faCancel, faCheckCircle, faExclamationCircle, faLock, faPlane, faPlaneCircleCheck, faPlaneDeparture } from '@fortawesome/free-solid-svg-icons';
+import { error } from 'console';
 interface Passenger {
     people_cid: string;
     people_name: string;
@@ -109,6 +110,8 @@ const ActiveUnassignedFlightDetail: React.FC = () => {
     useAuth();
     const location = useLocation();
     const rowData = location.state?.rowData;
+    const navigate =useNavigate();
+    const paramId = useParams();
     const [passengerData, setPassengerData] = useState<Passenger[]>([]);
     const [Data, setData] = useState<PackageData>();
     const [loading, setLoading] = useState(true); // State to track loading
@@ -132,6 +135,7 @@ const ActiveUnassignedFlightDetail: React.FC = () => {
     const [BookingStatus, setBookingStatus] = useState('');
     const [userFeedback, setuserfeedback] = useState<FeedbackDetails[]>([]);
     const user_type = localStorage.getItem('userRole');
+    const [Apierror , setApierror] =useState('');
     const issues = (e: any) => {
         setIssueType(e);
         // console.log(e);
@@ -312,7 +316,7 @@ const ActiveUnassignedFlightDetail: React.FC = () => {
             try {
                 setLoading(true); // Set loading state to true while fetching data
                 if (access_token && user_type) {
-                    const booking_id = rowData.id;
+                    const booking_id : any = paramId.id;
 
                     const formData = new URLSearchParams();
                     formData.append('access_token', access_token);
@@ -332,6 +336,10 @@ const ActiveUnassignedFlightDetail: React.FC = () => {
                     }
 
                     const responseData = await response.json();
+                    if(responseData.success == '0'){
+                        setApierror(responseData.error);
+                        console.log(responseData.error)
+                    }
                     const data = responseData.response.BookingDetail;
                     // console.log(data.status,'Booking status');
                     setBookingStatus(data.status);
@@ -355,6 +363,7 @@ const ActiveUnassignedFlightDetail: React.FC = () => {
                         const passenger = flights[0].passenger_data;
                         setTicket(passenger);
                     }
+                   
                     // Ensure Ticket is set to an array, not a string
                     setLoading(false); // Set loading state to false after fetching data
                 }
@@ -364,10 +373,10 @@ const ActiveUnassignedFlightDetail: React.FC = () => {
             }
         };
 
-        if (rowData) {
+        if (paramId.id) {
             fetchData();
         }
-    }, [rowData]);
+    }, [paramId.id]);
     const formatDate = (dateString: string) => {
         const date = new Date(dateString);
 
@@ -469,6 +478,9 @@ const ActiveUnassignedFlightDetail: React.FC = () => {
         const steps = [];
 
         // Booking Date
+        if(BookingStatus === 'Pending for Approval'|| BookingStatus === 'Rejected By Approver' ||BookingStatus === 'Cancelled By SPOC' || BookingStatus === 'Invoice Cancelled' ||
+            BookingStatus === 'Approved' || BookingStatus === 'Assigned' || BookingStatus === 'Rejected By Cotrav' || BookingStatus === 'Accepted By Cotrav'
+        ){
         steps.push(
             <div className="timeline-step timeline" key="booking">
                 <FontAwesomeIcon icon={faCheckCircle} fill="Green" style={{ height: '30px', color: '#785eff' }} />
@@ -478,6 +490,7 @@ const ActiveUnassignedFlightDetail: React.FC = () => {
                 <div className="timeline-text">{JourneyDate(Data?.booking_datetime || 'NA')}</div>
             </div>
         );
+    }
 
         // Arrow and Icon for Pending for Approval
         if (BookingStatus === 'Pending for Approval') {
@@ -596,10 +609,23 @@ const ActiveUnassignedFlightDetail: React.FC = () => {
 
         return steps;
     };
-    
+    const Apierrorpage =()=>{
+        navigate(`/Employee/Flight`);
+    }
     return (
         <div>
             <div className="flex flex-wrap justify-center ">
+            {Apierror == 'You are not authorized to view or manage this booking.' &&(
+                     <div className='p-2'>
+                     <div>
+                     <img src="/assets/images/Access Denied-05.png" alt="File not available" className="w-full h-full" />
+                     </div>
+                       
+                        <div className='flex justify-center'>
+                        <button className='btn btn-success button_color justify-center' onClick={()=>Apierrorpage()} > GO BACK</button>
+                        </div>
+                    </div>
+                )}
                 <div className="timeline-container lg:p-5 sm:p-2 md:p-3 mt-1">{renderTimeline()}</div>
             </div>
             {Data && (

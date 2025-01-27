@@ -1,5 +1,5 @@
 import React, { Fragment } from 'react';
-import { useLocation, useNavigate } from 'react-router-dom';
+import { useLocation, useNavigate, useParams } from 'react-router-dom';
 import { DataTable, DataTableSortStatus } from 'mantine-datatable';
 import { useDispatch, useSelector } from 'react-redux';
 import { IRootState } from '../../../store';
@@ -10,7 +10,7 @@ import { setPageTitle } from '../../../store/themeConfigSlice';
 import useAuth from '../../UseAuth';
 import IconLoader from '../../../components/Icon/IconLoader';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faArrowLeft, faArrowRight } from '@fortawesome/free-solid-svg-icons';
+import { faArrowLeft, faArrowRight, faLock } from '@fortawesome/free-solid-svg-icons';
 import Swal from 'sweetalert2';
 import { Dialog, Transition } from '@headlessui/react';
 import IconX from '../../../components/Icon/IconX';
@@ -85,7 +85,8 @@ interface Invoice {
 const ActiveUnassignedHotelDetail: React.FC = () => {
     useAuth();
     const location = useLocation();
-
+    var ParamsId=useParams();
+    const navigate=useNavigate();
     const rowData = location.state?.rowData;
     const [passengerData, setPassengerData] = useState<Passenger[]>([]);
     // const [companyData, setCompanyData] = useState<Company[]>([]);
@@ -94,6 +95,8 @@ const ActiveUnassignedHotelDetail: React.FC = () => {
     const access_token = localStorage.getItem('approver1_access_token');
     const [InvoiceData, setInvoiceData] = useState<Invoice[]>([]);
     const user_type = localStorage.getItem('userRole');
+    const [arivaltime,setarrivaltime]= useState('');
+    const [Apierror , setApierror] =useState('');
     const has_assessment_codes = localStorage.getItem('approver1_has_assessment_codes') == '1';
     useEffect(() => {
         const fetchData = async () => {
@@ -101,7 +104,7 @@ const ActiveUnassignedHotelDetail: React.FC = () => {
                 setLoading(true); // Set loading state to true while fetching data
                 if (access_token && user_type) {
                     // const access_token = '9183df851e2d7d5ee6fe409d287d70d8';
-                    const booking_id = rowData.id;
+                    const booking_id:any = ParamsId.id;
                     //console.log(booking_id);
                     const formData = new URLSearchParams();
                     formData.append('access_token', access_token);
@@ -121,11 +124,16 @@ const ActiveUnassignedHotelDetail: React.FC = () => {
                     }
 
                     const responseData = await response.json();
+                    if(responseData.success == '0'){
+                        setApierror(responseData.error);
+                        // console.log(responseData.error)
+                    }
                     const data = responseData.response.BookingDetail;
-                    // console.log(data);
+                    const arrival = data.arrival_datetime;
                     const bookings = responseData.response.BookingDetail.People;
                     const Invoice = responseData.response.BookingDetail.InvoiceDetail;
-                    // console.log(Invoice);
+                    // console.log(arrival);
+                    setarrivaltime(arrival);
                     setData(data);
                     setInvoiceData(Invoice);
                     setPassengerData(bookings);
@@ -138,10 +146,10 @@ const ActiveUnassignedHotelDetail: React.FC = () => {
             }
         };
 
-        if (rowData) {
+        if (ParamsId.id) {
             fetchData();
         }
-    }, [rowData]);
+    }, [ParamsId.id]);
 
     const formatDate = (dateString: string) => {
         const date = new Date(dateString);
@@ -351,8 +359,8 @@ const ActiveUnassignedHotelDetail: React.FC = () => {
     const renderNavigationButtons = () => {
         const data = bookingIds.length - 1;
 
-        const journeyDate = new Date(rowData.arrival_datetime);
-        // console.log(journeyDate);
+        const journeyDate = new Date(arivaltime);
+        // console.log(arivaltime);
         const currentDate = new Date();
 
         // console.log(rowData.date_of_journey);
@@ -433,9 +441,23 @@ const ActiveUnassignedHotelDetail: React.FC = () => {
                 return 'text-black'; // default color
         }
     };
+    const Apierrorpage =()=>{
+        navigate(`/Approver_1/Hotel`);
+    }
     return (
         <div className="panel">
             {renderNavigationButtons()}
+            {Apierror == 'You are not authorized to view or manage this booking.' &&(
+                    <div className='p-2'>
+                    <div>
+                    <img src="/assets/images/Access Denied-05.png" alt="File not available" className="w-full h-full" />
+                    </div>
+                       
+                        <div className='flex justify-center'>
+                        <button className='btn btn-success button_color justify-center' onClick={()=>Apierrorpage()} > GO BACK</button>
+                        </div>
+                    </div>
+                )}
             <div className="mb-1">
                 <Transition appear show={modal1} as={Fragment}>
                     <Dialog as="div" open={modal1} onClose={() => setModal1(false)}>
