@@ -452,6 +452,43 @@ const AddTaxiBookings: React.FC = () => {
     const [employeeOptions, setEmployeeOptions] = useState<number[]>([1]);
     const [employeeOptions2, setEmployeeOptions2] = useState<number[]>([1]);
     const [employeeOptions3, setEmployeeOptions3] = useState<number[]>([1]);
+    useEffect(() => {
+        // Fetch data from API
+        fetchData3();
+    }, []);
+    const fetchData3 = async () => {
+        try {
+            // setloading(true);
+            if (access_token) {
+                
+                const formData = new URLSearchParams();
+                formData.append('access_token', access_token);
+                formData.append('admin_id',admin_id)
+                
+                //console.log(JSON.stringify({ access_token, status }));
+                const response = await fetch(`${API_BASE_URL}/allTravelPolicy`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/x-www-form-urlencoded',
+                    },
+                    body: formData.toString(),
+                });
+
+                if (!response.ok) {
+                    throw new Error('Network response was not ok');
+                }
+
+                const responseData = await response.json();
+                const data = responseData.result[0];
+                //  console.log(data)
+                 setbudget(data);
+                // console.log(responseData);
+
+            }
+        } catch (error) {
+            // console.error('Error fetching data');
+        }
+    };
     const validateForm = (e: any) => {
         e.preventDefault();
         let valid = true;
@@ -677,43 +714,7 @@ const AddTaxiBookings: React.FC = () => {
         }
         return Object.keys(newErrors).length === 0;
     };
-    useEffect(() => {
-        // Fetch data from API
-        fetchData3();
-    }, []);
-    const fetchData3 = async () => {
-        try {
-            // setloading(true);
-            if (access_token) {
-                
-                const formData = new URLSearchParams();
-                formData.append('access_token', access_token);
-                formData.append('admin_id',admin_id)
-                
-                //console.log(JSON.stringify({ access_token, status }));
-                const response = await fetch(`${API_BASE_URL}/allTravelPolicy`, {
-                    method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/x-www-form-urlencoded',
-                    },
-                    body: formData.toString(),
-                });
-
-                if (!response.ok) {
-                    throw new Error('Network response was not ok');
-                }
-
-                const responseData = await response.json();
-                const data = responseData.result[0];
-                //  console.log(data)
-                 setbudget(data);
-                // console.log(responseData);
-
-            }
-        } catch (error) {
-            // console.error('Error fetching data');
-        }
-    };
+ 
     const [buttonDisabled, setButtonDisabled] = useState(false); // State to manage button disabled state
     const handleSubmit = async () => {
 
