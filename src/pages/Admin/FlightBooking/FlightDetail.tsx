@@ -972,7 +972,7 @@ const ActiveUnassignFlightDetail: React.FC = () => {
                                                                          {Data.booking_email ? (
                                                                                 <a href={Data.booking_email} target="_blank" rel="noopener noreferrer" style={{ textDecoration: 'underline', color: 'blue' }}>
 
-                                                                                    Download
+                                                                                    Click To Open
                                                                                 </a>
                                                                             ) : (
                                                                                 <p style={{ color: 'red' }}>Email Not Attached</p>
@@ -1151,10 +1151,10 @@ const ActiveUnassignFlightDetail: React.FC = () => {
                                                                 <tr>
                                                                     <td className="mb-5 mr-5 table-cell title">Booking Email</td>
                                                                     <td className="mb-5 mr-5 table-cell title">
-                                                                         {Data.booking_email ? (
+                                                                        {Data.booking_email ? (
                                                                                 <a href={Data.booking_email} target="_blank" rel="noopener noreferrer" style={{ textDecoration: 'underline', color: 'blue' }}>
 
-                                                                                    Download
+                                                                                    Click To Open
                                                                                 </a>
                                                                             ) : (
                                                                                 <p style={{ color: 'red' }}>Email Not Attached</p>
@@ -1330,10 +1330,10 @@ const ActiveUnassignFlightDetail: React.FC = () => {
                                                                 <tr>
                                                                     <td className="mb-5 mr-5 table-cell title">Booking Email</td>
                                                                     <td className="mb-5 mr-5 table-cell title">
-                                                                         {Data.booking_email ? (
+                                                                        {Data.booking_email ? (
                                                                                 <a href={Data.booking_email} target="_blank" rel="noopener noreferrer" style={{ textDecoration: 'underline', color: 'blue' }}>
 
-                                                                                    Download
+                                                                                    Click To Open
                                                                                 </a>
                                                                             ) : (
                                                                                 <p style={{ color: 'red' }}>Email Not Attached</p>
@@ -1500,10 +1500,10 @@ const ActiveUnassignFlightDetail: React.FC = () => {
                                                                 <tr>
                                                                     <td className="mb-5 mr-5 table-cell title">Booking Email</td>
                                                                     <td className="mb-5 mr-5 table-cell title">
-                                                                         {Data.booking_email ? (
+                                                                        {Data.booking_email ? (
                                                                                 <a href={Data.booking_email} target="_blank" rel="noopener noreferrer" style={{ textDecoration: 'underline', color: 'blue' }}>
 
-                                                                                    Download
+                                                                                    Click To Open
                                                                                 </a>
                                                                             ) : (
                                                                                 <p style={{ color: 'red' }}>Email Not Attached</p>
@@ -1957,10 +1957,10 @@ const ActiveUnassignFlightDetail: React.FC = () => {
                                                                 <tr>
                                                                     <td className="mb-5 mr-5 table-cell title">Booking Email</td>
                                                                     <td className="mb-5 mr-5 table-cell title">
-                                                                         {Data.booking_email ? (
+                                                                        {Data.booking_email ? (
                                                                                 <a href={Data.booking_email} target="_blank" rel="noopener noreferrer" style={{ textDecoration: 'underline', color: 'blue' }}>
 
-                                                                                    Download
+                                                                                    Click To Open
                                                                                 </a>
                                                                             ) : (
                                                                                 <p style={{ color: 'red' }}>Email Not Attached</p>
@@ -2127,10 +2127,10 @@ const ActiveUnassignFlightDetail: React.FC = () => {
                                                                 <tr>
                                                                     <td className="mb-5 mr-5 table-cell title">Booking Email</td>
                                                                     <td className="mb-5 mr-5 table-cell title">
-                                                                         {Data.booking_email ? (
+                                                                        {Data.booking_email ? (
                                                                                 <a href={Data.booking_email} target="_blank" rel="noopener noreferrer" style={{ textDecoration: 'underline', color: 'blue' }}>
 
-                                                                                    Download
+                                                                                    Click To Open
                                                                                 </a>
                                                                             ) : (
                                                                                 <p style={{ color: 'red' }}>Email Not Attached</p>
@@ -2288,10 +2288,10 @@ const ActiveUnassignFlightDetail: React.FC = () => {
                                                                     <tr>
                                                                         <td className="mb-5 mr-5 table-cell title">Booking Email</td>
                                                                         <td className="mb-5 mr-5 table-cell">
-                                                                             {Data.booking_email ? (
+                                                                            {Data.booking_email ? (
                                                                                 <a href={Data.booking_email} target="_blank" rel="noopener noreferrer" style={{ textDecoration: 'underline', color: 'blue' }}>
 
-                                                                                    Download
+                                                                                    Click To Open
                                                                                 </a>
                                                                             ) : (
                                                                                 <p style={{ color: 'red' }}>Email Not Attached</p>
@@ -2665,10 +2665,10 @@ const ActiveUnassignFlightDetail: React.FC = () => {
                                                                                 <tr>
                                                                                     <td className="mb-5 mr-5 table-cell title">Booking Email</td>
                                                                                     <td className="mb-5 mr-5 table-cell">
-                                                                                         {Data.booking_email ? (
+                                                                                        {Data.booking_email ? (
                                                                                 <a href={Data.booking_email} target="_blank" rel="noopener noreferrer" style={{ textDecoration: 'underline', color: 'blue' }}>
 
-                                                                                    Download
+                                                                                    Click To Open
                                                                                 </a>
                                                                             ) : (
                                                                                 <p style={{ color: 'red' }}>Email Not Attached</p>
