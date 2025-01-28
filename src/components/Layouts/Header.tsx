@@ -635,7 +635,7 @@ const Header: React.FC = () => {
                                         </div>
                                     </NavLink>
                                 </li>
-                                {/* {has_assessment_codes && ( */}
+                                {has_assessment_codes && (
                                     <li className={`menu nav-item relative ${selected === '/Admin/ProjectCode' ? 'active-nav-item' : ''}`} onClick={() => handleSelect('/Admin/ProjectCode')}>
                                         <NavLink to="/Admin/ProjectCode" className="nav-link">
                                             <div className="flex items-center">
@@ -648,7 +648,7 @@ const Header: React.FC = () => {
                                             </div>
                                         </NavLink>
                                     </li>
-                                {/* )} */}
+                                )}
                                 {has_auth_level && (
                                     <>
                                         <li className={`menu nav-item relative ${selected === '/Admin/Group' ? 'active-nav-item' : ''}`} onClick={() => handleSelect('/Admin/Group')}>
