@@ -2297,7 +2297,7 @@ const AddTaxiBookings: React.FC = () => {
                                     )}
                                 </Tab>
                             )}
-                            {/* {Employee_admin_id && emp_is_radio == '1' && ( */}
+                            {Employee_admin_id && emp_is_radio == '1' && (
                             <Tab as={Fragment}>
                                 {({ selected }) => (
                                     <button
@@ -2308,7 +2308,7 @@ const AddTaxiBookings: React.FC = () => {
                                     </button>
                                 )}
                             </Tab>
-                            {/* )} */}
+                            )}
                         </Tab.List>
                         <Tab.Panels>
                             {emp_is_local == '1' && (
@@ -3070,7 +3070,7 @@ const AddTaxiBookings: React.FC = () => {
                                     </form>
                                 </Tab.Panel>
                             )}
-                            {/* {Employee_admin_id && emp_is_radio == '1' && ( */}
+                            {Employee_admin_id && emp_is_radio == '1' && (
                             <Tab.Panel>
                                 <form className="space-y-0.5 ml-3 " onSubmit={validateForm3}>
                                     <div className="grid lg:grid-cols-2  p-2 gap-5 Add_form">
@@ -3362,7 +3362,7 @@ const AddTaxiBookings: React.FC = () => {
                                 )} */}
                                 </form>
                             </Tab.Panel>
-                            {/* )} */}
+                            )}
                         </Tab.Panels>
                     </Tab.Group>
                 </div>
