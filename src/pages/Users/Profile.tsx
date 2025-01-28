@@ -524,106 +524,230 @@ const Profile: React.FC = () => {
                             </ul>
                    
                             {(userRole === 'spoc' || userRole === 'employee') && (
-  <div className="flex flex-col items-center mt-10">
-    <h6 className="font-medium text-indigo-600">
-      {userRole ? userRole.charAt(0).toUpperCase() + userRole.slice(1) : 'Guest'} Access
-    </h6>
-    <div className="grid grid-cols-4 gap-4 mt-4">
-    {is_bus && (
-        <div className="flex flex-col items-center">
-          <i className="fas fa-bus text-2xs text-blue-500"></i>
-          <span className="text-xs">Bus</span>
-        </div>
-      )}
-      {is_flight && (
-        <div className="flex flex-col items-center">
-          <i className="fas fa-plane text-2xs text-green-500"></i>
-          <span className="text-xs">Flight</span>
-        </div>
-      )}
-      {is_hotel && (
-        <div className="flex flex-col items-center">
-          <i className="fas fa-hotel text-2xs text-purple-500"></i>
-          <span className="text-xs">Hotel</span>
-        </div>
-      )}
-        {is_outstation && (
-        <div className="flex flex-col items-center">
-          <i className="fas fa-car text-2xs text-red-500"></i>
-          <span className="text-xs">Outstation</span>
-        </div>
-      )}
-      {is_local && (
-        <div className="flex flex-col items-center">
-          <i className="fas fa-car text-2xs text-yellow-500"></i>
-          <span className="text-xs">Local</span>
-        </div>
-      )}
+//   <div className="flex flex-col items-center mt-10">
+//     <h6 className="font-medium text-indigo-600">
+//       {userRole ? userRole.charAt(0).toUpperCase() + userRole.slice(1) : 'Guest'} Access
+//     </h6>
+//     <div className="grid grid-cols-4 gap-4 mt-4">
+//     {is_bus && (
+//         <div className="flex flex-col items-center">
+//           <i className="fas fa-bus text-2xs text-blue-500"></i>
+//           <span className="text-xs">Bus</span>
+//         </div>
+//       )}
+//       {is_flight && (
+//         <div className="flex flex-col items-center">
+//           <i className="fas fa-plane text-2xs text-green-500"></i>
+//           <span className="text-xs">Flight</span>
+//         </div>
+//       )}
+//       {is_hotel && (
+//         <div className="flex flex-col items-center">
+//           <i className="fas fa-hotel text-2xs text-purple-500"></i>
+//           <span className="text-xs">Hotel</span>
+//         </div>
+//       )}
+//         {is_outstation && (
+//         <div className="flex flex-col items-center">
+//           <i className="fas fa-car text-2xs text-red-500"></i>
+//           <span className="text-xs">Outstation</span>
+//         </div>
+//       )}
+//       {is_local && (
+//         <div className="flex flex-col items-center">
+//           <i className="fas fa-car text-2xs text-yellow-500"></i>
+//           <span className="text-xs">Local</span>
+//         </div>
+//       )}
       
-      {is_radio && (
-        <div className="flex flex-col items-center">
-          <i className="fas fa-car text-2xs text-pink-500"></i>
-          <span className="text-xs">Radio</span>
-        </div>
-      )}
+//       {is_radio && (
+//         <div className="flex flex-col items-center">
+//           <i className="fas fa-car text-2xs text-pink-500"></i>
+//           <span className="text-xs">Radio</span>
+//         </div>
+//       )}
     
-      {is_train && (
-        <div className="flex flex-col items-center">
-          <i className="fas fa-train text-2xs text-indigo-500"></i>
-          <span className="text-xs">Train</span>
+//       {is_train && (
+//         <div className="flex flex-col items-center">
+//           <i className="fas fa-train text-2xs text-indigo-500"></i>
+//           <span className="text-xs">Train</span>
+//         </div>
+//       )}
+//     </div>
+//   </div>
+<div className="max-w-lg mx-auto pt-2 bg-white mt-2 ">
+  <h6 className="font-medium text-indigo-600 text-center">
+    {userRole ? userRole.charAt(0).toUpperCase() + userRole.slice(1) : 'Guest'} Access
+  </h6>
+  <div className="grid grid-cols-3 sm:grid-cols-4  mt-4">
+    {is_bus && (
+      <div className="flex flex-col items-center text-center">
+        <div className="flex items-center justify-center w-10 h-10 bg-blue-100 text-blue-500 rounded-full shadow-sm">
+          <i className="fas fa-bus text-xl"></i>
         </div>
-      )}
-    </div>
+        <span className="mt-2 text-xs text-black-500 font-semibold ">Bus</span>
+      </div>
+    )}
+    {is_flight && (
+      <div className="flex flex-col items-center text-center">
+        <div className="flex items-center justify-center w-10 h-10 bg-green-100 text-green-500 rounded-full shadow-sm">
+          <i className="fas fa-plane text-xl"></i>
+        </div>
+        <span className="mt-2 text-xs text-black-500 font-semibold ">Flight</span>
+      </div>
+    )}
+    {is_hotel && (
+      <div className="flex flex-col items-center text-center">
+        <div className="flex items-center justify-center w-10 h-10 bg-purple-100 text-purple-500 rounded-full shadow-sm">
+          <i className="fas fa-hotel text-xl"></i>
+        </div>
+        <span className="mt-2 text-xs text-black-500 font-semibold ">Hotel</span>
+      </div>
+    )}
+      {is_train && (
+      <div className="flex flex-col items-center text-center">
+        <div className="flex items-center justify-center w-10 h-10 bg-indigo-100 text-indigo-500 rounded-full shadow-sm">
+          <i className="fas fa-train text-xl"></i>
+        </div>
+        <span className="mt-2 text-xs text-black-500 font-semibold ">Train</span>
+      </div>
+    )}
+    {is_outstation && (
+      <div className="flex flex-col items-center text-center ">
+        <div className="flex items-center justify-center w-10 h-10 bg-red-100 text-red-500 rounded-full shadow-sm">
+          <i className="fas fa-car text-xl"></i>
+        </div>
+        <span className="mt-2 text-xs text-black-500 font-semibold ">Outstation</span>
+      </div>
+    )}
+    {is_local && (
+      <div className="flex flex-col items-center text-center ">
+        <div className="flex items-center justify-center w-10 h-10 bg-yellow-100 text-yellow-500 rounded-full shadow-sm">
+          <i className="fas fa-car text-xl"></i>
+        </div>
+        <span className="mt-2 text-xs text-black-500 font-semibold ">Local</span>
+      </div>
+    )}
+    {is_radio && (
+      <div className="flex flex-col items-center text-center ">
+        <div className="flex items-center justify-center w-10 h-10 bg-pink-100 text-pink-500 rounded-full shadow-sm">
+          <i className="fas fa-car text-xl"></i>
+        </div>
+        <span className="mt-2 text-xs text-black-500 font-semibold ">Radio</span>
+      </div>
+    )}
+  
   </div>
+</div> 
+
 )}
 
 {/* Admin, Approver 1, Approver 2 */}
 {(userRole === 'admin' || userRole === 'approver1' || userRole === 'approver2') && (
-  <div className="flex flex-col items-center mt-10">
-    <h6 className="font-medium text-indigo-600">
-    {userRole ? userRole.charAt(0).toUpperCase() + userRole.slice(1) : 'Guest'} Services
-    </h6>
-    <div className="grid grid-cols-4 gap-4 mt-4">
+//   <div className="flex flex-col items-center mt-10">
+//     <h6 className="font-medium text-indigo-600">
+//     {userRole ? userRole.charAt(0).toUpperCase() + userRole.slice(1) : 'Guest'} Services
+//     </h6>
+//     <div className="grid grid-cols-4 gap-4 mt-4">
       
-        <div className="flex flex-col items-center">
-          <i className="fas fa-bus text-2xs text-blue-500"></i>
-          <span className="text-xs">Bus</span>
-        </div>
+//         <div className="flex flex-col items-center">
+//           <i className="fas fa-bus text-2xs text-blue-500"></i>
+//           <span className="text-xs">Bus</span>
+//         </div>
     
       
-        <div className="flex flex-col items-center">
-          <i className="fas fa-plane text-2xs text-green-500"></i>
-          <span className="text-xs">Flight</span>
-        </div>
+//         <div className="flex flex-col items-center">
+//           <i className="fas fa-plane text-2xs text-green-500"></i>
+//           <span className="text-xs">Flight</span>
+//         </div>
      
-        <div className="flex flex-col items-center">
-          <i className="fas fa-hotel text-2xs text-purple-500"></i>
-          <span className="text-xs">Hotel</span>
-        </div>
+//         <div className="flex flex-col items-center">
+//           <i className="fas fa-hotel text-2xs text-purple-500"></i>
+//           <span className="text-xs">Hotel</span>
+//         </div>
    
-        <div className="flex flex-col items-center">
-          <i className="fas fa-car text-2xs text-yellow-500"></i>
-          <span className="text-xs">Local</span>
-        </div>
+//         <div className="flex flex-col items-center">
+//           <i className="fas fa-car text-2xs text-yellow-500"></i>
+//           <span className="text-xs">Local</span>
+//         </div>
      
        
       
-        <div className="flex flex-col items-center">
-          <i className="fas fa-car text-2xs text-pink-500"></i>
-          <span className="text-xs">Radio</span>
-        </div>
+//         <div className="flex flex-col items-center">
+//           <i className="fas fa-car text-2xs text-pink-500"></i>
+//           <span className="text-xs">Radio</span>
+//         </div>
     
-        <div className="flex flex-col items-center">
-          <i className="fas fa-train text-2xs text-indigo-500"></i>
-          <span className="text-xs">Train</span>
-        </div>
-        <div className="flex flex-col items-center">
-          <i className="fas fa-car text-2xs text-red-500"></i>
-          <span className="text-xs">Outstation</span>
-        </div>
+//         <div className="flex flex-col items-center">
+//           <i className="fas fa-train text-2xs text-indigo-500"></i>
+//           <span className="text-xs">Train</span>
+//         </div>
+//         <div className="flex flex-col items-center">
+//           <i className="fas fa-car text-2xs text-red-500"></i>
+//           <span className="text-xs">Outstation</span>
+//         </div>
     
-    </div>
+//     </div>
+//   </div>
+<div className="max-w-lg mx-auto pt-2 bg-white mt-2 ">
+  <h6 className="font-medium text-indigo-600 text-center">
+    {userRole ? userRole.charAt(0).toUpperCase() + userRole.slice(1) : 'Guest'} Access
+  </h6>
+  <div className="grid grid-cols-3 sm:grid-cols-4  mt-4">
+    
+      <div className="flex flex-col items-center text-center">
+        <div className="flex items-center justify-center w-10 h-10 bg-blue-100 text-blue-500 rounded-full shadow-sm">
+          <i className="fas fa-bus text-xl"></i>
+        </div>
+        <span className="mt-2 text-xs text-black-500 font-semibold ">Bus</span>
+      </div>
+    
+      <div className="flex flex-col items-center text-center">
+        <div className="flex items-center justify-center w-10 h-10 bg-green-100 text-green-500 rounded-full shadow-sm">
+          <i className="fas fa-plane text-xl"></i>
+        </div>
+        <span className="mt-2 text-xs text-black-500 font-semibold ">Flight</span>
+      </div>
+    
+      <div className="flex flex-col items-center text-center">
+        <div className="flex items-center justify-center w-10 h-10 bg-purple-100 text-purple-500 rounded-full shadow-sm">
+          <i className="fas fa-hotel text-xl"></i>
+        </div>
+        <span className="mt-2 text-xs text-black-500 font-semibold ">Hotel</span>
+      </div>
+    
+      <div className="flex flex-col items-center text-center">
+        <div className="flex items-center justify-center w-10 h-10 bg-indigo-100 text-indigo-500 rounded-full shadow-sm">
+          <i className="fas fa-train text-xl"></i>
+        </div>
+        <span className="mt-2 text-xs text-black-500 font-semibold ">Train</span>
+      </div>
+    
+      <div className="flex flex-col items-center text-center pl-12 ml-4">
+        <div className="flex items-center justify-center w-10 h-10 bg-red-100 text-red-500 rounded-full shadow-sm">
+          <i className="fas fa-car text-xl"></i>
+        </div>
+        <span className="mt-2 text-xs text-black-500 font-semibold ">Outstation</span>
+      </div>
+
+    
+      <div className="flex flex-col items-center text-center pl-12 ml-4">
+        <div className="flex items-center justify-center w-10 h-10 bg-yellow-100 text-yellow-500 rounded-full shadow-sm">
+          <i className="fas fa-car text-xl"></i>
+        </div>
+        <span className="mt-2 text-xs text-black-500 font-semibold ">Local</span>
+      </div>
+    
+      <div className="flex flex-col items-center text-center pl-12 ml-4">
+        <div className="flex items-center justify-center w-10 h-10 bg-pink-100 text-pink-500 rounded-full shadow-sm">
+          <i className="fas fa-car text-xl"></i>
+        </div>
+        <span className="mt-2 text-xs text-black-500 font-semibold ">Radio</span>
+      </div>
+    
+  
   </div>
+</div>
 )}
  </div> 
 

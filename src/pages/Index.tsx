@@ -205,7 +205,7 @@ if (userAgent.includes('Edg/')) {
             });
 
             const responseData = await response.json();
-
+            
             if (responseData.success === '1') {
                 // OTP sent successfully, store the validation code
                 setValidationCode(responseData.response.validation_code);

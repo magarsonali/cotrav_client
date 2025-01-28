@@ -13,7 +13,7 @@ const App = () => {
     const [hasError, setHasError] = useState(false);
   
     useEffect(() => {
-      fetch("https://demo.cotrav.co/")
+      fetch("https://portal.cotrav.co/")
         .then((response) => {
           if (!response.ok) throw new Error("Network response was not ok");
           return response.json();

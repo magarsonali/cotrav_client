@@ -46,6 +46,17 @@ padding: 0px !important;
 .css-19bb58m{
     margin: -3px !important;
 }
+/* .css-13cymwt-control{
+    background-color: none !important;
+    border-radius:6px !important;
+} */
+.css-t3ipsp-control{
+    background-color: transparent !important;
+}
+.select-label{
+    background-color: white !important;
+    z-index: 999999999;
+}
 
 .css-t3ipsp-control:hover{
     border-color: #785eff !important;

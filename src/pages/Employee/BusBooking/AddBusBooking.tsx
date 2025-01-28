@@ -80,12 +80,20 @@ interface Employee {
     id_proof_no: string;
     people_name: string;
 }
+interface budget {
+    taxi_budget: string;
+    bus_budget: string;
+    flight_budget: string;
+    hotel_budget: string;
+    train_budget: string;
+
+}
 const AddBusBookings: React.FC = () => {
     useAuth();
     const navigate = useNavigate();
     const [numberOfEmployees, setNumberOfEmployees] = useState(1);
     const access_token = localStorage.getItem('employee_access_token');
-    const admin_id = localStorage.getItem('employee_admin_id');
+    const admin_id = localStorage.getItem('employee_admin_id') || '';
     const Employee_admin_id = localStorage.getItem('employee_admin_id') == '1';
     const subgroup_id = localStorage.getItem('employee_subgroup_id');
     const group_id = localStorage.getItem('employee_group_id');
@@ -94,7 +102,7 @@ const AddBusBookings: React.FC = () => {
     const [asseCity, setAsseCity] = useState<Assessment_city[]>([]);
     const [employee, setEmployee] = useState<Employee[]>([]);
     const [modal1, setModal1] = useState(false);
-
+    const [budget, setbudget] = useState<budget>();
     const [reqerrors, setReqErrors] = useState<Partial<InputState>>({});
     // const isRtl = useSelector((state: IRootState) => state.themeConfig.rtlClass) === 'rtl' ? true : false;
     const currentRole = localStorage.getItem('currentRole');
@@ -220,6 +228,45 @@ const AddBusBookings: React.FC = () => {
             return newErrors;
         });
     };
+
+    useEffect(() => {
+        // Fetch data from API
+        fetchData3();
+    }, []);
+    const fetchData3 = async () => {
+        try {
+            // setloading(true);
+            if (access_token) {
+                
+                const formData = new URLSearchParams();
+                formData.append('access_token', access_token);
+                formData.append('admin_id',admin_id)
+                
+                //console.log(JSON.stringify({ access_token, status }));
+                const response = await fetch(`${API_BASE_URL}/allTravelPolicy`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/x-www-form-urlencoded',
+                    },
+                    body: formData.toString(),
+                });
+
+                if (!response.ok) {
+                    throw new Error('Network response was not ok');
+                }
+
+                const responseData = await response.json();
+                const data = responseData.result[0];
+                //  console.log(data)
+                 setbudget(data);
+                // console.log(responseData);
+
+            }
+        } catch (error) {
+            // console.error('Error fetching data');
+        }
+    }; 
+
     useEffect(() => {
         fetchCode();
     }, []);
@@ -561,7 +608,7 @@ const AddBusBookings: React.FC = () => {
         const minutes = String(date.getMinutes()).padStart(2, '0');
         return `${year}-${month}-${day} ${hours}:${minutes}`;
     };
- 
+
 
     const selectStyles = {
         option: (styles: any, { isSelected }: any) => ({
@@ -575,7 +622,7 @@ const AddBusBookings: React.FC = () => {
             fontSize: 10,
             color: 'black', // Change text color of selected option in input box
         }),
-        
+
     };
     const handleClear = () => {
         setModal1(false);
@@ -595,22 +642,22 @@ const AddBusBookings: React.FC = () => {
 
     const preview = () => {
         if (checkAllFieldsFilled()) {
-          
-                const PickcupLocationElement = document.getElementById('pickupLocation') as HTMLInputElement;
-                const Pickup = PickcupLocationElement.value;
-        
-                const DropocationElement = document.getElementById('dropLocation') as HTMLInputElement;
-                const Drop = DropocationElement.value;
-                if (Pickup === Drop) {
-                    Swal.fire({
-                        // icon: 'warning',
-                        title: 'Invalid Selection',
-                        text: 'Pickup and Drop City cannot be the same. Please select different locations.',
-                        confirmButtonText: 'OK',
-                        customClass: 'sweet-alerts',
-                    });
-                    return; // Stop execution if the locations are the same
-                
+
+            const PickcupLocationElement = document.getElementById('pickupLocation') as HTMLInputElement;
+            const Pickup = PickcupLocationElement.value;
+
+            const DropocationElement = document.getElementById('dropLocation') as HTMLInputElement;
+            const Drop = DropocationElement.value;
+            if (Pickup === Drop) {
+                Swal.fire({
+                    // icon: 'warning',
+                    title: 'Invalid Selection',
+                    text: 'Pickup and Drop City cannot be the same. Please select different locations.',
+                    confirmButtonText: 'OK',
+                    customClass: 'sweet-alerts',
+                });
+                return; // Stop execution if the locations are the same
+
             }
             setModal1(true);
         } else {
@@ -690,49 +737,50 @@ const AddBusBookings: React.FC = () => {
                                             <h6 className="font-semibold text-sm">Your Travel Policy Details</h6>
                                             {/* <br></br> */}
                                             <table className="table-auto w-full">
-                                                <tr className="">
-                                                    <th className="border border-gray-300 text-xs px-4 py-2">Booking Type</th>
-                                                    <th className="border border-gray-300 text-xs px-4 py-2">Maximum Limit</th>
-                                                    <th className="border border-gray-300 text-xs px-4 py-2">Eligibility/Details</th>
-                                                </tr>
-
-                                                <tbody className="table_border">
+                                                {budget && (
+                                                <tbody className="">
+                                                    <tr className="">
+                                                        <th className="border border-gray-300 text-xs px-4 py-2">Booking Type</th>
+                                                        <th className="border border-gray-300 text-xs px-4 py-2">Maximum Limit</th>
+                                                        <th className="border border-gray-300 text-xs px-4 py-2">Eligibility/Details</th>
+                                                    </tr>
                                                     {employee_is_hotel && (
                                                         <tr>
                                                             <td className="border border-gray-300 text-xs px-4 py-2">Accommodation</td>
-                                                            <td className="border border-gray-300 text-xs px-4 py-2">NA</td>
+                                                            <td className="border border-gray-300 text-xs px-4 py-2">{budget.hotel_budget}</td>
                                                             <td className="border border-gray-300 text-xs px-4 py-2">NA</td>
                                                         </tr>
                                                     )}
                                                     {employee_is_flight && (
                                                         <tr>
                                                             <td className="border border-gray-300 text-xs px-4 py-2">Flights</td>
-                                                            <td className="border border-gray-300 text-xs px-4 py-2">NA</td>
+                                                            <td className="border border-gray-300 text-xs px-4 py-2">{budget.flight_budget}</td>
                                                             <td className="border border-gray-300 text-xs px-4 py-2">NA</td>
                                                         </tr>
                                                     )}
                                                     {(employee_is_local || employee_is_outstation || employee_is_radio) && (
                                                         <tr>
                                                             <td className="border border-gray-300 text-xs px-4 py-2">Cab/Car Rentals</td>
-                                                            <td className="border border-gray-300 text-xs px-4 py-2">NA</td>
+                                                            <td className="border border-gray-300 text-xs px-4 py-2">{budget.taxi_budget}</td>
                                                             <td className="border border-gray-300 text-xs px-4 py-2">NA</td>
                                                         </tr>
                                                     )}
                                                     {employee_is_train && (
                                                         <tr>
                                                             <td className="border border-gray-300 text-xs px-4 py-2">Train Travel</td>
-                                                            <td className="border border-gray-300 text-xs px-4 py-2">NA</td>
+                                                            <td className="border border-gray-300 text-xs px-4 py-2">{budget.train_budget}</td>
                                                             <td className="border border-gray-300 text-xs px-4 py-2">NA</td>
                                                         </tr>
                                                     )}
                                                     {employee_is_bus && (
                                                         <tr>
                                                             <td className="border border-gray-300 text-xs px-4 py-2">Bus Travel</td>
-                                                            <td className="border border-gray-300 text-xs px-4 py-2">NA</td>
+                                                            <td className="border border-gray-300 text-xs px-4 py-2">{budget.bus_budget}</td>
                                                             <td className="border border-gray-300 text-xs px-4 py-2">NA</td>
                                                         </tr>
                                                     )}
                                                 </tbody>
+                                                )}
                                             </table>
                                             <br></br>
                                             <h6 className="font-semibold">Important Notes</h6>
@@ -758,37 +806,14 @@ const AddBusBookings: React.FC = () => {
                                                 <span className="font-bold"> CoTrav Relationship Manage</span> or <span className="font-bold">Support Team at </span>:
                                             </p><br></br>
                                             <table className="table-auto w-full">
-                                            <tbody className="">
-                                                {employee_is_flight && (
-                                                <tr className="">
-                                                    <th className="border border-gray-300 text-xs px-4 py-2">Flight</th>
-                                                    <td className="border border-gray-300 text-xs px-4 py-2">flight@cotrav.co</td>
-                                                    
-                                                </tr>
-                                                )}
-                                                {employee_is_hotel && (
-                                                <tr className="">
-                                                    <th className="border border-gray-300 text-xs px-4 py-2">Hotel</th>
-                                                    <td className="border border-gray-300 text-xs px-4 py-2">hotel@cotrav.co</td>
-                                                    
-                                                </tr>
-                                                )}
-                                              {(employee_is_local || employee_is_outstation || employee_is_radio) && (
-                                                <tr className="">
-                                                    <th className="border border-gray-300 text-xs px-4 py-2">Cab</th>
-                                                    <td className="border border-gray-300 text-xs px-4 py-2">cab@cotrav.co</td>
-                                                    
-                                                </tr>
-                                                )}
-                                                {(employee_is_bus || employee_is_train) && (
-                                                <tr className="">
-                                                    <th className="border border-gray-300 text-xs px-4 py-2">Bus/Train</th>
-                                                    <td className="border border-gray-300 text-xs px-4 py-2">bus-train@cotrav.co</td>
-                                                    
-                                                </tr>
-                                                )}
+                                                <tbody className="">
+                                                    {employee_is_flight && (
+                                                        <tr className="">
+                                                            <th className="border border-gray-300 text-xs px-4 py-2">Flight</th>
+                                                            <td className="border border-gray-300 text-xs px-4 py-2">flight@cotrav.co</td>
 
-                                                      
+                                                        </tr>
+                                                    )}
                                                     {employee_is_hotel && (
                                                         <tr className="">
                                                             <th className="border border-gray-300 text-xs px-4 py-2">Hotel</th>
@@ -806,10 +831,13 @@ const AddBusBookings: React.FC = () => {
                                                     {(employee_is_bus || employee_is_train) && (
                                                         <tr className="">
                                                             <th className="border border-gray-300 text-xs px-4 py-2">Bus/Train</th>
-                                                            <td className="border border-gray-300 text-xs px-4 py-2">ticketing@cotrav.co</td>
+                                                            <td className="border border-gray-300 text-xs px-4 py-2">bus-train@cotrav.co</td>
 
                                                         </tr>
                                                     )}
+
+
+                                                  
 
 
 
@@ -1380,8 +1408,9 @@ const AddBusBookings: React.FC = () => {
 
                     <br></br>
                     <div className="text-center">
-                        <input type="checkbox" className="form-checkbox w-3 h-3" onClick={handleTrvaelPolicy} />
+                    <a className='blue-text underline hover:text-sm cursor-pointer' onClick={handleTrvaelPolicy} >
                         Travel Policy
+                        </a>
                     </div>
 
                     {is_bus_0 && <h6 className="red-text text-center">You do not have access to request Bus Booking.</h6>}

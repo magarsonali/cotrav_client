@@ -37,13 +37,19 @@ interface RowData {
     Age: string;
     band: string;
     department: string;
-    designation: string;
+    designation_id: string;
 }
 interface PickupOption {
     value: string;
     label: string;
 }
+interface DesignationOptions {
+    value: string;
+    label: string;
+}
 interface InputState {
+    designation: any;
+
     people_name: string;
     people_email: string;
     people_cid: string;
@@ -58,7 +64,7 @@ interface InputState {
     Age: string;
     band: string;
     department: string;
-    designation: string;
+    designation_id: string;
     id: string;
     has_booking_access: string[]; 
     subgroup_name: string;
@@ -104,7 +110,8 @@ const Employee: React.FC = () => {
     const access_token = localStorage.getItem('admin_access_token');
     const [sortStatus, setSortStatus] = useState<DataTableSortStatus>({ columnAccessor: 'reference_no', direction: 'asc' });
     const [loading, setLoading] = useState(true); // State to track loading
-
+    const currentRole = localStorage.getItem('currentRole');
+    const admin_id =localStorage.getItem(`${currentRole}_admin_id`)|| "";
     const [inputValues, setInputValues] = useState<InputState>({
         people_name: '',
         people_email: '',
@@ -119,11 +126,12 @@ const Employee: React.FC = () => {
         Age: '',
         band: '',
         department: '',
-        designation: '',
+        designation_id: '',
         id: '',
         spoc_id: '',
         subgroup_name: '',
         has_booking_access: [],
+        designation:'',
     });
 
     useEffect(() => {
@@ -241,7 +249,47 @@ const Employee: React.FC = () => {
         value: spoc.id,
         label: `${spoc.user_name} (${spoc.subgroup_name})`,
     }));
+    
+    const [designation, setdesignation] = useState<DesignationOptions[]>([]);
+    const [selectedDesignationId, setSelectedDesignationId] = useState<string|null>(null);
+    useEffect(() => {
+        fetchdesignationData();
+    }, []);
 
+    const fetchdesignationData  = async () => {
+        try {
+            if (access_token) {
+                const formData = new URLSearchParams();
+                // formData.append('access_token', access_token);
+                formData.append('admin_id',admin_id);
+                const response = await fetch(`${API_BASE_URL}/allDesignations`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/x-www-form-urlencoded',
+                    },
+                    body: formData.toString(),
+                });
+
+                if (!response.ok) {
+                    throw new Error('Network response was not ok');
+                }
+
+                const responseData = await response.json();
+                const formatted: DesignationOptions[] = responseData.result.map((designation: any) => ({
+                    value: designation.id,
+                    label: designation.name,
+                }));
+                setdesignation(formatted);
+                console.log(designation)
+            }
+        } catch (error) {
+            console.error('Error fetching Spocs:', error);
+        }
+    };
+    const handledesignation = (selectedOption: DesignationOptions | null) => {
+        setSelectedDesignationId(selectedOption ? selectedOption.value : null);// Update the selected designation ID
+        console.log('Selected Designation ID:', selectedOption ? selectedOption.value : null); // Log the selected ID
+    };
     // Function to fetch cities
     const [PickupOptions, setPickupOptions] = useState<PickupOption[]>([]);
     const fetchCities = async () => {
@@ -382,7 +430,13 @@ const Employee: React.FC = () => {
                 formData.append('home_city', inputValues.Location);
                 formData.append('aadhar_card_number', inputValues.aadhar_card_number);
                 formData.append('is_active', inputValues.is_active);
-                formData.append('has_booking_access', JSON.stringify(selectedIds));
+                formData.append('designation_id',selectedDesignationId||inputValues.designation[0] );
+                const hasBookingAccess =
+                selectedIds.length > 0
+                    ? selectedIds // Use updated values if selected
+                    : inputValues.has_booking_access; // Use default values if unchanged
+    
+                formData.append('has_booking_access',JSON.stringify(hasBookingAccess) );
                 // formData.append('designation',inputValues.designation);
                 // formData.append('department',inputValues.department);
                 // formData.append('band',inputValues.band);
@@ -517,6 +571,7 @@ const Employee: React.FC = () => {
                 formData.append('gender', inputValues.gender);
                 formData.append('home_city', inputValues.Location);
                 formData.append('aadhar_card_number', inputValues.aadhar_card_number);
+                formData.append('designation_id',selectedDesignationId || '');
                 // const servviceid={selectedIds}
                 // console.log(servviceid)
                 formData.append('has_booking_access', JSON.stringify(selectedIds));
@@ -524,7 +579,7 @@ const Employee: React.FC = () => {
                 // formData.append('designation',inputValues.designation);
                 // formData.append('department',inputValues.department);
                 // formData.append('band',inputValues.band);
-                console.log(formData.toString());
+                // console.log(formData.toString());
                 const response = await fetch(`${API_BASE_URL}/addPeople`, {
                     method: 'POST',
                     headers: {
@@ -565,11 +620,12 @@ const Employee: React.FC = () => {
                             Age: '',
                             band: '',
                             department: '',
-                            designation: '',
+                            designation_id: '',
                             id: '',
                             spoc_id: '',
                             subgroup_name: '',
                             has_booking_access: [],
+                            designation:selectedDesignationId,
                         });
                         navigate('/Admin/Employee', { state: { message } });
                     } else {
@@ -606,10 +662,11 @@ const Employee: React.FC = () => {
             Age: rowData.age || '',
             band: rowData.band || '',
             department: rowData.department || '',
-            designation: rowData.designation || '',
+            designation_id: rowData.designation_id|| '',
             id: rowData.id || '',
             subgroup_name: rowData.subgroup_name || '',
             has_booking_access: rowData.booking_access || '',
+            designation: rowData.designation|| '',
 
             //   console.log(has_booking_access);
         };
@@ -620,6 +677,9 @@ const Employee: React.FC = () => {
     };
     const defaultSelectedOptions = serviceTypeOptions.filter(option =>
         inputValues.has_booking_access.includes(option.value)
+    );
+    const defaultDesignationOptions = designation.filter(option =>
+        inputValues.id.includes(option.label)
     );
     // console.log('Selected Spoc Name:', inputValues.spoc_name,);
     // console.log("Available Spocs:", spoc);
@@ -829,11 +889,12 @@ const Employee: React.FC = () => {
             Age: '',
             band: '',
             department: '',
-            designation: '',
+            designation_id: '',
             id: '',
             spoc_id: '',
             subgroup_name: '',
             has_booking_access: [],
+            designation:'',
         });
     };
     const customStyles: StylesConfig = {
@@ -992,12 +1053,14 @@ const Employee: React.FC = () => {
                                                     <label htmlFor="horizontalvalidtill" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                                         Designation
                                                     </label>
-                                                    <input
+                                                    <Select
                                                         id="horizontalvalidtill"
-                                                        type="text"
-                                                        className="form-input"
-                                                        value={inputValues.designation}
-                                                        onChange={(e) => handleInputChange('designation', e.target.value)}
+                                                        className="Select input"
+                                                        options={designation} // Dropdown options
+                                                        onChange={handledesignation}
+                                                        defaultValue={ designation.filter(option =>
+                                                            inputValues.designation.includes(option.value))}
+                                                       
                                                     />
                                                 </div>
 
@@ -1074,7 +1137,8 @@ const Employee: React.FC = () => {
                                                         isMulti={true} // Enable multiple selection
                                                         styles={stylecustom}
                                                         onChange={handleSelectChange}
-                                                        defaultValue={defaultSelectedOptions}
+                                                        defaultValue={ serviceTypeOptions.filter(option =>
+                                                            inputValues.has_booking_access.includes(option.value))}
 
 
                                                     />
@@ -1191,6 +1255,7 @@ const Employee: React.FC = () => {
                                                         id="people_contact"
                                                         type="text"
                                                         className="form-input"
+                                                        placeholder='Employee Contact'
                                                         value={inputValues.people_contact}
                                                         onChange={(e) => handleInputChange('people_contact', e.target.value)}
                                                         onKeyUp={(e) => {
@@ -1227,7 +1292,10 @@ const Employee: React.FC = () => {
                                                     <Select
                                                         id="horizontaldesihnation"
                                                         className="Select input"
-                                                        value={inputValues.designation}
+                                                        options={designation} // Dropdown options
+                                                        onChange={handledesignation}
+                                                        // onChange={(selectedOption) => handleInputChange('designation_id', selectedOption?.value || inputValues.designation_id)}
+                                                        
                                                     // onChange={(e) => handleInputChange('designation', e.target.value)}
                                                     />
                                                 </div>
@@ -1542,11 +1610,11 @@ const Employee: React.FC = () => {
                                             return (
                                                 <div className="table-row">
                                                     <span className="label">Band </span>
-                                                    <span className="data">{row.band ? row.band : 'NA'}</span>
+                                                    <span className="data">{row.band_name ? row.band_name : 'NA'}</span>
                                                 </div>
                                             );
                                         } else {
-                                            return row.band ? row.band : 'NA'; // or return an empty string, or a different JSX element
+                                            return row.band_name ? row.band_name : 'NA'; // or return an empty string, or a different JSX element
                                         }
                                     },
                                 },

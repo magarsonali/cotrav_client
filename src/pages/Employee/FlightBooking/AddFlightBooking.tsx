@@ -78,7 +78,14 @@ interface codeOption {
     value: string;
     label: string;
 }
+interface budget {
+    taxi_budget: string;
+    bus_budget: string;
+    flight_budget: string;
+    hotel_budget: string;
+    train_budget: string;
 
+}
 // function autocomplete(searchQuery) {
 //     const autocompleteList = document.getElementById("autocomplete-list");
 //     autocompleteList.innerHTML = ""; // Clear any previous results
@@ -109,7 +116,7 @@ const AddTaxiBookings: React.FC = () => {
     const navigate = useNavigate();
     // const formState = useFormState();
     const access_token = localStorage.getItem('employee_access_token');
-    const admin_id = localStorage.getItem('employee_admin_id');
+    const admin_id = localStorage.getItem('employee_admin_id') || '';
     const Employee_admin_id = localStorage.getItem('employee_admin_id') == '1';
     const subgroup_id = localStorage.getItem('employee_subgroup_id');
     const group_id = localStorage.getItem('employee_group_id');
@@ -136,16 +143,17 @@ const AddTaxiBookings: React.FC = () => {
     // const [city, setCity] = useState<string>('');
     const isRtl = useSelector((state: IRootState) => state.themeConfig.rtlClass) === 'rtl' ? true : false;
     const [reqerrors, setReqErrors] = useState<Partial<InputState>>({});
-    const [modal1,setModal1]=useState(false);
-     const employee_is_bus = localStorage.getItem('employee_is_bus')=='1';
-        const employee_is_flight = localStorage.getItem('employee_is_flight')=='1';
-        const employee_is_hotel = localStorage.getItem('employee_is_hotel')=='1';
-        const employee_is_local = localStorage.getItem('employee_is_local')=='1';
-        const employee_is_outstation = localStorage.getItem('employee_is_outstation')=='1';
-        const employee_is_radio = localStorage.getItem('employee_is_radio')=='1';
-        const employee_is_train = localStorage.getItem('employee_is_train')=='1';
-        const company_name = localStorage.getItem(`${currentRole}_company_name`) || '';
-        const [modal2, setModal2] = useState(false);
+    const [modal1, setModal1] = useState(false);
+    const [budget, setbudget] = useState<budget>();
+    const employee_is_bus = localStorage.getItem('employee_is_bus') == '1';
+    const employee_is_flight = localStorage.getItem('employee_is_flight') == '1';
+    const employee_is_hotel = localStorage.getItem('employee_is_hotel') == '1';
+    const employee_is_local = localStorage.getItem('employee_is_local') == '1';
+    const employee_is_outstation = localStorage.getItem('employee_is_outstation') == '1';
+    const employee_is_radio = localStorage.getItem('employee_is_radio') == '1';
+    const employee_is_train = localStorage.getItem('employee_is_train') == '1';
+    const company_name = localStorage.getItem(`${currentRole}_company_name`) || '';
+    const [modal2, setModal2] = useState(false);
     const {
         register,
         handleSubmit,
@@ -232,6 +240,43 @@ const AddTaxiBookings: React.FC = () => {
         }
     };
 
+    useEffect(() => {
+        // Fetch data from API
+        fetchData3();
+    }, []);
+    const fetchData3 = async () => {
+        try {
+            // setloading(true);
+            if (access_token) {
+                
+                const formData = new URLSearchParams();
+                formData.append('access_token', access_token);
+                formData.append('admin_id',admin_id)
+                
+                //console.log(JSON.stringify({ access_token, status }));
+                const response = await fetch(`${API_BASE_URL}/allTravelPolicy`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/x-www-form-urlencoded',
+                    },
+                    body: formData.toString(),
+                });
+
+                if (!response.ok) {
+                    throw new Error('Network response was not ok');
+                }
+
+                const responseData = await response.json();
+                const data = responseData.result[0];
+                //  console.log(data)
+                 setbudget(data);
+                // console.log(responseData);
+
+            }
+        } catch (error) {
+            // console.error('Error fetching data');
+        }
+    };
     useEffect(() => {
         fetchCode();
     }, []);
@@ -374,8 +419,8 @@ const AddTaxiBookings: React.FC = () => {
 
             if (access_token && admin_id && subgroup_id && group_id && user_type) {
                 // const token ='f1f3402b6adbcf051f458ade9733abbd';
-               
-                const user_type  ='Employee';
+
+                const user_type = 'Employee';
                 const send_sms = '1';
                 const send_email = '1';
                 const is_cotrav_taxivaxi = '1';
@@ -459,6 +504,7 @@ const AddTaxiBookings: React.FC = () => {
         }),
     };
 
+ 
     const getCurrentDateTime = () => {
         return new Date().toISOString(); // Assuming you want the current date and time in ISO format
     };
@@ -647,23 +693,23 @@ const AddTaxiBookings: React.FC = () => {
         filteredData.forEach((airport: any) => {
             const optionDiv = document.createElement('div');
             optionDiv.textContent = `${airport.airport_municipality} - ${airport.airport_name} (${airport.airport_iata_code})`;
-   
+
             // Add click event to select the option
             optionDiv.addEventListener('click', () => {
                 const selectedText = optionDiv.textContent || '';
                 const selectedIsoCountry = airport.airport_iso_country; // Capture the airport_iso_country
-   
+
                 (searchInput as HTMLInputElement).value = selectedText; // Set input value
                 setFromCity(selectedText); // Update state with the selected airport
                 setFromCityIsoCountry(selectedIsoCountry); // Update state with the selected airport's ISO country
-   
+
                 autocompleteList.innerHTML = ''; // Clear the list after selection
                 autocompleteList.style.display = 'none'; // Hide the dropdown
             });
-   
+
             autocompleteList.appendChild(optionDiv); // Add the option to the list
         });
-   
+
         autocompleteList.style.display = 'block'; // Show the list if there are results
     };
     const SortAirport2 = (searchQuery: string, setToCity: (value: string) => void) => {
@@ -711,75 +757,75 @@ const AddTaxiBookings: React.FC = () => {
         filteredData.forEach((airport: any) => {
             const optionDiv = document.createElement('div');
             optionDiv.textContent = `${airport.airport_municipality} - ${airport.airport_name} (${airport.airport_iata_code})`;
-   
+
             // Add click event to select the option
             optionDiv.addEventListener('click', () => {
                 const selectedText = optionDiv.textContent || '';
                 const selectedIsoCountry = airport.airport_iso_country; // Capture the airport_iso_country
-   
+
                 (searchInput2 as HTMLInputElement).value = selectedText; // Set input value
                 setToCity(selectedText); // Update state with the selected airport
                 setToCityIsoCountry(selectedIsoCountry); // Update state with the selected airport's ISO country
-   
+
                 autocompleteList2.innerHTML = ''; // Clear the list after selection
                 autocompleteList2.style.display = 'none'; // Hide the dropdown
             });
-   
+
             autocompleteList2.appendChild(optionDiv); // Add the option to the list
         });
-   
+
         autocompleteList2.style.display = 'block'; // Show the list if there are results
     };
-   const handleClear=()=>{
-    setModal1(false);
-    setModal2(false);
-   }
-   const requiredFields = ["Trip_Type","class","from_city","to_city","Flight_Type","departure_date","spoc_comment","Preferred","bookingReason"];
+    const handleClear = () => {
+        setModal1(false);
+        setModal2(false);
+    }
+    const requiredFields = ["Trip_Type", "class", "from_city", "to_city", "Flight_Type", "departure_date", "spoc_comment", "Preferred", "bookingReason"];
 
-   // Check if all required fields are filled
-   const checkAllFieldsFilled = () => {
-       const values = watch();
-   
-       if (has_assessment_codes && !values.assessment_code && !values.assessment_city) return false;
-       if(Return && !values.Return_DateTime) return false;
-     
-       return requiredFields.every((field) => values[field]);
-   
-   };
+    // Check if all required fields are filled
+    const checkAllFieldsFilled = () => {
+        const values = watch();
 
-   // Watch changes to field values and update modal1 state
-   
-const preview=()=>{
- 
-       if (checkAllFieldsFilled()) {
-        if (FromCity === ToCity) {
-            Swal.fire({
-                // icon: 'warning',
-                title: 'Invalid Selection',
-                text: 'From and To Airport cannot be the same. Please select different Airport.',
-                confirmButtonText: 'OK',
-                customClass: 'sweet-alerts',
-            });
-            return; // Stop execution if the locations are the same
+        if (has_assessment_codes && !values.assessment_code && !values.assessment_city) return false;
+        if (Return && !values.Return_DateTime) return false;
+
+        return requiredFields.every((field) => values[field]);
+
+    };
+
+    // Watch changes to field values and update modal1 state
+
+    const preview = () => {
+
+        if (checkAllFieldsFilled()) {
+            if (FromCity === ToCity) {
+                Swal.fire({
+                    // icon: 'warning',
+                    title: 'Invalid Selection',
+                    text: 'From and To Airport cannot be the same. Please select different Airport.',
+                    confirmButtonText: 'OK',
+                    customClass: 'sweet-alerts',
+                });
+                return; // Stop execution if the locations are the same
+            }
+
+            setModal1(true);
+        } else {
+            setModal1(false);
         }
+    }
 
-           setModal1(true);
-       } else {
-           setModal1(false);
-       }
-   }
-
-   function formatDate2(date: string | Date): string {
-    const options: Intl.DateTimeFormatOptions = { day: '2-digit', month: 'short', year: 'numeric' };
-    return new Date(date).toLocaleDateString('en-GB', options);
-}
-const handleTrvaelPolicy = () => {
-    setModal2(true);
-};
+    function formatDate2(date: string | Date): string {
+        const options: Intl.DateTimeFormatOptions = { day: '2-digit', month: 'short', year: 'numeric' };
+        return new Date(date).toLocaleDateString('en-GB', options);
+    }
+    const handleTrvaelPolicy = () => {
+        setModal2(true);
+    };
     return (
         <><div className="mb-5">
             <Transition appear show={modal2} as={Fragment}>
-                <Dialog as="div" open={modal2} onClose={() => { } }>
+                <Dialog as="div" open={modal2} onClose={() => { }}>
                     <Transition.Child
                         as={Fragment}
                         enter="ease-out duration-300"
@@ -812,7 +858,7 @@ const handleTrvaelPolicy = () => {
                                             style={{ color: 'red' }}
                                             onClick={() => {
                                                 handleClear();
-                                            } }
+                                            }}
                                         >
                                             <IconX />
                                         </button>
@@ -828,49 +874,50 @@ const handleTrvaelPolicy = () => {
                                         <h6 className="font-semibold text-sm">Your Travel Policy Details</h6>
                                         {/* <br></br> */}
                                         <table className="table-auto w-full">
-                                            <tr className="">
-                                                <th className="border border-gray-300 text-xs px-4 py-2">Booking Type</th>
-                                                <th className="border border-gray-300 text-xs px-4 py-2">Maximum Limit</th>
-                                                <th className="border border-gray-300 text-xs px-4 py-2">Eligibility/Details</th>
-                                            </tr>
-
-                                            <tbody className="table_border">
-                                                {employee_is_hotel && (
-                                                    <tr>
-                                                        <td className="border border-gray-300 text-xs px-4 py-2">Accommodation</td>
-                                                        <td className="border border-gray-300 text-xs px-4 py-2">NA</td>
-                                                        <td className="border border-gray-300 text-xs px-4 py-2">NA</td>
+                                            {budget && (
+                                                <tbody className="">
+                                                    <tr className="">
+                                                        <th className="border border-gray-300 text-xs px-4 py-2">Booking Type</th>
+                                                        <th className="border border-gray-300 text-xs px-4 py-2">Maximum Limit</th>
+                                                        <th className="border border-gray-300 text-xs px-4 py-2">Eligibility/Details</th>
                                                     </tr>
-                                                )}
-                                                {employee_is_flight && (
-                                                    <tr>
-                                                        <td className="border border-gray-300 text-xs px-4 py-2">Flights</td>
-                                                        <td className="border border-gray-300 text-xs px-4 py-2">NA</td>
-                                                        <td className="border border-gray-300 text-xs px-4 py-2">NA</td>
-                                                    </tr>
-                                                )}
-                                                {(employee_is_local || employee_is_outstation || employee_is_radio) && (
-                                                    <tr>
-                                                        <td className="border border-gray-300 text-xs px-4 py-2">Cab/Car Rentals</td>
-                                                        <td className="border border-gray-300 text-xs px-4 py-2">NA</td>
-                                                        <td className="border border-gray-300 text-xs px-4 py-2">NA</td>
-                                                    </tr>
-                                                )}
-                                                {employee_is_train && (
-                                                    <tr>
-                                                        <td className="border border-gray-300 text-xs px-4 py-2">Train Travel</td>
-                                                        <td className="border border-gray-300 text-xs px-4 py-2">NA</td>
-                                                        <td className="border border-gray-300 text-xs px-4 py-2">NA</td>
-                                                    </tr>
-                                                )}
-                                                {employee_is_bus && (
-                                                    <tr>
-                                                        <td className="border border-gray-300 text-xs px-4 py-2">Bus Travel</td>
-                                                        <td className="border border-gray-300 text-xs px-4 py-2">NA</td>
-                                                        <td className="border border-gray-300 text-xs px-4 py-2">NA</td>
-                                                    </tr>
-                                                )}
-                                            </tbody>
+                                                    {employee_is_hotel && (
+                                                        <tr>
+                                                            <td className="border border-gray-300 text-xs px-4 py-2">Accommodation</td>
+                                                            <td className="border border-gray-300 text-xs px-4 py-2">{budget.hotel_budget}</td>
+                                                            <td className="border border-gray-300 text-xs px-4 py-2">NA</td>
+                                                        </tr>
+                                                    )}
+                                                    {employee_is_flight && (
+                                                        <tr>
+                                                            <td className="border border-gray-300 text-xs px-4 py-2">Flights</td>
+                                                            <td className="border border-gray-300 text-xs px-4 py-2">{budget.flight_budget}</td>
+                                                            <td className="border border-gray-300 text-xs px-4 py-2">NA</td>
+                                                        </tr>
+                                                    )}
+                                                    {(employee_is_local || employee_is_outstation || employee_is_radio) && (
+                                                        <tr>
+                                                            <td className="border border-gray-300 text-xs px-4 py-2">Cab/Car Rentals</td>
+                                                            <td className="border border-gray-300 text-xs px-4 py-2">{budget.taxi_budget}</td>
+                                                            <td className="border border-gray-300 text-xs px-4 py-2">NA</td>
+                                                        </tr>
+                                                    )}
+                                                    {employee_is_train && (
+                                                        <tr>
+                                                            <td className="border border-gray-300 text-xs px-4 py-2">Train Travel</td>
+                                                            <td className="border border-gray-300 text-xs px-4 py-2">{budget.train_budget}</td>
+                                                            <td className="border border-gray-300 text-xs px-4 py-2">NA</td>
+                                                        </tr>
+                                                    )}
+                                                    {employee_is_bus && (
+                                                        <tr>
+                                                            <td className="border border-gray-300 text-xs px-4 py-2">Bus Travel</td>
+                                                            <td className="border border-gray-300 text-xs px-4 py-2">{budget.bus_budget}</td>
+                                                            <td className="border border-gray-300 text-xs px-4 py-2">NA</td>
+                                                        </tr>
+                                                    )}
+                                                </tbody>
+                                            )}
                                         </table>
                                         <br></br>
                                         <h6 className="font-semibold">Important Notes</h6>
@@ -940,7 +987,7 @@ const handleTrvaelPolicy = () => {
                                                 className="btn btn-danger danger test2 mr-2"
                                                 onClick={() => {
                                                     handleClear();
-                                                } }
+                                                }}
                                             >
                                                 Back
                                             </button>
@@ -958,7 +1005,7 @@ const handleTrvaelPolicy = () => {
         </div><div>
                 <div className="mb-5">
                     <Transition appear show={modal1} as={Fragment}>
-                        <Dialog as="div" open={modal1} onClose={() => { } }>
+                        <Dialog as="div" open={modal1} onClose={() => { }}>
                             <Transition.Child
                                 as={Fragment}
                                 enter="ease-out duration-300"
@@ -992,7 +1039,7 @@ const handleTrvaelPolicy = () => {
                                                     type="button"
                                                     className="text-white-dark hover:text-dark"
                                                     style={{ color: 'red' }}
-                                                    onClick={() => { handleClear(); } }
+                                                    onClick={() => { handleClear(); }}
                                                 >
                                                     <IconX />
                                                 </button>
@@ -1072,7 +1119,7 @@ const handleTrvaelPolicy = () => {
                                                     <button
                                                         type="button"
                                                         className="btn btn-danger danger test2 mr-2"
-                                                        onClick={() => { handleClear(); } }
+                                                        onClick={() => { handleClear(); }}
 
                                                     >
                                                         Back
@@ -1118,7 +1165,7 @@ const handleTrvaelPolicy = () => {
                                                     onChange={(e) => {
                                                         handleInputChange('Trip_Type', e.target.value);
                                                         clearErrors('Trip_Type');
-                                                    } }
+                                                    }}
                                                 >
                                                     <option value="">--Select--</option>
                                                     <option value="One Way">One Way</option>
@@ -1139,7 +1186,7 @@ const handleTrvaelPolicy = () => {
                                                     onChange={(e) => {
                                                         handleSelectClass(e.target.value);
                                                         clearErrors('class');
-                                                    } }
+                                                    }}
                                                 >
                                                     <option value="">--Select--</option>
                                                     <option value="Economy">Economy</option>
@@ -1165,7 +1212,7 @@ const handleTrvaelPolicy = () => {
                                                         onChange={(e) => {
                                                             handleInputChange('from_city', e.target.value);
                                                             clearErrors('from_city');
-                                                        } }
+                                                        }}
                                                         autoComplete="off"
                                                         // onKeyUp={SortAirport}
                                                         onKeyUp={(e) => SortAirport((e.target as HTMLInputElement).value, setFromCity)} />
@@ -1214,7 +1261,7 @@ const handleTrvaelPolicy = () => {
                                                         onChange={(e) => {
                                                             handleInputChange('to_city', e.target.value);
                                                             clearErrors('to_city');
-                                                        } }
+                                                        }}
                                                         autoComplete="off"
                                                         onKeyUp={(e) => SortAirport2((e.target as HTMLInputElement).value, setToCity)} />
 
@@ -1257,7 +1304,7 @@ const handleTrvaelPolicy = () => {
                                                     onChange={(e) => {
                                                         handleInputChange('Flight_Type', e.target.value);
                                                         clearErrors('Flight_Type');
-                                                    } }
+                                                    }}
                                                 >
                                                     <option value="">--Select--</option>
                                                     {fromCityIsoCountry === 'IN' && ToCityIsoCountry === 'IN' ? (
@@ -1288,7 +1335,7 @@ const handleTrvaelPolicy = () => {
                                                                     handleCityChange(selectedOption, 'assessment_city');
                                                                     field.onChange(selectedOption);
                                                                     clearErrors('assessment_city');
-                                                                } }
+                                                                }}
                                                                 options={options}
                                                                 isClearable
                                                                 placeholder="--Select--"
@@ -1336,7 +1383,7 @@ const handleTrvaelPolicy = () => {
                                                                 ref={ref} // Set ref
                                                             />
                                                         );
-                                                    } } />
+                                                    }} />
                                                 {errors.departure_date && <p style={{ color: 'red', fontSize: '10px' }}>{String(errors.departure_date.message)}</p>}
                                             </div>
                                         </div>
@@ -1372,7 +1419,7 @@ const handleTrvaelPolicy = () => {
                                                                         handleInputChange('Return_DateTime', selectedDate2);
                                                                         field.onChange(selectedDate2);
                                                                     }
-                                                                } } />
+                                                                }} />
                                                         )} />
                                                     {errors.Return_DateTime && <p style={{ color: 'red', fontSize: '10px' }}>{String(errors.Return_DateTime.message)}</p>}
                                                 </div>
@@ -1395,7 +1442,7 @@ const handleTrvaelPolicy = () => {
                                                         handleInputChange('spoc_comment', alphanumericValue);
                                                         // handleInputChange('spoc_comment', e.target.value);
                                                         clearErrors('spoc_comment');
-                                                    } } />
+                                                    }} />
                                                 {errors.spoc_comment && <p style={{ color: 'red', fontSize: '10px' }}>{String(errors.spoc_comment.message)}</p>}
                                             </div>
                                         </div>
@@ -1417,7 +1464,7 @@ const handleTrvaelPolicy = () => {
                                                         handleInputChange('Preferred', alphanumericValue);
                                                         // handleInputChange('Preferred', e.target.value);
                                                         clearErrors('Preferred');
-                                                    } } />
+                                                    }} />
                                                 {errors.Preferred && <p style={{ color: 'red', fontSize: '10px' }}>{String(errors.Preferred.message)}</p>}
                                                 {/* <div className="error test2 text-danger">{errors.Preferred}</div> */}
                                             </div>
@@ -1440,7 +1487,7 @@ const handleTrvaelPolicy = () => {
                                                         handleInputChange('bookingReason', alphanumericValue);
                                                         // handleInputChange('bookingReason', e.target.value);
                                                         clearErrors('bookingReason');
-                                                    } } />
+                                                    }} />
 
                                                 {errors.bookingReason && <p style={{ color: 'red', fontSize: '10px' }}>{String(errors.bookingReason.message)}</p>}
                                                 {/* <div className="error test2 text-danger">{errors.bookingReason}</div> */}
@@ -1465,7 +1512,7 @@ const handleTrvaelPolicy = () => {
                                                                     handleCodeChange(selectedOption, 'assessment_code');
                                                                     clearErrors('assessment_code');
                                                                     field.onChange(selectedOption);
-                                                                } }
+                                                                }}
                                                                 options={codeoptions}
                                                                 isClearable
                                                                 placeholder="--Select--"
@@ -1487,14 +1534,14 @@ const handleTrvaelPolicy = () => {
                                     <div className="flex flex-row w-full gap-4">
                                         <div className="grid lg:grid-cols-4 mt-3 w-full">
                                             <div className="mb-3">
-                                            <div className="sm:flex-row flex-col mb-3 center w-full">
-                                                <input type="text" placeholder="Name" className="form-input text-white-dark" value={userName} style={{ color: 'grey' }} readOnly />
-                                            </div>
-                                                
-                                            </div>
-                                            <div className="sm:flex-row flex-col mb-3 center w-full">
-                                                    <input type="text" placeholder="Employee ID" className="form-input text-white-dark" value={employee_id} style={{ color: 'grey' }} readOnly />
+                                                <div className="sm:flex-row flex-col mb-3 center w-full">
+                                                    <input type="text" placeholder="Name" className="form-input text-white-dark" value={userName} style={{ color: 'grey' }} readOnly />
                                                 </div>
+
+                                            </div>
+                                            <div className="sm:flex-row flex-col mb-3 center w-full">
+                                                <input type="text" placeholder="Employee ID" className="form-input text-white-dark" value={employee_id} style={{ color: 'grey' }} readOnly />
+                                            </div>
                                             <div className="sm:flex-row flex-col mb-3 center w-full">
                                                 <input
                                                     type="text"
@@ -1508,7 +1555,7 @@ const handleTrvaelPolicy = () => {
                                                 <input type="text" placeholder="Email" className="form-input text-white-dark" value={employee_mail} style={{ color: 'grey' }} readOnly />
                                             </div>
 
-                                            
+
                                         </div>
                                     </div>
                                 </div>
@@ -1518,9 +1565,10 @@ const handleTrvaelPolicy = () => {
 
                                 {is_flight_0 && <h6 className="red-text text-center">You do not have access to request Flight Booking.</h6>}
                                 <div className="text-center">
-                        <input type="checkbox" className="form-checkbox w-3 h-3" onClick={handleTrvaelPolicy} />
-                        Travel Policy
-                    </div>
+                                    <a className='blue-text underline hover:text-sm cursor-pointer' onClick={handleTrvaelPolicy} >
+                                        Travel Policy
+                                    </a>
+                                </div>
                                 {/* {has_auth_level && is_flight && ( */}
                                 <div className="flex justify-center">
                                     <div>
