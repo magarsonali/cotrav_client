@@ -759,7 +759,7 @@ const ActveUnassignHotelDetail: React.FC = () => {
       
     // Booking Date
     if(BookingStatus === 'Pending for Approval'|| BookingStatus === 'Rejected By Approver' ||BookingStatus === 'Cancelled By SPOC' || BookingStatus === 'Invoice Cancelled' ||
-        BookingStatus === 'Approved' || BookingStatus === 'Assigned' || BookingStatus === 'Rejected By Cotrav' || BookingStatus === 'Accepted By Cotrav'
+        BookingStatus === 'Approved' || BookingStatus === 'Assigned' || BookingStatus === 'Rejected By Cotrav' || BookingStatus === 'Accepted By Cotrav'|| BookingStatus === 'Assigned and Invoice Created'
     ){
     steps.push(
         <div className="timeline-step timeline" key="booking">
