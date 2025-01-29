@@ -46,57 +46,7 @@
         <noscript>You need to enable JavaScript to run this app.</noscript>
         <div id="root"></div>
         <script type="module" src="/src/main.tsx"></script>
-        <!-- <script type="module">
-            // Define the paths to the main.tsx files for each role
-            const mainScripts = {
-                admin: '/src/admin/main.tsx',
-                employee: '/src/employee/main.tsx',
-                spoc: '/src/spoc/main.tsx',
-                approver1: '/src/approver1/main.tsx',
-                approver2: '/src/approver2/main.tsx'
-            };
-    
-            // Retrieve the userRole from localStorage, default to 'spoc' if not set
-            if (!localStorage.getItem('userRole')) localStorage.setItem('userRole', 'spoc');
-    
-            const userRole = localStorage.getItem('userRole');
-            const mainScriptPath = mainScripts[userRole];
-    
-            // Dynamically load the appropriate main.tsx file based on the userRole
-            if (mainScriptPath) {
-                const script = document.createElement('script');
-                script.type = 'module';
-                script.src = mainScriptPath;
-                script.onload = () => console.log('Script loaded successfully.');
-                script.onerror = (e) => console.error('Script failed to load', e);
-                document.body.appendChild(script);
-            } else {
-                console.error('No script path defined for user role:', userRole);
-            }
-        </script> -->
-        
-        <!-- <script type="text/javascript">
-            'use strict';
-          
-            // Dynamically load the script
-            const script = document.createElement('script');
-            script.type = 'module';
-            script.src = '/src/main.tsx'; // Path to your module script
-          
-            // Event listener for successful loading
-            script.onload = () => {
-              console.log('Script loaded successfully.');
-            };
-          
-            // Event listener for errors during loading
-            script.onerror = () => {
-              console.error('Failed to load the script:', script.src);
-              alert('ERROR: The main.tsx script failed to load. Please check the script path or try again later.');
-            };
-          
-            // Append the script to the document body or head
-            document.body.appendChild(script);
-          </script> -->
+       
           
           
     </body>

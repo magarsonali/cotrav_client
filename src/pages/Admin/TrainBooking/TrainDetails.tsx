@@ -636,9 +636,7 @@ const ActiveUnassignTrainDetail: React.FC = () => {
 
 
         // Booking Date
-        if(BookingStatus === 'Pending for Approval'|| BookingStatus === 'Rejected By Approver' ||BookingStatus === 'Cancelled By SPOC' || BookingStatus === 'Invoice Cancelled' ||
-            BookingStatus === 'Approved' || BookingStatus === 'Assigned' || BookingStatus === 'Rejected By Cotrav' || BookingStatus === 'Accepted By Cotrav'
-        ){
+        
         steps.push(
             <div className="timeline-step timeline" key="booking">
                 <FontAwesomeIcon icon={faCheckCircle} fill='Green' style={{ height: '30px', color: '#785eff' }} />
@@ -646,7 +644,7 @@ const ActiveUnassignTrainDetail: React.FC = () => {
                 <div className="timeline-text">{JourneyDate(Data?.booking_datetime || 'NA')}</div>
             </div>
         );
-    }
+    
         // Arrow and Icon for Pending for Approval
         if (BookingStatus === 'Pending for Approval') {
             steps.push(
@@ -772,7 +770,7 @@ const ActiveUnassignTrainDetail: React.FC = () => {
                         </div>
                     </div>
                 )}
-                <div className="timeline-container lg:p-5 sm:p-2 md:p-3 mt-1">{renderTimeline()}</div>
+               
             </div>
             <div className="mb-1">
                 <Transition appear show={modal1} as={Fragment}>
@@ -944,6 +942,9 @@ const ActiveUnassignTrainDetail: React.FC = () => {
                 <div>
                     {Data && (
                         <>
+                         <div className='flex flex-wrap justify-center'>
+                                 <div className="timeline-container lg:p-5 sm:p-2 md:p-3 mt-1">{renderTimeline()}</div>
+                                </div>
                             {Data.date_of_journey && Data.booking_status && new Date() > new Date(Data.date_of_journey.toString()) && (
                                 <div>
                                     <div className="flex md:items-center md:flex-row flex-col">
@@ -1037,14 +1038,14 @@ const ActiveUnassignTrainDetail: React.FC = () => {
                                                                             <tr>
                                                                                 <td className="mb-5 mr-5 table-cell title">Booking Email</td>
                                                                                 <td className="mb-5 mr-5 table-cell title" >
-                                                                                    {Data.booking_email ? (
-                                                                                        <a href={Data.booking_email} target="_blank" rel="noopener noreferrer" style={{ textDecoration: 'underline', color: 'blue' }}>
+                                                                                {Data.booking_email ? (
+                                                                                <a href={Data.booking_email} target="_blank" rel="noopener noreferrer" style={{ textDecoration: 'underline', color: 'blue' }}>
 
-                                                                                            {Data.booking_email}
-                                                                                        </a>
-                                                                                    ) : (
-                                                                                        <p style={{ color: 'red' }}>Email Not Attached</p>
-                                                                                    )}
+                                                                                    Click To Open
+                                                                                </a>
+                                                                            ) : (
+                                                                                <p style={{ color: 'red' }}>Email Not Attached</p>
+                                                                            )}
                                                                                 </td>
                                                                             </tr>
                                                                             <tr>
@@ -1205,14 +1206,14 @@ const ActiveUnassignTrainDetail: React.FC = () => {
                                                                             <tr>
                                                                                 <td className="mb-5 mr-5 table-cell title">Booking Email</td>
                                                                                 <td className="mb-5 mr-5 table-cell title" >
-                                                                                    {Data.booking_email ? (
-                                                                                        <a href={Data.booking_email} target="_blank" rel="noopener noreferrer" style={{ textDecoration: 'underline', color: 'blue' }}>
+                                                                                {Data.booking_email ? (
+                                                                                <a href={Data.booking_email} target="_blank" rel="noopener noreferrer" style={{ textDecoration: 'underline', color: 'blue' }}>
 
-                                                                                            {Data.booking_email}
-                                                                                        </a>
-                                                                                    ) : (
-                                                                                        <p style={{ color: 'red' }}>Email Not Attached</p>
-                                                                                    )}
+                                                                                    Click To Open
+                                                                                </a>
+                                                                            ) : (
+                                                                                <p style={{ color: 'red' }}>Email Not Attached</p>
+                                                                            )}
                                                                                 </td>
                                                                             </tr>
                                                                             <tr>
@@ -1532,14 +1533,14 @@ const ActiveUnassignTrainDetail: React.FC = () => {
                                                                         <tr>
                                                                             <td className="mb-5 mr-5 table-cell title">Booking Email</td>
                                                                             <td className="mb-5 mr-5 table-cell title">
-                                                                                {Data.booking_email ? (
-                                                                                    <a href={Data.booking_email} target="_blank" rel="noopener noreferrer" style={{ textDecoration: 'underline', color: 'blue' }}>
+                                                                            {Data.booking_email ? (
+                                                                                <a href={Data.booking_email} target="_blank" rel="noopener noreferrer" style={{ textDecoration: 'underline', color: 'blue' }}>
 
-                                                                                        {Data.booking_email}
-                                                                                    </a>
-                                                                                ) : (
-                                                                                    <p style={{ color: 'red' }}>Email Not Attached</p>
-                                                                                )}
+                                                                                    Click To Open
+                                                                                </a>
+                                                                            ) : (
+                                                                                <p style={{ color: 'red' }}>Email Not Attached</p>
+                                                                            )}
                                                                             </td>
                                                                         </tr>
                                                                         <tr>
@@ -1706,14 +1707,14 @@ const ActiveUnassignTrainDetail: React.FC = () => {
                                                                         <tr>
                                                                             <td className="mb-5 mr-5 table-cell title">Booking Email</td>
                                                                             <td className="mb-5 mr-5 table-cell title">
-                                                                                {Data.booking_email ? (
-                                                                                    <a href={Data.booking_email} target="_blank" rel="noopener noreferrer" style={{ textDecoration: 'underline', color: 'blue' }}>
+                                                                            {Data.booking_email ? (
+                                                                                <a href={Data.booking_email} target="_blank" rel="noopener noreferrer" style={{ textDecoration: 'underline', color: 'blue' }}>
 
-                                                                                        {Data.booking_email}
-                                                                                    </a>
-                                                                                ) : (
-                                                                                    <p style={{ color: 'red' }}>Email Not Attached</p>
-                                                                                )}
+                                                                                    Click To Open
+                                                                                </a>
+                                                                            ) : (
+                                                                                <p style={{ color: 'red' }}>Email Not Attached</p>
+                                                                            )}
                                                                             </td>
                                                                         </tr>
                                                                         <tr>
@@ -1880,14 +1881,14 @@ const ActiveUnassignTrainDetail: React.FC = () => {
                                                                         <tr>
                                                                             <td className="mb-5 mr-5 table-cell title">Booking Email</td>
                                                                             <td className="mb-5 mr-5 table-cell title">
-                                                                                {Data.booking_email ? (
-                                                                                    <a href={Data.booking_email} target="_blank" rel="noopener noreferrer" style={{ textDecoration: 'underline', color: 'blue' }}>
+                                                                            {Data.booking_email ? (
+                                                                                <a href={Data.booking_email} target="_blank" rel="noopener noreferrer" style={{ textDecoration: 'underline', color: 'blue' }}>
 
-                                                                                        {Data.booking_email}
-                                                                                    </a>
-                                                                                ) : (
-                                                                                    <p style={{ color: 'red' }}>Email Not Attached</p>
-                                                                                )}
+                                                                                    Click To Open
+                                                                                </a>
+                                                                            ) : (
+                                                                                <p style={{ color: 'red' }}>Email Not Attached</p>
+                                                                            )}
                                                                             </td>
                                                                         </tr>
                                                                         <tr>
@@ -2059,14 +2060,14 @@ const ActiveUnassignTrainDetail: React.FC = () => {
                                                                         <tr>
                                                                             <td className="mb-5 mr-5 table-cell title">Booking Email</td>
                                                                             <td className="mb-5 mr-5 table-cell title">
-                                                                                {Data.booking_email ? (
-                                                                                    <a href={Data.booking_email} target="_blank" rel="noopener noreferrer" style={{ textDecoration: 'underline', color: 'blue' }}>
+                                                                            {Data.booking_email ? (
+                                                                                <a href={Data.booking_email} target="_blank" rel="noopener noreferrer" style={{ textDecoration: 'underline', color: 'blue' }}>
 
-                                                                                        {Data.booking_email}
-                                                                                    </a>
-                                                                                ) : (
-                                                                                    <p style={{ color: 'red' }}>Email Not Attached</p>
-                                                                                )}
+                                                                                    Click To Open
+                                                                                </a>
+                                                                            ) : (
+                                                                                <p style={{ color: 'red' }}>Email Not Attached</p>
+                                                                            )}
                                                                             </td>
                                                                         </tr>
                                                                         <tr>

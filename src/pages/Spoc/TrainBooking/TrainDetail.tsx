@@ -788,9 +788,7 @@ const Detail: React.FC = () => {
         
       
     // Booking Date
-    if(BookingStatus === 'Pending for Approval' || BookingStatus === 'Rejected By Approver'||BookingStatus === 'Cancelled By SPOC' || BookingStatus === 'Invoice Cancelled' ||
-        BookingStatus === 'Approved' || BookingStatus === 'Assigned' || BookingStatus === 'Rejected By Cotrav' || BookingStatus === 'Accepted By Cotrav'
-    ){
+  
     steps.push(
         <div className="timeline-step timeline" key="booking">
            <FontAwesomeIcon icon={faCheckCircle} fill='Green' style={{ height: '30px' ,color:'#785eff'}}/>
@@ -798,7 +796,7 @@ const Detail: React.FC = () => {
             <div className="timeline-text">{JourneyDate(Data?.booking_datetime || 'NA')}</div>
         </div>
     );
-    }
+ 
     // Arrow and Icon for Pending for Approval
     if (BookingStatus === 'Pending for Approval') {
         steps.push(
@@ -921,7 +919,7 @@ const Apierrorpage =()=>{
                         </div>
                     </div>
                 )}
-             <div className="timeline-container lg:p-5 sm:p-2 md:p-3 mt-1">{renderTimeline()}</div>
+            
             </div>
             {Data && (
                 <div className="mb-5">
@@ -1154,6 +1152,9 @@ const Apierrorpage =()=>{
                         </div>
                     ) : (
                         <div>
+                             <div className='flex flex-wrap justify-center'>
+                                 <div className="timeline-container lg:p-5 sm:p-2 md:p-3 mt-1">{renderTimeline()}</div>
+                                </div>
                             {Data.pickup_datetime_taxivaxi && Data.booking_status && new Date() > new Date(Data.pickup_datetime_taxivaxi.toString()) && (
                                 <div>
                                     <div className="flex md:items-center md:flex-row flex-col">

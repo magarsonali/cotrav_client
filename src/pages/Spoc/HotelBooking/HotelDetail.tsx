@@ -758,9 +758,7 @@ const ActveUnassignHotelDetail: React.FC = () => {
         
       
     // Booking Date
-    if(BookingStatus === 'Pending for Approval'|| BookingStatus === 'Rejected By Approver' ||BookingStatus === 'Cancelled By SPOC' || BookingStatus === 'Invoice Cancelled' ||
-        BookingStatus === 'Approved' || BookingStatus === 'Assigned' || BookingStatus === 'Assigned and Invoice Created' || BookingStatus === 'Rejected By Cotrav' || BookingStatus === 'Accepted By Cotrav'
-    ){
+    
     steps.push(
         <div className="timeline-step timeline" key="booking">
            <FontAwesomeIcon icon={faCheckCircle} fill='Green' style={{ height: '30px' ,color:'#785eff'}}/>
@@ -768,7 +766,7 @@ const ActveUnassignHotelDetail: React.FC = () => {
             <div className="timeline-text">{JourneyDate(Data?.booking_date || 'NA')}</div>
         </div>
     );
-    }
+    
     // Arrow and Icon for Pending for Approval
     if (BookingStatus === 'Pending for Approval') {
         steps.push(
@@ -891,7 +889,7 @@ const Apierrorpage =()=>{
                         </div>
                     </div>
                 )}
-             <div className="timeline-container lg:p-5 sm:p-2 md:p-3 mt-1">{renderTimeline()}</div>
+            
             </div>
             {Data && (
                 <div className="mb-1">
@@ -1121,8 +1119,12 @@ const Apierrorpage =()=>{
                 </div>
             ) : (
                 <div>
+                    
                     {Data && (
                         <>
+                         <div className='flex flex-wrap justify-center'>
+                                 <div className="timeline-container lg:p-5 sm:p-2 md:p-3 mt-1">{renderTimeline()}</div>
+                                </div>
                         <div>
                             {Data.arrival_datetime && Data.status == 'Assigned and Invoice Created' && new Date() > new Date(Data.arrival_datetime.toString()) && (
                                 <div>

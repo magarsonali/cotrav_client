@@ -298,6 +298,8 @@ if (userAgent.includes('Edg/')) {
                 localStorage.setItem('contact', roleData.employee_contact);
                 localStorage.setItem('employee_company_name', roleData.corporate_name);
                 localStorage.setItem('currentRole', 'employee');
+                localStorage.setItem('designation', roleData.designation);
+                localStorage.setItem('band', roleData.band_name);
                 // console.log(roleData.employee_id);
                 navigate('/Employee/Dashboard', { replace: true });
                 break;
@@ -329,6 +331,7 @@ if (userAgent.includes('Edg/')) {
                 localStorage.setItem('userEmail', roleData.email);
                 localStorage.setItem('spoc_company_name', roleData.corporate_name);
                 localStorage.setItem('contact', roleData.user_contact);
+               
     // console.log(roleData.id);
                 navigate('/Spoc/Dashboard', { replace: true });
                 break;

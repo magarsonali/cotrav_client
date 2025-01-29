@@ -179,7 +179,8 @@ const ActiveUnassignedBusDetails: React.FC = () => {
                     const responseData = await response.json();
                     if(responseData.success == '0'){
                         setApierror(responseData.error);
-                        console.log(responseData.error)
+                        // return false;
+                        // console.log(responseData.error)
                     }
                     const data = responseData.response.BookingDetail;
                     setBookingStatus(data.booking_status);
@@ -531,9 +532,9 @@ const ActiveUnassignedBusDetails: React.FC = () => {
         const steps = [];
 
         // Booking Date
-        if(BookingStatus === 'Pending for Approval' || BookingStatus === 'Rejected By Approver'||BookingStatus === 'Cancelled By SPOC' || BookingStatus === 'Invoice Cancelled' ||
-            BookingStatus === 'Approved' || BookingStatus === 'Assigned' || BookingStatus === 'Rejected By Cotrav' || BookingStatus === 'Accepted By Cotrav'
-        ){
+        // if(BookingStatus === 'Pending for Approval' || BookingStatus === 'Rejected By Approver'||BookingStatus === 'Cancelled By SPOC' || BookingStatus === 'Invoice Cancelled' ||
+        //     BookingStatus === 'Approved' || BookingStatus === 'Assigned' || BookingStatus === 'Rejected By Cotrav' || BookingStatus === 'Accepted By Cotrav'
+        // ){
         steps.push(
             <div className="timeline-step timeline" key="booking">
                 <FontAwesomeIcon icon={faCheckCircle} fill="Green" style={{ height: '30px', color: '#785eff' }} />
@@ -543,7 +544,7 @@ const ActiveUnassignedBusDetails: React.FC = () => {
                 <div className="timeline-text">{JourneyDate(Data?.booking_datetime || 'NA')}</div>
             </div>
         );
-    }
+    // }
         // Arrow and Icon for Pending for Approval
         if (BookingStatus === 'Pending for Approval') {
             steps.push(
@@ -568,7 +569,7 @@ const ActiveUnassignedBusDetails: React.FC = () => {
                     <div className="timeline-arrow" style={{ backgroundColor: 'green' }}></div>
                     <div className="timeline">
                         <FontAwesomeIcon icon={faCheckCircle} fill="Green" style={{ height: '30px', color: 'orange' }} />
-                        <div className="timeline-circle mt-2" style={{ color: 'orange' }}>
+                        <div className="timeline-circle mt-2 ml-2" style={{ color: 'orange' }}>
                             Approved Date
                         </div>
                         <div className="timeline-text">{JourneyDate(Data?.auth_accept_time || '')}</div>
@@ -680,7 +681,7 @@ const ActiveUnassignedBusDetails: React.FC = () => {
                         </div>
                     </div>
                 )}
-                <div className="timeline-container lg:p-5 sm:p-2 md:p-3 mt-1">{renderTimeline()}</div>
+               
             </div>
             {Data && (
                 <div className="mb-1">
@@ -847,7 +848,7 @@ const ActiveUnassignedBusDetails: React.FC = () => {
                     </Transition>
                 </div>
             )}
-            <div className="flex">
+            <div className="flex flex-wrap justify-center">
                 {Data && (
                     <div>
                         {loading ? ( // Display loader if loading state is true
@@ -856,6 +857,9 @@ const ActiveUnassignedBusDetails: React.FC = () => {
                             </div>
                         ) : (
                             <div>
+                                <div className='flex flex-wrap justify-center'>
+                                 <div className="timeline-container lg:p-5 sm:p-2 md:p-3 mt-1">{renderTimeline()}</div>
+                                </div> 
                                 {Data.date_of_journey && Data.booking_status == 'Assigned' && new Date() > new Date(Data.date_of_journey.toString()) && (
                                     <div>
                                         <div className="flex md:items-center md:flex-row flex-col">

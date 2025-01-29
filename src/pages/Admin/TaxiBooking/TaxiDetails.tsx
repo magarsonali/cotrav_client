@@ -267,7 +267,7 @@ const Detail: React.FC = () => {
                     formData.append('access_token', access_token);
                     formData.append('user_type', user_type);
                     formData.append('booking_id', booking_id);
-                    console.log(formData.toString())
+                    // console.log(formData.toString())
 
                     const response = await fetch(`${API_BASE_URL}/taxis/viewBookingTaxivaxi`, {
                         method: 'POST',
@@ -289,7 +289,7 @@ const Detail: React.FC = () => {
                     const data = responseData.response.BookingDetail;
                     const ref = data.reference_no;
                     setData(data);
-                    console.log(data.booking_status);
+                    // console.log(data.booking_status);
                     setBookingStatus(data.booking_status);
                     setReference(ref);
                     setRowData(data);
@@ -613,16 +613,14 @@ const Detail: React.FC = () => {
 
 
         // Booking Date
-        if(BookingStatus === 'Pending for Approval'|| BookingStatus === 'Rejected By Approver' ||BookingStatus === 'Cancelled By SPOC' || BookingStatus === 'Invoice Cancelled' ||
-            BookingStatus === 'Approved' || BookingStatus === 'Assigned' || BookingStatus === 'Rejected By Cotrav' || BookingStatus === 'Accepted By Cotrav'
-        ){steps.push(
+       steps.push(
             <div className="timeline-step timeline" key="booking">
                 <FontAwesomeIcon icon={faCheckCircle} fill='Green' style={{ height: '30px', color: '#785eff' }} />
                 <div className="timeline-circle mt-2" style={{ color: '#785eff' }}>Booking Date</div>
                 <div className="timeline-text">{JourneyDate(Data?.booking_date || 'NA')}</div>
             </div>
         );
-    }
+    
         // Arrow and Icon for Pending for Approval
         if (BookingStatus === 'Pending for Approval') {
             steps.push(
@@ -750,7 +748,7 @@ const Detail: React.FC = () => {
                         </div>
                     </div>
                 )}
-                <div className="timeline-container lg:p-5 sm:p-2 md:p-3 mt-1">{renderTimeline()}</div>
+                
             </div>
             <div className="mb-1">
                 <Transition appear show={modal1} as={Fragment}>
@@ -921,6 +919,9 @@ const Detail: React.FC = () => {
                         </div>
                     ) : (
                         <div>
+                             <div className='flex flex-wrap justify-center'>
+                                 <div className="timeline-container lg:p-5 sm:p-2 md:p-3 mt-1">{renderTimeline()}</div>
+                                </div>
                             {Data.pickup_datetime && Data.booking_status && new Date() > new Date(Data.pickup_datetime.toString()) && (
                                 <div>
                                     <div className="flex md:items-center md:flex-row flex-col">
@@ -1038,7 +1039,14 @@ const Detail: React.FC = () => {
                                                                             <tr>
                                                                                 <td className="mb-5 mr-5 table-cell title">Booking Email</td>
                                                                                 <td className="mb-5 mr-5 table-cell title">
-                                                                                    {Data.booking_email ? Data.booking_email : <span style={{ color: 'red' }}>Email not attached</span>}
+                                                                                {Data.booking_email ? (
+                                                                                <a href={Data.booking_email} target="_blank" rel="noopener noreferrer" style={{ textDecoration: 'underline', color: 'blue' }}>
+
+                                                                                    Click To Open
+                                                                                </a>
+                                                                            ) : (
+                                                                                <p style={{ color: 'red' }}>Email Not Attached</p>
+                                                                            )}
                                                                                 </td>
                                                                             </tr>
                                                                             <tr>
@@ -1315,7 +1323,14 @@ const Detail: React.FC = () => {
                                                                             <tr>
                                                                                 <td className="mb-5 mr-5 table-cell title">Booking Email</td>
                                                                                 <td className="mb-5 mr-5 table-cell title">
-                                                                                    {Data.booking_email ? Data.booking_email : <span style={{ color: 'red' }}>Email not attached</span>}
+                                                                                {Data.booking_email ? (
+                                                                                <a href={Data.booking_email} target="_blank" rel="noopener noreferrer" style={{ textDecoration: 'underline', color: 'blue' }}>
+
+                                                                                    Click To Open
+                                                                                </a>
+                                                                            ) : (
+                                                                                <p style={{ color: 'red' }}>Email Not Attached</p>
+                                                                            )}
                                                                                 </td>
                                                                             </tr>
                                                                             <tr>
@@ -1553,7 +1568,14 @@ const Detail: React.FC = () => {
                                                                             <tr>
                                                                                 <td className="mb-5 mr-5 table-cell title">Booking Email</td>
                                                                                 <td className="mb-5 mr-5 table-cell title">
-                                                                                    {Data.booking_email ? Data.booking_email : <span style={{ color: 'red' }}>Email not attached</span>}
+                                                                                {Data.booking_email ? (
+                                                                                <a href={Data.booking_email} target="_blank" rel="noopener noreferrer" style={{ textDecoration: 'underline', color: 'blue' }}>
+
+                                                                                    Click To Open
+                                                                                </a>
+                                                                            ) : (
+                                                                                <p style={{ color: 'red' }}>Email Not Attached</p>
+                                                                            )}
                                                                                 </td>
                                                                             </tr>
                                                                             <tr>
@@ -1791,7 +1813,14 @@ const Detail: React.FC = () => {
                                                                             <tr>
                                                                                 <td className="mb-5 mr-5 table-cell title">Booking Email</td>
                                                                                 <td className="mb-5 mr-5 table-cell title">
-                                                                                    {Data.booking_email ? Data.booking_email : <span style={{ color: 'red' }}>Email not attached</span>}
+                                                                                {Data.booking_email ? (
+                                                                                <a href={Data.booking_email} target="_blank" rel="noopener noreferrer" style={{ textDecoration: 'underline', color: 'blue' }}>
+
+                                                                                    Click To Open
+                                                                                </a>
+                                                                            ) : (
+                                                                                <p style={{ color: 'red' }}>Email Not Attached</p>
+                                                                            )}
                                                                                 </td>
                                                                             </tr>
                                                                             <tr>
@@ -2034,7 +2063,14 @@ const Detail: React.FC = () => {
                                                                                 <tr>
                                                                                     <td className="mb-5 mr-5 table-cell title">Booking Email</td>
                                                                                     <td className="mb-5 mr-5 table-cell title">
-                                                                                        {Data.booking_email ? Data.booking_email : <span style={{ color: 'red' }}>Email not attached</span>}
+                                                                                    {Data.booking_email ? (
+                                                                                <a href={Data.booking_email} target="_blank" rel="noopener noreferrer" style={{ textDecoration: 'underline', color: 'blue' }}>
+
+                                                                                    Click To Open
+                                                                                </a>
+                                                                            ) : (
+                                                                                <p style={{ color: 'red' }}>Email Not Attached</p>
+                                                                            )}
                                                                                     </td>
                                                                                 </tr>
                                                                                 <tr>
@@ -2302,7 +2338,7 @@ const Detail: React.FC = () => {
                                                                             <tr>
                                                                                 <td className="mb-5 mr-5 table-cell title">Approval Date | Time</td>
                                                                                 <td className="mb-5 mr-5 table-cell">
-                                                                                {Data.approved_date === '0000-00-00 00:00:00' || Data.approved_date === 'NA' || Data.approved_date === null ? 'NA' : formatDate(Data.auth_accept_time)}
+                                                                                {Data.approved_date === '0000-00-00 00:00:00' || Data.approved_date === 'NA' || Data.approved_date === null ? 'NA' : formatDate(Data.approved_date)}
                                                                                 </td>
                                                                             </tr>
                                                                             <tr>
@@ -2310,11 +2346,18 @@ const Detail: React.FC = () => {
                                                                                 <td className={`mb-5 mr-5 table-cell  title ${getStatusClass(Data.booking_status)}`}>{Data.booking_status}</td>
                                                                             </tr>
                                                                             <tr>
-                                                                                <td className="mb-5 mr-5 table-cell title">Booking Email</td>
-                                                                                <td className="mb-5 mr-5 table-cell title">
-                                                                                    {Data.booking_email ? Data.booking_email : <span style={{ color: 'red' }}>Email not attached</span>}
-                                                                                </td>
-                                                                            </tr>
+                                                                    <td className="mb-5 mr-5 table-cell title">Booking Email</td>
+                                                                    <td className="mb-5 mr-5 table-cell title">
+                                                                    {Data.booking_email ? (
+                                                                                <a href={Data.booking_email} target="_blank" rel="noopener noreferrer" style={{ textDecoration: 'underline', color: 'blue' }}>
+
+                                                                                    Click To Open
+                                                                                </a>
+                                                                            ) : (
+                                                                                <p style={{ color: 'red' }}>Email Not Attached</p>
+                                                                            )}
+                                                                    </td>
+                                                                </tr>
                                                                             <tr>
                                                                                 <td className="mb-5 mr-5 table-cell title">Usage Type</td>
                                                                                 <td className="mb-5 mr-5 table-cell ">{Data.tour_type_name}</td>
@@ -2496,7 +2539,14 @@ const Detail: React.FC = () => {
                                                                                     <tr>
                                                                                         <td className="mb-5 mr-5 table-cell title">Approval / Booking Email</td>
                                                                                         <td className="mb-5 mr-5 table-cell title">
-                                                                                            {Data.booking_email ? Data.booking_email : <span style={{ color: 'red' }}>No Email attached</span>}
+                                                                                        {Data.booking_email ? (
+                                                                                <a href={Data.booking_email} target="_blank" rel="noopener noreferrer" style={{ textDecoration: 'underline', color: 'blue' }}>
+
+                                                                                    Click To Open
+                                                                                </a>
+                                                                            ) : (
+                                                                                <p style={{ color: 'red' }}>Email Not Attached</p>
+                                                                            )}
                                                                                         </td>
                                                                                     </tr>
                                                                                     <tr>
@@ -2655,7 +2705,14 @@ const Detail: React.FC = () => {
                                                                                     <tr>
                                                                                         <td className="mb-5 mr-5 table-cell title">Approval / Booking Email</td>
                                                                                         <td className="mb-5 mr-5 table-cell title">
-                                                                                            {Data.booking_email ? Data.booking_email : <span style={{ color: 'red' }}>No Email attached</span>}
+                                                                                        {Data.booking_email ? (
+                                                                                <a href={Data.booking_email} target="_blank" rel="noopener noreferrer" style={{ textDecoration: 'underline', color: 'blue' }}>
+
+                                                                                    Click To Open
+                                                                                </a>
+                                                                            ) : (
+                                                                                <p style={{ color: 'red' }}>Email Not Attached</p>
+                                                                            )}
                                                                                         </td>
                                                                                     </tr>
                                                                                     <tr>
@@ -2818,7 +2875,14 @@ const Detail: React.FC = () => {
                                                                                     <tr>
                                                                                         <td className="mb-5 mr-5 table-cell title">Approval / Booking Email</td>
                                                                                         <td className="mb-5 mr-5 table-cell title">
-                                                                                            {Data.booking_email ? Data.booking_email : <span style={{ color: 'red' }}>No Email attached</span>}
+                                                                                        {Data.booking_email ? (
+                                                                                <a href={Data.booking_email} target="_blank" rel="noopener noreferrer" style={{ textDecoration: 'underline', color: 'blue' }}>
+
+                                                                                    Click To Open
+                                                                                </a>
+                                                                            ) : (
+                                                                                <p style={{ color: 'red' }}>Email Not Attached</p>
+                                                                            )}
                                                                                         </td>
                                                                                     </tr>
                                                                                     <tr>
@@ -2918,7 +2982,14 @@ const Detail: React.FC = () => {
                                                                                 <tr>
                                                                                     <td className="mb-5 mr-5 table-cell title">Approval / Booking Email</td>
                                                                                     <td className="mb-5 mr-5 table-cell title">
-                                                                                        {Data.booking_email ? Data.booking_email : <span style={{ color: 'red' }}>No Email attached</span>}
+                                                                                    {Data.booking_email ? (
+                                                                                <a href={Data.booking_email} target="_blank" rel="noopener noreferrer" style={{ textDecoration: 'underline', color: 'blue' }}>
+
+                                                                                    Click To Open
+                                                                                </a>
+                                                                            ) : (
+                                                                                <p style={{ color: 'red' }}>Email Not Attached</p>
+                                                                            )}
                                                                                     </td>
                                                                                 </tr>
                                                                                 <tr>
@@ -2976,7 +3047,14 @@ const Detail: React.FC = () => {
                                                                                 <tr>
                                                                                     <td className="mb-5 mr-5 table-cell title">Approval / Booking Email</td>
                                                                                     <td className="mb-5 mr-5 table-cell title">
-                                                                                        {Data.booking_email ? Data.booking_email : <span style={{ color: 'red' }}>no Email attached</span>}
+                                                                                    {Data.booking_email ? (
+                                                                                <a href={Data.booking_email} target="_blank" rel="noopener noreferrer" style={{ textDecoration: 'underline', color: 'blue' }}>
+
+                                                                                    Click To Open
+                                                                                </a>
+                                                                            ) : (
+                                                                                <p style={{ color: 'red' }}>Email Not Attached</p>
+                                                                            )}
                                                                                     </td>
                                                                                 </tr>
                                                                                 <tr>
@@ -3042,7 +3120,14 @@ const Detail: React.FC = () => {
                                                                                 <tr>
                                                                                     <td className="mb-5 mr-5 table-cell title">Approval / Booking Email</td>
                                                                                     <td className="mb-5 mr-5 table-cell title">
-                                                                                        {Data.booking_email ? Data.booking_email : <span style={{ color: 'red' }}>no Email attached</span>}
+                                                                                    {Data.booking_email ? (
+                                                                                <a href={Data.booking_email} target="_blank" rel="noopener noreferrer" style={{ textDecoration: 'underline', color: 'blue' }}>
+
+                                                                                    Click To Open
+                                                                                </a>
+                                                                            ) : (
+                                                                                <p style={{ color: 'red' }}>Email Not Attached</p>
+                                                                            )}
                                                                                     </td>
                                                                                 </tr>
                                                                                 <tr>

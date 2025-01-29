@@ -800,7 +800,7 @@ const Apierrorpage =()=>{
                         </div>
                     </div>
                 )}
-             <div className="timeline-container lg:p-5 sm:p-2 md:p-3 mt-1">{renderTimeline()}</div>
+             
             </div>
             <div className="flex">
                 {Data && (
@@ -811,6 +811,9 @@ const Apierrorpage =()=>{
                             </div>
                         ) : (
                             <div>
+                                 <div className='flex flex-wrap justify-center'>
+                                 <div className="timeline-container lg:p-5 sm:p-2 md:p-3 mt-1">{renderTimeline()}</div>
+                                </div>
                                   {Data.pickup_datetime_taxivaxi && Data.booking_status && new Date() > new Date(Data.pickup_datetime_taxivaxi.toString()) && (
                                                                 <div>
                                                                     <div className="flex md:items-center md:flex-row flex-col">

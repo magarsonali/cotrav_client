@@ -630,7 +630,7 @@ const ActiveUnassignedTaxiDetail: React.FC = () => {
                         </div>
                     </div>
                 )}
-                <div className="timeline-container lg:p-5 sm:p-2 md:p-3 mt-1">{renderTimeline()}</div>
+               
             </div>
             {Data && (
                 <>
@@ -810,6 +810,9 @@ const ActiveUnassignedTaxiDetail: React.FC = () => {
                             </div>
                         ) : (
                             <div>
+                                 <div className='flex flex-wrap justify-center'>
+                                 <div className="timeline-container lg:p-5 sm:p-2 md:p-3 mt-1">{renderTimeline()}</div>
+                                </div>
                                 {Data.pickup_datetime && Data.booking_status == 'Assigned' && new Date() > new Date(Data.pickup_datetime.toString()) && (
                                     <div>
                                         <div className="flex md:items-center md:flex-row flex-col">

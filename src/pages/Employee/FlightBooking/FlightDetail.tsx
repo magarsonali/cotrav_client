@@ -478,9 +478,7 @@ const ActiveUnassignedFlightDetail: React.FC = () => {
         const steps = [];
 
         // Booking Date
-        if(BookingStatus === 'Pending for Approval'|| BookingStatus === 'Rejected By Approver' ||BookingStatus === 'Cancelled By SPOC' || BookingStatus === 'Invoice Cancelled' ||
-            BookingStatus === 'Approved' || BookingStatus === 'Assigned'|| BookingStatus === 'Invoice Created'|| BookingStatus === 'Rejected By Cotrav' || BookingStatus === 'Accepted By Cotrav'
-        ){
+      
         steps.push(
             <div className="timeline-step timeline" key="booking">
                 <FontAwesomeIcon icon={faCheckCircle} fill="Green" style={{ height: '30px', color: '#785eff' }} />
@@ -490,7 +488,7 @@ const ActiveUnassignedFlightDetail: React.FC = () => {
                 <div className="timeline-text">{JourneyDate(Data?.booking_datetime || 'NA')}</div>
             </div>
         );
-    }
+    
 
         // Arrow and Icon for Pending for Approval
         if (BookingStatus === 'Pending for Approval') {
@@ -626,7 +624,7 @@ const ActiveUnassignedFlightDetail: React.FC = () => {
                         </div>
                     </div>
                 )}
-                <div className="timeline-container lg:p-5 sm:p-2 md:p-3 mt-1">{renderTimeline()}</div>
+                
             </div>
             {Data && (
                 <>
@@ -804,6 +802,9 @@ const ActiveUnassignedFlightDetail: React.FC = () => {
                             </div>
                         ) : (
                             <div>
+                                 <div className='flex flex-wrap justify-center'>
+                                 <div className="timeline-container lg:p-5 sm:p-2 md:p-3 mt-1">{renderTimeline()}</div>
+                                </div>
                                 {Data.departure_date && (Data.status == 'Assigned' || Data.status == 'Invoice Created') && new Date() > new Date(Data.departure_date.toString()) && (
                                     <div>
                                         <div className="flex md:items-center md:flex-row flex-col">

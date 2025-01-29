@@ -1220,7 +1220,7 @@ const preview=()=>{
                                     <Flatpickr
                                         data-enable-time
                                         options={{
-                                            noCalendar: true,
+                                            // noCalendar: true,
                                             enableTime: true,
                                         dateFormat: 'd-m-Y h:i K', // Update to 12-hour AM/PM format
                                             time_24hr: false, // Use 12-hour format with AM/PM
