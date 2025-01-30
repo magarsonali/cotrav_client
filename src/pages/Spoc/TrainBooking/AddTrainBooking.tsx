@@ -1580,8 +1580,8 @@ const AddTrainBookings: React.FC = () => {
                                     onChange={(e) => {
                                         const value = e.target.value;
                                         // Only allow alphabets and numbers (alphanumeric characters)
-                                        const alphanumericValue = value.replace(/[^a-zA-Z0-9]/g, '');
-                                        handleInputChange('Preferred', alphanumericValue);
+                                        // const alphanumericValue = value.replace(/[^a-zA-Z0-9]/g, '');
+                                        handleInputChange('Preferred', e.target.value);
                                         clearErrors('Preferred');
                                     }}
                                 // onBlur={() => handleInputBlur('Preferred')}

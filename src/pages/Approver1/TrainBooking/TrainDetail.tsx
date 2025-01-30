@@ -687,12 +687,7 @@ const ActiveUnassignedTrainDetail: React.FC = () => {
                                                                              <td className="mb-5 mr-5 table-cell title ">Contact Number</td>
                                                                             <td className="mb-5 mr-5 table-cell">{passenger.people_contact}</td>
                                                                         </tr>
-                                                                        <tr>
-                                                                            <td className="mb-5 mr-5 table-cell title ">Govt. Id Type | Number</td>
-                                                                            <td className="mb-5 mr-5 table-cell">
-                                                                                {passenger.id_proof_type || 'NA'} |{passenger.id_proof_no || 'NA'}
-                                                                            </td>
-                                                                        </tr>
+                                                                       
                                                                     </tbody>
                                                                 </React.Fragment>
                                                             ))}
@@ -839,12 +834,7 @@ const ActiveUnassignedTrainDetail: React.FC = () => {
                                                                              <td className="mb-5 mr-5 table-cell title ">Contact Number</td>
                                                                             <td className="mb-5 mr-5 table-cell">{passenger.people_contact}</td>
                                                                         </tr>
-                                                                        <tr>
-                                                                            <td className="mb-5 mr-5 table-cell title ">Govt. Id Type | Number</td>
-                                                                            <td className="mb-5 mr-5 table-cell">
-                                                                                {passenger.id_proof_type || 'NA'} |{passenger.id_proof_no || 'NA'}
-                                                                            </td>
-                                                                        </tr>
+                                                                        
                                                                     </tbody>
                                                                 </React.Fragment>
                                                             ))}
@@ -991,12 +981,7 @@ const ActiveUnassignedTrainDetail: React.FC = () => {
                                                                              <td className="mb-5 mr-5 table-cell title ">Contact Number</td>
                                                                             <td className="mb-5 mr-5 table-cell">{passenger.people_contact}</td>
                                                                         </tr>
-                                                                        <tr>
-                                                                            <td className="mb-5 mr-5 table-cell title ">Govt. Id Type | Number</td>
-                                                                            <td className="mb-5 mr-5 table-cell">
-                                                                                {passenger.id_proof_type || 'NA'} |{passenger.id_proof_no || 'NA'}
-                                                                            </td>
-                                                                        </tr>
+                                                                        
                                                                     </tbody>
                                                                 </React.Fragment>
                                                             ))}
@@ -1068,7 +1053,7 @@ const ActiveUnassignedTrainDetail: React.FC = () => {
                                                             </tr>
                                                             <tr>
                                                             <td className="mb-5 mr-5 table-cell title ">Rejection Reason</td>
-                                                            <td className="mb-5 mr-5 table-cell">{Data.auth_reject_reason}</td>
+                                                            <td className="mb-5 mr-5 table-cell title text-red-500">{Data.auth_reject_reason}</td>
                                                         </tr>
                                                         <tr>
                                                                      <td className="mb-5 mr-5 table-cell title ">Rejection Date | Time</td>
@@ -1154,12 +1139,7 @@ const ActiveUnassignedTrainDetail: React.FC = () => {
                                                                              <td className="mb-5 mr-5 table-cell title ">Contact Number</td>
                                                                             <td className="mb-5 mr-5 table-cell">{passenger.people_contact}</td>
                                                                         </tr>
-                                                                        <tr>
-                                                                            <td className="mb-5 mr-5 table-cell title ">Govt. Id Type | Number</td>
-                                                                            <td className="mb-5 mr-5 table-cell">
-                                                                                {passenger.id_proof_type || 'NA'} |{passenger.id_proof_no || 'NA'}
-                                                                            </td>
-                                                                        </tr>
+                                                                       
                                                                     </tbody>
                                                                 </React.Fragment>
                                                             ))}
@@ -1228,12 +1208,12 @@ const ActiveUnassignedTrainDetail: React.FC = () => {
                                                                 <td className={`mb-5 mr-5 table-cell title ${getStatusClass(Data.booking_status)}`}>{Data.booking_status}</td>
                                                             </tr>
                                                             <tr>
-                                                                    <td className="mb-5 mr-5 table-cell title">Rejection Reason</td>
-                                                                    <td className="mb-5 mr-5 table-cell">{rowData.spoc_cancel_reason||'NA'}</td>
+                                                                    <td className="mb-5 mr-5 table-cell title">Cancellation Reason</td>
+                                                                    <td className="mb-5 mr-5 table-cell title text-red-500">{rowData.spoc_cancel_reason||'NA'}</td>
                                                                 </tr>
                                                                 
                                                                 <tr>
-                                                                     <td className="mb-5 mr-5 table-cell title ">Rejection Date | Time</td>
+                                                                     <td className="mb-5 mr-5 table-cell title ">Cancellation Date | Time</td>
                                                                     <td className="mb-5 mr-5 table-cell">{formatDate(Data.spoc_cancel_date)}</td>
                                                                 </tr>
                                                             <tr>
@@ -1315,12 +1295,7 @@ const ActiveUnassignedTrainDetail: React.FC = () => {
                                                                              <td className="mb-5 mr-5 table-cell title ">Contact Number</td>
                                                                             <td className="mb-5 mr-5 table-cell">{passenger.people_contact}</td>
                                                                         </tr>
-                                                                        <tr>
-                                                                            <td className="mb-5 mr-5 table-cell title ">Govt. Id Type | Number</td>
-                                                                            <td className="mb-5 mr-5 table-cell">
-                                                                                {passenger.id_proof_type || 'NA'} |{passenger.id_proof_no || 'NA'}
-                                                                            </td>
-                                                                        </tr>
+                                                                        
                                                                     </tbody>
                                                                 </React.Fragment>
                                                             ))}
@@ -1627,12 +1602,7 @@ const ActiveUnassignedTrainDetail: React.FC = () => {
                                                                              <td className="mb-5 mr-5 table-cell title ">Contact Number</td>
                                                                             <td className="mb-5 mr-5 table-cell">{passenger.people_contact}</td>
                                                                         </tr>
-                                                                        <tr>
-                                                                            <td className="mb-5 mr-5 table-cell title ">Govt. Id Type | Number</td>
-                                                                            <td className="mb-5 mr-5 table-cell">
-                                                                                {passenger.id_proof_type || 'NA'} | {passenger.id_proof_no || 'NA'}
-                                                                            </td>
-                                                                        </tr>
+                                                                        
                                                                     </React.Fragment>
                                                                 ))}
                                                             </tbody>
@@ -1673,7 +1643,7 @@ const ActiveUnassignedTrainDetail: React.FC = () => {
                                                             </tr>
                                                             <tr>
                                                                 <td className="mb-5 mr-5 table-cell title ">Rejection Reason</td>
-                                                                <td className="mb-5 mr-5 table-cell">{rowData.taxivaxi_comment}</td>
+                                                                <td className="mb-5 mr-5 table-cell title text-red-500">{rowData.taxivaxi_comment}</td>
                                                             </tr>
                                                             <tr>
                                                                      <td className="mb-5 mr-5 table-cell title ">Rejection Date | Time</td>
@@ -1758,12 +1728,7 @@ const ActiveUnassignedTrainDetail: React.FC = () => {
                                                                              <td className="mb-5 mr-5 table-cell title ">Contact Number</td>
                                                                             <td className="mb-5 mr-5 table-cell">{passenger.people_contact}</td>
                                                                         </tr>
-                                                                        <tr>
-                                                                            <td className="mb-5 mr-5 table-cell title ">Govt. Id Type | Number</td>
-                                                                            <td className="mb-5 mr-5 table-cell">
-                                                                                {passenger.id_proof_type || 'NA'} |{passenger.id_proof_no || 'NA'}
-                                                                            </td>
-                                                                        </tr>
+                                                                       
                                                                     </tbody>
                                                                 </React.Fragment>
                                                             ))}

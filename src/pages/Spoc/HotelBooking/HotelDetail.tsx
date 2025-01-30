@@ -762,8 +762,8 @@ const ActveUnassignHotelDetail: React.FC = () => {
     steps.push(
         <div className="timeline-step timeline" key="booking">
            <FontAwesomeIcon icon={faCheckCircle} fill='Green' style={{ height: '30px' ,color:'#785eff'}}/>
-            <div className="timeline-circle mt-2" style={{color:'#785eff'}}>Booking Date</div>
-            <div className="timeline-text">{JourneyDate(Data?.booking_date || 'NA')}</div>
+            <div className="timeline-circle mt-2" style={{color:'#785eff'}}>Booking Initiated</div>
+            <div className="timeline-text">{formatDate(Data?.booking_date || 'NA')}</div>
         </div>
     );
     
@@ -774,7 +774,7 @@ const ActveUnassignHotelDetail: React.FC = () => {
                 <div className="timeline-arrow" style={{backgroundColor:"orange"}}></div>
                 <div className='timeline'>
                 <FontAwesomeIcon icon={faExclamationCircle} fill='orange' style={{ height: '30px' ,color:'orange'}}/>
-                <div className="timeline-circle mt-2 ml-2"style={{color:'orange'}}>Approved Date</div>
+                <div className="timeline-circle mt-2 ml-2"style={{color:'orange'}}>Booking Approved</div>
                 <div className="timeline-text" >Pending</div>
                 </div>
             </div>
@@ -790,8 +790,8 @@ const ActveUnassignHotelDetail: React.FC = () => {
                 <div className="timeline-arrow" style={{backgroundColor:"green"}}></div>
               <div className='timeline'>
               <FontAwesomeIcon icon={faCheckCircle} fill='Green' style={{ height: '30px' ,color:'orange'}}/>
-                <div className="timeline-circle mt-2 ml-2" style={{color:'orange'}}>Approved Date</div>
-                <div className="timeline-text">{JourneyDate(Data?.auth_accept_time || "")}</div>
+                <div className="timeline-circle mt-2 ml-2" style={{color:'orange'}}>Booking Approved</div>
+                <div className="timeline-text">{formatDate(Data?.auth_accept_time || "")}</div>
                 </div>
             </div>
         );
@@ -805,8 +805,8 @@ const ActveUnassignHotelDetail: React.FC = () => {
                 <div className="timeline-arrow" style={{backgroundColor:"red"}}></div>
                 <div className='timeline'>
                 <FontAwesomeIcon icon={faCancel} fill='red' style={{ height: '25px' ,color:'red'}}/>
-                <div className="timeline-circle timeline ml-2 mt-2" style={{color:'Red'}}>Cotrav Rejected Date</div>
-                <div className="timeline-text">{JourneyDate(Data?.taxivaxi_reject_time || '')}</div>
+                <div className="timeline-circle timeline ml-2 mt-2" style={{color:'Red'}}>Rejected By Cotrav</div>
+                <div className="timeline-text">{formatDate(Data?.taxivaxi_reject_time || '')}</div>
                 </div>
             </div>
         );
@@ -819,7 +819,7 @@ const ActveUnassignHotelDetail: React.FC = () => {
                 <div className="timeline-arrow" style={{backgroundColor:"green"}}></div>
                 <div className='timeline'>
                 <FontAwesomeIcon icon={faCheckCircle} fill='Green' style={{ height: '30px' ,color:'blue'}}/>
-                <div className="timeline-circle timeline mt-2 ml-2" style={{color:'Blue'}}>Cotrav Accepted Date</div>
+                <div className="timeline-circle timeline mt-2 ml-2" style={{color:'Blue'}}>Accepted By Cotrav</div>
                 <div className="timeline-text">{formatDate(Data?.taxivaxi_accept_time || 'NA')}</div>
                 </div>
             </div>
@@ -831,9 +831,9 @@ const ActveUnassignHotelDetail: React.FC = () => {
                 <div className="timeline-arrow" style={{backgroundColor:"green"}}></div>
                 {/* <FaTaxi fill='#785eff' /> */}
                 <div className='timeline'>
-                <FontAwesomeIcon icon={faHotel} fill='Green' style={{ height: '25px' ,color:'green'}}/>
-                <div className="timeline-circle timeline mt-2 ml-2" style={{color:'green'}}>Assigned Date</div>
-                <div className="timeline-text">{JourneyDate(Data?.taxivaxi_assign_time || 'NA')}</div>
+                <FontAwesomeIcon icon={faCheckCircle} fill='Green' style={{ height: '25px' ,color:'green'}}/>
+                <div className="timeline-circle timeline mt-2 ml-2" style={{color:'green'}}>Assigned By Cotrav</div>
+                <div className="timeline-text">{formatDate(Data?.taxivaxi_assign_time || 'NA')}</div>
                 </div>
             </div>
         );
@@ -846,7 +846,7 @@ const ActveUnassignHotelDetail: React.FC = () => {
                 {/* <FaStopCircle fill='#785eff' /> */}
                 <div className='timeline'>
                 <FontAwesomeIcon icon={faCancel} fill='red' style={{ height: '25px' ,color:'red'}}/>
-                <div className="timeline-circle timeline mt-2 ml-2"style={{color:'Red'}}>Spoc Cancelled Date</div>
+                <div className="timeline-circle timeline mt-2 ml-2"style={{color:'Red'}}>Cancelled By Spoc</div>
                 <div className="timeline-text">{formatDate(Data?.spoc_cancel_date || "")}</div>
                 </div>
             </div>
@@ -862,8 +862,8 @@ const ActveUnassignHotelDetail: React.FC = () => {
                 {/* <FaStopCircle fill='#785eff' /> */}
                 <div className='timeline'>
                 <FontAwesomeIcon icon={faCancel} fill='red' style={{ height: '25px' ,color:'red'}}/>
-                <div className="timeline-circle timeline mt-2 ml-2" style={{color:'red'}}>Approver Rejected Date</div>
-                <div className="timeline-text">{JourneyDate(Data?.auth_reject_time || '')}</div>
+                <div className="timeline-circle timeline mt-2 ml-2" style={{color:'red'}}>Rejected By Approver</div>
+                <div className="timeline-text">{formatDate(Data?.auth_reject_time || '')}</div>
                 </div>
             </div>
                     );
@@ -1193,13 +1193,13 @@ const Apierrorpage =()=>{
                                         <td className="mb-5 mr-5 table-cell">{rowData.room_type_name}<br/>{Data.room_type_2_name}</td>
                                     </tr> */}
                                                             <tr>
-                                                                <td className="mb-5 mr-5 table-cell title">Location</td>
+                                                                <td className="mb-5 mr-5 table-cell title">Visiting City</td>
                                                                 <td className="mb-5 mr-5 table-cell">{Data.city}</td>
                                                             </tr>
 
                                                             <tr>
                                                                 <td className="mb-5 mr-5 table-cell title">Nearby Location</td>
-                                                                <td className="mb-5 mr-5 table-cell">{Data.nearby_location}</td>
+                                                                <td className="mb-5 mr-5 table-cell">{Data.nearby_location || 'NA'}</td>
                                                             </tr>
                                                             <tr>
                                                                 <td className="mb-5 mr-5 table-cell title">Check In-date | Time</td>
@@ -1266,12 +1266,7 @@ const Apierrorpage =()=>{
                                                                         <td className="mb-5 mr-5 table-cell title">Contact Number</td>
                                                                         <td className="mb-5 mr-5 table-cell">{passenger.people_contact}</td>
                                                                     </tr>
-                                                                    <tr>
-                                                                        <td className="mb-5 mr-5 table-cell title">Govt. ID Type | Number</td>
-                                                                        <td className="mb-5 mr-5 table-cell">
-                                                                            {passenger.id_proof_type} |{passenger.id_proof_no}
-                                                                        </td>
-                                                                    </tr>
+                                                                    
                                                                 </tbody>
                                                             </React.Fragment>
                                                         ))}
@@ -1375,13 +1370,13 @@ const Apierrorpage =()=>{
                                         <td className="mb-5 mr-5 table-cell">{rowData.room_type_name}<br/>{Data.room_type_2_name}</td>
                                     </tr> */}
                                                             <tr>
-                                                                <td className="mb-5 mr-5 table-cell title">Location</td>
+                                                                <td className="mb-5 mr-5 table-cell title">Visiting City</td>
                                                                 <td className="mb-5 mr-5 table-cell">{Data.city}</td>
                                                             </tr>
 
                                                             <tr>
                                                                 <td className="mb-5 mr-5 table-cell title">Nearby Location</td>
-                                                                <td className="mb-5 mr-5 table-cell">{Data.nearby_location}</td>
+                                                                <td className="mb-5 mr-5 table-cell">{Data.nearby_location || 'NA'}</td>
                                                             </tr>
                                                             <tr>
                                                                 <td className="mb-5 mr-5 table-cell title">Check In-date | Time</td>
@@ -1448,12 +1443,7 @@ const Apierrorpage =()=>{
                                                                         <td className="mb-5 mr-5 table-cell title">Contact Number</td>
                                                                         <td className="mb-5 mr-5 table-cell">{passenger.people_contact}</td>
                                                                     </tr>
-                                                                    <tr>
-                                                                        <td className="mb-5 mr-5 table-cell title">Govt. ID Type | Number</td>
-                                                                        <td className="mb-5 mr-5 table-cell">
-                                                                            {passenger.id_proof_type} |{passenger.id_proof_no}
-                                                                        </td>
-                                                                    </tr>
+                                                                    
                                                                 </tbody>
                                                             </React.Fragment>
                                                         ))}
@@ -1557,13 +1547,13 @@ const Apierrorpage =()=>{
                                         <td className="mb-5 mr-5 table-cell">{rowData.room_type_name}<br/>{Data.room_type_2_name}</td>
                                     </tr> */}
                                                             <tr>
-                                                                <td className="mb-5 mr-5 table-cell title">Location</td>
+                                                                <td className="mb-5 mr-5 table-cell title">Visiting City</td>
                                                                 <td className="mb-5 mr-5 table-cell">{Data.city}</td>
                                                             </tr>
 
                                                             <tr>
                                                                 <td className="mb-5 mr-5 table-cell title">Nearby Location</td>
-                                                                <td className="mb-5 mr-5 table-cell">{Data.nearby_location}</td>
+                                                                <td className="mb-5 mr-5 table-cell">{Data.nearby_location || 'NA'}</td>
                                                             </tr>
                                                             <tr>
                                                                 <td className="mb-5 mr-5 table-cell title">Check In-date | Time</td>
@@ -1630,12 +1620,7 @@ const Apierrorpage =()=>{
                                                                         <td className="mb-5 mr-5 table-cell title">Contact Number</td>
                                                                         <td className="mb-5 mr-5 table-cell">{passenger.people_contact}</td>
                                                                     </tr>
-                                                                    <tr>
-                                                                        <td className="mb-5 mr-5 table-cell title">Govt. ID Type | Number</td>
-                                                                        <td className="mb-5 mr-5 table-cell">
-                                                                            {passenger.id_proof_type} |{passenger.id_proof_no}
-                                                                        </td>
-                                                                    </tr>
+                                                                    
                                                                 </tbody>
                                                             </React.Fragment>
                                                         ))}
@@ -1739,13 +1724,13 @@ const Apierrorpage =()=>{
                                         <td className="mb-5 mr-5 table-cell">{rowData.room_type_name}<br/>{Data.room_type_2_name}</td>
                                     </tr> */}
                                                             <tr>
-                                                                <td className="mb-5 mr-5 table-cell title">Location</td>
+                                                                <td className="mb-5 mr-5 table-cell title">Visiting City</td>
                                                                 <td className="mb-5 mr-5 table-cell">{Data.city}</td>
                                                             </tr>
 
                                                             <tr>
                                                                 <td className="mb-5 mr-5 table-cell title">Nearby Location</td>
-                                                                <td className="mb-5 mr-5 table-cell">{Data.nearby_location}</td>
+                                                                <td className="mb-5 mr-5 table-cell">{Data.nearby_location || 'NA'}</td>
                                                             </tr>
                                                             <tr>
                                                                 <td className="mb-5 mr-5 table-cell title">Check In-date | Time</td>
@@ -1812,12 +1797,7 @@ const Apierrorpage =()=>{
                                                                         <td className="mb-5 mr-5 table-cell title">Contact Number</td>
                                                                         <td className="mb-5 mr-5 table-cell">{passenger.people_contact}</td>
                                                                     </tr>
-                                                                    <tr>
-                                                                        <td className="mb-5 mr-5 table-cell title">Govt. ID Type | Number</td>
-                                                                        <td className="mb-5 mr-5 table-cell">
-                                                                            {passenger.id_proof_type} |{passenger.id_proof_no}
-                                                                        </td>
-                                                                    </tr>
+                                                                    
                                                                 </tbody>
                                                             </React.Fragment>
                                                         ))}
@@ -1916,11 +1896,11 @@ const Apierrorpage =()=>{
                                                                 <td className={`mb-5 mr-5 table-cell title ${getStatusClass(Data.status)}`}>{Data.status}</td>
                                                             </tr>
                                                             <tr>
-                                                                <td className="mb-5 mr-5 table-cell title">Rejection Reason</td>
-                                                                <td className="mb-5 mr-5 table-cell">{Data.spoc_cancel_reason || 'NA'}</td>
+                                                                <td className="mb-5 mr-5 table-cell title">Cancellation Reason</td>
+                                                                <td className="mb-5 mr-5 table-cell title text-red-500">{Data.spoc_cancel_reason || 'NA'}</td>
                                                             </tr>
                                                             <tr>
-                                                                    <td className="mb-5 mr-5 table-cell title">Rejection Date | Time</td>
+                                                                    <td className="mb-5 mr-5 table-cell title">Cancellation Date | Time</td>
                                                                     <td className="mb-5 mr-5 table-cell">{formatDate(Data.spoc_cancel_date)}</td>
                                                                 </tr>
 
@@ -1929,13 +1909,13 @@ const Apierrorpage =()=>{
                                         <td className="mb-5 mr-5 table-cell">{rowData.room_type_name}<br/>{Data.room_type_2_name}</td>
                                     </tr> */}
                                                             <tr>
-                                                                <td className="mb-5 mr-5 table-cell title">Location</td>
+                                                                <td className="mb-5 mr-5 table-cell title">Visiting City</td>
                                                                 <td className="mb-5 mr-5 table-cell">{Data.city}</td>
                                                             </tr>
 
                                                             <tr>
                                                                 <td className="mb-5 mr-5 table-cell title">Nearby Location</td>
-                                                                <td className="mb-5 mr-5 table-cell">{Data.nearby_location}</td>
+                                                                <td className="mb-5 mr-5 table-cell">{Data.nearby_location || 'NA'}</td>
                                                             </tr>
                                                             <tr>
                                                                 <td className="mb-5 mr-5 table-cell title">Check In-date | Time</td>
@@ -2002,12 +1982,7 @@ const Apierrorpage =()=>{
                                                                         <td className="mb-5 mr-5 table-cell title">Contact Number</td>
                                                                         <td className="mb-5 mr-5 table-cell">{passenger.people_contact}</td>
                                                                     </tr>
-                                                                    <tr>
-                                                                        <td className="mb-5 mr-5 table-cell title">Govt. ID Type | Number</td>
-                                                                        <td className="mb-5 mr-5 table-cell">
-                                                                            {passenger.id_proof_type} |{passenger.id_proof_no}
-                                                                        </td>
-                                                                    </tr>
+                                                                   
                                                                 </tbody>
                                                             </React.Fragment>
                                                         ))}
@@ -2106,8 +2081,8 @@ const Apierrorpage =()=>{
                                                                 <td className={`mb-5 mr-5 table-cell title ${getStatusClass(Data.status)}`}>{Data.status}</td>
                                                             </tr>
                                                             <tr>
-                                                                <td className="mb-5 mr-5 table-cell title">Rejected Reason</td>
-                                                                <td className="mb-5 mr-5 table-cell">{Data.auth_reject_reason}</td>
+                                                                <td className="mb-5 mr-5 table-cell title">Rejection Reason</td>
+                                                                <td className="mb-5 mr-5 table-cell title text-red-500">{Data.auth_reject_reason}</td>
                                                             </tr>
                                                             <tr>
                                                                     <td className="mb-5 mr-5 table-cell title">Rejection Date | Time</td>
@@ -2119,13 +2094,13 @@ const Apierrorpage =()=>{
                                         <td className="mb-5 mr-5 table-cell">{rowData.room_type_name}<br/>{Data.room_type_2_name}</td>
                                     </tr> */}
                                                             <tr>
-                                                                <td className="mb-5 mr-5 table-cell title">Location</td>
+                                                                <td className="mb-5 mr-5 table-cell title">Visiting City</td>
                                                                 <td className="mb-5 mr-5 table-cell">{Data.city}</td>
                                                             </tr>
 
                                                             <tr>
                                                                 <td className="mb-5 mr-5 table-cell title">Nearby Location</td>
-                                                                <td className="mb-5 mr-5 table-cell">{Data.nearby_location}</td>
+                                                                <td className="mb-5 mr-5 table-cell">{Data.nearby_location || 'NA'}</td>
                                                             </tr>
                                                             <tr>
                                                                 <td className="mb-5 mr-5 table-cell title">Check In-date | Time</td>
@@ -2192,12 +2167,7 @@ const Apierrorpage =()=>{
                                                                         <td className="mb-5 mr-5 table-cell title">Contact Number</td>
                                                                         <td className="mb-5 mr-5 table-cell">{passenger.people_contact}</td>
                                                                     </tr>
-                                                                    <tr>
-                                                                        <td className="mb-5 mr-5 table-cell title">Govt. ID Type | Number</td>
-                                                                        <td className="mb-5 mr-5 table-cell">
-                                                                            {passenger.id_proof_type} |{passenger.id_proof_no}
-                                                                        </td>
-                                                                    </tr>
+                                                                    
                                                                 </tbody>
                                                             </React.Fragment>
                                                         ))}
@@ -2296,8 +2266,8 @@ const Apierrorpage =()=>{
                                                                 <td className={`mb-5 mr-5 table-cell title ${getStatusClass(Data.status)}`}>{Data.status}</td>
                                                             </tr>
                                                             <tr>
-                                                                <td className="mb-5 mr-5 table-cell title">Rejected Reason</td>
-                                                                <td className="mb-5 mr-5 table-cell">{Data.taxivaxi_reject_reason}</td>
+                                                                <td className="mb-5 mr-5 table-cell title">Rejection Reason</td>
+                                                                <td className="mb-5 mr-5 table-cell title text-red-500">{Data.taxivaxi_reject_reason}</td>
                                                             </tr>
                                                             <tr>
                                                                     <td className="mb-5 mr-5 table-cell title">Rejection Date | Time</td>
@@ -2309,13 +2279,13 @@ const Apierrorpage =()=>{
                                         <td className="mb-5 mr-5 table-cell">{rowData.room_type_name}<br/>{Data.room_type_2_name}</td>
                                     </tr> */}
                                                             <tr>
-                                                                <td className="mb-5 mr-5 table-cell title">Location</td>
+                                                                <td className="mb-5 mr-5 table-cell title">Visiting City</td>
                                                                 <td className="mb-5 mr-5 table-cell">{Data.city}</td>
                                                             </tr>
 
                                                             <tr>
                                                                 <td className="mb-5 mr-5 table-cell title">Nearby Location</td>
-                                                                <td className="mb-5 mr-5 table-cell">{Data.nearby_location}</td>
+                                                                <td className="mb-5 mr-5 table-cell">{Data.nearby_location || 'NA'}</td>
                                                             </tr>
                                                             <tr>
                                                                 <td className="mb-5 mr-5 table-cell title">Check In-date | Time</td>
@@ -2382,12 +2352,7 @@ const Apierrorpage =()=>{
                                                                         <td className="mb-5 mr-5 table-cell title">Contact Number</td>
                                                                         <td className="mb-5 mr-5 table-cell">{passenger.people_contact}</td>
                                                                     </tr>
-                                                                    <tr>
-                                                                        <td className="mb-5 mr-5 table-cell title">Govt. ID Type | Number</td>
-                                                                        <td className="mb-5 mr-5 table-cell">
-                                                                            {passenger.id_proof_type} |{passenger.id_proof_no}
-                                                                        </td>
-                                                                    </tr>
+                                                                    
                                                                 </tbody>
                                                             </React.Fragment>
                                                         ))}
@@ -2491,13 +2456,13 @@ const Apierrorpage =()=>{
                                         <td className="mb-5 mr-5 table-cell">{rowData.room_type_name}<br/>{Data.room_type_2_name}</td>
                                     </tr> */}
                                                             <tr>
-                                                                <td className="mb-5 mr-5 table-cell title">Location</td>
+                                                                <td className="mb-5 mr-5 table-cell title">Visiting City</td>
                                                                 <td className="mb-5 mr-5 table-cell">{Data.city}</td>
                                                             </tr>
 
                                                             <tr>
                                                                 <td className="mb-5 mr-5 table-cell title">Nearby Location</td>
-                                                                <td className="mb-5 mr-5 table-cell">{Data.nearby_location}</td>
+                                                                <td className="mb-5 mr-5 table-cell">{Data.nearby_location || 'NA'}</td>
                                                             </tr>
                                                             <tr>
                                                                 <td className="mb-5 mr-5 table-cell title">Check In-date | Time</td>
@@ -2660,12 +2625,7 @@ const Apierrorpage =()=>{
                                                                         <td className="mb-5 mr-5 table-cell title">Contact Number</td>
                                                                         <td className="mb-5 mr-5 table-cell">{passenger.people_contact}</td>
                                                                     </tr>
-                                                                    <tr>
-                                                                        <td className="mb-5 mr-5 table-cell title">Govt. ID Type | Number</td>
-                                                                        <td className="mb-5 mr-5 table-cell">
-                                                                            {passenger.id_proof_type} |{passenger.id_proof_no}
-                                                                        </td>
-                                                                    </tr>
+                                                                    
                                                                 </tbody>
                                                             </React.Fragment>
                                                         ))}
@@ -2711,13 +2671,13 @@ const Apierrorpage =()=>{
                                                                     <td className={`mb-5 mr-5 table-cell title ${getStatusClass(Data.status)}`}>{Data.status}</td>
                                                                 </tr>
                                                                 <tr>
-                                                                    <td className="mb-5 mr-5 table-cell title">Location</td>
+                                                                    <td className="mb-5 mr-5 table-cell title">Visiting City</td>
                                                                     <td className="mb-5 mr-5 table-cell">{Data.city}</td>
                                                                 </tr>
 
                                                                 <tr>
                                                                     <td className="mb-5 mr-5 table-cell title">Nearby Location</td>
-                                                                    <td className="mb-5 mr-5 table-cell">{Data.nearby_location}</td>
+                                                                    <td className="mb-5 mr-5 table-cell">{Data.nearby_location || 'NA'}</td>
                                                                 </tr>
                                                                 <tr>
                                                                     <td className="mb-5 mr-5 table-cell title">Check In-date | Time</td>
@@ -2950,12 +2910,7 @@ const Apierrorpage =()=>{
                                                                         <td className="mb-5 mr-5 table-cell title">Contact Number</td>
                                                                         <td className="mb-5 mr-5 table-cell">{passenger.people_contact}</td>
                                                                     </tr>
-                                                                    <tr>
-                                                                        <td className="mb-5 mr-5 table-cell title">Govt. ID Type | Number</td>
-                                                                        <td className="mb-5 mr-5 table-cell">
-                                                                            {passenger.id_proof_type} |{passenger.id_proof_no}
-                                                                        </td>
-                                                                    </tr>
+                                                                  
                                                                 </tbody>
                                                             </React.Fragment>
                                                         ))}
@@ -2999,7 +2954,7 @@ const Apierrorpage =()=>{
                                                             </tr>
                                                             <tr>
                                                                 <td className="mb-5 mr-5 table-cell title">Rejection Reason</td>
-                                                                <td className="mb-5 mr-5 table-cell">{Data.taxivaxi_reject_reason}</td>
+                                                                <td className="mb-5 mr-5 table-cell title text-red-500">{Data.taxivaxi_reject_reason}</td>
                                                             </tr>
                                                             <tr>
                                                                     <td className="mb-5 mr-5 table-cell title">Rejection Date | Time</td>
@@ -3010,13 +2965,13 @@ const Apierrorpage =()=>{
                                         <td className="mb-5 mr-5 table-cell">{rowData.room_type_name}<br/>{Data.room_type_2_name}</td>
                                     </tr> */}
                                                             <tr>
-                                                                <td className="mb-5 mr-5 table-cell  title">Location</td>
+                                                                <td className="mb-5 mr-5 table-cell  title">Visiting City</td>
                                                                 <td className="mb-5 mr-5 table-cell">{Data.city}</td>
                                                             </tr>
 
                                                             <tr>
                                                                 <td className="mb-5 mr-5 table-cell title">Nearby Location</td>
-                                                                <td className="mb-5 mr-5 table-cell">{Data.nearby_location}</td>
+                                                                <td className="mb-5 mr-5 table-cell">{Data.nearby_location|| 'NA'}</td>
                                                             </tr>
                                                             <tr>
                                                                 <td className="mb-5 mr-5 table-cell title">Check In-date | Time</td>
@@ -3083,12 +3038,7 @@ const Apierrorpage =()=>{
                                                                         <td className="mb-5 mr-5 table-cell title">Contact Number</td>
                                                                         <td className="mb-5 mr-5 table-cell">{passenger.people_contact}</td>
                                                                     </tr>
-                                                                    <tr>
-                                                                        <td className="mb-5 mr-5 table-cell title">Govt. ID Type | Number</td>
-                                                                        <td className="mb-5 mr-5 table-cell">
-                                                                            {passenger.id_proof_type} |{passenger.id_proof_no}
-                                                                        </td>
-                                                                    </tr>
+                                                                  
                                                                 </tbody>
                                                             </React.Fragment>
                                                         ))}
@@ -3188,20 +3138,20 @@ const Apierrorpage =()=>{
                                                             </tr>
                                                             <tr>
                                                                 <td className="mb-5 mr-5 table-cell title">Rejection Reason</td>
-                                                                <td className="mb-5 mr-5 table-cell">{Data.taxivaxi_reject_reason}</td>
+                                                                <td className="mb-5 mr-5 table-cell title text-red-500">{Data.taxivaxi_reject_reason}</td>
                                                             </tr>
                                                             {/* <tr>
                                         <td className="mb-5 mr-5 table-cell">Room Type Requested</td>
                                         <td className="mb-5 mr-5 table-cell">{rowData.room_type_name}<br/>{Data.room_type_2_name}</td>
                                     </tr> */}
                                                             <tr>
-                                                                <td className="mb-5 mr-5 table-cell title">Location</td>
+                                                                <td className="mb-5 mr-5 table-cell title">Visiting City</td>
                                                                 <td className="mb-5 mr-5 table-cell">{Data.city}</td>
                                                             </tr>
 
                                                             <tr>
                                                                 <td className="mb-5 mr-5 table-cell title">Nearby Location</td>
-                                                                <td className="mb-5 mr-5 table-cell">{Data.nearby_location}</td>
+                                                                <td className="mb-5 mr-5 table-cell">{Data.nearby_location || 'NA'}</td>
                                                             </tr>
                                                             <tr>
                                                                 <td className="mb-5 mr-5 table-cell title">Check In-date | Time</td>
@@ -3269,12 +3219,7 @@ const Apierrorpage =()=>{
                                                                         <td className="mb-5 mr-5 table-cell title">Contact Number</td>
                                                                         <td className="mb-5 mr-5 table-cell">{passenger.people_contact}</td>
                                                                     </tr>
-                                                                    <tr>
-                                                                        <td className="mb-5 mr-5 table-cell title">Govt. ID Type | Number</td>
-                                                                        <td className="mb-5 mr-5 table-cell">
-                                                                            {passenger.id_proof_type} |{passenger.id_proof_no}
-                                                                        </td>
-                                                                    </tr>
+                                                                   
                                                                 </tbody>
                                                             </React.Fragment>
                                                         ))}
@@ -3381,13 +3326,13 @@ const Apierrorpage =()=>{
                                         <td className="mb-5 mr-5 table-cell">{rowData.room_type_name}<br/>{Data.room_type_2_name}</td>
                                     </tr> */}
                                                             <tr>
-                                                                <td className="mb-5 mr-5 table-cell title">Location</td>
+                                                                <td className="mb-5 mr-5 table-cell title">Visiting City</td>
                                                                 <td className="mb-5 mr-5 table-cell">{Data.city}</td>
                                                             </tr>
 
                                                             <tr>
                                                                 <td className="mb-5 mr-5 table-cell title">Nearby Location</td>
-                                                                <td className="mb-5 mr-5 table-cell">{Data.nearby_location}</td>
+                                                                <td className="mb-5 mr-5 table-cell">{Data.nearby_location || 'NA'}</td>
                                                             </tr>
                                                             <tr>
                                                                 <td className="mb-5 mr-5 table-cell title">Check In-date | Time</td>
@@ -3454,12 +3399,7 @@ const Apierrorpage =()=>{
                                                                         <td className="mb-5 mr-5 table-cell title">Contact Number</td>
                                                                         <td className="mb-5 mr-5 table-cell">{passenger.people_contact}</td>
                                                                     </tr>
-                                                                    <tr>
-                                                                        <td className="mb-5 mr-5 table-cell title">Govt. ID Type | Number</td>
-                                                                        <td className="mb-5 mr-5 table-cell">
-                                                                            {passenger.id_proof_type} |{passenger.id_proof_no}
-                                                                        </td>
-                                                                    </tr>
+                                                                  
                                                                 </tbody>
                                                             </React.Fragment>
                                                         ))}
@@ -3563,10 +3503,13 @@ const Apierrorpage =()=>{
                                         <td className="mb-5 mr-5 table-cell">{rowData.room_type_name}<br/>{Data.room_type_2_name}</td>
                                     </tr> */}
                                                             <tr>
-                                                                <td className="mb-5 mr-5 table-cell title">Location</td>
+                                                                <td className="mb-5 mr-5 table-cell title">Visiting City</td>
                                                                 <td className="mb-5 mr-5 table-cell">{Data.city}</td>
                                                             </tr>
-
+                                                            <tr>
+                                                                <td className="mb-5 mr-5 table-cell title">Nearby Location</td>
+                                                                <td className="mb-5 mr-5 table-cell">{Data.nearby_location || 'NA'}</td>
+                                                            </tr>
                                                             <tr>
                                                                 <td className="mb-5 mr-5 table-cell title">Check In-date | Time</td>
                                                                 <td className="mb-5 mr-5 table-cell">{formatDate(Data.arrival_datetime)}</td>
@@ -3632,12 +3575,7 @@ const Apierrorpage =()=>{
                                                                         <td className="mb-5 mr-5 table-cell title">Contact Number</td>
                                                                         <td className="mb-5 mr-5 table-cell">{passenger.people_contact}</td>
                                                                     </tr>
-                                                                    <tr>
-                                                                        <td className="mb-5 mr-5 table-cell title">Govt. ID Type | Number</td>
-                                                                        <td className="mb-5 mr-5 table-cell">
-                                                                            {passenger.id_proof_type} |{passenger.id_proof_no}
-                                                                        </td>
-                                                                    </tr>
+                                                                   
                                                                 </tbody>
                                                             </React.Fragment>
                                                         ))}

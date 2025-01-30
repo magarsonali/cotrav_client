@@ -536,6 +536,7 @@ const handleClear = async()=>{
                         records={recordsData}
                         columns={[
                             { accessor: 'reference_no', title: 'ID', sortable: true },
+                            { accessor: 'pnr_number', title: 'PNR NO', sortable: true },
                             { accessor: 'from_city', title: 'Pickup City', sortable: true },
                             { accessor: 'to_city', title: 'Drop City', sortable: true },
                             { accessor: 'booking_datetime', title: 'Booking Date|Time', sortable: true, render: (rowData: RowData) => formatDate(rowData.booking_datetime) },

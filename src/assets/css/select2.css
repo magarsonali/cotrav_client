@@ -46,10 +46,10 @@ padding: 0px !important;
 .css-19bb58m{
     margin: -3px !important;
 }
-/* .css-13cymwt-control{
+.css-13cymwt-control{
     background-color: none !important;
     border-radius:6px !important;
-} */
+}
 .css-t3ipsp-control{
     background-color: transparent !important;
 }
@@ -58,7 +58,7 @@ padding: 0px !important;
     z-index: 999999999;
 }
 
-/* .css-t3ipsp-control:hover{
+.css-t3ipsp-control:hover{
     border-color: #785eff !important;
     z-index: 999999 !important;
 }
@@ -66,4 +66,4 @@ padding: 0px !important;
     border-color: #785eff !important;
     box-shadow: 0 0 0 1px #785eff !important;
     z-index: 9999999;
-} */
+}

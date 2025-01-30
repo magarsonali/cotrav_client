@@ -126,6 +126,8 @@ const AddBusBookings: React.FC = () => {
     const employee_is_radio = localStorage.getItem('employee_is_radio') == '1';
     const employee_is_train = localStorage.getItem('employee_is_train') == '1';
     const company_name = localStorage.getItem(`${currentRole}_company_name`) || '';
+    const Employee_Band = localStorage.getItem('band') || '';
+    const Employee_designation = localStorage.getItem('designation') || '';
     const [modal2, setModal2] = useState(false);
     const isRtl = useSelector((state: IRootState) => state.themeConfig.rtlClass) === 'rtl' ? true : false;
     // console.log(group_id);
@@ -728,7 +730,10 @@ const AddBusBookings: React.FC = () => {
                                         </div>
                                         <div className="p-4">
                                             <p className="text-sm font-semibold">Welcome, {userName}!</p>
-
+                                            <p className="text-xs font-medium">
+                                            Band: <span className="font-bold">{Employee_Band}</span> |
+                                            Designation: <span className="font-bold">{Employee_designation}</span>
+                                        </p>
                                             <p className="text-xs">
                                                 Here’s a snapshot of your travel policy as defined by <span className="font-bold">{company_name} </span>. These guidelines ensure your travel bookings
                                                 comply with your organization’s policies while leveraging the seamless booking experience powered by <span className="font-bold">CoTrav</span>
@@ -740,42 +745,42 @@ const AddBusBookings: React.FC = () => {
                                                 {budget && (
                                                 <tbody className="">
                                                     <tr className="">
-                                                        <th className="border border-gray-300 text-xs px-4 py-2">Booking Type</th>
-                                                        <th className="border border-gray-300 text-xs px-4 py-2">Maximum Limit</th>
-                                                        <th className="border border-gray-300 text-xs px-4 py-2">Eligibility/Details</th>
+                                                        <th className="border border-gray-300 text-xs px-4 py-2 align-left">Booking Type</th>
+                                                        <th className="border border-gray-300 text-xs px-4 py-2 align-right">Maximum Limit</th>
+                                                        <th className="border border-gray-300 text-xs px-4 py-2 align-left">Eligibility/Details</th>
                                                     </tr>
                                                     {employee_is_hotel && (
                                                         <tr>
                                                             <td className="border border-gray-300 text-xs px-4 py-2">Accommodation</td>
-                                                            <td className="border border-gray-300 text-xs px-4 py-2">{budget.hotel_budget}</td>
+                                                            <td className="border border-gray-300 text-xs px-4 py-2 align-right">{budget.hotel_budget}</td>
                                                             <td className="border border-gray-300 text-xs px-4 py-2">NA</td>
                                                         </tr>
                                                     )}
                                                     {employee_is_flight && (
                                                         <tr>
                                                             <td className="border border-gray-300 text-xs px-4 py-2">Flights</td>
-                                                            <td className="border border-gray-300 text-xs px-4 py-2">{budget.flight_budget}</td>
+                                                            <td className="border border-gray-300 text-xs px-4 py-2 align-right">{budget.flight_budget}</td>
                                                             <td className="border border-gray-300 text-xs px-4 py-2">NA</td>
                                                         </tr>
                                                     )}
                                                     {(employee_is_local || employee_is_outstation || employee_is_radio) && (
                                                         <tr>
                                                             <td className="border border-gray-300 text-xs px-4 py-2">Cab/Car Rentals</td>
-                                                            <td className="border border-gray-300 text-xs px-4 py-2">{budget.taxi_budget}</td>
+                                                            <td className="border border-gray-300 text-xs px-4 py-2 align-right">{budget.taxi_budget}</td>
                                                             <td className="border border-gray-300 text-xs px-4 py-2">NA</td>
                                                         </tr>
                                                     )}
                                                     {employee_is_train && (
                                                         <tr>
                                                             <td className="border border-gray-300 text-xs px-4 py-2">Train Travel</td>
-                                                            <td className="border border-gray-300 text-xs px-4 py-2">{budget.train_budget}</td>
+                                                            <td className="border border-gray-300 text-xs px-4 py-2 align-right">{budget.train_budget}</td>
                                                             <td className="border border-gray-300 text-xs px-4 py-2">NA</td>
                                                         </tr>
                                                     )}
                                                     {employee_is_bus && (
                                                         <tr>
                                                             <td className="border border-gray-300 text-xs px-4 py-2">Bus Travel</td>
-                                                            <td className="border border-gray-300 text-xs px-4 py-2">{budget.bus_budget}</td>
+                                                            <td className="border border-gray-300 text-xs px-4 py-2 align-right">{budget.bus_budget}</td>
                                                             <td className="border border-gray-300 text-xs px-4 py-2">NA</td>
                                                         </tr>
                                                     )}

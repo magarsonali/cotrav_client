@@ -864,12 +864,7 @@ const Detail: React.FC = () => {
                                                                             <td className="mb-5 mr-5 table-cell title">Contact Number</td>
                                                                             <td className="mb-5 mr-5 table-cell">{passenger.people_contact}</td>
                                                                         </tr>
-                                                                        <tr>
-                                                                              <td className="mb-5 mr-5 table-cell title">Govt. ID Type | Number</td>
-                                                                            <td className="mb-5 mr-5 table-cell">
-                                                                                {passenger.id_proof_type || 'NA'} | {passenger.id_proof_no || 'NA'}
-                                                                            </td>
-                                                                        </tr>
+                                                                       
                                                                     </React.Fragment>
                                                                 ))}
                                                             </tbody>
@@ -918,17 +913,17 @@ const Detail: React.FC = () => {
                                                             </tr>
                                                             {Data.booking_status=='Cancelled By SPOC'&& (
                                                                     <><tr>
-                                                                   <td className="mb-5 mr-5 table-cell title">Rejection Reason </td>
-                                                                    <td className="mb-5 mr-5 table-cell">{Data.spoc_cancel_reason}</td>
+                                                                   <td className="mb-5 mr-5 table-cell title">Cancellation Reason </td>
+                                                                    <td className="mb-5 mr-5 table-cell title text-red-500">{Data.spoc_cancel_reason}</td>
                                                                 </tr><tr>
-                                                                       <td className="mb-5 mr-5 table-cell title">Rejection Date | Time </td>
+                                                                       <td className="mb-5 mr-5 table-cell title">Cancellation Date | Time </td>
                                                                         <td className="mb-5 mr-5 table-cell">{formatDate(Data.user_cancel_date)}</td>
                                                                     </tr></>
                                                                     )}
                                                             {Data.booking_status=='Rejected By Approver' &&(
                                                                     <><tr>
                                                                        <td className="mb-5 mr-5 table-cell title">Rejection Reason </td>
-                                                                        <td className="mb-5 mr-5 table-cell">{Data.cancel_reason}</td>
+                                                                        <td className="mb-5 mr-5 table-cell title text-red-500">{Data.cancel_reason}</td>
                                                                     </tr><tr>
                                                                            <td className="mb-5 mr-5 table-cell title">Rejection Date | Time </td>
                                                                             <td className="mb-5 mr-5 table-cell">{formatDate(Data.rejected_date)}</td>
@@ -937,7 +932,7 @@ const Detail: React.FC = () => {
                                                                     { Data.booking_status=='Rejected By Cotrav' &&(
                                                                    <><tr>
                                                                   <td className="mb-5 mr-5 table-cell title">Rejection Reason </td>
-                                                                   <td className="mb-5 mr-5 table-cell">{Data.cancel_reason}</td>
+                                                                   <td className="mb-5 mr-5 table-cell title text-red-500">{Data.cancel_reason}</td>
                                                                </tr><tr>
                                                                       <td className="mb-5 mr-5 table-cell title">Rejection Date | Time </td>
                                                                        <td className="mb-5 mr-5 table-cell">{formatDate(Data.rejected_date)}</td>
@@ -1067,12 +1062,7 @@ const Detail: React.FC = () => {
                                                                             <td className="mb-5 mr-5 table-cell title">Contact Number</td>
                                                                             <td className="mb-5 mr-5 table-cell">{passenger.people_contact}</td>
                                                                         </tr>
-                                                                        <tr>
-                                                                              <td className="mb-5 mr-5 table-cell title">Govt. ID Type | Number</td>
-                                                                            <td className="mb-5 mr-5 table-cell">
-                                                                                {passenger.id_proof_type || 'NA'} | {passenger.id_proof_no || 'NA'}
-                                                                            </td>
-                                                                        </tr>
+                                                                       
                                                                     </React.Fragment>
                                                                 ))}
                                                             </tbody>
@@ -1099,10 +1089,7 @@ const Detail: React.FC = () => {
                                                                <td className="mb-5 mr-5 table-cell title">Booking ID</td>
                                                                 <td className="mb-5 mr-5 table-cell">{Data.reference_no}</td>
                                                             </tr>
-                                                            <tr>
-                                                                 <td className="mb-5 mr-5 table-cell title">Booking Reason</td>
-                                                                <td className="mb-5 mr-5 table-cell">{Data.booking_type}</td>
-                                                            </tr>
+                                                            
                                                             <tr>
                                                                 <td className="mb-5 mr-5 table-cell title">Booking Date | Time</td>
                                                                 <td className="mb-5 mr-5 table-cell">{formatDate(Data.booking_date)}</td>
@@ -1120,7 +1107,7 @@ const Detail: React.FC = () => {
                                                             {Data.booking_status=='Rejected By Approver'&& (
                                                                     <tr>
                                                                        <td className="mb-5 mr-5 table-cell title">Rejection Reason </td>
-                                                                        <td className="mb-5 mr-5 table-cell">{Data.cancel_reason}</td>
+                                                                        <td className="mb-5 mr-5 table-cell title text-red-500">{Data.cancel_reason}</td>
                                                                     </tr>
                                                                     )}
                                                                      
@@ -1321,12 +1308,7 @@ const Detail: React.FC = () => {
                                                                             <td className="mb-5 mr-5 table-cell title">Contact Number</td>
                                                                             <td className="mb-5 mr-5 table-cell">{passenger.people_contact}</td>
                                                                         </tr>
-                                                                        <tr>
-                                                                              <td className="mb-5 mr-5 table-cell title">Govt. ID Type | Number</td>
-                                                                            <td className="mb-5 mr-5 table-cell">
-                                                                                {passenger.id_proof_type || 'NA'} | {passenger.id_proof_no || 'NA'}
-                                                                            </td>
-                                                                        </tr>
+                                                                       
                                                                     </React.Fragment>
                                                                 ))}
                                                             </tbody>
@@ -1353,10 +1335,7 @@ const Detail: React.FC = () => {
                                                                <td className="mb-5 mr-5 table-cell title">Booking ID</td>
                                                                 <td className="mb-5 mr-5 table-cell">{Data.reference_no}</td>
                                                             </tr>
-                                                            <tr>
-                                                                 <td className="mb-5 mr-5 table-cell title">Booking Reason</td>
-                                                                <td className="mb-5 mr-5 table-cell">{Data.booking_type}</td>
-                                                            </tr>
+                                                           
                                                             <tr>
                                                                 <td className="mb-5 mr-5 table-cell title">Booking Date | Time</td>
                                                                 <td className="mb-5 mr-5 table-cell">{formatDate(Data.booking_date)}</td>
@@ -1515,12 +1494,7 @@ const Detail: React.FC = () => {
                                                                             <td className="mb-5 mr-5 table-cell title">Contact Number</td>
                                                                             <td className="mb-5 mr-5 table-cell">{passenger.people_contact}</td>
                                                                         </tr>
-                                                                        <tr>
-                                                                              <td className="mb-5 mr-5 table-cell title">Govt. ID Type | Number</td>
-                                                                            <td className="mb-5 mr-5 table-cell">
-                                                                                {passenger.id_proof_type || 'NA'} | {passenger.id_proof_no || 'NA'}
-                                                                            </td>
-                                                                        </tr>
+                                                                       
                                                                     </React.Fragment>
                                                                 ))}
                                                             </tbody>
@@ -1562,7 +1536,7 @@ const Detail: React.FC = () => {
                                                         {Data.booking_status=='Rejected By Cotrav' &&(
                                                         <tr>
                                                            <td className="mb-5 mr-5 table-cell title">Rejection Reason </td>
-                                                            <td className="mb-5 mr-5 table-cell">{Data.cancel_reason}</td>
+                                                            <td className="mb-5 mr-5 table-cell title text-red-500">{Data.cancel_reason}</td>
                                                         </tr>
                                                         )}
                                                         <tr>
@@ -2363,12 +2337,7 @@ const Detail: React.FC = () => {
                                                                     <td className="mb-5 mr-5 table-cell title">Contact Number</td>
                                                                     <td className="mb-5 mr-5 table-cell">{passenger.people_contact}</td>
                                                                 </tr>
-                                                                <tr>
-                                                                      <td className="mb-5 mr-5 table-cell title">Govt. ID Type | Number</td>
-                                                                    <td className="mb-5 mr-5 table-cell">
-                                                                        {passenger.id_proof_type || 'NA'} |{passenger.id_proof_no || 'NA'}
-                                                                    </td>
-                                                                </tr>
+                                                                
                                                             </React.Fragment>
                                                         ))}
                                                     </tbody>
@@ -2650,12 +2619,7 @@ const Detail: React.FC = () => {
                                                                             <td className="mb-5 mr-5 table-cell title">Contact Number</td>
                                                                             <td className="mb-5 mr-5 table-cell">{passenger.people_contact}</td>
                                                                         </tr>
-                                                                        <tr>
-                                                                              <td className="mb-5 mr-5 table-cell title">Govt. ID Type | Number</td>
-                                                                            <td className="mb-5 mr-5 table-cell">
-                                                                                {passenger.id_proof_type || 'NA'} | {passenger.id_proof_no || 'NA'}
-                                                                            </td>
-                                                                        </tr>
+                                                                        
                                                                     </React.Fragment>
                                                                 ))}
                                                             </tbody>

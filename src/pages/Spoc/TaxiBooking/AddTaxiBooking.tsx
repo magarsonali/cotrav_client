@@ -3098,9 +3098,9 @@ const AddTaxiBookings: React.FC = () => {
                                                     onChange={(e) => {
                                                         const value = e.target.value;
                                                         // Only allow alphabets and numbers (alphanumeric characters)
-                                                        const alphanumericValue = value.replace(/[^a-zA-Z0-9]/g, '');
-                                                        handleInputChange('bookingReason', alphanumericValue);
-                                                        // handleInputChange('bookingReason', e.target.value)
+                                                        // const alphanumericValue = value.replace(/[^a-zA-Z0-9]/g, '');
+                                                        // handleInputChange('bookingReason', alphanumericValue);
+                                                        handleInputChange('bookingReason', e.target.value)
                                                     }}
                                                     autoComplete="off"
                                                     // onBlur={() => handleInputBlur('bookingReason')}
@@ -3585,10 +3585,10 @@ const AddTaxiBookings: React.FC = () => {
                                                     className="textarea"
                                                     value={inputValues.bookingReason2}
                                                     onChange={(e) => {
-                                                        const value = e.target.value;
-                                                        // Only allow alphabets and numbers (alphanumeric characters)
-                                                        const alphanumericValue = value.replace(/[^a-zA-Z0-9 ]/g, '');
-                                                        handleInputChange('bookingReason2', alphanumericValue);
+                                                        // const value = e.target.value;
+                                                        // // Only allow alphabets and numbers (alphanumeric characters)
+                                                        // const alphanumericValue = value.replace(/[^a-zA-Z0-9 ]/g, '');
+                                                        handleInputChange('bookingReason2', e.target.value);
                                                     }}
                                                     autoComplete="off"
                                                     // onBlur={() => handleInputBlur('bookingReason2')}
@@ -3921,10 +3921,10 @@ const AddTaxiBookings: React.FC = () => {
                                                     className="textarea"
                                                     value={inputValues.bookingReason3}
                                                     onChange={(e) => {
-                                                        const value = e.target.value;
+                                                        // const value = e.target.value;
                                                         // Only allow alphabets and numbers (alphanumeric characters)
-                                                        const alphanumericValue = value.replace(/[^a-zA-Z0-9 ]/g, '');
-                                                        handleInputChange('bookingReason3', alphanumericValue);
+                                                        // const alphanumericValue = value.replace(/[^a-zA-Z0-9 ]/g, '');
+                                                        handleInputChange('bookingReason3', e.target.value);
                                                     }}
                                                     autoComplete="off"
                                                     // onBlur={() => handleInputBlur('bookingReason2')}

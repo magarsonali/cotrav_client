@@ -140,6 +140,8 @@ const AddTaxiBookings: React.FC = () => {
     const employee_id = localStorage.getItem(`${currentRole}_userID`) || '';
     const userName = localStorage.getItem(`${currentRole}_userName`) || '';
     const employee_contact = localStorage.getItem('contact') || '';
+    const Employee_Band = localStorage.getItem('band') || '';
+    const Employee_designation = localStorage.getItem('designation') || '';
     // const [city, setCity] = useState<string>('');
     const isRtl = useSelector((state: IRootState) => state.themeConfig.rtlClass) === 'rtl' ? true : false;
     const [reqerrors, setReqErrors] = useState<Partial<InputState>>({});
@@ -248,11 +250,11 @@ const AddTaxiBookings: React.FC = () => {
         try {
             // setloading(true);
             if (access_token) {
-                
+
                 const formData = new URLSearchParams();
                 formData.append('access_token', access_token);
-                formData.append('admin_id',admin_id)
-                
+                formData.append('admin_id', admin_id)
+
                 //console.log(JSON.stringify({ access_token, status }));
                 const response = await fetch(`${API_BASE_URL}/allTravelPolicy`, {
                     method: 'POST',
@@ -269,7 +271,7 @@ const AddTaxiBookings: React.FC = () => {
                 const responseData = await response.json();
                 const data = responseData.result[0];
                 //  console.log(data)
-                 setbudget(data);
+                setbudget(data);
                 // console.log(responseData);
 
             }
@@ -425,6 +427,7 @@ const AddTaxiBookings: React.FC = () => {
                 const send_email = '1';
                 const is_cotrav_taxivaxi = '1';
                 const formData = new URLSearchParams();
+                const departureDate = inputValues.departure_date.split(' ')[0];
                 formData.append('access_token', access_token);
                 formData.append('has_single_employee', '1');
                 formData.append('admin_id', admin_id);
@@ -434,7 +437,7 @@ const AddTaxiBookings: React.FC = () => {
                 formData.append('reason_booking', inputValues.bookingReason);
                 formData.append('from_city', FromCity);
                 formData.append('to_city', ToCity);
-                formData.append('departure_date', inputValues.departure_date);
+                formData.append('departure_date', departureDate);
                 formData.append('spoc_comment', inputValues.spoc_comment);
                 formData.append('preferred_flight', inputValues.Preferred);
                 formData.append('ass_code', inputValues.assessment_code);
@@ -504,7 +507,7 @@ const AddTaxiBookings: React.FC = () => {
         }),
     };
 
- 
+
     const getCurrentDateTime = () => {
         return new Date().toISOString(); // Assuming you want the current date and time in ISO format
     };
@@ -865,7 +868,10 @@ const AddTaxiBookings: React.FC = () => {
                                     </div>
                                     <div className="p-4">
                                         <p className="text-sm font-semibold">Welcome, {userName}!</p>
-
+                                        <p className="text-xs font-medium">
+                                            Band: <span className="font-bold">{Employee_Band}</span> |
+                                            Designation: <span className="font-bold">{Employee_designation}</span>
+                                        </p>
                                         <p className="text-xs">
                                             Here’s a snapshot of your travel policy as defined by <span className="font-bold">{company_name} </span>. These guidelines ensure your travel bookings
                                             comply with your organization’s policies while leveraging the seamless booking experience powered by <span className="font-bold">CoTrav</span>
@@ -873,46 +879,46 @@ const AddTaxiBookings: React.FC = () => {
                                         <br></br>
                                         <h6 className="font-semibold text-sm">Your Travel Policy Details</h6>
                                         {/* <br></br> */}
-                                        <table className="table-auto w-full">
+                                        <table className="table-auto w-full " >
                                             {budget && (
                                                 <tbody className="">
                                                     <tr className="">
-                                                        <th className="border border-gray-300 text-xs px-4 py-2">Booking Type</th>
-                                                        <th className="border border-gray-300 text-xs px-4 py-2">Maximum Limit</th>
-                                                        <th className="border border-gray-300 text-xs px-4 py-2">Eligibility/Details</th>
+                                                        <th className="border border-gray-300 text-xs px-4 py-2 align-left">Booking Type</th>
+                                                        <th className="border border-gray-300 text-xs px-4 py-2 align-right">Maximum Limit</th>
+                                                        <th className="border border-gray-300 text-xs px-4 py-2 align-left">Eligibility/Details</th>
                                                     </tr>
                                                     {employee_is_hotel && (
-                                                        <tr>
-                                                            <td className="border border-gray-300 text-xs px-4 py-2">Accommodation</td>
-                                                            <td className="border border-gray-300 text-xs px-4 py-2">{budget.hotel_budget}</td>
+                                                        <tr  >
+                                                            <td className="border border-gray-300 text-xs px-4 py-2 ">Accommodation</td>
+                                                            <td className="border border-gray-300 text-xs px-4 py-2 align-right">{budget.hotel_budget}</td>
                                                             <td className="border border-gray-300 text-xs px-4 py-2">NA</td>
                                                         </tr>
                                                     )}
                                                     {employee_is_flight && (
                                                         <tr>
                                                             <td className="border border-gray-300 text-xs px-4 py-2">Flights</td>
-                                                            <td className="border border-gray-300 text-xs px-4 py-2">{budget.flight_budget}</td>
+                                                            <td className="border border-gray-300 text-xs px-4 py-2 align-right">{budget.flight_budget}</td>
                                                             <td className="border border-gray-300 text-xs px-4 py-2">NA</td>
                                                         </tr>
                                                     )}
                                                     {(employee_is_local || employee_is_outstation || employee_is_radio) && (
                                                         <tr>
                                                             <td className="border border-gray-300 text-xs px-4 py-2">Cab/Car Rentals</td>
-                                                            <td className="border border-gray-300 text-xs px-4 py-2">{budget.taxi_budget}</td>
+                                                            <td className="border border-gray-300 text-xs px-4 py-2 align-right">{budget.taxi_budget}</td>
                                                             <td className="border border-gray-300 text-xs px-4 py-2">NA</td>
                                                         </tr>
                                                     )}
                                                     {employee_is_train && (
                                                         <tr>
                                                             <td className="border border-gray-300 text-xs px-4 py-2">Train Travel</td>
-                                                            <td className="border border-gray-300 text-xs px-4 py-2">{budget.train_budget}</td>
+                                                            <td className="border border-gray-300 text-xs px-4 py-2 align-right">{budget.train_budget}</td>
                                                             <td className="border border-gray-300 text-xs px-4 py-2">NA</td>
                                                         </tr>
                                                     )}
                                                     {employee_is_bus && (
                                                         <tr>
                                                             <td className="border border-gray-300 text-xs px-4 py-2">Bus Travel</td>
-                                                            <td className="border border-gray-300 text-xs px-4 py-2">{budget.bus_budget}</td>
+                                                            <td className="border border-gray-300 text-xs px-4 py-2 align-right">{budget.bus_budget}</td>
                                                             <td className="border border-gray-300 text-xs px-4 py-2">NA</td>
                                                         </tr>
                                                     )}
@@ -1437,10 +1443,8 @@ const AddTaxiBookings: React.FC = () => {
                                                     value={inputValues.spoc_comment}
                                                     {...register('spoc_comment', { required: 'Enter your Opinion' })}
                                                     onChange={(e) => {
-                                                        const value = e.target.value;
-                                                        const alphanumericValue = value.replace(/[^a-zA-Z0-9]/g, '');
-                                                        handleInputChange('spoc_comment', alphanumericValue);
-                                                        // handleInputChange('spoc_comment', e.target.value);
+
+                                                        handleInputChange('spoc_comment', e.target.value);
                                                         clearErrors('spoc_comment');
                                                     }} />
                                                 {errors.spoc_comment && <p style={{ color: 'red', fontSize: '10px' }}>{String(errors.spoc_comment.message)}</p>}

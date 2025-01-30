@@ -280,7 +280,7 @@ const Employee: React.FC = () => {
                     label: designation.name,
                 }));
                 setdesignation(formatted);
-                console.log(designation)
+                // console.log(designation)
             }
         } catch (error) {
             console.error('Error fetching Spocs:', error);
@@ -513,11 +513,11 @@ const Employee: React.FC = () => {
         if (!inputValues.Location) newErrors.Location = 'Location is required';
         if (!inputValues.date_of_birth) newErrors.date_of_birth = 'Date Of Birth is required';
         if (!inputValues.gender) newErrors.gender = 'Gender is required';
-        if (!inputValues.aadhar_card_number) {
-            newErrors.aadhar_card_number = 'Aadhar Card Number is required';
-        } else if (inputValues.aadhar_card_number.length !== 12) {
-            newErrors.aadhar_card_number = 'Aadhar card number must be 12 digits long';
-        }
+        // if (!inputValues.aadhar_card_number) {
+        //     newErrors.aadhar_card_number = 'Aadhar Card Number is required';
+        // } else if (inputValues.aadhar_card_number.length !== 12) {
+        //     newErrors.aadhar_card_number = 'Aadhar card number must be 12 digits long';
+        // }
     
         // Ensure `has_booking_access` is always an array of strings
         let hasBookingAccess: string[] = [];
@@ -1081,7 +1081,7 @@ const Employee: React.FC = () => {
                                                         <option value="Others">Others</option>
                                                     </select>
                                                 </div>
-                                                <div className="flex flex-row items-center w-full gap-4">
+                                                {/* <div className="flex flex-row items-center w-full gap-4">
                                                     <label htmlFor="aadhar_card_number" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                                         Aadhar Card Number
                                                     </label>
@@ -1097,7 +1097,7 @@ const Employee: React.FC = () => {
                                                             }
                                                         }}
                                                     />
-                                                </div>
+                                                </div> */}
                                                 <div className="flex flex-row items-center w-full gap-1 sm:gap-4">
                                                     <label htmlFor="horizontalSpocid" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                                         Select Spoc
@@ -1383,7 +1383,7 @@ const Employee: React.FC = () => {
 
                                                 </div>
                                                 {errors.gender && <div className="error sm:pl-[calc(27%+0.5rem)]   sm:text-sm mt-1">{errors.gender}</div>}
-                                                <div className="flex flex-row items-center w-full gap-4">
+                                                {/* <div className="flex flex-row items-center w-full gap-4">
                                                     <label htmlFor="aadhar_card_number" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                                         Aadhar Card Number
                                                     </label>
@@ -1403,7 +1403,7 @@ const Employee: React.FC = () => {
 
 
                                                 </div>
-                                                {errors.aadhar_card_number && <div className="error sm:pl-[calc(27%+0.5rem)]   sm:text-sm mt-1 ">{errors.aadhar_card_number}</div>}
+                                                {errors.aadhar_card_number && <div className="error sm:pl-[calc(27%+0.5rem)]   sm:text-sm mt-1 ">{errors.aadhar_card_number}</div>} */}
                                                 <div className="flex flex-row items-center w-full gap-4">
                                                     <label htmlFor="serviceTypeSelect" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                                         Select Service Types

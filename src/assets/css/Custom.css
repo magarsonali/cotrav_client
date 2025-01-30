@@ -934,3 +934,26 @@ margin-left: auto;
 .restricted{
     font-size: 15px !important;
 }
+
+.form-select-form
+{
+    width: 80% !important;
+    height: 37.5px !important;
+    padding-top: 0px !important;
+    padding-bottom: 0px !important;
+    border-width: 1px;
+    font-size:10px !important;
+    --tw-border-opacity: 1;
+    border-color: rgb(224 230 237 / var(--tw-border-opacity));
+    --tw-bg-opacity: 1;
+    background-color: rgb(255 255 255 / var(--tw-bg-opacity));
+    outline: 2px solid transparent !important;
+    outline-offset: 2px !important;
+    
+}
+.align-right{
+    text-align: right !important;
+}
+.align-left{
+    text-align:left !important;
+}

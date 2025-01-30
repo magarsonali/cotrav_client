@@ -1768,15 +1768,15 @@ const AddTaxiBookings: React.FC = () => {
                                     <div className="sm:flex-row flex-col center w-full">
                                         <textarea
                                             id="spoc_comment"
-                                            placeholder="Any Comment Regarding To Flight Time"
+                                            placeholder="Enter Preferred Flight Time"
                                             className="textarea"
                                             value={inputValues.spoc_comment}
                                             {...register('spoc_comment', { required: 'Enter your Opinion' })}
                                             onChange={(e) => {
-                                                const value = e.target.value;
+                                                // const value = e.target.value;
                                                 // Only allow alphabets and numbers (alphanumeric characters)
-                                                const alphanumericValue = value.replace(/[^a-zA-Z0-9 ]/g, '');
-                                                handleInputChange('spoc_comment', alphanumericValue);
+                                                // const alphanumericValue = value.replace(/[^a-zA-Z0-9 ]/g, '');
+                                                handleInputChange('spoc_comment', e.target.value);
                                                 clearErrors('spoc_comment');
                                             }}
                                         // onBlur={() => handleInputBlur('spoc_comment')}
@@ -1797,10 +1797,10 @@ const AddTaxiBookings: React.FC = () => {
                                             value={inputValues.Preferred}
                                             {...register('Preferred', { required: 'Enter the Preferred Flight' })}
                                             onChange={(e) => {
-                                                const value = e.target.value;
+                                                // const value = e.target.value;
                                                 // Only allow alphabets and numbers (alphanumeric characters)
-                                                const alphanumericValue = value.replace(/[^a-zA-Z0-9 ]/g, '');
-                                                handleInputChange('Preferred', alphanumericValue);
+                                                // const alphanumericValue = value.replace(/[^a-zA-Z0-9 ]/g, '');
+                                                handleInputChange('Preferred', e.target.value);
                                                 clearErrors('Preferred');
                                             }}
 
@@ -1823,10 +1823,10 @@ const AddTaxiBookings: React.FC = () => {
                                             value={inputValues.bookingReason}
                                             {...register('bookingReason', { required: 'Enter the Booking Reason' })}
                                             onChange={(e) => {
-                                                const value = e.target.value;
+                                                // const value = e.target.value;
                                                 // Only allow alphabets and numbers (alphanumeric characters)
-                                                const alphanumericValue = value.replace(/[^a-zA-Z0-9 ]/g, '');
-                                                handleInputChange('bookingReason', alphanumericValue);
+                                                // const alphanumericValue = value.replace(/[^a-zA-Z0-9 ]/g, '');
+                                                handleInputChange('bookingReason', e.target.value);
                                                 clearErrors('bookingReason');
                                             }}
 

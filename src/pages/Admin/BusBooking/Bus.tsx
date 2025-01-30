@@ -616,7 +616,7 @@ const Bus: React.FC = () => {
         const from = (page - 1) * pageSize;
         const to = from + pageSize;
         setUnbilledRecordsData([...unbilledRecords.slice(from, to)]);
-    }, [page, pageSize, rejectedRecords]);
+    }, [page, pageSize, unbilledRecords]);
 
     useEffect(() => {
         const filteredData = unbilledRecords.filter((item) => {
@@ -644,7 +644,7 @@ const Bus: React.FC = () => {
         const from = (page - 1) * pageSize;
         const to = from + pageSize;
         setPendingRecordsData([...pendingRecords.slice(from, to)]);
-    }, [page, pageSize, rejectedRecords]);
+    }, [page, pageSize, pendingRecords]);
 
     useEffect(() => {
         const filteredData = pendingRecords.filter((item) => {
@@ -673,7 +673,7 @@ const Bus: React.FC = () => {
         const from = (page - 1) * pageSize;
         const to = from + pageSize;
         setClearedRecordsData([...clearedRecords.slice(from, to)]);
-    }, [page, pageSize, rejectedRecords]);
+    }, [page, pageSize, clearedRecords]);
 
     useEffect(() => {
         const filteredData = clearedRecords.filter((item) => {
@@ -702,7 +702,7 @@ const Bus: React.FC = () => {
         const from = (page - 1) * pageSize;
         const to = from + pageSize;
         setCorreactionRecordsData([...correactionRecords.slice(from, to)]);
-    }, [page, pageSize, rejectedRecords]);
+    }, [page, pageSize, correactionRecords]);
 
     useEffect(() => {
         const filteredData = correactionRecords.filter((item) => {
@@ -731,7 +731,7 @@ const Bus: React.FC = () => {
         const from = (page - 1) * pageSize;
         const to = from + pageSize;
         setUnpaidRecordsData([...unpaidRecords.slice(from, to)]);
-    }, [page, pageSize, rejectedRecords]);
+    }, [page, pageSize, unpaidRecords]);
 
     useEffect(() => {
         const filteredData = unpaidRecords.filter((item) => {
@@ -760,7 +760,7 @@ const Bus: React.FC = () => {
         const from = (page - 1) * pageSize;
         const to = from + pageSize;
         setPaidRecordsData([...paidRecords.slice(from, to)]);
-    }, [page, pageSize, rejectedRecords]);
+    }, [page, pageSize, paidRecords]);
 
     useEffect(() => {
         const filteredData = paidRecords.filter((item) => {
@@ -2683,7 +2683,7 @@ const Bus: React.FC = () => {
                                                                         </div>
                                                                     );
                                                                 } else {
-                                                                    return row.date_of_journey; // or return an empty string, or a different JSX element
+                                                                    return formatDate(row.date_of_journey); // or return an empty string, or a different JSX element
                                                                 }
                                                             },
                                                         },

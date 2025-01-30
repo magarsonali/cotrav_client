@@ -1408,9 +1408,9 @@ const AddBusBookings: React.FC = () => {
                                         value={inputValues.Preferred}
                                         {...register('Preferred', { required: 'Enter the preferred Bus' })}
                                         onChange={(e) => {
-                                            const value = e.target.value;
-                                            const alphanumericValue = value.replace(/[^a-zA-Z0-9 ]/g, '');
-                                            handleInputChange('Preferred', alphanumericValue);
+                                            // const value = e.target.value;
+                                            // const alphanumericValue = value.replace(/[^a-zA-Z0-9 ]/g, '');
+                                            handleInputChange('Preferred', e.target.value);
                                             // handleInputChange('Preferred', e.target.value);
                                             clearErrors('Preferred');
                                         }}
@@ -1467,9 +1467,9 @@ const AddBusBookings: React.FC = () => {
                                         value={inputValues.bookingReason}
                                         {...register('bookingReason', { required: 'Enter the Booking Reason' })}
                                         onChange={(e) => {
-                                            const value = e.target.value;
-                                            const alphanumericValue = value.replace(/[^a-zA-Z0-9 ]/g, '');
-                                            handleInputChange('bookingReason', alphanumericValue);
+                                            // const value = e.target.value;
+                                            // const alphanumericValue = value.replace(/[^a-zA-Z0-9 ]/g, '');
+                                            handleInputChange('bookingReason', e.target.value);
                                             // handleInputChange('bookingReason', e.target.value);
                                             clearErrors('bookingReason');
                                         }}
