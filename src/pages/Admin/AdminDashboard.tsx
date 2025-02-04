@@ -581,11 +581,11 @@ const dashborad: React.FC = () => {
                 const Booking = data.response.bookingAmount[0];
              
                     const filteredBooking = {
-                        busSubTotalAmount: Booking.busSubTotalAmount,
-                        flightSubTotalAmount: Booking.flightSubTotalAmount,
-                        hotelSubTotalAmount: Booking.hotelSubTotalAmount,
-                        trainSubTotalAmount: Booking.trainSubTotalAmount,
                         taxiSubTotalAmount: Booking.taxiSubTotalAmount,
+                        busSubTotalAmount: Booking.busSubTotalAmount,
+                        trainSubTotalAmount: Booking.trainSubTotalAmount,
+                        hotelSubTotalAmount: Booking.hotelSubTotalAmount,
+                        flightSubTotalAmount: Booking.flightSubTotalAmount,
                     };
 
                     // const categories = Object.keys(filteredBooking);
@@ -597,7 +597,7 @@ const dashborad: React.FC = () => {
                                 height: 350, // Add the height property
                                 type: 'pie',
                             },
-                            labels: ['Bus', 'Flight', 'Hotel', 'Train', 'Taxi'],
+                            labels: ['Taxi', 'Bus', 'Train', 'Hotel', 'Flight'],
                             colors: ['#bcafff', '#a594ff', '#8f79ff', '#785eff', '#644ed4'],
                             responsive: [
                                 {

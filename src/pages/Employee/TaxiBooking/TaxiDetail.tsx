@@ -45,6 +45,7 @@ interface Passenger {
 }
 
 interface PackageData {
+    days: string;
     tour_type_name:string;
     created_type: string;
     reference_no:string;
@@ -521,7 +522,9 @@ const ActiveUnassignedTaxiDetail: React.FC = () => {
                         <div className="timeline-circle mt-2 ml-2" style={{ color: 'orange' }}>
                             Booking Approved
                         </div>
-                        <div className="timeline-text">{formatDate(Data?.approved_date || 'NA')}</div>
+                        <div className="timeline-text">{Data?.approved_date === '0000-00-00 00:00:00' || Data?.approved_date === 'NA' || Data?.approved_date === null
+                                                                                ? 'NA'
+                                                                                : formatDate(Data?.approved_date||'')}</div>
                     </div>
                 </div>
             );
@@ -587,7 +590,9 @@ const ActiveUnassignedTaxiDetail: React.FC = () => {
                         <div className="timeline-circle timeline mt-2 ml-2" style={{ color: 'Red' }}>
                             Cancelled By Spoc
                         </div>
-                        <div className="timeline-text">{formatDate(Data?.user_cancel_date || '')}</div>
+                        <div className="timeline-text">{Data?.user_cancel_date === '0000-00-00 00:00:00' || Data?.user_cancel_date === 'NA' || Data?.user_cancel_date === null
+                                                                                ? 'NA'
+                                                                                : formatDate(Data?.user_cancel_date||'')}</div>
                     </div>
                 </div>
             );
@@ -605,7 +610,9 @@ const ActiveUnassignedTaxiDetail: React.FC = () => {
                         <div className="timeline-circle timeline mt-2 ml-2" style={{ color: 'red' }}>
                         Rejected By Approver
                         </div>
-                        <div className="timeline-text">{formatDate(Data?.rejected_date || '')}</div>
+                        <div className="timeline-text">{Data?.rejected_date === '0000-00-00 00:00:00' || Data?.rejected_date === 'NA' || Data?.rejected_date === null
+                                                                                ? 'NA'
+                                                                                : formatDate(Data?.rejected_date||'')}</div>
                     </div>
                 </div>
             );
@@ -616,6 +623,56 @@ const ActiveUnassignedTaxiDetail: React.FC = () => {
     const Apierrorpage =()=>{
         navigate(`/Employee/Taxi`);
     }
+    const [copied,setcopied] =useState(false);
+    const copyToClipboard = () => {
+        const employeeNames = passengerData.map(passengerData =>`${passengerData.people_name}(${passengerData.people_cid})`).join(", ");
+
+        let details=
+        `Booking ID :${Data?.reference_no}
+        Booking Date | Time : ${formatDate(Data?.booking_date||'')}
+        Booking Status : ${Data?.booking_status}
+        Pickup City: ${Data?.pickup_location}
+        Drop City:${Data?.drop_location || 'NA'}
+        Usage Type : ${Data?.tour_type_name}
+        Taxi Type: ${Data?.taxi_type_name}
+        Package : ${Data?.rate_name}
+        Pickup Date | Time: ${formatDate(Data?.pickup_datetime||'')}
+        Employee Details:  ${employeeNames}`;
+        if(Data?.booking_status==='Assigned'){
+        details +=`
+        Assigned Date | Time : ${formatDate(Data?.assign_date||'')}
+        Model Name: ${Data?.taxi_model_name_o}
+        Registration Number : ${Data?.taxi_reg_no}
+        Operator Number:${Data?.driver_contact}
+
+        `;
+        }
+            
+        
+       
+    
+        if (navigator.clipboard) {
+            navigator.clipboard.writeText(details.trim())
+            setcopied(true)
+            setTimeout(() => {
+                setcopied(false);
+              }, 2000); 
+               
+        } else {
+            // Fallback method for older browsers
+            const textArea = document.createElement("textarea");
+            textArea.value = details.trim();
+            document.body.appendChild(textArea);
+            textArea.select();
+            document.execCommand("copy");
+            document.body.removeChild(textArea);
+            setcopied(true)
+            setTimeout(() => {
+                setcopied(false);
+              }, 2000); 
+            // alert("📋 Booking details copied!");
+        }
+    };
     return (
         <div>
             <div className="flex flex-wrap justify-center ">
@@ -813,6 +870,12 @@ const ActiveUnassignedTaxiDetail: React.FC = () => {
                                  <div className='flex flex-wrap justify-center'>
                                  <div className="timeline-container lg:p-5 sm:p-2 md:p-3 mt-1">{renderTimeline()}</div>
                                 </div>
+                                <div className="grid grid-cols-2 ">
+                                    <div className='ml-6'>
+                                    <button onClick={copyToClipboard} className='btn button_color test2  btn-success'>Copy To Clipboard</button>
+                                    <div className='pl-7'>{copied &&(<span className='text-green-500 text-xs'>Copied !</span>)}</div>
+                                </div>
+                                <div>
                                 {Data.pickup_datetime && Data.booking_status == 'Assigned' && new Date() > new Date(Data.pickup_datetime.toString()) && (
                                     <div>
                                         <div className="flex md:items-center md:flex-row flex-col">
@@ -844,6 +907,8 @@ const ActiveUnassignedTaxiDetail: React.FC = () => {
                                         </div>
                                     </div>
                                 )}
+                                </div>
+                                </div>
                                 <div className="flex flex-wrap justify-center  ">
                                     {Data && (
                                         <div>
@@ -888,7 +953,12 @@ const ActiveUnassignedTaxiDetail: React.FC = () => {
                                                                                     <td className="mb-5 mr-5 table-cell title">Usage Type</td>
                                                                                     <td className="mb-5 mr-5 table-cell">{Data.tour_type_name}</td>
                                                                                 </tr>
-
+                                                                                {( Package === 'Outstation') && (
+                                                                                    <tr>
+                                                                                        <td className="mb-5 mr-5 table-cell title">No. Of Days</td>
+                                                                                        <td className="mb-5 mr-5 table-cell">{Data.days}</td>
+                                                                                    </tr>
+                                                                                )}
                                                                                 {(Package === 'Local' || Package === 'Outstation') && (
                                                                                     <tr>
                                                                                         <td className="mb-5 mr-5 table-cell title">Taxi Type</td>
@@ -1162,7 +1232,12 @@ const ActiveUnassignedTaxiDetail: React.FC = () => {
                                                                                     <td className="mb-5 mr-5 table-cell title">Usage Type</td>
                                                                                     <td className="mb-5 mr-5 table-cell">{Data.tour_type_name}</td>
                                                                                 </tr>
-
+                                                                                {( Package === 'Outstation') && (
+                                                                                    <tr>
+                                                                                        <td className="mb-5 mr-5 table-cell title">No. Of Days</td>
+                                                                                        <td className="mb-5 mr-5 table-cell">{Data.days}</td>
+                                                                                    </tr>
+                                                                                )}
                                                                                 {(Package === 'Local' || Package === 'Outstation') && (
                                                                                     <tr>
                                                                                         <td className="mb-5 mr-5 table-cell title">Taxi Type</td>
@@ -1366,7 +1441,13 @@ const ActiveUnassignedTaxiDetail: React.FC = () => {
                                                                                     <td className="mb-5 mr-5 table-cell title">Usage Type</td>
                                                                                     <td className="mb-5 mr-5 table-cell">{Data.tour_type_name}</td>
                                                                                 </tr>
-
+                                                                                
+                                                                                {( Package === 'Outstation') && (
+                                                                                    <tr>
+                                                                                        <td className="mb-5 mr-5 table-cell title">No. Of Days</td>
+                                                                                        <td className="mb-5 mr-5 table-cell">{Data.days}</td>
+                                                                                    </tr>
+                                                                                )}
                                                                                 {(Package === 'Local' || Package === 'Outstation') && (
                                                                                     <tr>
                                                                                         <td className="mb-5 mr-5 table-cell title">Taxi Type</td>
@@ -1568,7 +1649,12 @@ const ActiveUnassignedTaxiDetail: React.FC = () => {
                                                                                     <td className="mb-5 mr-5 table-cell title">Usage Type</td>
                                                                                     <td className="mb-5 mr-5 table-cell">{Data.tour_type_name}</td>
                                                                                 </tr>
-
+                                                                                {( Package === 'Outstation') && (
+                                                                                    <tr>
+                                                                                        <td className="mb-5 mr-5 table-cell title">No. Of Days</td>
+                                                                                        <td className="mb-5 mr-5 table-cell">{Data.days}</td>
+                                                                                    </tr>
+                                                                                )}
                                                                                 {(Package === 'Local' || Package === 'Outstation') && (
                                                                                     <tr>
                                                                                         <td className="mb-5 mr-5 table-cell title">Taxi Type</td>
@@ -1771,7 +1857,12 @@ const ActiveUnassignedTaxiDetail: React.FC = () => {
                                                                                     <td className="mb-5 mr-5 table-cell title">Usage Type</td>
                                                                                     <td className="mb-5 mr-5 table-cell">{Data.tour_type_name}</td>
                                                                                 </tr>
-
+                                                                                {( Package === 'Outstation') && (
+                                                                                    <tr>
+                                                                                        <td className="mb-5 mr-5 table-cell title">No. Of Days</td>
+                                                                                        <td className="mb-5 mr-5 table-cell">{Data.days}</td>
+                                                                                    </tr>
+                                                                                )}
                                                                                 {(Package === 'Local' || Package === 'Outstation') && (
                                                                                     <tr>
                                                                                         <td className="mb-5 mr-5 table-cell title">Taxi Type</td>

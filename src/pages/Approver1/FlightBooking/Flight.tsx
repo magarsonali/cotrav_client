@@ -1619,17 +1619,23 @@ const Flight: React.FC = () => {
                                                             accessor: 'reference_no',
                                                             title: 'Booking ID',
                                                             sortable: true,
-                                                            render: (row) => {
+                                                            render: (rowData) => {
                                                                 const isMobileView = window.innerWidth <= 768;
                                                                 if (isMobileView) {
                                                                     return (
                                                                         <div className="table-row">
                                                                             <span className="label">Booking ID </span>
-                                                                            <span className="data">{row.reference_no}</span>
+                                                                          return <span className="data "> {' '}
+                                  <a className=" cursor-pointer hover:underline hover:font-bold text-[#785eff]" onClick={() => handleActionClick(rowData)}>
+                                    {rowData.reference_no}
+                                  </a></span>;
                                                                         </div>
                                                                     );
                                                                 } else {
-                                                                    return row.reference_no; // or return an empty string, or a different JSX element
+                                                                    return <span className="data "> {' '}
+                                  <a className=" cursor-pointer hover:underline hover:font-bold text-[#785eff]" onClick={() => handleActionClick(rowData)}>
+                                    {rowData.reference_no}
+                                  </a></span>;; // or return an empty string, or a different JSX element
                                                                 }
                                                             },
                                                         },
@@ -1747,17 +1753,24 @@ const Flight: React.FC = () => {
                                                             sortable: true,
                                                             render: (row) => {
                                                                 const isMobileView = window.innerWidth <= 768;
+                                                                const ClientStatus=()=>{
+                                                                    if(row.status_company === 'Approved'){
+                                                                        return <><span style={{ color: 'green' }}>Approved </span><p>({formatDate(row.auth_accept_time)})</p></>;
+                                                                    }else{
+                                                                        return <><span style={{ color: 'orange' }}>{row.status_company} </span></>;
+                                                                    }
+                                                                }
                                                                 if (isMobileView) {
                                                                     return (
                                                                         <div className="table-row">
                                                                             <span className="label">Client Approval Status</span>
-                                                                            <span className="data " style={{ color: row.status_company_color }}>
-                                                                                {row.status_company}
+                                                                            <span className="data " >
+                                                                                {ClientStatus()}
                                                                             </span>
                                                                         </div>
                                                                     );
                                                                 } else {
-                                                                    return <span style={{ color: row.status_company_color }}>{row.status_company}</span>; // or return an empty string, or a different JSX element
+                                                                    return <span >{ClientStatus()}</span>; // or return an empty string, or a different JSX element
                                                                 }
                                                             },
                                                         },
@@ -1765,19 +1778,26 @@ const Flight: React.FC = () => {
                                                             accessor: 'status_taxivaxi',
                                                             title: 'Cotrav Status',
                                                             sortable: true,
-                                                            render: (row) => {
+                                                            render: (rowData) => {
                                                                 const isMobileView = window.innerWidth <= 768;
+                                                                const CotravStatus=()=>{
+                                                                    if(rowData.status_taxivaxi == 'Accepted'){
+                                                                         return <><span style={{ color: 'blue' }}>{rowData.status_taxivaxi} </span><p>({formatDate(rowData.taxivaxi_accept_time)})</p></>;
+                                                                     }else{
+                                                                         return <><span style={{ color: 'orange' }}>{rowData.status_taxivaxi} </span></>;
+                                                                     }
+                                                                 }
                                                                 if (isMobileView) {
                                                                     return (
                                                                         <div className="table-row">
                                                                             <span className="label">Cotrav Status</span>
-                                                                            <span className="data" style={{ color: row.status_taxivaxi_color }}>
-                                                                                {row.status_taxivaxi}
+                                                                            <span className="data" >
+                                                                                {CotravStatus()}
                                                                             </span>
                                                                         </div>
                                                                     );
                                                                 } else {
-                                                                    return <span style={{ color: row.status_taxivaxi_color }}>{row.status_taxivaxi}</span>; // or return an empty string, or a different JSX element
+                                                                    return <span >{CotravStatus()}</span>; // or return an empty string, or a different JSX element
                                                                 }
                                                             },
                                                         },
@@ -1917,17 +1937,23 @@ const Flight: React.FC = () => {
                                                             accessor: 'reference_no',
                                                             title: 'Booking ID',
                                                             sortable: true,
-                                                            render: (row) => {
+                                                            render: (rowData) => {
                                                                 const isMobileView = window.innerWidth <= 768;
                                                                 if (isMobileView) {
                                                                     return (
                                                                         <div className="table-row">
                                                                             <span className="label">Booking ID </span>
-                                                                            <span className="data">{row.reference_no}</span>
+                                                                          return <span className="data "> {' '}
+                                  <a className=" cursor-pointer hover:underline hover:font-bold text-[#785eff]" onClick={() => handleActionClick(rowData)}>
+                                    {rowData.reference_no}
+                                  </a></span>;
                                                                         </div>
                                                                     );
                                                                 } else {
-                                                                    return row.reference_no; // or return an empty string, or a different JSX element
+                                                                    return <span className="data "> {' '}
+                                  <a className=" cursor-pointer hover:underline hover:font-bold text-[#785eff]" onClick={() => handleActionClick(rowData)}>
+                                    {rowData.reference_no}
+                                  </a></span>;; // or return an empty string, or a different JSX element
                                                                 }
                                                             },
                                                         },
@@ -2110,17 +2136,23 @@ const Flight: React.FC = () => {
                                                             accessor: 'reference_no',
                                                             title: 'Booking ID',
                                                             sortable: true,
-                                                            render: (row) => {
+                                                            render: (rowData) => {
                                                                 const isMobileView = window.innerWidth <= 768;
                                                                 if (isMobileView) {
                                                                     return (
                                                                         <div className="table-row">
                                                                             <span className="label">Booking ID </span>
-                                                                            <span className="data">{row.reference_no}</span>
+                                                                          return <span className="data "> {' '}
+                                  <a className=" cursor-pointer hover:underline hover:font-bold text-[#785eff]" onClick={() => handleActionClick(rowData)}>
+                                    {rowData.reference_no}
+                                  </a></span>;
                                                                         </div>
                                                                     );
                                                                 } else {
-                                                                    return row.reference_no; // or return an empty string, or a different JSX element
+                                                                    return <span className="data "> {' '}
+                                  <a className=" cursor-pointer hover:underline hover:font-bold text-[#785eff]" onClick={() => handleActionClick(rowData)}>
+                                    {rowData.reference_no}
+                                  </a></span>;; // or return an empty string, or a different JSX element
                                                                 }
                                                             },
                                                         },
@@ -2238,17 +2270,24 @@ const Flight: React.FC = () => {
                                                             sortable: true,
                                                             render: (row) => {
                                                                 const isMobileView = window.innerWidth <= 768;
+                                                                const ClientStatus=()=>{
+                                                                    if(row.status_company === 'Approved'){
+                                                                        return <><span style={{ color: 'green' }}>Approved </span><p>({formatDate(row.auth_accept_time)})</p></>;
+                                                                    }else{
+                                                                        return <><span style={{ color: 'orange' }}>{row.status_company} </span></>;
+                                                                    }
+                                                                }
                                                                 if (isMobileView) {
                                                                     return (
                                                                         <div className="table-row">
                                                                             <span className="label">Client Approval Status</span>
-                                                                            <span className="data " style={{ color: row.status_company_color }}>
-                                                                                {row.status_company}
+                                                                            <span className="data ">
+                                                                                {ClientStatus()}
                                                                             </span>
                                                                         </div>
                                                                     );
                                                                 } else {
-                                                                    return <span style={{ color: row.status_company_color }}>{row.status_company}</span>; // or return an empty string, or a different JSX element
+                                                                    return <span >{ClientStatus()}</span>; // or return an empty string, or a different JSX element
                                                                 }
                                                             },
                                                         },
@@ -2256,19 +2295,28 @@ const Flight: React.FC = () => {
                                                             accessor: 'status_taxivaxi',
                                                             title: 'Cotrav Status',
                                                             sortable: true,
-                                                            render: (row) => {
+                                                            render: (rowData) => {
                                                                 const isMobileView = window.innerWidth <= 768;
+                                                                const CotravStatus=()=>{
+                                                                    if(rowData.status_taxivaxi == 'Accepted'){
+                                                                         return <><span style={{ color: 'blue' }}>{rowData.status_taxivaxi} </span><p>({formatDate(rowData.taxivaxi_accept_time)})</p></>;
+                                                                     }else if(rowData.status_taxivaxi === 'Assigned'){
+                                                                        return <><span style={{ color: 'green' }}>{rowData.status_taxivaxi} </span><p>({formatDate(rowData.taxivaxi_assign_time)})</p></>;
+                                                                    }else{
+                                                                         return <><span style={{ color: 'orange' }}>{rowData.status_taxivaxi} </span></>;
+                                                                     }
+                                                                 }
                                                                 if (isMobileView) {
                                                                     return (
                                                                         <div className="table-row">
                                                                             <span className="label">Cotrav Status</span>
-                                                                            <span className="data" style={{ color: row.status_taxivaxi_color }}>
-                                                                                {row.status_taxivaxi}
+                                                                            <span className="data" >
+                                                                                {CotravStatus()}
                                                                             </span>
                                                                         </div>
                                                                     );
                                                                 } else {
-                                                                    return <span style={{ color: row.status_taxivaxi_color }}>{row.status_taxivaxi}</span>; // or return an empty string, or a different JSX element
+                                                                    return <span >{CotravStatus()}</span>; // or return an empty string, or a different JSX element
                                                                 }
                                                             },
                                                         },
@@ -2341,17 +2389,23 @@ const Flight: React.FC = () => {
                                                             accessor: 'reference_no',
                                                             title: 'Booking ID',
                                                             sortable: true,
-                                                            render: (row) => {
+                                                            render: (rowData) => {
                                                                 const isMobileView = window.innerWidth <= 768;
                                                                 if (isMobileView) {
                                                                     return (
                                                                         <div className="table-row">
                                                                             <span className="label">Booking ID </span>
-                                                                            <span className="data">{row.reference_no}</span>
+                                                                          return <span className="data "> {' '}
+                                  <a className=" cursor-pointer hover:underline hover:font-bold text-[#785eff]" onClick={() => handleActionClick(rowData)}>
+                                    {rowData.reference_no}
+                                  </a></span>;
                                                                         </div>
                                                                     );
                                                                 } else {
-                                                                    return row.reference_no; // or return an empty string, or a different JSX element
+                                                                    return <span className="data "> {' '}
+                                  <a className=" cursor-pointer hover:underline hover:font-bold text-[#785eff]" onClick={() => handleActionClick(rowData)}>
+                                    {rowData.reference_no}
+                                  </a></span>;; // or return an empty string, or a different JSX element
                                                                 }
                                                             },
                                                         },
@@ -2469,17 +2523,27 @@ const Flight: React.FC = () => {
                                                             sortable: true,
                                                             render: (row) => {
                                                                 const isMobileView = window.innerWidth <= 768;
+                                                                const ClientStatus=()=>{
+                                                                    if(row.status_company === 'Approved'){
+                                                                        return <><span style={{ color: 'green' }}>Approved </span><p>({formatDate(row.auth_accept_time)})</p></>;
+                                                                    }
+                                                                    else if(row.status_company === 'Rejected | Approver'){
+                                                                        return <><span style={{ color: 'red' }}>{row.status_company} </span><p>({formatDate(row.auth_reject_time)})</p></>;
+                                                                    }else if(row.status_company === 'Cancelled | SPOC'){
+                                                                        return <><span style={{ color: 'red' }}>{row.status_company} </span><p>({formatDate(row.spoc_cancel_date)})</p></>;
+                                                                    }
+                                                                }
                                                                 if (isMobileView) {
                                                                     return (
                                                                         <div className="table-row">
                                                                             <span className="label">Client Approval Status</span>
-                                                                            <span className="data " style={{ color: row.status_company_color }}>
-                                                                                {row.status_company}
+                                                                            <span className="data ">
+                                                                                {ClientStatus()}
                                                                             </span>
                                                                         </div>
                                                                     );
                                                                 } else {
-                                                                    return <span style={{ color: row.status_company_color }}>{row.status_company}</span>; // or return an empty string, or a different JSX element
+                                                                    return <span >{ClientStatus()}</span>; // or return an empty string, or a different JSX element
                                                                 }
                                                             },
                                                         },
@@ -2487,19 +2551,26 @@ const Flight: React.FC = () => {
                                                             accessor: 'status_taxivaxi',
                                                             title: 'Cotrav Status',
                                                             sortable: true,
-                                                            render: (row) => {
+                                                            render: (rowData) => {
                                                                 const isMobileView = window.innerWidth <= 768;
+                                                                const CotravStatus=()=>{
+                                                                    if(rowData.status_taxivaxi == 'Rejected'){
+                                                                         return <><span style={{ color: 'red' }}>{rowData.status_taxivaxi} </span><p>({formatDate(rowData.taxivaxi_reject_time)})</p></>;
+                                                                     }else{
+                                                                         return <><span style={{ color: 'orange' }}>{rowData.status_taxivaxi} </span></>;
+                                                                     }
+                                                                 }
                                                                 if (isMobileView) {
                                                                     return (
                                                                         <div className="table-row">
                                                                             <span className="label">Cotrav Status</span>
-                                                                            <span className="data" style={{ color: row.status_taxivaxi_color }}>
-                                                                                {row.status_taxivaxi}
+                                                                            <span className="data" >
+                                                                                {CotravStatus()}
                                                                             </span>
                                                                         </div>
                                                                     );
                                                                 } else {
-                                                                    return <span style={{ color: row.status_taxivaxi_color }}>{row.status_taxivaxi}</span>; // or return an empty string, or a different JSX element
+                                                                    return <span>{CotravStatus()}</span>; // or return an empty string, or a different JSX element
                                                                 }
                                                             },
                                                         },
@@ -2650,17 +2721,23 @@ const Flight: React.FC = () => {
                                                             accessor: 'reference_no',
                                                             title: 'Booking ID',
                                                             sortable: true,
-                                                            render: (row) => {
+                                                            render: (rowData) => {
                                                                 const isMobileView = window.innerWidth <= 768;
                                                                 if (isMobileView) {
                                                                     return (
                                                                         <div className="table-row">
                                                                             <span className="label">Booking ID </span>
-                                                                            <span className="data">{row.reference_no}</span>
+                                                                          return <span className="data "> {' '}
+                                  <a className=" cursor-pointer hover:underline hover:font-bold text-[#785eff]" onClick={() => handleActionClick(rowData)}>
+                                    {rowData.reference_no}
+                                  </a></span>;
                                                                         </div>
                                                                     );
                                                                 } else {
-                                                                    return row.reference_no; // or return an empty string, or a different JSX element
+                                                                    return <span className="data "> {' '}
+                                  <a className=" cursor-pointer hover:underline hover:font-bold text-[#785eff]" onClick={() => handleActionClick(rowData)}>
+                                    {rowData.reference_no}
+                                  </a></span>;; // or return an empty string, or a different JSX element
                                                                 }
                                                             },
                                                         },
@@ -2896,17 +2973,23 @@ const Flight: React.FC = () => {
                                                             accessor: 'reference_no',
                                                             title: 'Booking ID',
                                                             sortable: true,
-                                                            render: (row) => {
+                                                            render: (rowData) => {
                                                                 const isMobileView = window.innerWidth <= 768;
                                                                 if (isMobileView) {
                                                                     return (
                                                                         <div className="table-row">
                                                                             <span className="label">Booking ID </span>
-                                                                            <span className="data">{row.reference_no}</span>
+                                                                          return <span className="data "> {' '}
+                                  <a className=" cursor-pointer hover:underline hover:font-bold text-[#785eff]" onClick={() => handleActionClick(rowData)}>
+                                    {rowData.reference_no}
+                                  </a></span>;
                                                                         </div>
                                                                     );
                                                                 } else {
-                                                                    return row.reference_no; // or return an empty string, or a different JSX element
+                                                                    return <span className="data "> {' '}
+                                  <a className=" cursor-pointer hover:underline hover:font-bold text-[#785eff]" onClick={() => handleActionClick(rowData)}>
+                                    {rowData.reference_no}
+                                  </a></span>;; // or return an empty string, or a different JSX element
                                                                 }
                                                             },
                                                         },
@@ -3172,17 +3255,23 @@ const Flight: React.FC = () => {
                                                             accessor: 'reference_no',
                                                             title: 'Booking ID',
                                                             sortable: true,
-                                                            render: (row) => {
+                                                            render: (rowData) => {
                                                                 const isMobileView = window.innerWidth <= 768;
                                                                 if (isMobileView) {
                                                                     return (
                                                                         <div className="table-row">
                                                                             <span className="label">Booking ID </span>
-                                                                            <span className="data">{row.reference_no}</span>
+                                                                          return <span className="data "> {' '}
+                                  <a className=" cursor-pointer hover:underline hover:font-bold text-[#785eff]" onClick={() => handleActionClick(rowData)}>
+                                    {rowData.reference_no}
+                                  </a></span>;
                                                                         </div>
                                                                     );
                                                                 } else {
-                                                                    return row.reference_no; // or return an empty string, or a different JSX element
+                                                                    return <span className="data "> {' '}
+                                  <a className=" cursor-pointer hover:underline hover:font-bold text-[#785eff]" onClick={() => handleActionClick(rowData)}>
+                                    {rowData.reference_no}
+                                  </a></span>;; // or return an empty string, or a different JSX element
                                                                 }
                                                             },
                                                         },
@@ -3434,17 +3523,23 @@ const Flight: React.FC = () => {
                                                             accessor: 'reference_no',
                                                             title: 'Booking ID',
                                                             sortable: true,
-                                                            render: (row) => {
+                                                            render: (rowData) => {
                                                                 const isMobileView = window.innerWidth <= 768;
                                                                 if (isMobileView) {
                                                                     return (
                                                                         <div className="table-row">
                                                                             <span className="label">Booking ID </span>
-                                                                            <span className="data">{row.reference_no}</span>
+                                                                          return <span className="data "> {' '}
+                                  <a className=" cursor-pointer hover:underline hover:font-bold text-[#785eff]" onClick={() => handleActionClick(rowData)}>
+                                    {rowData.reference_no}
+                                  </a></span>;
                                                                         </div>
                                                                     );
                                                                 } else {
-                                                                    return row.reference_no; // or return an empty string, or a different JSX element
+                                                                    return <span className="data "> {' '}
+                                  <a className=" cursor-pointer hover:underline hover:font-bold text-[#785eff]" onClick={() => handleActionClick(rowData)}>
+                                    {rowData.reference_no}
+                                  </a></span>;; // or return an empty string, or a different JSX element
                                                                 }
                                                             },
                                                         },
@@ -3697,17 +3792,23 @@ const Flight: React.FC = () => {
                                                             accessor: 'reference_no',
                                                             title: 'Booking ID',
                                                             sortable: true,
-                                                            render: (row) => {
+                                                            render: (rowData) => {
                                                                 const isMobileView = window.innerWidth <= 768;
                                                                 if (isMobileView) {
                                                                     return (
                                                                         <div className="table-row">
                                                                             <span className="label">Booking ID </span>
-                                                                            <span className="data">{row.reference_no}</span>
+                                                                          return <span className="data "> {' '}
+                                  <a className=" cursor-pointer hover:underline hover:font-bold text-[#785eff]" onClick={() => handleActionClick(rowData)}>
+                                    {rowData.reference_no}
+                                  </a></span>;
                                                                         </div>
                                                                     );
                                                                 } else {
-                                                                    return row.reference_no; // or return an empty string, or a different JSX element
+                                                                    return <span className="data "> {' '}
+                                  <a className=" cursor-pointer hover:underline hover:font-bold text-[#785eff]" onClick={() => handleActionClick(rowData)}>
+                                    {rowData.reference_no}
+                                  </a></span>;; // or return an empty string, or a different JSX element
                                                                 }
                                                             },
                                                         },
@@ -3928,17 +4029,23 @@ const Flight: React.FC = () => {
                                                             accessor: 'reference_no',
                                                             title: 'Booking ID',
                                                             sortable: true,
-                                                            render: (row) => {
+                                                            render: (rowData) => {
                                                                 const isMobileView = window.innerWidth <= 768;
                                                                 if (isMobileView) {
                                                                     return (
                                                                         <div className="table-row">
                                                                             <span className="label">Booking ID </span>
-                                                                            <span className="data">{row.reference_no}</span>
+                                                                          return <span className="data "> {' '}
+                                  <a className=" cursor-pointer hover:underline hover:font-bold text-[#785eff]" onClick={() => handleActionClick(rowData)}>
+                                    {rowData.reference_no}
+                                  </a></span>;
                                                                         </div>
                                                                     );
                                                                 } else {
-                                                                    return row.reference_no; // or return an empty string, or a different JSX element
+                                                                    return <span className="data "> {' '}
+                                  <a className=" cursor-pointer hover:underline hover:font-bold text-[#785eff]" onClick={() => handleActionClick(rowData)}>
+                                    {rowData.reference_no}
+                                  </a></span>;; // or return an empty string, or a different JSX element
                                                                 }
                                                             },
                                                         },

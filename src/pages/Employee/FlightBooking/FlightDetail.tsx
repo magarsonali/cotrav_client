@@ -518,7 +518,9 @@ const ActiveUnassignedFlightDetail: React.FC = () => {
                         <div className="timeline-circle mt-2 ml-2" style={{ color: 'orange' }}>
                            Booking Approved 
                         </div>
-                        <div className="timeline-text">{formatDate(Data?.auth_accept_time || '')}</div>
+                        <div className="timeline-text">{Data?.auth_accept_time === '0000-00-00 00:00:00' || Data?.auth_accept_time === 'NA' || Data?.auth_accept_time === null
+                                                                                ? 'NA'
+                                                                                : formatDate(Data?.auth_accept_time ||'')}</div>
                     </div>
                 </div>
             );
@@ -535,7 +537,7 @@ const ActiveUnassignedFlightDetail: React.FC = () => {
                         <div className="timeline-circle timeline mt-2 ml-2" style={{ color: 'Red' }}>
                         Rejected By Cotrav
                         </div>
-                        <div className="timeline-text">{formatDate(Data?.taxivaxi_reject_time || '')}</div>
+                        <div className="timeline-text">{formatDate(Data?.taxivaxi_reject_time || 'NA')}</div>
                     </div>
                 </div>
             );
@@ -582,7 +584,9 @@ const ActiveUnassignedFlightDetail: React.FC = () => {
                         <div className="timeline-circle timeline mt-2 ml-2" style={{ color: 'Red' }}>
                             Cancelled By Spoc
                         </div>
-                        <div className="timeline-text">{formatDate(Data?.spoc_cancel_date || '')}</div>
+                        <div className="timeline-text">{Data?.spoc_cancel_date === '0000-00-00 00:00:00' || Data?.spoc_cancel_date === 'NA' || Data?.spoc_cancel_date === null
+                                                                                ? 'NA'
+                                                                                : formatDate(Data?.spoc_cancel_date||'')}</div>
                     </div>
                 </div>
             );
@@ -598,9 +602,11 @@ const ActiveUnassignedFlightDetail: React.FC = () => {
                     <div className="timeline">
                         <FontAwesomeIcon icon={faCancel} fill="red" style={{ height: '25px', color: 'red' }} />
                         <div className="timeline-circle timeline mt-2 ml-2" style={{ color: 'red' }}>
-                        Approver Rejected By Approver
+                         Rejected By Approver
                         </div>
-                        <div className="timeline-text">{formatDate(Data?.auth_reject_time || '')}</div>
+                        <div className="timeline-text">{Data?.auth_reject_time === '0000-00-00 00:00:00' || Data?.auth_reject_time === 'NA' || Data?.auth_reject_time === null
+                                                                                ? 'NA'
+                                                                                : formatDate(Data?.auth_reject_time||'')}</div>
                     </div>
                 </div>
             );
@@ -611,6 +617,57 @@ const ActiveUnassignedFlightDetail: React.FC = () => {
     const Apierrorpage =()=>{
         navigate(`/Employee/Flight`);
     }
+    const [copied,setcopied] =useState(false);
+    const copyToClipboard = () => {
+        const employeeNames = passengerData.map(passengerData =>`${passengerData.people_name}(${passengerData.people_cid})`).join(", ");
+    
+        let details=
+        `Booking ID :${Data?.reference_no}
+        Booking Date | Time : ${formatDate(Data?.booking_datetime||'')}
+        Booking Status : ${Data?.status}
+        Usage Type : ${Data?.usage_type}
+        From City : ${Data?.from_city}
+        To City :${Data?.to_city}
+        Flight Type: ${Data?.flight_type}
+        Trip Type : ${Data?.trip_type}
+        Seat Type : ${Data?.seat_type}
+        Departure Date | Time: ${formatDate2(Data?.departure_date||'')}
+        Employee Details:  ${employeeNames}`;
+        if(Data?.status==='Assigned' || Data?.status === 'Invoice Created'){
+        details +=`
+        Assigned Date | Time : ${formatDate(Data?.taxivaxi_assign_time||'')}
+        Arrival Date | Time : ${formatDate(Data?.arrival_datetime||'')}
+        Flight Name: ${Data?.flight_name}
+        Flight Number:${Data?.flight_number}
+        PNR Number: ${Data?.pnr_number}
+        `;
+        }
+            
+        
+       
+    
+        if (navigator.clipboard) {
+            navigator.clipboard.writeText(details.trim())
+            setcopied(true)
+            setTimeout(() => {
+                setcopied(false);
+              }, 2000); 
+               
+        } else {
+            // Fallback method for older browsers
+            const textArea = document.createElement("textarea");
+            textArea.value = details.trim();
+            document.body.appendChild(textArea);
+            textArea.select();
+            document.execCommand("copy");
+            document.body.removeChild(textArea);
+            setcopied(true)
+            setTimeout(() => {
+                setcopied(false);
+              }, 2000); 
+            // alert("📋 Booking details copied!");
+        }
+    };
     return (
         <div>
             <div className="flex flex-wrap justify-center ">
@@ -806,6 +863,12 @@ const ActiveUnassignedFlightDetail: React.FC = () => {
                                  <div className='flex flex-wrap justify-center'>
                                  <div className="timeline-container lg:p-5 sm:p-2 md:p-3 mt-1">{renderTimeline()}</div>
                                 </div>
+                                <div className="grid grid-cols-2 ">
+                                    <div className='ml-6'>
+                                    <button onClick={copyToClipboard} className='btn button_color test2  btn-success'>Copy To Clipboard</button>
+                                    <div className='pl-7'>{copied &&(<span className='text-green-500 text-xs'>Copied !</span>)}</div>
+                                </div>
+                                <div>
                                 {Data.departure_date && (Data.status == 'Assigned' || Data.status == 'Invoice Created') && new Date() > new Date(Data.departure_date.toString()) && (
                                     <div>
                                         <div className="flex md:items-center md:flex-row flex-col">
@@ -837,6 +900,8 @@ const ActiveUnassignedFlightDetail: React.FC = () => {
                                         </div>
                                     </div>
                                 )}
+                                </div>
+                                </div>
                                 <div className="flex flex-wrap justify-center ">
                                     {Data.status == 'Approved' && (
                                         <div className="grid md:grid-cols-3 lg:grid-cols-3">

@@ -910,10 +910,10 @@ const Taxi: React.FC = () => {
                     confirmButtonText: 'Yes, Reject it!',
                     customClass: 'sweet-alerts',
 
-                             
-                   
-                
-                    
+
+
+
+
                 });
                 if (confirmation.isConfirmed) {
                     // Proceed with cancellation
@@ -928,7 +928,7 @@ const Taxi: React.FC = () => {
                     const data = await response.json();
                     // console.log(data);
                     // console.log(data);
-                    if (response.ok && data.success=='1') {
+                    if (response.ok && data.success == '1') {
                         setModal5(false);
                         setInputValues({
                             fromdate: '',
@@ -952,14 +952,14 @@ const Taxi: React.FC = () => {
                                 const iconElement = document.querySelector('.swal2-icon.no-circle') as HTMLElement;
                                 if (iconElement) {
                                     iconElement.style.borderColor = 'red'; // Set the border color of the icon
-                                   
+
                                 }
                             },
                         });
-                        
-                        
-                        
-                        
+
+
+
+
 
                         // Update UI to reflect cancellation
                         setCancelledIds((prevIds) => [...prevIds, id]);
@@ -967,7 +967,7 @@ const Taxi: React.FC = () => {
                         // Handle error or display error message
                         Swal.fire({
                             title: 'Time Limit Exceeded',
-  
+
                             text: 'You can no longer reject the booking as the time limit has passed..',
                             icon: 'error',
                             customClass: 'sweet-alerts',
@@ -1017,7 +1017,7 @@ const Taxi: React.FC = () => {
                 });
 
                 if (confirmation.isConfirmed) {
-                    
+
                     // Proceed with acceptance
                     const response = await fetch(`${API_BASE_URL}/taxis/acceptAuthoneBooking`, {
                         method: 'POST',
@@ -1032,13 +1032,13 @@ const Taxi: React.FC = () => {
                         Swal.fire({
                             title: 'Booking Approved',
                             html: `<span style="color: green;">The booking has been successfully approved</span><br/><span style="color:blue;">Booking ID: ${reference_no}</span>`,
-                            
+
                             icon: 'success',
                             customClass: 'sweet-alerts',
                         });
                         // Display success message
-// Immediately show "Accepted"
-setAcceptIds((prevIds) => [...prevIds, id]);
+                        // Immediately show "Accepted"
+                        setAcceptIds((prevIds) => [...prevIds, id]);
 
                         // Set a timeout to transition from "Accepted" to hidden after 2 seconds
                         setTimeout(() => {
@@ -1053,7 +1053,7 @@ setAcceptIds((prevIds) => [...prevIds, id]);
                         // Handle error or display error message
                         Swal.fire({
                             title: 'Time Limit Exceeded',
-  
+
                             text: 'You can no longer approve the booking as the time limit has passed..',
                             // icon: 'error',
                             customClass: 'sweet-alerts',
@@ -1326,9 +1326,8 @@ setAcceptIds((prevIds) => [...prevIds, id]);
                         <Tab as={Fragment}>
                             {({ selected }) => (
                                 <button
-                                    className={`${
-                                        selected ? '!border-white-light !border-b-white nav-color theme_color !outline-none dark:!border-[#191e3a] dark:!border-b-black' : ''
-                                    } ' -mb-[1px] block border border-transparent p-3.5 py-2 hover:border-white-light hover:border-b-white dark:hover:border-[#191e3a] dark:hover:border-b-black`}
+                                    className={`${selected ? '!border-white-light !border-b-white nav-color theme_color !outline-none dark:!border-[#191e3a] dark:!border-b-black' : ''
+                                        } ' -mb-[1px] block border border-transparent p-3.5 py-2 hover:border-white-light hover:border-b-white dark:hover:border-[#191e3a] dark:hover:border-b-black`}
                                 >
                                     Taxi Bookings
                                 </button>
@@ -1337,9 +1336,8 @@ setAcceptIds((prevIds) => [...prevIds, id]);
                         <Tab as={Fragment}>
                             {({ selected }) => (
                                 <button
-                                    className={`${
-                                        selected ? '!border-white-light !border-b-white nav-color theme_color !outline-none dark:!border-[#191e3a] dark:!border-b-black' : ''
-                                    } dark:hover:border-b-black' -mb-[1px] block border border-transparent p-3.5 py-2 hover:border-white-light hover:border-b-white dark:hover:border-[#191e3a]`}
+                                    className={`${selected ? '!border-white-light !border-b-white nav-color theme_color !outline-none dark:!border-[#191e3a] dark:!border-b-black' : ''
+                                        } dark:hover:border-b-black' -mb-[1px] block border border-transparent p-3.5 py-2 hover:border-white-light hover:border-b-white dark:hover:border-[#191e3a]`}
                                 >
                                     Taxi Invoice
                                 </button>
@@ -1356,7 +1354,7 @@ setAcceptIds((prevIds) => [...prevIds, id]);
                                                 className={`${selected ? '!border-white-light !border-b-white  nav-color theme_color !outline-none dark:!border-[#191e3a] dark:!border-b-black ' : ''}
                                                     dark:hover:border-b-black' -mb-[1px] block border border-transparent lg:p-3.5 lg:py-2 p-2 hover:border-white-light hover:border-b-white text-xs`}
                                             >
-                                            Active Bookings: Unassigned
+                                                Active Bookings: Unassigned
                                             </button>
                                         )}
                                     </Tab>
@@ -1419,17 +1417,23 @@ setAcceptIds((prevIds) => [...prevIds, id]);
                                                             accessor: 'reference_no',
                                                             title: 'Booking ID',
                                                             sortable: true,
-                                                            render: (row) => {
+                                                            render: (rowData) => {
                                                                 const isMobileView = window.innerWidth <= 768;
                                                                 if (isMobileView) {
                                                                     return (
                                                                         <div className="table-row">
                                                                             <span className="label">Booking ID </span>
-                                                                            <span className="data">{row.reference_no}</span>
+                                                                            <span className="data "> {' '}
+                                                                                <a className=" cursor-pointer hover:underline hover:font-bold text-[#785eff]" onClick={() => handleActionClick(rowData)}>
+                                                                                    {rowData.reference_no}
+                                                                                </a></span>
                                                                         </div>
                                                                     );
                                                                 } else {
-                                                                    return row.reference_no; // or return an empty string, or a different JSX element
+                                                                    return <span className="data "> {' '}
+                                                                        <a className=" cursor-pointer hover:underline hover:font-bold text-[#785eff]" onClick={() => handleActionClick(rowData)}>
+                                                                            {rowData.reference_no}
+                                                                        </a></span>; // or return an empty string, or a different JSX element
                                                                 }
                                                             },
                                                         },
@@ -1461,15 +1465,15 @@ setAcceptIds((prevIds) => [...prevIds, id]);
                                                                     return (
                                                                         <div className="table-row">
                                                                             <span className="label">Rasied by</span>
-                                                                            <span className="data">{row.created_type|| 'NA'}</span>
+                                                                            <span className="data">{row.created_type || 'NA'}</span>
                                                                         </div>
                                                                     );
                                                                 } else {
-                                                                    return row.created_type|| 'NA'; // or return an empty string, or a different JSX element
+                                                                    return row.created_type || 'NA'; // or return an empty string, or a different JSX element
                                                                 }
                                                             },
                                                         },
-                                                      
+
                                                         {
                                                             accessor: 'user_name',
                                                             title: 'Spoc Name',
@@ -1516,11 +1520,11 @@ setAcceptIds((prevIds) => [...prevIds, id]);
                                                                     return (
                                                                         <div className="table-row">
                                                                             <span className="label">Drop Location </span>
-                                                                            <span className="data">{row.drop_location|| 'NA'}</span>
+                                                                            <span className="data">{row.drop_location || 'NA'}</span>
                                                                         </div>
                                                                     );
                                                                 } else {
-                                                                    return row.drop_location|| 'NA'; // or return an empty string, or a different JSX element
+                                                                    return row.drop_location || 'NA'; // or return an empty string, or a different JSX element
                                                                 }
                                                             },
                                                         },
@@ -1566,17 +1570,24 @@ setAcceptIds((prevIds) => [...prevIds, id]);
                                                             sortable: true,
                                                             render: (row) => {
                                                                 const isMobileView = window.innerWidth <= 768;
+                                                                const ClientStatus = () => {
+                                                                    if (row.status_company === 'Approved') {
+                                                                        return <><span style={{ color: 'green' }}>Approved </span><p>({formatDate(row.approved_date)})</p></>;
+                                                                    } else {
+                                                                        return <><span style={{ color: 'orange' }}>{row.status_company} </span></>;
+                                                                    }
+                                                                }
                                                                 if (isMobileView) {
                                                                     return (
                                                                         <div className="table-row">
                                                                             <span className="label">Client Approval Status</span>
-                                                                            <span className="data " style={{ color: row.status_company_color }}>
-                                                                                {row.status_company}
+                                                                            <span className="data " >
+                                                                                {ClientStatus()}
                                                                             </span>
                                                                         </div>
                                                                     );
                                                                 } else {
-                                                                    return <span style={{ color: row.status_company_color }}>{row.status_company}</span>; // or return an empty string, or a different JSX element
+                                                                    return <span >{ClientStatus()}</span>; // or return an empty string, or a different JSX element
                                                                 }
                                                             },
                                                         },
@@ -1584,19 +1595,26 @@ setAcceptIds((prevIds) => [...prevIds, id]);
                                                             accessor: 'status_taxivaxi',
                                                             title: 'Cotrav Status',
                                                             sortable: true,
-                                                            render: (row) => {
+                                                            render: (rowData) => {
                                                                 const isMobileView = window.innerWidth <= 768;
+                                                                const CotravStatus = () => {
+                                                                    if (rowData.status_taxivaxi == 'Accepted') {
+                                                                        return <><span style={{ color: 'blue' }}>{rowData.status_taxivaxi} </span><p>({formatDate(rowData.tv_accept_reject_date)})</p></>;
+                                                                    } else {
+                                                                        return <><span style={{ color: 'orange' }}>{rowData.status_taxivaxi} </span></>;
+                                                                    }
+                                                                }
                                                                 if (isMobileView) {
                                                                     return (
                                                                         <div className="table-row">
                                                                             <span className="label">Cotrav Status</span>
-                                                                            <span className="data" style={{ color: row.status_taxivaxi_color }}>
-                                                                                {row.status_taxivaxi}
+                                                                            <span className="data">
+                                                                                {CotravStatus()}
                                                                             </span>
                                                                         </div>
                                                                     );
                                                                 } else {
-                                                                    return <span style={{ color: row.status_taxivaxi_color }}>{row.status_taxivaxi}</span>; // or return an empty string, or a different JSX element
+                                                                    return <span >{CotravStatus()}</span>; // or return an empty string, or a different JSX element
                                                                 }
                                                             },
                                                         },
@@ -1721,17 +1739,23 @@ setAcceptIds((prevIds) => [...prevIds, id]);
                                                             accessor: 'reference_no',
                                                             title: 'Booking ID',
                                                             sortable: true,
-                                                            render: (row) => {
+                                                            render: (rowData) => {
                                                                 const isMobileView = window.innerWidth <= 768;
                                                                 if (isMobileView) {
                                                                     return (
                                                                         <div className="table-row">
                                                                             <span className="label">Booking ID </span>
-                                                                            <span className="data">{row.reference_no}</span>
+                                                                            <span className="data "> {' '}
+                                                                                <a className=" cursor-pointer hover:underline hover:font-bold text-[#785eff]" onClick={() => handleActionClick(rowData)}>
+                                                                                    {rowData.reference_no}
+                                                                                </a></span>
                                                                         </div>
                                                                     );
                                                                 } else {
-                                                                    return row.reference_no; // or return an empty string, or a different JSX element
+                                                                    return <span className="data "> {' '}
+                                                                        <a className=" cursor-pointer hover:underline hover:font-bold text-[#785eff]" onClick={() => handleActionClick(rowData)}>
+                                                                            {rowData.reference_no}
+                                                                        </a></span>; // or return an empty string, or a different JSX element
                                                                 }
                                                             },
                                                         },
@@ -1763,11 +1787,11 @@ setAcceptIds((prevIds) => [...prevIds, id]);
                                                                     return (
                                                                         <div className="table-row">
                                                                             <span className="label">Rasied by</span>
-                                                                            <span className="data">{row.created_type|| 'NA'}</span>
+                                                                            <span className="data">{row.created_type || 'NA'}</span>
                                                                         </div>
                                                                     );
                                                                 } else {
-                                                                    return row.created_type|| 'NA'; // or return an empty string, or a different JSX element
+                                                                    return row.created_type || 'NA'; // or return an empty string, or a different JSX element
                                                                 }
                                                             },
                                                         },
@@ -1817,11 +1841,11 @@ setAcceptIds((prevIds) => [...prevIds, id]);
                                                                     return (
                                                                         <div className="table-row">
                                                                             <span className="label">Drop Location</span>
-                                                                            <span className="data">{row.drop_location|| 'NA'}</span>
+                                                                            <span className="data">{row.drop_location || 'NA'}</span>
                                                                         </div>
                                                                     );
                                                                 } else {
-                                                                    return row.drop_location|| 'NA'; // or return an empty string, or a different JSX element
+                                                                    return row.drop_location || 'NA'; // or return an empty string, or a different JSX element
                                                                 }
                                                             },
                                                         },
@@ -1930,17 +1954,23 @@ setAcceptIds((prevIds) => [...prevIds, id]);
                                                             accessor: 'reference_no',
                                                             title: 'Booking ID',
                                                             sortable: true,
-                                                            render: (row) => {
+                                                            render: (rowData) => {
                                                                 const isMobileView = window.innerWidth <= 768;
                                                                 if (isMobileView) {
                                                                     return (
                                                                         <div className="table-row">
                                                                             <span className="label">Booking ID </span>
-                                                                            <span className="data">{row.reference_no}</span>
+                                                                            <span className="data "> {' '}
+                                                                                <a className=" cursor-pointer hover:underline hover:font-bold text-[#785eff]" onClick={() => handleActionClick(rowData)}>
+                                                                                    {rowData.reference_no}
+                                                                                </a></span>
                                                                         </div>
                                                                     );
                                                                 } else {
-                                                                    return row.reference_no; // or return an empty string, or a different JSX element
+                                                                    return <span className="data "> {' '}
+                                                                        <a className=" cursor-pointer hover:underline hover:font-bold text-[#785eff]" onClick={() => handleActionClick(rowData)}>
+                                                                            {rowData.reference_no}
+                                                                        </a></span>; // or return an empty string, or a different JSX element
                                                                 }
                                                             },
                                                         },
@@ -1972,11 +2002,11 @@ setAcceptIds((prevIds) => [...prevIds, id]);
                                                                     return (
                                                                         <div className="table-row">
                                                                             <span className="label">Rasied by</span>
-                                                                            <span className="data">{row.created_type|| 'NA'}</span>
+                                                                            <span className="data">{row.created_type || 'NA'}</span>
                                                                         </div>
                                                                     );
                                                                 } else {
-                                                                    return row.created_type|| 'NA'; // or return an empty string, or a different JSX element
+                                                                    return row.created_type || 'NA'; // or return an empty string, or a different JSX element
                                                                 }
                                                             },
                                                         },
@@ -2026,11 +2056,11 @@ setAcceptIds((prevIds) => [...prevIds, id]);
                                                                     return (
                                                                         <div className="table-row">
                                                                             <span className="label">Drop Location</span>
-                                                                            <span className="data">{row.drop_location|| 'NA'}</span>
+                                                                            <span className="data">{row.drop_location || 'NA'}</span>
                                                                         </div>
                                                                     );
                                                                 } else {
-                                                                    return row.drop_location|| 'NA'; // or return an empty string, or a different JSX element
+                                                                    return row.drop_location || 'NA'; // or return an empty string, or a different JSX element
                                                                 }
                                                             },
                                                         },
@@ -2074,19 +2104,26 @@ setAcceptIds((prevIds) => [...prevIds, id]);
                                                             accessor: 'status_company',
                                                             title: 'Client Approval Status',
                                                             sortable: true,
-                                                            render: (rowData) => {
+                                                            render: (row) => {
                                                                 const isMobileView = window.innerWidth <= 768;
+                                                                const ClientStatus = () => {
+                                                                    if (row.status_company === 'Approved') {
+                                                                        return <><span style={{ color: 'green' }}>Approved </span><p>({formatDate(row.approved_date)})</p></>;
+                                                                    } else {
+                                                                        return <><span style={{ color: 'orange' }}>{row.status_company} </span></>;
+                                                                    }
+                                                                }
                                                                 if (isMobileView) {
                                                                     return (
                                                                         <div className="table-row">
                                                                             <span className="label">Client Approval Status </span>
-                                                                            <span className="data" style={{ color: rowData.status_company_color }}>
-                                                                                {rowData.status_company}
+                                                                            <span className="data" >
+                                                                                {ClientStatus()}
                                                                             </span>
                                                                         </div>
                                                                     );
                                                                 } else {
-                                                                    return <span style={{ color: rowData.status_company_color }}>{rowData.status_company}</span>; // or return an empty string, or a different JSX element
+                                                                    return <span >{ClientStatus()}</span>; // or return an empty string, or a different JSX element
                                                                 }
                                                             },
                                                         },
@@ -2096,17 +2133,26 @@ setAcceptIds((prevIds) => [...prevIds, id]);
                                                             sortable: true,
                                                             render: (rowData) => {
                                                                 const isMobileView = window.innerWidth <= 768;
+                                                                const CotravStatus = () => {
+                                                                    if (rowData.status_taxivaxi == 'Accepted') {
+                                                                        return <><span style={{ color: 'blue' }}>{rowData.status_taxivaxi} </span><p>({formatDate(rowData.tv_accept_reject_date)})</p></>;
+                                                                    } else if (rowData.status_taxivaxi === 'Assigned') {
+                                                                        return <><span style={{ color: 'green' }}>{rowData.status_taxivaxi} </span><p>({formatDate(rowData.assign_date)})</p></>;
+                                                                    } else {
+                                                                        return <><span style={{ color: 'orange' }}>{rowData.status_taxivaxi} </span></>;
+                                                                    }
+                                                                }
                                                                 if (isMobileView) {
                                                                     return (
                                                                         <div className="table-row">
                                                                             <span className="label">Cotrav Status </span>
-                                                                            <span className="data" style={{ color: rowData.status_taxivaxi_color }}>
-                                                                                {rowData.status_taxivaxi}
+                                                                            <span className="data">
+                                                                                {CotravStatus()}
                                                                             </span>
                                                                         </div>
                                                                     );
                                                                 } else {
-                                                                    return <span style={{ color: rowData.status_taxivaxi_color }}>{rowData.status_taxivaxi}</span>; // or return an empty string, or a different JSX element
+                                                                    return <span >{CotravStatus()}</span>; // or return an empty string, or a different JSX element
                                                                 }
                                                             },
                                                         },
@@ -2210,18 +2256,23 @@ setAcceptIds((prevIds) => [...prevIds, id]);
                                                             accessor: 'reference_no',
                                                             title: 'Booking ID',
                                                             sortable: true,
-                                                            render: (row) => {
+                                                            render: (rowData) => {
                                                                 const isMobileView = window.innerWidth <= 768;
                                                                 if (isMobileView) {
                                                                     return (
                                                                         <div className="table-row">
                                                                             <span className="label">Booking ID:</span>
-
-                                                                            <span className="data">{row.reference_no}</span>
+                                                                            <span className="data "> {' '}
+                                                                                <a className=" cursor-pointer hover:underline hover:font-bold text-[#785eff]" onClick={() => handleActionClick(rowData)}>
+                                                                                    {rowData.reference_no}
+                                                                                </a></span>
                                                                         </div>
                                                                     );
                                                                 } else {
-                                                                    return row.reference_no; // or return an empty string, or a different JSX element
+                                                                    return <span className="data "> {' '}
+                                                                        <a className=" cursor-pointer hover:underline hover:font-bold text-[#785eff]" onClick={() => handleActionClick(rowData)}>
+                                                                            {rowData.reference_no}
+                                                                        </a></span>; // or return an empty string, or a different JSX element
                                                                 }
                                                             },
                                                         },
@@ -2254,11 +2305,11 @@ setAcceptIds((prevIds) => [...prevIds, id]);
                                                                     return (
                                                                         <div className="table-row">
                                                                             <span className="label">Rasied by</span>
-                                                                            <span className="data">{row.created_type|| 'NA'}</span>
+                                                                            <span className="data">{row.created_type || 'NA'}</span>
                                                                         </div>
                                                                     );
                                                                 } else {
-                                                                    return row.created_type|| 'NA'; // or return an empty string, or a different JSX element
+                                                                    return row.created_type || 'NA'; // or return an empty string, or a different JSX element
                                                                 }
                                                             },
                                                         },
@@ -2311,11 +2362,11 @@ setAcceptIds((prevIds) => [...prevIds, id]);
                                                                         <div className="table-row">
                                                                             <span className="label">Drop Location</span>
 
-                                                                            <span className="data">{row.drop_location|| 'NA'}</span>
+                                                                            <span className="data">{row.drop_location || 'NA'}</span>
                                                                         </div>
                                                                     );
                                                                 } else {
-                                                                    return row.drop_location|| 'NA'; // or return an empty string, or a different JSX element
+                                                                    return row.drop_location || 'NA'; // or return an empty string, or a different JSX element
                                                                 }
                                                             },
                                                         },
@@ -2361,17 +2412,29 @@ setAcceptIds((prevIds) => [...prevIds, id]);
                                                             sortable: true,
                                                             render: (row) => {
                                                                 const isMobileView = window.innerWidth <= 768;
+                                                                const ClientStatus = () => {
+                                                                    if (row.status_company === 'Approved') {
+                                                                        return <><span style={{ color: 'green' }}>Approved </span><p>({formatDate(row.tv_accept_reject_date)})</p></>;
+                                                                    }
+                                                                    else if (row.status_company === 'Rejected | Approver') {
+                                                                        return <><span style={{ color: 'red' }}>{row.status_company} </span><p>({row.rejected_date === '0000-00-00 00:00:00' || row.rejected_date === 'NA' || row.rejected_date === null
+                                                                            ? 'NA'
+                                                                            : formatDate(row.rejected_date)})</p></>;
+                                                                    } else if (row.status_company === 'Cancelled | SPOC') {
+                                                                        return <><span style={{ color: 'red' }}>{row.status_company} </span><p>({formatDate(row.user_cancel_date)})</p></>;
+                                                                    }
+                                                                }
                                                                 if (isMobileView) {
                                                                     return (
                                                                         <div className="table-row">
                                                                             <span className="label">Client Approval Status </span>
-                                                                            <span className="data" style={{ color: row.status_company_color }}>
-                                                                                {row.status_company}
+                                                                            <span className="data">
+                                                                                {ClientStatus()}
                                                                             </span>
                                                                         </div>
                                                                     );
                                                                 } else {
-                                                                    return <span style={{ color: row.status_company_color }}>{row.status_company}</span>; // or return an empty string, or a different JSX element
+                                                                    return <span >{ClientStatus()}</span>; // or return an empty string, or a different JSX element
                                                                 }
                                                             },
                                                         },
@@ -2379,19 +2442,28 @@ setAcceptIds((prevIds) => [...prevIds, id]);
                                                             accessor: 'status_taxivaxi',
                                                             title: 'Cotrav Status',
                                                             sortable: true,
-                                                            render: (row) => {
+                                                            render: (rowData) => {
                                                                 const isMobileView = window.innerWidth <= 768;
+                                                                const CotravStatus = () => {
+                                                                    if (rowData.status_taxivaxi == 'Rejected') {
+                                                                        return <><span style={{ color: 'red' }}>{rowData.status_taxivaxi} </span><p>({rowData.tv_accept_reject_date === '0000-00-00 00:00:00' || rowData.tv_accept_reject_date === 'NA' || rowData.tv_accept_reject_date === null
+                                                                            ? 'NA'
+                                                                            : formatDate(rowData.tv_accept_reject_date)})</p></>;
+                                                                    } else {
+                                                                        return <><span style={{ color: 'orange' }}>{rowData.status_taxivaxi} </span></>;
+                                                                    }
+                                                                }
                                                                 if (isMobileView) {
                                                                     return (
                                                                         <div className="table-row">
                                                                             <span className="label">Cotrav Status </span>
-                                                                            <span className="data" style={{ color: row.status_taxivaxi_color }}>
-                                                                                {row.status_taxivaxi}
+                                                                            <span className="data" >
+                                                                                {CotravStatus()}
                                                                             </span>
                                                                         </div>
                                                                     );
                                                                 } else {
-                                                                    return <span style={{ color: row.status_taxivaxi_color }}>{row.status_taxivaxi}</span>; // or return an empty string, or a different JSX element
+                                                                    return <span >{CotravStatus()}</span>; // or return an empty string, or a different JSX element
                                                                 }
                                                             },
                                                         },
@@ -2445,9 +2517,8 @@ setAcceptIds((prevIds) => [...prevIds, id]);
                                     <Tab as={Fragment}>
                                         {({ selected }) => (
                                             <button
-                                                className={`${
-                                                    selected ? '!border-white-light !border-b-white nav-color theme_color !outline-none dark:!border-[#191e3a] dark:!border-b-black' : ''
-                                                } dark:hover:border-b-black -mb-[1px] block border border-transparent lg:p-3.5 lg:py-2 lg:p-2 p-1 hover:border-white-light hover:border-b-white text-xs`}
+                                                className={`${selected ? '!border-white-light !border-b-white nav-color theme_color !outline-none dark:!border-[#191e3a] dark:!border-b-black' : ''
+                                                    } dark:hover:border-b-black -mb-[1px] block border border-transparent lg:p-3.5 lg:py-2 lg:p-2 p-1 hover:border-white-light hover:border-b-white text-xs`}
                                                 onClick={() => handleTabClick('1')}
                                             >
                                                 Unbilled | Pending SPOC Approval
@@ -2457,9 +2528,8 @@ setAcceptIds((prevIds) => [...prevIds, id]);
                                     <Tab as={Fragment}>
                                         {({ selected }) => (
                                             <button
-                                                className={`${
-                                                    selected ? '!border-white-light !border-b-white nav-color theme_color !outline-none dark:!border-[#191e3a] dark:!border-b-black' : ''
-                                                } dark:hover:border-b-black -mb-[1px] block border border-transparent lg:p-3.5 lg:py-2 lg:p-2 p-1 hover:border-white-light hover:border-b-white text-xs`}
+                                                className={`${selected ? '!border-white-light !border-b-white nav-color theme_color !outline-none dark:!border-[#191e3a] dark:!border-b-black' : ''
+                                                    } dark:hover:border-b-black -mb-[1px] block border border-transparent lg:p-3.5 lg:py-2 lg:p-2 p-1 hover:border-white-light hover:border-b-white text-xs`}
                                                 onClick={() => handleTabClick('2')}
                                             >
                                                 Unbilled | Pending Admin Approval
@@ -2469,9 +2539,8 @@ setAcceptIds((prevIds) => [...prevIds, id]);
                                     <Tab as={Fragment}>
                                         {({ selected }) => (
                                             <button
-                                                className={`${
-                                                    selected ? '!border-white-light !border-b-white nav-color theme_color !outline-none dark:!border-[#191e3a] dark:!border-b-black' : ''
-                                                } dark:hover:border-b-black -mb-[1px] block border border-transparent lg:p-3.5 lg:py-2 lg:p-2 p-1 hover:border-white-light hover:border-b-white text-xs`}
+                                                className={`${selected ? '!border-white-light !border-b-white nav-color theme_color !outline-none dark:!border-[#191e3a] dark:!border-b-black' : ''
+                                                    } dark:hover:border-b-black -mb-[1px] block border border-transparent lg:p-3.5 lg:py-2 lg:p-2 p-1 hover:border-white-light hover:border-b-white text-xs`}
                                                 onClick={() => handleTabClick('6')}
                                             >
                                                 Unbilled | Cleared For Billing
@@ -2481,9 +2550,8 @@ setAcceptIds((prevIds) => [...prevIds, id]);
                                     <Tab as={Fragment}>
                                         {({ selected }) => (
                                             <button
-                                                className={`${
-                                                    selected ? '!border-white-light !border-b-white nav-color theme_color !outline-none dark:!border-[#191e3a] dark:!border-b-black' : ''
-                                                } dark:hover:border-b-black -mb-[1px] block border border-transparent lg:p-3.5 lg:py-2 lg:p-2 p-1 hover:border-white-light hover:border-b-white text-xs`}
+                                                className={`${selected ? '!border-white-light !border-b-white nav-color theme_color !outline-none dark:!border-[#191e3a] dark:!border-b-black' : ''
+                                                    } dark:hover:border-b-black -mb-[1px] block border border-transparent lg:p-3.5 lg:py-2 lg:p-2 p-1 hover:border-white-light hover:border-b-white text-xs`}
                                                 onClick={() => handleTabClick('3')}
                                             >
                                                 Pending | Under Correction / Comments
@@ -2541,17 +2609,23 @@ setAcceptIds((prevIds) => [...prevIds, id]);
                                                             accessor: 'reference_no',
                                                             title: 'Booking ID',
                                                             sortable: true,
-                                                            render: (row) => {
+                                                            render: (rowData) => {
                                                                 const isMobileView = window.innerWidth <= 768;
                                                                 if (isMobileView) {
                                                                     return (
                                                                         <div className="table-row">
                                                                             <span className="label">Booking ID </span>
-                                                                            <span className="data">{row.reference_no}</span>
+                                                                            <span className="data "> {' '}
+                                                                                <a className=" cursor-pointer hover:underline hover:font-bold text-[#785eff]" onClick={() => handleActionClick(rowData)}>
+                                                                                    {rowData.reference_no}
+                                                                                </a></span>
                                                                         </div>
                                                                     );
                                                                 } else {
-                                                                    return row.reference_no; // or return an empty string, or a different JSX element
+                                                                    return <span className="data "> {' '}
+                                                                        <a className=" cursor-pointer hover:underline hover:font-bold text-[#785eff]" onClick={() => handleActionClick(rowData)}>
+                                                                            {rowData.reference_no}
+                                                                        </a></span>; // or return an empty string, or a different JSX element
                                                                 }
                                                             },
                                                         },
@@ -2583,11 +2657,11 @@ setAcceptIds((prevIds) => [...prevIds, id]);
                                                                     return (
                                                                         <div className="table-row">
                                                                             <span className="label">Rasied by</span>
-                                                                            <span className="data">{row.created_type|| 'NA'}</span>
+                                                                            <span className="data">{row.created_type || 'NA'}</span>
                                                                         </div>
                                                                     );
                                                                 } else {
-                                                                    return row.created_type|| 'NA'; // or return an empty string, or a different JSX element
+                                                                    return row.created_type || 'NA'; // or return an empty string, or a different JSX element
                                                                 }
                                                             },
                                                         },
@@ -2637,11 +2711,11 @@ setAcceptIds((prevIds) => [...prevIds, id]);
                                                                     return (
                                                                         <div className="table-row">
                                                                             <span className="label">Drop Location </span>
-                                                                            <span className="data">{row.drop_location|| 'NA'}</span>
+                                                                            <span className="data">{row.drop_location || 'NA'}</span>
                                                                         </div>
                                                                     );
                                                                 } else {
-                                                                    return row.drop_location|| 'NA'; // or return an empty string, or a different JSX element
+                                                                    return row.drop_location || 'NA'; // or return an empty string, or a different JSX element
                                                                 }
                                                             },
                                                         },
@@ -2767,17 +2841,23 @@ setAcceptIds((prevIds) => [...prevIds, id]);
                                                             accessor: 'reference_no',
                                                             title: 'Booking ID',
                                                             sortable: true,
-                                                            render: (row) => {
+                                                            render: (rowData) => {
                                                                 const isMobileView = window.innerWidth <= 768;
                                                                 if (isMobileView) {
                                                                     return (
                                                                         <div className="table-row">
                                                                             <span className="label">Booking ID </span>
-                                                                            <span className="data">{row.reference_no}</span>
+                                                                            <span className="data "> {' '}
+                                                                                <a className=" cursor-pointer hover:underline hover:font-bold text-[#785eff]" onClick={() => handleActionClick(rowData)}>
+                                                                                    {rowData.reference_no}
+                                                                                </a></span>
                                                                         </div>
                                                                     );
                                                                 } else {
-                                                                    return row.reference_no; // or return an empty string, or a different JSX element
+                                                                    return <span className="data "> {' '}
+                                                                        <a className=" cursor-pointer hover:underline hover:font-bold text-[#785eff]" onClick={() => handleActionClick(rowData)}>
+                                                                            {rowData.reference_no}
+                                                                        </a></span>; // or return an empty string, or a different JSX element
                                                                 }
                                                             },
                                                         },
@@ -2809,11 +2889,11 @@ setAcceptIds((prevIds) => [...prevIds, id]);
                                                                     return (
                                                                         <div className="table-row">
                                                                             <span className="label">Rasied by</span>
-                                                                            <span className="data">{row.created_type|| 'NA'}</span>
+                                                                            <span className="data">{row.created_type || 'NA'}</span>
                                                                         </div>
                                                                     );
                                                                 } else {
-                                                                    return row.created_type|| 'NA'; // or return an empty string, or a different JSX element
+                                                                    return row.created_type || 'NA'; // or return an empty string, or a different JSX element
                                                                 }
                                                             },
                                                         },
@@ -2863,11 +2943,11 @@ setAcceptIds((prevIds) => [...prevIds, id]);
                                                                     return (
                                                                         <div className="table-row">
                                                                             <span className="label">Drop Location </span>
-                                                                            <span className="data">{row.drop_location|| 'NA'}</span>
+                                                                            <span className="data">{row.drop_location || 'NA'}</span>
                                                                         </div>
                                                                     );
                                                                 } else {
-                                                                    return row.drop_location|| 'NA'; // or return an empty string, or a different JSX element
+                                                                    return row.drop_location || 'NA'; // or return an empty string, or a different JSX element
                                                                 }
                                                             },
                                                         },
@@ -3011,17 +3091,23 @@ setAcceptIds((prevIds) => [...prevIds, id]);
                                                             accessor: 'reference_no',
                                                             title: 'Booking ID',
                                                             sortable: true,
-                                                            render: (row) => {
+                                                            render: (rowData) => {
                                                                 const isMobileView = window.innerWidth <= 768;
                                                                 if (isMobileView) {
                                                                     return (
                                                                         <div className="table-row">
                                                                             <span className="label">Booking ID </span>
-                                                                            <span className="data">{row.reference_no}</span>
+                                                                            <span className="data "> {' '}
+                                                                                <a className=" cursor-pointer hover:underline hover:font-bold text-[#785eff]" onClick={() => handleActionClick(rowData)}>
+                                                                                    {rowData.reference_no}
+                                                                                </a></span>
                                                                         </div>
                                                                     );
                                                                 } else {
-                                                                    return row.reference_no; // or return an empty string, or a different JSX element
+                                                                    return <span className="data "> {' '}
+                                                                        <a className=" cursor-pointer hover:underline hover:font-bold text-[#785eff]" onClick={() => handleActionClick(rowData)}>
+                                                                            {rowData.reference_no}
+                                                                        </a></span>; // or return an empty string, or a different JSX element
                                                                 }
                                                             },
                                                         },
@@ -3053,11 +3139,11 @@ setAcceptIds((prevIds) => [...prevIds, id]);
                                                                     return (
                                                                         <div className="table-row">
                                                                             <span className="label">Rasied by</span>
-                                                                            <span className="data">{row.created_type|| 'NA'}</span>
+                                                                            <span className="data">{row.created_type || 'NA'}</span>
                                                                         </div>
                                                                     );
                                                                 } else {
-                                                                    return row.created_type|| 'NA'; // or return an empty string, or a different JSX element
+                                                                    return row.created_type || 'NA'; // or return an empty string, or a different JSX element
                                                                 }
                                                             },
                                                         },
@@ -3107,11 +3193,11 @@ setAcceptIds((prevIds) => [...prevIds, id]);
                                                                     return (
                                                                         <div className="table-row">
                                                                             <span className="label">Drop Location </span>
-                                                                            <span className="data">{row.drop_location|| 'NA'}</span>
+                                                                            <span className="data">{row.drop_location || 'NA'}</span>
                                                                         </div>
                                                                     );
                                                                 } else {
-                                                                    return row.drop_location|| 'NA'; // or return an empty string, or a different JSX element
+                                                                    return row.drop_location || 'NA'; // or return an empty string, or a different JSX element
                                                                 }
                                                             },
                                                         },
@@ -3273,17 +3359,23 @@ setAcceptIds((prevIds) => [...prevIds, id]);
                                                             accessor: 'reference_no',
                                                             title: 'Booking ID',
                                                             sortable: true,
-                                                            render: (row) => {
+                                                            render: (rowData) => {
                                                                 const isMobileView = window.innerWidth <= 768;
                                                                 if (isMobileView) {
                                                                     return (
                                                                         <div className="table-row">
                                                                             <span className="label">Booking ID </span>
-                                                                            <span className="data">{row.reference_no}</span>
+                                                                            <span className="data "> {' '}
+                                                                                <a className=" cursor-pointer hover:underline hover:font-bold text-[#785eff]" onClick={() => handleActionClick(rowData)}>
+                                                                                    {rowData.reference_no}
+                                                                                </a></span>
                                                                         </div>
                                                                     );
                                                                 } else {
-                                                                    return row.reference_no; // or return an empty string, or a different JSX element
+                                                                    return <span className="data "> {' '}
+                                                                        <a className=" cursor-pointer hover:underline hover:font-bold text-[#785eff]" onClick={() => handleActionClick(rowData)}>
+                                                                            {rowData.reference_no}
+                                                                        </a></span>; // or return an empty string, or a different JSX element
                                                                 }
                                                             },
                                                         },
@@ -3315,11 +3407,11 @@ setAcceptIds((prevIds) => [...prevIds, id]);
                                                                     return (
                                                                         <div className="table-row">
                                                                             <span className="label">Rasied by</span>
-                                                                            <span className="data">{row.created_type|| 'NA'}</span>
+                                                                            <span className="data">{row.created_type || 'NA'}</span>
                                                                         </div>
                                                                     );
                                                                 } else {
-                                                                    return row.created_type|| 'NA'; // or return an empty string, or a different JSX element
+                                                                    return row.created_type || 'NA'; // or return an empty string, or a different JSX element
                                                                 }
                                                             },
                                                         },
@@ -3517,17 +3609,23 @@ setAcceptIds((prevIds) => [...prevIds, id]);
                                                             accessor: 'reference_no',
                                                             title: 'Booking ID',
                                                             sortable: true,
-                                                            render: (row) => {
+                                                            render: (rowData) => {
                                                                 const isMobileView = window.innerWidth <= 768;
                                                                 if (isMobileView) {
                                                                     return (
                                                                         <div className="table-row">
                                                                             <span className="label">Booking ID </span>
-                                                                            <span className="data">{row.reference_no}</span>
+                                                                            <span className="data "> {' '}
+                                                                                <a className=" cursor-pointer hover:underline hover:font-bold text-[#785eff]" onClick={() => handleActionClick(rowData)}>
+                                                                                    {rowData.reference_no}
+                                                                                </a></span>
                                                                         </div>
                                                                     );
                                                                 } else {
-                                                                    return row.reference_no; // or return an empty string, or a different JSX element
+                                                                    return <span className="data "> {' '}
+                                                                        <a className=" cursor-pointer hover:underline hover:font-bold text-[#785eff]" onClick={() => handleActionClick(rowData)}>
+                                                                            {rowData.reference_no}
+                                                                        </a></span>; // or return an empty string, or a different JSX element
                                                                 }
                                                             },
                                                         },
@@ -3580,11 +3678,11 @@ setAcceptIds((prevIds) => [...prevIds, id]);
                                                                     return (
                                                                         <div className="table-row">
                                                                             <span className="label">Rasied by</span>
-                                                                            <span className="data">{row.created_type|| 'NA'}</span>
+                                                                            <span className="data">{row.created_type || 'NA'}</span>
                                                                         </div>
                                                                     );
                                                                 } else {
-                                                                    return row.created_type|| 'NA'; // or return an empty string, or a different JSX element
+                                                                    return row.created_type || 'NA'; // or return an empty string, or a different JSX element
                                                                 }
                                                             },
                                                         },
@@ -3746,17 +3844,23 @@ setAcceptIds((prevIds) => [...prevIds, id]);
                                                             accessor: 'reference_no',
                                                             title: 'Booking ID',
                                                             sortable: true,
-                                                            render: (row) => {
+                                                            render: (rowData) => {
                                                                 const isMobileView = window.innerWidth <= 768;
                                                                 if (isMobileView) {
                                                                     return (
                                                                         <div className="table-row">
                                                                             <span className="label">Booking ID </span>
-                                                                            <span className="data">{row.reference_no}</span>
+                                                                            <span className="data "> {' '}
+                                                                                <a className=" cursor-pointer hover:underline hover:font-bold text-[#785eff]" onClick={() => handleActionClick(rowData)}>
+                                                                                    {rowData.reference_no}
+                                                                                </a></span>
                                                                         </div>
                                                                     );
                                                                 } else {
-                                                                    return row.reference_no; // or return an empty string, or a different JSX element
+                                                                    return <span className="data "> {' '}
+                                                                        <a className=" cursor-pointer hover:underline hover:font-bold text-[#785eff]" onClick={() => handleActionClick(rowData)}>
+                                                                            {rowData.reference_no}
+                                                                        </a></span>; // or return an empty string, or a different JSX element
                                                                 }
                                                             },
                                                         },
@@ -3808,11 +3912,11 @@ setAcceptIds((prevIds) => [...prevIds, id]);
                                                                     return (
                                                                         <div className="table-row">
                                                                             <span className="label">Rasied by</span>
-                                                                            <span className="data">{row.created_type|| 'NA'}</span>
+                                                                            <span className="data">{row.created_type || 'NA'}</span>
                                                                         </div>
                                                                     );
                                                                 } else {
-                                                                    return row.created_type|| 'NA'; // or return an empty string, or a different JSX element
+                                                                    return row.created_type || 'NA'; // or return an empty string, or a different JSX element
                                                                 }
                                                             },
                                                         },

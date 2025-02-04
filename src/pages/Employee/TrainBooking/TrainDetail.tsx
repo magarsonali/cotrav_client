@@ -542,7 +542,9 @@ useEffect(() => {
               <div className='timeline'>
               <FontAwesomeIcon icon={faCheckCircle} fill='Green' style={{ height: '30px' ,color:'orange'}}/>
                 <div className="timeline-circle mt-2 ml-2" style={{color:'orange'}}>Booking Approved</div>
-                <div className="timeline-text">{formatDate(Data?.auth_accept_time || "")}</div>
+                <div className="timeline-text">{Data?.auth_accept_time === '0000-00-00 00:00:00' || Data?.auth_accept_time === 'NA' || Data?.auth_accept_time === null
+                                                                                ? 'NA'
+                                                                                : formatDate(Data?.auth_accept_time || '')}</div>
                 </div>
             </div>
         );
@@ -598,7 +600,9 @@ useEffect(() => {
                 <div className='timeline'>
                 <FontAwesomeIcon icon={faCancel} fill='red' style={{ height: '25px' ,color:'red'}}/>
                 <div className="timeline-circle timeline mt-2 ml-2"style={{color:'Red'}}>Cancelled By Spoc</div>
-                <div className="timeline-text">{formatDate(Data?.spoc_cancel_date || "")}</div>
+                <div className="timeline-text">{Data?.spoc_cancel_date === '0000-00-00 00:00:00' || Data?.spoc_cancel_date === 'NA' || Data?.spoc_cancel_date === null
+                                                                                ? 'NA'
+                                                                                : formatDate(Data?.spoc_cancel_date||'')}</div>
                 </div>
             </div>
         );
@@ -614,7 +618,9 @@ useEffect(() => {
                 <div className='timeline'>
                 <FontAwesomeIcon icon={faCancel} fill='red' style={{ height: '25px' ,color:'red'}}/>
                 <div className="timeline-circle timeline mt-2 ml-2" style={{color:'red'}}>Rejected By Approver</div>
-                <div className="timeline-text">{formatDate(Data?.auth_reject_time || '')}</div>
+                <div className="timeline-text">{Data?.auth_reject_time === '0000-00-00 00:00:00' || Data?.auth_reject_time === 'NA' || Data?.auth_reject_time === null
+                                                                                ? 'NA'
+                                                                                : formatDate(Data?.auth_reject_time||'')}</div>
                 </div>
             </div>
                     );
@@ -625,6 +631,55 @@ useEffect(() => {
 const Apierrorpage =()=>{
     navigate(`/Employee/Train`);
 }
+const [copied,setcopied] =useState(false);
+const copyToClipboard = () => {
+    const employeeNames = passengerData.map(passengerData =>`${passengerData.people_name}(${passengerData.people_cid})`).join(", ");
+
+    let details=
+    `Booking ID :${Data?.reference_no}
+    Booking Date | Time : ${formatDate(Data?.booking_datetime||'')}
+    Booking Status : ${Data?.booking_status}
+    From City: ${Data?.from_city}
+    To City:${Data?.to_city}
+    Boarding Point: ${Data?.boarding_point}
+    Pickup Date | Time: ${formatDate(Data?.date_of_journey||'')}
+    Employee Details:  ${employeeNames}`;
+    if(Data?.booking_status==='Assigned'){
+    details +=`
+    Assigned Date | Time : ${formatDate(Data?.taxivaxi_assign_time||'')}
+    Coach Type: ${Data?.coach_type_allocated}
+    Train Name: ${Data?.train_name}
+    Train Number:${Data?.train_number}
+    Quota Used:${Data?.quota}
+    PNR Number: ${Data?.pnr_number}
+    `;
+    }
+        
+    
+   
+
+    if (navigator.clipboard) {
+        navigator.clipboard.writeText(details.trim())
+        setcopied(true)
+        setTimeout(() => {
+            setcopied(false);
+          }, 2000); 
+           
+    } else {
+        // Fallback method for older browsers
+        const textArea = document.createElement("textarea");
+        textArea.value = details.trim();
+        document.body.appendChild(textArea);
+        textArea.select();
+        document.execCommand("copy");
+        document.body.removeChild(textArea);
+        setcopied(true)
+        setTimeout(() => {
+            setcopied(false);
+          }, 2000); 
+        // alert("📋 Booking details copied!");
+    }
+};
     return (
         <div>
            
@@ -814,6 +869,12 @@ const Apierrorpage =()=>{
                                  <div className='flex flex-wrap justify-center'>
                                  <div className="timeline-container lg:p-5 sm:p-2 md:p-3 mt-1">{renderTimeline()}</div>
                                 </div>
+                                <div className="grid grid-cols-2 ">
+                                    <div className='ml-6'>
+                                    <button onClick={copyToClipboard} className='btn button_color test2  btn-success'>Copy To Clipboard</button>
+                                    <div className='pl-7'>{copied &&(<span className='text-green-500 text-xs'>Copied !</span>)}</div>
+                                </div>
+                                <div>
                                   {Data.pickup_datetime_taxivaxi && Data.booking_status && new Date() > new Date(Data.pickup_datetime_taxivaxi.toString()) && (
                                                                 <div>
                                                                     <div className="flex md:items-center md:flex-row flex-col">
@@ -840,6 +901,8 @@ const Apierrorpage =()=>{
                                                                     </div>
                                                                 </div>
                                                             )}
+                                </div>
+                                </div>
                             <div className="flex flex-wrap justify-center ">
                                 {Data.booking_status == 'Pending for Approval' && (
                                     <div className="grid md:grid-cols-3 lg:grid-cols-3">

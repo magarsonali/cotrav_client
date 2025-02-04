@@ -1057,6 +1057,20 @@ const AddTaxiBookings: React.FC = () => {
 
         autocompleteList.style.display = 'block'; // Show the list if there are results
     };
+    useEffect(() => {
+        if (fromCityIsoCountry && ToCityIsoCountry) {
+            const flightType = fromCityIsoCountry === 'IN' && ToCityIsoCountry === 'IN' ? 'Domestic' : 'International';
+            setInputValues((prevValues) => ({
+                ...prevValues,
+                Flight_Type: flightType,
+            }));
+        } else {
+            setInputValues((prevValues) => ({
+                ...prevValues,
+                Flight_Type: "Select a City First", // Show placeholder when no city is selected
+            }));
+        }
+    }, [fromCityIsoCountry, ToCityIsoCountry]);
     const selectStyles = {
         option: (styles: any, { isSelected }: any) => ({
             ...styles,
@@ -1612,23 +1626,21 @@ const AddTaxiBookings: React.FC = () => {
                                         Flight Type<span>*</span>
                                     </label>
                                     <div className="sm:flex-row flex-col center w-full">
-                                        <select
+                                        <input
+                                            type='text'
                                             id="Flight_Type"
-                                            className="form-select text-white-dark"
-                                            {...register('Flight_Type', { required: 'Select the Trip type' })}
-                                            onChange={(e) => {
-                                                handleInputChange('Flight_Type', e.target.value);
-                                                clearErrors('Flight_Type');
-                                            }}
-                                        >
-                                            <option value="">--Select--</option>
+                                            className="form-input text-white-dark"
+                                            value={inputValues.Flight_Type}
+                                            readOnly
+                                        />
+                                            {/* <option value="">--Select--</option>
                                             {fromCityIsoCountry === 'IN' && ToCityIsoCountry === 'IN' ? (
                                                 <option value="Domestic">Domestic</option>
                                             ) : (
                                                 <option value="International">International</option>
                                             )}
                                         </select>
-                                        {errors.Flight_Type && <p style={{ color: 'red', fontSize: '10px' }}>{String(errors.Flight_Type.message)}</p>}
+                                        {errors.Flight_Type && <p style={{ color: 'red', fontSize: '10px' }}>{String(errors.Flight_Type.message)}</p>} */}
                                     </div>
                                 </div>
 

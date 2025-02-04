@@ -1283,25 +1283,19 @@ const AddTaxiBookings: React.FC = () => {
             // setAlertVisible(true);
         }
     };
-
+    const [selectedTaxiName, setSelectedTaxiName] = useState('');
+    const [selectedTaxiName1, setSelectedTaxiName1] = useState('');
     const handleInputChange = async (fieldName: keyof InputState, value: any) => {
         // console.log(`Updating ${name} to ${value}`); // Debugging log
         setInputValues((prevValues) => ({ ...prevValues, [fieldName]: value }));
-        // if (fieldName === 'taxiType') {
-        //     setEmployeeDetails([1]);
-        //     if (value === '2') {
-        //         setEmployeeOptions([1, 2, 3, 4, 5, 6]);
-        //     } else {
-        //         setEmployeeOptions([1, 2, 3, 4]);
-        //     }
-        // }
-        // if (fieldName === 'taxiType2') {
-        //     if (value === '2') {
-        //         setEmployeeOptions2([1, 2, 3, 4, 5, 6]);
-        //     } else {
-        //         setEmployeeOptions2([1, 2, 3, 4]);
-        //     }
-        // }
+        if (fieldName === 'taxiType') {
+            const selectedTaxi = taxiType.find((taxi) => taxi.id === value);
+            setSelectedTaxiName(selectedTaxi ? selectedTaxi.name : '');
+        }
+        if (fieldName === 'taxiType2') {
+            const selectedTaxi = taxiType.find((taxi) => taxi.id === value);
+            setSelectedTaxiName1(selectedTaxi ? selectedTaxi.name : '');
+        }
         if (fieldName === 'people_contact') {
             const numericValue = value.replace(/\D/g, '');
             if (numericValue.length <= 10) {
@@ -1906,10 +1900,10 @@ const AddTaxiBookings: React.FC = () => {
                                                             <td className='mb-2 mr-2 preview text-xs title'>Pickup city</td>
                                                             <td className='mb-2 mr-2 preview text-xs'>{Pickupcity1}</td>
                                                         </tr>
-                                                        {/* <tr>
+                                                        <tr>
                                                             <td className='mb-2 mr-2 preview text-xs title'>Taxi Type </td>
-                                                            <td className='mb-2 mr-2 preview text-xs'>{selectedTaxiName1}</td>
-                                                        </tr> */}
+                                                            <td className='mb-2 mr-2 preview text-xs'>{selectedTaxiName}</td>
+                                                        </tr>
                                                         <tr>
                                                             <td className='mb-2 mr-2 preview text-xs title'>Pickup Location</td>
                                                             <td className='mb-2 mr-2 preview text-xs'>{inputValues.pickupLocation}</td>
@@ -2052,11 +2046,15 @@ const AddTaxiBookings: React.FC = () => {
                                                                 <td className='mb-2 mr-2 preview text-xs'>{inputValues.selectReason2}</td>
                                                             </tr>
                                                         )}
+                                                         
                                                         <tr>
                                                             <td className='mb-2 mr-2 preview text-xs title'>Pickup city</td>
                                                             <td className='mb-2 mr-2 preview text-xs'>{Pickupcity2}</td>
                                                         </tr>
-
+                                                        <tr>
+                                                            <td className='mb-2 mr-2 preview text-xs title'>Taxi Type </td>
+                                                            <td className='mb-2 mr-2 preview text-xs'>{selectedTaxiName1}</td>
+                                                        </tr>
                                                         <tr>
                                                             <td className='mb-2 mr-2 preview text-xs title'>Pickup Location</td>
                                                             <td className='mb-2 mr-2 preview text-xs'>{inputValues.pickupLocation2}</td>
@@ -2078,6 +2076,10 @@ const AddTaxiBookings: React.FC = () => {
                                                                     <td className='mb-2 mr-2 preview text-xs'>{inputValues.assessment_code2}</td>
                                                                 </tr></>
                                                         )}
+                                                         <tr>
+                                                            <td className='mb-2 mr-2 preview text-xs title'>No. Of Days </td>
+                                                            <td className='mb-2 mr-2 preview text-xs'>{inputValues.numberOfDays2}</td>
+                                                        </tr>
                                                         <tr>
                                                             <td className='mb-2 mr-2 preview text-xs title'>Selected Package</td>
                                                             <td className='mb-2 mr-2 preview text-xs'>{selectedpackagename2}</td>

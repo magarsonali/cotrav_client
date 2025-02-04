@@ -620,17 +620,23 @@ const Flight: React.FC = () => {
                                             className='whitespace-nowrap responsive-table table-striped table-hover table-bordered table-compact'
                                             records={currentData}
                                             columns={[
-                                                { accessor: 'reference_no', title: 'Booking ID', sortable: true, render: (row) => {
+                                                { accessor: 'reference_no', title: 'Booking ID', sortable: true, render: (rowData) => {
                                                     const isMobileView = window.innerWidth <= 768;
                                                     if (isMobileView) {
                                                       return (
                                                         <div className="table-row">
                                                           <span className="label">Booking ID </span>
-                                                          <span className="data">{row.reference_no}</span>
+                                                          <span className="data "> {' '}
+                                  <a className=" cursor-pointer hover:underline hover:font-bold text-[#785eff]" onClick={() => handleActionClick(rowData)}>
+                                    {rowData.reference_no}
+                                  </a></span>
                                                         </div>
                                                       );
                                                     } else {
-                                                      return row.reference_no; // or return an empty string, or a different JSX element
+                                                      return     <span className="data "> {' '}
+                                                      <a className=" cursor-pointer hover:underline hover:font-bold text-[#785eff]" onClick={() => handleActionClick(rowData)}>
+                                                        {rowData.reference_no}
+                                                      </a></span>; // or return an empty string, or a different JSX element
                                                     }
                                                   }, },
                                                   {
@@ -826,17 +832,23 @@ const Flight: React.FC = () => {
                                             className='whitespace-nowrap responsive-table table-striped table-hover table-bordered table-compact'
                                             records={upcomingData}
                                             columns={[
-                                                { accessor: 'reference_no', title: 'Booking ID', sortable: true , render: (row) => {
+                                                { accessor: 'reference_no', title: 'Booking ID', sortable: true , render: (rowData) => {
                                                     const isMobileView = window.innerWidth <= 768;
                                                     if (isMobileView) {
                                                       return (
                                                         <div className="table-row">
                                                           <span className="label">Booking ID </span>
-                                                          <span className="data">{row.reference_no}</span>
+                                                          <span className="data "> {' '}
+                                  <a className=" cursor-pointer hover:underline hover:font-bold text-[#785eff]" onClick={() => handleActionClick(rowData)}>
+                                    {rowData.reference_no}
+                                  </a></span>
                                                         </div>
                                                       );
                                                     } else {
-                                                      return row.reference_no; // or return an empty string, or a different JSX element
+                                                      return     <span className="data "> {' '}
+                                                      <a className=" cursor-pointer hover:underline hover:font-bold text-[#785eff]" onClick={() => handleActionClick(rowData)}>
+                                                        {rowData.reference_no}
+                                                      </a></span>; // or return an empty string, or a different JSX element
                                                     }
                                                   },},
                                                   {
@@ -1036,17 +1048,23 @@ const Flight: React.FC = () => {
                                             className='whitespace-nowrap responsive-table table-striped table-hover table-bordered table-compact'
                                             records={archivedData}
                                             columns={[
-                                                { accessor: 'reference_no', title: 'Booking ID', sortable: true , render: (row) => {
+                                                { accessor: 'reference_no', title: 'Booking ID', sortable: true , render: (rowData) => {
                                                     const isMobileView = window.innerWidth <= 768;
                                                     if (isMobileView) {
                                                       return (
                                                         <div className="table-row">
                                                           <span className="label">Booking ID </span>
-                                                          <span className="data">{row.reference_no}</span>
+                                                          <span className="data "> {' '}
+                                  <a className=" cursor-pointer hover:underline hover:font-bold text-[#785eff]" onClick={() => handleActionClick(rowData)}>
+                                    {rowData.reference_no}
+                                  </a></span>
                                                         </div>
                                                       );
                                                     } else {
-                                                      return row.reference_no; // or return an empty string, or a different JSX element
+                                                      return     <span className="data "> {' '}
+                                                      <a className=" cursor-pointer hover:underline hover:font-bold text-[#785eff]" onClick={() => handleActionClick(rowData)}>
+                                                        {rowData.reference_no}
+                                                      </a></span>; // or return an empty string, or a different JSX element
                                                     }
                                                   },},
                                                   {
@@ -1248,17 +1266,23 @@ const Flight: React.FC = () => {
                                             className='whitespace-nowrap responsive-table table-striped table-hover table-bordered table-compact'
                                             records={cancelledData}
                                             columns={[
-                                                { accessor: 'reference_no', title: 'Booking ID', sortable: true , render: (row) => {
+                                                { accessor: 'reference_no', title: 'Booking ID', sortable: true , render: (rowData) => {
                                                     const isMobileView = window.innerWidth <= 768;
                                                     if (isMobileView) {
                                                       return (
                                                         <div className="table-row">
                                                           <span className="label">Booking ID </span>
-                                                          <span className="data">{row.reference_no}</span>
+                                                          <span className="data "> {' '}
+                                  <a className=" cursor-pointer hover:underline hover:font-bold text-[#785eff]" onClick={() => handleActionClick(rowData)}>
+                                    {rowData.reference_no}
+                                  </a></span>
                                                         </div>
                                                       );
                                                     } else {
-                                                      return row.reference_no; // or return an empty string, or a different JSX element
+                                                      return     <span className="data "> {' '}
+                                                      <a className=" cursor-pointer hover:underline hover:font-bold text-[#785eff]" onClick={() => handleActionClick(rowData)}>
+                                                        {rowData.reference_no}
+                                                      </a></span>; // or return an empty string, or a different JSX element
                                                     }
                                                   },},
                                                   {

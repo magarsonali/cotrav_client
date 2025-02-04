@@ -356,11 +356,13 @@ const fetchData1 = async () => {
 
             // Filter out the desired keys
             const filteredBooking = {
+                taxibooking: Booking.taxi_bookings_count,
                 busbooking: Booking.bus_bookings_count,
+                trainbooking: Booking.train_bookings_count,
                 flightbooking: Booking.flight_bookings_count,
                 hotelbooking: Booking.hotel_bookings_count,
-                trainbooking: Booking.train_bookings_count,
-                taxibooking: Booking.taxi_bookings_count,
+                
+                
             };
 
             // const categories = Object.keys(filteredBooking);
@@ -372,7 +374,7 @@ const fetchData1 = async () => {
                         height: 300,
                         type: 'pie',
                     },
-                    labels: ['Bus', 'Flight', 'Hotel', 'Train', 'Taxi'],
+                    labels: ['Taxi', 'Bus', 'Train', 'Flight', 'Hotel'],
                     colors: ['#bcafff', '#a594ff', '#8f79ff', '#785eff', '#644ed4'],
                     responsive: [
                         {

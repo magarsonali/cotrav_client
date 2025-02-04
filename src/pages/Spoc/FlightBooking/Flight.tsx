@@ -1607,7 +1607,7 @@ const handleDownload = (value: any) => {
                                         <form className="space-y-2 center" onSubmit={handleDownloadClick}>
                                                 <div className="flex flex-row items-center w-full gap-4">
                                                     <label htmlFor="horizontalAssessmentCode" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                                        Form Date
+                                                        From Date
                                                     </label>
                                                     <input
                                                         id="horizontalAssessmentCode"
@@ -1845,17 +1845,23 @@ const handleDownload = (value: any) => {
                                                     className={`${isRtl ? 'responsive-table whitespace-wrap table-hover' : 'responsive-table whitespace-wrap table-hover'}`}
                                                     records={unassignedRecordsData}
                                                     columns={[
-                                                        { accessor: 'reference_no', title: 'Booking ID', sortable: true ,render: (row) => {
+                                                        { accessor: 'reference_no', title: 'Booking ID', sortable: true ,render: (rowData) => {
                                                             const isMobileView = window.innerWidth <= 768; // adjust the breakpoint value as needed
                                                             if (isMobileView) {
                                                               return (
                                                                 <div className="table-row">
                                                                   <span className="label">Booking ID</span>
-                                                                  <span className="data">{row.reference_no}</span>
+                                                                  <span className="data "> {' '}
+                                  <a className=" cursor-pointer hover:underline hover:font-bold text-[#785eff]" onClick={() => handleClick(rowData)}>
+                                    {rowData.reference_no}
+                                  </a></span>
                                                                 </div>
                                                               );
                                                             } else {
-                                                              return row.reference_no; // or return an empty string, or a different JSX element
+                                                              return <span className="data "> {' '}
+                                                              <a className=" cursor-pointer hover:underline hover:font-bold text-[#785eff]" onClick={() => handleClick(rowData)}>
+                                                                {rowData.reference_no}
+                                                              </a></span>; // or return an empty string, or a different JSX element
                                                             }
                                                           },},
                                                           {
@@ -1980,15 +1986,22 @@ const handleDownload = (value: any) => {
                                                             sortable: true,
                                                             render: (row) => {
                                                                 const isMobileView = window.innerWidth <= 768; // adjust the breakpoint value as needed
+                                                                const ClientStatus=()=>{
+                                                                  if(row.status_company === 'Approved'){
+                                                                      return <><span style={{ color: 'green' }}>Approved </span><p>({formatDate(row.auth_accept_time)})</p></>;
+                                                                  }else{
+                                                                      return <><span style={{ color: 'orange' }}>{row.status_company} </span></>;
+                                                                  }
+                                                              }
                                                                 if (isMobileView) {
                                                                   return (
                                                                     <div className="table-row">
                                                                       <span className="label">Client Approval Status</span>
-                                                                      <span className="data"style={{ color: row.status_company_color }}>{row.status_company}</span>
+                                                                      <span className="data">{ClientStatus()}</span>
                                                                     </div>
                                                                   );
                                                                 } else {
-                                                                  return <span style={{ color: row.status_company_color }}>{row.status_company}</span>; // or return an empty string, or a different JSX element
+                                                                  return <span >{ClientStatus()}</span>; // or return an empty string, or a different JSX element
                                                                 }
                                                               },
                                                         },
@@ -1998,16 +2011,23 @@ const handleDownload = (value: any) => {
                                                           sortable: true,
                                                           render: (rowData) => {
                                                               const isMobileView = window.innerWidth <= 768;
+                                                              const CotravStatus=()=>{
+                                                                if(rowData.status_taxivaxi == 'Accepted'){
+                                                                     return <><span style={{ color: 'blue' }}>{rowData.status_taxivaxi} </span><p>({formatDate(rowData.taxivaxi_accept_time)})</p></>;
+                                                                 }else{
+                                                                     return <><span style={{ color: 'orange' }}>{rowData.status_taxivaxi} </span></>;
+                                                                 }
+                                                             }
                                                               if (isMobileView) {
                                                                 return (
                                                                   <div className="table-row">
                                                                     <span className="label">Cotrav Status </span>
-                                                                    <span className="data" style={{ color: rowData.status_taxivaxi_color }}>{rowData.status_taxivaxi}</span>
+                                                                    <span className="data" >{CotravStatus()}</span>
                                                                   </div>
                                                                 );
                                                               } else {
-                                                                return <span style={{ color: rowData.status_taxivaxi_color }}>
-                                                                {rowData.status_taxivaxi}
+                                                                return <span >
+                                                                {CotravStatus()}
                                                             </span>; // or return an empty string, or a different JSX element
                                                               }
                                                             },
@@ -2114,17 +2134,23 @@ const handleDownload = (value: any) => {
                                                     className={`${isRtl ? 'responsive-table whitespace-wrap table-hover' : 'responsive-table whitespace-wrap table-hover'}`}
                                                     records={assignedRecordsData}
                                                     columns={[
-                                                        { accessor: 'reference_no', title: 'Booking ID', sortable: true ,render: (row) => {
+                                                        { accessor: 'reference_no', title: 'Booking ID', sortable: true ,render: (rowData) => {
                                                             const isMobileView = window.innerWidth <= 768; // adjust the breakpoint value as needed
                                                             if (isMobileView) {
                                                               return (
                                                                 <div className="table-row">
                                                                   <span className="label">Booking ID</span>
-                                                                  <span className="data">{row.reference_no}</span>
+                                                                  <span className="data "> {' '}
+                                  <a className=" cursor-pointer hover:underline hover:font-bold text-[#785eff]" onClick={() => handleClick(rowData)}>
+                                    {rowData.reference_no}
+                                  </a></span>
                                                                 </div>
                                                               );
                                                             } else {
-                                                              return row.reference_no; // or return an empty string, or a different JSX element
+                                                              return <span className="data "> {' '}
+                                                              <a className=" cursor-pointer hover:underline hover:font-bold text-[#785eff]" onClick={() => handleClick(rowData)}>
+                                                                {rowData.reference_no}
+                                                              </a></span>; // or return an empty string, or a different JSX element
                                                             }
                                                           },},
                                                           {
@@ -2303,17 +2329,23 @@ const handleDownload = (value: any) => {
                                                     className={`${isRtl ? 'responsive-table whitespace-wrap table-hover' : 'responsive-table whitespace-wrap table-hover'}`}
                                                     records={archivedRecordsData}
                                                     columns={[
-                                                        { accessor: 'reference_no', title: 'Booking ID', sortable: true ,render: (row) => {
+                                                        { accessor: 'reference_no', title: 'Booking ID', sortable: true ,render: (rowData) => {
                                                             const isMobileView = window.innerWidth <= 768; // adjust the breakpoint value as needed
                                                             if (isMobileView) {
                                                               return (
                                                                 <div className="table-row">
                                                                   <span className="label">Booking ID</span>
-                                                                  <span className="data">{row.reference_no}</span>
+                                                                  <span className="data "> {' '}
+                                  <a className=" cursor-pointer hover:underline hover:font-bold text-[#785eff]" onClick={() => handleClick(rowData)}>
+                                    {rowData.reference_no}
+                                  </a></span>
                                                                 </div>
                                                               );
                                                             } else {
-                                                              return row.reference_no; // or return an empty string, or a different JSX element
+                                                              return <span className="data "> {' '}
+                                                              <a className=" cursor-pointer hover:underline hover:font-bold text-[#785eff]" onClick={() => handleClick(rowData)}>
+                                                                {rowData.reference_no}
+                                                              </a></span>; // or return an empty string, or a different JSX element
                                                             }
                                                           },},
                                                           {
@@ -2412,15 +2444,25 @@ const handleDownload = (value: any) => {
                                                             sortable: true,
                                                             render: (row) => {
                                                                 const isMobileView = window.innerWidth <= 768; // adjust the breakpoint value as needed
+                                                                const ClientStatus=()=>{
+                                                                  if(row.status_company === 'Approved'){
+                                                                      return <><span style={{ color: 'green' }}>Approved </span><p>({formatDate(row.auth_accept_time)})</p></>;
+                                                                  }else if(row.status_company === 'Pending | Approver'){
+                                                                      return <><span style={{ color: 'orange' }}>{row.status_company} </span></>;
+                                                                  }else{
+                                                                    return<span style={{color:'red'}}>{row.status_company}</span>;
+                                                                  }
+                                                              }
+
                                                                 if (isMobileView) {
                                                                   return (
                                                                     <div className="table-row">
                                                                       <span className="label">Client Approval Status</span>
-                                                                      <span className="data"style={{ color: row.status_company_color }}>{row.status_company}</span>
+                                                                      <span className="data">{ClientStatus()}</span>
                                                                     </div>
                                                                   );
                                                                 } else {
-                                                                  return <span style={{ color: row.status_company_color }}>{row.status_company}</span>; // or return an empty string, or a different JSX element
+                                                                  return <span >{ClientStatus()}</span>; // or return an empty string, or a different JSX element
                                                                 }
                                                               },
                                                         },
@@ -2430,16 +2472,26 @@ const handleDownload = (value: any) => {
                                                           sortable: true,
                                                           render: (rowData) => {
                                                               const isMobileView = window.innerWidth <= 768;
+                                                              const CotravStatus=()=>{
+                                                                if(rowData.status_taxivaxi == 'Accepted'){
+                                                                     return <><span style={{ color: 'blue' }}>{rowData.status_taxivaxi} </span><p>({formatDate(rowData.taxivaxi_accept_time)})</p></>;
+                                                                 }
+                                                                 else if(rowData.status_taxivaxi === 'Assigned'){
+                                                                  return <><span style={{ color: 'green' }}>{rowData.status_taxivaxi} </span><p>({formatDate(rowData.taxivaxi_assign_time)})</p></>;
+                                                              }else{
+                                                                     return <><span style={{ color: 'orange' }}>{rowData.status_taxivaxi} </span></>;
+                                                                 }
+                                                             }
                                                               if (isMobileView) {
                                                                 return (
                                                                   <div className="table-row">
                                                                     <span className="label">Cotrav Status </span>
-                                                                    <span className="data" style={{ color: rowData.status_taxivaxi_color }}>{rowData.status_taxivaxi}</span>
+                                                                    <span className="data" >{CotravStatus()}</span>
                                                                   </div>
                                                                 );
                                                               } else {
-                                                                return <span style={{ color: rowData.status_taxivaxi_color }}>
-                                                                {rowData.status_taxivaxi}
+                                                                return <span >
+                                                                {CotravStatus()}
                                                             </span>; // or return an empty string, or a different JSX element
                                                               }
                                                             },
@@ -2504,17 +2556,23 @@ const handleDownload = (value: any) => {
                                                     className={`${isRtl ? 'responsive-table whitespace-wrap table-hover' : 'responsive-table whitespace-wrap table-hover'}`}
                                                     records={rejectedRecordsData}
                                                     columns={[
-                                                        { accessor: 'reference_no', title: 'Booking ID', sortable: true ,render: (row) => {
+                                                        { accessor: 'reference_no', title: 'Booking ID', sortable: true ,render: (rowData) => {
                                                             const isMobileView = window.innerWidth <= 768; // adjust the breakpoint value as needed
                                                             if (isMobileView) {
                                                               return (
                                                                 <div className="table-row">
                                                                   <span className="label">Booking ID</span>
-                                                                  <span className="data">{row.reference_no}</span>
+                                                                  <span className="data "> {' '}
+                                  <a className=" cursor-pointer hover:underline hover:font-bold text-[#785eff]" onClick={() => handleClick(rowData)}>
+                                    {rowData.reference_no}
+                                  </a></span>
                                                                 </div>
                                                               );
                                                             } else {
-                                                              return row.reference_no; // or return an empty string, or a different JSX element
+                                                              return <span className="data "> {' '}
+                                                              <a className=" cursor-pointer hover:underline hover:font-bold text-[#785eff]" onClick={() => handleClick(rowData)}>
+                                                                {rowData.reference_no}
+                                                              </a></span>; // or return an empty string, or a different JSX element
                                                             }
                                                           },},
                                                           {
@@ -2613,15 +2671,25 @@ const handleDownload = (value: any) => {
                                                             sortable: true,
                                                             render: (row) => {
                                                                 const isMobileView = window.innerWidth <= 768; // adjust the breakpoint value as needed
+                                                                const ClientStatus=()=>{
+                                                                  if(row.status_company === 'Approved'){
+                                                                      return <><span style={{ color: 'green' }}>Approved </span><p>({formatDate(row.auth_accept_time)})</p></>;
+                                                                  }
+                                                                  else if(row.status_company === 'Rejected | Approver'){
+                                                                      return <><span style={{ color: 'red' }}>{row.status_company} </span><p>({formatDate(row.auth_reject_time)})</p></>;
+                                                                  }else if(row.status_company === 'Cancelled | SPOC'){
+                                                                      return <><span style={{ color: 'red' }}>{row.status_company} </span><p>({formatDate(row.spoc_cancel_date)})</p></>;
+                                                                  }
+                                                              }
                                                                 if (isMobileView) {
                                                                   return (
                                                                     <div className="table-row">
                                                                       <span className="label">Client Approval Status</span>
-                                                                      <span className="data"style={{ color: row.status_company_color }}>{row.status_company}</span>
+                                                                      <span className="data">{ClientStatus()}</span>
                                                                     </div>
                                                                   );
                                                                 } else {
-                                                                  return <span style={{ color: row.status_company_color }}>{row.status_company}</span>; // or return an empty string, or a different JSX element
+                                                                  return <span >{ClientStatus()}</span>; // or return an empty string, or a different JSX element
                                                                 }
                                                               },
                                                         },
@@ -2631,16 +2699,23 @@ const handleDownload = (value: any) => {
                                                           sortable: true,
                                                           render: (rowData) => {
                                                               const isMobileView = window.innerWidth <= 768;
+                                                              const CotravStatus=()=>{
+                                                                if(rowData.status_taxivaxi == 'Rejected'){
+                                                                     return <><span style={{ color: 'red' }}>{rowData.status_taxivaxi} </span><p>({formatDate(rowData.taxivaxi_reject_time)})</p></>;
+                                                                 }else{
+                                                                     return <><span style={{ color: 'orange' }}>{rowData.status_taxivaxi} </span></>;
+                                                                 }
+                                                             }
                                                               if (isMobileView) {
                                                                 return (
                                                                   <div className="table-row">
                                                                     <span className="label">Cotrav Status </span>
-                                                                    <span className="data" style={{ color: rowData.status_taxivaxi_color }}>{rowData.status_taxivaxi}</span>
+                                                                    <span className="data" >{CotravStatus()}</span>
                                                                   </div>
                                                                 );
                                                               } else {
-                                                                return <span style={{ color: rowData.status_taxivaxi_color }}>
-                                                                {rowData.status_taxivaxi}
+                                                                return <span >
+                                                                {CotravStatus()}
                                                             </span>; // or return an empty string, or a different JSX element
                                                               }
                                                             },

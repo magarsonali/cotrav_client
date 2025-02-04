@@ -1840,17 +1840,23 @@ const Bus: React.FC = () => {
                           records={unassignedRecordsData}
                           columns={[
                             {
-                              accessor: 'reference_no', title: 'Booking ID', sortable: true, render: (row) => {
+                              accessor: 'reference_no', title: 'Booking ID', sortable: true, render: (rowData) => {
                                 const isMobileView = window.innerWidth <= 768; // adjust the breakpoint value as needed
                                 if (isMobileView) {
                                   return (
                                     <div className="table-row">
                                       <span className="label">Booking ID</span>
-                                      <span className="data">{row.reference_no}</span>
+                                      <span className="data "> {' '}
+                                                                    <a className=" cursor-pointer hover:underline hover:font-bold text-[#785eff]" onClick={() => handleClick(rowData)}>
+                                                                      {rowData.reference_no}
+                                                                    </a></span>
                                     </div>
                                   );
                                 } else {
-                                  return row.reference_no; // or return an empty string, or a different JSX element
+                                  return <span className="data "> {' '}
+                                  <a className=" cursor-pointer hover:underline hover:font-bold text-[#785eff]" onClick={() => handleClick(rowData)}>
+                                    {rowData.reference_no}
+                                  </a></span>; // or return an empty string, or a different JSX element
                                 }
                               },
                             },
@@ -1954,18 +1960,25 @@ const Bus: React.FC = () => {
                             {
                               accessor: 'status_company',
                               title: 'Client Approval Status',
-                              sortable: true, render: (rowData) => {
+                              sortable: true, render: (row) => {
                                 const isMobileView = window.innerWidth <= 768; // adjust the breakpoint value as needed
+                                const ClientStatus=()=>{
+                                  if(row.status_company === 'Approved'){
+                                      return <><span style={{ color: 'green' }}>Approved </span><p>({formatDate(row.auth_accept_time)})</p></>;
+                                  }else{
+                                      return <><span style={{ color: 'orange' }}>{row.status_company} </span></>;
+                                  }
+                              }
                                 if (isMobileView) {
                                   return (
                                     <div className="table-row">
                                       <span className="label">Client Approval Status</span>
-                                      <span className="data" style={{ color: rowData.status_company_color }}>{rowData.status_company}</span>
+                                      <span className="data" >{ClientStatus()}</span>
                                     </div>
                                   );
                                 } else {
-                                  return <span style={{ color: rowData.status_company_color }}>
-                                    {rowData.status_company}
+                                  return <span >
+                                    {ClientStatus()}
                                   </span>; // or return an empty string, or a different JSX element
                                 }
                               },
@@ -1977,16 +1990,23 @@ const Bus: React.FC = () => {
                               title: 'Cotrav Status',
                               sortable: true, render: (rowData) => {
                                 const isMobileView = window.innerWidth <= 768; // adjust the breakpoint value as needed
+                                const CotravStatus=()=>{
+                                  if(rowData.status_taxivaxi == 'Accepted'){
+                                       return <><span style={{ color: 'blue' }}>{rowData.status_taxivaxi} </span><p>({formatDate(rowData.taxivaxi_accept_time)})</p></>;
+                                   }else{
+                                       return <><span style={{ color: 'orange' }}>{rowData.status_taxivaxi} </span></>;
+                                   }
+                               }
                                 if (isMobileView) {
                                   return (
                                     <div className="table-row">
                                       <span className="label">Cotrav Status</span>
-                                      <span className="data" style={{ color: rowData.status_taxivaxi_color }}>{rowData.status_taxivaxi}</span>
+                                      <span className="data" >{CotravStatus()}</span>
                                     </div>
                                   );
                                 } else {
-                                  return <span style={{ color: rowData.status_taxivaxi_color }}>
-                                    {rowData.status_taxivaxi}
+                                  return <span>
+                                    {CotravStatus()}
                                   </span>;// or return an empty string, or a different JSX element
                                 }
                               },
@@ -2095,17 +2115,23 @@ const Bus: React.FC = () => {
                           records={assignedRecordsData}
                           columns={[
                             {
-                              accessor: 'reference_no', title: 'Booking ID', sortable: true, render: (row) => {
+                              accessor: 'reference_no', title: 'Booking ID', sortable: true, render: (rowData) => {
                                 const isMobileView = window.innerWidth <= 768; // adjust the breakpoint value as needed
                                 if (isMobileView) {
                                   return (
                                     <div className="table-row">
                                       <span className="label">Booking ID</span>
-                                      <span className="data">{row.reference_no}</span>
+                                      <span className="data "> {' '}
+                                                                    <a className=" cursor-pointer hover:underline hover:font-bold text-[#785eff]" onClick={() => handleClick(rowData)}>
+                                                                      {rowData.reference_no}
+                                                                    </a></span>
                                     </div>
                                   );
                                 } else {
-                                  return row.reference_no; // or return an empty string, or a different JSX element
+                                  return <span className="data "> {' '}
+                                  <a className=" cursor-pointer hover:underline hover:font-bold text-[#785eff]" onClick={() => handleClick(rowData)}>
+                                    {rowData.reference_no}
+                                  </a></span>; // or return an empty string, or a different JSX element
                                 }
                               },
                             },
@@ -2278,17 +2304,23 @@ const Bus: React.FC = () => {
                           records={archivedRecordsData}
                           columns={[
                             {
-                              accessor: 'reference_no', title: 'Booking ID', sortable: true, render: (row) => {
+                              accessor: 'reference_no', title: 'Booking ID', sortable: true, render: (rowData) => {
                                 const isMobileView = window.innerWidth <= 768; // adjust the breakpoint value as needed
                                 if (isMobileView) {
                                   return (
                                     <div className="table-row">
                                       <span className="label">Booking ID</span>
-                                      <span className="data">{row.reference_no}</span>
+                                      <span className="data "> {' '}
+                                                                    <a className=" cursor-pointer hover:underline hover:font-bold text-[#785eff]" onClick={() => handleClick(rowData)}>
+                                                                      {rowData.reference_no}
+                                                                    </a></span>
                                     </div>
                                   );
                                 } else {
-                                  return row.reference_no; // or return an empty string, or a different JSX element
+                                  return <span className="data "> {' '}
+                                  <a className=" cursor-pointer hover:underline hover:font-bold text-[#785eff]" onClick={() => handleClick(rowData)}>
+                                    {rowData.reference_no}
+                                  </a></span>; // or return an empty string, or a different JSX element
                                 }
                               },
                             },
@@ -2389,18 +2421,25 @@ const Bus: React.FC = () => {
                               accessor: 'status_company',
                               title: 'Client Approval Status',
                               sortable: true,
-                              render: (rowData) => {
+                              render: (row) => {
                                 const isMobileView = window.innerWidth <= 768; // adjust the breakpoint value as needed
+                                const ClientStatus=()=>{
+                                  if(row.status_company === 'Approved'){
+                                      return <><span style={{ color: 'green' }}>Approved </span><p>({formatDate(row.auth_accept_time)})</p></>;
+                                  }else{
+                                      return <><span style={{ color: 'orange' }}>{row.status_company} </span></>;
+                                  }
+                              }
                                 if (isMobileView) {
                                   return (
                                     <div className="table-row">
                                       <span className="label">Client Approval Status</span>
-                                      <span className="data" style={{ color: rowData.status_company_color }}>{rowData.status_company}</span>
+                                      <span className="data" >{ClientStatus()}</span>
                                     </div>
                                   );
                                 } else {
-                                  return <span style={{ color: rowData.status_company_color }}>
-                                    {rowData.status_company}
+                                  return <span>
+                                    {ClientStatus()}
                                   </span>
                                 }
                               },
@@ -2411,16 +2450,25 @@ const Bus: React.FC = () => {
                               title: 'Cotrav Status',
                               sortable: true, render: (rowData) => {
                                 const isMobileView = window.innerWidth <= 768; // adjust the breakpoint value as needed
+                                const CotravStatus=()=>{
+                                  if(rowData.status_taxivaxi == 'Accepted'){
+                                       return <><span style={{ color: 'blue' }}>{rowData.status_taxivaxi} </span><p>({formatDate(rowData.taxivaxi_accept_time)})</p></>;
+                                   }else if(rowData.status_taxivaxi === 'Assigned'){
+                                    return <><span style={{ color: 'blue' }}>{rowData.status_taxivaxi} </span><p>({formatDate(rowData.taxivaxi_assign_time)})</p></>;
+                                   }else{
+                                       return <><span style={{ color: 'orange' }}>{rowData.status_taxivaxi} </span></>;
+                                   }
+                               }
                                 if (isMobileView) {
                                   return (
                                     <div className="table-row">
                                       <span className="label">Cotrav Status</span>
-                                      <span className="data" style={{ color: rowData.status_taxivaxi_color }}>{rowData.status_taxivaxi}</span>
+                                      <span className="data" >{CotravStatus()}</span>
                                     </div>
                                   );
                                 } else {
-                                  return <span style={{ color: rowData.status_taxivaxi_color }}>
-                                    {rowData.status_taxivaxi}
+                                  return <span >
+                                    {CotravStatus()}
                                   </span>;
                                 }
                               },
@@ -2487,17 +2535,23 @@ const Bus: React.FC = () => {
                           records={rejectedRecordsData}
                           columns={[
                             {
-                              accessor: 'reference_no', title: 'Booking ID', sortable: true, render: (row) => {
+                              accessor: 'reference_no', title: 'Booking ID', sortable: true, render: (rowData) => {
                                 const isMobileView = window.innerWidth <= 768; // adjust the breakpoint value as needed
                                 if (isMobileView) {
                                   return (
                                     <div className="table-row">
                                       <span className="label">Booking ID</span>
-                                      <span className="data">{row.reference_no}</span>
+                                      <span className="data "> {' '}
+                                                                    <a className=" cursor-pointer hover:underline hover:font-bold text-[#785eff]" onClick={() => handleClick(rowData)}>
+                                                                      {rowData.reference_no}
+                                                                    </a></span>
                                     </div>
                                   );
                                 } else {
-                                  return row.reference_no; // or return an empty string, or a different JSX element
+                                  return <span className="data "> {' '}
+                                  <a className=" cursor-pointer hover:underline hover:font-bold text-[#785eff]" onClick={() => handleClick(rowData)}>
+                                    {rowData.reference_no}
+                                  </a></span>; // or return an empty string, or a different JSX element
                                 }
                               },
                             },
@@ -2597,18 +2651,27 @@ const Bus: React.FC = () => {
                             {
                               accessor: 'status_company',
                               title: 'Client Approval Status',
-                              sortable: true, render: (rowData) => {
+                              sortable: true, render: (row) => {
                                 const isMobileView = window.innerWidth <= 768; // adjust the breakpoint value as needed
+                                const ClientStatus=()=>{
+                                  if(row.status_company === 'Approved'){
+                                      return <><span style={{ color: 'green' }}>Approved </span><p>({formatDate(row.auth_accept_time)})</p></>;
+                                  }else if(row.status_company === 'Rejected | Approver'){
+                                      return <><span style={{ color: 'red' }}>{row.status_company} </span><p>({formatDate(row.auth_reject_time)})</p></>;
+                                  }else if(row.status_company === 'Cancelled | SPOC'){
+                                    return <><span style={{ color: 'red' }}>{row.status_company} </span><p>({formatDate(row.spoc_cancel_date)})</p></>;
+                                }
+                              }
                                 if (isMobileView) {
                                   return (
                                     <div className="table-row">
                                       <span className="label">Client Approval Status</span>
-                                      <span className="data" style={{ color: rowData.status_company_color }}>{rowData.status_company}</span>
+                                      <span className="data" >{ClientStatus()}</span>
                                     </div>
                                   );
                                 } else {
-                                  return <span style={{ color: rowData.status_company_color }}>
-                                    {rowData.status_company}
+                                  return <span >
+                                    {ClientStatus()}
                                   </span>;
                                 }
                               },
@@ -2619,16 +2682,23 @@ const Bus: React.FC = () => {
                               title: 'Cotrav Status',
                               sortable: true, render: (rowData) => {
                                 const isMobileView = window.innerWidth <= 768; // adjust the breakpoint value as needed
+                                const CotravStatus=()=>{
+                                  if(rowData.status_taxivaxi == 'Rejected'){
+                                       return <><span style={{ color: 'red' }}>{rowData.status_taxivaxi} </span><p>({formatDate(rowData.taxivaxi_reject_time)})</p></>;
+                                   }else{
+                                       return <><span style={{ color: 'orange' }}>{rowData.status_taxivaxi} </span></>;
+                                   }
+                               }
                                 if (isMobileView) {
                                   return (
                                     <div className="table-row">
                                       <span className="label">Cotrav Status</span>
-                                      <span className="data" style={{ color: rowData.status_taxivaxi_color }}>{rowData.status_taxivaxi}</span>
+                                      <span className="data" >{CotravStatus()}</span>
                                     </div>
                                   );
                                 } else {
-                                  return <span style={{ color: rowData.status_taxivaxi_color }}>
-                                    {rowData.status_taxivaxi}
+                                  return <span >
+                                    {CotravStatus()}
                                   </span>;
                                 }
                               },
@@ -2775,17 +2845,23 @@ const Bus: React.FC = () => {
                           records={unbilledRecordsData}
                           columns={[
                             {
-                              accessor: 'reference_no', title: 'Booking ID', sortable: true, render: (row) => {
+                              accessor: 'reference_no', title: 'Booking ID', sortable: true, render: (rowData) => {
                                 const isMobileView = window.innerWidth <= 768; // adjust the breakpoint value as needed
                                 if (isMobileView) {
                                   return (
                                     <div className="table-row">
                                       <span className="label">Booking ID</span>
-                                      <span className="data">{row.reference_no}</span>
+                                      <span className="data "> {' '}
+                                                                    <a className=" cursor-pointer hover:underline hover:font-bold text-[#785eff]" onClick={() => handleClick(rowData)}>
+                                                                      {rowData.reference_no}
+                                                                    </a></span>
                                     </div>
                                   );
                                 } else {
-                                  return row.reference_no; // or return an empty string, or a different JSX element
+                                  return <span className="data "> {' '}
+                                  <a className=" cursor-pointer hover:underline hover:font-bold text-[#785eff]" onClick={() => handleClick(rowData)}>
+                                    {rowData.reference_no}
+                                  </a></span>; // or return an empty string, or a different JSX element
                                 }
                               },
                             },
@@ -3117,17 +3193,23 @@ const Bus: React.FC = () => {
                           records={pendingRecordsData}
                           columns={[
                             {
-                              accessor: 'reference_no', title: 'Booking ID', sortable: true, render: (row) => {
+                              accessor: 'reference_no', title: 'Booking ID', sortable: true, render: (rowData) => {
                                 const isMobileView = window.innerWidth <= 768; // adjust the breakpoint value as needed
                                 if (isMobileView) {
                                   return (
                                     <div className="table-row">
                                       <span className="label">Booking ID</span>
-                                      <span className="data">{row.reference_no}</span>
+                                      <span className="data "> {' '}
+                                                                    <a className=" cursor-pointer hover:underline hover:font-bold text-[#785eff]" onClick={() => handleClick(rowData)}>
+                                                                      {rowData.reference_no}
+                                                                    </a></span>
                                     </div>
                                   );
                                 } else {
-                                  return row.reference_no; // or return an empty string, or a different JSX element
+                                  return <span className="data "> {' '}
+                                  <a className=" cursor-pointer hover:underline hover:font-bold text-[#785eff]" onClick={() => handleClick(rowData)}>
+                                    {rowData.reference_no}
+                                  </a></span>; // or return an empty string, or a different JSX element
                                 }
                               },
                             },
@@ -3324,17 +3406,23 @@ const Bus: React.FC = () => {
                           records={ClearedRecordsData}
                           columns={[
                             {
-                              accessor: 'reference_no', title: 'Booking ID', sortable: true, render: (row) => {
+                              accessor: 'reference_no', title: 'Booking ID', sortable: true, render: (rowData) => {
                                 const isMobileView = window.innerWidth <= 768; // adjust the breakpoint value as needed
                                 if (isMobileView) {
                                   return (
                                     <div className="table-row">
                                       <span className="label">Booking ID</span>
-                                      <span className="data">{row.reference_no}</span>
+                                      <span className="data "> {' '}
+                                                                    <a className=" cursor-pointer hover:underline hover:font-bold text-[#785eff]" onClick={() => handleClick(rowData)}>
+                                                                      {rowData.reference_no}
+                                                                    </a></span>
                                     </div>
                                   );
                                 } else {
-                                  return row.reference_no; // or return an empty string, or a different JSX element
+                                  return <span className="data "> {' '}
+                                  <a className=" cursor-pointer hover:underline hover:font-bold text-[#785eff]" onClick={() => handleClick(rowData)}>
+                                    {rowData.reference_no}
+                                  </a></span>; // or return an empty string, or a different JSX element
                                 }
                               },
                             },
@@ -3544,17 +3632,23 @@ const Bus: React.FC = () => {
                           records={CorreactionRecordsData}
                           columns={[
                             {
-                              accessor: 'reference_no', title: 'Booking ID', sortable: true, render: (row) => {
+                              accessor: 'reference_no', title: 'Booking ID', sortable: true, render: (rowData) => {
                                 const isMobileView = window.innerWidth <= 768; // adjust the breakpoint value as needed
                                 if (isMobileView) {
                                   return (
                                     <div className="table-row">
                                       <span className="label">Booking ID</span>
-                                      <span className="data">{row.reference_no}</span>
+                                      <span className="data "> {' '}
+                                                                    <a className=" cursor-pointer hover:underline hover:font-bold text-[#785eff]" onClick={() => handleClick(rowData)}>
+                                                                      {rowData.reference_no}
+                                                                    </a></span>
                                     </div>
                                   );
                                 } else {
-                                  return row.reference_no; // or return an empty string, or a different JSX element
+                                  return <span className="data "> {' '}
+                                  <a className=" cursor-pointer hover:underline hover:font-bold text-[#785eff]" onClick={() => handleClick(rowData)}>
+                                    {rowData.reference_no}
+                                  </a></span>; // or return an empty string, or a different JSX element
                                 }
                               },
                             },
@@ -3766,17 +3860,23 @@ const Bus: React.FC = () => {
                           records={unpaidRecordsData}
                           columns={[
                             {
-                              accessor: 'reference_no', title: 'Booking ID', sortable: true, render: (row) => {
+                              accessor: 'reference_no', title: 'Booking ID', sortable: true, render: (rowData) => {
                                 const isMobileView = window.innerWidth <= 768; // adjust the breakpoint value as needed
                                 if (isMobileView) {
                                   return (
                                     <div className="table-row">
                                       <span className="label">Booking ID</span>
-                                      <span className="data">{row.reference_no}</span>
+                                      <span className="data "> {' '}
+                                                                    <a className=" cursor-pointer hover:underline hover:font-bold text-[#785eff]" onClick={() => handleClick(rowData)}>
+                                                                      {rowData.reference_no}
+                                                                    </a></span>
                                     </div>
                                   );
                                 } else {
-                                  return row.reference_no; // or return an empty string, or a different JSX element
+                                  return <span className="data "> {' '}
+                                  <a className=" cursor-pointer hover:underline hover:font-bold text-[#785eff]" onClick={() => handleClick(rowData)}>
+                                    {rowData.reference_no}
+                                  </a></span>; // or return an empty string, or a different JSX element
                                 }
                               },
                             },
@@ -3957,17 +4057,23 @@ const Bus: React.FC = () => {
                           records={paidRecordData}
                           columns={[
                             {
-                              accessor: 'reference_no', title: 'Booking ID', sortable: true, render: (row) => {
+                              accessor: 'reference_no', title: 'Booking ID', sortable: true, render: (rowData) => {
                                 const isMobileView = window.innerWidth <= 768; // adjust the breakpoint value as needed
                                 if (isMobileView) {
                                   return (
                                     <div className="table-row">
                                       <span className="label">Booking ID</span>
-                                      <span className="data">{row.reference_no}</span>
+                                      <span className="data "> {' '}
+                                                                    <a className=" cursor-pointer hover:underline hover:font-bold text-[#785eff]" onClick={() => handleClick(rowData)}>
+                                                                      {rowData.reference_no}
+                                                                    </a></span>
                                     </div>
                                   );
                                 } else {
-                                  return row.reference_no; // or return an empty string, or a different JSX element
+                                  return <span className="data "> {' '}
+                                  <a className=" cursor-pointer hover:underline hover:font-bold text-[#785eff]" onClick={() => handleClick(rowData)}>
+                                    {rowData.reference_no}
+                                  </a></span>; // or return an empty string, or a different JSX element
                                 }
                               },
                             },

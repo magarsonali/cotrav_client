@@ -241,7 +241,7 @@ const AddTaxiBookings: React.FC = () => {
             }
         }
     };
-
+   
     useEffect(() => {
         // Fetch data from API
         fetchData3();
@@ -779,11 +779,26 @@ const AddTaxiBookings: React.FC = () => {
 
         autocompleteList2.style.display = 'block'; // Show the list if there are results
     };
+    
+    useEffect(() => {
+        if (fromCityIsoCountry && ToCityIsoCountry) {
+            const flightType = fromCityIsoCountry === 'IN' && ToCityIsoCountry === 'IN' ? 'Domestic' : 'International';
+            setInputValues((prevValues) => ({
+                ...prevValues,
+                Flight_Type: flightType,
+            }));
+        } else {
+            setInputValues((prevValues) => ({
+                ...prevValues,
+                Flight_Type: "Select a City First", // Show placeholder when no city is selected
+            }));
+        }
+    }, [fromCityIsoCountry, ToCityIsoCountry]);
     const handleClear = () => {
         setModal1(false);
         setModal2(false);
     }
-    const requiredFields = ["Trip_Type", "class", "from_city", "to_city", "Flight_Type", "departure_date", "spoc_comment", "Preferred", "bookingReason"];
+    const requiredFields = ["Trip_Type", "class", "from_city", "to_city", "departure_date", "spoc_comment", "Preferred", "bookingReason"];
 
     // Check if all required fields are filled
     const checkAllFieldsFilled = () => {
@@ -1303,23 +1318,22 @@ const AddTaxiBookings: React.FC = () => {
                                                 Flight Type<span>*</span>
                                             </label>
                                             <div className="sm:flex-row flex-col center w-full">
-                                                <select
+                                                <input
+                                                type='text'
                                                     id="Flight_Type"
-                                                    className="form-select text-white-dark"
-                                                    {...register('Flight_Type', { required: 'Select the Trip type' })}
-                                                    onChange={(e) => {
-                                                        handleInputChange('Flight_Type', e.target.value);
-                                                        clearErrors('Flight_Type');
-                                                    }}
-                                                >
-                                                    <option value="">--Select--</option>
+                                                    className="form-input text-white-dark"
+                                                    value={inputValues.Flight_Type}
+                                                    readOnly
+                                                   
+                                                />
+                                                    {/* <option value="">--Select--</option>
                                                     {fromCityIsoCountry === 'IN' && ToCityIsoCountry === 'IN' ? (
                                                         <option value="Domestic">Domestic</option>
                                                     ) : (
                                                         <option value="International">International</option>
                                                     )}
                                                 </select>
-                                                {errors.Flight_Type && <p style={{ color: 'red', fontSize: '10px' }}>{String(errors.Flight_Type.message)}</p>}
+                                                {errors.Flight_Type && <p style={{ color: 'red', fontSize: '10px' }}>{String(errors.Flight_Type.message)}</p>} */}
                                             </div>
                                         </div>
                                         {has_assessment_codes && (
@@ -1463,9 +1477,9 @@ const AddTaxiBookings: React.FC = () => {
                                                     value={inputValues.Preferred}
                                                     {...register('Preferred', { required: 'Enter the Preferred Flight' })}
                                                     onChange={(e) => {
-                                                        const value = e.target.value;
-                                                        const alphanumericValue = value.replace(/[^a-zA-Z0-9 ]/g, '');
-                                                        handleInputChange('Preferred', alphanumericValue);
+                                                        // const value = e.target.value;
+                                                        // const alphanumericValue = value.replace(/[^a-zA-Z0-9 ]/g, '');
+                                                        handleInputChange('Preferred', e.target.value);
                                                         // handleInputChange('Preferred', e.target.value);
                                                         clearErrors('Preferred');
                                                     }} />
@@ -1486,9 +1500,9 @@ const AddTaxiBookings: React.FC = () => {
                                                     value={inputValues.bookingReason}
                                                     {...register('bookingReason', { required: 'Enter the Booking Reason' })}
                                                     onChange={(e) => {
-                                                        const value = e.target.value;
-                                                        const alphanumericValue = value.replace(/[^a-zA-Z0-9 ]/g, '');
-                                                        handleInputChange('bookingReason', alphanumericValue);
+                                                        // const value = e.target.value;
+                                                        // const alphanumericValue = value.replace(/[^a-zA-Z0-9 ]/g, '');
+                                                        handleInputChange('bookingReason', e.target.value);
                                                         // handleInputChange('bookingReason', e.target.value);
                                                         clearErrors('bookingReason');
                                                     }} />

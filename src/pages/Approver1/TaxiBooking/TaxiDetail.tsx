@@ -26,6 +26,7 @@ interface Passenger {
     // Add other properties if needed
 }
 interface PackageData {
+    days: string;
     tour_type: string;
     created_type:string;
     taxivaxi_comment:string;
@@ -686,7 +687,12 @@ const Detail: React.FC = () => {
                                                                <td className="mb-5 mr-5 table-cell title">Usage Type</td>
                                                                 <td className="mb-5 mr-5 table-cell">{Data.tour_type_name}</td>
                                                             </tr>
-
+                                                            {( Package === 'Outstation') && (
+                                                                                    <tr>
+                                                                                        <td className="mb-5 mr-5 table-cell title">No. Of Days</td>
+                                                                                        <td className="mb-5 mr-5 table-cell">{Data.days}</td>
+                                                                                    </tr>
+                                                                                )}
                                                            {(Package === 'Local' || Package === 'Outstation') && (
                                                                 <tr>
                                                                    <td className="mb-5 mr-5 table-cell title">Taxi Type</td>
@@ -942,6 +948,12 @@ const Detail: React.FC = () => {
                                                                <td className="mb-5 mr-5 table-cell title">Usage Type</td>
                                                                 <td className="mb-5 mr-5 table-cell">{Data.tour_type_name}</td>
                                                             </tr>
+                                                            {( Package === 'Outstation') && (
+                                                                                    <tr>
+                                                                                        <td className="mb-5 mr-5 table-cell title">No. Of Days</td>
+                                                                                        <td className="mb-5 mr-5 table-cell">{Data.days}</td>
+                                                                                    </tr>
+                                                                                )}
                                                            {(Package === 'Local' || Package === 'Outstation') && (
                                                                 <tr>
                                                                    <td className="mb-5 mr-5 table-cell title">Taxi Type</td>
@@ -1115,6 +1127,12 @@ const Detail: React.FC = () => {
                                                                <td className="mb-5 mr-5 table-cell title">Usage Type</td>
                                                                 <td className="mb-5 mr-5 table-cell">{Data.tour_type_name}</td>
                                                             </tr>
+                                                            {( Package === 'Outstation') && (
+                                                                                    <tr>
+                                                                                        <td className="mb-5 mr-5 table-cell title">No. Of Days</td>
+                                                                                        <td className="mb-5 mr-5 table-cell">{Data.days}</td>
+                                                                                    </tr>
+                                                                                )}
                                                            {(Package === 'Local' || Package === 'Outstation') && (
                                                                 <tr>
                                                                    <td className="mb-5 mr-5 table-cell title">Taxi Type</td>
@@ -1543,6 +1561,12 @@ const Detail: React.FC = () => {
                                                            <td className="mb-5 mr-5 table-cell title">Usage Type</td>
                                                             <td className="mb-5 mr-5 table-cell">{Data.tour_type_name} </td>
                                                         </tr>
+                                                        {( Package === 'Outstation') && (
+                                                                                    <tr>
+                                                                                        <td className="mb-5 mr-5 table-cell title">No. Of Days</td>
+                                                                                        <td className="mb-5 mr-5 table-cell">{Data.days}</td>
+                                                                                    </tr>
+                                                                                )}
                                                         {/* <tr>
                                         <td className="mb-5 mr-5 table-cell title">Package</td>
                                          <td className="mb-5 mr-5 table-cell">{Data.rate_name} </td>

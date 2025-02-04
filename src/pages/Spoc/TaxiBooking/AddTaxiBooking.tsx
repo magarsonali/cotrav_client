@@ -2524,6 +2524,10 @@ const AddTaxiBookings: React.FC = () => {
                                                                 </tr></>
                                                         )}
                                                         <tr>
+                                                            <td className='mb-2 mr-2 preview text-xs title'>No. Of Days</td>
+                                                            <td className='mb-2 mr-2 preview text-xs'>{inputValues.numberOfDays2}</td>
+                                                        </tr>
+                                                        <tr>
                                                             <td className='mb-2 mr-2 preview text-xs title'>Selected Package</td>
                                                             <td className='mb-2 mr-2 preview text-xs'>{selectedpackagename2}</td>
                                                         </tr>
