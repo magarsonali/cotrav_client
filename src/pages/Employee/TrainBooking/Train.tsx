@@ -46,7 +46,8 @@ const Train : React.FC = () => {
     const [archivedData, setArchivedData] = useState<RowData[]>([]);
     const [cancelledData, setCancelledData] = useState<RowData[]>([]);
     const [search, setSearch] = useState('');
-    const [sortStatus, setSortStatus] = useState<DataTableSortStatus>({ columnAccessor: 'bookingId', direction: 'asc' });
+       const [sortStatus, setSortStatus] = useState<DataTableSortStatus>({ columnAccessor: 'booking_datetime', direction: 'desc' });
+       const [JourneysortStatus, setJourneySortStatus] = useState<DataTableSortStatus>({ columnAccessor: 'date_of_journey', direction: 'asc' });
     const access_token = localStorage.getItem('employee_access_token');
     const employee_has_employee_booking_access = localStorage.getItem('employee_has_employee_booking_access');
     const employee_admin_id = localStorage.getItem('employee_admin_id');
@@ -222,37 +223,55 @@ const Train : React.FC = () => {
         }
     };
 
-    useEffect(() => {
-        setPage(1);
-    }, [pageSize]);
+    const parseDate = (dateStr: string | undefined | null): number => {
+      if (!dateStr || typeof dateStr !== 'string') return 0; // Ensure the input is a valid string
+  
+      const parts = dateStr.split(' - '); // Ensure proper splitting
+      if (parts.length !== 2) return 0; // Validate if both date and time parts exist
+  
+      const [datePart, timePart] = parts;
+  
+      return new Date(`${datePart} ${timePart}`).getTime() || 0; // Ensure valid date conversion
+  };
+  useEffect(() => {
+    // Ensure the data is sorted initially and when data updates
+    const sortedData = [...currentRecords].sort((a, b) =>
+      parseDate(b.date_of_journey) - parseDate(a.date_of_journey)
+    );
+    setCurrentData(sortedData.slice(0, pageSize));
+  }, [currentRecords]);
+  
+  useEffect(() => {
+    const from = (page - 1) * pageSize;
+    const to = from + pageSize;
+  
+    const sortedData = [...currentRecords].sort((a, b) =>
+      JourneysortStatus.direction === 'asc'
+        ? parseDate(a[JourneysortStatus.columnAccessor])- parseDate(b[JourneysortStatus.columnAccessor])
+        : parseDate(b[JourneysortStatus.columnAccessor]) - parseDate(a[JourneysortStatus.columnAccessor])
+    );
+  
+    setCurrentData(sortedData.slice(from, to));
+  }, [page, pageSize, currentRecords, JourneysortStatus]);
+  
+  useEffect(() => {
+    const filteredData = currentRecords.filter((item) =>
+      Object.values(item).some((value) =>
+        value?.toString().toLowerCase().includes(search.toLowerCase())
+      )
+    );
+  
+    const sortedData = [...filteredData].sort((a, b) =>
+      JourneysortStatus.direction === 'asc'
+        ? parseDate(a[JourneysortStatus.columnAccessor]) - parseDate(b[JourneysortStatus.columnAccessor])
+        : parseDate(b[JourneysortStatus.columnAccessor]) - parseDate(a[JourneysortStatus.columnAccessor])
+    );
+  
+    setCurrentData(sortedData.slice(0, pageSize));
+    setPage(1);
+  }, [search, currentRecords, JourneysortStatus]);
 
-    useEffect(() => {
-        const from = (page - 1) * pageSize;
-        const to = from + pageSize;
-        setCurrentData([...currentRecords.slice(from, to)]);
-    }, [page, pageSize, currentRecords]);
-
-    useEffect(() => {
-        const filteredData = currentRecords.filter((item) => {
-            return Object.values(item).some((value) => value?.toString().toLowerCase().includes(search.toLowerCase()));
-          });
-        setCurrentData(filteredData.slice(0, pageSize));
-        setPage(1);
-    }, [search]);
-
-    useEffect(() => {
-        const sortedData = [...currentRecords].sort((a, b) => {
-            if (a[sortStatus.columnAccessor] < b[sortStatus.columnAccessor]) {
-                return sortStatus.direction === 'asc' ? -1 : 1;
-            }
-            if (a[sortStatus.columnAccessor] > b[sortStatus.columnAccessor]) {
-                return sortStatus.direction === 'asc' ? 1 : -1;
-            }
-            return 0;
-        });
-        setCurrentData(sortedData.slice(0, pageSize));
-        setPage(1);
-    }, [sortStatus]);
+   
 
     const handleActionClick = (rowData: RowData) => {
         // Navigate to home page with data
@@ -307,36 +326,43 @@ const Train : React.FC = () => {
     };
 
     useEffect(() => {
-        setPage(1);
-    }, [pageSize]);
-
+      // Ensure the data is sorted initially and when data updates
+      const sortedData = [...upcomingRecords].sort((a, b) =>
+        parseDate(b.date_of_journey) - parseDate(a.date_of_journey)
+      );
+      setUpcomingData(sortedData.slice(0, pageSize));
+    }, [upcomingRecords]);
+    
     useEffect(() => {
-        const from = (page - 1) * pageSize;
-        const to = from + pageSize;
-        setUpcomingData([...upcomingRecords.slice(from, to)]);
-    }, [page, pageSize, upcomingRecords]);
-
+      const from = (page - 1) * pageSize;
+      const to = from + pageSize;
+    
+      const sortedData = [...upcomingRecords].sort((a, b) =>
+        JourneysortStatus.direction === 'asc'
+          ? parseDate(a[JourneysortStatus.columnAccessor])- parseDate(b[JourneysortStatus.columnAccessor])
+          : parseDate(b[JourneysortStatus.columnAccessor]) - parseDate(a[JourneysortStatus.columnAccessor])
+      );
+    
+      setUpcomingData(sortedData.slice(from, to));
+    }, [page, pageSize, upcomingRecords, JourneysortStatus]);
+    
     useEffect(() => {
-        const filteredData = upcomingRecords.filter((item) =>{
-            return Object.values(item).some((value) => value?.toString().toLowerCase().includes(search.toLowerCase()));
-          });
-        setUpcomingData(filteredData.slice(0, pageSize));
-        setPage(1);
-    }, [search]);
+      const filteredData = upcomingRecords.filter((item) =>
+        Object.values(item).some((value) =>
+          value?.toString().toLowerCase().includes(search.toLowerCase())
+        )
+      );
+    
+      const sortedData = [...filteredData].sort((a, b) =>
+        JourneysortStatus.direction === 'asc'
+          ? parseDate(a[JourneysortStatus.columnAccessor]) - parseDate(b[JourneysortStatus.columnAccessor])
+          : parseDate(b[JourneysortStatus.columnAccessor]) - parseDate(a[JourneysortStatus.columnAccessor])
+      );
+    
+      setUpcomingData(sortedData.slice(0, pageSize));
+      setPage(1);
+    }, [search, upcomingRecords, JourneysortStatus]);
 
-    useEffect(() => {
-        const sortedData = [...upcomingRecords].sort((a, b) => {
-            if (a[sortStatus.columnAccessor] < b[sortStatus.columnAccessor]) {
-                return sortStatus.direction === 'asc' ? -1 : 1;
-            }
-            if (a[sortStatus.columnAccessor] > b[sortStatus.columnAccessor]) {
-                return sortStatus.direction === 'asc' ? 1 : -1;
-            }
-            return 0;
-        });
-        setUpcomingData(sortedData.slice(0, pageSize));
-        setPage(1);
-    }, [sortStatus]);
 
     const handleActionClick1 = (rowData: RowData) => {
         // Navigate to home page with data
@@ -392,36 +418,45 @@ const Train : React.FC = () => {
     };
 
     useEffect(() => {
-        setPage(1);
-    }, [pageSize]);
-
+      // Ensure the data is sorted initially and when data updates
+      const sortedData = [...archivedRecords].sort((a, b) =>
+        parseDate(b.booking_datetime) - parseDate(a.booking_datetime)
+      );
+      setArchivedData(sortedData.slice(0, pageSize));
+    }, [archivedRecords]);
+    
     useEffect(() => {
-        const from = (page - 1) * pageSize;
-        const to = from + pageSize;
-        setArchivedData([...archivedRecords.slice(from, to)]);
-    }, [page, pageSize, archivedRecords]);
-
+      const from = (page - 1) * pageSize;
+      const to = from + pageSize;
+    
+      const sortedData = [...archivedRecords].sort((a, b) =>
+        sortStatus.direction === 'asc'
+          ? parseDate(a[sortStatus.columnAccessor]) - parseDate(b[sortStatus.columnAccessor])
+          : parseDate(b[sortStatus.columnAccessor]) - parseDate(a[sortStatus.columnAccessor])
+      );
+    
+      setArchivedData(sortedData.slice(from, to));
+    }, [page, pageSize, archivedRecords, sortStatus]);
+    
     useEffect(() => {
-        const filteredData = archivedRecords.filter((item) => {
-            return Object.values(item).some((value) => value?.toString().toLowerCase().includes(search.toLowerCase()));
-          });
-        setArchivedData(filteredData.slice(0, pageSize));
-        setPage(1);
-    }, [search]);
+      const filteredData = archivedRecords.filter((item) =>
+        Object.values(item).some((value) =>
+          value?.toString().toLowerCase().includes(search.toLowerCase())
+        )
+      );
+    
+      const sortedData = [...filteredData].sort((a, b) =>
+        sortStatus.direction === 'asc'
+          ? parseDate(a[sortStatus.columnAccessor])- parseDate(b[sortStatus.columnAccessor])
+          : parseDate(b[sortStatus.columnAccessor]) - parseDate(a[sortStatus.columnAccessor])
+      );
+    
+      setArchivedData(sortedData.slice(0, pageSize));
+      setPage(1);
+    }, [search, archivedRecords, sortStatus]);
+  
 
-    useEffect(() => {
-        const sortedData = [...archivedRecords].sort((a, b) => {
-            if (a[sortStatus.columnAccessor] < b[sortStatus.columnAccessor]) {
-                return sortStatus.direction === 'asc' ? -1 : 1;
-            }
-            if (a[sortStatus.columnAccessor] > b[sortStatus.columnAccessor]) {
-                return sortStatus.direction === 'asc' ? 1 : -1;
-            }
-            return 0;
-        });
-        setArchivedData(sortedData.slice(0, pageSize));
-        setPage(1);
-    }, [sortStatus]);
+  
 
     const handleActionClick2 = (rowData: RowData) => {
         // Navigate to home page with data
@@ -476,47 +511,116 @@ const Train : React.FC = () => {
     };
 
     useEffect(() => {
-        setPage(1);
-    }, [pageSize]);
-
+      // Ensure the data is sorted initially and when data updates
+      const sortedData = [...cancelledRecords].sort((a, b) =>
+        parseDate(b.booking_datetime) - parseDate(a.booking_datetime)
+      );
+      setCancelledData(sortedData.slice(0, pageSize));
+    }, [cancelledRecords]);
+    
     useEffect(() => {
-        const from = (page - 1) * pageSize;
-        const to = from + pageSize;
-        setCancelledData([...cancelledRecords.slice(from, to)]);
-    }, [page, pageSize, cancelledRecords]);
-
+      const from = (page - 1) * pageSize;
+      const to = from + pageSize;
+    
+      const sortedData = [...cancelledRecords].sort((a, b) =>
+        sortStatus.direction === 'asc'
+          ? parseDate(a[sortStatus.columnAccessor]) - parseDate(b[sortStatus.columnAccessor])
+          : parseDate(b[sortStatus.columnAccessor]) - parseDate(a[sortStatus.columnAccessor])
+      );
+    
+      setCancelledData(sortedData.slice(from, to));
+    }, [page, pageSize, cancelledRecords, sortStatus]);
+    
     useEffect(() => {
-        const filteredData = cancelledRecords.filter((item) => {
-            return Object.values(item).some((value) => value?.toString().toLowerCase().includes(search.toLowerCase()));
-          });
-        setCancelledData(filteredData.slice(0, pageSize));
-        setPage(1);
-    }, [search]);
+      const filteredData = cancelledRecords.filter((item) =>
+        Object.values(item).some((value) =>
+          value?.toString().toLowerCase().includes(search.toLowerCase())
+        )
+      );
+    
+      const sortedData = [...filteredData].sort((a, b) =>
+        sortStatus.direction === 'asc'
+          ? parseDate(a[sortStatus.columnAccessor]) - parseDate(b[sortStatus.columnAccessor])
+          : parseDate(b[sortStatus.columnAccessor]) - parseDate(a[sortStatus.columnAccessor])
+      );
+    
+      setCancelledData(sortedData.slice(0, pageSize));
+      setPage(1);
+    }, [search, cancelledRecords, sortStatus]);
 
-    useEffect(() => {
-        const sortedData = [...cancelledRecords].sort((a, b) => {
-            if (a[sortStatus.columnAccessor] < b[sortStatus.columnAccessor]) {
-                return sortStatus.direction === 'asc' ? -1 : 1;
-            }
-            if (a[sortStatus.columnAccessor] > b[sortStatus.columnAccessor]) {
-                return sortStatus.direction === 'asc' ? 1 : -1;
-            }
-            return 0;
-        });
-        setCancelledData(sortedData.slice(0, pageSize));
-        setPage(1);
-    }, [sortStatus]);
+
+
 
     const handleActionClick3 = (rowData: RowData) => {
         // Navigate to home page with data
         navigate(`/Employee/Train/view/${rowData.id}`, { state: { rowData } });
     };
 
+
+
     const handleAdd = () => {
         // Navigate to home page with data
         navigate(`/Employee/Train/AddTrainBooking`, );
     };
-    // console.log(archivedData);
+   
+    const capitalizeFirstLetter = (text: string | null | undefined) => {
+      if (!text) return 'NA'; // Handle null/undefined cases
+      return text.charAt(0).toUpperCase() + text.slice(1);
+  }
+  const formatDate = (dateString: string) => {
+    const date = new Date(dateString);
+
+    if (isNaN(date.getTime())) {
+      return "Invalid date"; // Handle invalid date strings
+    }
+
+    const dateOptions: Intl.DateTimeFormatOptions = {
+      day: '2-digit',
+      month: 'short',
+      year: 'numeric',
+    };
+
+    const timeOptions: Intl.DateTimeFormatOptions = {
+      hour: '2-digit',
+      minute: '2-digit',
+      hour12: true, // 12-hour format with AM/PM
+    };
+
+    // Format the date and time
+    const formattedDate = date.toLocaleDateString('en-GB', dateOptions).replace(',', '');
+    const formattedTime = date.toLocaleTimeString('en-GB', timeOptions);
+
+    // Regex to check if the input string has the correct date and time format
+    const dateRegex = /^\d{2}\s\w{3}\s\d{4}$/; // e.g., 09 Aug 2024
+    const timeRegex = /^\d{2}:\d{2}\s(?:AM|PM)$/i; // e.g., 12:36 PM
+    const dateTimeRegex = /^\d{2}\s\w{3}\s\d{4}\s-\s\d{2}:\d{2}\s(?:AM|PM)$/i; // e.g., 09 Aug 2024 - 12:36 PM
+
+    // Convert the input date string to the expected format
+    const inputDate = new Date(dateString);
+    const inputFormattedDate = inputDate.toLocaleDateString('en-GB', dateOptions).replace(',', '');
+    const inputFormattedTime = inputDate.toLocaleTimeString('en-GB', timeOptions);
+
+    // If the entire string is properly formatted, return it
+    if (dateTimeRegex.test(`${inputFormattedDate} - ${inputFormattedTime}`)) {
+      return `${inputFormattedDate} | ${inputFormattedTime}`;
+    }
+
+    // If only the date part is formatted correctly
+    const [datePart, timePart] = dateString.split(' ');
+
+    if (dateRegex.test(formattedDate)) {
+      // If time is properly formatted, return the date with the given time
+      if (timePart && timeRegex.test(formattedTime)) {
+        return `${formattedDate} | ${formattedTime}`;
+      } else {
+        // Otherwise, return the date with the corrected time
+        return `${formattedDate}| ${formattedTime}`;
+      }
+    }
+
+    // If neither date nor time are in the correct format, return the fully formatted date and time
+    return `${formattedDate} | ${formattedTime}`;
+  };      
     return ( 
     <div>
         {/* {loading ? ( // Display loader if loading state is true
@@ -617,14 +721,14 @@ const Train : React.FC = () => {
                                                     <div className="table-row">
                                                       <span className="label">Booking ID </span>
                                                       <span className="data "> {' '}
-                                  <a className=" cursor-pointer hover:underline hover:font-bold text-[#785eff]" onClick={() => handleActionClick(rowData)}>
+                                  <a className=" cursor-pointer hover:underline text-[#785eff]" onClick={() => handleActionClick(rowData)}>
                                     {rowData.reference_no}
                                   </a></span>
                                                     </div>
                                                   );
                                                 } else {
                                                   return     <span className="data "> {' '}
-                                                  <a className=" cursor-pointer hover:underline hover:font-bold text-[#785eff]" onClick={() => handleActionClick(rowData)}>
+                                                  <a className=" cursor-pointer hover:underline text-[#785eff]" onClick={() => handleActionClick(rowData)}>
                                                     {rowData.reference_no}
                                                   </a></span>; // or return an empty string, or a different JSX element
                                                 }
@@ -639,11 +743,11 @@ const Train : React.FC = () => {
                                                         return (
                                                             <div className="table-row">
                                                                 <span className="label">Rasied by</span>
-                                                                <span className="data">{row.created_type|| 'NA'}</span>
+                                                                <span className="data">{capitalizeFirstLetter(row.created_type|| 'NA')}</span>
                                                             </div>
                                                         );
                                                     } else {
-                                                        return row.created_type|| 'NA'; // or return an empty string, or a different JSX element
+                                                        return capitalizeFirstLetter(row.created_type|| 'NA'); // or return an empty string, or a different JSX element
                                                     }
                                                 },
                                             },
@@ -717,7 +821,7 @@ const Train : React.FC = () => {
                                                     const isMobileView = window.innerWidth <= 768;
                                                     const companystatus=() => {
                                                         if (rowData.status_company === 'Approved') {
-                                                            return <span style={{ color: 'green' }}>Approved</span>;
+                                                            return <><span style={{ color: 'green' }}>Approved</span><p>({rowData.auth_accept_time === '0000-00-00 00:00:00' || rowData.auth_accept_time === 'NA' || rowData.auth_accept_time === null ? 'NA' : formatDate(rowData.auth_accept_time)})</p></>;
                                                         
                                                         } else if (rowData.status_company === 'Cancelled | Approver') {
                                                             return <span style={{ color: 'red' }}>Cancelled|Approver</span>;
@@ -745,7 +849,7 @@ const Train : React.FC = () => {
                                                     const isMobileView = window.innerWidth <= 768;
                                                     const cotravstatus=() => {
                                                         if (rowData.status_tv === 'Assigned') {
-                                                            return <span style={{ color: 'green' }}>Assigned</span>;
+                                                            return <><span style={{ color: 'green' }}>Assigned</span><p>({formatDate(rowData.taxivaxi_assign_time)})</p></>;
                                                         
                                                         } else if (rowData.status_tv === 'NA') {
                                                             return <span style={{ color: 'orange' }}>Pending</span>;
@@ -793,8 +897,8 @@ const Train : React.FC = () => {
                                         onPageChange={(p) => setPage(p)}
                                         recordsPerPageOptions={PAGE_SIZES}
                                         onRecordsPerPageChange={setPageSize}
-                                        sortStatus={sortStatus}
-                                        onSortStatusChange={setSortStatus}
+                                        sortStatus={JourneysortStatus}
+                                        onSortStatusChange={setJourneySortStatus}
                                         minHeight={200}
                                         paginationText={({ from, to, totalRecords }) => `Showing ${from} to ${to} of ${totalRecords} entries`}
                                     />
@@ -826,14 +930,14 @@ const Train : React.FC = () => {
                                                     <div className="table-row">
                                                       <span className="label">Booking ID </span>
                                                       <span className="data "> {' '}
-                                  <a className=" cursor-pointer hover:underline hover:font-bold text-[#785eff]" onClick={() => handleActionClick(rowData)}>
+                                  <a className=" cursor-pointer hover:underline text-[#785eff]" onClick={() => handleActionClick(rowData)}>
                                     {rowData.reference_no}
                                   </a></span>
                                                     </div>
                                                   );
                                                 } else {
                                                   return     <span className="data "> {' '}
-                                                  <a className=" cursor-pointer hover:underline hover:font-bold text-[#785eff]" onClick={() => handleActionClick(rowData)}>
+                                                  <a className=" cursor-pointer hover:underline text-[#785eff]" onClick={() => handleActionClick(rowData)}>
                                                     {rowData.reference_no}
                                                   </a></span>; // or return an empty string, or a different JSX element
                                                 }
@@ -848,11 +952,11 @@ const Train : React.FC = () => {
                                                         return (
                                                             <div className="table-row">
                                                                 <span className="label">Rasied by</span>
-                                                                <span className="data">{row.created_type|| 'NA'}</span>
+                                                                <span className="data">{capitalizeFirstLetter(row.created_type|| 'NA')}</span>
                                                             </div>
                                                         );
                                                     } else {
-                                                        return row.created_type|| 'NA'; // or return an empty string, or a different JSX element
+                                                        return capitalizeFirstLetter(row.created_type|| 'NA'); // or return an empty string, or a different JSX element
                                                     }
                                                 },
                                             },
@@ -926,12 +1030,12 @@ const Train : React.FC = () => {
                                                     const isMobileView = window.innerWidth <= 768;
                                                     const companystatus=() => {
                                                         if (rowData.status_company === 'Approved') {
-                                                            return <span style={{ color: 'green' }}>Approved</span>;
+                                                            return <><span style={{ color: 'green' }}>Approved</span><p>({rowData.auth_accept_time === '0000-00-00 00:00:00' || rowData.auth_accept_time === 'NA' || rowData.auth_accept_time === null ? 'NA' : formatDate(rowData.auth_accept_time)})</p></>;
                                                         
                                                         } else if (rowData.status_company === 'Pending for Approval') {
                                                             return <span style={{ color: 'orange' }}>Approval | Pending</span>;
-                                                        } else if (rowData.status_company === 'NA') {
-                                                            return <span style={{ color: 'Black' }}>NA</span>;
+                                                        } else if (rowData.status_company === 'Accepted') {
+                                                            return <><span style={{ color: 'Black' }}>Accepted</span><p>({formatDate(rowData.taxivaxi_accept_time)})</p></>;
                                                         }
                                                     }
                                                     if (isMobileView) {
@@ -951,13 +1055,13 @@ const Train : React.FC = () => {
                                                     const isMobileView = window.innerWidth <= 768;
                                                     const cotravstatus=() => {
                                                         if (rowData.status_tv === 'Assigned') {
-                                                            return <span style={{ color: 'green' }}>Assigned</span>;
+                                                            return <><span style={{ color: 'green' }}>Assigned</span><p>({formatDate(rowData.taxivaxi_assign_time)})</p></>;
                                                         
                                                         } else if (rowData.status_tv === 'Pending') {
                                                             return <span style={{ color: 'Orange' }}>Pending</span>;
                                                         } 
                                                         else if (rowData.status_tv === 'Accepted') {
-                                                            return <span style={{ color: 'Blue' }}>Accepted</span>;
+                                                            return <><span style={{ color: 'Blue' }}>Accepted</span><p>({formatDate(rowData.taxivaxi_accept_time)})</p></>;
                                                         } else if (rowData.status_tv === 'NA') {
                                                             return <span style={{ color: 'orange' }}>Pending</span>;
                                                         } 
@@ -1005,8 +1109,8 @@ const Train : React.FC = () => {
                                         onPageChange={(p) => setPage(p)}
                                         recordsPerPageOptions={PAGE_SIZES}
                                         onRecordsPerPageChange={setPageSize}
-                                        sortStatus={sortStatus}
-                                        onSortStatusChange={setSortStatus}
+                                        sortStatus={JourneysortStatus}
+                                        onSortStatusChange={setJourneySortStatus}
                                         minHeight={200}
                                         paginationText={({ from, to, totalRecords }) => `Showing ${from} to ${to} of ${totalRecords} entries`}
                                     />
@@ -1043,14 +1147,14 @@ const Train : React.FC = () => {
                                                         <div className="table-row">
                                                           <span className="label">Booking ID </span>
                                                           <span className="data "> {' '}
-                                  <a className=" cursor-pointer hover:underline hover:font-bold text-[#785eff]" onClick={() => handleActionClick(rowData)}>
+                                  <a className=" cursor-pointer hover:underline text-[#785eff]" onClick={() => handleActionClick(rowData)}>
                                     {rowData.reference_no}
                                   </a></span>
                                                         </div>
                                                       );
                                                     } else {
                                                       return     <span className="data "> {' '}
-                                                      <a className=" cursor-pointer hover:underline hover:font-bold text-[#785eff]" onClick={() => handleActionClick(rowData)}>
+                                                      <a className=" cursor-pointer hover:underline text-[#785eff]" onClick={() => handleActionClick(rowData)}>
                                                         {rowData.reference_no}
                                                       </a></span>; // or return an empty string, or a different JSX element
                                                     }
@@ -1067,11 +1171,11 @@ const Train : React.FC = () => {
                                                       return (
                                                           <div className="table-row">
                                                               <span className="label">Rasied by</span>
-                                                              <span className="data">{row.created_type|| 'NA'}</span>
+                                                              <span className="data">{capitalizeFirstLetter(row.created_type|| 'NA')}</span>
                                                           </div>
                                                       );
                                                   } else {
-                                                      return row.created_type|| 'NA'; // or return an empty string, or a different JSX element
+                                                      return capitalizeFirstLetter(row.created_type|| 'NA'); // or return an empty string, or a different JSX element
                                                   }
                                               },
                                           },
@@ -1145,14 +1249,14 @@ const Train : React.FC = () => {
                                                     const isMobileView = window.innerWidth <= 768;
                                                     const companystatus=() => {
                                                         if (rowData.status_company === 'Approved') {
-                                                            return <span style={{ color: 'green' }}>Approved</span>;
+                                                            return <><span style={{ color: 'green' }}>Approved</span><p>({rowData.auth_accept_time === '0000-00-00 00:00:00' || rowData.auth_accept_time === 'NA' || rowData.auth_accept_time === null ? 'NA' : formatDate(rowData.auth_accept_time)})</p></>;
                                                         
                                                         }else if (rowData.status_company === 'Pending for Approval') {
                                                             return <span style={{ color: 'orange' }}>Approval Pending</span>;
                                                         } else if (rowData.status_company === 'Cancelled | Approver') {
-                                                            return <span style={{ color: 'red' }}>Cancelled|Approver</span>;
+                                                            return <><span style={{ color: 'red' }}>Cancelled|Approver</span><p>({formatDate(rowData.auth_reject_time)})</p></>;
                                                         } else if (rowData.status_company === 'Cancelled | SPOC') {
-                                                            return <span style={{ color: 'red' }}>Cancelled | SPOC</span>;
+                                                            return <><span style={{ color: 'red' }}>Cancelled | SPOC</span><p>({formatDate(rowData.spoc_cancel_date)})</p></>;
                                                         }else if (rowData.status_company === 'NA') {
                                                             return <span style={{ color: 'Black' }}>NA</span>;
                                                         }
@@ -1176,11 +1280,11 @@ const Train : React.FC = () => {
                                                     const isMobileView = window.innerWidth <= 768;
                                                     const cotravstatus=() => {
                                                         if (rowData.status_tv === 'Assigned') {
-                                                            return <span style={{ color: 'green' }}>Assigned</span>;
+                                                            return <><span style={{ color: 'green' }}>Assigned</span><p>({formatDate(rowData.taxivaxi_assign_time)})</p></>;
                                                         
                                                         }
                                                         else if (rowData.status_tv === 'Accepted') {
-                                                          return <span style={{ color: 'Blue' }}>Accepted</span>;
+                                                          return <><span style={{ color: 'Blue' }}>Accepted</span><p>({formatDate(rowData.taxivaxi_accept_time)})</p></>;
                                                       } else if (rowData.status_tv === 'Pending') {
                                                             return <span style={{ color: 'orange' }}>Pending</span>;
                                                         } else if (rowData.status_tv === 'NA') {
@@ -1267,14 +1371,14 @@ const Train : React.FC = () => {
                                                     <div className="table-row">
                                                       <span className="label">Booking ID </span>
                                                       <span className="data "> {' '}
-                                  <a className=" cursor-pointer hover:underline hover:font-bold text-[#785eff]" onClick={() => handleActionClick(rowData)}>
+                                  <a className=" cursor-pointer hover:underline text-[#785eff]" onClick={() => handleActionClick(rowData)}>
                                     {rowData.reference_no}
                                   </a></span>
                                                     </div>
                                                   );
                                                 } else {
                                                   return     <span className="data "> {' '}
-                                                  <a className=" cursor-pointer hover:underline hover:font-bold text-[#785eff]" onClick={() => handleActionClick(rowData)}>
+                                                  <a className=" cursor-pointer hover:underline text-[#785eff]" onClick={() => handleActionClick(rowData)}>
                                                     {rowData.reference_no}
                                                   </a></span>; // or return an empty string, or a different JSX element
                                                 }
@@ -1289,11 +1393,11 @@ const Train : React.FC = () => {
                                                         return (
                                                             <div className="table-row">
                                                                 <span className="label">Rasied by</span>
-                                                                <span className="data">{row.created_type|| 'NA'}</span>
+                                                                <span className="data">{capitalizeFirstLetter(row.created_type|| 'NA')}</span>
                                                             </div>
                                                         );
                                                     } else {
-                                                        return row.created_type|| 'NA'; // or return an empty string, or a different JSX element
+                                                        return capitalizeFirstLetter(row.created_type|| 'NA'); // or return an empty string, or a different JSX element
                                                     }
                                                 },
                                             },
@@ -1367,14 +1471,14 @@ const Train : React.FC = () => {
                                                     const isMobileView = window.innerWidth <= 768;
                                                     const companystatus=() => {
                                                         if (rowData.status_company === 'Approved') {
-                                                            return <span style={{ color: 'green' }}>Approved</span>;
+                                                            return <><span style={{ color: 'green' }}>Approved</span><p>({rowData.auth_accept_time === '0000-00-00 00:00:00' || rowData.auth_accept_time === 'NA' || rowData.auth_accept_time === null ? 'NA' : formatDate(rowData.auth_accept_time)})</p></>;
                                                         
                                                         }  else if (rowData.status_company === 'Rejected | Approver') {
-                                                            return <span style={{ color: 'red' }}>Rejected | Approver</span>;
+                                                            return <><span style={{ color: 'red' }}>Rejected | Approver</span><p>({formatDate(rowData.auth_reject_time)})</p></>;
                                                         }else if (rowData.status_company === 'Cancelled | Approver') {
                                                             return <span style={{ color: 'red' }}>Cancelled|Approver</span>;
                                                         } else if (rowData.status_company === 'Cancelled | SPOC') {
-                                                            return <span style={{ color: 'red' }}>Cancelled | SPOC</span>;
+                                                            return<> <span style={{ color: 'red' }}>Cancelled | SPOC</span><p>({formatDate(rowData.spoc_cancel_date)})</p></>;
                                                         } else if (rowData.status_company === 'NA') {
                                                             return <span style={{ color: 'Black' }}>NA</span>;
                                                         }
@@ -1400,14 +1504,14 @@ const Train : React.FC = () => {
                                                             return <span style={{ color: 'green' }}>Assigned</span>;
                                                         
                                                         } else if (rowData.status_tv === "Cancelled | TaxiVaxi") {
-                                                            return <span style={{ color: 'Red' }}>Cancelled | TaxiVaxi</span>;
+                                                            return <><span style={{ color: 'Red' }}>Cancelled | TaxiVaxi</span><p>({formatDate(rowData.taxivaxi_reject_time)})</p></>;
                                                         } else if (rowData.status_tv === 'NA') {
                                                             return <span style={{ color: 'Black' }}>Pending</span>;
                                                         }else if (rowData.status_tv === 'Pending') {
                                                             return <span style={{ color: 'orange' }}>Pending</span>;
                                                         }
                                                         else if (rowData.status_tv === 'Rejected') {
-                                                          return <span style={{ color: 'Red' }}>Rejected</span>;
+                                                          return <><span style={{ color: 'Red' }}>Rejected</span><p>({formatDate(rowData.taxivaxi_reject_time)})</p></>;
                                                       }
                                                        
                                                         

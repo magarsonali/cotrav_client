@@ -102,7 +102,8 @@ const Hotel : React.FC = () => {
     const access_token = localStorage.getItem('spoc_access_token');
     
     const [search, setSearch] = useState('');
-    const [sortStatus, setSortStatus] = useState<DataTableSortStatus>({ columnAccessor: 'reference_no', direction: 'asc' });
+    const [sortStatus, setSortStatus] = useState<DataTableSortStatus>({ columnAccessor: 'booking_date', direction: 'desc' });
+  const [JourneysortStatus, setJourneySortStatus] = useState<DataTableSortStatus>({ columnAccessor: 'arrival_datetime', direction: 'asc' });
     const [loading, setLoading] = useState(true); // State to track loading
     const location = useLocation();
     const [message, setMessage] = useState('');
@@ -732,298 +733,426 @@ const Hotel : React.FC = () => {
         }
     };
 
-    useEffect(() => {
-        setPage(1);
-    }, [pageSize]);
+    
 
     //Unassigned
     useEffect(() => {
-        const from = (page - 1) * pageSize;
-        const to = from + pageSize;
-        setUnAssignedRecordsData([...unassignedRecords.slice(from, to)]);
-    }, [page, pageSize, unassignedRecords]);
+      // Ensure the data is sorted initially and when data updates
+      const sortedData = [...unassignedRecords].sort((a, b) =>
+        new Date(b.arrival_datetime).getTime() - new Date(a.arrival_datetime).getTime()
+      );
+      setUnAssignedRecordsData(sortedData.slice(0, pageSize));
+    }, [unassignedRecords]);
+    
+    useEffect(() => {
+      const from = (page - 1) * pageSize;
+      const to = from + pageSize;
+    
+      const sortedData = [...unassignedRecords].sort((a, b) =>
+        JourneysortStatus.direction === 'asc'
+          ? new Date(a[JourneysortStatus.columnAccessor]).getTime() - new Date(b[JourneysortStatus.columnAccessor]).getTime()
+          : new Date(b[JourneysortStatus.columnAccessor]).getTime() - new Date(a[JourneysortStatus.columnAccessor]).getTime()
+      );
+    
+      setUnAssignedRecordsData(sortedData.slice(from, to));
+    }, [page, pageSize, unassignedRecords, JourneysortStatus]);
+    
+    useEffect(() => {
+      const filteredData = unassignedRecords.filter((item) =>
+        Object.values(item).some((value) =>
+          value?.toString().toLowerCase().includes(search.toLowerCase())
+        )
+      );
+    
+      const sortedData = [...filteredData].sort((a, b) =>
+        JourneysortStatus.direction === 'asc'
+          ? new Date(a[JourneysortStatus.columnAccessor]).getTime() - new Date(b[JourneysortStatus.columnAccessor]).getTime()
+          : new Date(b[JourneysortStatus.columnAccessor]).getTime() - new Date(a[JourneysortStatus.columnAccessor]).getTime()
+      );
+    
+      setUnAssignedRecordsData(sortedData.slice(0, pageSize));
+      setPage(1);
+    }, [search, unassignedRecords, JourneysortStatus]);
 
-    useEffect(() => {
-        const filteredData = unassignedRecords.filter((item) =>{
-            return Object.values(item).some((value) => value?.toString().toLowerCase().includes(search.toLowerCase()));
-          });
-        setUnAssignedRecordsData(filteredData.slice(0, pageSize));
-        setPage(1);
-    }, [search]);
+  useEffect(() => {
+      const sortedData = [...unassignedRecords].sort((a, b) => {
+          if (a[sortStatus.columnAccessor] < b[sortStatus.columnAccessor]) {
+              return sortStatus.direction === 'asc' ? -1 : 1;
+          }
+          if (a[sortStatus.columnAccessor] > b[sortStatus.columnAccessor]) {
+              return sortStatus.direction === 'asc' ? 1 : -1;
+          }
+          return 0;
+      });
+      setUnAssignedRecordsData(sortedData.slice(0, pageSize));
+      setPage(1);
+  }, [sortStatus, pageSize]);
 
-    useEffect(() => {
-        const sortedData = [...unassignedRecords].sort((a, b) => {
-            if (a[sortStatus.columnAccessor] < b[sortStatus.columnAccessor]) {
-                return sortStatus.direction === 'asc' ? -1 : 1;
-            }
-            if (a[sortStatus.columnAccessor] > b[sortStatus.columnAccessor]) {
-                return sortStatus.direction === 'asc' ? 1 : -1;
-            }
-            return 0;
-        });
-        setUnAssignedRecordsData(sortedData.slice(0, pageSize));
-        setPage(1);
-    }, [sortStatus]);
+  //assigned
+ 
+useEffect(() => {
+  // Ensure the data is sorted initially and when data updates
+  const sortedData = [...assignedRecords].sort((a, b) =>
+    new Date(b.arrival_datetime).getTime() - new Date(a.arrival_datetime).getTime()
+  );
+  setAssignedRecordsData(sortedData.slice(0, pageSize));
+}, [assignedRecords]);
 
-    //assigned
-    useEffect(() => {
-        const from = (page - 1) * pageSize;
-        const to = from + pageSize;
-        setAssignedRecordsData([...assignedRecords.slice(from, to)]);
-    }, [page, pageSize, assignedRecords]);
+useEffect(() => {
+  const from = (page - 1) * pageSize;
+  const to = from + pageSize;
 
-    useEffect(() => {
-        const filteredData = assignedRecords.filter((item) =>{
-            return Object.values(item).some((value) => value?.toString().toLowerCase().includes(search.toLowerCase()));
-          });
-        setAssignedRecordsData(filteredData.slice(0, pageSize));
-        setPage(1);
-    }, [search]);
+  const sortedData = [...assignedRecords].sort((a, b) =>
+    JourneysortStatus.direction === 'asc'
+      ? new Date(a[JourneysortStatus.columnAccessor]).getTime() - new Date(b[JourneysortStatus.columnAccessor]).getTime()
+      : new Date(b[JourneysortStatus.columnAccessor]).getTime() - new Date(a[JourneysortStatus.columnAccessor]).getTime()
+  );
 
-    useEffect(() => {
-        const sortedData = [...assignedRecords].sort((a, b) => {
-            if (a[sortStatus.columnAccessor] < b[sortStatus.columnAccessor]) {
-                return sortStatus.direction === 'asc' ? -1 : 1;
-            }
-            if (a[sortStatus.columnAccessor] > b[sortStatus.columnAccessor]) {
-                return sortStatus.direction === 'asc' ? 1 : -1;
-            }
-            return 0;
-        });
-        setAssignedRecordsData(sortedData.slice(0, pageSize));
-        setPage(1);
-    }, [sortStatus]);
+  setAssignedRecordsData(sortedData.slice(from, to));
+}, [page, pageSize, assignedRecords, JourneysortStatus]);
 
-    //Archived
-    useEffect(() => {
-        const from = (page - 1) * pageSize;
-        const to = from + pageSize;
-        setArchivedRecordsData([...archivedRecords.slice(from, to)]);
-    }, [page, pageSize, archivedRecords]);
+useEffect(() => {
+  const filteredData = assignedRecords.filter((item) =>
+    Object.values(item).some((value) =>
+      value?.toString().toLowerCase().includes(search.toLowerCase())
+    )
+  );
 
-    useEffect(() => {
-        const filteredData = archivedRecords.filter((item) => {
-            return Object.values(item).some((value) => value?.toString().toLowerCase().includes(search.toLowerCase()));
-          });
-        setArchivedRecordsData(filteredData.slice(0, pageSize));
-        setPage(1);
-    }, [search]);
+  const sortedData = [...filteredData].sort((a, b) =>
+    JourneysortStatus.direction === 'asc'
+      ? new Date(a[JourneysortStatus.columnAccessor]).getTime() - new Date(b[JourneysortStatus.columnAccessor]).getTime()
+      : new Date(b[JourneysortStatus.columnAccessor]).getTime() - new Date(a[JourneysortStatus.columnAccessor]).getTime()
+  );
 
-    useEffect(() => {
-        const sortedData = [...archivedRecords].sort((a, b) => {
-            if (a[sortStatus.columnAccessor] < b[sortStatus.columnAccessor]) {
-                return sortStatus.direction === 'asc' ? -1 : 1;
-            }
-            if (a[sortStatus.columnAccessor] > b[sortStatus.columnAccessor]) {
-                return sortStatus.direction === 'asc' ? 1 : -1;
-            }
-            return 0;
-        });
-        setArchivedRecordsData(sortedData.slice(0, pageSize));
-        setPage(1);
-    }, [sortStatus]);
+  setAssignedRecordsData(sortedData.slice(0, pageSize));
+  setPage(1);
+}, [search, assignedRecords, JourneysortStatus]);
 
-    //Reject
+  //Archived
+  useEffect(() => {
+      // Ensure the data is sorted initially and when data updates
+      const sortedData = [...archivedRecords].sort((a, b) =>
+        new Date(b.booking_datetime).getTime() - new Date(a.booking_datetime).getTime()
+      );
+      setArchivedRecordsData(sortedData.slice(0, pageSize));
+    }, [archivedRecords]);
+    
     useEffect(() => {
-        const from = (page - 1) * pageSize;
-        const to = from + pageSize;
-        setRejectedRecordsData([...rejectedRecords.slice(from, to)]);
-    }, [page, pageSize, rejectedRecords]);
+      const from = (page - 1) * pageSize;
+      const to = from + pageSize;
+    
+      const sortedData = [...archivedRecords].sort((a, b) =>
+        sortStatus.direction === 'asc'
+          ? new Date(a[sortStatus.columnAccessor]).getTime() - new Date(b[sortStatus.columnAccessor]).getTime()
+          : new Date(b[sortStatus.columnAccessor]).getTime() - new Date(a[sortStatus.columnAccessor]).getTime()
+      );
+    
+      setArchivedRecordsData(sortedData.slice(from, to));
+    }, [page, pageSize, archivedRecords, sortStatus]);
+    
+    useEffect(() => {
+      const filteredData = archivedRecords.filter((item) =>
+        Object.values(item).some((value) =>
+          value?.toString().toLowerCase().includes(search.toLowerCase())
+        )
+      );
+    
+      const sortedData = [...filteredData].sort((a, b) =>
+        sortStatus.direction === 'asc'
+          ? new Date(a[sortStatus.columnAccessor]).getTime() - new Date(b[sortStatus.columnAccessor]).getTime()
+          : new Date(b[sortStatus.columnAccessor]).getTime() - new Date(a[sortStatus.columnAccessor]).getTime()
+      );
+    
+      setArchivedRecordsData(sortedData.slice(0, pageSize));
+      setPage(1);
+    }, [search, archivedRecords, sortStatus]);
 
+  //Reject
+  useEffect(() => {
+      // Ensure the data is sorted initially and when data updates
+      const sortedData = [...rejectedRecords].sort((a, b) =>
+        new Date(b.booking_datetime).getTime() - new Date(a.booking_datetime).getTime()
+      );
+      setRejectedRecordsData(sortedData.slice(0, pageSize));
+    }, [rejectedRecords]);
+    
     useEffect(() => {
-        const filteredData = rejectedRecords.filter((item) => {
-            return Object.values(item).some((value) => value?.toString().toLowerCase().includes(search.toLowerCase()));
-          });
-        setRejectedRecordsData(filteredData.slice(0, pageSize));
-        setPage(1);
-    }, [search]);
+      const from = (page - 1) * pageSize;
+      const to = from + pageSize;
+    
+      const sortedData = [...rejectedRecords].sort((a, b) =>
+        sortStatus.direction === 'asc'
+          ? new Date(a[sortStatus.columnAccessor]).getTime() - new Date(b[sortStatus.columnAccessor]).getTime()
+          : new Date(b[sortStatus.columnAccessor]).getTime() - new Date(a[sortStatus.columnAccessor]).getTime()
+      );
+    
+      setRejectedRecordsData(sortedData.slice(from, to));
+    }, [page, pageSize, rejectedRecords, sortStatus]);
+    
+    useEffect(() => {
+      const filteredData = rejectedRecords.filter((item) =>
+        Object.values(item).some((value) =>
+          value?.toString().toLowerCase().includes(search.toLowerCase())
+        )
+      );
+    
+      const sortedData = [...filteredData].sort((a, b) =>
+        sortStatus.direction === 'asc'
+          ? new Date(a[sortStatus.columnAccessor]).getTime() - new Date(b[sortStatus.columnAccessor]).getTime()
+          : new Date(b[sortStatus.columnAccessor]).getTime() - new Date(a[sortStatus.columnAccessor]).getTime()
+      );
+    
+      setArchivedRecordsData(sortedData.slice(0, pageSize));
+      setPage(1);
+    }, [search, rejectedRecords, sortStatus]);
+  //unbilled
+  useEffect(() => {
+      // Ensure the data is sorted initially and when data updates
+      const sortedData = [...unbilledRecords].sort((a, b) =>
+        new Date(b.booking_datetime).getTime() - new Date(a.booking_datetime).getTime()
+      );
+      setUnbilledRecordsData(sortedData.slice(0, pageSize));
+    }, [unbilledRecords]);
+    
+    useEffect(() => {
+      const from = (page - 1) * pageSize;
+      const to = from + pageSize;
+    
+      const sortedData = [...unbilledRecords].sort((a, b) =>
+        sortStatus.direction === 'asc'
+          ? new Date(a[sortStatus.columnAccessor]).getTime() - new Date(b[sortStatus.columnAccessor]).getTime()
+          : new Date(b[sortStatus.columnAccessor]).getTime() - new Date(a[sortStatus.columnAccessor]).getTime()
+      );
+    
+      setUnbilledRecordsData(sortedData.slice(from, to));
+    }, [page, pageSize, unbilledRecords, sortStatus]);
+    
+    useEffect(() => {
+      const filteredData = unbilledRecords.filter((item) =>
+        Object.values(item).some((value) =>
+          value?.toString().toLowerCase().includes(search.toLowerCase())
+        )
+      );
+    
+      const sortedData = [...filteredData].sort((a, b) =>
+        sortStatus.direction === 'asc'
+          ? new Date(a[sortStatus.columnAccessor]).getTime() - new Date(b[sortStatus.columnAccessor]).getTime()
+          : new Date(b[sortStatus.columnAccessor]).getTime() - new Date(a[sortStatus.columnAccessor]).getTime()
+      );
+    
+      setUnbilledRecordsData(sortedData.slice(0, pageSize));
+      setPage(1);
+    }, [search, unbilledRecords, sortStatus]);
+  //pending
+  useEffect(() => {
+      // Ensure the data is sorted initially and when data updates
+      const sortedData = [...pendingRecords].sort((a, b) =>
+        new Date(b.booking_datetime).getTime() - new Date(a.booking_datetime).getTime()
+      );
+      setPendingRecordsData(sortedData.slice(0, pageSize));
+    }, [pendingRecords]);
+    
+    useEffect(() => {
+      const from = (page - 1) * pageSize;
+      const to = from + pageSize;
+    
+      const sortedData = [...pendingRecords].sort((a, b) =>
+        sortStatus.direction === 'asc'
+          ? new Date(a[sortStatus.columnAccessor]).getTime() - new Date(b[sortStatus.columnAccessor]).getTime()
+          : new Date(b[sortStatus.columnAccessor]).getTime() - new Date(a[sortStatus.columnAccessor]).getTime()
+      );
+    
+      setPendingRecordsData(sortedData.slice(from, to));
+    }, [page, pageSize, pendingRecords, sortStatus]);
+    
+    useEffect(() => {
+      const filteredData = pendingRecords.filter((item) =>
+        Object.values(item).some((value) =>
+          value?.toString().toLowerCase().includes(search.toLowerCase())
+        )
+      );
+    
+      const sortedData = [...filteredData].sort((a, b) =>
+        sortStatus.direction === 'asc'
+          ? new Date(a[sortStatus.columnAccessor]).getTime() - new Date(b[sortStatus.columnAccessor]).getTime()
+          : new Date(b[sortStatus.columnAccessor]).getTime() - new Date(a[sortStatus.columnAccessor]).getTime()
+      );
+    
+      setPendingRecordsData(sortedData.slice(0, pageSize));
+      setPage(1);
+    }, [search, pendingRecords, sortStatus]);
 
+  //clared for billing
+  useEffect(() => {
+      // Ensure the data is sorted initially and when data updates
+      const sortedData = [...clearedRecords].sort((a, b) =>
+        new Date(b.booking_datetime).getTime() - new Date(a.booking_datetime).getTime()
+      );
+      setClearedRecordsData(sortedData.slice(0, pageSize));
+    }, [clearedRecords]);
+    
     useEffect(() => {
-        const sortedData = [...rejectedRecords].sort((a, b) => {
-            if (a[sortStatus.columnAccessor] < b[sortStatus.columnAccessor]) {
-                return sortStatus.direction === 'asc' ? -1 : 1;
-            }
-            if (a[sortStatus.columnAccessor] > b[sortStatus.columnAccessor]) {
-                return sortStatus.direction === 'asc' ? 1 : -1;
-            }
-            return 0;
-        });
-        setRejectedRecordsData(sortedData.slice(0, pageSize));
-        setPage(1);
-    }, [sortStatus]);
-    //unbilled
+      const from = (page - 1) * pageSize;
+      const to = from + pageSize;
+    
+      const sortedData = [...clearedRecords].sort((a, b) =>
+        sortStatus.direction === 'asc'
+          ? new Date(a[sortStatus.columnAccessor]).getTime() - new Date(b[sortStatus.columnAccessor]).getTime()
+          : new Date(b[sortStatus.columnAccessor]).getTime() - new Date(a[sortStatus.columnAccessor]).getTime()
+      );
+    
+      setClearedRecordsData(sortedData.slice(from, to));
+    }, [page, pageSize, clearedRecords, sortStatus]);
+    
     useEffect(() => {
-        const from = (page - 1) * pageSize;
-        const to = from + pageSize;
-        setUnbilledRecordsData([...unbilledRecords.slice(from, to)]);
-    }, [page, pageSize, rejectedRecords]);
+      const filteredData = clearedRecords.filter((item) =>
+        Object.values(item).some((value) =>
+          value?.toString().toLowerCase().includes(search.toLowerCase())
+        )
+      );
+    
+      const sortedData = [...filteredData].sort((a, b) =>
+        sortStatus.direction === 'asc'
+          ? new Date(a[sortStatus.columnAccessor]).getTime() - new Date(b[sortStatus.columnAccessor]).getTime()
+          : new Date(b[sortStatus.columnAccessor]).getTime() - new Date(a[sortStatus.columnAccessor]).getTime()
+      );
+    
+      setClearedRecordsData(sortedData.slice(0, pageSize));
+      setPage(1);
+    }, [search, clearedRecords, sortStatus]);
 
+  //correaction
+  useEffect(() => {
+      // Ensure the data is sorted initially and when data updates
+      const sortedData = [...correactionRecords].sort((a, b) =>
+        new Date(b.booking_datetime).getTime() - new Date(a.booking_datetime).getTime()
+      );
+      setCorreactionRecordsData(sortedData.slice(0, pageSize));
+    }, [correactionRecords]);
+    
     useEffect(() => {
-        const filteredData = unbilledRecords.filter((item) => {
-            return Object.values(item).some((value) => value?.toString().toLowerCase().includes(search.toLowerCase()));
-          });
-        setUnbilledRecordsData(filteredData.slice(0, pageSize));
-        setPage(1);
-    }, [search]);
+      const from = (page - 1) * pageSize;
+      const to = from + pageSize;
+    
+      const sortedData = [...correactionRecords].sort((a, b) =>
+        sortStatus.direction === 'asc'
+          ? new Date(a[sortStatus.columnAccessor]).getTime() - new Date(b[sortStatus.columnAccessor]).getTime()
+          : new Date(b[sortStatus.columnAccessor]).getTime() - new Date(a[sortStatus.columnAccessor]).getTime()
+      );
+    
+      setCorreactionRecordsData(sortedData.slice(from, to));
+    }, [page, pageSize, correactionRecords, sortStatus]);
+    
+    useEffect(() => {
+      const filteredData = correactionRecords.filter((item) =>
+        Object.values(item).some((value) =>
+          value?.toString().toLowerCase().includes(search.toLowerCase())
+        )
+      );
+    
+      const sortedData = [...filteredData].sort((a, b) =>
+        sortStatus.direction === 'asc'
+          ? new Date(a[sortStatus.columnAccessor]).getTime() - new Date(b[sortStatus.columnAccessor]).getTime()
+          : new Date(b[sortStatus.columnAccessor]).getTime() - new Date(a[sortStatus.columnAccessor]).getTime()
+      );
+    
+      setCorreactionRecordsData(sortedData.slice(0, pageSize));
+      setPage(1);
+    }, [search, correactionRecords, sortStatus]);
 
+  //Unpaid
+  useEffect(() => {
+      // Ensure the data is sorted initially and when data updates
+      const sortedData = [...unpaidRecords].sort((a, b) =>
+        new Date(b.booking_datetime).getTime() - new Date(a.booking_datetime).getTime()
+      );
+      setUnpaidRecordsData(sortedData.slice(0, pageSize));
+    }, [unpaidRecords]);
+    
     useEffect(() => {
-        const sortedData = [...unbilledRecords].sort((a, b) => {
-            if (a[sortStatus.columnAccessor] < b[sortStatus.columnAccessor]) {
-                return sortStatus.direction === 'asc' ? -1 : 1;
-            }
-            if (a[sortStatus.columnAccessor] > b[sortStatus.columnAccessor]) {
-                return sortStatus.direction === 'asc' ? 1 : -1;
-            }
-            return 0;
-        });
-        setUnbilledRecordsData(sortedData.slice(0, pageSize));
-        setPage(1);
-    }, [sortStatus]);
-    //pending
+      const from = (page - 1) * pageSize;
+      const to = from + pageSize;
+    
+      const sortedData = [...unpaidRecords].sort((a, b) =>
+        sortStatus.direction === 'asc'
+          ? new Date(a[sortStatus.columnAccessor]).getTime() - new Date(b[sortStatus.columnAccessor]).getTime()
+          : new Date(b[sortStatus.columnAccessor]).getTime() - new Date(a[sortStatus.columnAccessor]).getTime()
+      );
+    
+      setUnpaidRecordsData(sortedData.slice(from, to));
+    }, [page, pageSize, unpaidRecords, sortStatus]);
+    
     useEffect(() => {
-        const from = (page - 1) * pageSize;
-        const to = from + pageSize;
-        setPendingRecordsData([...pendingRecords.slice(from, to)]);
-    }, [page, pageSize, rejectedRecords]);
+      const filteredData = unpaidRecords.filter((item) =>
+        Object.values(item).some((value) =>
+          value?.toString().toLowerCase().includes(search.toLowerCase())
+        )
+      );
+    
+      const sortedData = [...filteredData].sort((a, b) =>
+        sortStatus.direction === 'asc'
+          ? new Date(a[sortStatus.columnAccessor]).getTime() - new Date(b[sortStatus.columnAccessor]).getTime()
+          : new Date(b[sortStatus.columnAccessor]).getTime() - new Date(a[sortStatus.columnAccessor]).getTime()
+      );
+    
+      setUnpaidRecordsData(sortedData.slice(0, pageSize));
+      setPage(1);
+    }, [search, unpaidRecords, sortStatus]);
 
+  //paid
+  useEffect(() => {
+      // Ensure the data is sorted initially and when data updates
+      const sortedData = [...paidRecords].sort((a, b) =>
+        new Date(b.booking_datetime).getTime() - new Date(a.booking_datetime).getTime()
+      );
+      setPaidRecordsData(sortedData.slice(0, pageSize));
+    }, [paidRecords]);
+    
     useEffect(() => {
-        const filteredData = pendingRecords.filter((item) => {
-            return Object.values(item).some((value) => value?.toString().toLowerCase().includes(search.toLowerCase()));
-          });
-        setPendingRecordsData(filteredData.slice(0, pageSize));
-        setPage(1);
-    }, [search]);
-
+      const from = (page - 1) * pageSize;
+      const to = from + pageSize;
+    
+      const sortedData = [...paidRecords].sort((a, b) =>
+        sortStatus.direction === 'asc'
+          ? new Date(a[sortStatus.columnAccessor]).getTime() - new Date(b[sortStatus.columnAccessor]).getTime()
+          : new Date(b[sortStatus.columnAccessor]).getTime() - new Date(a[sortStatus.columnAccessor]).getTime()
+      );
+    
+      setPaidRecordsData(sortedData.slice(from, to));
+    }, [page, pageSize, paidRecords, sortStatus]);
+    
     useEffect(() => {
-        const sortedData = [...pendingRecords].sort((a, b) => {
-            if (a[sortStatus.columnAccessor] < b[sortStatus.columnAccessor]) {
-                return sortStatus.direction === 'asc' ? -1 : 1;
-            }
-            if (a[sortStatus.columnAccessor] > b[sortStatus.columnAccessor]) {
-                return sortStatus.direction === 'asc' ? 1 : -1;
-            }
-            return 0;
-        });
-        setPendingRecordsData(sortedData.slice(0, pageSize));
-        setPage(1);
-    }, [sortStatus]);
-
-    //clared for billing
+      const filteredData = paidRecords.filter((item) =>
+        Object.values(item).some((value) =>
+          value?.toString().toLowerCase().includes(search.toLowerCase())
+        )
+      );
+    
+      const sortedData = [...filteredData].sort((a, b) =>
+        sortStatus.direction === 'asc'
+          ? new Date(a[sortStatus.columnAccessor]).getTime() - new Date(b[sortStatus.columnAccessor]).getTime()
+          : new Date(b[sortStatus.columnAccessor]).getTime() - new Date(a[sortStatus.columnAccessor]).getTime()
+      );
+    
+      setPaidRecordsData(sortedData.slice(0, pageSize));
+      setPage(1);
+    }, [search, paidRecords, sortStatus]);
     useEffect(() => {
-        const from = (page - 1) * pageSize;
-        const to = from + pageSize;
-        setClearedRecordsData([...clearedRecords.slice(from, to)]);
-    }, [page, pageSize, rejectedRecords]);
-
-    useEffect(() => {
-        const filteredData = clearedRecords.filter((item) => {
-            return Object.values(item).some((value) => value?.toString().toLowerCase().includes(search.toLowerCase()));
-          });
-        setClearedRecordsData(filteredData.slice(0, pageSize));
-        setPage(1);
-    }, [search]);
-
-    useEffect(() => {
-        const sortedData = [...clearedRecords].sort((a, b) => {
-            if (a[sortStatus.columnAccessor] < b[sortStatus.columnAccessor]) {
-                return sortStatus.direction === 'asc' ? -1 : 1;
-            }
-            if (a[sortStatus.columnAccessor] > b[sortStatus.columnAccessor]) {
-                return sortStatus.direction === 'asc' ? 1 : -1;
-            }
-            return 0;
-        });
-        setClearedRecordsData(sortedData.slice(0, pageSize));
-        setPage(1);
-    }, [sortStatus]);
-
-    //correaction
-    useEffect(() => {
-        const from = (page - 1) * pageSize;
-        const to = from + pageSize;
-        setCorreactionRecordsData([...correactionRecords.slice(from, to)]);
-    }, [page, pageSize, rejectedRecords]);
-
-    useEffect(() => {
-        const filteredData = correactionRecords.filter((item) => {
-            return Object.values(item).some((value) => value?.toString().toLowerCase().includes(search.toLowerCase()));
-          });
-        setCorreactionRecordsData(filteredData.slice(0, pageSize));
-        setPage(1);
-    }, [search]);
-
-    useEffect(() => {
-        const sortedData = [...correactionRecords].sort((a, b) => {
-            if (a[sortStatus.columnAccessor] < b[sortStatus.columnAccessor]) {
-                return sortStatus.direction === 'asc' ? -1 : 1;
-            }
-            if (a[sortStatus.columnAccessor] > b[sortStatus.columnAccessor]) {
-                return sortStatus.direction === 'asc' ? 1 : -1;
-            }
-            return 0;
-        });
-        setCorreactionRecordsData(sortedData.slice(0, pageSize));
-        setPage(1);
-    }, [sortStatus]);
-
-    //Unpaid
-    useEffect(() => {
-        const from = (page - 1) * pageSize;
-        const to = from + pageSize;
-        setUnpaidRecordsData([...unpaidRecords.slice(from, to)]);
-    }, [page, pageSize, rejectedRecords]);
-
-    useEffect(() => {
-        const filteredData = unpaidRecords.filter((item) =>{
-            return Object.values(item).some((value) => value?.toString().toLowerCase().includes(search.toLowerCase()));
-          });
-        setUnpaidRecordsData(filteredData.slice(0, pageSize));
-        setPage(1);
-    }, [search]);
-
-    useEffect(() => {
-        const sortedData = [...unpaidRecords].sort((a, b) => {
-            if (a[sortStatus.columnAccessor] < b[sortStatus.columnAccessor]) {
-                return sortStatus.direction === 'asc' ? -1 : 1;
-            }
-            if (a[sortStatus.columnAccessor] > b[sortStatus.columnAccessor]) {
-                return sortStatus.direction === 'asc' ? 1 : -1;
-            }
-            return 0;
-        });
-        setUnpaidRecordsData(sortedData.slice(0, pageSize));
-        setPage(1);
-    }, [sortStatus]);
-
-    //paid
-    useEffect(() => {
-        const from = (page - 1) * pageSize;
-        const to = from + pageSize;
-        setPaidRecordsData([...paidRecords.slice(from, to)]);
-    }, [page, pageSize, rejectedRecords]);
-
-    useEffect(() => {
-        const filteredData = paidRecords.filter((item) =>{
-            return Object.values(item).some((value) => value?.toString().toLowerCase().includes(search.toLowerCase()));
-          });
-        setPaidRecordsData(filteredData.slice(0, pageSize));
-        setPage(1);
-    }, [search]);
-
-    useEffect(() => {
-        const sortedData = [...paidRecords].sort((a, b) => {
-            if (a[sortStatus.columnAccessor] < b[sortStatus.columnAccessor]) {
-                return sortStatus.direction === 'asc' ? -1 : 1;
-            }
-            if (a[sortStatus.columnAccessor] > b[sortStatus.columnAccessor]) {
-                return sortStatus.direction === 'asc' ? 1 : -1;
-            }
-            return 0;
-        });
-        setPaidRecordsData(sortedData.slice(0, pageSize));
-        setPage(1);
-    }, [sortStatus]);
-
+      const filteredData = paidRecords.filter((item) =>
+        Object.values(item).some((value) =>
+          value?.toString().toLowerCase().includes(search.toLowerCase())
+        )
+      );
+    
+      const sortedData = [...filteredData].sort((a, b) =>
+        sortStatus.direction === 'asc'
+          ? new Date(a[sortStatus.columnAccessor]).getTime() - new Date(b[sortStatus.columnAccessor]).getTime()
+          : new Date(b[sortStatus.columnAccessor]).getTime() - new Date(a[sortStatus.columnAccessor]).getTime()
+      );
+    
+      setPaidRecordsData(sortedData.slice(0, pageSize));
+      setPage(1);
+    }, [search, paidRecords, sortStatus]);
     const formatDate = (dateString: string) => {
         const date = new Date(dateString);
     
@@ -1282,6 +1411,13 @@ const handleDownload = (value: any) => {
   const newDownloadValue = value; // Update with your desired value
   setdownload(newDownloadValue);
   // console.log(`Download parameter set to: ${newDownloadValue}`);
+};
+const capitalizeFirstLetter = (text: string | null | undefined) => {
+  if (!text) return 'NA'; // Handle null/undefined cases
+  return text.charAt(0).toUpperCase() + text.slice(1);
+}
+const replaceBrTag = (text: any) => {
+  return text.replace(/<br>/g, '<br/>');
 };
     return (
         <div>
@@ -1786,7 +1922,7 @@ const handleDownload = (value: any) => {
                                         }  font-bold dark:hover:border-b-black' -mb-[1px] block border border-transparent p-3.5 py-2 hover:border-white-light hover:border-b-white dark:hover:border-[#191e3a]`}
                                         onClick={() => { handleDownload('2') }}
                                     >
-                                        Hotel Invoice
+                                        Hotel Invoices
                                     </button>
                                 )}
                             </Tab>
@@ -1867,14 +2003,14 @@ const handleDownload = (value: any) => {
                                                                 <div className="table-row">
                                                                   <span className="label">Booking ID</span>
                                                                   <span className="data "> {' '}
-                                  <a className=" cursor-pointer hover:underline hover:font-bold text-[#785eff]" onClick={() => handleClick(rowData)}>
+                                  <a className=" cursor-pointer hover:underline text-[#785eff]" onClick={() => handleClick(rowData)}>
                                     {rowData.reference_no}
                                   </a></span>
                                                                 </div>
                                                               );
                                                             } else {
                                                               return <span className="data "> {' '}
-                                                              <a className=" cursor-pointer hover:underline hover:font-bold text-[#785eff]" onClick={() => handleClick(rowData)}>
+                                                              <a className=" cursor-pointer hover:underline text-[#785eff]" onClick={() => handleClick(rowData)}>
                                                                 {rowData.reference_no}
                                                               </a></span>; // or return an empty string, or a different JSX element
                                                             }
@@ -1889,11 +2025,11 @@ const handleDownload = (value: any) => {
                                                                     return (
                                                                         <div className="table-row">
                                                                             <span className="label">Rasied by</span>
-                                                                            <span className="data">{row.created_type}</span>
+                                                                            <span className="data">{capitalizeFirstLetter(row.created_type)}</span>
                                                                         </div>
                                                                     );
                                                                 } else {
-                                                                    return row.created_type || 'NA'; // or return an empty string, or a different JSX element
+                                                                    return capitalizeFirstLetter(row.created_type) || 'NA'; // or return an empty string, or a different JSX element
                                                                 }
                                                             },
                                                         },
@@ -1910,6 +2046,22 @@ const handleDownload = (value: any) => {
                                                               return row.user_name; // or return an empty string, or a different JSX element
                                                             }
                                                           }, },
+                                                          {
+                                                            accessor: 'passenger_details', title: 'Guest(s)', sortable: true, render: (row) => {
+                                                              const isMobileView = window.innerWidth <= 768;
+                                                              const passengerDetails = replaceBrTag(row.passenger_details);
+                                                              if (isMobileView) {
+                                                                return (
+                                                                  <div className="table-row">
+                                                                    <span className="label">Guest(s)</span>
+                                                                    <span className="data" dangerouslySetInnerHTML={{ __html: passengerDetails }}></span>
+                                                                  </div>
+                                                                );
+                                                              } else {
+                                                                return <span dangerouslySetInnerHTML={{ __html: passengerDetails }}></span>; // or return an empty string, or a different JSX element
+                                                              }
+                                                            },
+                                                          },
                                                         { accessor: 'city', title: 'Location', sortable: true, render: (row) => {
                                                             const isMobileView = window.innerWidth <= 768; // adjust the breakpoint value as needed
                                                             if (isMobileView) {
@@ -2017,7 +2169,9 @@ const handleDownload = (value: any) => {
                                                                 const ClientStatus=()=>{
                                                                   if(row.status_company === 'Approved'){
                                                                       return <><span style={{ color: 'green' }}>Approved </span><p>({formatDate(row.auth_accept_time)})</p></>;
-                                                                  }else{
+                                                                  }else if(row.status_company === 'Offline Booking | Need NOM Approval'){
+                                                                    return <><span style={{ color: 'red' }}>{row.status_company} </span></>;
+                                                                }else{
                                                                       return <><span style={{ color: 'orange' }}>{row.status_company} </span></>;
                                                                   }
                                                               }
@@ -2132,8 +2286,8 @@ const handleDownload = (value: any) => {
                                                     onPageChange={(p) => setPage(p)}
                                                     recordsPerPageOptions={PAGE_SIZES}
                                                     onRecordsPerPageChange={setPageSize}
-                                                    sortStatus={sortStatus}
-                                                    onSortStatusChange={setSortStatus}
+                                                    sortStatus={JourneysortStatus}
+                                                    onSortStatusChange={setJourneySortStatus}
                                                     minHeight={200}
                                                     paginationText={({ from, to, totalRecords }) => `Showing ${from} to ${to} of ${totalRecords} entries`}
                                                 />
@@ -2169,14 +2323,14 @@ const handleDownload = (value: any) => {
                                                                 <div className="table-row">
                                                                   <span className="label">Booking ID</span>
                                                                   <span className="data "> {' '}
-                                  <a className=" cursor-pointer hover:underline hover:font-bold text-[#785eff]" onClick={() => handleClick(rowData)}>
+                                  <a className=" cursor-pointer hover:underline text-[#785eff]" onClick={() => handleClick(rowData)}>
                                     {rowData.reference_no}
                                   </a></span>
                                                                 </div>
                                                               );
                                                             } else {
                                                               return <span className="data "> {' '}
-                                                              <a className=" cursor-pointer hover:underline hover:font-bold text-[#785eff]" onClick={() => handleClick(rowData)}>
+                                                              <a className=" cursor-pointer hover:underline text-[#785eff]" onClick={() => handleClick(rowData)}>
                                                                 {rowData.reference_no}
                                                               </a></span>; // or return an empty string, or a different JSX element
                                                             }
@@ -2191,11 +2345,11 @@ const handleDownload = (value: any) => {
                                                                     return (
                                                                         <div className="table-row">
                                                                             <span className="label">Rasied by</span>
-                                                                            <span className="data">{row.created_type}</span>
+                                                                            <span className="data">{capitalizeFirstLetter(row.created_type)}</span>
                                                                         </div>
                                                                     );
                                                                 } else {
-                                                                    return row.created_type || 'NA'; // or return an empty string, or a different JSX element
+                                                                    return capitalizeFirstLetter(row.created_type) || 'NA'; // or return an empty string, or a different JSX element
                                                                 }
                                                             },
                                                         },
@@ -2212,6 +2366,22 @@ const handleDownload = (value: any) => {
                                                               return row.user_name; // or return an empty string, or a different JSX element
                                                             }
                                                           }, },
+                                                          {
+                                                            accessor: 'passenger_details', title: 'Guest(s)', sortable: true, render: (row) => {
+                                                              const isMobileView = window.innerWidth <= 768;
+                                                              const passengerDetails = replaceBrTag(row.passenger_details);
+                                                              if (isMobileView) {
+                                                                return (
+                                                                  <div className="table-row">
+                                                                    <span className="label">Guest(s)</span>
+                                                                    <span className="data" dangerouslySetInnerHTML={{ __html: passengerDetails }}></span>
+                                                                  </div>
+                                                                );
+                                                              } else {
+                                                                return <span dangerouslySetInnerHTML={{ __html: passengerDetails }}></span>; // or return an empty string, or a different JSX element
+                                                              }
+                                                            },
+                                                          },
                                                         { accessor: 'city', title: 'Location', sortable: true, render: (row) => {
                                                             const isMobileView = window.innerWidth <= 768; // adjust the breakpoint value as needed
                                                             if (isMobileView) {
@@ -2340,8 +2510,8 @@ const handleDownload = (value: any) => {
                                                     onPageChange={(p) => setPage(p)}
                                                     recordsPerPageOptions={PAGE_SIZES}
                                                     onRecordsPerPageChange={setPageSize}
-                                                    sortStatus={sortStatus}
-                                                    onSortStatusChange={setSortStatus}
+                                                    sortStatus={JourneysortStatus}
+                                                    onSortStatusChange={setJourneySortStatus}
                                                     minHeight={200}
                                                     paginationText={({ from, to, totalRecords }) => `Showing ${from} to ${to} of ${totalRecords} entries`}
                                                 />
@@ -2377,14 +2547,14 @@ const handleDownload = (value: any) => {
                                                                 <div className="table-row">
                                                                   <span className="label">Booking ID</span>
                                                                   <span className="data "> {' '}
-                                  <a className=" cursor-pointer hover:underline hover:font-bold text-[#785eff]" onClick={() => handleClick(rowData)}>
+                                  <a className=" cursor-pointer hover:underline text-[#785eff]" onClick={() => handleClick(rowData)}>
                                     {rowData.reference_no}
                                   </a></span>
                                                                 </div>
                                                               );
                                                             } else {
                                                               return <span className="data "> {' '}
-                                                              <a className=" cursor-pointer hover:underline hover:font-bold text-[#785eff]" onClick={() => handleClick(rowData)}>
+                                                              <a className=" cursor-pointer hover:underline text-[#785eff]" onClick={() => handleClick(rowData)}>
                                                                 {rowData.reference_no}
                                                               </a></span>; // or return an empty string, or a different JSX element
                                                             }
@@ -2399,11 +2569,11 @@ const handleDownload = (value: any) => {
                                                                     return (
                                                                         <div className="table-row">
                                                                             <span className="label">Rasied by</span>
-                                                                            <span className="data">{row.created_type}</span>
+                                                                            <span className="data">{capitalizeFirstLetter(row.created_type)}</span>
                                                                         </div>
                                                                     );
                                                                 } else {
-                                                                    return row.created_type || 'NA'; // or return an empty string, or a different JSX element
+                                                                    return capitalizeFirstLetter(row.created_type) || 'NA'; // or return an empty string, or a different JSX element
                                                                 }
                                                             },
                                                         },
@@ -2420,6 +2590,22 @@ const handleDownload = (value: any) => {
                                                               return row.user_name; // or return an empty string, or a different JSX element
                                                             }
                                                           }, },
+                                                          {
+                                                            accessor: 'passenger_details', title: 'Guest(s)', sortable: true, render: (row) => {
+                                                              const isMobileView = window.innerWidth <= 768;
+                                                              const passengerDetails = replaceBrTag(row.passenger_details);
+                                                              if (isMobileView) {
+                                                                return (
+                                                                  <div className="table-row">
+                                                                    <span className="label">Guest(s)</span>
+                                                                    <span className="data" dangerouslySetInnerHTML={{ __html: passengerDetails }}></span>
+                                                                  </div>
+                                                                );
+                                                              } else {
+                                                                return <span dangerouslySetInnerHTML={{ __html: passengerDetails }}></span>; // or return an empty string, or a different JSX element
+                                                              }
+                                                            },
+                                                          },
                                                         { accessor: 'city', title: 'Location', sortable: true, render: (row) => {
                                                             const isMobileView = window.innerWidth <= 768; // adjust the breakpoint value as needed
                                                             if (isMobileView) {
@@ -2640,14 +2826,14 @@ const handleDownload = (value: any) => {
                                                                 <div className="table-row">
                                                                   <span className="label">Booking ID</span>
                                                                   <span className="data "> {' '}
-                                  <a className=" cursor-pointer hover:underline hover:font-bold text-[#785eff]" onClick={() => handleClick(rowData)}>
+                                  <a className=" cursor-pointer hover:underline text-[#785eff]" onClick={() => handleClick(rowData)}>
                                     {rowData.reference_no}
                                   </a></span>
                                                                 </div>
                                                               );
                                                             } else {
                                                               return <span className="data "> {' '}
-                                                              <a className=" cursor-pointer hover:underline hover:font-bold text-[#785eff]" onClick={() => handleClick(rowData)}>
+                                                              <a className=" cursor-pointer hover:underline text-[#785eff]" onClick={() => handleClick(rowData)}>
                                                                 {rowData.reference_no}
                                                               </a></span>; // or return an empty string, or a different JSX element
                                                             }
@@ -2662,11 +2848,11 @@ const handleDownload = (value: any) => {
                                                                     return (
                                                                         <div className="table-row">
                                                                             <span className="label">Rasied by</span>
-                                                                            <span className="data">{row.created_type}</span>
+                                                                            <span className="data">{capitalizeFirstLetter(row.created_type)}</span>
                                                                         </div>
                                                                     );
                                                                 } else {
-                                                                    return row.created_type || 'NA'; // or return an empty string, or a different JSX element
+                                                                    return capitalizeFirstLetter(row.created_type) || 'NA'; // or return an empty string, or a different JSX element
                                                                 }
                                                             },
                                                         },
@@ -2683,6 +2869,22 @@ const handleDownload = (value: any) => {
                                                               return row.user_name; // or return an empty string, or a different JSX element
                                                             }
                                                           }, },
+                                                          {
+                                                            accessor: 'passenger_details', title: 'Guest(s)', sortable: true, render: (row) => {
+                                                              const isMobileView = window.innerWidth <= 768;
+                                                              const passengerDetails = replaceBrTag(row.passenger_details);
+                                                              if (isMobileView) {
+                                                                return (
+                                                                  <div className="table-row">
+                                                                    <span className="label">Guest(s)</span>
+                                                                    <span className="data" dangerouslySetInnerHTML={{ __html: passengerDetails }}></span>
+                                                                  </div>
+                                                                );
+                                                              } else {
+                                                                return <span dangerouslySetInnerHTML={{ __html: passengerDetails }}></span>; // or return an empty string, or a different JSX element
+                                                              }
+                                                            },
+                                                          },
                                                         { accessor: 'city', title: 'Location', sortable: true, render: (row) => {
                                                             const isMobileView = window.innerWidth <= 768; // adjust the breakpoint value as needed
                                                             if (isMobileView) {
@@ -2989,14 +3191,14 @@ const handleDownload = (value: any) => {
                                                                 <div className="table-row">
                                                                   <span className="label">Booking ID</span>
                                                                   <span className="data "> {' '}
-                                  <a className=" cursor-pointer hover:underline hover:font-bold text-[#785eff]" onClick={() => handleClick(rowData)}>
+                                  <a className=" cursor-pointer hover:underline text-[#785eff]" onClick={() => handleClick(rowData)}>
                                     {rowData.reference_no}
                                   </a></span>
                                                                 </div>
                                                               );
                                                             } else {
                                                               return <span className="data "> {' '}
-                                                              <a className=" cursor-pointer hover:underline hover:font-bold text-[#785eff]" onClick={() => handleClick(rowData)}>
+                                                              <a className=" cursor-pointer hover:underline text-[#785eff]" onClick={() => handleClick(rowData)}>
                                                                 {rowData.reference_no}
                                                               </a></span>; // or return an empty string, or a different JSX element
                                                             }
@@ -3011,11 +3213,11 @@ const handleDownload = (value: any) => {
                                                                     return (
                                                                         <div className="table-row">
                                                                             <span className="label">Rasied by</span>
-                                                                            <span className="data">{row.created_type}</span>
+                                                                            <span className="data">{capitalizeFirstLetter(row.created_type)}</span>
                                                                         </div>
                                                                     );
                                                                 } else {
-                                                                    return row.created_type || 'NA'; // or return an empty string, or a different JSX element
+                                                                    return capitalizeFirstLetter(row.created_type) || 'NA'; // or return an empty string, or a different JSX element
                                                                 }
                                                             },
                                                         },
@@ -3032,6 +3234,22 @@ const handleDownload = (value: any) => {
                                                               return row.user_name; // or return an empty string, or a different JSX element
                                                             }
                                                           }, },
+                                                          {
+                                                            accessor: 'passenger_details', title: 'Guest(s)', sortable: true, render: (row) => {
+                                                              const isMobileView = window.innerWidth <= 768;
+                                                              const passengerDetails = replaceBrTag(row.passenger_details);
+                                                              if (isMobileView) {
+                                                                return (
+                                                                  <div className="table-row">
+                                                                    <span className="label">Guest(s)</span>
+                                                                    <span className="data" dangerouslySetInnerHTML={{ __html: passengerDetails }}></span>
+                                                                  </div>
+                                                                );
+                                                              } else {
+                                                                return <span dangerouslySetInnerHTML={{ __html: passengerDetails }}></span>; // or return an empty string, or a different JSX element
+                                                              }
+                                                            },
+                                                          },
                                                         { accessor: 'city', title: 'Location', sortable: true, render: (row) => {
                                                             const isMobileView = window.innerWidth <= 768; // adjust the breakpoint value as needed
                                                             if (isMobileView) {
@@ -3325,14 +3543,14 @@ const handleDownload = (value: any) => {
                                                                 <div className="table-row">
                                                                   <span className="label">Booking ID</span>
                                                                   <span className="data "> {' '}
-                                  <a className=" cursor-pointer hover:underline hover:font-bold text-[#785eff]" onClick={() => handleClick(rowData)}>
+                                  <a className=" cursor-pointer hover:underline text-[#785eff]" onClick={() => handleClick(rowData)}>
                                     {rowData.reference_no}
                                   </a></span>
                                                                 </div>
                                                               );
                                                             } else {
                                                               return <span className="data "> {' '}
-                                                              <a className=" cursor-pointer hover:underline hover:font-bold text-[#785eff]" onClick={() => handleClick(rowData)}>
+                                                              <a className=" cursor-pointer hover:underline text-[#785eff]" onClick={() => handleClick(rowData)}>
                                                                 {rowData.reference_no}
                                                               </a></span>; // or return an empty string, or a different JSX element
                                                             }
@@ -3347,11 +3565,11 @@ const handleDownload = (value: any) => {
                                                                     return (
                                                                         <div className="table-row">
                                                                             <span className="label">Rasied by</span>
-                                                                            <span className="data">{row.created_type}</span>
+                                                                            <span className="data">{capitalizeFirstLetter(row.created_type)}</span>
                                                                         </div>
                                                                     );
                                                                 } else {
-                                                                    return row.created_type || 'NA'; // or return an empty string, or a different JSX element
+                                                                    return capitalizeFirstLetter(row.created_type) || 'NA'; // or return an empty string, or a different JSX element
                                                                 }
                                                             },
                                                         },
@@ -3368,6 +3586,22 @@ const handleDownload = (value: any) => {
                                                               return row.user_name; // or return an empty string, or a different JSX element
                                                             }
                                                           }, },
+                                                          {
+                                                            accessor: 'passenger_details', title: 'Guest(s)', sortable: true, render: (row) => {
+                                                              const isMobileView = window.innerWidth <= 768;
+                                                              const passengerDetails = replaceBrTag(row.passenger_details);
+                                                              if (isMobileView) {
+                                                                return (
+                                                                  <div className="table-row">
+                                                                    <span className="label">Guest(s)</span>
+                                                                    <span className="data" dangerouslySetInnerHTML={{ __html: passengerDetails }}></span>
+                                                                  </div>
+                                                                );
+                                                              } else {
+                                                                return <span dangerouslySetInnerHTML={{ __html: passengerDetails }}></span>; // or return an empty string, or a different JSX element
+                                                              }
+                                                            },
+                                                          },
                                                         { accessor: 'city', title: 'Location', sortable: true, render: (row) => {
                                                             const isMobileView = window.innerWidth <= 768; // adjust the breakpoint value as needed
                                                             if (isMobileView) {
@@ -3552,14 +3786,14 @@ const handleDownload = (value: any) => {
                                                                 <div className="table-row">
                                                                   <span className="label">Booking ID</span>
                                                                   <span className="data "> {' '}
-                                  <a className=" cursor-pointer hover:underline hover:font-bold text-[#785eff]" onClick={() => handleClick(rowData)}>
+                                  <a className=" cursor-pointer hover:underline text-[#785eff]" onClick={() => handleClick(rowData)}>
                                     {rowData.reference_no}
                                   </a></span>
                                                                 </div>
                                                               );
                                                             } else {
                                                               return <span className="data "> {' '}
-                                                              <a className=" cursor-pointer hover:underline hover:font-bold text-[#785eff]" onClick={() => handleClick(rowData)}>
+                                                              <a className=" cursor-pointer hover:underline text-[#785eff]" onClick={() => handleClick(rowData)}>
                                                                 {rowData.reference_no}
                                                               </a></span>; // or return an empty string, or a different JSX element
                                                             }
@@ -3574,11 +3808,11 @@ const handleDownload = (value: any) => {
                                                                     return (
                                                                         <div className="table-row">
                                                                             <span className="label">Rasied by</span>
-                                                                            <span className="data">{row.created_type}</span>
+                                                                            <span className="data">{capitalizeFirstLetter(row.created_type)}</span>
                                                                         </div>
                                                                     );
                                                                 } else {
-                                                                    return row.created_type || 'NA'; // or return an empty string, or a different JSX element
+                                                                    return capitalizeFirstLetter(row.created_type) || 'NA'; // or return an empty string, or a different JSX element
                                                                 }
                                                             },
                                                         },
@@ -3595,6 +3829,22 @@ const handleDownload = (value: any) => {
                                                               return row.user_name; // or return an empty string, or a different JSX element
                                                             }
                                                           }, },
+                                                          {
+                                                            accessor: 'passenger_details', title: 'Guest(s)', sortable: true, render: (row) => {
+                                                              const isMobileView = window.innerWidth <= 768;
+                                                              const passengerDetails = replaceBrTag(row.passenger_details);
+                                                              if (isMobileView) {
+                                                                return (
+                                                                  <div className="table-row">
+                                                                    <span className="label">Guest(s)</span>
+                                                                    <span className="data" dangerouslySetInnerHTML={{ __html: passengerDetails }}></span>
+                                                                  </div>
+                                                                );
+                                                              } else {
+                                                                return <span dangerouslySetInnerHTML={{ __html: passengerDetails }}></span>; // or return an empty string, or a different JSX element
+                                                              }
+                                                            },
+                                                          },
                                                         { accessor: 'city', title: 'Location', sortable: true, render: (row) => {
                                                             const isMobileView = window.innerWidth <= 768; // adjust the breakpoint value as needed
                                                             if (isMobileView) {
@@ -3793,14 +4043,14 @@ const handleDownload = (value: any) => {
                                                                 <div className="table-row">
                                                                   <span className="label">Booking ID</span>
                                                                   <span className="data "> {' '}
-                                  <a className=" cursor-pointer hover:underline hover:font-bold text-[#785eff]" onClick={() => handleClick(rowData)}>
+                                  <a className=" cursor-pointer hover:underline text-[#785eff]" onClick={() => handleClick(rowData)}>
                                     {rowData.reference_no}
                                   </a></span>
                                                                 </div>
                                                               );
                                                             } else {
                                                               return <span className="data "> {' '}
-                                                              <a className=" cursor-pointer hover:underline hover:font-bold text-[#785eff]" onClick={() => handleClick(rowData)}>
+                                                              <a className=" cursor-pointer hover:underline text-[#785eff]" onClick={() => handleClick(rowData)}>
                                                                 {rowData.reference_no}
                                                               </a></span>; // or return an empty string, or a different JSX element
                                                             }
@@ -3815,11 +4065,11 @@ const handleDownload = (value: any) => {
                                                                     return (
                                                                         <div className="table-row">
                                                                             <span className="label">Rasied by</span>
-                                                                            <span className="data">{row.created_type}</span>
+                                                                            <span className="data">{capitalizeFirstLetter(row.created_type)}</span>
                                                                         </div>
                                                                     );
                                                                 } else {
-                                                                    return row.created_type || 'NA'; // or return an empty string, or a different JSX element
+                                                                    return capitalizeFirstLetter(row.created_type) || 'NA'; // or return an empty string, or a different JSX element
                                                                 }
                                                             },
                                                         },
@@ -3836,6 +4086,22 @@ const handleDownload = (value: any) => {
                                                               return row.user_name; // or return an empty string, or a different JSX element
                                                             }
                                                           }, },
+                                                          {
+                                                            accessor: 'passenger_details', title: 'Guest(s)', sortable: true, render: (row) => {
+                                                              const isMobileView = window.innerWidth <= 768;
+                                                              const passengerDetails = replaceBrTag(row.passenger_details);
+                                                              if (isMobileView) {
+                                                                return (
+                                                                  <div className="table-row">
+                                                                    <span className="label">Guest(s)</span>
+                                                                    <span className="data" dangerouslySetInnerHTML={{ __html: passengerDetails }}></span>
+                                                                  </div>
+                                                                );
+                                                              } else {
+                                                                return <span dangerouslySetInnerHTML={{ __html: passengerDetails }}></span>; // or return an empty string, or a different JSX element
+                                                              }
+                                                            },
+                                                          },
                                                         { accessor: 'city', title: 'Location', sortable: true, render: (row) => {
                                                             const isMobileView = window.innerWidth <= 768; // adjust the breakpoint value as needed
                                                             if (isMobileView) {
@@ -4033,14 +4299,14 @@ const handleDownload = (value: any) => {
                                                                 <div className="table-row">
                                                                   <span className="label">Booking ID</span>
                                                                   <span className="data "> {' '}
-                                  <a className=" cursor-pointer hover:underline hover:font-bold text-[#785eff]" onClick={() => handleClick(rowData)}>
+                                  <a className=" cursor-pointer hover:underline text-[#785eff]" onClick={() => handleClick(rowData)}>
                                     {rowData.reference_no}
                                   </a></span>
                                                                 </div>
                                                               );
                                                             } else {
                                                               return <span className="data "> {' '}
-                                                              <a className=" cursor-pointer hover:underline hover:font-bold text-[#785eff]" onClick={() => handleClick(rowData)}>
+                                                              <a className=" cursor-pointer hover:underline text-[#785eff]" onClick={() => handleClick(rowData)}>
                                                                 {rowData.reference_no}
                                                               </a></span>; // or return an empty string, or a different JSX element
                                                             }
@@ -4055,11 +4321,11 @@ const handleDownload = (value: any) => {
                                                                     return (
                                                                         <div className="table-row">
                                                                             <span className="label">Rasied by</span>
-                                                                            <span className="data">{row.created_type}</span>
+                                                                            <span className="data">{capitalizeFirstLetter(row.created_type)}</span>
                                                                         </div>
                                                                     );
                                                                 } else {
-                                                                    return row.created_type || 'NA'; // or return an empty string, or a different JSX element
+                                                                    return capitalizeFirstLetter(row.created_type) || 'NA'; // or return an empty string, or a different JSX element
                                                                 }
                                                             },
                                                         },
@@ -4083,12 +4349,12 @@ const handleDownload = (value: any) => {
                                                                 }
                                                               },
                                                         },
-                                                        { accessor: 'user_name', title: 'SPOC Name', sortable: true ,render: (row) => {
+                                                        { accessor: 'user_name', title: 'Spoc Name', sortable: true ,render: (row) => {
                                                             const isMobileView = window.innerWidth <= 768; // adjust the breakpoint value as needed
                                                             if (isMobileView) {
                                                               return (
                                                                 <div className="table-row">
-                                                                  <span className="label">SPOC Name</span>
+                                                                  <span className="label">Spoc Name</span>
                                                                   <span className="data">{row.user_name}</span>
                                                                 </div>
                                                               );
@@ -4096,6 +4362,22 @@ const handleDownload = (value: any) => {
                                                               return row.user_name; // or return an empty string, or a different JSX element
                                                             }
                                                           },},
+                                                          {
+                                                            accessor: 'passenger_details', title: 'Guest(s)', sortable: true, render: (row) => {
+                                                              const isMobileView = window.innerWidth <= 768;
+                                                              const passengerDetails = replaceBrTag(row.passenger_details);
+                                                              if (isMobileView) {
+                                                                return (
+                                                                  <div className="table-row">
+                                                                    <span className="label">Guest(s)</span>
+                                                                    <span className="data" dangerouslySetInnerHTML={{ __html: passengerDetails }}></span>
+                                                                  </div>
+                                                                );
+                                                              } else {
+                                                                return <span dangerouslySetInnerHTML={{ __html: passengerDetails }}></span>; // or return an empty string, or a different JSX element
+                                                              }
+                                                            },
+                                                          },
                                                           { accessor: 'city', title: 'Location', sortable: true, render: (row) => {
                                                             const isMobileView = window.innerWidth <= 768; // adjust the breakpoint value as needed
                                                             if (isMobileView) {
@@ -4266,14 +4548,14 @@ const handleDownload = (value: any) => {
                                                                 <div className="table-row">
                                                                   <span className="label">Booking ID</span>
                                                                   <span className="data "> {' '}
-                                  <a className=" cursor-pointer hover:underline hover:font-bold text-[#785eff]" onClick={() => handleClick(rowData)}>
+                                  <a className=" cursor-pointer hover:underline text-[#785eff]" onClick={() => handleClick(rowData)}>
                                     {rowData.reference_no}
                                   </a></span>
                                                                 </div>
                                                               );
                                                             } else {
                                                               return <span className="data "> {' '}
-                                                              <a className=" cursor-pointer hover:underline hover:font-bold text-[#785eff]" onClick={() => handleClick(rowData)}>
+                                                              <a className=" cursor-pointer hover:underline text-[#785eff]" onClick={() => handleClick(rowData)}>
                                                                 {rowData.reference_no}
                                                               </a></span>; // or return an empty string, or a different JSX element
                                                             }
@@ -4288,11 +4570,11 @@ const handleDownload = (value: any) => {
                                                                     return (
                                                                         <div className="table-row">
                                                                             <span className="label">Rasied by</span>
-                                                                            <span className="data">{row.created_type}</span>
+                                                                            <span className="data">{capitalizeFirstLetter(row.created_type)}</span>
                                                                         </div>
                                                                     );
                                                                 } else {
-                                                                    return row.created_type || 'NA'; // or return an empty string, or a different JSX element
+                                                                    return capitalizeFirstLetter(row.created_type) || 'NA'; // or return an empty string, or a different JSX element
                                                                 }
                                                             },
                                                         },
@@ -4329,6 +4611,22 @@ const handleDownload = (value: any) => {
                                                               return row.user_name; // or return an empty string, or a different JSX element
                                                             }
                                                           },},
+                                                          {
+                                                            accessor: 'passenger_details', title: 'Guest(s)', sortable: true, render: (row) => {
+                                                              const isMobileView = window.innerWidth <= 768;
+                                                              const passengerDetails = replaceBrTag(row.passenger_details);
+                                                              if (isMobileView) {
+                                                                return (
+                                                                  <div className="table-row">
+                                                                    <span className="label">Guest(s)</span>
+                                                                    <span className="data" dangerouslySetInnerHTML={{ __html: passengerDetails }}></span>
+                                                                  </div>
+                                                                );
+                                                              } else {
+                                                                return <span dangerouslySetInnerHTML={{ __html: passengerDetails }}></span>; // or return an empty string, or a different JSX element
+                                                              }
+                                                            },
+                                                          },
                                                           { accessor: 'city', title: 'Location', sortable: true, render: (row) => {
                                                             const isMobileView = window.innerWidth <= 768; // adjust the breakpoint value as needed
                                                             if (isMobileView) {

@@ -1035,7 +1035,7 @@ const AddBusBookings: React.FC = () => {
                                                                     .filter((emp): emp is Employee => emp !== null && typeof emp === 'object')
                                                                     .map((emp, index) => (
                                                                         <div key={index}>
-                                                                            {emp.people_name} ({emp.people_contact})
+                                                                            {emp.people_name} ({emp.people_contact||'NA'})
                                                                         </div>
                                                                     ))}
                                                             </td>
@@ -1263,7 +1263,7 @@ const AddBusBookings: React.FC = () => {
                             )}
                             <div className="flex flex-row items-center w-full gap-4 mt-5">
                                 <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                    Boarding Point<span>*</span>
+                                    Preferred Boarding Point<span>*</span>
                                 </label>
                                 <div className="sm:flex-row flex-col center w-full">
                                     <Controller

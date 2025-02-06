@@ -25,6 +25,7 @@ interface InputState {
     Comment: string;
 }
 interface PackageData {
+    date_of_journey:string;
     auth_accept_time: string;
     taxivaxi_reject_time: string;
     auth_reject_time: string;
@@ -482,6 +483,55 @@ const ActiveUnassignedTrainDetail: React.FC = () => {
     const Apierrorpage =()=>{
         navigate(`/Approver_2/Train`);
     }
+    const [copied,setcopied] =useState(false);
+const copyToClipboard = () => {
+    const employeeNames = passengerData.map(passengerData =>`${passengerData.people_name}(${passengerData.people_cid})`).join(", ");
+
+    let details=
+    `Booking ID :${Data?.reference_no}
+    Booking Date | Time : ${formatDate(Data?.booking_datetime||'')}
+    Booking Status : ${Data?.booking_status}
+    From City: ${Data?.from_city}
+    To City:${Data?.to_city}
+    Boarding Point: ${Data?.boarding_point}
+    Pickup Date | Time: ${formatDate(Data?.date_of_journey||'')}
+    Employee Details:  ${employeeNames}`;
+    if(Data?.booking_status==='Assigned'){
+    details +=`
+    Assigned Date | Time : ${formatDate(Data?.taxivaxi_assign_time||'')}
+    Coach Type: ${Data?.coach_type_allocated}
+    Train Name: ${Data?.train_name}
+    Train Number:${Data?.train_number}
+    Quota Used:${Data?.quota}
+    PNR Number: ${Data?.pnr_number}
+    `;
+    }
+        
+    
+   
+
+    if (navigator.clipboard) {
+        navigator.clipboard.writeText(details.trim())
+        setcopied(true)
+        setTimeout(() => {
+            setcopied(false);
+          }, 2000); 
+           
+    } else {
+        // Fallback method for older browsers
+        const textArea = document.createElement("textarea");
+        textArea.value = details.trim();
+        document.body.appendChild(textArea);
+        textArea.select();
+        document.execCommand("copy");
+        document.body.removeChild(textArea);
+        setcopied(true)
+        setTimeout(() => {
+            setcopied(false);
+          }, 2000); 
+        // alert("📋 Booking details copied!");
+    }
+};
     return (
         <div className="panel">
             <div className="mb-1">
@@ -582,6 +632,12 @@ const ActiveUnassignedTrainDetail: React.FC = () => {
                     </div>
                 )}
             { renderNavigationButtons()}
+            <div className=" align-right">
+                                    <div className='ml-9'>
+                                    <button onClick={copyToClipboard} className='btn button_color test2  btn-success'>Copy To Clipboard</button>
+                                    <div className='pl-7'>{copied &&(<span className='text-green-500 text-xs'>Copied !</span>)}</div>
+                                </div>
+                                </div>
             {Data && (
                 <div>
                     {loading ? ( // Display loader if loading state is true
@@ -589,7 +645,7 @@ const ActiveUnassignedTrainDetail: React.FC = () => {
                             <IconLoader className="w-full h-12 animate-[spin_2s_linear_infinite] inline-block align-middle ltr:ml-2 rtl:mr-2 shrink-0" />
                         </div>
                     ) : (
-                        <div className="flex flex-wrap justify-center ">
+                        <div className="">
                             {Data.booking_status == 'Pending for Approval' && (
                                 <div className="grid lg:grid-cols-3">
                                     <div className="py-4 px-6  md:py-6 md:px-5 lg:py-4 lg:px-5 ">
@@ -696,7 +752,7 @@ const ActiveUnassignedTrainDetail: React.FC = () => {
                                                                         </tr>
                                                                         <tr>
                                                                             <td className="mb-5 mr-5 table-cell  title">Contact Number</td>
-                                                                            <td className="mb-5 mr-5 table-cell">{passenger.people_contact}</td>
+                                                                            <td className="mb-5 mr-5 table-cell">{passenger.people_contact || 'NA'}</td>
                                                                         </tr>
                                                                         
                                                                     </tbody>
@@ -845,7 +901,7 @@ const ActiveUnassignedTrainDetail: React.FC = () => {
                                                                         </tr>
                                                                         <tr>
                                                                             <td className="mb-5 mr-5 table-cell  title">Contact Number</td>
-                                                                            <td className="mb-5 mr-5 table-cell">{passenger.people_contact}</td>
+                                                                            <td className="mb-5 mr-5 table-cell">{passenger.people_contact || 'NA'}</td>
                                                                         </tr>
                                                                      
                                                                     </tbody>
@@ -994,7 +1050,7 @@ const ActiveUnassignedTrainDetail: React.FC = () => {
                                                                         </tr>
                                                                         <tr>
                                                                             <td className="mb-5 mr-5 table-cell  title">Contact Number</td>
-                                                                            <td className="mb-5 mr-5 table-cell">{passenger.people_contact}</td>
+                                                                            <td className="mb-5 mr-5 table-cell">{passenger.people_contact || 'NA'}</td>
                                                                         </tr>
                                                                       
                                                                     </tbody>
@@ -1151,7 +1207,7 @@ const ActiveUnassignedTrainDetail: React.FC = () => {
                                                                         </tr>
                                                                         <tr>
                                                                             <td className="mb-5 mr-5 table-cell  title">Contact Number</td>
-                                                                            <td className="mb-5 mr-5 table-cell">{passenger.people_contact}</td>
+                                                                            <td className="mb-5 mr-5 table-cell">{passenger.people_contact || 'NA'}</td>
                                                                         </tr>
                                                                       
                                                                     </tbody>
@@ -1308,7 +1364,7 @@ const ActiveUnassignedTrainDetail: React.FC = () => {
                                                                         </tr>
                                                                         <tr>
                                                                             <td className="mb-5 mr-5 table-cell  title">Contact Number</td>
-                                                                            <td className="mb-5 mr-5 table-cell">{passenger.people_contact}</td>
+                                                                            <td className="mb-5 mr-5 table-cell">{passenger.people_contact || 'NA'}</td>
                                                                         </tr>
                                                                        
                                                                     </tbody>
@@ -1617,7 +1673,7 @@ const ActiveUnassignedTrainDetail: React.FC = () => {
                                                                         </tr>
                                                                         <tr>
                                                                             <td className="mb-5 mr-5 table-cell  title">Contact Number</td>
-                                                                            <td className="mb-5 mr-5 table-cell">{passenger.people_contact}</td>
+                                                                            <td className="mb-5 mr-5 table-cell">{passenger.people_contact || 'NA'}</td>
                                                                         </tr>
                                                                        
                                                                     </React.Fragment>
@@ -1745,7 +1801,7 @@ const ActiveUnassignedTrainDetail: React.FC = () => {
                                                                         </tr>
                                                                         <tr>
                                                                             <td className="mb-5 mr-5 table-cell  title">Contact Number</td>
-                                                                            <td className="mb-5 mr-5 table-cell">{passenger.people_contact}</td>
+                                                                            <td className="mb-5 mr-5 table-cell">{passenger.people_contact || 'NA'}</td>
                                                                         </tr>
                                                                         
                                                                     </tbody>

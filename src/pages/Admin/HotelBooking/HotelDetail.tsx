@@ -683,6 +683,55 @@ const ActiveUnassignHotelDetail: React.FC = () => {
     const Apierrorpage =()=>{
         navigate(`/Admin/Hotel`);
     }
+     const [copied,setcopied] =useState(false);
+        const copyToClipboard = () => {
+            const employeeNames = passengerData.map(passengerData =>`${passengerData.people_name}(${passengerData.people_cid})`).join(", ");
+        
+            let details=
+            `Booking ID :${Data?.reference_no}
+            Booking Date | Time : ${formatDate(Data?.booking_date||'')}
+            Booking Status : ${Data?.status}
+            Visiting City: ${Data?.city}
+            NearBy Location City:${Data?.nearby_location}
+            Check-In Date | Time: ${formatDate(Data?.arrival_datetime||'')}
+            Check-Out Date | Time: ${formatDate(Data?.dep_datetime||'')}
+            No. Of Nights: ${Data?.days}
+            Employee Details:  ${employeeNames}`;
+            if(Data?.status==='Assigned' || Data?.status ==='Assigned and Invoice Created'){
+            details +=`
+            Assigned Date | Time : ${formatDate(Data?.taxivaxi_assign_time||'Assigned and Invoice Created')}
+            Hotel Name : ${Data?.assigned_hotel}
+            Hotel Address : ${Data?.assigned_hotel_address}
+            Room Type: ${Data?.assigned_room_type}
+            Hotel Contact : ${Data?.hotel_contact}
+            `;
+            }
+                
+            
+           
+        
+            if (navigator.clipboard) {
+                navigator.clipboard.writeText(details.trim())
+                setcopied(true)
+                setTimeout(() => {
+                    setcopied(false);
+                  }, 2000); 
+                   
+            } else {
+                // Fallback method for older browsers
+                const textArea = document.createElement("textarea");
+                textArea.value = details.trim();
+                document.body.appendChild(textArea);
+                textArea.select();
+                document.execCommand("copy");
+                document.body.removeChild(textArea);
+                setcopied(true)
+                setTimeout(() => {
+                    setcopied(false);
+                  }, 2000); 
+                // alert("📋 Booking details copied!");
+            }
+        };
     // Render details using rowData...
     return (
         <div className="panel">
@@ -876,6 +925,12 @@ const ActiveUnassignHotelDetail: React.FC = () => {
                          <div className='flex flex-wrap justify-center'>
                                  <div className="timeline-container lg:p-5 sm:p-2 md:p-3 mt-1">{renderTimeline()}</div>
                                 </div>
+                                <div className="grid grid-cols-2 ">
+                                    <div className='ml-6'>
+                                    <button onClick={copyToClipboard} className='btn button_color test2  btn-success'>Copy To Clipboard</button>
+                                    <div className='pl-7'>{copied &&(<span className='text-green-500 text-xs'>Copied !</span>)}</div>
+                                </div>
+                                <div>
                             {Data.arrival_datetime && Data.status && new Date() > new Date(Data.arrival_datetime.toString()) && (
                                 <div>
                                     <div className="flex md:items-center md:flex-row flex-col">
@@ -921,7 +976,10 @@ const ActiveUnassignHotelDetail: React.FC = () => {
                                     </div>
                                 </div>
                             )}
-                            <div className="flex flex-wrap justify-center ">
+                            </div>
+                            </div>
+                        
+                            <div className=" ">
                                 {Data.status == 'Approved' && (
                                     <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-3">
                                         <div className="py-4 px-6  md:py-6 md:px-5 lg:py-4 lg:px-5 ">
@@ -1083,7 +1141,7 @@ const ActiveUnassignHotelDetail: React.FC = () => {
                                                                             </tr>
                                                                             <tr>
                                                                                 <td className="mb-5 mr-5 table-cell title">Contact Number</td>
-                                                                                <td className="mb-5 mr-5 table-cell">{passenger.people_contact}</td>
+                                                                                <td className="mb-5 mr-5 table-cell">{passenger.people_contact || 'NA' || 'NA'}</td>
                                                                             </tr>
                                                                             
                                                                         </tbody>
@@ -1288,7 +1346,7 @@ const ActiveUnassignHotelDetail: React.FC = () => {
                                                                             </tr>
                                                                             <tr>
                                                                                 <td className="mb-5 mr-5 table-cell title">Contact Number</td>
-                                                                                <td className="mb-5 mr-5 table-cell">{passenger.people_contact}</td>
+                                                                                <td className="mb-5 mr-5 table-cell">{passenger.people_contact || 'NA' || 'NA'}</td>
                                                                             </tr>
                                                                             
                                                                         </tbody>
@@ -1482,7 +1540,7 @@ const ActiveUnassignHotelDetail: React.FC = () => {
                                                                             </tr>
                                                                             <tr>
                                                                                 <td className="mb-5 mr-5 table-cell title">Contact Number</td>
-                                                                                <td className="mb-5 mr-5 table-cell">{passenger.people_contact}</td>
+                                                                                <td className="mb-5 mr-5 table-cell">{passenger.people_contact || 'NA' || 'NA'}</td>
                                                                             </tr>
                                                                            
                                                                         </tbody>
@@ -1676,7 +1734,7 @@ const ActiveUnassignHotelDetail: React.FC = () => {
                                                                             </tr>
                                                                             <tr>
                                                                                 <td className="mb-5 mr-5 table-cell title">Contact Number</td>
-                                                                                <td className="mb-5 mr-5 table-cell">{passenger.people_contact}</td>
+                                                                                <td className="mb-5 mr-5 table-cell">{passenger.people_contact || 'NA' || 'NA'}</td>
                                                                             </tr>
                                                                           
                                                                         </tbody>
@@ -1882,7 +1940,7 @@ const ActiveUnassignHotelDetail: React.FC = () => {
                                                                             </tr>
                                                                             <tr>
                                                                                 <td className="mb-5 mr-5 table-cell title">Contact Number</td>
-                                                                                <td className="mb-5 mr-5 table-cell">{passenger.people_contact}</td>
+                                                                                <td className="mb-5 mr-5 table-cell">{passenger.people_contact || 'NA' || 'NA'}</td>
                                                                             </tr>
                                                                             
                                                                            
@@ -2096,7 +2154,7 @@ const ActiveUnassignHotelDetail: React.FC = () => {
                                                                             </tr>
                                                                             <tr>
                                                                                 <td className="mb-5 mr-5 table-cell title">Contact Number</td>
-                                                                                <td className="mb-5 mr-5 table-cell">{passenger.people_contact}</td>
+                                                                                <td className="mb-5 mr-5 table-cell">{passenger.people_contact || 'NA' || 'NA'}</td>
                                                                             </tr>
                                                                            
                                                                         </tbody>
@@ -2308,7 +2366,7 @@ const ActiveUnassignHotelDetail: React.FC = () => {
                                                                             </tr>
                                                                             <tr>
                                                                                 <td className="mb-5 mr-5 table-cell title">Contact Number</td>
-                                                                                <td className="mb-5 mr-5 table-cell">{passenger.people_contact}</td>
+                                                                                <td className="mb-5 mr-5 table-cell">{passenger.people_contact || 'NA' || 'NA'}</td>
                                                                             </tr>
                                                                           
                                                                         </tbody>
@@ -2574,7 +2632,7 @@ const ActiveUnassignHotelDetail: React.FC = () => {
                                                                             </tr>
                                                                             <tr>
                                                                                 <td className="mb-5 mr-5 table-cell title">Contact Number</td>
-                                                                                <td className="mb-5 mr-5 table-cell">{passenger.people_contact}</td>
+                                                                                <td className="mb-5 mr-5 table-cell">{passenger.people_contact || 'NA' || 'NA'}</td>
                                                                             </tr>
                                                                            
                                                                         </tbody>
@@ -2909,7 +2967,7 @@ const ActiveUnassignHotelDetail: React.FC = () => {
                                                                             </tr>
                                                                             <tr>
                                                                                 <td className="mb-5 mr-5 table-cell title">Contact Number</td>
-                                                                                <td className="mb-5 mr-5 table-cell">{passenger.people_contact}</td>
+                                                                                <td className="mb-5 mr-5 table-cell">{passenger.people_contact || 'NA' || 'NA'}</td>
                                                                             </tr>
                                                                             
                                                                            
@@ -3088,7 +3146,7 @@ const ActiveUnassignHotelDetail: React.FC = () => {
                                                                             </tr>
                                                                             <tr>
                                                                                 <td className="mb-5 mr-5 table-cell title">Contact Number</td>
-                                                                                <td className="mb-5 mr-5 table-cell">{passenger.people_contact}</td>
+                                                                                <td className="mb-5 mr-5 table-cell">{passenger.people_contact || 'NA' || 'NA'}</td>
                                                                             </tr>
                                                                           
                                                                         </tbody>
@@ -3301,7 +3359,7 @@ const ActiveUnassignHotelDetail: React.FC = () => {
                                                                             </tr>
                                                                             <tr>
                                                                                 <td className="mb-5 mr-5 table-cell title">Contact Number</td>
-                                                                                <td className="mb-5 mr-5 table-cell">{passenger.people_contact}</td>
+                                                                                <td className="mb-5 mr-5 table-cell">{passenger.people_contact || 'NA' || 'NA'}</td>
                                                                             </tr>
                                                                            
                                                                         </tbody>
@@ -3509,7 +3567,7 @@ const ActiveUnassignHotelDetail: React.FC = () => {
                                                                             </tr>
                                                                             <tr>
                                                                                 <td className="mb-5 mr-5 table-cell title">Contact Number</td>
-                                                                                <td className="mb-5 mr-5 table-cell">{passenger.people_contact}</td>
+                                                                                <td className="mb-5 mr-5 table-cell">{passenger.people_contact || 'NA' || 'NA'}</td>
                                                                             </tr>
                                                                            
                                                                         </tbody>

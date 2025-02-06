@@ -1190,7 +1190,7 @@ const AddBusBookings: React.FC = () => {
                             )}
                             <div className="flex flex-row items-center w-full gap-4 mt-3">
                                 <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                    Boarding Point<span >*</span>
+                                    Preferred Boarding Point<span >*</span>
                                 </label>
                                 <div className="sm:flex-row flex-col center w-full">
                                     <Controller

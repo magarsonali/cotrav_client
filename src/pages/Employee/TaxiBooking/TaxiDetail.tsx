@@ -860,7 +860,7 @@ const ActiveUnassignedTaxiDetail: React.FC = () => {
                             </Dialog>
                         </Transition>
                     </div>
-                    <div className="flex flex-center justify-center">
+                    <div className="">
                         {loading ? ( // Display loader if loading state is true
                             <div className="loader custom-loader item-center justify-center">
                                 <IconLoader className="w-full h-12 animate-[spin_2s_linear_infinite] inline-block align-middle ltr:ml-2 rtl:mr-2 shrink-0" />
@@ -909,7 +909,7 @@ const ActiveUnassignedTaxiDetail: React.FC = () => {
                                 )}
                                 </div>
                                 </div>
-                                <div className="flex flex-wrap justify-center  ">
+                                <div className=" ">
                                     {Data && (
                                         <div>
                                             {Data.status == 'Cancelled By TaxiVaxi' && (
@@ -1140,7 +1140,7 @@ const ActiveUnassignedTaxiDetail: React.FC = () => {
                                                                                             </tr>
                                                                                             <tr>
                                                                                                 <td className="mb-5 mr-5 table-cell title">Contact Number</td>
-                                                                                                <td className="mb-5 mr-5 table-cell">{passenger.people_contact}</td>
+                                                                                                <td className="mb-5 mr-5 table-cell">{passenger.people_contact || 'NA'}</td>
                                                                                             </tr>
                                                                                             
                                                                                         </React.Fragment>
@@ -1382,7 +1382,7 @@ const ActiveUnassignedTaxiDetail: React.FC = () => {
                                                                                             </tr>
                                                                                             <tr>
                                                                                                 <td className="mb-5 mr-5 table-cell title">Contact Number</td>
-                                                                                                <td className="mb-5 mr-5 table-cell">{passenger.people_contact}</td>
+                                                                                                <td className="mb-5 mr-5 table-cell">{passenger.people_contact || 'NA'}</td>
                                                                                             </tr>
                                                                                            
                                                                                         </React.Fragment>
@@ -1592,7 +1592,7 @@ const ActiveUnassignedTaxiDetail: React.FC = () => {
                                                                                             </tr>
                                                                                             <tr>
                                                                                                 <td className="mb-5 mr-5 table-cell title">Contact Number</td>
-                                                                                                <td className="mb-5 mr-5 table-cell">{passenger.people_contact}</td>
+                                                                                                <td className="mb-5 mr-5 table-cell">{passenger.people_contact || 'NA'}</td>
                                                                                             </tr>
                                                                                             
                                                                                         </React.Fragment>
@@ -1799,7 +1799,7 @@ const ActiveUnassignedTaxiDetail: React.FC = () => {
                                                                                             </tr>
                                                                                             <tr>
                                                                                                 <td className="mb-5 mr-5 table-cell title">Contact Number</td>
-                                                                                                <td className="mb-5 mr-5 table-cell">{passenger.people_contact}</td>
+                                                                                                <td className="mb-5 mr-5 table-cell">{passenger.people_contact || 'NA'}</td>
                                                                                             </tr>
                                                                                            
                                                                                         </React.Fragment>
@@ -2042,7 +2042,7 @@ const ActiveUnassignedTaxiDetail: React.FC = () => {
                                                                                             </tr>
                                                                                             <tr>
                                                                                                 <td className="mb-5 mr-5 table-cell title">Contact Number</td>
-                                                                                                <td className="mb-5 mr-5 table-cell">{passenger.people_contact}</td>
+                                                                                                <td className="mb-5 mr-5 table-cell">{passenger.people_contact || 'NA'}</td>
                                                                                             </tr>
                                                                                             
                                                                                         </React.Fragment>

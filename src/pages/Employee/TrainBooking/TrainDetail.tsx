@@ -857,7 +857,7 @@ const copyToClipboard = () => {
                 )}
              
             </div>
-            <div className="flex flex-wrap justify-center">
+            <div className="">
                 {Data && (
                     <div>
                         {loading ? ( // Display loader if loading state is true
@@ -903,7 +903,7 @@ const copyToClipboard = () => {
                                                             )}
                                 </div>
                                 </div>
-                            <div className="flex flex-wrap justify-center ">
+                            <div className=" ">
                                 {Data.booking_status == 'Pending for Approval' && (
                                     <div className="grid md:grid-cols-3 lg:grid-cols-3">
                                         <div className=" py-4 px-6  md:py-6 md:px-5 lg:py-4 lg:px-5 ">
@@ -1013,7 +1013,7 @@ const copyToClipboard = () => {
                                                                             </tr>
                                                                             <tr>
                                                                                 <td className="mb-5 mr-5 table-cell title">Contact Number</td>
-                                                                                <td className="mb-5 mr-5 table-cell">{passenger.people_contact}</td>
+                                                                                <td className="mb-5 mr-5 table-cell">{passenger.people_contact || 'NA'}</td>
                                                                             </tr>
                                                                           
                                                                         </tbody>
@@ -1193,7 +1193,7 @@ const copyToClipboard = () => {
                                                                             </tr>
                                                                             <tr>
                                                                                 <td className="mb-5 mr-5 table-cell title">Contact Number</td>
-                                                                                <td className="mb-5 mr-5 table-cell">{passenger.people_contact}</td>
+                                                                                <td className="mb-5 mr-5 table-cell">{passenger.people_contact || 'NA'}</td>
                                                                             </tr>
                                                                             
                                                                         </tbody>
@@ -1373,7 +1373,7 @@ const copyToClipboard = () => {
                                                                             </tr>
                                                                             <tr>
                                                                                 <td className="mb-5 mr-5 table-cell title">Contact Number</td>
-                                                                                <td className="mb-5 mr-5 table-cell">{passenger.people_contact}</td>
+                                                                                <td className="mb-5 mr-5 table-cell">{passenger.people_contact || 'NA'}</td>
                                                                             </tr>
                                                          
                                                                         </tbody>
@@ -1562,7 +1562,7 @@ const copyToClipboard = () => {
                                                                             </tr>
                                                                             <tr>
                                                                                 <td className="mb-5 mr-5 table-cell title">Contact Number</td>
-                                                                                <td className="mb-5 mr-5 table-cell">{passenger.people_contact}</td>
+                                                                                <td className="mb-5 mr-5 table-cell">{passenger.people_contact || 'NA'}</td>
                                                                             </tr>
                                                                           
                                                                         </tbody>
@@ -1751,7 +1751,7 @@ const copyToClipboard = () => {
                                                                             </tr>
                                                                             <tr>
                                                                                 <td className="mb-5 mr-5 table-cell title">Contact Number</td>
-                                                                                <td className="mb-5 mr-5 table-cell">{passenger.people_contact}</td>
+                                                                                <td className="mb-5 mr-5 table-cell">{passenger.people_contact || 'NA'}</td>
                                                                             </tr>
                                                                            
                                                                         </tbody>
@@ -2115,7 +2115,7 @@ const copyToClipboard = () => {
                                                                             </tr>
                                                                             <tr>
                                                                                 <td className="mb-5 mr-5 table-cell title">Contact Number</td>
-                                                                                <td className="mb-5 mr-5 table-cell">{passenger.people_contact}</td>
+                                                                                <td className="mb-5 mr-5 table-cell">{passenger.people_contact || 'NA'}</td>
                                                                             </tr>
                                                                            
                                                                         </React.Fragment>
@@ -2247,7 +2247,7 @@ const copyToClipboard = () => {
                                                                             </tr>
                                                                             <tr>
                                                                                 <td className="mb-5 mr-5 table-cell title">Contact Number</td>
-                                                                                <td className="mb-5 mr-5 table-cell">{passenger.people_contact}</td>
+                                                                                <td className="mb-5 mr-5 table-cell">{passenger.people_contact || 'NA'}</td>
                                                                             </tr>
                                                                            
                                                                         </tbody>

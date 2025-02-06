@@ -20,7 +20,7 @@ import IconX from '../../../components/Icon/IconX';
 
 interface InputState {
     [key: string]: string | undefined;
-    spoc_comment: string;
+    // spoc_comment: string;
     bookingReason: string;
     from_city: string;
     to_city: string;
@@ -206,7 +206,7 @@ const AddTaxiBookings: React.FC = () => {
     }, []);
 
     const [inputValues, setInputValues] = useState({
-        spoc_comment: '',
+        // spoc_comment: '',
         Return_DateTime: '',
         bookingReason: '',
         numberOfEmployees: '',
@@ -438,7 +438,7 @@ const AddTaxiBookings: React.FC = () => {
                 formData.append('from_city', FromCity);
                 formData.append('to_city', ToCity);
                 formData.append('departure_date', departureDate);
-                formData.append('spoc_comment', inputValues.spoc_comment);
+                // formData.append('spoc_comment', inputValues.spoc_comment);
                 formData.append('preferred_flight', inputValues.Preferred);
                 formData.append('ass_code', inputValues.assessment_code);
                 formData.append('assessment_city', inputValues.assessment_city);
@@ -798,7 +798,7 @@ const AddTaxiBookings: React.FC = () => {
         setModal1(false);
         setModal2(false);
     }
-    const requiredFields = ["Trip_Type", "class", "from_city", "to_city", "departure_date", "spoc_comment", "Preferred", "bookingReason"];
+    const requiredFields = ["Trip_Type", "class", "from_city", "to_city", "departure_date", "Preferred", "bookingReason"];
 
     // Check if all required fields are filled
     const checkAllFieldsFilled = () => {
@@ -1115,10 +1115,10 @@ const AddTaxiBookings: React.FC = () => {
                                                                 <td className='mb-2 mr-2 preview text-xs title'>Preferred Flight</td>
                                                                 <td className='mb-2 mr-2 preview text-xs'>{inputValues.Preferred}</td>
                                                             </tr>
-                                                            <tr>
+                                                            {/* <tr>
                                                                 <td className='mb-2 mr-2 preview text-xs title'>Comment</td>
                                                                 <td className='mb-2 mr-2 preview text-xs'>{inputValues.spoc_comment}</td>
-                                                            </tr>
+                                                            </tr> */}
                                                             <tr>
                                                                 <td className='mb-2 mr-2 preview text-xs title'>Booking Reason</td>
                                                                 <td className='mb-2 mr-2 preview text-xs'>{inputValues.bookingReason}</td>
@@ -1445,7 +1445,7 @@ const AddTaxiBookings: React.FC = () => {
                                                 </div>
                                             </div>
                                         )}
-                                        <div className="flex flex-row items-center w-full gap-4 mt-5">
+                                        {/* <div className="flex flex-row items-center w-full gap-4 mt-5">
                                             <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                                 Comment<span>*</span>
                                             </label>
@@ -1463,10 +1463,10 @@ const AddTaxiBookings: React.FC = () => {
                                                     }} />
                                                 {errors.spoc_comment && <p style={{ color: 'red', fontSize: '10px' }}>{String(errors.spoc_comment.message)}</p>}
                                             </div>
-                                        </div>
+                                        </div> */}
                                         <div className="flex flex-row items-center w-full gap-4 mt-5">
                                             <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                                Preferred Flight<span>*</span>
+                                                Preferred Flight / Time<span>*</span>
                                             </label>
                                             <div className="sm:flex-row flex-col center w-full">
                                                 <input

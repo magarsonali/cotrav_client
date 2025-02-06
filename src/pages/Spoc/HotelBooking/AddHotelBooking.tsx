@@ -751,7 +751,7 @@ const AddHotelBookings: React.FC = () => {
                             formData.append(`id_proof_no_${index + 1}`, (emp as Employee).id_proof_no);
                         }
                     });
-                    console.log('Form Data:', formData.toString());
+                    // console.log('Form Data:', formData.toString());
                     // console.log(inputValues.pickupDateTime);
                     const confirmation = await Swal.fire({
                         title: 'Confirm Booking',
@@ -775,7 +775,7 @@ const AddHotelBookings: React.FC = () => {
                             body: formData.toString(),
                         });
                         const data = await response.json();
-
+                        console.log(data)
                         if (response.ok && data.success === '1') {
                             const message = data.response.Message;
 
@@ -837,7 +837,7 @@ const AddHotelBookings: React.FC = () => {
                             formData.append(`id_proof_no_${index + 1}`, (emp as Employee).id_proof_no);
                         }
                     });
-                    console.log('Form Data:', formData.toString());
+                    // console.log('Form Data:', formData.toString());
                     // console.log(inputValues.pickupDateTime);
                     const confirmation = await Swal.fire({
                         title: 'Confirm Booking',
@@ -862,6 +862,7 @@ const AddHotelBookings: React.FC = () => {
                         });
 
                         const data = await response.json();
+                        console.log(data)
                         if (response.ok && data.success === '1') {
                             const message = data.response.Message;
 
@@ -926,7 +927,7 @@ const AddHotelBookings: React.FC = () => {
                         customClass: 'sweet-alerts',
                     });
 
-                    // console.log(inputValues.pickupDateTime);
+                    // console.log(formatDate.toString());
 
                     if (confirmation.isConfirmed) {
                         const response = await fetch(`${API_BASE_URL}/hotels/addHotelBooking`, {
@@ -938,6 +939,7 @@ const AddHotelBookings: React.FC = () => {
                         });
 
                         const data = await response.json();
+                        console.log(data)
                         if (response.ok && data.success === '1') {
                             const message = data.response.Message;
 
@@ -1067,7 +1069,7 @@ const AddHotelBookings: React.FC = () => {
     
             return `${formattedDay} ${formattedMonth} ${formattedYear} | ${formattedHours}:${formattedMinutes} ${formattedPeriod}`;
         } catch (error) {
-            console.error('Error formatting date:', error);
+            // console.error('Error formatting date:', error);
             return 'Invalid Date';
         }
     }
@@ -1178,7 +1180,7 @@ const AddHotelBookings: React.FC = () => {
                                                                     .filter((emp): emp is Employee => emp !== null && typeof emp === 'object')
                                                                     .map((emp, index) => (
                                                                         <div key={index}>
-                                                                            {emp.people_name} ({emp.people_contact})
+                                                                            {emp.people_name} ({emp.people_contact || 'NA'})
                                                                         </div>
                                                                     ))}
                                                             </td>

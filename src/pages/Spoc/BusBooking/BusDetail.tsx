@@ -1257,7 +1257,7 @@ const ActveUnassignBustDetail: React.FC = () => {
                             )}
                             </div>
                             </div>
-                            <div className="flex flex-wrap  ">
+                            <div className="">
 
                                 {Data.is_invoice == 1 && Data.booking_status == 'Assigned' && (
                                     <div className="grid grid-cols-1 md:grid-cols-12 lg:grid-cols-12  ">
@@ -1485,7 +1485,7 @@ const ActveUnassignBustDetail: React.FC = () => {
                                                                             </tr>
                                                                             <tr>
                                                                                 <td className="mb-5 mr-5 table-cell title">Contact Number</td>
-                                                                                <td className="mb-5 mr-5 table-cell">{passenger.people_contact}</td>
+                                                                                <td className="mb-5 mr-5 table-cell">{passenger.people_contact || 'NA'}</td>
                                                                             </tr>
                                                                             
                                                                             <tr>
@@ -1640,7 +1640,7 @@ const ActveUnassignBustDetail: React.FC = () => {
                                                                             </React.Fragment>
                                                                         ))}
                                                                         <tr>
-                                                                            <td className="mb-5 mr-5 table-cell title">Pickup Time Range</td>
+                                                                            <td className="mb-5 mr-5 table-cell title">Requested Time Range</td>
                                                                             <td className="mb-5 mr-5 table-cell">{formatDateTime(Data.time_range)}</td>
                                                                         </tr>
 
@@ -1842,7 +1842,7 @@ const ActveUnassignBustDetail: React.FC = () => {
                                                                                 </tr>
                                                                                 <tr>
                                                                                     <td className="mb-5 mr-5 table-cell title">Contact Number</td>
-                                                                                    <td className="mb-5 mr-5 table-cell">{passenger.people_contact}</td>
+                                                                                    <td className="mb-5 mr-5 table-cell">{passenger.people_contact || 'NA'}</td>
                                                                                 </tr>
                                                                                
                                                                                 
@@ -1918,7 +1918,7 @@ const ActveUnassignBustDetail: React.FC = () => {
                                                                     <td className="mb-5 mr-5 table-cell">{Data.boarding_point}</td>
                                                                 </tr>
                                                                 <tr>
-                                                                    <td className="mb-5 mr-5 table-cell title">Pickup Time Range</td>
+                                                                    <td className="mb-5 mr-5 table-cell title">Requested Time Range</td>
                                                                     <td className="mb-5 mr-5 table-cell">{formatDateTime(Data.time_range)}</td>
                                                                 </tr>
                                                                 <tr>
@@ -2032,7 +2032,7 @@ const ActveUnassignBustDetail: React.FC = () => {
                                                                             </tr>
                                                                             <tr>
                                                                                 <td className="mb-5 mr-5 table-cell title">Contact Number</td>
-                                                                                <td className="mb-5 mr-5 table-cell">{passenger.people_contact}</td>
+                                                                                <td className="mb-5 mr-5 table-cell">{passenger.people_contact || 'NA' }</td>
                                                                             </tr>
                                                                            
                                                                         </React.Fragment>
@@ -2106,7 +2106,7 @@ const ActveUnassignBustDetail: React.FC = () => {
                                                                     <td className="mb-5 mr-5 table-cell">{Data.boarding_point}</td>
                                                                 </tr>
                                                                 <tr>
-                                                                    <td className="mb-5 mr-5 table-cell title">Pickup Time Range</td>
+                                                                    <td className="mb-5 mr-5 table-cell title">Requested Time Range</td>
                                                                     <td className="mb-5 mr-5 table-cell">{formatDateTime(Data.time_range)}</td>
                                                                 </tr>
                                                                 <tr>
@@ -2240,7 +2240,7 @@ const ActveUnassignBustDetail: React.FC = () => {
                                                                             </tr>
                                                                             <tr>
                                                                                 <td className="mb-5 mr-5 table-cell title">Contact Number</td>
-                                                                                <td className="mb-5 mr-5 table-cell">{passenger.people_contact}</td>
+                                                                                <td className="mb-5 mr-5 table-cell">{passenger.people_contact || 'NA'}</td>
                                                                             </tr>
                                                                             
                                                                         </React.Fragment>
@@ -2314,7 +2314,7 @@ const ActveUnassignBustDetail: React.FC = () => {
                                                                     <td className="mb-5 mr-5 table-cell">{Data.boarding_point}</td>
                                                                 </tr>
                                                                 <tr>
-                                                                    <td className="mb-5 mr-5 table-cell title">Pickup Time Range</td>
+                                                                    <td className="mb-5 mr-5 table-cell title">Requested Time Range</td>
                                                                     <td className="mb-5 mr-5 table-cell">{formatDateTime(Data.time_range)}</td>
                                                                 </tr>
                                                                 <tr>
@@ -2448,7 +2448,7 @@ const ActveUnassignBustDetail: React.FC = () => {
                                                                             </tr>
                                                                             <tr>
                                                                                 <td className="mb-5 mr-5 table-cell title">Contact Number</td>
-                                                                                <td className="mb-5 mr-5 table-cell">{passenger.people_contact}</td>
+                                                                                <td className="mb-5 mr-5 table-cell">{passenger.people_contact || 'NA'}</td>
                                                                             </tr>
                                                                             
                                                                         </React.Fragment>
@@ -2528,7 +2528,7 @@ const ActveUnassignBustDetail: React.FC = () => {
                                                                     <td className="mb-5 mr-5 table-cell">{Data.boarding_point}</td>
                                                                 </tr>
                                                                 <tr>
-                                                                    <td className="mb-5 mr-5 table-cell title">Pickup Time Range</td>
+                                                                    <td className="mb-5 mr-5 table-cell title">Requested Time Range</td>
                                                                     <td className="mb-5 mr-5 table-cell">{formatDateTime(Data.time_range)}</td>
                                                                 </tr>
                                                                 <tr>
@@ -2662,7 +2662,7 @@ const ActveUnassignBustDetail: React.FC = () => {
                                                                             </tr>
                                                                             <tr>
                                                                                 <td className="mb-5 mr-5 table-cell title">Contact Number</td>
-                                                                                <td className="mb-5 mr-5 table-cell">{passenger.people_contact}</td>
+                                                                                <td className="mb-5 mr-5 table-cell">{passenger.people_contact || 'NA'}</td>
                                                                             </tr>
                                                                            
                                                                         </React.Fragment>
@@ -2745,7 +2745,7 @@ const ActveUnassignBustDetail: React.FC = () => {
                                                                     <td className="mb-5 mr-5 table-cell">{Data.boarding_point}</td>
                                                                 </tr>
                                                                 <tr>
-                                                                    <td className="mb-5 mr-5 table-cell title">Pickup Time Range</td>
+                                                                    <td className="mb-5 mr-5 table-cell title">Requested Time Range</td>
                                                                     <td className="mb-5 mr-5 table-cell">{formatDateTime(Data.time_range)}</td>
                                                                 </tr>
                                                                 <tr>
@@ -2879,7 +2879,7 @@ const ActveUnassignBustDetail: React.FC = () => {
                                                                             </tr>
                                                                             <tr>
                                                                                 <td className="mb-5 mr-5 table-cell title">Contact Number</td>
-                                                                                <td className="mb-5 mr-5 table-cell">{passenger.people_contact}</td>
+                                                                                <td className="mb-5 mr-5 table-cell">{passenger.people_contact || 'NA'}</td>
                                                                             </tr>
                                                                             
                                                                         </React.Fragment>
@@ -2955,7 +2955,7 @@ const ActveUnassignBustDetail: React.FC = () => {
                                                                     <td className="mb-5 mr-5 table-cell">{Data.boarding_point}</td>
                                                                 </tr>
                                                                 <tr>
-                                                                    <td className="mb-5 mr-5 table-cell title">Pickup Time Range</td>
+                                                                    <td className="mb-5 mr-5 table-cell title">Requested Time Range</td>
                                                                     <td className="mb-5 mr-5 table-cell">{formatDateTime(Data.time_range)}</td>
                                                                 </tr>
                                                                 <tr>
@@ -3090,7 +3090,7 @@ const ActveUnassignBustDetail: React.FC = () => {
                                                                             </tr>
                                                                             <tr>
                                                                                 <td className="mb-5 mr-5 table-cell title">Contact Number</td>
-                                                                                <td className="mb-5 mr-5 table-cell">{passenger.people_contact}</td>
+                                                                                <td className="mb-5 mr-5 table-cell">{passenger.people_contact || 'NA'}</td>
                                                                             </tr>
                                                                            
                                                                         </React.Fragment>
@@ -3169,7 +3169,7 @@ const ActveUnassignBustDetail: React.FC = () => {
                                                                     <td className="mb-5 mr-5 table-cell">{Data.boarding_point}</td>
                                                                 </tr>
                                                                 <tr>
-                                                                    <td className="mb-5 mr-5 table-cell title">Pickup Time Range</td>
+                                                                    <td className="mb-5 mr-5 table-cell title">Requested Time Range</td>
                                                                     <td className="mb-5 mr-5 table-cell">{formatDateTime(Data.time_range)}</td>
                                                                 </tr>
                                                                 <tr>
@@ -3304,7 +3304,7 @@ const ActveUnassignBustDetail: React.FC = () => {
                                                                             </tr>
                                                                             <tr>
                                                                                 <td className="mb-5 mr-5 table-cell title">Contact Number</td>
-                                                                                <td className="mb-5 mr-5 table-cell">{passenger.people_contact}</td>
+                                                                                <td className="mb-5 mr-5 table-cell">{passenger.people_contact || 'NA'}</td>
                                                                             </tr>
                                                                             <tr>
                                                                                 <td className="mb-5 mr-5 table-cell title">Govt. ID Type | Number</td>

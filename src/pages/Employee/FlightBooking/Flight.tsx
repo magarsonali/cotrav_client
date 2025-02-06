@@ -47,7 +47,8 @@ const Flight: React.FC = () => {
     const [archivedData, setArchivedData] = useState<RowData[]>([]);
     const [cancelledData, setCancelledData] = useState<RowData[]>([]);
     const [search, setSearch] = useState('');
-    const [sortStatus, setSortStatus] = useState<DataTableSortStatus>({ columnAccessor: 'bookingId', direction: 'asc' });
+   const [sortStatus, setSortStatus] = useState<DataTableSortStatus>({ columnAccessor: 'booking_datetime', direction: 'desc' });
+       const [JourneysortStatus, setJourneySortStatus] = useState<DataTableSortStatus>({ columnAccessor: 'departure_date', direction: 'asc' });
     const access_token=localStorage.getItem("employee_access_token");
     const employee_has_employee_booking_access = localStorage.getItem('employee_has_employee_booking_access');
     const employee_admin_id = localStorage.getItem('employee_admin_id');
@@ -179,36 +180,30 @@ const Flight: React.FC = () => {
     };
 
     useEffect(() => {
-        setPage(1);
-    }, [pageSize]);
+      // Step 1: Sort the Current records by booking date
+      const sortedData = [...currentRecords].sort((a, b) => {
+          const dateA = new Date(a.booking_date).getTime();
+          const dateB = new Date(b.booking_date).getTime();
+  
+          if (isNaN(dateA) || isNaN(dateB)) return 0; // Handle invalid dates
+  
+          return JourneysortStatus.direction === 'asc' ? dateA - dateB : dateB - dateA;
+      });
+  
+      // Step 2: Apply search filter on the sorted data
+      const filteredData = sortedData.filter((item) => 
+          Object.values(item).some((value) => 
+              value?.toString().toLowerCase().includes(search.toLowerCase())
+          )
+      );
+  
+      // Step 3: Apply pagination on the filtered data
+      const from = (page - 1) * pageSize;
+      const to = from + pageSize;
+      setCurrentData(filteredData.slice(from, to));
+  }, [JourneysortStatus, search, page, pageSize, currentRecords]);
+  
 
-    useEffect(() => {
-        const from = (page - 1) * pageSize;
-        const to = from + pageSize;
-        setCurrentData([...currentRecords.slice(from, to)]);
-    }, [page, pageSize, currentRecords]);
-
-    useEffect(() => {
-        const filteredData = currentRecords.filter((item) => {
-            return Object.values(item).some((value) => value?.toString().toLowerCase().includes(search.toLowerCase()));
-          });
-        setCurrentData(filteredData.slice(0, pageSize));
-        setPage(1);
-    }, [search]);
-
-    useEffect(() => {
-        const sortedData = [...currentRecords].sort((a, b) => {
-            if (a[sortStatus.columnAccessor] < b[sortStatus.columnAccessor]) {
-                return sortStatus.direction === 'asc' ? -1 : 1;
-            }
-            if (a[sortStatus.columnAccessor] > b[sortStatus.columnAccessor]) {
-                return sortStatus.direction === 'asc' ? 1 : -1;
-            }
-            return 0;
-        });
-        setCurrentData(sortedData.slice(0, pageSize));
-        setPage(1);
-    }, [sortStatus]);
 
     const handleActionClick = (rowData: RowData) => {
         // Navigate to home page with data
@@ -264,36 +259,30 @@ const Flight: React.FC = () => {
     };
 
     useEffect(() => {
-        setPage(1);
-    }, [pageSize]);
+      // Step 1: Sort the archived records by booking date
+      const sortedData = [...upcomingRecords].sort((a, b) => {
+          const dateA = new Date(a.departure_date).getTime();
+          const dateB = new Date(b.departure_date).getTime();
+  
+          if (isNaN(dateA) || isNaN(dateB)) return 0; // Handle invalid dates
+  
+          return JourneysortStatus.direction === 'asc' ? dateA - dateB : dateB - dateA;
+      });
+  
+      // Step 2: Apply search filter on the sorted data
+      const filteredData = sortedData.filter((item) => 
+          Object.values(item).some((value) => 
+              value?.toString().toLowerCase().includes(search.toLowerCase())
+          )
+      );
+  
+      // Step 3: Apply pagination on the filtered data
+      const from = (page - 1) * pageSize;
+      const to = from + pageSize;
+      setUpcomingData(filteredData.slice(from, to));
+  }, [JourneysortStatus, search, page, pageSize, upcomingRecords]);
+  
 
-    useEffect(() => {
-        const from = (page - 1) * pageSize;
-        const to = from + pageSize;
-        setUpcomingData([...upcomingRecords.slice(from, to)]);
-    }, [page, pageSize, upcomingRecords]);
-
-    useEffect(() => {
-        const filteredData = upcomingRecords.filter((item) => {
-            return Object.values(item).some((value) => value?.toString().toLowerCase().includes(search.toLowerCase()));
-          });
-        setUpcomingData(filteredData.slice(0, pageSize));
-        setPage(1);
-    }, [search]);
-
-    useEffect(() => {
-        const sortedData = [...upcomingRecords].sort((a, b) => {
-            if (a[sortStatus.columnAccessor] < b[sortStatus.columnAccessor]) {
-                return sortStatus.direction === 'asc' ? -1 : 1;
-            }
-            if (a[sortStatus.columnAccessor] > b[sortStatus.columnAccessor]) {
-                return sortStatus.direction === 'asc' ? 1 : -1;
-            }
-            return 0;
-        });
-        setUpcomingData(sortedData.slice(0, pageSize));
-        setPage(1);
-    }, [sortStatus]);
 
     const handleActionClick1 = (rowData: RowData) => {
         // Navigate to home page with data
@@ -348,36 +337,30 @@ const Flight: React.FC = () => {
     };
 
     useEffect(() => {
-        setPage(1);
-    }, [pageSize]);
-
-    useEffect(() => {
-        const from = (page - 1) * pageSize;
-        const to = from + pageSize;
-        setArchivedData([...archivedRecords.slice(from, to)]);
-    }, [page, pageSize, archivedRecords]);
-
-    useEffect(() => {
-        const filteredData = archivedRecords.filter((item) =>{
-            return Object.values(item).some((value) => value?.toString().toLowerCase().includes(search.toLowerCase()));
-          });
-        setArchivedData(filteredData.slice(0, pageSize));
-        setPage(1);
-    }, [search]);
-
-    useEffect(() => {
-        const sortedData = [...archivedRecords].sort((a, b) => {
-            if (a[sortStatus.columnAccessor] < b[sortStatus.columnAccessor]) {
-                return sortStatus.direction === 'asc' ? -1 : 1;
-            }
-            if (a[sortStatus.columnAccessor] > b[sortStatus.columnAccessor]) {
-                return sortStatus.direction === 'asc' ? 1 : -1;
-            }
-            return 0;
-        });
-        setArchivedData(sortedData.slice(0, pageSize));
-        setPage(1);
-    }, [sortStatus]);
+      // Step 1: Sort the archived records by booking date
+      const sortedData = [...archivedRecords].sort((a, b) => {
+          const dateA = new Date(a.booking_datetime).getTime();
+          const dateB = new Date(b.booking_datetime).getTime();
+  
+          if (isNaN(dateA) || isNaN(dateB)) return 0; // Handle invalid dates
+  
+          return sortStatus.direction === 'asc' ? dateA - dateB : dateB - dateA;
+      });
+  
+      // Step 2: Apply search filter on the sorted data
+      const filteredData = sortedData.filter((item) => 
+          Object.values(item).some((value) => 
+              value?.toString().toLowerCase().includes(search.toLowerCase())
+          )
+      );
+  
+      // Step 3: Apply pagination on the filtered data
+      const from = (page - 1) * pageSize;
+      const to = from + pageSize;
+      setArchivedData(filteredData.slice(from, to));
+  }, [sortStatus, search, page, pageSize, archivedRecords]);
+  
+   
 
     const handleActionClick2 = (rowData: RowData) => {
         // Navigate to home page with data
@@ -432,36 +415,39 @@ const Flight: React.FC = () => {
     };
 
     useEffect(() => {
-        setPage(1);
-    }, [pageSize]);
+      // Step 1: Sort the archived records by booking date
+      const sortedData = [...cancelledRecords].sort((a, b) => {
+          const dateA = new Date(a.booking_datetime).getTime();
+          const dateB = new Date(b.booking_datetime).getTime();
+  
+          if (isNaN(dateA) || isNaN(dateB)) return 0; // Handle invalid dates
+  
+          return sortStatus.direction === 'asc' ? dateA - dateB : dateB - dateA;
+      });
+  
+      // Step 2: Apply search filter on the sorted data
+      const filteredData = sortedData.filter((item) => 
+          Object.values(item).some((value) => 
+              value?.toString().toLowerCase().includes(search.toLowerCase())
+          )
+      );
+  
+      // Step 3: Apply pagination on the filtered data
+      const from = (page - 1) * pageSize;
+      const to = from + pageSize;
+      setCancelledData(filteredData.slice(from, to));
+  }, [sortStatus, search, page, pageSize, cancelledRecords]);
+  
 
-    useEffect(() => {
-        const from = (page - 1) * pageSize;
-        const to = from + pageSize;
-        setCancelledData([...cancelledRecords.slice(from, to)]);
-    }, [page, pageSize, cancelledRecords]);
+   
+    //Datatable Sorting
+   
 
-    useEffect(() => {
-        const filteredData = cancelledRecords.filter((item) => {
-            return Object.values(item).some((value) => value?.toString().toLowerCase().includes(search.toLowerCase()));
-          });
-        setCancelledData(filteredData.slice(0, pageSize));
-        setPage(1);
-    }, [search]);
-
-    useEffect(() => {
-        const sortedData = [...cancelledRecords].sort((a, b) => {
-            if (a[sortStatus.columnAccessor] < b[sortStatus.columnAccessor]) {
-                return sortStatus.direction === 'asc' ? -1 : 1;
-            }
-            if (a[sortStatus.columnAccessor] > b[sortStatus.columnAccessor]) {
-                return sortStatus.direction === 'asc' ? 1 : -1;
-            }
-            return 0;
-        });
-        setCancelledData(sortedData.slice(0, pageSize));
-        setPage(1);
-    }, [sortStatus]);
+const capitalizeFirstLetter = (text: string | null | undefined) => {
+  if (!text) return 'NA'; // Handle null/undefined cases
+  return text.charAt(0).toUpperCase() + text.slice(1);
+}
+  
 
     const handleActionClick3 = (rowData: RowData) => {
         // Navigate to home page with data
@@ -627,14 +613,14 @@ const Flight: React.FC = () => {
                                                         <div className="table-row">
                                                           <span className="label">Booking ID </span>
                                                           <span className="data "> {' '}
-                                  <a className=" cursor-pointer hover:underline hover:font-bold text-[#785eff]" onClick={() => handleActionClick(rowData)}>
+                                  <a className=" cursor-pointer hover:underline text-[#785eff]" onClick={() => handleActionClick(rowData)}>
                                     {rowData.reference_no}
                                   </a></span>
                                                         </div>
                                                       );
                                                     } else {
                                                       return     <span className="data "> {' '}
-                                                      <a className=" cursor-pointer hover:underline hover:font-bold text-[#785eff]" onClick={() => handleActionClick(rowData)}>
+                                                      <a className=" cursor-pointer hover:underline text-[#785eff]" onClick={() => handleActionClick(rowData)}>
                                                         {rowData.reference_no}
                                                       </a></span>; // or return an empty string, or a different JSX element
                                                     }
@@ -649,11 +635,11 @@ const Flight: React.FC = () => {
                                                             return (
                                                                 <div className="table-row">
                                                                     <span className="label">Rasied by</span>
-                                                                    <span className="data">{row.created_type|| 'NA'}</span>
+                                                                    <span className="data">{capitalizeFirstLetter(row.created_type|| 'NA')}</span>
                                                                 </div>
                                                             );
                                                         } else {
-                                                            return row.created_type|| 'NA'; // or return an empty string, or a different JSX element
+                                                            return capitalizeFirstLetter(row.created_type|| 'NA'); // or return an empty string, or a different JSX element
                                                         }
                                                     },
                                                 },
@@ -727,7 +713,7 @@ const Flight: React.FC = () => {
                                                         const isMobileView = window.innerWidth <= 768;
                                                         const companystatus= ()=> {
                                                             if (rowData.status_company === 'Approved') {
-                                                                return <span style={{ color: 'green' }}>Approved</span>;
+                                                                return <><span style={{ color: 'green' }}>Approved</span><p>({rowData.auth_accept_time === '0000-00-00 00:00:00' || rowData.auth_accept_time === 'NA' || rowData.auth_accept_time === null ? 'NA' : formatDate(rowData.auth_accept_time)})</p></>;
                                                             
                                                             } else if (rowData.status_company === 'Cancelled | Approver') {
                                                                 return <span style={{ color: 'red' }}>Cancelled|Approver</span>;
@@ -755,7 +741,7 @@ const Flight: React.FC = () => {
                                                         const isMobileView = window.innerWidth <= 768;
                                                         const cotravstatus= ()=> {
                                                             if (rowData.status_tv === 'Assigned') {
-                                                                return <span style={{ color: 'green' }}>Assigned</span>;
+                                                                return <><span style={{ color: 'green' }}>Assigned</span><p>({formatDate(rowData.taxivaxi_assign_time)})</p></>;
                                                             
                                                             } else if (rowData.status_tv === 'NA') {
                                                                 return <span style={{ color: 'Black' }}>NA</span>;
@@ -804,8 +790,8 @@ const Flight: React.FC = () => {
                                             onPageChange={(p) => setPage(p)}
                                             recordsPerPageOptions={PAGE_SIZES}
                                             onRecordsPerPageChange={setPageSize}
-                                            sortStatus={sortStatus}
-                                            onSortStatusChange={setSortStatus}
+                                            sortStatus={JourneysortStatus}
+                                            onSortStatusChange={setJourneySortStatus}
                                             minHeight={200}
                                             paginationText={({ from, to, totalRecords }) => `Showing ${from} to ${to} of ${totalRecords} entries`}
                                         />
@@ -839,14 +825,14 @@ const Flight: React.FC = () => {
                                                         <div className="table-row">
                                                           <span className="label">Booking ID </span>
                                                           <span className="data "> {' '}
-                                  <a className=" cursor-pointer hover:underline hover:font-bold text-[#785eff]" onClick={() => handleActionClick(rowData)}>
+                                  <a className=" cursor-pointer hover:underline text-[#785eff]" onClick={() => handleActionClick(rowData)}>
                                     {rowData.reference_no}
                                   </a></span>
                                                         </div>
                                                       );
                                                     } else {
                                                       return     <span className="data "> {' '}
-                                                      <a className=" cursor-pointer hover:underline hover:font-bold text-[#785eff]" onClick={() => handleActionClick(rowData)}>
+                                                      <a className=" cursor-pointer hover:underline text-[#785eff]" onClick={() => handleActionClick(rowData)}>
                                                         {rowData.reference_no}
                                                       </a></span>; // or return an empty string, or a different JSX element
                                                     }
@@ -861,11 +847,11 @@ const Flight: React.FC = () => {
                                                             return (
                                                                 <div className="table-row">
                                                                     <span className="label">Rasied by</span>
-                                                                    <span className="data">{row.created_type|| 'NA'}</span>
+                                                                    <span className="data">{capitalizeFirstLetter(row.created_type|| 'NA')}</span>
                                                                 </div>
                                                             );
                                                         } else {
-                                                            return row.created_type|| 'NA'; // or return an empty string, or a different JSX element
+                                                            return capitalizeFirstLetter(row.created_type|| 'NA'); // or return an empty string, or a different JSX element
                                                         }
                                                     },
                                                 },
@@ -939,7 +925,7 @@ const Flight: React.FC = () => {
                                                         const isMobileView = window.innerWidth <= 768;
                                                         const companystatus= ()=> {
                                                             if (rowData.status_company === 'Approved') {
-                                                                return <span style={{ color: 'green' }}>Approved</span>;
+                                                                return <><span style={{ color: 'green' }}>Approved</span><p>({rowData.auth_accept_time === '0000-00-00 00:00:00' || rowData.auth_accept_time === 'NA' || rowData.auth_accept_time === null ? 'NA' : formatDate(rowData.auth_accept_time)})</p></>;
                                                             
                                                             } else if (rowData.status_company === "Pending for Approval") {
                                                                 return <span style={{ color: 'orange' }}>Approval | Pending</span>;
@@ -966,13 +952,13 @@ const Flight: React.FC = () => {
                                                         const isMobileView = window.innerWidth <= 768;
                                                         const cotravstatus= ()=> {
                                                             if (rowData.status_tv === 'Assigned') {
-                                                                return <span style={{ color: 'green' }}>Assigned</span>;
+                                                                return <><span style={{ color: 'green' }}>Assigned</span><p>({formatDate(rowData.taxivaxi_assign_time)})</p></>;
                                                             
                                                             } else if (rowData.status_tv === 'Pending') {
                                                                 return <span style={{ color: 'Orange' }}>Pending</span>;
                                                             } 
                                                             else if (rowData.status_tv === 'Accepted') {
-                                                                return <span style={{ color: 'Blue' }}>Accepted</span>;
+                                                                return <><span style={{ color: 'Blue' }}>Accepted</span><p>({formatDate(rowData.taxivaxi_accept_time)})</p></>;
                                                             } else if (rowData.status_tv === 'NA') {
                                                                 return <span style={{ color: 'Black' }}>NA</span>;
                                                             } 
@@ -1020,8 +1006,8 @@ const Flight: React.FC = () => {
                                             onPageChange={(p) => setPage(p)}
                                             recordsPerPageOptions={PAGE_SIZES}
                                             onRecordsPerPageChange={setPageSize}
-                                            sortStatus={sortStatus}
-                                            onSortStatusChange={setSortStatus}
+                                            sortStatus={JourneysortStatus}
+                                            onSortStatusChange={setJourneySortStatus}
                                             minHeight={200}
                                             paginationText={({ from, to, totalRecords }) => `Showing ${from} to ${to} of ${totalRecords} entries`}
                                         />
@@ -1055,14 +1041,14 @@ const Flight: React.FC = () => {
                                                         <div className="table-row">
                                                           <span className="label">Booking ID </span>
                                                           <span className="data "> {' '}
-                                  <a className=" cursor-pointer hover:underline hover:font-bold text-[#785eff]" onClick={() => handleActionClick(rowData)}>
+                                  <a className=" cursor-pointer hover:underline text-[#785eff]" onClick={() => handleActionClick(rowData)}>
                                     {rowData.reference_no}
                                   </a></span>
                                                         </div>
                                                       );
                                                     } else {
                                                       return     <span className="data "> {' '}
-                                                      <a className=" cursor-pointer hover:underline hover:font-bold text-[#785eff]" onClick={() => handleActionClick(rowData)}>
+                                                      <a className=" cursor-pointer hover:underline text-[#785eff]" onClick={() => handleActionClick(rowData)}>
                                                         {rowData.reference_no}
                                                       </a></span>; // or return an empty string, or a different JSX element
                                                     }
@@ -1077,11 +1063,11 @@ const Flight: React.FC = () => {
                                                             return (
                                                                 <div className="table-row">
                                                                     <span className="label">Rasied by</span>
-                                                                    <span className="data">{row.created_type|| 'NA'}</span>
+                                                                    <span className="data">{capitalizeFirstLetter(row.created_type|| 'NA')}</span>
                                                                 </div>
                                                             );
                                                         } else {
-                                                            return row.created_type|| 'NA'; // or return an empty string, or a different JSX element
+                                                            return capitalizeFirstLetter(row.created_type|| 'NA'); // or return an empty string, or a different JSX element
                                                         }
                                                     },
                                                 },
@@ -1155,7 +1141,7 @@ const Flight: React.FC = () => {
                                                         const isMobileView = window.innerWidth <= 768;
                                                         const companystatus= ()=> {
                                                             if (rowData.status_company === 'Approved') {
-                                                                return <span style={{ color: 'green' }}>Approved</span>;
+                                                                return <><span style={{ color: 'green' }}>Approved</span><p>({rowData.auth_accept_time === '0000-00-00 00:00:00' || rowData.auth_accept_time === 'NA' || rowData.auth_accept_time === null ? 'NA' : formatDate(rowData.auth_accept_time)})</p></>;
                                                             
                                                             }else if (rowData.status_company === "Pending for Approval") {
                                                                 return <span style={{ color: 'orange' }}>Approval Pending</span>;
@@ -1185,12 +1171,12 @@ const Flight: React.FC = () => {
                                                         const isMobileView = window.innerWidth <= 768;
                                                         const cotravstatus= ()=> {
                                                             if (rowData.status_tv === 'Assigned') {
-                                                                return <span style={{ color: 'green' }}>Assigned</span>;
+                                                                return <><span style={{ color: 'green' }}>Assigned</span><p>({formatDate(rowData.taxivaxi_assign_time)})</p></>;
                                                             
                                                             }else if (rowData.status_tv === 'Pending') {
                                                                 return <span style={{ color: 'orange' }}>Pending</span>;
                                                             } else if (rowData.status_tv === 'Accepted') {
-                                                              return <span style={{ color: 'Blue' }}>Accepted</span>;
+                                                              return <><span style={{ color: 'Blue' }}>Accepted</span><p>({formatDate(rowData.taxivaxi_accept_time)})</p></>;
                                                           }  else if (rowData.status_tv === 'NA') {
                                                                 return <span style={{ color: 'Black' }}>NA</span>;
                                                             } 
@@ -1273,14 +1259,14 @@ const Flight: React.FC = () => {
                                                         <div className="table-row">
                                                           <span className="label">Booking ID </span>
                                                           <span className="data "> {' '}
-                                  <a className=" cursor-pointer hover:underline hover:font-bold text-[#785eff]" onClick={() => handleActionClick(rowData)}>
+                                  <a className=" cursor-pointer hover:underline text-[#785eff]" onClick={() => handleActionClick(rowData)}>
                                     {rowData.reference_no}
                                   </a></span>
                                                         </div>
                                                       );
                                                     } else {
                                                       return     <span className="data "> {' '}
-                                                      <a className=" cursor-pointer hover:underline hover:font-bold text-[#785eff]" onClick={() => handleActionClick(rowData)}>
+                                                      <a className=" cursor-pointer hover:underline text-[#785eff]" onClick={() => handleActionClick(rowData)}>
                                                         {rowData.reference_no}
                                                       </a></span>; // or return an empty string, or a different JSX element
                                                     }
@@ -1295,11 +1281,11 @@ const Flight: React.FC = () => {
                                                             return (
                                                                 <div className="table-row">
                                                                     <span className="label">Rasied by</span>
-                                                                    <span className="data">{row.created_type|| 'NA'}</span>
+                                                                    <span className="data">{capitalizeFirstLetter(row.created_type|| 'NA')}</span>
                                                                 </div>
                                                             );
                                                         } else {
-                                                            return row.created_type|| 'NA'; // or return an empty string, or a different JSX element
+                                                            return capitalizeFirstLetter(row.created_type|| 'NA'); // or return an empty string, or a different JSX element
                                                         }
                                                     },
                                                 },
@@ -1373,16 +1359,16 @@ const Flight: React.FC = () => {
                                                         const isMobileView = window.innerWidth <= 768;
                                                         const companystatus= ()=> {
                                                             if (rowData.status_company === 'Approved') {
-                                                                return <span style={{ color: 'green' }}>Approved</span>;
+                                                                return <><span style={{ color: 'green' }}>Approved</span><p>({rowData.auth_accept_time === '0000-00-00 00:00:00' || rowData.auth_accept_time === 'NA' || rowData.auth_accept_time === null ? 'NA' : formatDate(rowData.auth_accept_time)})</p></>;
                                                             
                                                             } else if (rowData.status_company === 'Cancelled | Approver') {
                                                                 return <span style={{ color: 'red' }}>Cancelled|Approver</span>;
                                                             } else if (rowData.status_company === 'Cancelled | SPOC') {
-                                                                return <span style={{ color: 'red' }}>Cancelled | SPOC</span>;
+                                                                return <><span style={{ color: 'red' }}>Cancelled | SPOC</span><p>({rowData.spoc_cancel_date === '0000-00-00 00:00:00' || rowData.spoc_cancel_date === 'NA' || rowData.spoc_cancel_date === null ? 'NA' : formatDate(rowData.spoc_cancel_date)})</p></>;
                                                             } else if (rowData.status_company === 'NA') {
                                                                 return <span style={{ color: 'Black' }}>NA</span>;
                                                             }else if (rowData.status_company === 'Rejected | Approver') {
-                                                                return <span style={{ color: 'RED' }}>Rejected | Approver</span>;
+                                                                return <><span style={{ color: 'red' }}>Rejected|Approver</span><p>({rowData.auth_reject_time === '0000-00-00 00:00:00' || rowData.auth_reject_time === 'NA' || rowData.rauth_reject_time === null ? 'NA' : formatDate(rowData.auth_reject_time)})</p></>;
                                                             }
                                                         }
                                                         if (isMobileView) {
@@ -1411,7 +1397,7 @@ const Flight: React.FC = () => {
                                                             }else if (rowData.status_tv === 'Pending') {
                                                                 return <span style={{ color: 'Orange    ' }}>Pending</span>;
                                                             } else if (rowData.status_tv === "Rejected") {
-                                                                return <span style={{ color: 'Red' }}>Rejected</span>;
+                                                                return <><span style={{ color: 'Red' }}>Rejected</span><p>({formatDate(rowData.taxivaxi_reject_time)})</p></>;
                                                             }
                                                         }
                                                         if (isMobileView) {

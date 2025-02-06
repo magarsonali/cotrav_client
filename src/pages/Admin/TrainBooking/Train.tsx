@@ -104,7 +104,8 @@ const Train: React.FC = () => {
   const access_token = localStorage.getItem("admin_access_token");
 
   const [search, setSearch] = useState('');
-  const [sortStatus, setSortStatus] = useState<DataTableSortStatus>({ columnAccessor: 'reference_no', direction: 'asc' });
+  const [sortStatus, setSortStatus] = useState<DataTableSortStatus>({ columnAccessor: 'booking_datetime', direction: 'desc' });
+  const [JourneysortStatus, setJourneySortStatus] = useState<DataTableSortStatus>({ columnAccessor: 'date_of_journey', direction: 'asc' });
   const [loading, setLoading] = useState(true); // State to track loading
   const [assessment, setAssessment] = useState<Assessment_code[]>([]);
   const admin_id = localStorage.getItem("admin_admin_id");
@@ -522,293 +523,408 @@ const Train: React.FC = () => {
   }, [pageSize]);
 
   //Unassigned
+
+  useEffect(() => {
+    // Ensure the data is sorted initially and when data updates
+    const sortedData = [...unassignedRecords].sort((a, b) =>
+      new Date(b.date_of_journey).getTime() - new Date(a.date_of_journey).getTime()
+    );
+    setUnAssignedRecordsData(sortedData.slice(0, pageSize));
+  }, [unassignedRecords]);
+  
   useEffect(() => {
     const from = (page - 1) * pageSize;
     const to = from + pageSize;
-    setUnAssignedRecordsData([...unassignedRecords.slice(from, to)]);
-  }, [page, pageSize, unassignedRecords]);
-
+  
+    const sortedData = [...unassignedRecords].sort((a, b) =>
+      JourneysortStatus.direction === 'asc'
+        ? new Date(a[JourneysortStatus.columnAccessor]).getTime() - new Date(b[JourneysortStatus.columnAccessor]).getTime()
+        : new Date(b[JourneysortStatus.columnAccessor]).getTime() - new Date(a[JourneysortStatus.columnAccessor]).getTime()
+    );
+  
+    setUnAssignedRecordsData(sortedData.slice(from, to));
+  }, [page, pageSize, unassignedRecords, JourneysortStatus]);
+  
   useEffect(() => {
-    const filteredData = unassignedRecords.filter((item) => {
-      return Object.values(item).some((value) => value?.toString().toLowerCase().includes(search.toLowerCase()));
-    });
-    setUnAssignedRecordsData(filteredData.slice(0, pageSize));
+    const filteredData = unassignedRecords.filter((item) =>
+      Object.values(item).some((value) =>
+        value?.toString().toLowerCase().includes(search.toLowerCase())
+      )
+    );
+  
+    const sortedData = [...filteredData].sort((a, b) =>
+      JourneysortStatus.direction === 'asc'
+        ? new Date(a[JourneysortStatus.columnAccessor]).getTime() - new Date(b[JourneysortStatus.columnAccessor]).getTime()
+        : new Date(b[JourneysortStatus.columnAccessor]).getTime() - new Date(a[JourneysortStatus.columnAccessor]).getTime()
+    );
+  
+    setUnAssignedRecordsData(sortedData.slice(0, pageSize));
     setPage(1);
-  }, [search]);
+  }, [search, unassignedRecords, JourneysortStatus]);
 
-  useEffect(() => {
+useEffect(() => {
     const sortedData = [...unassignedRecords].sort((a, b) => {
-      if (a[sortStatus.columnAccessor] < b[sortStatus.columnAccessor]) {
-        return sortStatus.direction === 'asc' ? -1 : 1;
-      }
-      if (a[sortStatus.columnAccessor] > b[sortStatus.columnAccessor]) {
-        return sortStatus.direction === 'asc' ? 1 : -1;
-      }
-      return 0;
+        if (a[sortStatus.columnAccessor] < b[sortStatus.columnAccessor]) {
+            return sortStatus.direction === 'asc' ? -1 : 1;
+        }
+        if (a[sortStatus.columnAccessor] > b[sortStatus.columnAccessor]) {
+            return sortStatus.direction === 'asc' ? 1 : -1;
+        }
+        return 0;
     });
     setUnAssignedRecordsData(sortedData.slice(0, pageSize));
     setPage(1);
-  }, [sortStatus]);
+}, [sortStatus, pageSize]);
 
-  //assigned
+//assigned
+
+useEffect(() => {
+// Ensure the data is sorted initially and when data updates
+const sortedData = [...assignedRecords].sort((a, b) =>
+  new Date(b.date_of_journey).getTime() - new Date(a.date_of_journey).getTime()
+);
+setAssignedRecordsData(sortedData.slice(0, pageSize));
+}, [assignedRecords]);
+
+useEffect(() => {
+const from = (page - 1) * pageSize;
+const to = from + pageSize;
+
+const sortedData = [...assignedRecords].sort((a, b) =>
+  JourneysortStatus.direction === 'asc'
+    ? new Date(a[JourneysortStatus.columnAccessor]).getTime() - new Date(b[JourneysortStatus.columnAccessor]).getTime()
+    : new Date(b[JourneysortStatus.columnAccessor]).getTime() - new Date(a[JourneysortStatus.columnAccessor]).getTime()
+);
+
+setAssignedRecordsData(sortedData.slice(from, to));
+}, [page, pageSize, assignedRecords, JourneysortStatus]);
+
+useEffect(() => {
+const filteredData = assignedRecords.filter((item) =>
+  Object.values(item).some((value) =>
+    value?.toString().toLowerCase().includes(search.toLowerCase())
+  )
+);
+
+const sortedData = [...filteredData].sort((a, b) =>
+  JourneysortStatus.direction === 'asc'
+    ? new Date(a[JourneysortStatus.columnAccessor]).getTime() - new Date(b[JourneysortStatus.columnAccessor]).getTime()
+    : new Date(b[JourneysortStatus.columnAccessor]).getTime() - new Date(a[JourneysortStatus.columnAccessor]).getTime()
+);
+
+setAssignedRecordsData(sortedData.slice(0, pageSize));
+setPage(1);
+}, [search, assignedRecords, JourneysortStatus]);
+
+//Archived
+useEffect(() => {
+    // Ensure the data is sorted initially and when data updates
+    const sortedData = [...archivedRecords].sort((a, b) =>
+      new Date(b.booking_datetime).getTime() - new Date(a.booking_datetime).getTime()
+    );
+    setArchivedRecordsData(sortedData.slice(0, pageSize));
+  }, [archivedRecords]);
+  
   useEffect(() => {
     const from = (page - 1) * pageSize;
     const to = from + pageSize;
-    setAssignedRecordsData([...assignedRecords.slice(from, to)]);
-  }, [page, pageSize, assignedRecords]);
-
+  
+    const sortedData = [...archivedRecords].sort((a, b) =>
+      sortStatus.direction === 'asc'
+        ? new Date(a[sortStatus.columnAccessor]).getTime() - new Date(b[sortStatus.columnAccessor]).getTime()
+        : new Date(b[sortStatus.columnAccessor]).getTime() - new Date(a[sortStatus.columnAccessor]).getTime()
+    );
+  
+    setArchivedRecordsData(sortedData.slice(from, to));
+  }, [page, pageSize, archivedRecords, sortStatus]);
+  
   useEffect(() => {
-    const filteredData = assignedRecords.filter((item) => {
-      return Object.values(item).some((value) => value?.toString().toLowerCase().includes(search.toLowerCase()));
-    });
-    setAssignedRecordsData(filteredData.slice(0, pageSize));
-    setPage(1);
-  }, [search]);
-
-  useEffect(() => {
-    const sortedData = [...assignedRecords].sort((a, b) => {
-      if (a[sortStatus.columnAccessor] < b[sortStatus.columnAccessor]) {
-        return sortStatus.direction === 'asc' ? -1 : 1;
-      }
-      if (a[sortStatus.columnAccessor] > b[sortStatus.columnAccessor]) {
-        return sortStatus.direction === 'asc' ? 1 : -1;
-      }
-      return 0;
-    });
-    setAssignedRecordsData(sortedData.slice(0, pageSize));
-    setPage(1);
-  }, [sortStatus]);
-
-  //Archived
-  useEffect(() => {
-    const from = (page - 1) * pageSize;
-    const to = from + pageSize;
-    setArchivedRecordsData([...archivedRecords.slice(from, to)]);
-  }, [page, pageSize, archivedRecords]);
-
-  useEffect(() => {
-    const filteredData = archivedRecords.filter((item) => {
-      return Object.values(item).some((value) => value?.toString().toLowerCase().includes(search.toLowerCase()));
-    });
-    setArchivedRecordsData(filteredData.slice(0, pageSize));
-    setPage(1);
-  }, [search]);
-
-  useEffect(() => {
-    const sortedData = [...archivedRecords].sort((a, b) => {
-      if (a[sortStatus.columnAccessor] < b[sortStatus.columnAccessor]) {
-        return sortStatus.direction === 'asc' ? -1 : 1;
-      }
-      if (a[sortStatus.columnAccessor] > b[sortStatus.columnAccessor]) {
-        return sortStatus.direction === 'asc' ? 1 : -1;
-      }
-      return 0;
-    });
+    const filteredData = archivedRecords.filter((item) =>
+      Object.values(item).some((value) =>
+        value?.toString().toLowerCase().includes(search.toLowerCase())
+      )
+    );
+  
+    const sortedData = [...filteredData].sort((a, b) =>
+      sortStatus.direction === 'asc'
+        ? new Date(a[sortStatus.columnAccessor]).getTime() - new Date(b[sortStatus.columnAccessor]).getTime()
+        : new Date(b[sortStatus.columnAccessor]).getTime() - new Date(a[sortStatus.columnAccessor]).getTime()
+    );
+  
     setArchivedRecordsData(sortedData.slice(0, pageSize));
     setPage(1);
-  }, [sortStatus]);
+  }, [search, archivedRecords, sortStatus]);
 
-  //Reject
-  useEffect(() => {
-    const from = (page - 1) * pageSize;
-    const to = from + pageSize;
-    setRejectedRecordsData([...rejectedRecords.slice(from, to)]);
-  }, [page, pageSize, rejectedRecords]);
-
-  useEffect(() => {
-    const filteredData = rejectedRecords.filter((item) => {
-      return Object.values(item).some((value) => value?.toString().toLowerCase().includes(search.toLowerCase()));
-    });
-    setRejectedRecordsData(filteredData.slice(0, pageSize));
-    setPage(1);
-  }, [search]);
-
-  useEffect(() => {
-    const sortedData = [...rejectedRecords].sort((a, b) => {
-      if (a[sortStatus.columnAccessor] < b[sortStatus.columnAccessor]) {
-        return sortStatus.direction === 'asc' ? -1 : 1;
-      }
-      if (a[sortStatus.columnAccessor] > b[sortStatus.columnAccessor]) {
-        return sortStatus.direction === 'asc' ? 1 : -1;
-      }
-      return 0;
-    });
+//Reject
+useEffect(() => {
+    // Ensure the data is sorted initially and when data updates
+    const sortedData = [...rejectedRecords].sort((a, b) =>
+      new Date(b.booking_datetime).getTime() - new Date(a.booking_datetime).getTime()
+    );
     setRejectedRecordsData(sortedData.slice(0, pageSize));
-    setPage(1);
-  }, [sortStatus]);
-  //unbilled
+  }, [rejectedRecords]);
+  
   useEffect(() => {
     const from = (page - 1) * pageSize;
     const to = from + pageSize;
-    setUnbilledRecordsData([...unbilledRecords.slice(from, to)]);
-  }, [page, pageSize, unbilledRecords]);
-
+  
+    const sortedData = [...rejectedRecords].sort((a, b) =>
+      sortStatus.direction === 'asc'
+        ? new Date(a[sortStatus.columnAccessor]).getTime() - new Date(b[sortStatus.columnAccessor]).getTime()
+        : new Date(b[sortStatus.columnAccessor]).getTime() - new Date(a[sortStatus.columnAccessor]).getTime()
+    );
+  
+    setRejectedRecordsData(sortedData.slice(from, to));
+  }, [page, pageSize, rejectedRecords, sortStatus]);
+  
   useEffect(() => {
-    const filteredData = unbilledRecords.filter((item) => {
-      return Object.values(item).some((value) => value?.toString().toLowerCase().includes(search.toLowerCase()));
-    });
-    setUnbilledRecordsData(filteredData.slice(0, pageSize));
+    const filteredData = rejectedRecords.filter((item) =>
+      Object.values(item).some((value) =>
+        value?.toString().toLowerCase().includes(search.toLowerCase())
+      )
+    );
+  
+    const sortedData = [...filteredData].sort((a, b) =>
+      sortStatus.direction === 'asc'
+        ? new Date(a[sortStatus.columnAccessor]).getTime() - new Date(b[sortStatus.columnAccessor]).getTime()
+        : new Date(b[sortStatus.columnAccessor]).getTime() - new Date(a[sortStatus.columnAccessor]).getTime()
+    );
+  
+    setArchivedRecordsData(sortedData.slice(0, pageSize));
     setPage(1);
-  }, [search]);
-
+  }, [search, rejectedRecords, sortStatus]);
+//unbilled
+useEffect(() => {
+    // Ensure the data is sorted initially and when data updates
+    const sortedData = [...unbilledRecords].sort((a, b) =>
+      new Date(b.booking_datetime).getTime() - new Date(a.booking_datetime).getTime()
+    );
+    setUnbilledRecordsData(sortedData.slice(0, pageSize));
+  }, [unbilledRecords]);
+  
   useEffect(() => {
-    const sortedData = [...unbilledRecords].sort((a, b) => {
-      if (a[sortStatus.columnAccessor] < b[sortStatus.columnAccessor]) {
-        return sortStatus.direction === 'asc' ? -1 : 1;
-      }
-      if (a[sortStatus.columnAccessor] > b[sortStatus.columnAccessor]) {
-        return sortStatus.direction === 'asc' ? 1 : -1;
-      }
-      return 0;
-    });
+    const from = (page - 1) * pageSize;
+    const to = from + pageSize;
+  
+    const sortedData = [...unbilledRecords].sort((a, b) =>
+      sortStatus.direction === 'asc'
+        ? new Date(a[sortStatus.columnAccessor]).getTime() - new Date(b[sortStatus.columnAccessor]).getTime()
+        : new Date(b[sortStatus.columnAccessor]).getTime() - new Date(a[sortStatus.columnAccessor]).getTime()
+    );
+  
+    setUnbilledRecordsData(sortedData.slice(from, to));
+  }, [page, pageSize, unbilledRecords, sortStatus]);
+  
+  useEffect(() => {
+    const filteredData = unbilledRecords.filter((item) =>
+      Object.values(item).some((value) =>
+        value?.toString().toLowerCase().includes(search.toLowerCase())
+      )
+    );
+  
+    const sortedData = [...filteredData].sort((a, b) =>
+      sortStatus.direction === 'asc'
+        ? new Date(a[sortStatus.columnAccessor]).getTime() - new Date(b[sortStatus.columnAccessor]).getTime()
+        : new Date(b[sortStatus.columnAccessor]).getTime() - new Date(a[sortStatus.columnAccessor]).getTime()
+    );
+  
     setUnbilledRecordsData(sortedData.slice(0, pageSize));
     setPage(1);
-  }, [sortStatus]);
-  //pending
+  }, [search, unbilledRecords, sortStatus]);
+//pending
+useEffect(() => {
+    // Ensure the data is sorted initially and when data updates
+    const sortedData = [...pendingRecords].sort((a, b) =>
+      new Date(b.booking_datetime).getTime() - new Date(a.booking_datetime).getTime()
+    );
+    setPendingRecordsData(sortedData.slice(0, pageSize));
+  }, [pendingRecords]);
+  
   useEffect(() => {
     const from = (page - 1) * pageSize;
     const to = from + pageSize;
-    setPendingRecordsData([...pendingRecords.slice(from, to)]);
-  }, [page, pageSize, pendingRecords]);
-
+  
+    const sortedData = [...pendingRecords].sort((a, b) =>
+      sortStatus.direction === 'asc'
+        ? new Date(a[sortStatus.columnAccessor]).getTime() - new Date(b[sortStatus.columnAccessor]).getTime()
+        : new Date(b[sortStatus.columnAccessor]).getTime() - new Date(a[sortStatus.columnAccessor]).getTime()
+    );
+  
+    setPendingRecordsData(sortedData.slice(from, to));
+  }, [page, pageSize, pendingRecords, sortStatus]);
+  
   useEffect(() => {
-    const filteredData = pendingRecords.filter((item) => {
-      return Object.values(item).some((value) => value?.toString().toLowerCase().includes(search.toLowerCase()));
-    });
-    setPendingRecordsData(filteredData.slice(0, pageSize));
-    setPage(1);
-  }, [search]);
-
-  useEffect(() => {
-    const sortedData = [...pendingRecords].sort((a, b) => {
-      if (a[sortStatus.columnAccessor] < b[sortStatus.columnAccessor]) {
-        return sortStatus.direction === 'asc' ? -1 : 1;
-      }
-      if (a[sortStatus.columnAccessor] > b[sortStatus.columnAccessor]) {
-        return sortStatus.direction === 'asc' ? 1 : -1;
-      }
-      return 0;
-    });
+    const filteredData = pendingRecords.filter((item) =>
+      Object.values(item).some((value) =>
+        value?.toString().toLowerCase().includes(search.toLowerCase())
+      )
+    );
+  
+    const sortedData = [...filteredData].sort((a, b) =>
+      sortStatus.direction === 'asc'
+        ? new Date(a[sortStatus.columnAccessor]).getTime() - new Date(b[sortStatus.columnAccessor]).getTime()
+        : new Date(b[sortStatus.columnAccessor]).getTime() - new Date(a[sortStatus.columnAccessor]).getTime()
+    );
+  
     setPendingRecordsData(sortedData.slice(0, pageSize));
     setPage(1);
-  }, [sortStatus]);
+  }, [search, pendingRecords, sortStatus]);
 
-  //clared for billing
+//clared for billing
+useEffect(() => {
+    // Ensure the data is sorted initially and when data updates
+    const sortedData = [...clearedRecords].sort((a, b) =>
+      new Date(b.booking_datetime).getTime() - new Date(a.booking_datetime).getTime()
+    );
+    setClearedRecordsData(sortedData.slice(0, pageSize));
+  }, [clearedRecords]);
+  
   useEffect(() => {
     const from = (page - 1) * pageSize;
     const to = from + pageSize;
-    setClearedRecordsData([...clearedRecords.slice(from, to)]);
-  }, [page, pageSize, clearedRecords]);
-
+  
+    const sortedData = [...clearedRecords].sort((a, b) =>
+      sortStatus.direction === 'asc'
+        ? new Date(a[sortStatus.columnAccessor]).getTime() - new Date(b[sortStatus.columnAccessor]).getTime()
+        : new Date(b[sortStatus.columnAccessor]).getTime() - new Date(a[sortStatus.columnAccessor]).getTime()
+    );
+  
+    setClearedRecordsData(sortedData.slice(from, to));
+  }, [page, pageSize, clearedRecords, sortStatus]);
+  
   useEffect(() => {
-    const filteredData = clearedRecords.filter((item) => {
-      return Object.values(item).some((value) => value?.toString().toLowerCase().includes(search.toLowerCase()));
-    });
-    setClearedRecordsData(filteredData.slice(0, pageSize));
-    setPage(1);
-  }, [search]);
-
-  useEffect(() => {
-    const sortedData = [...clearedRecords].sort((a, b) => {
-      if (a[sortStatus.columnAccessor] < b[sortStatus.columnAccessor]) {
-        return sortStatus.direction === 'asc' ? -1 : 1;
-      }
-      if (a[sortStatus.columnAccessor] > b[sortStatus.columnAccessor]) {
-        return sortStatus.direction === 'asc' ? 1 : -1;
-      }
-      return 0;
-    });
+    const filteredData = clearedRecords.filter((item) =>
+      Object.values(item).some((value) =>
+        value?.toString().toLowerCase().includes(search.toLowerCase())
+      )
+    );
+  
+    const sortedData = [...filteredData].sort((a, b) =>
+      sortStatus.direction === 'asc'
+        ? new Date(a[sortStatus.columnAccessor]).getTime() - new Date(b[sortStatus.columnAccessor]).getTime()
+        : new Date(b[sortStatus.columnAccessor]).getTime() - new Date(a[sortStatus.columnAccessor]).getTime()
+    );
+  
     setClearedRecordsData(sortedData.slice(0, pageSize));
     setPage(1);
-  }, [sortStatus]);
+  }, [search, clearedRecords, sortStatus]);
 
-  //correaction
+//correaction
+useEffect(() => {
+    // Ensure the data is sorted initially and when data updates
+    const sortedData = [...correactionRecords].sort((a, b) =>
+      new Date(b.booking_datetime).getTime() - new Date(a.booking_datetime).getTime()
+    );
+    setCorreactionRecordsData(sortedData.slice(0, pageSize));
+  }, [correactionRecords]);
+  
   useEffect(() => {
     const from = (page - 1) * pageSize;
     const to = from + pageSize;
-    setCorreactionRecordsData([...correactionRecords.slice(from, to)]);
-  }, [page, pageSize, correactionRecords]);
-
+  
+    const sortedData = [...correactionRecords].sort((a, b) =>
+      sortStatus.direction === 'asc'
+        ? new Date(a[sortStatus.columnAccessor]).getTime() - new Date(b[sortStatus.columnAccessor]).getTime()
+        : new Date(b[sortStatus.columnAccessor]).getTime() - new Date(a[sortStatus.columnAccessor]).getTime()
+    );
+  
+    setCorreactionRecordsData(sortedData.slice(from, to));
+  }, [page, pageSize, correactionRecords, sortStatus]);
+  
   useEffect(() => {
-    const filteredData = correactionRecords.filter((item) => {
-      return Object.values(item).some((value) => value?.toString().toLowerCase().includes(search.toLowerCase()));
-    });
-    setCorreactionRecordsData(filteredData.slice(0, pageSize));
-    setPage(1);
-  }, [search]);
-
-  useEffect(() => {
-    const sortedData = [...correactionRecords].sort((a, b) => {
-      if (a[sortStatus.columnAccessor] < b[sortStatus.columnAccessor]) {
-        return sortStatus.direction === 'asc' ? -1 : 1;
-      }
-      if (a[sortStatus.columnAccessor] > b[sortStatus.columnAccessor]) {
-        return sortStatus.direction === 'asc' ? 1 : -1;
-      }
-      return 0;
-    });
+    const filteredData = correactionRecords.filter((item) =>
+      Object.values(item).some((value) =>
+        value?.toString().toLowerCase().includes(search.toLowerCase())
+      )
+    );
+  
+    const sortedData = [...filteredData].sort((a, b) =>
+      sortStatus.direction === 'asc'
+        ? new Date(a[sortStatus.columnAccessor]).getTime() - new Date(b[sortStatus.columnAccessor]).getTime()
+        : new Date(b[sortStatus.columnAccessor]).getTime() - new Date(a[sortStatus.columnAccessor]).getTime()
+    );
+  
     setCorreactionRecordsData(sortedData.slice(0, pageSize));
     setPage(1);
-  }, [sortStatus]);
+  }, [search, correactionRecords, sortStatus]);
 
-  //Unpaid
+//Unpaid
+useEffect(() => {
+    // Ensure the data is sorted initially and when data updates
+    const sortedData = [...unpaidRecords].sort((a, b) =>
+      new Date(b.booking_datetime).getTime() - new Date(a.booking_datetime).getTime()
+    );
+    setUnpaidRecordsData(sortedData.slice(0, pageSize));
+  }, [unpaidRecords]);
+  
   useEffect(() => {
     const from = (page - 1) * pageSize;
     const to = from + pageSize;
-    setUnpaidRecordsData([...unpaidRecords.slice(from, to)]);
-  }, [page, pageSize, unpaidRecords]);
-
+  
+    const sortedData = [...unpaidRecords].sort((a, b) =>
+      sortStatus.direction === 'asc'
+        ? new Date(a[sortStatus.columnAccessor]).getTime() - new Date(b[sortStatus.columnAccessor]).getTime()
+        : new Date(b[sortStatus.columnAccessor]).getTime() - new Date(a[sortStatus.columnAccessor]).getTime()
+    );
+  
+    setUnpaidRecordsData(sortedData.slice(from, to));
+  }, [page, pageSize, unpaidRecords, sortStatus]);
+  
   useEffect(() => {
-    const filteredData = unpaidRecords.filter((item) => {
-      return Object.values(item).some((value) => value?.toString().toLowerCase().includes(search.toLowerCase()));
-    });
-    setUnpaidRecordsData(filteredData.slice(0, pageSize));
-    setPage(1);
-  }, [search]);
-
-  useEffect(() => {
-    const sortedData = [...unpaidRecords].sort((a, b) => {
-      if (a[sortStatus.columnAccessor] < b[sortStatus.columnAccessor]) {
-        return sortStatus.direction === 'asc' ? -1 : 1;
-      }
-      if (a[sortStatus.columnAccessor] > b[sortStatus.columnAccessor]) {
-        return sortStatus.direction === 'asc' ? 1 : -1;
-      }
-      return 0;
-    });
+    const filteredData = unpaidRecords.filter((item) =>
+      Object.values(item).some((value) =>
+        value?.toString().toLowerCase().includes(search.toLowerCase())
+      )
+    );
+  
+    const sortedData = [...filteredData].sort((a, b) =>
+      sortStatus.direction === 'asc'
+        ? new Date(a[sortStatus.columnAccessor]).getTime() - new Date(b[sortStatus.columnAccessor]).getTime()
+        : new Date(b[sortStatus.columnAccessor]).getTime() - new Date(a[sortStatus.columnAccessor]).getTime()
+    );
+  
     setUnpaidRecordsData(sortedData.slice(0, pageSize));
     setPage(1);
-  }, [sortStatus]);
+  }, [search, unpaidRecords, sortStatus]);
 
-  //paid
+//paid
+useEffect(() => {
+    // Ensure the data is sorted initially and when data updates
+    const sortedData = [...paidRecords].sort((a, b) =>
+      new Date(b.booking_datetime).getTime() - new Date(a.booking_datetime).getTime()
+    );
+    setPaidRecordsData(sortedData.slice(0, pageSize));
+  }, [paidRecords]);
+  
   useEffect(() => {
     const from = (page - 1) * pageSize;
     const to = from + pageSize;
-    setPaidRecordsData([...paidRecords.slice(from, to)]);
-  }, [page, pageSize, paidRecords]);
-
+  
+    const sortedData = [...paidRecords].sort((a, b) =>
+      sortStatus.direction === 'asc'
+        ? new Date(a[sortStatus.columnAccessor]).getTime() - new Date(b[sortStatus.columnAccessor]).getTime()
+        : new Date(b[sortStatus.columnAccessor]).getTime() - new Date(a[sortStatus.columnAccessor]).getTime()
+    );
+  
+    setPaidRecordsData(sortedData.slice(from, to));
+  }, [page, pageSize, paidRecords, sortStatus]);
+  
   useEffect(() => {
-    const filteredData = paidRecords.filter((item) => {
-      return Object.values(item).some((value) => value?.toString().toLowerCase().includes(search.toLowerCase()));
-    });
-    setPaidRecordsData(filteredData.slice(0, pageSize));
-    setPage(1);
-  }, [search]);
-
-  useEffect(() => {
-    const sortedData = [...paidRecords].sort((a, b) => {
-      if (a[sortStatus.columnAccessor] < b[sortStatus.columnAccessor]) {
-        return sortStatus.direction === 'asc' ? -1 : 1;
-      }
-      if (a[sortStatus.columnAccessor] > b[sortStatus.columnAccessor]) {
-        return sortStatus.direction === 'asc' ? 1 : -1;
-      }
-      return 0;
-    });
+    const filteredData = paidRecords.filter((item) =>
+      Object.values(item).some((value) =>
+        value?.toString().toLowerCase().includes(search.toLowerCase())
+      )
+    );
+  
+    const sortedData = [...filteredData].sort((a, b) =>
+      sortStatus.direction === 'asc'
+        ? new Date(a[sortStatus.columnAccessor]).getTime() - new Date(b[sortStatus.columnAccessor]).getTime()
+        : new Date(b[sortStatus.columnAccessor]).getTime() - new Date(a[sortStatus.columnAccessor]).getTime()
+    );
+  
     setPaidRecordsData(sortedData.slice(0, pageSize));
     setPage(1);
-  }, [sortStatus]);
-
+  }, [search, paidRecords, sortStatus]);
   const formatDate = (dateString: string) => {
     const date = new Date(dateString);
 
@@ -1136,6 +1252,10 @@ const Train: React.FC = () => {
     setdownload(newDownloadValue);
     // console.log(`Download parameter set to: ${newDownloadValue}`);
   };
+  const capitalizeFirstLetter = (text: string | null | undefined) => {
+    if (!text) return 'NA'; // Handle null/undefined cases
+    return text.charAt(0).toUpperCase() + text.slice(1);
+}
   return (
     <div>
       <div className="mb-5">
@@ -1562,7 +1682,7 @@ const Train: React.FC = () => {
                                  font-bold dark:hover:border-b-black' -mb-[1px] block border border-transparent p-3.5 py-2 hover:border-white-light hover:border-b-white text-xs`}
                   onClick={() => { handleDownloadreport('2') }}
                 >
-                  Train Invoice
+                  Train Invoices
                 </button>
               )}
             </Tab>
@@ -1644,14 +1764,14 @@ const Train: React.FC = () => {
                                     <div className="table-row">
                                       <span className="label">Booking ID</span>
                                       <span className="data "> {' '}
-                                        <a className=" cursor-pointer hover:underline hover:font-bold text-[#785eff]" onClick={() => handleActionClick(rowData)}>
+                                        <a className=" cursor-pointer hover:underline  text-[#785eff]" onClick={() => handleActionClick(rowData)}>
                                           {rowData.reference_no}
                                         </a></span>
                                     </div>
                                   );
                                 } else {
                                   return <span className="data "> {' '}
-                                    <a className=" cursor-pointer hover:underline hover:font-bold text-[#785eff]" onClick={() => handleActionClick(rowData)}>
+                                    <a className=" cursor-pointer hover:underline  text-[#785eff]" onClick={() => handleActionClick(rowData)}>
                                       {rowData.reference_no}
                                     </a></span>; // or return an empty string, or a different JSX element
                                 }
@@ -1667,11 +1787,11 @@ const Train: React.FC = () => {
                                   return (
                                     <div className="table-row">
                                       <span className="label">Rasied by</span>
-                                      <span className="data">{row.created_type || 'NA'}</span>
+                                      <span className="data">{capitalizeFirstLetter(row.created_type) || 'NA'}</span>
                                     </div>
                                   );
                                 } else {
-                                  return row.created_type || 'NA'; // or return an empty string, or a different JSX element
+                                  return capitalizeFirstLetter(row.created_type) || 'NA'; // or return an empty string, or a different JSX element
                                 }
                               },
                             },
@@ -1836,8 +1956,8 @@ const Train: React.FC = () => {
                           onPageChange={(p) => setPage(p)}
                           recordsPerPageOptions={PAGE_SIZES}
                           onRecordsPerPageChange={setPageSize}
-                          sortStatus={sortStatus}
-                          onSortStatusChange={setSortStatus}
+                          sortStatus={JourneysortStatus}
+                          onSortStatusChange={setJourneySortStatus}
                           minHeight={200}
                           paginationText={({ from, to, totalRecords }) => `Showing ${from} to ${to} of ${totalRecords} entries`}
                         />
@@ -1874,14 +1994,14 @@ const Train: React.FC = () => {
                                     <div className="table-row">
                                       <span className="label">Booking ID</span>
                                       <span className="data "> {' '}
-                                        <a className=" cursor-pointer hover:underline hover:font-bold text-[#785eff]" onClick={() => handleActionClick(rowData)}>
+                                        <a className=" cursor-pointer hover:underline  text-[#785eff]" onClick={() => handleActionClick(rowData)}>
                                           {rowData.reference_no}
                                         </a></span>
                                     </div>
                                   );
                                 } else {
                                   return <span className="data "> {' '}
-                                    <a className=" cursor-pointer hover:underline hover:font-bold text-[#785eff]" onClick={() => handleActionClick(rowData)}>
+                                    <a className=" cursor-pointer hover:underline  text-[#785eff]" onClick={() => handleActionClick(rowData)}>
                                       {rowData.reference_no}
                                     </a></span>; // or return an empty string, or a different JSX element
                                 }
@@ -1897,11 +2017,11 @@ const Train: React.FC = () => {
                                   return (
                                     <div className="table-row">
                                       <span className="label">Rasied by</span>
-                                      <span className="data">{row.created_type || 'NA'}</span>
+                                      <span className="data">{capitalizeFirstLetter(row.created_type) || 'NA'}</span>
                                     </div>
                                   );
                                 } else {
-                                  return row.created_type || 'NA'; // or return an empty string, or a different JSX element
+                                  return capitalizeFirstLetter(row.created_type) || 'NA'; // or return an empty string, or a different JSX element
                                 }
                               },
                             },
@@ -2011,8 +2131,8 @@ const Train: React.FC = () => {
                           onPageChange={(p) => setPage(p)}
                           recordsPerPageOptions={PAGE_SIZES}
                           onRecordsPerPageChange={setPageSize}
-                          sortStatus={sortStatus}
-                          onSortStatusChange={setSortStatus}
+                          sortStatus={JourneysortStatus}
+                          onSortStatusChange={setJourneySortStatus}
                           minHeight={200}
                           paginationText={({ from, to, totalRecords }) => `Showing ${from} to ${to} of ${totalRecords} entries`}
                         />
@@ -2049,14 +2169,14 @@ const Train: React.FC = () => {
                                     <div className="table-row">
                                       <span className="label">Booking ID</span>
                                       <span className="data "> {' '}
-                                        <a className=" cursor-pointer hover:underline hover:font-bold text-[#785eff]" onClick={() => handleActionClick(rowData)}>
+                                        <a className=" cursor-pointer hover:underline  text-[#785eff]" onClick={() => handleActionClick(rowData)}>
                                           {rowData.reference_no}
                                         </a></span>
                                     </div>
                                   );
                                 } else {
                                   return <span className="data "> {' '}
-                                    <a className=" cursor-pointer hover:underline hover:font-bold text-[#785eff]" onClick={() => handleActionClick(rowData)}>
+                                    <a className=" cursor-pointer hover:underline  text-[#785eff]" onClick={() => handleActionClick(rowData)}>
                                       {rowData.reference_no}
                                     </a></span>; // or return an empty string, or a different JSX element
                                 }
@@ -2072,11 +2192,11 @@ const Train: React.FC = () => {
                                   return (
                                     <div className="table-row">
                                       <span className="label">Rasied by</span>
-                                      <span className="data">{row.created_type || 'NA'}</span>
+                                      <span className="data">{capitalizeFirstLetter(row.created_type) || 'NA'}</span>
                                     </div>
                                   );
                                 } else {
-                                  return row.created_type || 'NA'; // or return an empty string, or a different JSX element
+                                  return capitalizeFirstLetter(row.created_type) || 'NA'; // or return an empty string, or a different JSX element
                                 }
                               },
                             },
@@ -2279,14 +2399,14 @@ const Train: React.FC = () => {
                                     <div className="table-row">
                                       <span className="label">Booking ID</span>
                                       <span className="data "> {' '}
-                                        <a className=" cursor-pointer hover:underline hover:font-bold text-[#785eff]" onClick={() => handleActionClick(rowData)}>
+                                        <a className=" cursor-pointer hover:underline  text-[#785eff]" onClick={() => handleActionClick(rowData)}>
                                           {rowData.reference_no}
                                         </a></span>
                                     </div>
                                   );
                                 } else {
                                   return <span className="data "> {' '}
-                                    <a className=" cursor-pointer hover:underline hover:font-bold text-[#785eff]" onClick={() => handleActionClick(rowData)}>
+                                    <a className=" cursor-pointer hover:underline  text-[#785eff]" onClick={() => handleActionClick(rowData)}>
                                       {rowData.reference_no}
                                     </a></span>; // or return an empty string, or a different JSX element
                                 }
@@ -2302,11 +2422,11 @@ const Train: React.FC = () => {
                                   return (
                                     <div className="table-row">
                                       <span className="label">Rasied by</span>
-                                      <span className="data">{row.created_type || 'NA'}</span>
+                                      <span className="data">{capitalizeFirstLetter(row.created_type) || 'NA'}</span>
                                     </div>
                                   );
                                 } else {
-                                  return row.created_type || 'NA'; // or return an empty string, or a different JSX element
+                                  return capitalizeFirstLetter(row.created_type) || 'NA'; // or return an empty string, or a different JSX element
                                 }
                               },
                             },
@@ -2590,14 +2710,14 @@ const Train: React.FC = () => {
                                     <div className="table-row">
                                       <span className="label">Booking ID</span>
                                       <span className="data "> {' '}
-                                        <a className=" cursor-pointer hover:underline hover:font-bold text-[#785eff]" onClick={() => handleActionClick(rowData)}>
+                                        <a className=" cursor-pointer hover:underline  text-[#785eff]" onClick={() => handleActionClick(rowData)}>
                                           {rowData.reference_no}
                                         </a></span>
                                     </div>
                                   );
                                 } else {
                                   return <span className="data "> {' '}
-                                    <a className=" cursor-pointer hover:underline hover:font-bold text-[#785eff]" onClick={() => handleActionClick(rowData)}>
+                                    <a className=" cursor-pointer hover:underline  text-[#785eff]" onClick={() => handleActionClick(rowData)}>
                                       {rowData.reference_no}
                                     </a></span>; // or return an empty string, or a different JSX element
                                 }
@@ -2626,11 +2746,11 @@ const Train: React.FC = () => {
                                   return (
                                     <div className="table-row">
                                       <span className="label">Rasied by</span>
-                                      <span className="data">{row.created_type || 'NA'}</span>
+                                      <span className="data">{capitalizeFirstLetter(row.created_type) || 'NA'}</span>
                                     </div>
                                   );
                                 } else {
-                                  return row.created_type || 'NA'; // or return an empty string, or a different JSX element
+                                  return capitalizeFirstLetter(row.created_type) || 'NA'; // or return an empty string, or a different JSX element
                                 }
                               },
                             },
@@ -2812,14 +2932,14 @@ const Train: React.FC = () => {
                                     <div className="table-row">
                                       <span className="label">Booking ID</span>
                                       <span className="data "> {' '}
-                                        <a className=" cursor-pointer hover:underline hover:font-bold text-[#785eff]" onClick={() => handleActionClick(rowData)}>
+                                        <a className=" cursor-pointer hover:underline  text-[#785eff]" onClick={() => handleActionClick(rowData)}>
                                           {rowData.reference_no}
                                         </a></span>
                                     </div>
                                   );
                                 } else {
                                   return <span className="data "> {' '}
-                                    <a className=" cursor-pointer hover:underline hover:font-bold text-[#785eff]" onClick={() => handleActionClick(rowData)}>
+                                    <a className=" cursor-pointer hover:underline  text-[#785eff]" onClick={() => handleActionClick(rowData)}>
                                       {rowData.reference_no}
                                     </a></span>; // or return an empty string, or a different JSX element
                                 }
@@ -2835,11 +2955,11 @@ const Train: React.FC = () => {
                                   return (
                                     <div className="table-row">
                                       <span className="label">Rasied by</span>
-                                      <span className="data">{row.created_type || 'NA'}</span>
+                                      <span className="data">{capitalizeFirstLetter(row.created_type) || 'NA'}</span>
                                     </div>
                                   );
                                 } else {
-                                  return row.created_type || 'NA'; // or return an empty string, or a different JSX element
+                                  return capitalizeFirstLetter(row.created_type) || 'NA'; // or return an empty string, or a different JSX element
                                 }
                               },
                             },
@@ -3181,14 +3301,14 @@ const Train: React.FC = () => {
                                     <div className="table-row">
                                       <span className="label">Booking ID</span>
                                       <span className="data "> {' '}
-                                        <a className=" cursor-pointer hover:underline hover:font-bold text-[#785eff]" onClick={() => handleActionClick(rowData)}>
+                                        <a className=" cursor-pointer hover:underline  text-[#785eff]" onClick={() => handleActionClick(rowData)}>
                                           {rowData.reference_no}
                                         </a></span>
                                     </div>
                                   );
                                 } else {
                                   return <span className="data "> {' '}
-                                    <a className=" cursor-pointer hover:underline hover:font-bold text-[#785eff]" onClick={() => handleActionClick(rowData)}>
+                                    <a className=" cursor-pointer hover:underline  text-[#785eff]" onClick={() => handleActionClick(rowData)}>
                                       {rowData.reference_no}
                                     </a></span>; // or return an empty string, or a different JSX element
                                 }
@@ -3204,11 +3324,11 @@ const Train: React.FC = () => {
                                   return (
                                     <div className="table-row">
                                       <span className="label">Rasied by</span>
-                                      <span className="data">{row.created_type || 'NA'}</span>
+                                      <span className="data">{capitalizeFirstLetter(row.created_type) || 'NA'}</span>
                                     </div>
                                   );
                                 } else {
-                                  return row.created_type || 'NA'; // or return an empty string, or a different JSX element
+                                  return capitalizeFirstLetter(row.created_type) || 'NA'; // or return an empty string, or a different JSX element
                                 }
                               },
                             },
@@ -3421,14 +3541,14 @@ const Train: React.FC = () => {
                                     <div className="table-row">
                                       <span className="label">Booking ID</span>
                                       <span className="data "> {' '}
-                                        <a className=" cursor-pointer hover:underline hover:font-bold text-[#785eff]" onClick={() => handleActionClick(rowData)}>
+                                        <a className=" cursor-pointer hover:underline  text-[#785eff]" onClick={() => handleActionClick(rowData)}>
                                           {rowData.reference_no}
                                         </a></span>
                                     </div>
                                   );
                                 } else {
                                   return <span className="data "> {' '}
-                                    <a className=" cursor-pointer hover:underline hover:font-bold text-[#785eff]" onClick={() => handleActionClick(rowData)}>
+                                    <a className=" cursor-pointer hover:underline  text-[#785eff]" onClick={() => handleActionClick(rowData)}>
                                       {rowData.reference_no}
                                     </a></span>; // or return an empty string, or a different JSX element
                                 }
@@ -3444,11 +3564,11 @@ const Train: React.FC = () => {
                                   return (
                                     <div className="table-row">
                                       <span className="label">Rasied by</span>
-                                      <span className="data">{row.created_type || 'NA'}</span>
+                                      <span className="data">{capitalizeFirstLetter(row.created_type) || 'NA'}</span>
                                     </div>
                                   );
                                 } else {
-                                  return row.created_type || 'NA'; // or return an empty string, or a different JSX element
+                                  return capitalizeFirstLetter(row.created_type) || 'NA'; // or return an empty string, or a different JSX element
                                 }
                               },
                             },
@@ -3648,14 +3768,14 @@ const Train: React.FC = () => {
                                     <div className="table-row">
                                       <span className="label">Booking ID</span>
                                       <span className="data "> {' '}
-                                        <a className=" cursor-pointer hover:underline hover:font-bold text-[#785eff]" onClick={() => handleActionClick(rowData)}>
+                                        <a className=" cursor-pointer hover:underline  text-[#785eff]" onClick={() => handleActionClick(rowData)}>
                                           {rowData.reference_no}
                                         </a></span>
                                     </div>
                                   );
                                 } else {
                                   return <span className="data "> {' '}
-                                    <a className=" cursor-pointer hover:underline hover:font-bold text-[#785eff]" onClick={() => handleActionClick(rowData)}>
+                                    <a className=" cursor-pointer hover:underline  text-[#785eff]" onClick={() => handleActionClick(rowData)}>
                                       {rowData.reference_no}
                                     </a></span>; // or return an empty string, or a different JSX element
                                 }
@@ -3687,11 +3807,11 @@ const Train: React.FC = () => {
                                   return (
                                     <div className="table-row">
                                       <span className="label">Rasied by</span>
-                                      <span className="data">{row.created_type || 'NA'}</span>
+                                      <span className="data">{capitalizeFirstLetter(row.created_type) || 'NA'}</span>
                                     </div>
                                   );
                                 } else {
-                                  return row.created_type || 'NA'; // or return an empty string, or a different JSX element
+                                  return capitalizeFirstLetter(row.created_type) || 'NA'; // or return an empty string, or a different JSX element
                                 }
                               },
                             },
@@ -3858,14 +3978,14 @@ const Train: React.FC = () => {
                                     <div className="table-row">
                                       <span className="label">Booking ID</span>
                                       <span className="data "> {' '}
-                                        <a className=" cursor-pointer hover:underline hover:font-bold text-[#785eff]" onClick={() => handleActionClick(rowData)}>
+                                        <a className=" cursor-pointer hover:underline  text-[#785eff]" onClick={() => handleActionClick(rowData)}>
                                           {rowData.reference_no}
                                         </a></span>
                                     </div>
                                   );
                                 } else {
                                   return <span className="data "> {' '}
-                                    <a className=" cursor-pointer hover:underline hover:font-bold text-[#785eff]" onClick={() => handleActionClick(rowData)}>
+                                    <a className=" cursor-pointer hover:underline  text-[#785eff]" onClick={() => handleActionClick(rowData)}>
                                       {rowData.reference_no}
                                     </a></span>; // or return an empty string, or a different JSX element
                                 }
@@ -3896,11 +4016,11 @@ const Train: React.FC = () => {
                                   return (
                                     <div className="table-row">
                                       <span className="label">Rasied by</span>
-                                      <span className="data">{row.created_type || 'NA'}</span>
+                                      <span className="data">{capitalizeFirstLetter(row.created_type) || 'NA'}</span>
                                     </div>
                                   );
                                 } else {
-                                  return row.created_type || 'NA'; // or return an empty string, or a different JSX element
+                                  return capitalizeFirstLetter(row.created_type) || 'NA'; // or return an empty string, or a different JSX element
                                 }
                               },
                             },

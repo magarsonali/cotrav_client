@@ -1014,7 +1014,7 @@ const ActiveUnassignedBusDetails: React.FC = () => {
                                                                         <td className="mb-5 mr-5 table-cell">{Data.boarding_point}</td>
                                                                     </tr>
                                                                     <tr>
-                                                                        <td className="mb-5 mr-5 table-cell title">Pickup Time Range</td>
+                                                                        <td className="mb-5 mr-5 table-cell title">Requested Time Range</td>
                                                                         <td className="mb-5 mr-5 table-cell">{formatDateTime(Data.time_range)}</td>
                                                                     </tr>
                                                                     <tr>
@@ -1077,7 +1077,7 @@ const ActiveUnassignedBusDetails: React.FC = () => {
                                                                                 </tr>
                                                                                 <tr>
                                                                                     <td className="mb-5 mr-5 table-cell title">Contact Number</td>
-                                                                                    <td className="mb-5 mr-5 table-cell">{passenger.people_contact}</td>
+                                                                                    <td className="mb-5 mr-5 table-cell">{passenger.people_contact || 'NA'}</td>
                                                                                 </tr>
                                                                                 
                                                                             </tbody>
@@ -1200,7 +1200,7 @@ const ActiveUnassignedBusDetails: React.FC = () => {
                                                                             <td className="mb-5 mr-5 table-cell">{Data.boarding_point}</td>
                                                                         </tr>
                                                                         <tr>
-                                                                            <td className="mb-5 mr-5 table-cell title">Pickup Time Range</td>
+                                                                            <td className="mb-5 mr-5 table-cell title">Requested Time Range</td>
                                                                             <td className="mb-5 mr-5 table-cell">{formatDateTime(Data.time_range)}</td>
                                                                         </tr>
                                                                         <tr>
@@ -1504,7 +1504,7 @@ const ActiveUnassignedBusDetails: React.FC = () => {
                                                                                 </tr>
                                                                                 <tr>
                                                                                     <td className="mb-5 mr-5 table-cell title">Contact Number</td>
-                                                                                    <td className="mb-5 mr-5 table-cell">{passenger.people_contact}</td>
+                                                                                    <td className="mb-5 mr-5 table-cell">{passenger.people_contact || 'NA'}</td>
                                                                                 </tr>
                                                                                
                                                                                 <tr>
@@ -1574,7 +1574,7 @@ const ActiveUnassignedBusDetails: React.FC = () => {
                                                                         <td className="mb-5 mr-5 table-cell">{Data.boarding_point}</td>
                                                                     </tr>
                                                                     <tr>
-                                                                        <td className="mb-5 mr-5 table-cell title">Pickup Time Range</td>
+                                                                        <td className="mb-5 mr-5 table-cell title">Requested Time Range</td>
                                                                         <td className="mb-5 mr-5 table-cell">{formatDateTime(Data.time_range)}</td>
                                                                     </tr>
                                                                     <tr>
@@ -1738,7 +1738,7 @@ const ActiveUnassignedBusDetails: React.FC = () => {
                                                                                 </tr>
                                                                                 <tr>
                                                                                     <td className="mb-5 mr-5 table-cell title">Contact Number</td>
-                                                                                    <td className="mb-5 mr-5 table-cell">{passenger.people_contact}</td>
+                                                                                    <td className="mb-5 mr-5 table-cell">{passenger.people_contact || 'NA'}</td>
                                                                                 </tr>
                                                                                
                                                                                 <tr>
@@ -1817,7 +1817,7 @@ const ActiveUnassignedBusDetails: React.FC = () => {
                                                                         <td className="mb-5 mr-5 table-cell">{Data.boarding_point}</td>
                                                                     </tr>
                                                                     <tr>
-                                                                        <td className="mb-5 mr-5 table-cell title">Pickup Time Range</td>
+                                                                        <td className="mb-5 mr-5 table-cell title">Requested Time Range</td>
                                                                         <td className="mb-5 mr-5 table-cell">{formatDateTime(Data.time_range)}</td>
                                                                     </tr>
                                                                     <tr>
@@ -1880,7 +1880,7 @@ const ActiveUnassignedBusDetails: React.FC = () => {
                                                                                 </tr>
                                                                                 <tr>
                                                                                     <td className="mb-5 mr-5 table-cell title">Contact Number</td>
-                                                                                    <td className="mb-5 mr-5 table-cell">{passenger.people_contact}</td>
+                                                                                    <td className="mb-5 mr-5 table-cell">{passenger.people_contact || 'NA'}</td>
                                                                                 </tr>
                                                                                 
                                                                             </tbody>
@@ -2011,7 +2011,7 @@ const ActiveUnassignedBusDetails: React.FC = () => {
                                                                         <td className="mb-5 mr-5 table-cell">{Data.boarding_point}</td>
                                                                     </tr>
                                                                     <tr>
-                                                                        <td className="mb-5 mr-5 table-cell title">Pickup Time Range</td>
+                                                                        <td className="mb-5 mr-5 table-cell title">Requested Time Range</td>
                                                                         <td className="mb-5 mr-5 table-cell">{formatDateTime(Data.time_range)}</td>
                                                                     </tr>
                                                                     <tr>
@@ -2074,7 +2074,7 @@ const ActiveUnassignedBusDetails: React.FC = () => {
                                                                                 </tr>
                                                                                 <tr>
                                                                                     <td className="mb-5 mr-5 table-cell title">Contact Number</td>
-                                                                                    <td className="mb-5 mr-5 table-cell">{passenger.people_contact}</td>
+                                                                                    <td className="mb-5 mr-5 table-cell">{passenger.people_contact || 'NA'}</td>
                                                                                 </tr>
                                                                                 
                                                                             </tbody>
@@ -2205,7 +2205,7 @@ const ActiveUnassignedBusDetails: React.FC = () => {
                                                                             <td className="mb-5 mr-5 table-cell">{Data.boarding_point}</td>
                                                                         </tr>
                                                                         <tr>
-                                                                            <td className="mb-5 mr-5 table-cell title">Pickup Time Range</td>
+                                                                            <td className="mb-5 mr-5 table-cell title">Requested Time Range</td>
                                                                             <td className="mb-5 mr-5 table-cell">{formatDateTime(Data.time_range)}</td>
                                                                         </tr>
                                                                         <tr>
@@ -2262,7 +2262,7 @@ const ActiveUnassignedBusDetails: React.FC = () => {
                                                                                 </tr>
                                                                                 <tr>
                                                                                     <td className="mb-5 mr-5 table-cell title">Contact Number</td>
-                                                                                    <td className="mb-5 mr-5 table-cell">{passenger.people_contact}</td>
+                                                                                    <td className="mb-5 mr-5 table-cell">{passenger.people_contact || 'NA'}</td>
                                                                                 </tr>
                                                                                 
                                                                             </tbody>
@@ -2459,7 +2459,7 @@ const ActiveUnassignedBusDetails: React.FC = () => {
                                                                         <td className="mb-5 mr-5 table-cell">{Data.boarding_point}</td>
                                                                     </tr>
                                                                     <tr>
-                                                                        <td className="mb-5 mr-5 table-cell title">Pickup Time Range</td>
+                                                                        <td className="mb-5 mr-5 table-cell title">Requested Time Range</td>
                                                                         <td className="mb-5 mr-5 table-cell">{formatDateTime(Data.time_range)}</td>
                                                                     </tr>
                                                                     <tr>
@@ -2522,7 +2522,7 @@ const ActiveUnassignedBusDetails: React.FC = () => {
                                                                                 </tr>
                                                                                 <tr>
                                                                                     <td className="mb-5 mr-5 table-cell title">Contact Number</td>
-                                                                                    <td className="mb-5 mr-5 table-cell">{passenger.people_contact}</td>
+                                                                                    <td className="mb-5 mr-5 table-cell">{passenger.people_contact || 'NA'}</td>
                                                                                 </tr>
                                                                                 
                                                                             </tbody>
@@ -2644,7 +2644,7 @@ const ActiveUnassignedBusDetails: React.FC = () => {
                                                                         <td className="mb-5 mr-5 table-cell">{Data.boarding_point}</td>
                                                                     </tr>
                                                                     <tr>
-                                                                        <td className="mb-5 mr-5 table-cell title">Pickup Time Range</td>
+                                                                        <td className="mb-5 mr-5 table-cell title">Requested Time Range</td>
                                                                         <td className="mb-5 mr-5 table-cell">{formatDateTime(Data.time_range)}</td>
                                                                     </tr>
                                                                     <tr>
@@ -2707,7 +2707,7 @@ const ActiveUnassignedBusDetails: React.FC = () => {
                                                                                 </tr>
                                                                                 <tr>
                                                                                     <td className="mb-5 mr-5 table-cell title">Contact Number</td>
-                                                                                    <td className="mb-5 mr-5 table-cell">{passenger.people_contact}</td>
+                                                                                    <td className="mb-5 mr-5 table-cell">{passenger.people_contact || 'NA'}</td>
                                                                                 </tr>
                                                                                 
                                                                             </tbody>

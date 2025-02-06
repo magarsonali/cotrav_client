@@ -2401,7 +2401,7 @@ const AddTaxiBookings: React.FC = () => {
                                                                     .filter((emp): emp is Employee => emp !== null && typeof emp === 'object')
                                                                     .map((emp, index) => (
                                                                         <div key={index}>
-                                                                            {emp.people_name} ({emp.people_contact})
+                                                                            {emp.people_name} ({emp.people_contact || 'NA'})
                                                                         </div>
                                                                     ))}
                                                             </td>
@@ -2550,7 +2550,7 @@ const AddTaxiBookings: React.FC = () => {
                                                                     .filter((emp): emp is Employee => emp !== null && typeof emp === 'object')
                                                                     .map((emp, index) => (
                                                                         <div key={index}>
-                                                                            {emp.people_name} ({emp.people_contact})
+                                                                            {emp.people_name} ({emp.people_contact || 'NA'})
                                                                         </div>
                                                                     ))}
                                                             </td>
@@ -2695,7 +2695,7 @@ const AddTaxiBookings: React.FC = () => {
                                                                     .filter((emp): emp is Employee => emp !== null && typeof emp === 'object')
                                                                     .map((emp, index) => (
                                                                         <div key={index}>
-                                                                            {emp.people_name} ({emp.people_contact})
+                                                                            {emp.people_name} ({emp.people_contact || 'NA'})
                                                                         </div>
                                                                     ))}
                                                             </td>

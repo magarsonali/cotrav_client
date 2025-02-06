@@ -853,7 +853,7 @@ const ActiveUnassignedFlightDetail: React.FC = () => {
                             </Dialog>
                         </Transition>
                     </div>
-                    <div className="flex">
+                    <div className="pl-5 pr-5">
                         {loading ? ( // Display loader if loading state is true
                             <div className="loader custom-loader item-center justify-center">
                                 <IconLoader className="w-full h-12 animate-[spin_2s_linear_infinite] inline-block align-middle ltr:ml-2 rtl:mr-2 shrink-0" />
@@ -902,7 +902,7 @@ const ActiveUnassignedFlightDetail: React.FC = () => {
                                 )}
                                 </div>
                                 </div>
-                                <div className="flex flex-wrap justify-center ">
+                                <div className=" ">
                                     {Data.status == 'Approved' && (
                                         <div className="grid md:grid-cols-3 lg:grid-cols-3">
                                             <div className=" py-4 px-6  md:py-6 md:px-5 lg:py-4 lg:px-5 ">
@@ -964,10 +964,7 @@ const ActiveUnassignedFlightDetail: React.FC = () => {
                                                                         <td className="mb-5 mr-5 table-cell title">Departure Date</td>
                                                                         <td className="mb-5 mr-5 table-cell">{formatDate2(Data.departure_date)}</td>
                                                                     </tr>
-                                                                    <tr>
-                                                                <td className="mb-5 mr-5 table-cell title">Comment</td>
-                                                                <td className="mb-5 mr-5 table-cell">{Data.spoc_comment}</td>
-                                                            </tr>
+                                                                  
                                                                     {/* <tr>
                                                 <td className="mb-5 mr-5 table-cell">Booking Status</td>
                                                 <td className="mb-5 mr-5 table-cell">{rowData.status}</td>
@@ -1028,7 +1025,7 @@ const ActiveUnassignedFlightDetail: React.FC = () => {
                                                                                 </tr>
                                                                                 <tr>
                                                                                     <td className="mb-5 mr-5 table-cell title">Contact Number</td>
-                                                                                    <td className="mb-5 mr-5 table-cell">{passenger.people_contact}</td>
+                                                                                    <td className="mb-5 mr-5 table-cell">{passenger.people_contact || 'NA'}</td>
                                                                                 </tr>
                                                                                 
                                                                             </React.Fragment>
@@ -1179,10 +1176,7 @@ const ActiveUnassignedFlightDetail: React.FC = () => {
                                                                             <td className="mb-5 mr-5 table-cell title">Departure Date </td>
                                                                             <td className="mb-5 mr-5 table-cell">{formatDate2(Data.departure_date)}</td>
                                                                         </tr>
-                                                                        <tr>
-                                                                <td className="mb-5 mr-5 table-cell title">Comment</td>
-                                                                <td className="mb-5 mr-5 table-cell">{Data.spoc_comment}</td>
-                                                            </tr>
+                                                                        
                                                                         <tr>
                                                                         <td className="mb-5 mr-5 table-cell title">Booking Rasied By</td>
                                                                         <td className="mb-5 mr-5 table-cell">
@@ -1240,7 +1234,7 @@ const ActiveUnassignedFlightDetail: React.FC = () => {
                                                                                 </tr>
                                                                                 <tr>
                                                                                     <td className="mb-5 mr-5 table-cell title">Contact Number</td>
-                                                                                    <td className="mb-5 mr-5 table-cell">{passenger.people_contact}</td>
+                                                                                    <td className="mb-5 mr-5 table-cell">{passenger.people_contact || 'NA'}</td>
                                                                                 </tr>
                                                                                 
                                                                             </React.Fragment>
@@ -1352,10 +1346,7 @@ const ActiveUnassignedFlightDetail: React.FC = () => {
                                                                         <td className="mb-5 mr-5 table-cell title">Departure Date </td>
                                                                         <td className="mb-5 mr-5 table-cell">{formatDate2(Data.departure_date)}</td>
                                                                     </tr>
-                                                                    <tr>
-                                                                <td className="mb-5 mr-5 table-cell title">Comment</td>
-                                                                <td className="mb-5 mr-5 table-cell">{Data.spoc_comment}</td>
-                                                            </tr>
+                                                                    
                                                                     <tr>
                                                                         <td className="mb-5 mr-5 table-cell title">Booking Rasied By</td>
                                                                         <td className="mb-5 mr-5 table-cell">
@@ -1412,7 +1403,7 @@ const ActiveUnassignedFlightDetail: React.FC = () => {
                                                                                 </tr>
                                                                                 <tr>
                                                                                     <td className="mb-5 mr-5 table-cell title">Contact Number</td>
-                                                                                    <td className="mb-5 mr-5 table-cell">{passenger.people_contact}</td>
+                                                                                    <td className="mb-5 mr-5 table-cell">{passenger.people_contact || 'NA'}</td>
                                                                                 </tr>
                                                                                 
                                                                             </React.Fragment>
@@ -1546,10 +1537,7 @@ const ActiveUnassignedFlightDetail: React.FC = () => {
                                                                             <td className="mb-5 mr-5 table-cell title">Departure Date </td>
                                                                             <td className="mb-5 mr-5 table-cell">{formatDate2(Data.departure_date)}</td>
                                                                         </tr>
-                                                                        <tr>
-                                                                <td className="mb-5 mr-5 table-cell title">Comment</td>
-                                                                <td className="mb-5 mr-5 table-cell">{Data.spoc_comment}</td>
-                                                            </tr>
+                                                                        
                                                                         <tr>
                                                                         <td className="mb-5 mr-5 table-cell title">Booking Rasied By</td>
                                                                         <td className="mb-5 mr-5 table-cell">
@@ -1696,10 +1684,7 @@ const ActiveUnassignedFlightDetail: React.FC = () => {
                                                                                                 {flight.departure_datetime ? formatDate(flight.departure_datetime) : 'N/A'}
                                                                                             </td>
                                                                                         </tr>
-                                                                                        <tr>
-                                                                <td className="mb-5 mr-5 table-cell title">Comment</td>
-                                                                <td className="mb-5 mr-5 table-cell">{Data.spoc_comment}</td>
-                                                            </tr>
+                                                                                        
                                                                                         <tr>
                                                                                             <td className="mb-5 mr-5 table-cell title">Flight Name</td>
                                                                                             <td className="mb-5 mr-5 table-cell">{flight.flight_name || 'NA'}</td>
@@ -1751,10 +1736,7 @@ const ActiveUnassignedFlightDetail: React.FC = () => {
                                                                                                         {flight.departure_datetime ? formatDate(flight.departure_datetime) : 'N/A'}
                                                                                                     </td>
                                                                                                 </tr>
-                                                                                                <tr>
-                                                                <td className="mb-5 mr-5 table-cell title">Comment</td>
-                                                                <td className="mb-5 mr-5 table-cell">{Data.spoc_comment}</td>
-                                                            </tr>
+                                                                                               
                                                                                                 <tr>
                                                                                                     <td className="mb-5 mr-5 table-cell title">Flight Name</td>
                                                                                                     <td className="mb-5 mr-5 table-cell">{flight.flight_name || 'NA'}</td>
@@ -1864,7 +1846,7 @@ const ActiveUnassignedFlightDetail: React.FC = () => {
                                                                                 </tr>
                                                                                 <tr>
                                                                                     <td className="mb-5 mr-5 table-cell title">Contact Number</td>
-                                                                                    <td className="mb-5 mr-5 table-cell">{passenger.people_contact}</td>
+                                                                                    <td className="mb-5 mr-5 table-cell">{passenger.people_contact || 'NA'}</td>
                                                                                 </tr>
                                                                                 
 
@@ -1948,10 +1930,7 @@ const ActiveUnassignedFlightDetail: React.FC = () => {
                                                                             <td className="mb-5 mr-5 table-cell title">Departure Date </td>
                                                                             <td className="mb-5 mr-5 table-cell">{formatDate2(Data.departure_date)}</td>
                                                                         </tr>
-                                                                        <tr>
-                                                                <td className="mb-5 mr-5 table-cell title">Comment</td>
-                                                                <td className="mb-5 mr-5 table-cell">{Data.spoc_comment}</td>
-                                                            </tr>
+                                                                      
                                                                         <tr>
                                                                         <td className="mb-5 mr-5 table-cell title">Booking Rasied By</td>
                                                                         <td className="mb-5 mr-5 table-cell">
@@ -2099,10 +2078,7 @@ const ActiveUnassignedFlightDetail: React.FC = () => {
                                                                                                 {flight.departure_datetime ? formatDate(flight.departure_datetime) : 'N/A'}
                                                                                             </td>
                                                                                         </tr>
-                                                                                        <tr>
-                                                                <td className="mb-5 mr-5 table-cell title">Comment</td>
-                                                                <td className="mb-5 mr-5 table-cell">{Data.spoc_comment}</td>
-                                                            </tr>
+                                                                                     
                                                                                         <tr>
                                                                                             <td className="mb-5 mr-5 table-cell title">Flight Name</td>
                                                                                             <td className="mb-5 mr-5 table-cell">{flight.flight_name || 'NA'}</td>
@@ -2154,10 +2130,7 @@ const ActiveUnassignedFlightDetail: React.FC = () => {
                                                                                                         {flight.departure_datetime ? formatDate(flight.departure_datetime) : 'N/A'}
                                                                                                     </td>
                                                                                                 </tr>
-                                                                                                <tr>
-                                                                <td className="mb-5 mr-5 table-cell title">Comment</td>
-                                                                <td className="mb-5 mr-5 table-cell">{Data.spoc_comment}</td>
-                                                            </tr>
+                                                                                          
                                                                                                 <tr>
                                                                                                     <td className="mb-5 mr-5 table-cell title">Flight Name</td>
                                                                                                     <td className="mb-5 mr-5 table-cell">{flight.flight_name || 'NA'}</td>
@@ -2267,7 +2240,7 @@ const ActiveUnassignedFlightDetail: React.FC = () => {
                                                                                 </tr>
                                                                                 <tr>
                                                                                     <td className="mb-5 mr-5 table-cell title">Contact Number</td>
-                                                                                    <td className="mb-5 mr-5 table-cell">{passenger.people_contact}</td>
+                                                                                    <td className="mb-5 mr-5 table-cell">{passenger.people_contact || 'NA'}</td>
                                                                                 </tr>
                                                                                 
                                                                                 <tr>
@@ -2358,10 +2331,7 @@ const ActiveUnassignedFlightDetail: React.FC = () => {
                                                                         <td className="mb-5 mr-5 table-cell title">Departure Date </td>
                                                                         <td className="mb-5 mr-5 table-cell">{formatDate2(Data.departure_date)}</td>
                                                                     </tr>
-                                                                    <tr>
-                                                                <td className="mb-5 mr-5 table-cell title">Comment</td>
-                                                                <td className="mb-5 mr-5 table-cell">{Data.spoc_comment}</td>
-                                                            </tr>
+                                                                 
                                                                     <tr>
                                                                         <td className="mb-5 mr-5 table-cell title">Booking Rasied By</td>
                                                                         <td className="mb-5 mr-5 table-cell">
@@ -2418,7 +2388,7 @@ const ActiveUnassignedFlightDetail: React.FC = () => {
                                                                                 </tr>
                                                                                 <tr>
                                                                                     <td className="mb-5 mr-5 table-cell title">Contact Number</td>
-                                                                                    <td className="mb-5 mr-5 table-cell">{passenger.people_contact}</td>
+                                                                                    <td className="mb-5 mr-5 table-cell">{passenger.people_contact || 'NA'}</td>
                                                                                 </tr>
                                                                        
                                                                                 
@@ -2552,10 +2522,7 @@ const ActiveUnassignedFlightDetail: React.FC = () => {
                                                                         <td className="mb-5 mr-5 table-cell title">Departure Date </td>
                                                                         <td className="mb-5 mr-5 table-cell">{formatDate2(Data.departure_date)}</td>
                                                                     </tr>
-                                                                    <tr>
-                                                                <td className="mb-5 mr-5 table-cell title">Comment</td>
-                                                                <td className="mb-5 mr-5 table-cell">{Data.spoc_comment}</td>
-                                                            </tr>
+                                                                    
                                                                     <tr>
                                                                         <td className="mb-5 mr-5 table-cell title">Booking Rasied By</td>
                                                                         <td className="mb-5 mr-5 table-cell">
@@ -2612,7 +2579,7 @@ const ActiveUnassignedFlightDetail: React.FC = () => {
                                                                                 </tr>
                                                                                 <tr>
                                                                                     <td className="mb-5 mr-5 table-cell title">Contact Number</td>
-                                                                                    <td className="mb-5 mr-5 table-cell">{passenger.people_contact}</td>
+                                                                                    <td className="mb-5 mr-5 table-cell">{passenger.people_contact || 'NA'}</td>
                                                                                 </tr>
                                                                                 
                                                                             </React.Fragment>
@@ -2745,10 +2712,7 @@ const ActiveUnassignedFlightDetail: React.FC = () => {
                                                                         <td className="mb-5 mr-5 table-cell title">Departure Date </td>
                                                                         <td className="mb-5 mr-5 table-cell">{formatDate2(Data.departure_date)}</td>
                                                                     </tr>
-                                                                    <tr>
-                                                                <td className="mb-5 mr-5 table-cell title">Comment</td>
-                                                                <td className="mb-5 mr-5 table-cell">{Data.spoc_comment}</td>
-                                                            </tr>
+                                                                  
                                                                     <tr>
                                                                         <td className="mb-5 mr-5 table-cell title">Booking Rasied By</td>
                                                                         <td className="mb-5 mr-5 table-cell">
@@ -2804,7 +2768,7 @@ const ActiveUnassignedFlightDetail: React.FC = () => {
                                                                                 </tr>
                                                                                 <tr>
                                                                                     <td className="mb-5 mr-5 table-cell title">Contact Number</td>
-                                                                                    <td className="mb-5 mr-5 table-cell">{passenger.people_contact}</td>
+                                                                                    <td className="mb-5 mr-5 table-cell">{passenger.people_contact || 'NA'}</td>
                                                                                 </tr>
                                                                                 
                                                                             </React.Fragment>

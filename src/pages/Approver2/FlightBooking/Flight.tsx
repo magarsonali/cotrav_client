@@ -1206,6 +1206,13 @@ const Flight: React.FC = () => {
             Comment: '',
         });
     };
+    const capitalizeFirstLetter = (text: string | null | undefined) => {
+        if (!text) return 'NA'; // Handle null/undefined cases
+        return text.charAt(0).toUpperCase() + text.slice(1);
+    }
+    const replaceBrTag = (text: any) => {
+        return text.replace(/<br>/g, '<br/>');
+    };
     return (
         <div>
             <div className="mb-5">
@@ -1513,7 +1520,7 @@ const Flight: React.FC = () => {
                                     className={`${selected ? '!border-white-light !border-b-white nav-color theme_color !outline-none dark:!border-[#191e3a] dark:!border-b-black' : ''
                                         } font-bold dark:hover:border-b-black' -mb-[1px] block border border-transparent p-3.5 py-2 hover:border-white-light hover:border-b-white dark:hover:border-[#191e3a]`}
                                 >
-                                    Flight Invoice
+                                    Flight Invoices
                                 </button>
                             )}
                         </Tab>
@@ -1598,14 +1605,14 @@ const Flight: React.FC = () => {
                                                                         <div className="table-row">
                                                                             <span className="label">Booking ID </span>
                                                                             <span className="data "> {' '}
-                                                                                <a className=" cursor-pointer hover:underline hover:font-bold text-[#785eff]" onClick={() => handleActionClick(rowData)}>
+                                                                                <a className=" cursor-pointer hover:underline  text-[#785eff]" onClick={() => handleActionClick(rowData)}>
                                                                                     {rowData.reference_no}
                                                                                 </a></span>
                                                                         </div>
                                                                     );
                                                                 } else {
                                                                     return <span className="data "> {' '}
-                                                                        <a className=" cursor-pointer hover:underline hover:font-bold text-[#785eff]" onClick={() => handleActionClick(rowData)}>
+                                                                        <a className=" cursor-pointer hover:underline  text-[#785eff]" onClick={() => handleActionClick(rowData)}>
                                                                             {rowData.reference_no}
                                                                         </a></span>; // or return an empty string, or a different JSX element
                                                                 }
@@ -1621,11 +1628,11 @@ const Flight: React.FC = () => {
                                                                     return (
                                                                         <div className="table-row">
                                                                             <span className="label">Rasied by</span>
-                                                                            <span className="data">{row.created_type}</span>
+                                                                            <span className="data">{capitalizeFirstLetter(row.created_type) || 'NA'}</span>
                                                                         </div>
                                                                     );
                                                                 } else {
-                                                                    return row.created_type || 'NA'; // or return an empty string, or a different JSX element
+                                                                    return capitalizeFirstLetter(row.created_type) || 'NA'; // or return an empty string, or a different JSX element
                                                                 }
                                                             },
                                                         },
@@ -1645,6 +1652,25 @@ const Flight: React.FC = () => {
                                                                     );
                                                                 } else {
                                                                     return row.user_name; // or return an empty string, or a different JSX element
+                                                                }
+                                                            },
+                                                        },
+                                                        {
+                                                            accessor: 'passenger_details',
+                                                            title: 'Passenger Names',
+                                                            sortable: true,
+                                                            render: (row) => {
+                                                                const isMobileView = window.innerWidth <= 768;
+                                                                const passengerDetails = replaceBrTag(row.passenger_details);
+                                                                if (isMobileView) {
+                                                                    return (
+                                                                        <div className="table-row">
+                                                                            <span className="label">Passenger Names </span>
+                                                                            <span className="data" dangerouslySetInnerHTML={{ __html: passengerDetails }}></span>
+                                                                        </div>
+                                                                    );
+                                                                } else {
+                                                                    return <span dangerouslySetInnerHTML={{ __html: passengerDetails }}></span>; // or return an empty string, or a different JSX element
                                                                 }
                                                             },
                                                         },
@@ -1920,14 +1946,14 @@ const Flight: React.FC = () => {
                                                                         <div className="table-row">
                                                                             <span className="label">Booking ID </span>
                                                                             <span className="data "> {' '}
-                                                                                <a className=" cursor-pointer hover:underline hover:font-bold text-[#785eff]" onClick={() => handleActionClick(rowData)}>
+                                                                                <a className=" cursor-pointer hover:underline  text-[#785eff]" onClick={() => handleActionClick(rowData)}>
                                                                                     {rowData.reference_no}
                                                                                 </a></span>
                                                                         </div>
                                                                     );
                                                                 } else {
                                                                     return <span className="data "> {' '}
-                                                                        <a className=" cursor-pointer hover:underline hover:font-bold text-[#785eff]" onClick={() => handleActionClick(rowData)}>
+                                                                        <a className=" cursor-pointer hover:underline  text-[#785eff]" onClick={() => handleActionClick(rowData)}>
                                                                             {rowData.reference_no}
                                                                         </a></span>; // or return an empty string, or a different JSX element
                                                                 }
@@ -1943,11 +1969,11 @@ const Flight: React.FC = () => {
                                                                     return (
                                                                         <div className="table-row">
                                                                             <span className="label">Rasied by</span>
-                                                                            <span className="data">{row.created_type}</span>
+                                                                            <span className="data">{capitalizeFirstLetter(row.created_type) || 'NA'}</span>
                                                                         </div>
                                                                     );
                                                                 } else {
-                                                                    return row.created_type || 'NA'; // or return an empty string, or a different JSX element
+                                                                    return capitalizeFirstLetter(row.created_type) || 'NA'; // or return an empty string, or a different JSX element
                                                                 }
                                                             },
                                                         },
@@ -1967,6 +1993,25 @@ const Flight: React.FC = () => {
                                                                     );
                                                                 } else {
                                                                     return row.user_name; // or return an empty string, or a different JSX element
+                                                                }
+                                                            },
+                                                        },
+                                                        {
+                                                            accessor: 'passenger_details',
+                                                            title: 'Passenger Names',
+                                                            sortable: true,
+                                                            render: (row) => {
+                                                                const isMobileView = window.innerWidth <= 768;
+                                                                const passengerDetails = replaceBrTag(row.passenger_details);
+                                                                if (isMobileView) {
+                                                                    return (
+                                                                        <div className="table-row">
+                                                                            <span className="label">Passenger Names </span>
+                                                                            <span className="data" dangerouslySetInnerHTML={{ __html: passengerDetails }}></span>
+                                                                        </div>
+                                                                    );
+                                                                } else {
+                                                                    return <span dangerouslySetInnerHTML={{ __html: passengerDetails }}></span>; // or return an empty string, or a different JSX element
                                                                 }
                                                             },
                                                         },
@@ -2119,14 +2164,14 @@ const Flight: React.FC = () => {
                                                                         <div className="table-row">
                                                                             <span className="label">Booking ID </span>
                                                                             <span className="data "> {' '}
-                                                                                <a className=" cursor-pointer hover:underline hover:font-bold text-[#785eff]" onClick={() => handleActionClick(rowData)}>
+                                                                                <a className=" cursor-pointer hover:underline  text-[#785eff]" onClick={() => handleActionClick(rowData)}>
                                                                                     {rowData.reference_no}
                                                                                 </a></span>
                                                                         </div>
                                                                     );
                                                                 } else {
                                                                     return <span className="data "> {' '}
-                                                                        <a className=" cursor-pointer hover:underline hover:font-bold text-[#785eff]" onClick={() => handleActionClick(rowData)}>
+                                                                        <a className=" cursor-pointer hover:underline  text-[#785eff]" onClick={() => handleActionClick(rowData)}>
                                                                             {rowData.reference_no}
                                                                         </a></span>; // or return an empty string, or a different JSX element
                                                                 }
@@ -2142,11 +2187,11 @@ const Flight: React.FC = () => {
                                                                     return (
                                                                         <div className="table-row">
                                                                             <span className="label">Rasied by</span>
-                                                                            <span className="data">{row.created_type}</span>
+                                                                            <span className="data">{capitalizeFirstLetter(row.created_type) || 'NA'}</span>
                                                                         </div>
                                                                     );
                                                                 } else {
-                                                                    return row.created_type || 'NA'; // or return an empty string, or a different JSX element
+                                                                    return capitalizeFirstLetter(row.created_type) || 'NA'; // or return an empty string, or a different JSX element
                                                                 }
                                                             },
                                                         },
@@ -2166,6 +2211,25 @@ const Flight: React.FC = () => {
                                                                     );
                                                                 } else {
                                                                     return row.user_name; // or return an empty string, or a different JSX element
+                                                                }
+                                                            },
+                                                        },
+                                                        {
+                                                            accessor: 'passenger_details',
+                                                            title: 'Passenger Names',
+                                                            sortable: true,
+                                                            render: (row) => {
+                                                                const isMobileView = window.innerWidth <= 768;
+                                                                const passengerDetails = replaceBrTag(row.passenger_details);
+                                                                if (isMobileView) {
+                                                                    return (
+                                                                        <div className="table-row">
+                                                                            <span className="label">Passenger Names </span>
+                                                                            <span className="data" dangerouslySetInnerHTML={{ __html: passengerDetails }}></span>
+                                                                        </div>
+                                                                    );
+                                                                } else {
+                                                                    return <span dangerouslySetInnerHTML={{ __html: passengerDetails }}></span>; // or return an empty string, or a different JSX element
                                                                 }
                                                             },
                                                         },
@@ -2372,14 +2436,14 @@ const Flight: React.FC = () => {
                                                                         <div className="table-row">
                                                                             <span className="label">Booking ID </span>
                                                                             <span className="data "> {' '}
-                                                                                <a className=" cursor-pointer hover:underline hover:font-bold text-[#785eff]" onClick={() => handleActionClick(rowData)}>
+                                                                                <a className=" cursor-pointer hover:underline  text-[#785eff]" onClick={() => handleActionClick(rowData)}>
                                                                                     {rowData.reference_no}
                                                                                 </a></span>
                                                                         </div>
                                                                     );
                                                                 } else {
                                                                     return <span className="data "> {' '}
-                                                                        <a className=" cursor-pointer hover:underline hover:font-bold text-[#785eff]" onClick={() => handleActionClick(rowData)}>
+                                                                        <a className=" cursor-pointer hover:underline  text-[#785eff]" onClick={() => handleActionClick(rowData)}>
                                                                             {rowData.reference_no}
                                                                         </a></span>; // or return an empty string, or a different JSX element
                                                                 }
@@ -2395,11 +2459,11 @@ const Flight: React.FC = () => {
                                                                     return (
                                                                         <div className="table-row">
                                                                             <span className="label">Rasied by</span>
-                                                                            <span className="data">{row.created_type}</span>
+                                                                            <span className="data">{capitalizeFirstLetter(row.created_type) || 'NA'}</span>
                                                                         </div>
                                                                     );
                                                                 } else {
-                                                                    return row.created_type || 'NA'; // or return an empty string, or a different JSX element
+                                                                    return capitalizeFirstLetter(row.created_type) || 'NA'; // or return an empty string, or a different JSX element
                                                                 }
                                                             },
                                                         },
@@ -2419,6 +2483,25 @@ const Flight: React.FC = () => {
                                                                     );
                                                                 } else {
                                                                     return row.user_name; // or return an empty string, or a different JSX element
+                                                                }
+                                                            },
+                                                        },
+                                                        {
+                                                            accessor: 'passenger_details',
+                                                            title: 'Passenger Names',
+                                                            sortable: true,
+                                                            render: (row) => {
+                                                                const isMobileView = window.innerWidth <= 768;
+                                                                const passengerDetails = replaceBrTag(row.passenger_details);
+                                                                if (isMobileView) {
+                                                                    return (
+                                                                        <div className="table-row">
+                                                                            <span className="label">Passenger Names </span>
+                                                                            <span className="data" dangerouslySetInnerHTML={{ __html: passengerDetails }}></span>
+                                                                        </div>
+                                                                    );
+                                                                } else {
+                                                                    return <span dangerouslySetInnerHTML={{ __html: passengerDetails }}></span>; // or return an empty string, or a different JSX element
                                                                 }
                                                             },
                                                         },
@@ -2702,14 +2785,14 @@ const Flight: React.FC = () => {
                                                                         <div className="table-row">
                                                                             <span className="label">Booking ID </span>
                                                                             <span className="data "> {' '}
-                                                                                <a className=" cursor-pointer hover:underline hover:font-bold text-[#785eff]" onClick={() => handleActionClick(rowData)}>
+                                                                                <a className=" cursor-pointer hover:underline  text-[#785eff]" onClick={() => handleActionClick(rowData)}>
                                                                                     {rowData.reference_no}
                                                                                 </a></span>
                                                                         </div>
                                                                     );
                                                                 } else {
                                                                     return <span className="data "> {' '}
-                                                                        <a className=" cursor-pointer hover:underline hover:font-bold text-[#785eff]" onClick={() => handleActionClick(rowData)}>
+                                                                        <a className=" cursor-pointer hover:underline  text-[#785eff]" onClick={() => handleActionClick(rowData)}>
                                                                             {rowData.reference_no}
                                                                         </a></span>; // or return an empty string, or a different JSX element
                                                                 }
@@ -2725,11 +2808,11 @@ const Flight: React.FC = () => {
                                                                     return (
                                                                         <div className="table-row">
                                                                             <span className="label">Rasied by</span>
-                                                                            <span className="data">{row.created_type}</span>
+                                                                            <span className="data">{capitalizeFirstLetter(row.created_type) || 'NA'}</span>
                                                                         </div>
                                                                     );
                                                                 } else {
-                                                                    return row.created_type || 'NA'; // or return an empty string, or a different JSX element
+                                                                    return capitalizeFirstLetter(row.created_type) || 'NA'; // or return an empty string, or a different JSX element
                                                                 }
                                                             },
                                                         },
@@ -2749,6 +2832,25 @@ const Flight: React.FC = () => {
                                                                     );
                                                                 } else {
                                                                     return row.user_name; // or return an empty string, or a different JSX element
+                                                                }
+                                                            },
+                                                        },
+                                                        {
+                                                            accessor: 'passenger_details',
+                                                            title: 'Passenger Names',
+                                                            sortable: true,
+                                                            render: (row) => {
+                                                                const isMobileView = window.innerWidth <= 768;
+                                                                const passengerDetails = replaceBrTag(row.passenger_details);
+                                                                if (isMobileView) {
+                                                                    return (
+                                                                        <div className="table-row">
+                                                                            <span className="label">Passenger Names </span>
+                                                                            <span className="data" dangerouslySetInnerHTML={{ __html: passengerDetails }}></span>
+                                                                        </div>
+                                                                    );
+                                                                } else {
+                                                                    return <span dangerouslySetInnerHTML={{ __html: passengerDetails }}></span>; // or return an empty string, or a different JSX element
                                                                 }
                                                             },
                                                         },
@@ -2936,14 +3038,14 @@ const Flight: React.FC = () => {
                                                                         <div className="table-row">
                                                                             <span className="label">Booking ID </span>
                                                                             <span className="data "> {' '}
-                                                                                <a className=" cursor-pointer hover:underline hover:font-bold text-[#785eff]" onClick={() => handleActionClick(rowData)}>
+                                                                                <a className=" cursor-pointer hover:underline  text-[#785eff]" onClick={() => handleActionClick(rowData)}>
                                                                                     {rowData.reference_no}
                                                                                 </a></span>
                                                                         </div>
                                                                     );
                                                                 } else {
                                                                     return <span className="data "> {' '}
-                                                                        <a className=" cursor-pointer hover:underline hover:font-bold text-[#785eff]" onClick={() => handleActionClick(rowData)}>
+                                                                        <a className=" cursor-pointer hover:underline  text-[#785eff]" onClick={() => handleActionClick(rowData)}>
                                                                             {rowData.reference_no}
                                                                         </a></span>; // or return an empty string, or a different JSX element
                                                                 }
@@ -2959,30 +3061,49 @@ const Flight: React.FC = () => {
                                                                     return (
                                                                         <div className="table-row">
                                                                             <span className="label">Rasied by</span>
-                                                                            <span className="data">{row.created_type}</span>
+                                                                            <span className="data">{capitalizeFirstLetter(row.created_type) || 'NA'}</span>
                                                                         </div>
                                                                     );
                                                                 } else {
-                                                                    return row.created_type || 'NA'; // or return an empty string, or a different JSX element
+                                                                    return capitalizeFirstLetter(row.created_type) || 'NA'; // or return an empty string, or a different JSX element
                                                                 }
                                                             },
                                                         },
 
                                                         {
                                                             accessor: 'user_name',
-                                                            title: 'SPOC Name',
+                                                            title: 'Spoc Name',
                                                             sortable: true,
                                                             render: (row) => {
                                                                 const isMobileView = window.innerWidth <= 768;
                                                                 if (isMobileView) {
                                                                     return (
                                                                         <div className="table-row">
-                                                                            <span className="label">SPOC Name </span>
+                                                                            <span className="label">Spoc Name </span>
                                                                             <span className="data">{row.user_name}</span>
                                                                         </div>
                                                                     );
                                                                 } else {
                                                                     return row.user_name; // or return an empty string, or a different JSX element
+                                                                }
+                                                            },
+                                                        },
+                                                        {
+                                                            accessor: 'passenger_details',
+                                                            title: 'Passenger Names',
+                                                            sortable: true,
+                                                            render: (row) => {
+                                                                const isMobileView = window.innerWidth <= 768;
+                                                                const passengerDetails = replaceBrTag(row.passenger_details);
+                                                                if (isMobileView) {
+                                                                    return (
+                                                                        <div className="table-row">
+                                                                            <span className="label">Passenger Names </span>
+                                                                            <span className="data" dangerouslySetInnerHTML={{ __html: passengerDetails }}></span>
+                                                                        </div>
+                                                                    );
+                                                                } else {
+                                                                    return <span dangerouslySetInnerHTML={{ __html: passengerDetails }}></span>; // or return an empty string, or a different JSX element
                                                                 }
                                                             },
                                                         },
@@ -3224,14 +3345,14 @@ const Flight: React.FC = () => {
                                                                         <div className="table-row">
                                                                             <span className="label">Booking ID </span>
                                                                             <span className="data "> {' '}
-                                                                                <a className=" cursor-pointer hover:underline hover:font-bold text-[#785eff]" onClick={() => handleActionClick(rowData)}>
+                                                                                <a className=" cursor-pointer hover:underline  text-[#785eff]" onClick={() => handleActionClick(rowData)}>
                                                                                     {rowData.reference_no}
                                                                                 </a></span>
                                                                         </div>
                                                                     );
                                                                 } else {
                                                                     return <span className="data "> {' '}
-                                                                        <a className=" cursor-pointer hover:underline hover:font-bold text-[#785eff]" onClick={() => handleActionClick(rowData)}>
+                                                                        <a className=" cursor-pointer hover:underline  text-[#785eff]" onClick={() => handleActionClick(rowData)}>
                                                                             {rowData.reference_no}
                                                                         </a></span>; // or return an empty string, or a different JSX element
                                                                 }
@@ -3247,30 +3368,49 @@ const Flight: React.FC = () => {
                                                                     return (
                                                                         <div className="table-row">
                                                                             <span className="label">Rasied by</span>
-                                                                            <span className="data">{row.created_type}</span>
+                                                                            <span className="data">{capitalizeFirstLetter(row.created_type) || 'NA'}</span>
                                                                         </div>
                                                                     );
                                                                 } else {
-                                                                    return row.created_type || 'NA'; // or return an empty string, or a different JSX element
+                                                                    return capitalizeFirstLetter(row.created_type) || 'NA'; // or return an empty string, or a different JSX element
                                                                 }
                                                             },
                                                         },
 
                                                         {
                                                             accessor: 'user_name',
-                                                            title: 'SPOC Name',
+                                                            title: 'Spoc Name',
                                                             sortable: true,
                                                             render: (row) => {
                                                                 const isMobileView = window.innerWidth <= 768;
                                                                 if (isMobileView) {
                                                                     return (
                                                                         <div className="table-row">
-                                                                            <span className="label">SPOC Name </span>
+                                                                            <span className="label">Spoc Name </span>
                                                                             <span className="data">{row.user_name}</span>
                                                                         </div>
                                                                     );
                                                                 } else {
                                                                     return row.user_name; // or return an empty string, or a different JSX element
+                                                                }
+                                                            },
+                                                        },
+                                                        {
+                                                            accessor: 'passenger_details',
+                                                            title: 'Passenger Names',
+                                                            sortable: true,
+                                                            render: (row) => {
+                                                                const isMobileView = window.innerWidth <= 768;
+                                                                const passengerDetails = replaceBrTag(row.passenger_details);
+                                                                if (isMobileView) {
+                                                                    return (
+                                                                        <div className="table-row">
+                                                                            <span className="label">Passenger Names </span>
+                                                                            <span className="data" dangerouslySetInnerHTML={{ __html: passengerDetails }}></span>
+                                                                        </div>
+                                                                    );
+                                                                } else {
+                                                                    return <span dangerouslySetInnerHTML={{ __html: passengerDetails }}></span>; // or return an empty string, or a different JSX element
                                                                 }
                                                             },
                                                         },
@@ -3494,14 +3634,14 @@ const Flight: React.FC = () => {
                                                                         <div className="table-row">
                                                                             <span className="label">Booking ID </span>
                                                                             <span className="data "> {' '}
-                                                                                <a className=" cursor-pointer hover:underline hover:font-bold text-[#785eff]" onClick={() => handleActionClick(rowData)}>
+                                                                                <a className=" cursor-pointer hover:underline  text-[#785eff]" onClick={() => handleActionClick(rowData)}>
                                                                                     {rowData.reference_no}
                                                                                 </a></span>
                                                                         </div>
                                                                     );
                                                                 } else {
                                                                     return <span className="data "> {' '}
-                                                                        <a className=" cursor-pointer hover:underline hover:font-bold text-[#785eff]" onClick={() => handleActionClick(rowData)}>
+                                                                        <a className=" cursor-pointer hover:underline  text-[#785eff]" onClick={() => handleActionClick(rowData)}>
                                                                             {rowData.reference_no}
                                                                         </a></span>; // or return an empty string, or a different JSX element
                                                                 }
@@ -3517,30 +3657,49 @@ const Flight: React.FC = () => {
                                                                     return (
                                                                         <div className="table-row">
                                                                             <span className="label">Rasied by</span>
-                                                                            <span className="data">{row.created_type}</span>
+                                                                            <span className="data">{capitalizeFirstLetter(row.created_type) || 'NA'}</span>
                                                                         </div>
                                                                     );
                                                                 } else {
-                                                                    return row.created_type || 'NA'; // or return an empty string, or a different JSX element
+                                                                    return capitalizeFirstLetter(row.created_type) || 'NA'; // or return an empty string, or a different JSX element
                                                                 }
                                                             },
                                                         },
 
                                                         {
                                                             accessor: 'user_name',
-                                                            title: 'SPOC Name',
+                                                            title: 'Spoc Name',
                                                             sortable: true,
                                                             render: (row) => {
                                                                 const isMobileView = window.innerWidth <= 768;
                                                                 if (isMobileView) {
                                                                     return (
                                                                         <div className="table-row">
-                                                                            <span className="label">SPOC Name </span>
+                                                                            <span className="label">Spoc Name </span>
                                                                             <span className="data">{row.user_name}</span>
                                                                         </div>
                                                                     );
                                                                 } else {
                                                                     return row.user_name; // or return an empty string, or a different JSX element
+                                                                }
+                                                            },
+                                                        },
+                                                        {
+                                                            accessor: 'passenger_details',
+                                                            title: 'Passenger Names',
+                                                            sortable: true,
+                                                            render: (row) => {
+                                                                const isMobileView = window.innerWidth <= 768;
+                                                                const passengerDetails = replaceBrTag(row.passenger_details);
+                                                                if (isMobileView) {
+                                                                    return (
+                                                                        <div className="table-row">
+                                                                            <span className="label">Passenger Names </span>
+                                                                            <span className="data" dangerouslySetInnerHTML={{ __html: passengerDetails }}></span>
+                                                                        </div>
+                                                                    );
+                                                                } else {
+                                                                    return <span dangerouslySetInnerHTML={{ __html: passengerDetails }}></span>; // or return an empty string, or a different JSX element
                                                                 }
                                                             },
                                                         },
@@ -3763,14 +3922,14 @@ const Flight: React.FC = () => {
                                                                         <div className="table-row">
                                                                             <span className="label">Booking ID </span>
                                                                             <span className="data "> {' '}
-                                                                                <a className=" cursor-pointer hover:underline hover:font-bold text-[#785eff]" onClick={() => handleActionClick(rowData)}>
+                                                                                <a className=" cursor-pointer hover:underline  text-[#785eff]" onClick={() => handleActionClick(rowData)}>
                                                                                     {rowData.reference_no}
                                                                                 </a></span>
                                                                         </div>
                                                                     );
                                                                 } else {
                                                                     return <span className="data "> {' '}
-                                                                        <a className=" cursor-pointer hover:underline hover:font-bold text-[#785eff]" onClick={() => handleActionClick(rowData)}>
+                                                                        <a className=" cursor-pointer hover:underline  text-[#785eff]" onClick={() => handleActionClick(rowData)}>
                                                                             {rowData.reference_no}
                                                                         </a></span>; // or return an empty string, or a different JSX element
                                                                 }
@@ -3810,30 +3969,49 @@ const Flight: React.FC = () => {
                                                                     return (
                                                                         <div className="table-row">
                                                                             <span className="label">Rasied by</span>
-                                                                            <span className="data">{row.created_type}</span>
+                                                                            <span className="data">{capitalizeFirstLetter(row.created_type) || 'NA'}</span>
                                                                         </div>
                                                                     );
                                                                 } else {
-                                                                    return row.created_type || 'NA'; // or return an empty string, or a different JSX element
+                                                                    return capitalizeFirstLetter(row.created_type) || 'NA'; // or return an empty string, or a different JSX element
                                                                 }
                                                             },
                                                         },
 
                                                         {
                                                             accessor: 'user_name',
-                                                            title: 'SPOC Name',
+                                                            title: 'Spoc Name',
                                                             sortable: true,
                                                             render: (row) => {
                                                                 const isMobileView = window.innerWidth <= 768;
                                                                 if (isMobileView) {
                                                                     return (
                                                                         <div className="table-row">
-                                                                            <span className="label">SPOC Name </span>
+                                                                            <span className="label">Spoc Name </span>
                                                                             <span className="data">{row.user_name}</span>
                                                                         </div>
                                                                     );
                                                                 } else {
                                                                     return row.user_name; // or return an empty string, or a different JSX element
+                                                                }
+                                                            },
+                                                        },
+                                                        {
+                                                            accessor: 'passenger_details',
+                                                            title: 'Passenger Names',
+                                                            sortable: true,
+                                                            render: (row) => {
+                                                                const isMobileView = window.innerWidth <= 768;
+                                                                const passengerDetails = replaceBrTag(row.passenger_details);
+                                                                if (isMobileView) {
+                                                                    return (
+                                                                        <div className="table-row">
+                                                                            <span className="label">Passenger Names </span>
+                                                                            <span className="data" dangerouslySetInnerHTML={{ __html: passengerDetails }}></span>
+                                                                        </div>
+                                                                    );
+                                                                } else {
+                                                                    return <span dangerouslySetInnerHTML={{ __html: passengerDetails }}></span>; // or return an empty string, or a different JSX element
                                                                 }
                                                             },
                                                         },
@@ -4003,14 +4181,14 @@ const Flight: React.FC = () => {
                                                                         <div className="table-row">
                                                                             <span className="label">Booking ID </span>
                                                                             <span className="data "> {' '}
-                                                                                <a className=" cursor-pointer hover:underline hover:font-bold text-[#785eff]" onClick={() => handleActionClick(rowData)}>
+                                                                                <a className=" cursor-pointer hover:underline  text-[#785eff]" onClick={() => handleActionClick(rowData)}>
                                                                                     {rowData.reference_no}
                                                                                 </a></span>
                                                                         </div>
                                                                     );
                                                                 } else {
                                                                     return <span className="data "> {' '}
-                                                                        <a className=" cursor-pointer hover:underline hover:font-bold text-[#785eff]" onClick={() => handleActionClick(rowData)}>
+                                                                        <a className=" cursor-pointer hover:underline  text-[#785eff]" onClick={() => handleActionClick(rowData)}>
                                                                             {rowData.reference_no}
                                                                         </a></span>; // or return an empty string, or a different JSX element
                                                                 }
@@ -4050,30 +4228,49 @@ const Flight: React.FC = () => {
                                                                     return (
                                                                         <div className="table-row">
                                                                             <span className="label">Rasied by</span>
-                                                                            <span className="data">{row.created_type}</span>
+                                                                            <span className="data">{capitalizeFirstLetter(row.created_type) || 'NA'}</span>
                                                                         </div>
                                                                     );
                                                                 } else {
-                                                                    return row.created_type || 'NA'; // or return an empty string, or a different JSX element
+                                                                    return capitalizeFirstLetter(row.created_type) || 'NA'; // or return an empty string, or a different JSX element
                                                                 }
                                                             },
                                                         },
 
                                                         {
                                                             accessor: 'user_name',
-                                                            title: 'SPOC Name',
+                                                            title: 'Spoc Name',
                                                             sortable: true,
                                                             render: (row) => {
                                                                 const isMobileView = window.innerWidth <= 768;
                                                                 if (isMobileView) {
                                                                     return (
                                                                         <div className="table-row">
-                                                                            <span className="label">SPOC Name </span>
+                                                                            <span className="label">Spoc Name </span>
                                                                             <span className="data">{row.user_name}</span>
                                                                         </div>
                                                                     );
                                                                 } else {
                                                                     return row.user_name; // or return an empty string, or a different JSX element
+                                                                }
+                                                            },
+                                                        },
+                                                        {
+                                                            accessor: 'passenger_details',
+                                                            title: 'Passenger Names',
+                                                            sortable: true,
+                                                            render: (row) => {
+                                                                const isMobileView = window.innerWidth <= 768;
+                                                                const passengerDetails = replaceBrTag(row.passenger_details);
+                                                                if (isMobileView) {
+                                                                    return (
+                                                                        <div className="table-row">
+                                                                            <span className="label">Passenger Names </span>
+                                                                            <span className="data" dangerouslySetInnerHTML={{ __html: passengerDetails }}></span>
+                                                                        </div>
+                                                                    );
+                                                                } else {
+                                                                    return <span dangerouslySetInnerHTML={{ __html: passengerDetails }}></span>; // or return an empty string, or a different JSX element
                                                                 }
                                                             },
                                                         },

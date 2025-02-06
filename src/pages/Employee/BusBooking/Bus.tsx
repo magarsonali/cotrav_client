@@ -58,7 +58,8 @@ const Bus : React.FC = () => {
     const [archivedData, setArchivedRecordsData] = useState<RowData[]>([]);
     const [cancelledData, setCancelledRecordsData] = useState<RowData[]>([]);
     const [search, setSearch] = useState('');
-    const [sortStatus, setSortStatus] = useState<DataTableSortStatus>({ columnAccessor: 'bookingId', direction: 'asc' });
+    const [sortStatus, setSortStatus] = useState<DataTableSortStatus>({ columnAccessor: 'booking_date', direction: 'desc' });
+    const [JourneysortStatus, setJourneySortStatus] = useState<DataTableSortStatus>({ columnAccessor: 'pickup_datetime', direction: 'asc' });
     const access_token = localStorage.getItem('employee_access_token');
     const employee_has_employee_booking_access = localStorage.getItem('employee_has_employee_booking_access');
     const employee_admin_id = localStorage.getItem('employee_admin_id');
@@ -190,37 +191,54 @@ const Bus : React.FC = () => {
         }
     };
 
-    useEffect(() => {
-        setPage(1);
-    }, [pageSize]);
+    const parseDate = (dateStr: string | undefined | null): number => {
+      if (!dateStr || typeof dateStr !== 'string') return 0; // Ensure the input is a valid string
+  
+      const parts = dateStr.split(' - '); // Ensure proper splitting
+      if (parts.length !== 2) return 0; // Validate if both date and time parts exist
+  
+      const [datePart, timePart] = parts;
+  
+      return new Date(`${datePart} ${timePart}`).getTime() || 0; // Ensure valid date conversion
+  };
+  useEffect(() => {
+    // Ensure the data is sorted initially and when data updates
+    const sortedData = [...currentRecords].sort((a, b) =>
+      parseDate(b.pickup_datetime) - parseDate(a.pickup_datetime)
+    );
+    setCurrentRecordsData(sortedData.slice(0, pageSize));
+  }, [currentRecords]);
+  
+  useEffect(() => {
+    const from = (page - 1) * pageSize;
+    const to = from + pageSize;
+  
+    const sortedData = [...currentRecords].sort((a, b) =>
+      JourneysortStatus.direction === 'asc'
+        ? parseDate(a[JourneysortStatus.columnAccessor])- parseDate(b[JourneysortStatus.columnAccessor])
+        : parseDate(b[JourneysortStatus.columnAccessor]) - parseDate(a[JourneysortStatus.columnAccessor])
+    );
+  
+    setCurrentRecordsData(sortedData.slice(from, to));
+  }, [page, pageSize, currentRecords, JourneysortStatus]);
+  
+  useEffect(() => {
+    const filteredData = currentRecords.filter((item) =>
+      Object.values(item).some((value) =>
+        value?.toString().toLowerCase().includes(search.toLowerCase())
+      )
+    );
+  
+    const sortedData = [...filteredData].sort((a, b) =>
+      JourneysortStatus.direction === 'asc'
+        ? parseDate(a[JourneysortStatus.columnAccessor]) - parseDate(b[JourneysortStatus.columnAccessor])
+        : parseDate(b[JourneysortStatus.columnAccessor]) - parseDate(a[JourneysortStatus.columnAccessor])
+    );
+  
+    setCurrentRecordsData(sortedData.slice(0, pageSize));
+    setPage(1);
+  }, [search, currentRecords, JourneysortStatus]);
 
-    useEffect(() => {
-        const from = (page - 1) * pageSize;
-        const to = from + pageSize;
-        setCurrentRecordsData([...currentRecords.slice(from, to)]);
-    }, [page, pageSize, currentRecords]);
-
-    useEffect(() => {
-        const filteredData = currentRecords.filter((item) => {
-            return Object.values(item).some((value) => value?.toString().toLowerCase().includes(search.toLowerCase()));
-          });
-        setCurrentRecordsData(filteredData.slice(0, pageSize));
-        setPage(1);
-    }, [search]);
-
-    useEffect(() => {
-        const sortedData = [...currentRecords].sort((a, b) => {
-            if (a[sortStatus.columnAccessor] < b[sortStatus.columnAccessor]) {
-                return sortStatus.direction === 'asc' ? -1 : 1;
-            }
-            if (a[sortStatus.columnAccessor] > b[sortStatus.columnAccessor]) {
-                return sortStatus.direction === 'asc' ? 1 : -1;
-            }
-            return 0;
-        });
-        setCurrentRecordsData(sortedData.slice(0, pageSize));
-        setPage(1);
-    }, [sortStatus]);
 
     const handleActionClick = (rowData: RowData) => {
       // Navigate to home page with data
@@ -278,36 +296,42 @@ const Bus : React.FC = () => {
     };
 
     useEffect(() => {
-        setPage(1);
-    }, [pageSize]);
-
+      // Ensure the data is sorted initially and when data updates
+      const sortedData = [...upcomingRecords].sort((a, b) =>
+        parseDate(b.pickup_datetime) - parseDate(a.pickup_datettime)
+      );
+      setUpcomingRecordsData(sortedData.slice(0, pageSize));
+    }, [upcomingRecords]);
+    
     useEffect(() => {
-        const from = (page - 1) * pageSize;
-        const to = from + pageSize;
-        setUpcomingRecordsData([...upcomingRecords.slice(from, to)]);
-    }, [page, pageSize, upcomingRecords]);
-
+      const from = (page - 1) * pageSize;
+      const to = from + pageSize;
+    
+      const sortedData = [...upcomingRecords].sort((a, b) =>
+        JourneysortStatus.direction === 'asc'
+          ? parseDate(a[JourneysortStatus.columnAccessor])- parseDate(b[JourneysortStatus.columnAccessor])
+          : parseDate(b[JourneysortStatus.columnAccessor]) - parseDate(a[JourneysortStatus.columnAccessor])
+      );
+    
+      setUpcomingRecordsData(sortedData.slice(from, to));
+    }, [page, pageSize, upcomingRecords, JourneysortStatus]);
+    
     useEffect(() => {
-        const filteredData = upcomingRecords.filter((item) => {
-            return Object.values(item).some((value) => value?.toString().toLowerCase().includes(search.toLowerCase()));
-          });
-        setUpcomingRecordsData(filteredData.slice(0, pageSize));
-        setPage(1);
-    }, [search]);
-
-    useEffect(() => {
-        const sortedData = [...upcomingRecords].sort((a, b) => {
-            if (a[sortStatus.columnAccessor] < b[sortStatus.columnAccessor]) {
-                return sortStatus.direction === 'asc' ? -1 : 1;
-            }
-            if (a[sortStatus.columnAccessor] > b[sortStatus.columnAccessor]) {
-                return sortStatus.direction === 'asc' ? 1 : -1;
-            }
-            return 0;
-        });
-        setUpcomingRecordsData(sortedData.slice(0, pageSize));
-        setPage(1);
-    }, [sortStatus]);
+      const filteredData = upcomingRecords.filter((item) =>
+        Object.values(item).some((value) =>
+          value?.toString().toLowerCase().includes(search.toLowerCase())
+        )
+      );
+    
+      const sortedData = [...filteredData].sort((a, b) =>
+        JourneysortStatus.direction === 'asc'
+          ? parseDate(a[JourneysortStatus.columnAccessor]) - parseDate(b[JourneysortStatus.columnAccessor])
+          : parseDate(b[JourneysortStatus.columnAccessor]) - parseDate(a[JourneysortStatus.columnAccessor])
+      );
+    
+      setUpcomingRecordsData(sortedData.slice(0, pageSize));
+      setPage(1);
+    }, [search, upcomingRecords, JourneysortStatus]);
 
     const handleActionClick1= (rowData: RowData) => {
         // Navigate to home page with data
@@ -363,37 +387,45 @@ const Bus : React.FC = () => {
         }
     };
 
-    useEffect(() => {
-        setPage(1);
-    }, [pageSize]);
-
-    useEffect(() => {
+    
+      //Archived
+      useEffect(() => {
+        // Ensure the data is sorted initially and when data updates
+        const sortedData = [...archivedRecords].sort((a, b) =>
+          parseDate(b.booking_date) - parseDate(a.booking_date)
+        );
+        setArchivedRecordsData(sortedData.slice(0, pageSize));
+      }, [archivedRecords]);
+      
+      useEffect(() => {
         const from = (page - 1) * pageSize;
         const to = from + pageSize;
-        setArchivedRecordsData([...archivedRecords.slice(from, to)]);
-    }, [page, pageSize, archivedRecords]);
-
-    useEffect(() => {
-        const filteredData = archivedRecords.filter((item) =>{
-            return Object.values(item).some((value) => value?.toString().toLowerCase().includes(search.toLowerCase()));
-          });
-        setArchivedRecordsData(filteredData.slice(0, pageSize));
-        setPage(1);
-    }, [search]);
-
-    useEffect(() => {
-        const sortedData = [...archivedRecords].sort((a, b) => {
-            if (a[sortStatus.columnAccessor] < b[sortStatus.columnAccessor]) {
-                return sortStatus.direction === 'asc' ? -1 : 1;
-            }
-            if (a[sortStatus.columnAccessor] > b[sortStatus.columnAccessor]) {
-                return sortStatus.direction === 'asc' ? 1 : -1;
-            }
-            return 0;
-        });
+      
+        const sortedData = [...archivedRecords].sort((a, b) =>
+          sortStatus.direction === 'asc'
+            ? parseDate(a[sortStatus.columnAccessor]) - parseDate(b[sortStatus.columnAccessor])
+            : parseDate(b[sortStatus.columnAccessor]) - parseDate(a[sortStatus.columnAccessor])
+        );
+      
+        setArchivedRecordsData(sortedData.slice(from, to));
+      }, [page, pageSize, archivedRecords, sortStatus]);
+      
+      useEffect(() => {
+        const filteredData = archivedRecords.filter((item) =>
+          Object.values(item).some((value) =>
+            value?.toString().toLowerCase().includes(search.toLowerCase())
+          )
+        );
+      
+        const sortedData = [...filteredData].sort((a, b) =>
+          sortStatus.direction === 'asc'
+            ? parseDate(a[sortStatus.columnAccessor])- parseDate(b[sortStatus.columnAccessor])
+            : parseDate(b[sortStatus.columnAccessor]) - parseDate(a[sortStatus.columnAccessor])
+        );
+      
         setArchivedRecordsData(sortedData.slice(0, pageSize));
         setPage(1);
-    }, [sortStatus]);
+      }, [search, archivedRecords, sortStatus]);
 
     const handleActionClick2 = (rowData: RowData) => {
       // Navigate to home page with data
@@ -450,36 +482,43 @@ const Bus : React.FC = () => {
     };
 
     useEffect(() => {
-        setPage(1);
-    }, [pageSize]);
-
+      // Ensure the data is sorted initially and when data updates
+      const sortedData = [...cancelledRecords].sort((a, b) =>
+        parseDate(b.booking_date) - parseDate(a.booking_date)
+      );
+      setCancelledRecordsData(sortedData.slice(0, pageSize));
+    }, [cancelledRecords]);
+    
     useEffect(() => {
-        const from = (page - 1) * pageSize;
-        const to = from + pageSize;
-        setCancelledRecordsData([...cancelledRecords.slice(from, to)]);
-    }, [page, pageSize, cancelledRecords]);
-
+      const from = (page - 1) * pageSize;
+      const to = from + pageSize;
+    
+      const sortedData = [...cancelledRecords].sort((a, b) =>
+        sortStatus.direction === 'asc'
+          ? parseDate(a[sortStatus.columnAccessor]) - parseDate(b[sortStatus.columnAccessor])
+          : parseDate(b[sortStatus.columnAccessor]) - parseDate(a[sortStatus.columnAccessor])
+      );
+    
+      setCancelledRecordsData(sortedData.slice(from, to));
+    }, [page, pageSize, cancelledRecords, sortStatus]);
+    
     useEffect(() => {
-        const filteredData = cancelledRecords.filter((item) =>{
-            return Object.values(item).some((value) => value?.toString().toLowerCase().includes(search.toLowerCase()));
-          });
-        setCancelledRecordsData(filteredData.slice(0, pageSize));
-        setPage(1);
-    }, [search]);
+      const filteredData = cancelledRecords.filter((item) =>
+        Object.values(item).some((value) =>
+          value?.toString().toLowerCase().includes(search.toLowerCase())
+        )
+      );
+    
+      const sortedData = [...filteredData].sort((a, b) =>
+        sortStatus.direction === 'asc'
+          ? parseDate(a[sortStatus.columnAccessor]) - parseDate(b[sortStatus.columnAccessor])
+          : parseDate(b[sortStatus.columnAccessor]) - parseDate(a[sortStatus.columnAccessor])
+      );
+    
+      setCancelledRecordsData(sortedData.slice(0, pageSize));
+      setPage(1);
+    }, [search, cancelledRecords, sortStatus]);
 
-    useEffect(() => {
-        const sortedData = [...cancelledRecords].sort((a, b) => {
-            if (a[sortStatus.columnAccessor] < b[sortStatus.columnAccessor]) {
-                return sortStatus.direction === 'asc' ? -1 : 1;
-            }
-            if (a[sortStatus.columnAccessor] > b[sortStatus.columnAccessor]) {
-                return sortStatus.direction === 'asc' ? 1 : -1;
-            }
-            return 0;
-        });
-        setCancelledRecordsData(sortedData.slice(0, pageSize));
-        setPage(1);
-    }, [sortStatus]);
     const handleActionClick3 = (rowData: RowData) => {
       // Navigate to home page with data
       // console.log(rowData.booking_id);
@@ -544,6 +583,14 @@ const Bus : React.FC = () => {
       // If neither date nor time are in the correct format, return the fully formatted date and time
       return `${formattedDate} | ${formattedTime}`;
   };
+  const capitalizeFirstLetter = (text: string | null | undefined) => {
+    if (!text) return 'NA'; // Handle null/undefined cases
+    return text.charAt(0).toUpperCase() + text.slice(1);
+}
+const formatDateTime=(str:any) =>{
+  return str.replace(/-/g, '|');
+}
+ 
     return (
         <div>
         {/* {loading ? ( // Display loader if loading state is true
@@ -645,14 +692,14 @@ const Bus : React.FC = () => {
                                                         <div className="table-row">
                                                           <span className="label">Booking ID</span>
                                                           <span className="data "> {' '}
-                                  <a className=" cursor-pointer hover:underline hover:font-bold text-[#785eff]" onClick={() => handleActionClick(rowData)}>
+                                  <a className=" cursor-pointer hover:underline text-[#785eff]" onClick={() => handleActionClick(rowData)}>
                                     {rowData.reference_no}
                                   </a></span>
                                                         </div>
                                                       );
                                                     } else {
                                                       return     <span className="data "> {' '}
-                                                      <a className=" cursor-pointer hover:underline hover:font-bold text-[#785eff]" onClick={() => handleActionClick(rowData)}>
+                                                      <a className=" cursor-pointer hover:underline text-[#785eff]" onClick={() => handleActionClick(rowData)}>
                                                         {rowData.reference_no}
                                                       </a></span>; // or return an empty string, or a different JSX element
                                                     }
@@ -667,11 +714,11 @@ const Bus : React.FC = () => {
                                                             return (
                                                                 <div className="table-row">
                                                                     <span className="label">Rasied by</span>
-                                                                    <span className="data">{row.created_type|| 'NA'}</span>
+                                                                    <span className="data">{capitalizeFirstLetter(capitalizeFirstLetter(row.created_type|| 'NA'))}</span>
                                                                 </div>
                                                             );
                                                         } else {
-                                                            return row.created_type|| 'NA'; // or return an empty string, or a different JSX element
+                                                            return capitalizeFirstLetter(row.created_type|| 'NA'); // or return an empty string, or a different JSX element
                                                         }
                                                     },
                                                 },
@@ -695,11 +742,11 @@ const Bus : React.FC = () => {
                                                       return (
                                                         <div className="table-row">
                                                           <span className="label">Booking Date|Time</span>
-                                                          <span className="data">{formatDate(row.booking_date)}</span>
+                                                          <span className="data">{formatDateTime(row.booking_date)}</span>
                                                         </div>
                                                       );
                                                     } else {
-                                                      return row.booking_date; // or return an empty string, or a different JSX element
+                                                      return formatDateTime(row.booking_date); // or return an empty string, or a different JSX element
                                                     }
                                                   }, },
                                                 { accessor: 'pickup_datetime', title: 'Journey Date|Time', sortable: true , render: (row) => {
@@ -721,11 +768,11 @@ const Bus : React.FC = () => {
                                                       return (
                                                         <div className="table-row">
                                                           <span className="label">From City</span>
-                                                          <span className="data">{row.pickup_location}</span>
+                                                          <span className="data">{formatDateTime(row.pickup_location)}</span>
                                                         </div>
                                                       );
                                                     } else {
-                                                      return row.pickup_location; // or return an empty string, or a different JSX element
+                                                      return formatDateTime(row.pickup_location); // or return an empty string, or a different JSX element
                                                     }
                                                   }, },
                                                   { accessor: 'drop_location', title: 'To City', sortable: true , render: (row) => {
@@ -821,8 +868,8 @@ const Bus : React.FC = () => {
                                             onPageChange={(p) => setPage(p)}
                                             recordsPerPageOptions={PAGE_SIZES}
                                             onRecordsPerPageChange={setPageSize}
-                                            sortStatus={sortStatus}
-                                            onSortStatusChange={setSortStatus}
+                                            sortStatus={JourneysortStatus}
+                                            onSortStatusChange={setJourneySortStatus}
                                             minHeight={200}
                                             paginationText={({ from, to, totalRecords }) => `Showing ${from} to ${to} of ${totalRecords} entries`}
                                         />
@@ -856,14 +903,14 @@ const Bus : React.FC = () => {
                                                         <div className="table-row">
                                                           <span className="label">Booking ID</span>
                                                           <span className="data "> {' '}
-                                  <a className=" cursor-pointer hover:underline hover:font-bold text-[#785eff]" onClick={() => handleActionClick(rowData)}>
+                                  <a className=" cursor-pointer hover:underline text-[#785eff]" onClick={() => handleActionClick(rowData)}>
                                     {rowData.reference_no}
                                   </a></span>
                                                         </div>
                                                       );
                                                     } else {
                                                       return     <span className="data "> {' '}
-                                                      <a className=" cursor-pointer hover:underline hover:font-bold text-[#785eff]" onClick={() => handleActionClick(rowData)}>
+                                                      <a className=" cursor-pointer hover:underline text-[#785eff]" onClick={() => handleActionClick(rowData)}>
                                                         {rowData.reference_no}
                                                       </a></span>; // or return an empty string, or a different JSX element
                                                     }
@@ -878,11 +925,11 @@ const Bus : React.FC = () => {
                                                             return (
                                                                 <div className="table-row">
                                                                     <span className="label">Rasied by</span>
-                                                                    <span className="data">{row.created_type|| 'NA'}</span>
+                                                                    <span className="data">{capitalizeFirstLetter(row.created_type|| 'NA')}</span>
                                                                 </div>
                                                             );
                                                         } else {
-                                                            return row.created_type|| 'NA'; // or return an empty string, or a different JSX element
+                                                            return capitalizeFirstLetter(row.created_type|| 'NA'); // or return an empty string, or a different JSX element
                                                         }
                                                     },
                                                 },
@@ -906,11 +953,11 @@ const Bus : React.FC = () => {
                                                       return (
                                                         <div className="table-row">
                                                           <span className="label">Booking Date|Time</span>
-                                                          <span className="data">{row.booking_date}</span>
+                                                          <span className="data">{formatDateTime(row.booking_date)}</span>
                                                         </div>
                                                       );
                                                     } else {
-                                                      return row.booking_date; // or return an empty string, or a different JSX element
+                                                      return formatDateTime(row.booking_date); // or return an empty string, or a different JSX element
                                                     }
                                                   }, },
                                                 { accessor: 'pickup_datetime', title: 'Journey Date|Time', sortable: true , render: (row) => {
@@ -919,11 +966,11 @@ const Bus : React.FC = () => {
                                                       return (
                                                         <div className="table-row">
                                                           <span className="label">Journey Date|Time </span>
-                                                          <span className="data">{row.pickup_datetime}</span>
+                                                          <span className="data">{formatDateTime(row.pickup_datetime)}</span>
                                                         </div>
                                                       );
                                                     } else {
-                                                      return row.pickup_datetime; // or return an empty string, or a different JSX element
+                                                      return formatDateTime(row.pickup_datetime); // or return an empty string, or a different JSX element
                                                     }
                                                   },},
                                                 { accessor: 'pickup_location', title: 'From City', sortable: true , render: (row) => {
@@ -1034,8 +1081,8 @@ const Bus : React.FC = () => {
                                             onPageChange={(p) => setPage(p)}
                                             recordsPerPageOptions={PAGE_SIZES}
                                             onRecordsPerPageChange={setPageSize}
-                                            sortStatus={sortStatus}
-                                            onSortStatusChange={setSortStatus}
+                                            sortStatus={JourneysortStatus}
+                                            onSortStatusChange={setJourneySortStatus}
                                             minHeight={200}
                                             paginationText={({ from, to, totalRecords }) => `Showing ${from} to ${to} of ${totalRecords} entries`}
                                         />
@@ -1069,14 +1116,14 @@ const Bus : React.FC = () => {
                                                         <div className="table-row">
                                                           <span className="label">Booking ID</span>
                                                           <span className="data "> {' '}
-                                  <a className=" cursor-pointer hover:underline hover:font-bold text-[#785eff]" onClick={() => handleActionClick(rowData)}>
+                                  <a className=" cursor-pointer hover:underline text-[#785eff]" onClick={() => handleActionClick(rowData)}>
                                     {rowData.reference_no}
                                   </a></span>
                                                         </div>
                                                       );
                                                     } else {
                                                       return     <span className="data "> {' '}
-                                                      <a className=" cursor-pointer hover:underline hover:font-bold text-[#785eff]" onClick={() => handleActionClick(rowData)}>
+                                                      <a className=" cursor-pointer hover:underline text-[#785eff]" onClick={() => handleActionClick(rowData)}>
                                                         {rowData.reference_no}
                                                       </a></span>; // or return an empty string, or a different JSX element
                                                     }
@@ -1091,11 +1138,11 @@ const Bus : React.FC = () => {
                                                             return (
                                                                 <div className="table-row">
                                                                     <span className="label">Rasied by</span>
-                                                                    <span className="data">{row.created_type|| 'NA'}</span>
+                                                                    <span className="data">{capitalizeFirstLetter(row.created_type|| 'NA')}</span>
                                                                 </div>
                                                             );
                                                         } else {
-                                                            return row.created_type|| 'NA'; // or return an empty string, or a different JSX element
+                                                            return capitalizeFirstLetter(row.created_type|| 'NA'); // or return an empty string, or a different JSX element
                                                         }
                                                     },
                                                 },
@@ -1120,11 +1167,11 @@ const Bus : React.FC = () => {
                                                       return (
                                                         <div className="table-row">
                                                           <span className="label">Booking Date|Time</span>
-                                                          <span className="data">{row.booking_date}</span>
+                                                          <span className="data">{formatDateTime(row.booking_date)}</span>
                                                         </div>
                                                       );
                                                     } else {
-                                                      return row.booking_date; // or return an empty string, or a different JSX element
+                                                      return formatDateTime(row.booking_date); // or return an empty string, or a different JSX element
                                                     }
                                                   }, },
                                                 { accessor: 'pickup_datetime', title: 'Journey Date|Time', sortable: true, render: (row) => {
@@ -1133,11 +1180,11 @@ const Bus : React.FC = () => {
                                                       return (
                                                         <div className="table-row">
                                                           <span className="label">Journey Date|Time </span>
-                                                          <span className="data">{row.pickup_datetime}</span>
+                                                          <span className="data">{formatDateTime(row.pickup_datetime)}</span>
                                                         </div>
                                                       );
                                                     } else {
-                                                      return row.pickup_datetime; // or return an empty string, or a different JSX element
+                                                      return formatDateTime(row.pickup_datetime); // or return an empty string, or a different JSX element
                                                     }
                                                   }, },
                                                 { accessor: 'pickup_location', title: 'From City', sortable: true , render: (row) => {
@@ -1290,14 +1337,14 @@ const Bus : React.FC = () => {
                                                         <div className="table-row">
                                                           <span className="label">Booking ID</span>
                                                           <span className="data "> {' '}
-                                  <a className=" cursor-pointer hover:underline hover:font-bold text-[#785eff]" onClick={() => handleActionClick(rowData)}>
+                                  <a className=" cursor-pointer hover:underline text-[#785eff]" onClick={() => handleActionClick(rowData)}>
                                     {rowData.reference_no}
                                   </a></span>
                                                         </div>
                                                       );
                                                     } else {
                                                       return     <span className="data "> {' '}
-                                                      <a className=" cursor-pointer hover:underline hover:font-bold text-[#785eff]" onClick={() => handleActionClick(rowData)}>
+                                                      <a className=" cursor-pointer hover:underline text-[#785eff]" onClick={() => handleActionClick(rowData)}>
                                                         {rowData.reference_no}
                                                       </a></span>; // or return an empty string, or a different JSX element
                                                     }
@@ -1312,11 +1359,11 @@ const Bus : React.FC = () => {
                                                             return (
                                                                 <div className="table-row">
                                                                     <span className="label">Rasied by</span>
-                                                                    <span className="data">{row.created_type|| 'NA'}</span>
+                                                                    <span className="data">{capitalizeFirstLetter(row.created_type|| 'NA')}</span>
                                                                 </div>
                                                             );
                                                         } else {
-                                                            return row.created_type|| 'NA'; // or return an empty string, or a different JSX element
+                                                            return capitalizeFirstLetter(row.created_type|| 'NA'); // or return an empty string, or a different JSX element
                                                         }
                                                     },
                                                 },
@@ -1340,11 +1387,11 @@ const Bus : React.FC = () => {
                                                       return (
                                                         <div className="table-row">
                                                           <span className="label">Booking Date|Time</span>
-                                                          <span className="data">{row.booking_date}</span>
+                                                          <span className="data">{formatDateTime(row.booking_date)}</span>
                                                         </div>
                                                       );
                                                     } else {
-                                                      return row.booking_date; // or return an empty string, or a different JSX element
+                                                      return formatDateTime(row.booking_date); // or return an empty string, or a different JSX element
                                                     }
                                                   }, },
                                                 { accessor: 'pickup_datetime', title: 'Journey Date|Time', sortable: true, render: (row) => {
@@ -1353,11 +1400,11 @@ const Bus : React.FC = () => {
                                                       return (
                                                         <div className="table-row">
                                                           <span className="label">Journey Date|Time </span>
-                                                          <span className="data">{row.pickup_datetime}</span>
+                                                          <span className="data">{formatDateTime(row.pickup_datetime)}</span>
                                                         </div>
                                                       );
                                                     } else {
-                                                      return row.pickup_datetime; // or return an empty string, or a different JSX element
+                                                      return formatDateTime(row.pickup_datetime); // or return an empty string, or a different JSX element
                                                     }
                                                   }, },
                                                 { accessor: 'pickup_location', title: 'From City', sortable: true, render: (row) => {
