@@ -51,6 +51,7 @@ interface CustomNotification {
     reference_no: string;
     booking_datetime: string;
     type: string;
+    booking_date:string;
 }
 import Swal from 'sweetalert2';
 import { event } from 'jquery';
@@ -293,6 +294,7 @@ const Header: React.FC = () => {
     };
 
     const getTimeDifference = (bookingDateTime: string): string => {
+        // console.log(bookingDateTime);
         const now = moment();
         const bookingTime = moment(bookingDateTime);
         const diffMinutes = now.diff(bookingTime, 'minutes');
@@ -538,7 +540,7 @@ const Header: React.FC = () => {
                                                             <h6 className="text-xs font-medium">
                                                                 Booking ID: <span className="id-font">{notification.reference_no} </span> <p >Pending For Approval</p>
                                                             </h6>
-                                                            <p className="text-xs text-gray-500">{getTimeDifference(notification.booking_datetime)}</p>
+                                                            <p className="text-xs text-gray-500">{getTimeDifference(notification.booking_datetime|| notification.booking_date)}</p>
                                                         </div>
                                                     </li>
                                                 ))}
