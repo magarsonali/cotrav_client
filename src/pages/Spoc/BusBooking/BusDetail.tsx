@@ -9,6 +9,7 @@ import IconLoader from '../../../components/Icon/IconLoader';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faArrowLeft, faArrowRight, faBusSimple, faCancel, faCheckCircle, faExclamationCircle, faLock } from '@fortawesome/free-solid-svg-icons';
 import { FaStar } from 'react-icons/fa';
+import { Rating } from '@mantine/core';
 interface Passenger {
     people_cid: string;
     people_name: string;
@@ -34,7 +35,7 @@ interface PackageData {
     last_reject_date: string;
     booking_email: string;
     cancellation_charge: string;
-    taxi_model_name:string;
+    taxi_model_name: string;
     feedback_detail: any;
     issue_types: string;
     taxivaxi_assign_time: string;
@@ -77,11 +78,11 @@ interface PackageData {
     feedback_comment: string;
     spoc_cancel_reason: string;
     Feedback_Details: FeedbackDetails[];
-    comment_client:string;
-    taxivaxi_comment:string;
-    time_range:string;
+    comment_client: string;
+    taxivaxi_comment: string;
+    time_range: string;
     date_of_journey: string;
-    boarding_point:string;
+    boarding_point: string;
 
 }
 interface Company {
@@ -154,7 +155,7 @@ const ActveUnassignBustDetail: React.FC = () => {
     const [BookingStatus, setBookingStatus] = useState('');
     const [userFeedback, setuserfeedback] = useState<FeedbackDetails[]>([])
     const user_type = localStorage.getItem('userRole');
-    const [Apierror , setApierror] =useState('');
+    const [Apierror, setApierror] = useState('');
     const handleInputChange = (field: string, value: any) => {
         setInputValues((prevValues) => ({ ...prevValues, [field]: value }));
     };
@@ -361,7 +362,7 @@ const ActveUnassignBustDetail: React.FC = () => {
                     }
 
                     const responseData = await response.json();
-                    if(responseData.success == '0'){
+                    if (responseData.success == '0') {
                         setApierror(responseData.error);
                         console.log(responseData.error)
                     }
@@ -474,7 +475,7 @@ const ActveUnassignBustDetail: React.FC = () => {
         const formattedStart = formatDateTimePart(parts[0]);
         const formattedEnd = formatDateTimePart(parts[1]);
 
-        return <span>{formattedEnd} <br/>To<br/> {formattedStart}</span>; // Join the two formatted parts with "To", and place the earlier date first
+        return <span>{formattedEnd} <br />To<br /> {formattedStart}</span>; // Join the two formatted parts with "To", and place the earlier date first
     };
 
     const formatDate = (dateString: string) => {
@@ -806,7 +807,7 @@ const ActveUnassignBustDetail: React.FC = () => {
 
 
         // Booking Date
-      
+
         steps.push(
             <div className="timeline-step timeline" key="booking">
                 <FontAwesomeIcon icon={faCheckCircle} fill='Green' style={{ height: '30px', color: '#785eff' }} />
@@ -814,7 +815,7 @@ const ActveUnassignBustDetail: React.FC = () => {
                 <div className="timeline-text">{formatDate(Data?.booking_datetime || 'NA')}</div>
             </div>
         );
-    
+
         // Arrow and Icon for Pending for Approval
         if (BookingStatus === 'Pending for Approval') {
             steps.push(
@@ -840,8 +841,8 @@ const ActveUnassignBustDetail: React.FC = () => {
                         <FontAwesomeIcon icon={faCheckCircle} fill='Green' style={{ height: '30px', color: 'orange' }} />
                         <div className="timeline-circle mt-2 ml-2" style={{ color: 'orange' }}>Booking Approved</div>
                         <div className="timeline-text">{Data?.auth_accept_time === '0000-00-00 00:00:00' || Data?.auth_accept_time === 'NA' || Data?.auth_accept_time === null
-                                                                                ? 'NA'
-                                                                                : formatDate(Data?.auth_accept_time||'')}</div>
+                            ? 'NA'
+                            : formatDate(Data?.auth_accept_time || '')}</div>
                     </div>
                 </div>
             );
@@ -857,8 +858,8 @@ const ActveUnassignBustDetail: React.FC = () => {
                         <FontAwesomeIcon icon={faCancel} fill='red' style={{ height: '25px', color: 'red' }} />
                         <div className="timeline-circle timeline mt-2 ml-2" style={{ color: 'Red' }}>Rejected By Cotrav</div>
                         <div className="timeline-text">{Data?.taxivaxi_reject_time === '0000-00-00 00:00:00' || Data?.taxivaxi_reject_time === 'NA' || Data?.taxivaxi_reject_time === null
-                                                                                ? 'NA'
-                                                                                : formatDate(Data?.taxivaxi_reject_time||'')}</div>
+                            ? 'NA'
+                            : formatDate(Data?.taxivaxi_reject_time || '')}</div>
                     </div>
                 </div>
             );
@@ -873,8 +874,8 @@ const ActveUnassignBustDetail: React.FC = () => {
                         <FontAwesomeIcon icon={faCheckCircle} fill='Green' style={{ height: '30px', color: 'blue' }} />
                         <div className="timeline-circle timeline mt-2 ml-2" style={{ color: 'Blue' }}>Accepted By Cotrav</div>
                         <div className="timeline-text">{Data?.taxivaxi_accept_time === '0000-00-00 00:00:00' || Data?.taxivaxi_accept_time === 'NA' || Data?.taxivaxi_accept_time === null
-                                                                                ? 'NA'
-                                                                                : formatDate(Data?.taxivaxi_accept_time||'')}</div>
+                            ? 'NA'
+                            : formatDate(Data?.taxivaxi_accept_time || '')}</div>
                     </div>
                 </div>
             );
@@ -888,8 +889,8 @@ const ActveUnassignBustDetail: React.FC = () => {
                         <FontAwesomeIcon icon={faCheckCircle} fill='Green' style={{ height: '30px', color: 'green' }} />
                         <div className="timeline-circle timeline mt-2 ml-2" style={{ color: 'green' }}>Assigned By Cotrav</div>
                         <div className="timeline-text">{Data?.taxivaxi_assign_time === '0000-00-00 00:00:00' || Data?.taxivaxi_assign_time === 'NA' || Data?.taxivaxi_assign_time === null
-                                                                                ? 'NA'
-                                                                                : formatDate(Data?.taxivaxi_assign_time||'')}</div>
+                            ? 'NA'
+                            : formatDate(Data?.taxivaxi_assign_time || '')}</div>
                     </div>
                 </div>
             );
@@ -904,8 +905,8 @@ const ActveUnassignBustDetail: React.FC = () => {
                         <FontAwesomeIcon icon={faCancel} fill='red' style={{ height: '25px', color: 'red' }} />
                         <div className="timeline-circle timeline mt-2 ml-2" style={{ color: 'Red' }}>Cancelled By Spoc</div>
                         <div className="timeline-text">{Data?.spoc_cancel_date === '0000-00-00 00:00:00' || Data?.spoc_cancel_date === 'NA' || Data?.spoc_cancel_date === null
-                                                                                ? 'NA'
-                                                                                : formatDate(Data?.spoc_cancel_date||'')}</div>
+                            ? 'NA'
+                            : formatDate(Data?.spoc_cancel_date || '')}</div>
                     </div>
                 </div>
             );
@@ -922,8 +923,8 @@ const ActveUnassignBustDetail: React.FC = () => {
                         <FontAwesomeIcon icon={faCancel} fill='red' style={{ height: '25px', color: 'red' }} />
                         <div className="timeline-circle timeline mt-2 ml-2" style={{ color: 'red' }}>Rejected By Approver</div>
                         <div className="timeline-text">{Data?.auth_reject_time === '0000-00-00 00:00:00' || Data?.auth_reject_time === 'NA' || Data?.auth_accept_time === null
-                                                                                ? 'NA'
-                                                                                : formatDate(Data?.auth_reject_time||'')}</div>
+                            ? 'NA'
+                            : formatDate(Data?.auth_reject_time || '')}</div>
                     </div>
                 </div>
             );
@@ -931,58 +932,58 @@ const ActveUnassignBustDetail: React.FC = () => {
 
         return steps;
     };
-    const Apierrorpage =()=>{
+    const Apierrorpage = () => {
         navigate(`/Spoc/Bus`);
     }
-    const [copied,setcopied] =useState(false);
-        const copyToClipboard = () => {
-            const employeeNames = passengerData.map(passengerData =>`${passengerData.people_name}(${passengerData.people_cid})`).join(", ");
-    
-            let details=
+    const [copied, setcopied] = useState(false);
+    const copyToClipboard = () => {
+        const employeeNames = passengerData.map(passengerData => `${passengerData.people_name}(${passengerData.people_cid})`).join(", ");
+
+        let details =
             `Booking ID :${Data?.reference_no}
-            Booking Date | Time : ${formatDate(Data?.booking_datetime||'')}
+            Booking Date | Time : ${formatDate(Data?.booking_datetime || '')}
             Booking Status : ${Data?.booking_status}
             Pickup City: ${Data?.pickup_city}
             Drop City:${Data?.drop_city}
             Boarding Point: ${Data?.boarding_point}
-            Pickup Date | Time: ${formatDate(Data?.date_of_journey||'')}
+            Pickup Date | Time: ${formatDate(Data?.date_of_journey || '')}
             Employee Details:  ${employeeNames}`;
-            if(Data?.booking_status==='Assigned'){
-            details +=`
-            Assigned Date | Time : ${formatDate(Data?.taxivaxi_assign_time||'')}
+        if (Data?.booking_status === 'Assigned') {
+            details += `
+            Assigned Date | Time : ${formatDate(Data?.taxivaxi_assign_time || '')}
             Bus Type: ${Data?.bus_type_allocated}
             Ticket Number : ${Data?.ticket_number}
             PNR Number: ${Data?.pnr_number}
             Operator Number:${Data?.operator_contact}
     
             `;
-            }
-                
-            
-           
-        
-            if (navigator.clipboard) {
-                navigator.clipboard.writeText(details.trim())
-                setcopied(true)
-                setTimeout(() => {
-                    setcopied(false);
-                  }, 2000); 
-                   
-            } else {
-                // Fallback method for older browsers
-                const textArea = document.createElement("textarea");
-                textArea.value = details.trim();
-                document.body.appendChild(textArea);
-                textArea.select();
-                document.execCommand("copy");
-                document.body.removeChild(textArea);
-                setcopied(true)
-                setTimeout(() => {
-                    setcopied(false);
-                  }, 2000); 
-                // alert("📋 Booking details copied!");
-            }
-        };
+        }
+
+
+
+
+        if (navigator.clipboard) {
+            navigator.clipboard.writeText(details.trim())
+            setcopied(true)
+            setTimeout(() => {
+                setcopied(false);
+            }, 2000);
+
+        } else {
+            // Fallback method for older browsers
+            const textArea = document.createElement("textarea");
+            textArea.value = details.trim();
+            document.body.appendChild(textArea);
+            textArea.select();
+            document.execCommand("copy");
+            document.body.removeChild(textArea);
+            setcopied(true)
+            setTimeout(() => {
+                setcopied(false);
+            }, 2000);
+            // alert("📋 Booking details copied!");
+        }
+    };
     return (
         <div className="panel">
 
@@ -1032,27 +1033,27 @@ const ActveUnassignBustDetail: React.FC = () => {
                                                             <td className="text-xs">
                                                                 {userFeedback.some((feedback) => feedback.user_id !== spoc_id) || userFeedback.length === 0 ? (
                                                                     <div className="flex gap-4">
-                                                                        {[1, 2, 3, 4, 5].map((starValue) => (
-                                                                            <FaStar
-                                                                                key={starValue}
-                                                                                size={23}
-                                                                                className="cursor-pointer"
-                                                                                color={starValue <= rating ? '#FFD700' : '#C0C0C0'}
-                                                                                onClick={() => handleRatingChange(starValue)}
-                                                                            />
-                                                                        ))}
+                                                                           {[1, 2, 3, 4, 5].map((starValue) => (
+                                                                                <FaStar
+                                                                                    key={starValue}
+                                                                                    size={23}
+                                                                                    className="cursor-pointer"
+                                                                                    color={starValue <= rating ? '#FFD700' : '#C0C0C0'}
+                                                                                    onClick={() => handleRatingChange(starValue)} />
+                                                                            ))}
                                                                     </div>
+
+
                                                                 ) : (
                                                                     userFeedback.filter((feedback: any) => feedback.user_id === spoc_id)
                                                                         .map((feedback: any) => (
                                                                             <div key={feedback.user_id} className="flex gap-3">
-                                                                                {[1, 2, 3, 4, 5].map((starValue) => (
-                                                                                    <FaStar
-                                                                                        key={starValue}
-                                                                                        size={23}
-                                                                                        color={starValue <= feedback.rating ? '#FFD700' : '#C0C0C0'}
-                                                                                    />
-                                                                                ))}
+                                                                                   {[1, 2, 3, 4, 5].map((starValue) => (
+                                                                                        <FaStar
+                                                                                            key={starValue}
+                                                                                            size={23}
+                                                                                            color={starValue <= feedback.rating ? '#FFD700' : '#C0C0C0'} />
+                                                                                    ))}
                                                                             </div>
                                                                         ))
                                                                 )}
@@ -1210,18 +1211,18 @@ const ActveUnassignBustDetail: React.FC = () => {
                 </Transition>
             </div>
             <div className='flex flex-wrap justify-center '>
-            {Apierror == 'You are not authorized to view or manage this booking.' &&(
-                   <div className='p-2'>
-                   <div>
-                   <img src="/assets/images/Access Denied-05.png" alt="File not available" className="w-full h-full" />
-                   </div>
-                      
+                {Apierror == 'You are not authorized to view or manage this booking.' && (
+                    <div className='p-2'>
+                        <div>
+                            <img src="/assets/images/Access Denied-05.png" alt="File not available" className="w-full h-full" />
+                        </div>
+
                         <div className='flex justify-center'>
-                        <button className='btn btn-success button_color justify-center' onClick={()=>Apierrorpage()} > GO BACK</button>
+                            <button className='btn btn-success button_color justify-center' onClick={() => Apierrorpage()} > GO BACK</button>
                         </div>
                     </div>
                 )}
-                
+
             </div>
             {Data && (
                 <div>
@@ -1231,43 +1232,43 @@ const ActveUnassignBustDetail: React.FC = () => {
                         </div>
                     ) : (
                         <div>
-                             <div className='flex flex-wrap justify-center'>
-                                 <div className="timeline-container lg:p-5 sm:p-2 md:p-3 mt-1">{renderTimeline()}</div>
-                                </div>
-                                <div className="grid grid-cols-2 ">
-                                    <div className='ml-6'>
-                                    <button onClick={copyToClipboard} className='btn button_color test2  btn-success'>Copy To Clipboard</button>
-                                    <div className='pl-7'>{copied &&(<span className='text-green-500 text-xs'>Copied !</span>)}</div>
-                                </div>
-                                <div>
-                            {Data.pickup_datetime_taxivaxi && Data.booking_status == 'Assigned' && new Date() > new Date(Data.pickup_datetime_taxivaxi.toString()) && (
-                                <div>
-                                    <div className="flex md:items-center md:flex-row flex-col">
-                                        <div className="ltr:ml-auto rtl:mr-auto flex gap-2">
-                                            {userFeedback.every((feedback) => feedback.user_id !== spoc_id) || userFeedback.length === 0 ? (
-                                                <button className="btn button_color btn-success test2 buttonmargin" onClick={() => setModal3(true)}>
-                                                    Share Your Feedback
-                                                </button>
-                                            ) : (
-                                                <div className="flex buttonmargin" onClick={() => setModal3(true)}>
-                                                    <label htmlFor="horizontalPassword" className="mb-0 sm:w-1/2 sm:ltr:mr-2 rtl:ml-2 mt-1  text-xs">
-                                                        User Rating
-                                                    </label>
-                                                    {[1, 2, 3, 4, 5].map((starValue) => (
-                                                        <FaStar
-                                                            key={starValue}
-                                                            size={15}
-                                                            color={starValue <= Number(userFeedback.filter((feedback: any) => feedback.user_id === spoc_id).map((feedback: any) => feedback.rating)[0]) ? '#FFD700' : '#C0C0C0'}
-                                                        />
-                                                    ))}
-                                                </div>
-                                            )}
-
-                                        </div>
-                                    </div>
-                                </div>
-                            )}
+                            <div className='flex flex-wrap justify-center'>
+                                <div className="timeline-container lg:p-5 sm:p-2 md:p-3 mt-1">{renderTimeline()}</div>
                             </div>
+                            <div className="grid grid-cols-2 ">
+                                <div className='ml-6'>
+                                    <button onClick={copyToClipboard} className='btn button_color test2  btn-success'>Copy To Clipboard</button>
+                                    <div className='pl-7'>{copied && (<span className='text-green-500 text-xs'>Copied !</span>)}</div>
+                                </div>
+                                <div>
+                                    {Data.pickup_datetime_taxivaxi && Data.booking_status == 'Assigned' && new Date() > new Date(Data.pickup_datetime_taxivaxi.toString()) && (
+                                        <div>
+                                            <div className="flex md:items-center md:flex-row flex-col">
+                                                <div className="ltr:ml-auto rtl:mr-auto flex gap-2">
+                                                    {userFeedback.every((feedback) => feedback.user_id !== spoc_id) || userFeedback.length === 0 ? (
+                                                        <button className="btn button_color btn-success test2 buttonmargin" onClick={() => setModal3(true)}>
+                                                            Share Your Feedback
+                                                        </button>
+                                                    ) : (
+                                                        <div className="flex buttonmargin" onClick={() => setModal3(true)}>
+                                                            <label htmlFor="horizontalPassword" className="mb-0 sm:w-1/2 sm:ltr:mr-2 rtl:ml-2 mt-1  text-xs">
+                                                                User Rating
+                                                            </label>
+                                                            {[1, 2, 3, 4, 5].map((starValue) => (
+                                                                <FaStar
+                                                                    key={starValue}
+                                                                    size={15}
+                                                                    color={starValue <= Number(userFeedback.filter((feedback: any) => feedback.user_id === spoc_id).map((feedback: any) => feedback.rating)[0]) ? '#FFD700' : '#C0C0C0'}
+                                                                />
+                                                            ))}
+                                                        </div>
+                                                    )}
+
+                                                </div>
+                                            </div>
+                                        </div>
+                                    )}
+                                </div>
                             </div>
                             <div className="">
 
@@ -1296,9 +1297,9 @@ const ActveUnassignBustDetail: React.FC = () => {
                                                                     <tr>
                                                                         <td className="mb-5 mr-5 table-cell title">Approval Date | Time</td>
                                                                         <td className="mb-5 mr-5 table-cell">
-                                                                        {Data.auth_accept_time === '0000-00-00 00:00:00' || Data.auth_accept_time === 'NA' || Data.auth_accept_time === null || Data.auth_accept_time === '1970-01-01 05:30:00'?
-                                                                                     'NA'
-                                                                                    : formatDate(Data.auth_accept_time)}
+                                                                            {Data.auth_accept_time === '0000-00-00 00:00:00' || Data.auth_accept_time === 'NA' || Data.auth_accept_time === null || Data.auth_accept_time === '1970-01-01 05:30:00' ?
+                                                                                'NA'
+                                                                                : formatDate(Data.auth_accept_time)}
                                                                         </td>
                                                                     </tr>
                                                                     <tr>
@@ -1329,11 +1330,11 @@ const ActveUnassignBustDetail: React.FC = () => {
                                                                             </tr>
                                                                         </React.Fragment>
                                                                     ))}
-                                                                 <tr>
-                                                                    <td className="mb-5 mr-5 table-cell title">Booking Rasied By</td>
-                                                                    <td className="mb-5 mr-5 table-cell">{Data.created_type || 'NA'}</td>
-                                                                </tr>
-                                                                {has_assessment_codes ? (
+                                                                    <tr>
+                                                                        <td className="mb-5 mr-5 table-cell title">Booking Rasied By</td>
+                                                                        <td className="mb-5 mr-5 table-cell">{Data.created_type || 'NA'}</td>
+                                                                    </tr>
+                                                                    {has_assessment_codes ? (
                                                                         <tr>
                                                                             <td className="mb-5 mr-5 table-cell title">Assessment Code</td>
                                                                             <td className="mb-5 mr-5 table-cell">
@@ -1342,7 +1343,7 @@ const ActveUnassignBustDetail: React.FC = () => {
                                                                                     : Data.assessment_code}
                                                                             </td>
                                                                         </tr>
-                                                                    ):(
+                                                                    ) : (
                                                                         <tr>
                                                                             <td className="mb-5 mr-5 table-cell title">Project Code</td>
                                                                             <td className="mb-5 mr-5 table-cell">
@@ -1512,7 +1513,7 @@ const ActveUnassignBustDetail: React.FC = () => {
                                                                                 <td className="mb-5 mr-5 table-cell title">Contact Number</td>
                                                                                 <td className="mb-5 mr-5 table-cell">{passenger.people_contact || 'NA'}</td>
                                                                             </tr>
-                                                                            
+
                                                                             <tr>
                                                                                 <td className="mb-5 mr-5 table-cell title">Seat Number</td>
                                                                                 <td className="mb-5 mr-5 table-cell">{passenger.seat_no}</td>
@@ -1625,8 +1626,8 @@ const ActveUnassignBustDetail: React.FC = () => {
                                                                         <tr>
                                                                             <td className="mb-5 mr-5 table-cell title">Approval Date | Time </td>
                                                                             <td className="mb-5 mr-5 table-cell">
-                                                                            {Data.auth_accept_time === '0000-00-00 00:00:00' || Data.auth_accept_time === 'NA' || Data.auth_accept_time === null || Data.auth_accept_time === '1970-01-01 05:30:00'?
-                                                                                     'NA'
+                                                                                {Data.auth_accept_time === '0000-00-00 00:00:00' || Data.auth_accept_time === 'NA' || Data.auth_accept_time === null || Data.auth_accept_time === '1970-01-01 05:30:00' ?
+                                                                                    'NA'
                                                                                     : formatDate(Data.auth_accept_time)}
                                                                             </td>
                                                                         </tr>
@@ -1678,29 +1679,29 @@ const ActveUnassignBustDetail: React.FC = () => {
                                                                             <td className="mb-5 mr-5 table-cell title">Preferred Bus</td>
                                                                             <td className="mb-5 mr-5 table-cell">{Data.preferred_bus}</td>
                                                                         </tr>
-                                                                         <tr>
-                                                                    <td className="mb-5 mr-5 table-cell title">Booking Rasied By</td>
-                                                                    <td className="mb-5 mr-5 table-cell">{Data.created_type || 'NA'}</td>
-                                                                </tr>
-                                                                {has_assessment_codes ? (
                                                                         <tr>
-                                                                            <td className="mb-5 mr-5 table-cell title">Assessment Code</td>
-                                                                            <td className="mb-5 mr-5 table-cell">
-                                                                                {Data.assessment_code === null || Data.assessment_code === 'NA' || Data.assessment_code === ''
-                                                                                    ? 'NA'
-                                                                                    : Data.assessment_code}
-                                                                            </td>
+                                                                            <td className="mb-5 mr-5 table-cell title">Booking Rasied By</td>
+                                                                            <td className="mb-5 mr-5 table-cell">{Data.created_type || 'NA'}</td>
                                                                         </tr>
-                                                                    ):(
-                                                                        <tr>
-                                                                            <td className="mb-5 mr-5 table-cell title">Project Code</td>
-                                                                            <td className="mb-5 mr-5 table-cell">
-                                                                                {Data.assessment_code === null || Data.assessment_code === 'NA' || Data.assessment_code === ''
-                                                                                    ? 'NA'
-                                                                                    : Data.assessment_code}
-                                                                            </td>
-                                                                        </tr>
-                                                                    )}
+                                                                        {has_assessment_codes ? (
+                                                                            <tr>
+                                                                                <td className="mb-5 mr-5 table-cell title">Assessment Code</td>
+                                                                                <td className="mb-5 mr-5 table-cell">
+                                                                                    {Data.assessment_code === null || Data.assessment_code === 'NA' || Data.assessment_code === ''
+                                                                                        ? 'NA'
+                                                                                        : Data.assessment_code}
+                                                                                </td>
+                                                                            </tr>
+                                                                        ) : (
+                                                                            <tr>
+                                                                                <td className="mb-5 mr-5 table-cell title">Project Code</td>
+                                                                                <td className="mb-5 mr-5 table-cell">
+                                                                                    {Data.assessment_code === null || Data.assessment_code === 'NA' || Data.assessment_code === ''
+                                                                                        ? 'NA'
+                                                                                        : Data.assessment_code}
+                                                                                </td>
+                                                                            </tr>
+                                                                        )}
                                                                         <tr>
                                                                             <td className="mb-5 mr-5 table-cell title">Booking Reason</td>
                                                                             <td className="mb-5 mr-5 table-cell">{Data.reason_of_booking}</td>
@@ -1882,8 +1883,8 @@ const ActveUnassignBustDetail: React.FC = () => {
                                                                                     <td className="mb-5 mr-5 table-cell title">Contact Number</td>
                                                                                     <td className="mb-5 mr-5 table-cell">{passenger.people_contact || 'NA'}</td>
                                                                                 </tr>
-                                                                               
-                                                                                
+
+
                                                                             </React.Fragment>
                                                                         ))}
                                                                     </tbody>
@@ -1909,16 +1910,16 @@ const ActveUnassignBustDetail: React.FC = () => {
                                                                     <td className="mb-5 mr-5 table-cell title">Booking ID</td>
                                                                     <td className="mb-5 mr-5 table-cell">{Data.reference_no}</td>
                                                                 </tr>
-                                                                 <tr>
+                                                                <tr>
                                                                     <td className="mb-5 mr-5 table-cell title">Booking Date | Time </td>
                                                                     <td className="mb-5 mr-5 table-cell">{formatDate(Data.booking_datetime)}</td>
                                                                 </tr>
                                                                 <tr>
                                                                     <td className="mb-5 mr-5 table-cell title">Approval Date | Time </td>
                                                                     <td className="mb-5 mr-5 table-cell">
-                                                                    {Data.auth_accept_time === '0000-00-00 00:00:00' || Data.auth_accept_time === 'NA' || Data.auth_accept_time === null || Data.auth_accept_time === '1970-01-01 05:30:00'?
-                                                                                     'NA'
-                                                                                    : formatDate(Data.auth_accept_time)}
+                                                                        {Data.auth_accept_time === '0000-00-00 00:00:00' || Data.auth_accept_time === 'NA' || Data.auth_accept_time === null || Data.auth_accept_time === '1970-01-01 05:30:00' ?
+                                                                            'NA'
+                                                                            : formatDate(Data.auth_accept_time)}
                                                                     </td>
                                                                 </tr>
                                                                 <tr>
@@ -1939,11 +1940,11 @@ const ActveUnassignBustDetail: React.FC = () => {
                                                                         {Data.bus_type_priority_3}
                                                                     </td>
                                                                 </tr>
-                                                                 <tr>
+                                                                <tr>
                                                                     <td className="mb-5 mr-5 table-cell title">Pickup City</td>
                                                                     <td className="mb-5 mr-5 table-cell">{Data.pickup_city}</td>
                                                                 </tr>
-                                                               <tr>
+                                                                <tr>
                                                                     <td className="mb-5 mr-5 table-cell title">Drop City</td>
                                                                     <td className="mb-5 mr-5 table-cell">{Data.drop_city}</td>
                                                                 </tr>
@@ -1963,29 +1964,29 @@ const ActveUnassignBustDetail: React.FC = () => {
                                                                     <td className="mb-5 mr-5 table-cell title">Pickup Date | Time</td>
                                                                     <td className="mb-5 mr-5 table-cell">{formatDate(Data.date_of_journey)}</td>
                                                                 </tr>
-                                                                 <tr>
+                                                                <tr>
                                                                     <td className="mb-5 mr-5 table-cell title">Booking Rasied By</td>
                                                                     <td className="mb-5 mr-5 table-cell">{Data.created_type || 'NA'}</td>
                                                                 </tr>
                                                                 {has_assessment_codes ? (
-                                                                        <tr>
-                                                                            <td className="mb-5 mr-5 table-cell title">Assessment Code</td>
-                                                                            <td className="mb-5 mr-5 table-cell">
-                                                                                {Data.assessment_code === null || Data.assessment_code === 'NA' || Data.assessment_code === ''
-                                                                                    ? 'NA'
-                                                                                    : Data.assessment_code}
-                                                                            </td>
-                                                                        </tr>
-                                                                    ):(
-                                                                        <tr>
-                                                                            <td className="mb-5 mr-5 table-cell title">Project Code</td>
-                                                                            <td className="mb-5 mr-5 table-cell">
-                                                                                {Data.assessment_code === null || Data.assessment_code === 'NA' || Data.assessment_code === ''
-                                                                                    ? 'NA'
-                                                                                    : Data.assessment_code}
-                                                                            </td>
-                                                                        </tr>
-                                                                    )}
+                                                                    <tr>
+                                                                        <td className="mb-5 mr-5 table-cell title">Assessment Code</td>
+                                                                        <td className="mb-5 mr-5 table-cell">
+                                                                            {Data.assessment_code === null || Data.assessment_code === 'NA' || Data.assessment_code === ''
+                                                                                ? 'NA'
+                                                                                : Data.assessment_code}
+                                                                        </td>
+                                                                    </tr>
+                                                                ) : (
+                                                                    <tr>
+                                                                        <td className="mb-5 mr-5 table-cell title">Project Code</td>
+                                                                        <td className="mb-5 mr-5 table-cell">
+                                                                            {Data.assessment_code === null || Data.assessment_code === 'NA' || Data.assessment_code === ''
+                                                                                ? 'NA'
+                                                                                : Data.assessment_code}
+                                                                        </td>
+                                                                    </tr>
+                                                                )}
                                                                 <tr>
                                                                     <td className="mb-5 mr-5 table-cell title">Booking Reason</td>
                                                                     <td className="mb-5 mr-5 table-cell">{Data.reason_of_booking}</td>
@@ -2083,9 +2084,9 @@ const ActveUnassignBustDetail: React.FC = () => {
                                                                             </tr>
                                                                             <tr>
                                                                                 <td className="mb-5 mr-5 table-cell title">Contact Number</td>
-                                                                                <td className="mb-5 mr-5 table-cell">{passenger.people_contact || 'NA' }</td>
+                                                                                <td className="mb-5 mr-5 table-cell">{passenger.people_contact || 'NA'}</td>
                                                                             </tr>
-                                                                           
+
                                                                         </React.Fragment>
                                                                     ))}
                                                                 </tbody>
@@ -2117,9 +2118,9 @@ const ActveUnassignBustDetail: React.FC = () => {
                                                                 <tr>
                                                                     <td className="mb-5 mr-5 table-cell title">Approval Date | Time </td>
                                                                     <td className="mb-5 mr-5 table-cell">
-                                                                    {Data.auth_accept_time === '0000-00-00 00:00:00' || Data.auth_accept_time === 'NA' || Data.auth_accept_time === null || Data.auth_accept_time === '1970-01-01 05:30:00'?
-                                                                                     'NA'
-                                                                                    : formatDate(Data.auth_accept_time)}
+                                                                        {Data.auth_accept_time === '0000-00-00 00:00:00' || Data.auth_accept_time === 'NA' || Data.auth_accept_time === null || Data.auth_accept_time === '1970-01-01 05:30:00' ?
+                                                                            'NA'
+                                                                            : formatDate(Data.auth_accept_time)}
                                                                     </td>
                                                                 </tr>
                                                                 <tr>
@@ -2140,11 +2141,11 @@ const ActveUnassignBustDetail: React.FC = () => {
                                                                         {Data.bus_type_priority_3}
                                                                     </td>
                                                                 </tr>
-                                                                 <tr>
+                                                                <tr>
                                                                     <td className="mb-5 mr-5 table-cell title">Pickup City</td>
                                                                     <td className="mb-5 mr-5 table-cell">{Data.pickup_city}</td>
                                                                 </tr>
-                                                               <tr>
+                                                                <tr>
                                                                     <td className="mb-5 mr-5 table-cell title">Drop City</td>
                                                                     <td className="mb-5 mr-5 table-cell">{Data.drop_city}</td>
                                                                 </tr>
@@ -2164,29 +2165,29 @@ const ActveUnassignBustDetail: React.FC = () => {
                                                                     <td className="mb-5 mr-5 table-cell title">Pickup Date | Time</td>
                                                                     <td className="mb-5 mr-5 table-cell">{formatDate(Data.date_of_journey)}</td>
                                                                 </tr>
-                                                                 <tr>
+                                                                <tr>
                                                                     <td className="mb-5 mr-5 table-cell title">Booking Rasied By</td>
                                                                     <td className="mb-5 mr-5 table-cell">{Data.created_type || 'NA'}</td>
                                                                 </tr>
                                                                 {has_assessment_codes ? (
-                                                                        <tr>
-                                                                            <td className="mb-5 mr-5 table-cell title">Assessment Code</td>
-                                                                            <td className="mb-5 mr-5 table-cell">
-                                                                                {Data.assessment_code === null || Data.assessment_code === 'NA' || Data.assessment_code === ''
-                                                                                    ? 'NA'
-                                                                                    : Data.assessment_code}
-                                                                            </td>
-                                                                        </tr>
-                                                                    ):(
-                                                                        <tr>
-                                                                            <td className="mb-5 mr-5 table-cell title">Project Code</td>
-                                                                            <td className="mb-5 mr-5 table-cell">
-                                                                                {Data.assessment_code === null || Data.assessment_code === 'NA' || Data.assessment_code === ''
-                                                                                    ? 'NA'
-                                                                                    : Data.assessment_code}
-                                                                            </td>
-                                                                        </tr>
-                                                                    )}
+                                                                    <tr>
+                                                                        <td className="mb-5 mr-5 table-cell title">Assessment Code</td>
+                                                                        <td className="mb-5 mr-5 table-cell">
+                                                                            {Data.assessment_code === null || Data.assessment_code === 'NA' || Data.assessment_code === ''
+                                                                                ? 'NA'
+                                                                                : Data.assessment_code}
+                                                                        </td>
+                                                                    </tr>
+                                                                ) : (
+                                                                    <tr>
+                                                                        <td className="mb-5 mr-5 table-cell title">Project Code</td>
+                                                                        <td className="mb-5 mr-5 table-cell">
+                                                                            {Data.assessment_code === null || Data.assessment_code === 'NA' || Data.assessment_code === ''
+                                                                                ? 'NA'
+                                                                                : Data.assessment_code}
+                                                                        </td>
+                                                                    </tr>
+                                                                )}
                                                                 <tr>
                                                                     <td className="mb-5 mr-5 table-cell title">Booking Reason</td>
                                                                     <td className="mb-5 mr-5 table-cell">{Data.reason_of_booking}</td>
@@ -2260,7 +2261,7 @@ const ActveUnassignBustDetail: React.FC = () => {
                                                         <div className="overflow-x-auto whitespace-nowrap table-bordered table-striped">
                                                             <table className="w-full table-auto table-striped">
                                                                 <tbody>
-                                                                     <tr>
+                                                                    <tr>
                                                                         <td className="mb-5 mr-5 table-cell title">Client Comment</td>
                                                                         <td className="mb-5 mr-5  table-cell">{Data.comment_client || 'NA'}</td>
                                                                     </tr>
@@ -2306,7 +2307,7 @@ const ActveUnassignBustDetail: React.FC = () => {
                                                                                 <td className="mb-5 mr-5 table-cell title">Contact Number</td>
                                                                                 <td className="mb-5 mr-5 table-cell">{passenger.people_contact || 'NA'}</td>
                                                                             </tr>
-                                                                            
+
                                                                         </React.Fragment>
                                                                     ))}
                                                                 </tbody>
@@ -2331,16 +2332,16 @@ const ActveUnassignBustDetail: React.FC = () => {
                                                                     <td className="mb-5 mr-5 table-cell title">Booking ID</td>
                                                                     <td className="mb-5 mr-5 table-cell">{Data.reference_no}</td>
                                                                 </tr>
-                                                                 <tr>
+                                                                <tr>
                                                                     <td className="mb-5 mr-5 table-cell title">Booking Date | Time </td>
                                                                     <td className="mb-5 mr-5 table-cell">{formatDate(Data.booking_datetime)}</td>
                                                                 </tr>
                                                                 <tr>
                                                                     <td className="mb-5 mr-5 table-cell title">Approval Date | Time </td>
                                                                     <td className="mb-5 mr-5 table-cell">
-                                                                    {Data.auth_accept_time === '0000-00-00 00:00:00' || Data.auth_accept_time === 'NA' || Data.auth_accept_time === null || Data.auth_accept_time === '1970-01-01 05:30:00'?
-                                                                                     'NA'
-                                                                                    : formatDate(Data.auth_accept_time)}
+                                                                        {Data.auth_accept_time === '0000-00-00 00:00:00' || Data.auth_accept_time === 'NA' || Data.auth_accept_time === null || Data.auth_accept_time === '1970-01-01 05:30:00' ?
+                                                                            'NA'
+                                                                            : formatDate(Data.auth_accept_time)}
                                                                     </td>
                                                                 </tr>
                                                                 <tr>
@@ -2361,11 +2362,11 @@ const ActveUnassignBustDetail: React.FC = () => {
                                                                         {Data.bus_type_priority_3}
                                                                     </td>
                                                                 </tr>
-                                                                 <tr>
+                                                                <tr>
                                                                     <td className="mb-5 mr-5 table-cell title">Pickup City</td>
                                                                     <td className="mb-5 mr-5 table-cell">{Data.pickup_city}</td>
                                                                 </tr>
-                                                               <tr>
+                                                                <tr>
                                                                     <td className="mb-5 mr-5 table-cell title">Drop City</td>
                                                                     <td className="mb-5 mr-5 table-cell">{Data.drop_city}</td>
                                                                 </tr>
@@ -2385,29 +2386,29 @@ const ActveUnassignBustDetail: React.FC = () => {
                                                                     <td className="mb-5 mr-5 table-cell title">Pickup Date | Time</td>
                                                                     <td className="mb-5 mr-5 table-cell">{formatDate(Data.date_of_journey)}</td>
                                                                 </tr>
-                                                                 <tr>
+                                                                <tr>
                                                                     <td className="mb-5 mr-5 table-cell title">Booking Rasied By</td>
                                                                     <td className="mb-5 mr-5 table-cell">{Data.created_type || 'NA'}</td>
                                                                 </tr>
                                                                 {has_assessment_codes ? (
-                                                                        <tr>
-                                                                            <td className="mb-5 mr-5 table-cell title">Assessment Code</td>
-                                                                            <td className="mb-5 mr-5 table-cell">
-                                                                                {Data.assessment_code === null || Data.assessment_code === 'NA' || Data.assessment_code === ''
-                                                                                    ? 'NA'
-                                                                                    : Data.assessment_code}
-                                                                            </td>
-                                                                        </tr>
-                                                                    ):(
-                                                                        <tr>
-                                                                            <td className="mb-5 mr-5 table-cell title">Project Code</td>
-                                                                            <td className="mb-5 mr-5 table-cell">
-                                                                                {Data.assessment_code === null || Data.assessment_code === 'NA' || Data.assessment_code === ''
-                                                                                    ? 'NA'
-                                                                                    : Data.assessment_code}
-                                                                            </td>
-                                                                        </tr>
-                                                                    )}
+                                                                    <tr>
+                                                                        <td className="mb-5 mr-5 table-cell title">Assessment Code</td>
+                                                                        <td className="mb-5 mr-5 table-cell">
+                                                                            {Data.assessment_code === null || Data.assessment_code === 'NA' || Data.assessment_code === ''
+                                                                                ? 'NA'
+                                                                                : Data.assessment_code}
+                                                                        </td>
+                                                                    </tr>
+                                                                ) : (
+                                                                    <tr>
+                                                                        <td className="mb-5 mr-5 table-cell title">Project Code</td>
+                                                                        <td className="mb-5 mr-5 table-cell">
+                                                                            {Data.assessment_code === null || Data.assessment_code === 'NA' || Data.assessment_code === ''
+                                                                                ? 'NA'
+                                                                                : Data.assessment_code}
+                                                                        </td>
+                                                                    </tr>
+                                                                )}
                                                                 <tr>
                                                                     <td className="mb-5 mr-5 table-cell title">Booking Reason</td>
                                                                     <td className="mb-5 mr-5 table-cell">{Data.reason_of_booking}</td>
@@ -2481,7 +2482,7 @@ const ActveUnassignBustDetail: React.FC = () => {
                                                         <div className="overflow-x-auto whitespace-nowrap table-bordered table-striped">
                                                             <table className="w-full table-auto table-striped">
                                                                 <tbody>
-                                                                     <tr>
+                                                                    <tr>
                                                                         <td className="mb-5 mr-5 table-cell title">Client Comment</td>
                                                                         <td className="mb-5 mr-5  table-cell">{Data.comment_client || 'NA'}</td>
                                                                     </tr>
@@ -2527,7 +2528,7 @@ const ActveUnassignBustDetail: React.FC = () => {
                                                                                 <td className="mb-5 mr-5 table-cell title">Contact Number</td>
                                                                                 <td className="mb-5 mr-5 table-cell">{passenger.people_contact || 'NA'}</td>
                                                                             </tr>
-                                                                            
+
                                                                         </React.Fragment>
                                                                     ))}
                                                                 </tbody>
@@ -2553,16 +2554,16 @@ const ActveUnassignBustDetail: React.FC = () => {
                                                                     <td className="mb-5 mr-5 table-cell title">Booking ID</td>
                                                                     <td className="mb-5 mr-5 table-cell">{Data.reference_no}</td>
                                                                 </tr>
-                                                                 <tr>
+                                                                <tr>
                                                                     <td className="mb-5 mr-5 table-cell title">Booking Date | Time </td>
                                                                     <td className="mb-5 mr-5 table-cell">{formatDate(Data.booking_datetime)}</td>
                                                                 </tr>
                                                                 <tr>
                                                                     <td className="mb-5 mr-5 table-cell title">Approval Date | Time </td>
                                                                     <td className="mb-5 mr-5 table-cell">
-                                                                    {Data.auth_accept_time === '0000-00-00 00:00:00' || Data.auth_accept_time === 'NA' || Data.auth_accept_time === null || Data.auth_accept_time === '1970-01-01 05:30:00'?
-                                                                                     'NA'
-                                                                                    : formatDate(Data.auth_accept_time)}
+                                                                        {Data.auth_accept_time === '0000-00-00 00:00:00' || Data.auth_accept_time === 'NA' || Data.auth_accept_time === null || Data.auth_accept_time === '1970-01-01 05:30:00' ?
+                                                                            'NA'
+                                                                            : formatDate(Data.auth_accept_time)}
                                                                     </td>
                                                                 </tr>
                                                                 <tr>
@@ -2576,8 +2577,8 @@ const ActveUnassignBustDetail: React.FC = () => {
                                                                 <tr>
                                                                     <td className="mb-5 mr-5 table-cell title">Rejection Date | Time</td>
                                                                     <td className="mb-5 mr-5 table-cell">{Data?.spoc_cancel_date === '0000-00-00 00:00:00' || Data?.spoc_cancel_date === 'NA' || Data?.spoc_cancel_date === null
-                                                                                ? 'NA'
-                                                                                : formatDate(Data?.spoc_cancel_date||'')}</td>
+                                                                        ? 'NA'
+                                                                        : formatDate(Data?.spoc_cancel_date || '')}</td>
                                                                 </tr>
 
                                                                 <tr>
@@ -2594,7 +2595,7 @@ const ActveUnassignBustDetail: React.FC = () => {
                                                                     <td className="mb-5 mr-5 table-cell title">Pickup City</td>
                                                                     <td className="mb-5 mr-5 table-cell">{Data.pickup_city}</td>
                                                                 </tr>
-                                                               <tr>
+                                                                <tr>
                                                                     <td className="mb-5 mr-5 table-cell title">Drop City</td>
                                                                     <td className="mb-5 mr-5 table-cell">{Data.drop_city}</td>
                                                                 </tr>
@@ -2619,24 +2620,24 @@ const ActveUnassignBustDetail: React.FC = () => {
                                                                     <td className="mb-5 mr-5 table-cell">{Data.created_type || 'NA'}</td>
                                                                 </tr>
                                                                 {has_assessment_codes ? (
-                                                                        <tr>
-                                                                            <td className="mb-5 mr-5 table-cell title">Assessment Code</td>
-                                                                            <td className="mb-5 mr-5 table-cell">
-                                                                                {Data.assessment_code === null || Data.assessment_code === 'NA' || Data.assessment_code === ''
-                                                                                    ? 'NA'
-                                                                                    : Data.assessment_code}
-                                                                            </td>
-                                                                        </tr>
-                                                                    ):(
-                                                                        <tr>
-                                                                            <td className="mb-5 mr-5 table-cell title">Project Code</td>
-                                                                            <td className="mb-5 mr-5 table-cell">
-                                                                                {Data.assessment_code === null || Data.assessment_code === 'NA' || Data.assessment_code === ''
-                                                                                    ? 'NA'
-                                                                                    : Data.assessment_code}
-                                                                            </td>
-                                                                        </tr>
-                                                                    )}
+                                                                    <tr>
+                                                                        <td className="mb-5 mr-5 table-cell title">Assessment Code</td>
+                                                                        <td className="mb-5 mr-5 table-cell">
+                                                                            {Data.assessment_code === null || Data.assessment_code === 'NA' || Data.assessment_code === ''
+                                                                                ? 'NA'
+                                                                                : Data.assessment_code}
+                                                                        </td>
+                                                                    </tr>
+                                                                ) : (
+                                                                    <tr>
+                                                                        <td className="mb-5 mr-5 table-cell title">Project Code</td>
+                                                                        <td className="mb-5 mr-5 table-cell">
+                                                                            {Data.assessment_code === null || Data.assessment_code === 'NA' || Data.assessment_code === ''
+                                                                                ? 'NA'
+                                                                                : Data.assessment_code}
+                                                                        </td>
+                                                                    </tr>
+                                                                )}
                                                                 <tr>
                                                                     <td className="mb-5 mr-5 table-cell title">Booking Reason</td>
                                                                     <td className="mb-5 mr-5 table-cell">{Data.reason_of_booking}</td>
@@ -2710,7 +2711,7 @@ const ActveUnassignBustDetail: React.FC = () => {
                                                         <div className="overflow-x-auto whitespace-nowrap table-bordered table-striped">
                                                             <table className="w-full table-auto table-striped">
                                                                 <tbody>
-                                                                     <tr>
+                                                                    <tr>
                                                                         <td className="mb-5 mr-5 table-cell title">Client Comment</td>
                                                                         <td className="mb-5 mr-5  table-cell">{Data.comment_client || 'NA'}</td>
                                                                     </tr>
@@ -2756,7 +2757,7 @@ const ActveUnassignBustDetail: React.FC = () => {
                                                                                 <td className="mb-5 mr-5 table-cell title">Contact Number</td>
                                                                                 <td className="mb-5 mr-5 table-cell">{passenger.people_contact || 'NA'}</td>
                                                                             </tr>
-                                                                           
+
                                                                         </React.Fragment>
                                                                     ))}
                                                                 </tbody>
@@ -2781,16 +2782,16 @@ const ActveUnassignBustDetail: React.FC = () => {
                                                                     <td className="mb-5 mr-5 table-cell title">Booking ID</td>
                                                                     <td className="mb-5 mr-5 table-cell">{Data.reference_no}</td>
                                                                 </tr>
-                                                                 <tr>
+                                                                <tr>
                                                                     <td className="mb-5 mr-5 table-cell title">Booking Date | Time </td>
                                                                     <td className="mb-5 mr-5 table-cell">{formatDate(Data.booking_datetime)}</td>
                                                                 </tr>
                                                                 <tr>
                                                                     <td className="mb-5 mr-5 table-cell title">Approval Date | Time </td>
                                                                     <td className="mb-5 mr-5 table-cell">
-                                                                    {Data.auth_accept_time === '0000-00-00 00:00:00' || Data.auth_accept_time === 'NA' || Data.auth_accept_time === null || Data.auth_accept_time === '1970-01-01 05:30:00'?
-                                                                                     'NA'
-                                                                                    : formatDate(Data.auth_accept_time)}
+                                                                        {Data.auth_accept_time === '0000-00-00 00:00:00' || Data.auth_accept_time === 'NA' || Data.auth_accept_time === null || Data.auth_accept_time === '1970-01-01 05:30:00' ?
+                                                                            'NA'
+                                                                            : formatDate(Data.auth_accept_time)}
                                                                     </td>
                                                                 </tr>
                                                                 <tr>
@@ -2820,7 +2821,7 @@ const ActveUnassignBustDetail: React.FC = () => {
                                                                         {Data.bus_type_priority_3}
                                                                     </td>
                                                                 </tr>
-                                                                 <tr>
+                                                                <tr>
                                                                     <td className="mb-5 mr-5 table-cell title">Pickup City</td>
                                                                     <td className="mb-5 mr-5 table-cell">{Data.pickup_city}</td>
                                                                 </tr>
@@ -2844,29 +2845,29 @@ const ActveUnassignBustDetail: React.FC = () => {
                                                                     <td className="mb-5 mr-5 table-cell title">Pickup Date | Time</td>
                                                                     <td className="mb-5 mr-5 table-cell">{formatDate(Data.date_of_journey)}</td>
                                                                 </tr>
-                                                                 <tr>
+                                                                <tr>
                                                                     <td className="mb-5 mr-5 table-cell title">Booking Rasied By</td>
                                                                     <td className="mb-5 mr-5 table-cell">{Data.created_type || 'NA'}</td>
                                                                 </tr>
                                                                 {has_assessment_codes ? (
-                                                                        <tr>
-                                                                            <td className="mb-5 mr-5 table-cell title">Assessment Code</td>
-                                                                            <td className="mb-5 mr-5 table-cell">
-                                                                                {Data.assessment_code === null || Data.assessment_code === 'NA' || Data.assessment_code === ''
-                                                                                    ? 'NA'
-                                                                                    : Data.assessment_code}
-                                                                            </td>
-                                                                        </tr>
-                                                                    ):(
-                                                                        <tr>
-                                                                            <td className="mb-5 mr-5 table-cell title">Project Code</td>
-                                                                            <td className="mb-5 mr-5 table-cell">
-                                                                                {Data.assessment_code === null || Data.assessment_code === 'NA' || Data.assessment_code === ''
-                                                                                    ? 'NA'
-                                                                                    : Data.assessment_code}
-                                                                            </td>
-                                                                        </tr>
-                                                                    )}
+                                                                    <tr>
+                                                                        <td className="mb-5 mr-5 table-cell title">Assessment Code</td>
+                                                                        <td className="mb-5 mr-5 table-cell">
+                                                                            {Data.assessment_code === null || Data.assessment_code === 'NA' || Data.assessment_code === ''
+                                                                                ? 'NA'
+                                                                                : Data.assessment_code}
+                                                                        </td>
+                                                                    </tr>
+                                                                ) : (
+                                                                    <tr>
+                                                                        <td className="mb-5 mr-5 table-cell title">Project Code</td>
+                                                                        <td className="mb-5 mr-5 table-cell">
+                                                                            {Data.assessment_code === null || Data.assessment_code === 'NA' || Data.assessment_code === ''
+                                                                                ? 'NA'
+                                                                                : Data.assessment_code}
+                                                                        </td>
+                                                                    </tr>
+                                                                )}
                                                                 <tr>
                                                                     <td className="mb-5 mr-5 table-cell title">Booking Reason</td>
                                                                     <td className="mb-5 mr-5 table-cell">{Data.reason_of_booking}</td>
@@ -2940,7 +2941,7 @@ const ActveUnassignBustDetail: React.FC = () => {
                                                         <div className="overflow-x-auto whitespace-nowrap table-bordered table-striped">
                                                             <table className="w-full table-auto table-striped">
                                                                 <tbody>
-                                                                     <tr>
+                                                                    <tr>
                                                                         <td className="mb-5 mr-5 table-cell title">Client Comment</td>
                                                                         <td className="mb-5 mr-5  table-cell">{Data.comment_client || 'NA'}</td>
                                                                     </tr>
@@ -2986,7 +2987,7 @@ const ActveUnassignBustDetail: React.FC = () => {
                                                                                 <td className="mb-5 mr-5 table-cell title">Contact Number</td>
                                                                                 <td className="mb-5 mr-5 table-cell">{passenger.people_contact || 'NA'}</td>
                                                                             </tr>
-                                                                            
+
                                                                         </React.Fragment>
                                                                     ))}
                                                                 </tbody>
@@ -3071,29 +3072,29 @@ const ActveUnassignBustDetail: React.FC = () => {
                                              <td className="mb-5 mr-5 table-cell">Booking Status</td>
                                              <td className="mb-5 mr-5 table-cell">{Data.status_company}</td>
                                          </tr> */}
-                                                                  <tr>
+                                                                <tr>
                                                                     <td className="mb-5 mr-5 table-cell title">Booking Rasied By</td>
                                                                     <td className="mb-5 mr-5 table-cell">{Data.created_type || 'NA'}</td>
                                                                 </tr>
                                                                 {has_assessment_codes ? (
-                                                                        <tr>
-                                                                            <td className="mb-5 mr-5 table-cell title">Assessment Code</td>
-                                                                            <td className="mb-5 mr-5 table-cell">
-                                                                                {Data.assessment_code === null || Data.assessment_code === 'NA' || Data.assessment_code === ''
-                                                                                    ? 'NA'
-                                                                                    : Data.assessment_code}
-                                                                            </td>
-                                                                        </tr>
-                                                                    ):(
-                                                                        <tr>
-                                                                            <td className="mb-5 mr-5 table-cell title">Project Code</td>
-                                                                            <td className="mb-5 mr-5 table-cell">
-                                                                                {Data.assessment_code === null || Data.assessment_code === 'NA' || Data.assessment_code === ''
-                                                                                    ? 'NA'
-                                                                                    : Data.assessment_code}
-                                                                            </td>
-                                                                        </tr>
-                                                                    )}
+                                                                    <tr>
+                                                                        <td className="mb-5 mr-5 table-cell title">Assessment Code</td>
+                                                                        <td className="mb-5 mr-5 table-cell">
+                                                                            {Data.assessment_code === null || Data.assessment_code === 'NA' || Data.assessment_code === ''
+                                                                                ? 'NA'
+                                                                                : Data.assessment_code}
+                                                                        </td>
+                                                                    </tr>
+                                                                ) : (
+                                                                    <tr>
+                                                                        <td className="mb-5 mr-5 table-cell title">Project Code</td>
+                                                                        <td className="mb-5 mr-5 table-cell">
+                                                                            {Data.assessment_code === null || Data.assessment_code === 'NA' || Data.assessment_code === ''
+                                                                                ? 'NA'
+                                                                                : Data.assessment_code}
+                                                                        </td>
+                                                                    </tr>
+                                                                )}
 
                                                             </tbody>
                                                         </table>
@@ -3210,7 +3211,7 @@ const ActveUnassignBustDetail: React.FC = () => {
                                                                                 <td className="mb-5 mr-5 table-cell title">Contact Number</td>
                                                                                 <td className="mb-5 mr-5 table-cell">{passenger.people_contact || 'NA'}</td>
                                                                             </tr>
-                                                                           
+
                                                                         </React.Fragment>
                                                                     ))}
                                                                 </tbody>
@@ -3236,16 +3237,16 @@ const ActveUnassignBustDetail: React.FC = () => {
                                                                     <td className="mb-5 mr-5 table-cell title">Booking ID</td>
                                                                     <td className="mb-5 mr-5 table-cell">{Data.reference_no}</td>
                                                                 </tr>
-                                                                 <tr>
+                                                                <tr>
                                                                     <td className="mb-5 mr-5 table-cell title">Booking Date | Time </td>
                                                                     <td className="mb-5 mr-5 table-cell">{formatDate(Data.booking_datetime)}</td>
                                                                 </tr>
                                                                 <tr>
                                                                     <td className="mb-5 mr-5 table-cell title">Approval Date | Time </td>
                                                                     <td className="mb-5 mr-5 table-cell">
-                                                                    {Data.auth_accept_time === '0000-00-00 00:00:00' || Data.auth_accept_time === 'NA' || Data.auth_accept_time === null || Data.auth_accept_time === '1970-01-01 05:30:00'?
-                                                                                     'NA'
-                                                                                    : formatDate(Data.auth_accept_time)}
+                                                                        {Data.auth_accept_time === '0000-00-00 00:00:00' || Data.auth_accept_time === 'NA' || Data.auth_accept_time === null || Data.auth_accept_time === '1970-01-01 05:30:00' ?
+                                                                            'NA'
+                                                                            : formatDate(Data.auth_accept_time)}
                                                                     </td>
                                                                 </tr>
                                                                 <tr>
@@ -3259,8 +3260,8 @@ const ActveUnassignBustDetail: React.FC = () => {
                                                                 <tr>
                                                                     <td className="mb-5 mr-5 table-cell title">Rejection Date | Time</td>
                                                                     <td className="mb-5 mr-5 table-cell">{Data?.spoc_cancel_date === '0000-00-00 00:00:00' || Data?.spoc_cancel_date === 'NA' || Data?.spoc_cancel_date === null
-                                                                                ? 'NA'
-                                                                                : formatDate(Data?.spoc_cancel_date||'')}</td>
+                                                                        ? 'NA'
+                                                                        : formatDate(Data?.spoc_cancel_date || '')}</td>
                                                                 </tr>
                                                                 <tr>
                                                                     <td className="mb-5 mr-5 table-cell title">Bus Priority Requested</td>
@@ -3272,11 +3273,11 @@ const ActveUnassignBustDetail: React.FC = () => {
                                                                         {Data.bus_type_priority_3}
                                                                     </td>
                                                                 </tr>
-                                                                 <tr>
+                                                                <tr>
                                                                     <td className="mb-5 mr-5 table-cell title">Pickup City</td>
                                                                     <td className="mb-5 mr-5 table-cell">{Data.pickup_city}</td>
                                                                 </tr>
-                                                               <tr>
+                                                                <tr>
                                                                     <td className="mb-5 mr-5 table-cell title">Drop City</td>
                                                                     <td className="mb-5 mr-5 table-cell">{Data.drop_city}</td>
                                                                 </tr>
@@ -3296,7 +3297,7 @@ const ActveUnassignBustDetail: React.FC = () => {
                                                                     <td className="mb-5 mr-5 table-cell title">Pickup Date | Time</td>
                                                                     <td className="mb-5 mr-5 table-cell">{formatDate(Data.date_of_journey)}</td>
                                                                 </tr>
-                                                                 <tr>
+                                                                <tr>
                                                                     <td className="mb-5 mr-5 table-cell title">Booking Rasied By</td>
                                                                     <td className="mb-5 mr-5 table-cell">{Data.created_type || 'NA'}</td>
                                                                 </tr>
@@ -3305,24 +3306,24 @@ const ActveUnassignBustDetail: React.FC = () => {
                                              <td className="mb-5 mr-5 table-cell">{Data.status_company}</td>
                                          </tr> */}
                                                                 {has_assessment_codes ? (
-                                                                        <tr>
-                                                                            <td className="mb-5 mr-5 table-cell title">Assessment Code</td>
-                                                                            <td className="mb-5 mr-5 table-cell">
-                                                                                {Data.assessment_code === null || Data.assessment_code === 'NA' || Data.assessment_code === ''
-                                                                                    ? 'NA'
-                                                                                    : Data.assessment_code}
-                                                                            </td>
-                                                                        </tr>
-                                                                    ):(
-                                                                        <tr>
-                                                                            <td className="mb-5 mr-5 table-cell title">Project Code</td>
-                                                                            <td className="mb-5 mr-5 table-cell">
-                                                                                {Data.assessment_code === null || Data.assessment_code === 'NA' || Data.assessment_code === ''
-                                                                                    ? 'NA'
-                                                                                    : Data.assessment_code}
-                                                                            </td>
-                                                                        </tr>
-                                                                    )}
+                                                                    <tr>
+                                                                        <td className="mb-5 mr-5 table-cell title">Assessment Code</td>
+                                                                        <td className="mb-5 mr-5 table-cell">
+                                                                            {Data.assessment_code === null || Data.assessment_code === 'NA' || Data.assessment_code === ''
+                                                                                ? 'NA'
+                                                                                : Data.assessment_code}
+                                                                        </td>
+                                                                    </tr>
+                                                                ) : (
+                                                                    <tr>
+                                                                        <td className="mb-5 mr-5 table-cell title">Project Code</td>
+                                                                        <td className="mb-5 mr-5 table-cell">
+                                                                            {Data.assessment_code === null || Data.assessment_code === 'NA' || Data.assessment_code === ''
+                                                                                ? 'NA'
+                                                                                : Data.assessment_code}
+                                                                        </td>
+                                                                    </tr>
+                                                                )}
                                                             </tbody>
                                                         </table>
                                                     </div>
