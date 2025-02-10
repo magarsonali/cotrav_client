@@ -1116,14 +1116,14 @@ const AddTrainBookings: React.FC = () => {
                                                         </tr>
                                                        
                                                         <tr>
-                                                            <td className='mb-2 mr-2 preview text-xs title'>Coach Type Priority 1</td>
+                                                            <td className='mb-2 mr-2 preview text-xs title'>Coach Type Priority 2</td>
                                                             <td className='mb-2 mr-2 preview text-xs'>{inputValues.coach_priority_2}</td>
                                                         </tr>
                                                         <tr>
-                                                            <td className='mb-2 mr-2 preview text-xs title'>Coach Type Priority 1</td>
+                                                            <td className='mb-2 mr-2 preview text-xs title'>Coach Type Priority 3</td>
                                                             <td className='mb-2 mr-2 preview text-xs'>{inputValues.coach_priority_3}</td>
                                                         </tr>
-                                                          {has_assessment_codes &&(
+                                                          {has_assessment_codes ?(
                                                         <><tr>
                                                                 <td className='mb-2 mr-2 preview text-xs title'>Assessment City</td>
                                                                 <td className='mb-2 mr-2 preview text-xs'>{inputValues.assessment_city}</td>
@@ -1131,6 +1131,11 @@ const AddTrainBookings: React.FC = () => {
                                                                     <td className='mb-2 mr-2 preview text-xs title'>Assessment Code</td>
                                                                     <td className='mb-2 mr-2 preview text-xs'>{inputValues.assessment_code}</td>
                                                                 </tr></>
+                                                        ):(
+                                                            <tr>
+                                                                    <td className='mb-2 mr-2 preview text-xs title'>Project Code</td>
+                                                                    <td className='mb-2 mr-2 preview text-xs'>{inputValues.assessment_code}</td>
+                                                                </tr>
                                                         )}
                                                         <tr>
                                                             <td className='mb-2 mr-2 preview text-xs title'>Preferred Train</td>
@@ -1147,7 +1152,7 @@ const AddTrainBookings: React.FC = () => {
                                                                     .filter((emp): emp is Employee => emp !== null && typeof emp === 'object')
                                                                     .map((emp, index) => (
                                                                         <div key={index}>
-                                                                            {emp.people_name} ({emp.people_contact})
+                                                                            {emp.people_name} ({emp.people_contact || 'NA'})
                                                                         </div>
                                                                     ))}
                                                             </td>
@@ -1399,10 +1404,10 @@ const AddTrainBookings: React.FC = () => {
                                 {/* <div className="error test2 text-danger">{errors.boarding}</div> */}
                             </div>
                         </div>
-                        {has_assessment_codes && (
+                        {has_assessment_codes ? (
                             <div className="flex flex-row items-center w-full gap-4 mt-5">
                                 <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                    Assessment Code / Project Code<span>*</span>
+                                    Assessment Code <span>*</span>
                                 </label>
                                 <div className="sm:flex-row flex-col center w-full">
                                     <Controller
@@ -1429,6 +1434,30 @@ const AddTrainBookings: React.FC = () => {
                                     {errors.assessment_code && <p style={{ color: 'red', fontSize: '10px' }}>{String(errors.assessment_code.message)}</p>}
                                 </div>
                             </div>
+                        ):(
+                            <div className="flex flex-row items-center w-full gap-4 mt-5">
+                                                <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                                    Project Code<span>*</span>
+                                                </label>
+                                                <div className="sm:flex-row flex-col center w-full">
+                                                            <input
+                                                                id="assessment_code"
+                                                                type='text'
+                                                                placeholder='Enter the project code'
+                                                                className=" form-input text-white-dark"
+                                                                value={inputValues.assessment_code}
+                                                    {...register('assessment_code', { required: 'Enter the Project Code' })}
+                                                    onChange={(e) => {
+                                                        // const value = e.target.value;
+                                                        // const alphanumericValue = value.replace(/[^a-zA-Z0-9 ]/g, '');
+                                                        handleInputChange('assessment_code', e.target.value);
+                                                        // handleInputChange('bookingReason', e.target.value);
+                                                        clearErrors('assessment_code');
+                                                    }}/>
+                                                       
+                                                    {errors.assessment_code && <p style={{ color: 'red', fontSize: '10px' }}>{String(errors.assessment_code.message)}</p>}
+                                                </div>
+                                            </div> 
                         )}
                         {hasSingleEmployee === 0 && (
                             <div className="flex flex-row items-center w-full gap-4 mt-5">

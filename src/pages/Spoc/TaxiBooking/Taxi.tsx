@@ -1893,16 +1893,23 @@ const OrderSorting: React.FC = () => {
                                                             title: 'Usage Type	',
                                                             sortable: true,
                                                             render: (row) => {
-                                                                const isMobileView = window.innerWidth <= 768; // adjust the breakpoint value as needed
+                                                                const isMobileView = window.innerWidth <= 768; 
+                                                                const Tourtype =()=>{
+                                                                    if(row.tour_type === 'Local'){
+                                                                        return<span>{row.tour_type} <br/><>({row.rate_name})</></span>;
+                                                                    }else{
+                                                                        return row.tour_type;
+                                                                    }
+                                                                };// adjust the breakpoint value as needed
                                                                 if (isMobileView) {
                                                                     return (
                                                                         <div className="table-row">
                                                                             <span className="label">Usage Type</span>
-                                                                            <span className="data">{row.tour_type}</span>
+                                                                            <span className="data">{Tourtype()}</span>
                                                                         </div>
                                                                     );
                                                                 } else {
-                                                                    return row.tour_type; // or return an empty string, or a different JSX element
+                                                                    return Tourtype(); // or return an empty string, or a different JSX element
                                                                 }
                                                             },
                                                         },
@@ -2228,16 +2235,23 @@ const OrderSorting: React.FC = () => {
                                                             title: 'Usage Type	',
                                                             sortable: true,
                                                             render: (row) => {
-                                                                const isMobileView = window.innerWidth <= 768; // adjust the breakpoint value as needed
+                                                                const isMobileView = window.innerWidth <= 768; 
+                                                                const Tourtype =()=>{
+                                                                    if(row.tour_type === 'Local'){
+                                                                        return<span>{row.tour_type} <br/><>({row.rate_name})</></span>;
+                                                                    }else{
+                                                                        return row.tour_type;
+                                                                    }
+                                                                };// adjust the breakpoint value as needed
                                                                 if (isMobileView) {
                                                                     return (
                                                                         <div className="table-row">
                                                                             <span className="label">Usage Type</span>
-                                                                            <span className="data">{row.tour_type}</span>
+                                                                            <span className="data">{Tourtype()}</span>
                                                                         </div>
                                                                     );
                                                                 } else {
-                                                                    return row.tour_type; // or return an empty string, or a different JSX element
+                                                                    return Tourtype(); // or return an empty string, or a different JSX element
                                                                 }
                                                             },
                                                         },
@@ -2494,16 +2508,23 @@ const OrderSorting: React.FC = () => {
                                                             title: 'Usage Type',
                                                             sortable: true,
                                                             render: (row) => {
-                                                                const isMobileView = window.innerWidth <= 768; // adjust the breakpoint value as needed
+                                                                const isMobileView = window.innerWidth <= 768; 
+                                                                const Tourtype =()=>{
+                                                                    if(row.tour_type === 'Local'){
+                                                                        return<span>{row.tour_type} <br/><>({row.rate_name})</></span>;
+                                                                    }else{
+                                                                        return row.tour_type;
+                                                                    }
+                                                                };// adjust the breakpoint value as needed
                                                                 if (isMobileView) {
                                                                     return (
                                                                         <div className="table-row">
                                                                             <span className="label">Usage Type</span>
-                                                                            <span className="data">{row.tour_type}</span>
+                                                                            <span className="data">{Tourtype()}</span>
                                                                         </div>
                                                                     );
                                                                 } else {
-                                                                    return row.tour_type; // or return an empty string, or a different JSX element
+                                                                    return Tourtype(); // or return an empty string, or a different JSX element
                                                                 }
                                                             },
                                                         },
@@ -2817,16 +2838,23 @@ const OrderSorting: React.FC = () => {
                                                             title: 'Usage Type',
                                                             sortable: true,
                                                             render: (row) => {
-                                                                const isMobileView = window.innerWidth <= 768; // adjust the breakpoint value as needed
+                                                                const isMobileView = window.innerWidth <= 768; 
+                                                                const Tourtype =()=>{
+                                                                    if(row.tour_type === 'Local'){
+                                                                        return<span>{row.tour_type} <br/><>({row.rate_name})</></span>;
+                                                                    }else{
+                                                                        return row.tour_type;
+                                                                    }
+                                                                };// adjust the breakpoint value as needed
                                                                 if (isMobileView) {
                                                                     return (
                                                                         <div className="table-row">
                                                                             <span className="label">Usage Type</span>
-                                                                            <span className="data">{row.tour_type}</span>
+                                                                            <span className="data">{Tourtype()}</span>
                                                                         </div>
                                                                     );
                                                                 } else {
-                                                                    return row.tour_type; // or return an empty string, or a different JSX element
+                                                                    return Tourtype(); // or return an empty string, or a different JSX element
                                                                 }
                                                             },
                                                         },
@@ -3197,16 +3225,23 @@ const OrderSorting: React.FC = () => {
                                                             title: 'Usage Type',
                                                             sortable: true,
                                                             render: (row) => {
-                                                                const isMobileView = window.innerWidth <= 768; // adjust the breakpoint value as needed
+                                                                const isMobileView = window.innerWidth <= 768;
+                                                                const Tourtype =()=>{
+                                                                    if(row.tour_type === 'Local'){
+                                                                        return<span>{row.tour_type} <br/><>({row.rate_name})</></span>;
+                                                                    }else{
+                                                                        return row.tour_type;
+                                                                    }
+                                                                }; // adjust the breakpoint value as needed
                                                                 if (isMobileView) {
                                                                     return (
                                                                         <div className="table-row">
                                                                             <span className="label">Usage Type</span>
-                                                                            <span className="data">{row.tour_type}</span>
+                                                                            <span className="data">{Tourtype()}</span>
                                                                         </div>
                                                                     );
                                                                 } else {
-                                                                    return row.tour_type; // or return an empty string, or a different JSX element
+                                                                    return Tourtype(); // or return an empty string, or a different JSX element
                                                                 }
                                                             },
                                                         },
@@ -3523,16 +3558,23 @@ const OrderSorting: React.FC = () => {
                                                             title: 'Usage Type	',
                                                             sortable: true,
                                                             render: (row) => {
-                                                                const isMobileView = window.innerWidth <= 768; // adjust the breakpoint value as needed
+                                                                const isMobileView = window.innerWidth <= 768; 
+                                                                const Tourtype =()=>{
+                                                                    if(row.tour_type === 'Local'){
+                                                                        return<span>{row.tour_type} <br/><>({row.rate_name})</></span>;
+                                                                    }else{
+                                                                        return row.tour_type;
+                                                                    }
+                                                                };// adjust the breakpoint value as needed
                                                                 if (isMobileView) {
                                                                     return (
                                                                         <div className="table-row">
                                                                             <span className="label">Usage Type</span>
-                                                                            <span className="data">{row.tour_type}</span>
+                                                                            <span className="data">{Tourtype()}</span>
                                                                         </div>
                                                                     );
                                                                 } else {
-                                                                    return row.tour_type; // or return an empty string, or a different JSX element
+                                                                    return Tourtype(); // or return an empty string, or a different JSX element
                                                                 }
                                                             },
                                                         },
@@ -3801,16 +3843,23 @@ const OrderSorting: React.FC = () => {
                                                             title: 'Usage Type	',
                                                             sortable: true,
                                                             render: (row) => {
-                                                                const isMobileView = window.innerWidth <= 768; // adjust the breakpoint value as needed
+                                                                const isMobileView = window.innerWidth <= 768; 
+                                                                const Tourtype =()=>{
+                                                                    if(row.tour_type === 'Local'){
+                                                                        return<span>{row.tour_type} <br/><>({row.rate_name})</></span>;
+                                                                    }else{
+                                                                        return row.tour_type;
+                                                                    }
+                                                                };// adjust the breakpoint value as needed
                                                                 if (isMobileView) {
                                                                     return (
                                                                         <div className="table-row">
                                                                             <span className="label">Usage Type</span>
-                                                                            <span className="data">{row.tour_type}</span>
+                                                                            <span className="data">{Tourtype()}</span>
                                                                         </div>
                                                                     );
                                                                 } else {
-                                                                    return row.tour_type; // or return an empty string, or a different JSX element
+                                                                    return Tourtype(); // or return an empty string, or a different JSX element
                                                                 }
                                                             },
                                                         },
@@ -4077,16 +4126,23 @@ const OrderSorting: React.FC = () => {
                                                             title: 'Usage Type	',
                                                             sortable: true,
                                                             render: (row) => {
-                                                                const isMobileView = window.innerWidth <= 768; // adjust the breakpoint value as needed
+                                                                const isMobileView = window.innerWidth <= 768; 
+                                                                const Tourtype =()=>{
+                                                                    if(row.tour_type === 'Local'){
+                                                                        return<span>{row.tour_type} <br/><>({row.rate_name})</></span>;
+                                                                    }else{
+                                                                        return row.tour_type;
+                                                                    }
+                                                                };// adjust the breakpoint value as needed
                                                                 if (isMobileView) {
                                                                     return (
                                                                         <div className="table-row">
                                                                             <span className="label">Usage Type</span>
-                                                                            <span className="data">{row.tour_type}</span>
+                                                                            <span className="data">{Tourtype()}</span>
                                                                         </div>
                                                                     );
                                                                 } else {
-                                                                    return row.tour_type; // or return an empty string, or a different JSX element
+                                                                    return Tourtype(); // or return an empty string, or a different JSX element
                                                                 }
                                                             },
                                                         },
@@ -4416,16 +4472,23 @@ const OrderSorting: React.FC = () => {
                                                             title: 'Usage Type',
                                                             sortable: true,
                                                             render: (row) => {
-                                                                const isMobileView = window.innerWidth <= 768; // adjust the breakpoint value as needed
+                                                                const isMobileView = window.innerWidth <= 768;
+                                                                const Tourtype =()=>{
+                                                                    if(row.tour_type === 'Local'){
+                                                                        return<span>{row.tour_type} <br/><>({row.rate_name})</></span>;
+                                                                    }else{
+                                                                        return row.tour_type;
+                                                                    }
+                                                                } // adjust the breakpoint value as needed
                                                                 if (isMobileView) {
                                                                     return (
                                                                         <div className="table-row">
                                                                             <span className="label">Usage Type</span>
-                                                                            <span className="data">{row.tour_type}</span>
+                                                                            <span className="data">{Tourtype()}</span>
                                                                         </div>
                                                                     );
                                                                 } else {
-                                                                    return row.tour_type; // or return an empty string, or a different JSX element
+                                                                    return Tourtype(); // or return an empty string, or a different JSX element
                                                                 }
                                                             },
                                                         },
@@ -4670,16 +4733,23 @@ const OrderSorting: React.FC = () => {
                                                             title: 'Usage Type',
                                                             sortable: true,
                                                             render: (row) => {
-                                                                const isMobileView = window.innerWidth <= 768; // adjust the breakpoint value as needed
+                                                                const isMobileView = window.innerWidth <= 768; 
+                                                                const Tourtype =()=>{
+                                                                    if(row.tour_type === 'Local'){
+                                                                        return<span>{row.tour_type} <br/><>({row.rate_name})</></span>;
+                                                                    }else{
+                                                                        return row.tour_type;
+                                                                    }
+                                                                };// adjust the breakpoint value as needed
                                                                 if (isMobileView) {
                                                                     return (
                                                                         <div className="table-row">
                                                                             <span className="label">Usage Type</span>
-                                                                            <span className="data">{row.tour_type}</span>
+                                                                            <span className="data">{Tourtype()}</span>
                                                                         </div>
                                                                     );
                                                                 } else {
-                                                                    return row.tour_type; // or return an empty string, or a different JSX element
+                                                                    return Tourtype(); // or return an empty string, or a different JSX element
                                                                 }
                                                             },
                                                         },

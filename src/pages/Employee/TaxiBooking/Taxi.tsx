@@ -42,6 +42,12 @@ interface RowData {
     drop_location: string;
     booking_date: string;
     tour_type: string;
+    spoc_cancel_time:string;
+    taxivaxi_accept_time:string;
+    taxivaxi_reject_time:string;
+    taxivaxi_assign_time:string;
+    auth_reject_time:string;
+    auth_accept_time:string;
 }
 
 const Taxi: React.FC = () => {
@@ -736,16 +742,23 @@ const Taxi: React.FC = () => {
                                                             title: 'Usage Type	',
                                                             sortable: true,
                                                             render: (row) => {
-                                                                const isMobileView = window.innerWidth <= 768; // adjust the breakpoint value as needed
+                                                                const isMobileView = window.innerWidth <= 768;
+                                                                const Tourtype =()=>{
+                                                                    if(row.tour_type === 'Local'){
+                                                                        return<span>{row.tour_type} <br/><>({row.rate_name})</></span>;
+                                                                    }else{
+                                                                        return row.tour_type;
+                                                                    }
+                                                                } // adjust the breakpoint value as needed
                                                                 if (isMobileView) {
                                                                     return (
                                                                         <div className="table-row">
                                                                             <span className="label">Usage Type</span>
-                                                                            <span className="data">{row.tour_type}</span>
+                                                                            <span className="data">{Tourtype()}</span>
                                                                         </div>
                                                                     );
                                                                 } else {
-                                                                    return row.tour_type; // or return an empty string, or a different JSX element
+                                                                    return Tourtype(); // or return an empty string, or a different JSX element
                                                                 }
                                                             },
                                                         },
@@ -866,7 +879,7 @@ const Taxi: React.FC = () => {
                                                                 const isMobileView = window.innerWidth <= 768;
                                                                 const companyStatus = () => {
                                                                     if (rowData.status_company === 'Approved') {
-                                                                        return <span style={{ color: 'green' }}>Approved</span>;
+                                                                        return <><span style={{ color: 'green' }}>Approved</span><p>({rowData.auth_accept_time === '0000-00-00 00:00:00' || rowData.auth_accept_time === 'NA' || rowData.auth_accept_time === null ? 'NA' : formatDate(rowData.auth_accept_time)})</p></>;
                                                                     } else if (rowData.status_company === 'Rejected | Approver') {
                                                                         return <span style={{ color: 'red' }}>Rejected | Approver</span>;
                                                                     } else if (rowData.status_company === 'Cancelled | SPOC') {
@@ -895,7 +908,7 @@ const Taxi: React.FC = () => {
                                                                 const isMobileView = window.innerWidth <= 768;
                                                                 const cotravStatus = () => {
                                                                     if (rowData.status_tv === 'Assigned') {
-                                                                        return <span style={{ color: 'green' }}>Assigned</span>;
+                                                                        return <><span style={{ color: 'green' }}>Assigned</span><p>({rowData.taxivaxi_assign_time === '0000-00-00 00:00:00' || rowData.taxivaxi_assign_time === 'NA' || rowData.taxivaxi_assign_time === null ? 'NA' : formatDate(rowData.taxivaxi_assign_time)})</p></>;
                                                                     } else if (rowData.status_tv === 'NA') {
                                                                         return <span style={{ color: 'orange' }}>Pending</span>;
                                                                     }
@@ -1014,16 +1027,23 @@ const Taxi: React.FC = () => {
                                                             title: 'Usage Type	',
                                                             sortable: true,
                                                             render: (row) => {
-                                                                const isMobileView = window.innerWidth <= 768; // adjust the breakpoint value as needed
+                                                                const isMobileView = window.innerWidth <= 768; 
+                                                                const Tourtype =()=>{
+                                                                    if(row.tour_type === 'Local'){
+                                                                        return<span>{row.tour_type} <br/><>({row.rate_name})</></span>;
+                                                                    }else{
+                                                                        return row.tour_type;
+                                                                    }
+                                                                };// adjust the breakpoint value as needed
                                                                 if (isMobileView) {
                                                                     return (
                                                                         <div className="table-row">
                                                                             <span className="label">Usage Type</span>
-                                                                            <span className="data">{row.tour_type}</span>
+                                                                            <span className="data">{Tourtype()}</span>
                                                                         </div>
                                                                     );
                                                                 } else {
-                                                                    return row.tour_type; // or return an empty string, or a different JSX element
+                                                                    return Tourtype(); // or return an empty string, or a different JSX element
                                                                 }
                                                             },
                                                         },
@@ -1145,7 +1165,7 @@ const Taxi: React.FC = () => {
                                                                 const isMobileView = window.innerWidth <= 768;
                                                                 const companyStatus = () => {
                                                                     if (rowData.status_company === 'Approved') {
-                                                                        return <span style={{ color: 'green' }}>Approved<p>({formatDate(rowData.approved_date)})</p></span>;
+                                                                        return <><span style={{ color: 'green' }}>Approved</span><p>({rowData.auth_accept_time === '0000-00-00 00:00:00' || rowData.auth_accept_time === 'NA' || rowData.auth_accept_time === null ? 'NA' : formatDate(rowData.auth_accept_time)})</p></>;
                                                                     } else if (rowData.status_company === 'Approval Pending') {
                                                                         return <span style={{ color: 'orange' }}>Approval | Pending</span>;
                                                                     } else if (rowData.status_company === 'NA') {
@@ -1172,11 +1192,11 @@ const Taxi: React.FC = () => {
                                                                 const isMobileView = window.innerWidth <= 768;
                                                                 const cotravStatus = () => {
                                                                     if (rowData.status_tv === 'Assigned') {
-                                                                        return <span style={{ color: 'green' }}>Assigned<p>({formatDate(rowData.assigned_date)})</p></span>;
+                                                                        return <><span style={{ color: 'green' }}>Assigned</span><p>({rowData.auth_accept_time === '0000-00-00 00:00:00' || rowData.taxivaxi_assign_time === 'NA' || rowData.taxivaxi_assign_time === null ? 'NA' : formatDate(rowData.taxivaxi_assign_time)})</p></>;
                                                                     } else if (rowData.status_tv === 'Pending') {
                                                                         return <span style={{ color: 'Orange' }}>Pending</span>;
                                                                     } else if (rowData.status_tv === 'Accepted') {
-                                                                        return <span style={{ color: 'Blue' }}>Accepted</span>;
+                                                                         return <><span style={{ color: 'blue' }}>Accepted</span><p>({rowData.taxivaxi_accept_time === '0000-00-00 00:00:00' || rowData.auth_accept_time === 'NA' || rowData.taxivaxi_accept_time === null ? 'NA' : formatDate(rowData.taxivaxi_accept_time)})</p></>;
                                                                     } else if (rowData.status_tv === 'NA') {
                                                                         return <span style={{ color: 'orange' }}>Pending</span>;
                                                                     }
@@ -1297,15 +1317,22 @@ const Taxi: React.FC = () => {
                                                             sortable: true,
                                                             render: (row) => {
                                                                 const isMobileView = window.innerWidth <= 768; // adjust the breakpoint value as needed
+                                                                const Tourtype =()=>{
+                                                                    if(row.tour_type === 'Local'){
+                                                                        return<span>{row.tour_type} <br/><>({row.rate_name})</></span>;
+                                                                    }else{
+                                                                        return row.tour_type;
+                                                                    }
+                                                                }
                                                                 if (isMobileView) {
                                                                     return (
                                                                         <div className="table-row">
                                                                             <span className="label">Usage Type</span>
-                                                                            <span className="data">{row.tour_type}</span>
+                                                                            <span className="data">{Tourtype()}</span>
                                                                         </div>
                                                                     );
                                                                 } else {
-                                                                    return row.tour_type; // or return an empty string, or a different JSX element
+                                                                    return Tourtype(); // or return an empty string, or a different JSX element
                                                                 }
                                                             },
                                                         },
@@ -1427,7 +1454,7 @@ const Taxi: React.FC = () => {
                                                                 const isMobileView = window.innerWidth <= 768;
                                                                 const companyStatus = () => {
                                                                     if (rowData.status_company === 'Approved') {
-                                                                        return <span style={{ color: 'green' }}>Approved</span>;
+                                                                        return <><span style={{ color: 'green' }}>Approved</span><p>({rowData.auth_accept_time === '0000-00-00 00:00:00' || rowData.auth_accept_time === 'NA' || rowData.auth_accept_time === null ? 'NA' : formatDate(rowData.auth_accept_time)})</p></>;
                                                                     } else if (rowData.status_company === 'Approval Pending') {
                                                                         return <span style={{ color: 'orange' }}>Approval Pending</span>;
                                                                     } else if (rowData.status_company === 'Cancelled | Approver') {
@@ -1458,9 +1485,9 @@ const Taxi: React.FC = () => {
                                                                 const isMobileView = window.innerWidth <= 768;
                                                                 const cotravStatus = () => {
                                                                     if (rowData.status_tv === 'Assigned') {
-                                                                        return <span style={{ color: 'green' }}>Assigned</span>;
+                                                                        return <><span style={{ color: 'green' }}>Assigned</span><p>({rowData.auth_accept_time === '0000-00-00 00:00:00' || rowData.taxivaxi_assign_time === 'NA' || rowData.taxivaxi_assign_time === null ? 'NA' : formatDate(rowData.taxivaxi_assign_time)})</p></>;
                                                                     } else if (rowData.status_tv === 'Accepted') {
-                                                                        return <span style={{ color: 'Blue' }}>Accepted</span>;
+                                                                        return <><span style={{ color: 'blue' }}>Accepted</span><p>({rowData.taxivaxi_assign_time === '0000-00-00 00:00:00' || rowData.taxivaxi_accept_time === 'NA' || rowData.taxivaxi_accept_time === null ? 'NA' : formatDate(rowData.taxivaxi_accept_time)})</p></>;
                                                                     } else if (rowData.status_tv === 'Pending') {
                                                                         return <span style={{ color: 'orange' }}>Pending</span>;
                                                                     } else if (rowData.status_tv === 'NA') {
@@ -1583,16 +1610,23 @@ const Taxi: React.FC = () => {
                                                             title: 'Usage Type	',
                                                             sortable: true,
                                                             render: (row) => {
-                                                                const isMobileView = window.innerWidth <= 768; // adjust the breakpoint value as needed
+                                                                const isMobileView = window.innerWidth <= 768;
+                                                                const Tourtype =()=>{
+                                                                    if(row.tour_type === 'Local'){
+                                                                        return<span>{row.tour_type} <br/><>({row.rate_name})</></span>;
+                                                                    }else{
+                                                                        return row.tour_type;
+                                                                    }
+                                                                } // adjust the breakpoint value as needed
                                                                 if (isMobileView) {
                                                                     return (
                                                                         <div className="table-row">
                                                                             <span className="label">Usage Type</span>
-                                                                            <span className="data">{row.tour_type}</span>
+                                                                            <span className="data">{Tourtype()}</span>
                                                                         </div>
                                                                     );
                                                                 } else {
-                                                                    return row.tour_type; // or return an empty string, or a different JSX element
+                                                                    return Tourtype(); // or return an empty string, or a different JSX element
                                                                 }
                                                             },
                                                         },
@@ -1713,11 +1747,11 @@ const Taxi: React.FC = () => {
                                                                 const isMobileView = window.innerWidth <= 768;
                                                                 const companyStatus = () => {
                                                                     if (rowData.status_company === 'Approved') {
-                                                                        return <span style={{ color: 'green' }}>Approved</span>;
+                                                                        return <><span style={{ color: 'green' }}>Approved</span><p>({rowData.auth_accept_time === '0000-00-00 00:00:00' || rowData.auth_accept_time === 'NA' || rowData.auth_accept_time === null ? 'NA' : formatDate(rowData.auth_accept_time)})</p></>;
                                                                     } else if (rowData.status_company === 'Rejected | Approver') {
-                                                                        return <span style={{ color: 'red' }}>Rejected | Approver</span>;
+                                                                        return <><span style={{ color: 'red' }}>Rejected | Approver</span><p>({rowData.auth_accept_time === '0000-00-00 00:00:00' || rowData.auth_reject_time === 'NA' || rowData.auth_reject_time === null ? 'NA' : formatDate(rowData.auth_accept_time)})</p></>;
                                                                     } else if (rowData.status_company === 'Cancelled | SPOC') {
-                                                                        return <span style={{ color: 'red' }}>Cancelled | SPOC</span>;
+                                                                        return <><span style={{ color: 'red' }}>Cancelled | Spoc</span><p>({rowData.spoc_cancel_time === '0000-00-00 00:00:00' || rowData.spoc_cancel_time === 'NA' || rowData.spoc_cancel_time === null ? 'NA' : formatDate(rowData.spoc_cancel_time)})</p></>;
                                                                     } else if (rowData.status_company === 'NA') {
                                                                         return <span style={{ color: 'black' }}>NA</span>;
                                                                     }
@@ -1742,9 +1776,9 @@ const Taxi: React.FC = () => {
                                                                 const isMobileView = window.innerWidth <= 768;
                                                                 const cotravStatus = () => {
                                                                     if (rowData.status_tv === 'Assigned') {
-                                                                        return <span style={{ color: 'green' }}>Assigned</span>;
+                                                                        return <><span style={{ color: 'green' }}>Assigned</span><p>({rowData.taxivaxi_assign_time === '0000-00-00 00:00:00' || rowData.taxivaxi_assign_time === 'NA' || rowData.taxivaxi_assign_time === null ? 'NA' : formatDate(rowData.taxivaxi_assign_time)})</p></>;
                                                                     } else if (rowData.status_tv === 'Rejected') {
-                                                                        return <span style={{ color: 'Red' }}>Rejected</span>;
+                                                                        return <><span style={{ color: 'Red' }}>Rejected</span><p>({rowData.taxivaxi_reject_time === '0000-00-00 00:00:00' || rowData.taxivaxi_reject_time === 'NA' || rowData.taxivaxi_reject_time === null ? 'NA' : formatDate(rowData.taxivaxi_reject_time)})</p></>;
                                                                     } else if (rowData.status_tv === 'NA') {
                                                                         return <span style={{ color: 'orange' }}>Pending</span>;
                                                                     }

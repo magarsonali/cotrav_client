@@ -27,6 +27,12 @@ interface RowData {
     companyStatus: string;
     created_type:string;
     taxivaxiStatus: string;
+    spoc_cancel_time:string;
+    taxivaxi_accept_time:string;
+    taxivaxi_reject_time:string;
+    taxivaxi_assign_time:string;
+    auth_reject_time:string;
+    auth_accept_time:string;
    
 }
 
@@ -792,7 +798,7 @@ const formatDateTime=(str:any) =>{
                                                     const isMobileView = window.innerWidth <= 768;
                                                     const companystatus=()=> {
                                                         if (rowData.status_company === 'Approved') {
-                                                            return <span style={{ color: 'green' }}>Approved</span>;
+                                                          return <><span style={{ color: 'green' }}>Approved</span><p>({rowData.auth_accept_time === '0000-00-00 00:00:00' || rowData.auth_accept_time === 'NA' || rowData.auth_accept_time === null ? 'NA' : formatDate(rowData.auth_accept_time)})</p></>;
                                                         
                                                         } else if (rowData.status_company === 'Approval Pending') {
                                                             return <span style={{ color: 'orange' }}>Approval | Pending</span>;
@@ -814,13 +820,13 @@ const formatDateTime=(str:any) =>{
                                                     const isMobileView = window.innerWidth <= 768;
                                                     const cotravstatus=()=> {
                                                         if (rowData.status_tv === 'Assigned') {
-                                                            return <span style={{ color: 'green' }}>Assigned</span>;
+                                                          return <><span style={{ color: 'green' }}>Assigned</span><p>({rowData.taxivaxi_assign_time === '0000-00-00 00:00:00' || rowData.taxivaxi_assign_time === 'NA' || rowData.taxivaxi_assign_time === null ? 'NA' : formatDate(rowData.taxivaxi_assign_time)})</p></>;
                                                         
                                                         } else if (rowData.status_tv === 'Pending') {
                                                             return <span style={{ color: 'Orange' }}>Pending</span>;
                                                         } 
                                                         else if (rowData.status_tv === 'Accepted') {
-                                                            return <span style={{ color: 'Blue' }}>Accepted</span>;
+                                                          return <><span style={{ color: 'blue' }}>Accepted</span><p>({rowData.auth_accept_time === '0000-00-00 00:00:00' || rowData.taxivaxi_accept_time === 'NA' || rowData.taxivaxi_accept_time === null ? 'NA' : formatDate(rowData.taxivaxi_accept_time)})</p></>;
                                                         } else if (rowData.status_tv === 'NA') {
                                                             return <span style={{ color: 'orange' }}>Pending</span>;
                                                         } 
@@ -1003,7 +1009,7 @@ const formatDateTime=(str:any) =>{
                                                     const isMobileView = window.innerWidth <= 768;
                                                     const companystatus=()=> {
                                                         if (rowData.status_company === 'Approved') {
-                                                            return <span style={{ color: 'green' }}>Approved</span>;
+                                                          return <><span style={{ color: 'green' }}>Approved</span><p>({rowData.auth_accept_time === '0000-00-00 00:00:00' || rowData.auth_accept_time === 'NA' || rowData.auth_accept_time === null ? 'NA' : formatDate(rowData.auth_accept_time)})</p></>;
                                                         
                                                         } else if (rowData.status_company === 'Approval Pending') {
                                                             return <span style={{ color: 'orange' }}>Approval | Pending</span>;
@@ -1026,13 +1032,13 @@ const formatDateTime=(str:any) =>{
                                                     const isMobileView = window.innerWidth <= 768;
                                                     const cotravstatus=()=> {
                                                         if (rowData.status_tv === 'Assigned') {
-                                                            return <span style={{ color: 'green' }}>Assigned</span>;
+                                                          return <><span style={{ color: 'green' }}>Assigned</span><p>({rowData.taxivaxi_assign_time === '0000-00-00 00:00:00' || rowData.taxivaxi_assign_time === 'NA' || rowData.taxivaxi_assign_time === null ? 'NA' : formatDate(rowData.taxivaxi_assign_time)})</p></>;
                                                         
                                                         } else if (rowData.status_tv === 'Pending') {
                                                             return <span style={{ color: 'Orange' }}>Pending</span>;
                                                         } 
                                                         else if (rowData.status_tv === 'Accepted') {
-                                                            return <span style={{ color: 'Blue' }}>Accepted</span>;
+                                                          return <><span style={{ color: 'blue' }}>Accepted</span><p>({rowData.taxivaxi_accept_time === '0000-00-00 00:00:00' || rowData.taxivaxi_accept_time === 'NA' || rowData.taxivaxi_accept_time === null ? 'NA' : formatDate(rowData.taxivaxi_assign_time)})</p></>;
                                                         } else if (rowData.status_tv === 'NA') {
                                                             return <span style={{ color: 'orange' }}>Pending</span>;
                                                         } 
@@ -1217,10 +1223,10 @@ const formatDateTime=(str:any) =>{
                                                     const isMobileView = window.innerWidth <= 768;
                                                     const companystatus=()=> {
                                                         if (rowData.status_company === 'Approved') {
-                                                            return <span style={{ color: 'green' }}>Approved</span>;
+                                                          return <><span style={{ color: 'green' }}>Approved</span><p>({rowData.auth_accept_time === '0000-00-00 00:00:00' || rowData.auth_accept_time === 'NA' || rowData.auth_accept_time === null ? 'NA' : formatDate(rowData.auth_accept_time)})</p></>;
                                                         
                                                         }else if (rowData.status_company === 'Approval Pending') {
-                                                            return <span style={{ color: 'orange' }}>Approval Pending</span>;
+                                                            return <span style={{ color: 'orange' }}>Pending | Approver</span>;
                                                         } else if (rowData.status_company === 'Cancelled | Approver') {
                                                             return <span style={{ color: 'red' }}>Cancelled|Approver</span>;
                                                         } else if (rowData.status_company === 'Cancelled | SPOC') {
@@ -1246,12 +1252,12 @@ const formatDateTime=(str:any) =>{
                                                     const isMobileView = window.innerWidth <= 768;
                                                     const cotravstatus=()=> {
                                                         if (rowData.status_tv === 'Assigned') {
-                                                            return <span style={{ color: 'green' }}>Assigned</span>;
+                                                          return <><span style={{ color: 'green' }}>Assigned</span><p>({rowData.taxivaxi_assign_time === '0000-00-00 00:00:00' || rowData.taxivaxi_assign_time === 'NA' || rowData.taxivaxi_assign_time === null ? 'NA' : formatDate(rowData.taxivaxi_assign_time)})</p></>;
                                                         
                                                         }else if (rowData.status_tv === 'Pending') {
                                                             return <span style={{ color: 'orange' }}>Pending</span>;
                                                         }  else if (rowData.status_tv === 'Accepted') {
-                                                          return <span style={{ color: 'blue' }}>Accepted</span>;
+                                                          return <><span style={{ color: 'blue' }}>Accepted</span><p>({rowData.auth_accept_time === '0000-00-00 00:00:00' || rowData.taxivaxi_accept_time === 'NA' || rowData.taxivaxi_accept_time === null ? 'NA' : formatDate(rowData.taxivaxi_accept_time)})</p></>;
                                                       }else if (rowData.status_tv === 'NA') {
                                                             return <span style={{ color: 'orange' }}>Pending</span>;
                                                         } 
@@ -1437,12 +1443,12 @@ const formatDateTime=(str:any) =>{
                                                     const isMobileView = window.innerWidth <= 768;
                                                     const companystatus=()=> {
                                                         if (rowData.status_company === 'Approved') {
-                                                            return <span style={{ color: 'green' }}>Approved</span>;
+                                                          return <><span style={{ color: 'green' }}>Approved</span><p>({rowData.auth_accept_time === '0000-00-00 00:00:00' || rowData.auth_accept_time === 'NA' || rowData.auth_accept_time === null ? 'NA' : formatDate(rowData.auth_accept_time)})</p></>;
                                                         
                                                         } else if (rowData.status_company === 'Rejected | Approver') {
-                                                            return <span style={{ color: 'red' }}>Rejected | Approver</span>;
+                                                          return <><span style={{ color: 'Red' }}>Rejected | Approver</span><p>({rowData.auth_reject_time === '0000-00-00 00:00:00' || rowData.auth_reject_time === 'NA' || rowData.auth_reject_time === null ? 'NA' : formatDate(rowData.auth_reject_time)})</p></>;
                                                         } else if (rowData.status_company === 'Cancelled | SPOC') {
-                                                            return <span style={{ color: 'red' }}>Cancelled | SPOC</span>;
+                                                          return <><span style={{ color: 'red' }}>Cancelled | SPOC</span><p>({rowData.spoc_cancel_time === '0000-00-00 00:00:00' || rowData.spoc_cancel_time === 'NA' || rowData.auth_accept_time === null ? 'NA' : formatDate(rowData.spoc_cancel_time)})</p></>;
                                                         } 
                                                         return 'NA';
                                                         
@@ -1464,10 +1470,10 @@ const formatDateTime=(str:any) =>{
                                                     const isMobileView = window.innerWidth <= 768;
                                                     const cotravstatus=()=> {
                                                         if (rowData.status_tv === 'Assigned') {
-                                                            return <span style={{ color: 'green' }}>Assigned</span>;
+                                                          return <><span style={{ color: 'green' }}>Approved</span><p>({rowData.taxivaxi_reject_time === '0000-00-00 00:00:00' || rowData.taxivaxi_assign_time === 'NA' || rowData.taxivaxi_assign_time === null ? 'NA' : formatDate(rowData.taxivaxi_assign_time)})</p></>;
                                                         
                                                         } else if (rowData.status_tv === "Rejected") {
-                                                            return <span style={{ color: 'Red' }}>Rejected</span>;
+                                                          return <><span style={{ color: 'red' }}>Rejected</span><p>({rowData.taxivaxi_reject_time === '0000-00-00 00:00:00' || rowData.taxivaxi_reject_time === 'NA' || rowData.taxivaxi_reject_time === null ? 'NA' : formatDate(rowData.taxivaxi_reject_time)})</p></>;
                                                         } 
                                                         return <span style={{color:'orange'}}>Pending</span>;
                                                         

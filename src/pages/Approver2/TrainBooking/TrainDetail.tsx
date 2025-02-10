@@ -706,12 +706,25 @@ const copyToClipboard = () => {
                                                                     <td className="mb-5 mr-5 table-cell title">Booking Rasied By</td>
                                                                     <td className="mb-5 mr-5 table-cell">{Data.created_type || 'NA'}</td>
                                                                 </tr>
-                                                            {has_assessment_codes && (
-                                                                <tr>
-                                                                   <td className="mb-5 mr-5 table-cell  title">Assessment Code / Project Code</td>
-                                                                    <td className="mb-5 mr-5 table-cell">{Data.assessment_code || 'NA'}</td>
-                                                                </tr>
-                                                            )}
+                                                                {has_assessment_codes ? (
+                                                                        <tr>
+                                                                            <td className="mb-5 mr-5 table-cell title">Assessment Code</td>
+                                                                            <td className="mb-5 mr-5 table-cell">
+                                                                                {Data.assessment_code === null || Data.assessment_code === 'NA' || Data.assessment_code === ''
+                                                                                    ? 'NA'
+                                                                                    : Data.assessment_code}
+                                                                            </td>
+                                                                        </tr>
+                                                                    ):(
+                                                                        <tr>
+                                                                            <td className="mb-5 mr-5 table-cell title">Project Code</td>
+                                                                            <td className="mb-5 mr-5 table-cell">
+                                                                                {Data.assessment_code === null || Data.assessment_code === 'NA' || Data.assessment_code === ''
+                                                                                    ? 'NA'
+                                                                                    : Data.assessment_code}
+                                                                            </td>
+                                                                        </tr>
+                                                                    )}
                                                             <tr>
                                                                 <td className="mb-5 mr-5 table-cell  title">Booking Reason</td>
                                                                 <td className="mb-5 mr-5 table-cell">{Data.reason_of_booking}</td>
@@ -855,12 +868,25 @@ const copyToClipboard = () => {
                                                                     <td className="mb-5 mr-5 table-cell title">Booking Rasied By</td>
                                                                     <td className="mb-5 mr-5 table-cell">{Data.created_type || 'NA'}</td>
                                                                 </tr>
-                                                            {has_assessment_codes && (
-                                                                <tr>
-                                                                   <td className="mb-5 mr-5 table-cell  title">Assessment Code / Project Code</td>
-                                                                    <td className="mb-5 mr-5 table-cell">{Data.assessment_code || 'NA'}</td>
-                                                                </tr>
-                                                            )}
+                                                                {has_assessment_codes ? (
+                                                                        <tr>
+                                                                            <td className="mb-5 mr-5 table-cell title">Assessment Code</td>
+                                                                            <td className="mb-5 mr-5 table-cell">
+                                                                                {Data.assessment_code === null || Data.assessment_code === 'NA' || Data.assessment_code === ''
+                                                                                    ? 'NA'
+                                                                                    : Data.assessment_code}
+                                                                            </td>
+                                                                        </tr>
+                                                                    ):(
+                                                                        <tr>
+                                                                            <td className="mb-5 mr-5 table-cell title">Project Code</td>
+                                                                            <td className="mb-5 mr-5 table-cell">
+                                                                                {Data.assessment_code === null || Data.assessment_code === 'NA' || Data.assessment_code === ''
+                                                                                    ? 'NA'
+                                                                                    : Data.assessment_code}
+                                                                            </td>
+                                                                        </tr>
+                                                                    )}
                                                             <tr>
                                                                 <td className="mb-5 mr-5 table-cell  title">Booking Reason</td>
                                                                 <td className="mb-5 mr-5 table-cell">{Data.reason_of_booking}</td>
@@ -1004,12 +1030,25 @@ const copyToClipboard = () => {
                                                                     <td className="mb-5 mr-5 table-cell title">Booking Rasied By</td>
                                                                     <td className="mb-5 mr-5 table-cell">{Data.created_type || 'NA'}</td>
                                                                 </tr>
-                                                            {has_assessment_codes && (
-                                                                <tr>
-                                                                   <td className="mb-5 mr-5 table-cell  title">Assessment Code / Project Code</td>
-                                                                    <td className="mb-5 mr-5 table-cell">{Data.assessment_code || 'NA'}</td>
-                                                                </tr>
-                                                            )}
+                                                                {has_assessment_codes ? (
+                                                                        <tr>
+                                                                            <td className="mb-5 mr-5 table-cell title">Assessment Code</td>
+                                                                            <td className="mb-5 mr-5 table-cell">
+                                                                                {Data.assessment_code === null || Data.assessment_code === 'NA' || Data.assessment_code === ''
+                                                                                    ? 'NA'
+                                                                                    : Data.assessment_code}
+                                                                            </td>
+                                                                        </tr>
+                                                                    ):(
+                                                                        <tr>
+                                                                            <td className="mb-5 mr-5 table-cell title">Project Code</td>
+                                                                            <td className="mb-5 mr-5 table-cell">
+                                                                                {Data.assessment_code === null || Data.assessment_code === 'NA' || Data.assessment_code === ''
+                                                                                    ? 'NA'
+                                                                                    : Data.assessment_code}
+                                                                            </td>
+                                                                        </tr>
+                                                                    )}
                                                             <tr>
                                                                 <td className="mb-5 mr-5 table-cell  title">Booking Reason</td>
                                                                 <td className="mb-5 mr-5 table-cell">{Data.reason_of_booking}</td>
@@ -1161,12 +1200,25 @@ const copyToClipboard = () => {
                                                                     <td className="mb-5 mr-5 table-cell title">Booking Rasied By</td>
                                                                     <td className="mb-5 mr-5 table-cell">{Data.created_type || 'NA'}</td>
                                                                 </tr>
-                                                            {has_assessment_codes && (
-                                                                <tr>
-                                                                   <td className="mb-5 mr-5 table-cell  title">Assessment Code / Project Code</td>
-                                                                    <td className="mb-5 mr-5 table-cell">{Data.assessment_code || 'NA'}</td>
-                                                                </tr>
-                                                            )}
+                                                                {has_assessment_codes ? (
+                                                                        <tr>
+                                                                            <td className="mb-5 mr-5 table-cell title">Assessment Code</td>
+                                                                            <td className="mb-5 mr-5 table-cell">
+                                                                                {Data.assessment_code === null || Data.assessment_code === 'NA' || Data.assessment_code === ''
+                                                                                    ? 'NA'
+                                                                                    : Data.assessment_code}
+                                                                            </td>
+                                                                        </tr>
+                                                                    ):(
+                                                                        <tr>
+                                                                            <td className="mb-5 mr-5 table-cell title">Project Code</td>
+                                                                            <td className="mb-5 mr-5 table-cell">
+                                                                                {Data.assessment_code === null || Data.assessment_code === 'NA' || Data.assessment_code === ''
+                                                                                    ? 'NA'
+                                                                                    : Data.assessment_code}
+                                                                            </td>
+                                                                        </tr>
+                                                                    )}
                                                             <tr>
                                                                 <td className="mb-5 mr-5 table-cell  title">Booking Reason</td>
                                                                 <td className="mb-5 mr-5 table-cell">{Data.reason_of_booking}</td>
@@ -1318,12 +1370,25 @@ const copyToClipboard = () => {
                                                                     <td className="mb-5 mr-5 table-cell title">Booking Rasied By</td>
                                                                     <td className="mb-5 mr-5 table-cell">{Data.created_type || 'NA'}</td>
                                                                 </tr>
-                                                            {has_assessment_codes && (
-                                                                <tr>
-                                                                   <td className="mb-5 mr-5 table-cell  title">Assessment Code / Project Code</td>
-                                                                    <td className="mb-5 mr-5 table-cell">{Data.assessment_code || 'NA'}</td>
-                                                                </tr>
-                                                            )}
+                                                                {has_assessment_codes ? (
+                                                                        <tr>
+                                                                            <td className="mb-5 mr-5 table-cell title">Assessment Code</td>
+                                                                            <td className="mb-5 mr-5 table-cell">
+                                                                                {Data.assessment_code === null || Data.assessment_code === 'NA' || Data.assessment_code === ''
+                                                                                    ? 'NA'
+                                                                                    : Data.assessment_code}
+                                                                            </td>
+                                                                        </tr>
+                                                                    ):(
+                                                                        <tr>
+                                                                            <td className="mb-5 mr-5 table-cell title">Project Code</td>
+                                                                            <td className="mb-5 mr-5 table-cell">
+                                                                                {Data.assessment_code === null || Data.assessment_code === 'NA' || Data.assessment_code === ''
+                                                                                    ? 'NA'
+                                                                                    : Data.assessment_code}
+                                                                            </td>
+                                                                        </tr>
+                                                                    )}
                                                             <tr>
                                                                 <td className="mb-5 mr-5 table-cell  title">Booking Reason</td>
                                                                 <td className="mb-5 mr-5 table-cell">{Data.reason_of_booking}</td>
@@ -1482,12 +1547,25 @@ const copyToClipboard = () => {
                                                                     <td className="mb-5 mr-5 table-cell title">Booking Rasied By</td>
                                                                     <td className="mb-5 mr-5 table-cell">{Data.created_type || 'NA'}</td>
                                                                 </tr>
-                                                                {has_assessment_codes && (
-                                                                    <tr>
-                                                                       <td className="mb-5 mr-5 table-cell  title">Assessment Code / Project Code</td>
-                                                                        <td className="mb-5 mr-5 table-cell">{Data.assessment_code || 'NA'}</td>
-                                                                    </tr>
-                                                                )}
+                                                                {has_assessment_codes ? (
+                                                                        <tr>
+                                                                            <td className="mb-5 mr-5 table-cell title">Assessment Code</td>
+                                                                            <td className="mb-5 mr-5 table-cell">
+                                                                                {Data.assessment_code === null || Data.assessment_code === 'NA' || Data.assessment_code === ''
+                                                                                    ? 'NA'
+                                                                                    : Data.assessment_code}
+                                                                            </td>
+                                                                        </tr>
+                                                                    ):(
+                                                                        <tr>
+                                                                            <td className="mb-5 mr-5 table-cell title">Project Code</td>
+                                                                            <td className="mb-5 mr-5 table-cell">
+                                                                                {Data.assessment_code === null || Data.assessment_code === 'NA' || Data.assessment_code === ''
+                                                                                    ? 'NA'
+                                                                                    : Data.assessment_code}
+                                                                            </td>
+                                                                        </tr>
+                                                                    )}
                                                                 <tr>
                                                                     <td className="mb-5 mr-5 table-cell title">Booking Reason</td>
                                                                     <td className="mb-5 mr-5 table-cell">{Data.reason_of_booking}</td>
@@ -1755,12 +1833,25 @@ const copyToClipboard = () => {
                                                                     <td className="mb-5 mr-5 table-cell title">Booking Rasied By</td>
                                                                     <td className="mb-5 mr-5 table-cell">{Data.created_type || 'NA'}</td>
                                                                 </tr>
-                                                            {has_assessment_codes && (
-                                                                <tr>
-                                                                   <td className="mb-5 mr-5 table-cell  title">Assessment Code / Project Code</td>
-                                                                    <td className="mb-5 mr-5 table-cell">{Data.assessment_code || 'NA'}</td>
-                                                                </tr>
-                                                            )}
+                                                                {has_assessment_codes ? (
+                                                                        <tr>
+                                                                            <td className="mb-5 mr-5 table-cell title">Assessment Code</td>
+                                                                            <td className="mb-5 mr-5 table-cell">
+                                                                                {Data.assessment_code === null || Data.assessment_code === 'NA' || Data.assessment_code === ''
+                                                                                    ? 'NA'
+                                                                                    : Data.assessment_code}
+                                                                            </td>
+                                                                        </tr>
+                                                                    ):(
+                                                                        <tr>
+                                                                            <td className="mb-5 mr-5 table-cell title">Project Code</td>
+                                                                            <td className="mb-5 mr-5 table-cell">
+                                                                                {Data.assessment_code === null || Data.assessment_code === 'NA' || Data.assessment_code === ''
+                                                                                    ? 'NA'
+                                                                                    : Data.assessment_code}
+                                                                            </td>
+                                                                        </tr>
+                                                                    )}
                                                             <tr>
                                                                 <td className="mb-5 mr-5 table-cell  title">Booking Reason</td>
                                                                 <td className="mb-5 mr-5 table-cell">{Data.reason_of_booking}</td>

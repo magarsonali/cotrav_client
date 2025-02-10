@@ -1156,7 +1156,7 @@ const AddHotelBookings: React.FC = () => {
                                                         </tr>
                                                         </>
                                                         )}
-                                                          {has_assessment_codes &&(
+                                                          {has_assessment_codes ?(
                                                         <><tr>
                                                                 <td className='mb-2 mr-2 preview text-xs title'>Assessment City</td>
                                                                 <td className='mb-2 mr-2 preview text-xs'>{inputValues.assessment_city}</td>
@@ -1164,7 +1164,10 @@ const AddHotelBookings: React.FC = () => {
                                                                     <td className='mb-2 mr-2 preview text-xs title'>Assessment Code</td>
                                                                     <td className='mb-2 mr-2 preview text-xs'>{inputValues.assessment_code}</td>
                                                                 </tr></>
-                                                        )}
+                                                        ):(<tr>
+                                                            <td className='mb-2 mr-2 preview text-xs title'>Project Code</td>
+                                                            <td className='mb-2 mr-2 preview text-xs'>{inputValues.assessment_code}</td>
+                                                        </tr>)}
                                                         <tr>
                                                             <td className='mb-2 mr-2 preview text-xs title'>Preferred Hotel</td>
                                                             <td className='mb-2 mr-2 preview text-xs'>{inputValues.Preferred}</td>
@@ -1554,40 +1557,62 @@ const AddHotelBookings: React.FC = () => {
                                 {errors.Preferred && <p style={{ color: 'red', fontSize: '10px' }}>{String(errors.Preferred.message)}</p>}
                             </div>
                         </div>
-                        {has_assessment_codes && (
-                            <div className="flex flex-row items-center w-full gap-4 mt-5">
-                                <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                    Assessment Code / Project Code<span>*</span>
-                                </label>
-                                <div className="sm:flex-row flex-col center w-full">
-                                    <Controller
-                                        name="assessment_code"
-                                        control={control}
-                                        rules={{ required: 'Select the Assessment code' }}
-                                        render={({ field }) => (
-                                            <Select
-                                                id="code"
-                                                className="Select input text-white-dark"
-                                                value={options.find((option) => option.value === inputValues.assessment_code)}
-                                                // {...register('code', { required: 'Select the Assessment Code' })}
-                                                onChange={(selectedOption) => {
-                                                    handleCodeChange(selectedOption, 'assessment_code');
-                                                    field.onChange(selectedOption);
-                                                    clearErrors('assessment_code');
-                                                }}
-                                                options={codeoptions}
-                                                isClearable
-                                                placeholder="--Select--"
-                                                classNamePrefix="select"
-                                                styles={selectStyles}
-                                                // styles={customStyles}
+                        {has_assessment_codes ?(
+                                    <div className="flex flex-row items-center w-full gap-4 mt-5">
+                                        <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                            Assessment Code  <span>*</span>
+                                        </label>
+                                        <div className="sm:flex-row flex-col center w-full">
+                                            <Controller
+                                                name="assessment_code"
+                                                control={control}
+                                                rules={{ required: 'Select the Assessment Code' }}
+                                                render={({ field }) => (
+                                                    <Select
+                                                        id="assessment_code"
+                                                        className="Select input text-white-dark"
+                                                        value={codeoptions.find((option) => option.value === inputValues.assessment_code)}
+                                                        onChange={(selectedOption) => {
+                                                            handleCodeChange(selectedOption, 'assessment_code');
+                                                            clearErrors('assessment_code');
+                                                            field.onChange(selectedOption);
+                                                        }}
+                                                        options={codeoptions}
+                                                        isClearable
+                                                        placeholder="--Select--"
+                                                        classNamePrefix="select"
+                                                        styles={selectStyles}
+                                                    />
+                                                )}
                                             />
-                                        )}
-                                    />
-                                    {errors.assessment_code && <p style={{ color: 'red', fontSize: '10px' }}>{String(errors.assessment_code.message)}</p>}
-                                </div>
-                            </div>
-                        )}
+                                            {errors.assessment_code && <p style={{ color: 'red', fontSize: '10px' }}>{String(errors.assessment_code.message)}</p>}
+                                        </div>
+                                    </div>
+                                ):(
+                                    <div className="flex flex-row items-center w-full gap-4 mt-5">
+                                                <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                                    Project Code<span>*</span>
+                                                </label>
+                                                <div className="sm:flex-row flex-col center w-full">
+                                                            <input
+                                                                id="assessment_code"
+                                                                type='text'
+                                                                placeholder='Enter the project code'
+                                                                className=" form-input text-white-dark"
+                                                                value={inputValues.assessment_code}
+                                                    {...register('assessment_code', { required: 'Enter the Project Code' })}
+                                                    onChange={(e) => {
+                                                        // const value = e.target.value;
+                                                        // const alphanumericValue = value.replace(/[^a-zA-Z0-9 ]/g, '');
+                                                        handleInputChange('assessment_code', e.target.value);
+                                                        // handleInputChange('bookingReason', e.target.value);
+                                                        clearErrors('assessment_code');
+                                                    }}/>
+                                                       
+                                                    {errors.assessment_code && <p style={{ color: 'red', fontSize: '10px' }}>{String(errors.assessment_code.message)}</p>}
+                                                </div>
+                                            </div> 
+                                )}
                         {admin_id_1 && (
                             <div className="flex flex-row items-center w-full gap-4 mt-5">
                                 <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">

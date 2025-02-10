@@ -75,7 +75,8 @@ const Bus: React.FC = () => {
     const [loading, setloading] = useState(true);
     const [search, setSearch] = useState('');
     
-    const [sortStatus, setSortStatus] = useState<DataTableSortStatus>({ columnAccessor: 'reference_no', direction: 'asc' });
+    const [sortStatus, setSortStatus] = useState<DataTableSortStatus>({ columnAccessor: 'booking_datetime', direction: 'desc' });
+    const [JourneysortStatus, setJourneySortStatus] = useState<DataTableSortStatus>({ columnAccessor: 'date_of_journey', direction: 'asc' });
     const access_token = localStorage.getItem('approver1_access_token');
 
     const formatDate = (dateString: string) => {
@@ -291,7 +292,34 @@ const loderData = async () => {
         XLSX.writeFile(workbook, 'Bus_Report.xlsx');
     };
 
+//Datetable Sorting function
+const sortData = (data: any[], column: string, direction: "asc" | "desc") => {
+  return [...data].sort((a, b) => {
+    const valueA = a[column];
+    const valueB = b[column];
 
+    if (!valueA || !valueB) return 0;
+
+    // Check if the value is a date
+    if (column.includes("date") || column.includes("datetime")) {
+      return direction === "asc"
+        ? new Date(valueA).getTime() - new Date(valueB).getTime()
+        : new Date(valueB).getTime() - new Date(valueA).getTime();
+    }
+
+    // Check if the value is a number
+    if (!isNaN(Number(valueA)) && !isNaN(Number(valueB))) {
+      return direction === "asc"
+        ? Number(valueA) - Number(valueB)
+        : Number(valueB) - Number(valueA);
+    }
+
+    // Default: String sorting (case-insensitive)
+    return direction === "asc"
+      ? valueA.toString().localeCompare(valueB.toString())
+      : valueB.toString().localeCompare(valueA.toString());
+  });
+};
 
 
     //Unassigned
@@ -328,257 +356,33 @@ const loderData = async () => {
                 // console.log(responseData);
                 const data = responseData.response;
                 // const bookings = data.Bookings;
+//Unassigned
                 const unassignedbookings = data.Bookings.filter((booking: any) => booking.booking_type === 'unassigned');
-
-
                 if (Array.isArray(unassignedbookings)) {
                     setUnassignedRecords(unassignedbookings);
                     setUnassignedRecordsData(unassignedbookings.slice(0, pageSize));
                 } else {
                     // console.error('Error: Response data is not an array');
                 }
-            }
-        } catch (error) {
-            // console.error('Error fetching data');
-        }
-    };
-
-    useEffect(() => {
-        setPage(1);
-    }, [pageSize]);
-
-    useEffect(() => {
-        const from = (page - 1) * pageSize;
-        const to = from + pageSize;
-        setUnassignedRecordsData([...unassignedRecords.slice(from, to)]);
-    }, [page, pageSize, unassignedRecords]);
-
-    useEffect(() => {
-        const filteredData = unassignedRecords.filter((item) => {
-            return Object.values(item).some((value) => value?.toString().toLowerCase().includes(search.toLowerCase()));
-          });
-        setUnassignedRecordsData(filteredData.slice(0, pageSize));
-        setPage(1);
-    }, [search]);
-
-    useEffect(() => {
-        const sortedData = [...unassignedRecords].sort((a, b) => {
-            if (a[sortStatus.columnAccessor] < b[sortStatus.columnAccessor]) {
-                return sortStatus.direction === 'asc' ? -1 : 1;
-            }
-            if (a[sortStatus.columnAccessor] > b[sortStatus.columnAccessor]) {
-                return sortStatus.direction === 'asc' ? 1 : -1;
-            }
-            return 0;
-        });
-        setUnassignedRecordsData(sortedData.slice(0, pageSize));
-        setPage(1);
-    }, [sortStatus]);
-    // const formattedDate = dateObject.format('DD MMM YYYY | HH:mm');
-
-    const handleActionClick1 = (rowData: RowData) => {
-        // Navigate to home page with data
-        navigate(`/Approver_1/Bus/view/${rowData.id}`, { state: { rowData } });
-    };
-
-    //Assigned
-    useEffect(() => {
-        // Fetch data from API
-        fetchData1();
-    }, []);
-    const fetchData1 = async () => {
-        try {
-            if(access_token){
-           
-            const formData = new URLSearchParams();
-            formData.append('access_token', access_token);
-            
-  const response = await fetch(`${API_BASE_URL}/bus/getAllAuthoneBusBookings`, {
-    method: 'POST',
-    headers: {
-        'Content-Type': 'application/x-www-form-urlencoded',
-    },
-    body: formData.toString(),
-});
-            
-  
-            if (!response.ok) {
-                throw new Error('Network response was not ok');
-            }
-    
-            const responseData = await response.json();
-            const data = responseData.response;
-            const bookings = data.Bookings.filter((booking:any)=>booking);
-            const assignedbookings = data.Bookings.filter((booking: any) => booking.booking_type === 'assigned');
-            setOne(bookings)
-            
-       
-            if (Array.isArray(assignedbookings)) {
-                setassignedRecords(assignedbookings);
-                setAssignedRecordsData(assignedbookings.slice(0, pageSize));
-            } else {
-                // console.error('Error: Response data is not an array');
-            }
-        }
-        } catch (error) {
-            // console.error('Error fetching data');
-        }
-    };
-    
-
-   
-    useEffect(() => {
-        setPage(1);
-    }, [pageSize]);
-
-    useEffect(() => {
-        const from = (page - 1) * pageSize;
-        const to = from + pageSize;
-        setAssignedRecordsData([...assignedRecords.slice(from, to)]);
-    }, [page, pageSize, assignedRecords]);
-
-    useEffect(() => {
-        const filteredData = assignedRecords.filter((item) => {
-            return Object.values(item).some((value) => value?.toString().toLowerCase().includes(search.toLowerCase()));
-          });
-        setAssignedRecordsData(filteredData.slice(0, pageSize));
-        setPage(1);
-    }, [search]);
-
-    useEffect(() => {
-        const sortedData = [...assignedRecords].sort((a, b) => {
-            if (a[sortStatus.columnAccessor] < b[sortStatus.columnAccessor]) {
-                return sortStatus.direction === 'asc' ? -1 : 1;
-            }
-            if (a[sortStatus.columnAccessor] > b[sortStatus.columnAccessor]) {
-                return sortStatus.direction === 'asc' ? 1 : -1;
-            }
-            return 0;
-        });
-        setAssignedRecordsData(sortedData.slice(0, pageSize));
-        setPage(1);
-    }, [sortStatus]);
-
-    const handleActionClick = (rowData: RowData) => {
-        // Navigate to home page with data
-        navigate(`/Approver_1/Bus/view/${rowData.id}`, { state: { rowData } });
-    };
-
-    
-    //Archived
-    useEffect(() => {
-        // Fetch data from API
-        fetchData2();
-    }, []);
-    const fetchData2 = async () => {
-        try {
-            if (access_token) {
-                // const access_token = '6b397908e5cd5e8ae6ccc113fbfbf6c2'; // Replace this with your actual access token
-                // const booking_type = 'archived'; // Replace this with your actual status
-
-                const formData = new URLSearchParams();
-                formData.append('access_token', access_token);
-                // formData.append('booking_type', booking_type);
-
-                //console.log(JSON.stringify({ access_token, status }));
-                const response = await fetch(`${API_BASE_URL}/bus/getAllAuthoneBusBookings`, {
-                    method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/x-www-form-urlencoded',
-                    },
-                    body: formData.toString(),
-                });
-
-                if (!response.ok) {
-                    throw new Error('Network response was not ok');
+  //Assigned 
+                const bookings = data.Bookings.filter((booking:any)=>booking);
+                const assignedbookings = data.Bookings.filter((booking: any) => booking.booking_type === 'assigned');
+                setOne(bookings)
+                if (Array.isArray(assignedbookings)) {
+                    setassignedRecords(assignedbookings);
+                    setAssignedRecordsData(assignedbookings.slice(0, pageSize));
+                } else {
+                    // console.error('Error: Response data is not an array');
                 }
-
-                const responseData = await response.json();
-                const data = responseData.response;
-                // const bookings = data.Bookings;
+// archived
                 const archivedbookings = data.Bookings.filter((booking: any) => booking.booking_type === 'archived');
-
-
                 if (Array.isArray(archivedbookings)) {
                     setArchivedRecords(archivedbookings);
                     setArchivedRecordsData(archivedbookings.slice(0, pageSize));
                 } else {
                     // console.error('Error: Response data is not an array');
                 }
-            }
-        } catch (error) {
-            // console.error('Error fetching data');
-        }
-    };
-
-    useEffect(() => {
-        setPage(1);
-    }, [pageSize]);
-
-    useEffect(() => {
-        const from = (page - 1) * pageSize;
-        const to = from + pageSize;
-        setArchivedRecordsData([...archivedRecords.slice(from, to)]);
-    }, [page, pageSize, archivedRecords]);
-
-    useEffect(() => {
-        const filteredData = archivedRecords.filter((item) => {
-            return Object.values(item).some((value) => value?.toString().toLowerCase().includes(search.toLowerCase()));
-          });
-        setArchivedRecordsData(filteredData.slice(0, pageSize));
-        setPage(1);
-    }, [search]);
-
-    useEffect(() => {
-        const sortedData = [...archivedRecords].sort((a, b) => {
-            if (a[sortStatus.columnAccessor] < b[sortStatus.columnAccessor]) {
-                return sortStatus.direction === 'asc' ? -1 : 1;
-            }
-            if (a[sortStatus.columnAccessor] > b[sortStatus.columnAccessor]) {
-                return sortStatus.direction === 'asc' ? 1 : -1;
-            }
-            return 0;
-        });
-        setArchivedRecordsData(sortedData.slice(0, pageSize));
-        setPage(1);
-    }, [sortStatus]);
-
-    const handleActionClick2 = (rowData: RowData) => {
-        // Navigate to home page with data
-        navigate(`/Approver_1/Bus/view/${rowData.id}`, { state: { rowData } });
-    };
-
-    //Cancelled
-    useEffect(() => {
-        // Fetch data from API
-        fetchData3();
-    }, []);
-    const fetchData3 = async () => {
-        try {
-            if (access_token) {
-                // const access_token = '6b397908e5cd5e8ae6ccc113fbfbf6c2'; // Replace this with your actual access token
-                // const booking_type = 'rejected'; // Replace this with your actual status
-
-                const formData = new URLSearchParams();
-                formData.append('access_token', access_token);
-                // formData.append('booking_type', booking_type);
-
-                //console.log(JSON.stringify({ access_token, status }));
-                const response = await fetch(`${API_BASE_URL}/bus/getAllAuthoneBusBookings`, {
-                    method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/x-www-form-urlencoded',
-                    },
-                    body: formData.toString(),
-                });
-
-                if (!response.ok) {
-                    throw new Error('Network response was not ok');
-                }
-
-                const responseData = await response.json();
-                const data = responseData.response;
-                // const bookings = data.Bookings;
+//Cancelled        
                 const rejectedbookings = data.Bookings.filter((booking: any) => booking.booking_type === 'rejected');
 
 
@@ -588,79 +392,8 @@ const loderData = async () => {
                 } else {
                     // console.error('Error: Response data is not an array');
                 }
-            }
-        } catch (error) {
-            // console.error('Error fetching data');
-        }
-    };
-
-    useEffect(() => {
-        setPage(1);
-    }, [pageSize]);
-
-    useEffect(() => {
-        const from = (page - 1) * pageSize;
-        const to = from + pageSize;
-        setCancelledRecordsData([...cancelledRecords.slice(from, to)]);
-    }, [page, pageSize, cancelledRecords]);
-
-    useEffect(() => {
-        const filteredData = cancelledRecords.filter((item) => {
-            return Object.values(item).some((value) => value?.toString().toLowerCase().includes(search.toLowerCase()));
-          });
-        setCancelledRecordsData(filteredData.slice(0, pageSize));
-        setPage(1);
-    }, [search]);
-
-    useEffect(() => {
-        const sortedData = [...cancelledRecords].sort((a, b) => {
-            if (a[sortStatus.columnAccessor] < b[sortStatus.columnAccessor]) {
-                return sortStatus.direction === 'asc' ? -1 : 1;
-            }
-            if (a[sortStatus.columnAccessor] > b[sortStatus.columnAccessor]) {
-                return sortStatus.direction === 'asc' ? 1 : -1;
-            }
-            return 0;
-        });
-        setCancelledRecordsData(sortedData.slice(0, pageSize));
-        setPage(1);
-    }, [sortStatus]);
-
-    const handleActionClick3 = (rowData: RowData) => {
-        // Navigate to home page with data
-        navigate(`/Approver_1/Bus/view/${rowData.id}`, { state: { rowData } });
-    };
-
-    //Spocapproval
-    useEffect(() => {
-        // Fetch data from API
-        SpocData();
-    }, []);
-    
-    const SpocData = async () => {
-        try {
-            if (access_token) {
-                // const access_token = '9183df851e2d7d5ee6fe409d287d70d8'; // Replace this with your actual access token
-    
-                const formData = new URLSearchParams();
-                formData.append('access_token', access_token);
-                // Fetch data from API
-    
-                const response = await fetch(`${API_BASE_URL}/bus/getAllAuthoneBusBookings `, {
-                    method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/x-www-form-urlencoded',
-                    },
-                    body: formData.toString(),
-                });
-    
-                if (!response.ok) {
-                    throw new Error('Network response was not ok');
-                }
-    
-                const responseData = await response.json();
-                const data = responseData.response;
-                const pendingBookings = data.Bookings.filter((booking: any) => booking.booking_type === 'unbilled');
+//SpocApproval
+                  const pendingBookings = data.Bookings.filter((booking: any) => booking.booking_type === 'unbilled');
     
                 // console.log(pendingBookings);
                 if (Array.isArray(pendingBookings)) {
@@ -669,43 +402,191 @@ const loderData = async () => {
                 } else {
                     // console.error('Error: Response data is not an array');
                 }
+
             }
         } catch (error) {
             // console.error('Error fetching data');
         }
     };
+
+    //Unassigned
+    useEffect(() => {
+      const sortColumn = sortStatus.columnAccessor || "date_of_journey";
+      const sortedData = sortData(unassignedRecords, sortColumn, JourneysortStatus.direction);
+      setUnassignedRecordsData(sortedData.slice(0, pageSize));
+    }, [unassignedRecords, JourneysortStatus, pageSize]);
     
     useEffect(() => {
-        setPage(1);
-    }, [pageSize]);
-
+      const from = (page - 1) * pageSize;
+      const to = from + pageSize;
+    
+      const sortColumn = JourneysortStatus.columnAccessor || "date_of_journey";
+      const sortedData = sortData(unassignedRecords, sortColumn, JourneysortStatus.direction);
+    
+      setUnassignedRecordsData(sortedData.slice(from, to));
+    }, [page, pageSize, unassignedRecords, JourneysortStatus]);
+    
     useEffect(() => {
-        const from = (page - 1) * pageSize;
-        const to = from + pageSize;
-        setSpocapproRecordsData([...spocapproRecords.slice(from, to)]);
-    }, [page, pageSize, spocapproRecords]);
+      const filteredData = unassignedRecords.filter((item) =>
+        Object.values(item).some((value) =>
+          value?.toString().toLowerCase().includes(search.toLowerCase())
+        )
+      );
+    
+      const sortColumn = JourneysortStatus.columnAccessor || "date_of_journey";
+      const sortedData = sortData(filteredData, sortColumn, JourneysortStatus.direction);
+    
+      setUnassignedRecordsData(sortedData.slice(0, pageSize));
+      setPage(1);
+    }, [search, unassignedRecords, JourneysortStatus]);
+    // const formattedDate = dateObject.format('DD MMM YYYY | HH:mm');
 
-    useEffect(() => {
-        const filteredData = spocapproRecords.filter((item) => {
-            return Object.values(item).some((value) => value?.toString().toLowerCase().includes(search.toLowerCase()));
-          });
-        setSpocapproRecordsData(filteredData.slice(0, pageSize));
-        setPage(1);
-    }, [search]);
+    const handleActionClick1 = (rowData: RowData) => {
+        // Navigate to home page with data
+        navigate(`/Approver_1/Bus/view/${rowData.id}`, { state: { rowData } });
+    };
 
+    //Assigned
     useEffect(() => {
-        const sortedData = [...spocapproRecords].sort((a, b) => {
-            if (a[sortStatus.columnAccessor] < b[sortStatus.columnAccessor]) {
-                return sortStatus.direction === 'asc' ? -1 : 1;
-            }
-            if (a[sortStatus.columnAccessor] > b[sortStatus.columnAccessor]) {
-                return sortStatus.direction === 'asc' ? 1 : -1;
-            }
-            return 0;
-        });
-        setSpocapproRecordsData(sortedData.slice(0, pageSize));
-        setPage(1);
-    }, [sortStatus]);
+      const sortColumn = sortStatus.columnAccessor || "date_of_journey";
+      const sortedData = sortData(assignedRecords, sortColumn, JourneysortStatus.direction);
+      setAssignedRecordsData(sortedData.slice(0, pageSize));
+    }, [assignedRecords, JourneysortStatus, pageSize]);
+    
+    useEffect(() => {
+      const from = (page - 1) * pageSize;
+      const to = from + pageSize;
+    
+      const sortColumn = JourneysortStatus.columnAccessor || "date_of_journey";
+      const sortedData = sortData(assignedRecords, sortColumn, JourneysortStatus.direction);
+    
+      setAssignedRecordsData(sortedData.slice(from, to));
+    }, [page, pageSize, assignedRecords, JourneysortStatus]);
+    
+    useEffect(() => {
+      const filteredData = assignedRecords.filter((item) =>
+        Object.values(item).some((value) =>
+          value?.toString().toLowerCase().includes(search.toLowerCase())
+        )
+      );
+    
+      const sortColumn = JourneysortStatus.columnAccessor || "date_of_journey";
+      const sortedData = sortData(filteredData, sortColumn, JourneysortStatus.direction);
+    
+      setAssignedRecordsData(sortedData.slice(0, pageSize));
+      setPage(1);
+    }, [search, assignedRecords, JourneysortStatus]);
+    const handleActionClick = (rowData: RowData) => {
+        // Navigate to home page with data
+        navigate(`/Approver_1/Bus/view/${rowData.id}`, { state: { rowData } });
+    };
+
+    
+    //Archived
+    useEffect(() => {
+      const sortColumn = sortStatus.columnAccessor || "booking_datetime";
+      const sortedData = sortData(archivedRecords, sortColumn, sortStatus.direction);
+      setArchivedRecordsData(sortedData.slice(0, pageSize));
+    }, [archivedRecords, sortStatus, pageSize]);
+    
+    useEffect(() => {
+      const from = (page - 1) * pageSize;
+      const to = from + pageSize;
+    
+      const sortColumn = sortStatus.columnAccessor || "booking_datetime";
+      const sortedData = sortData(archivedRecords, sortColumn, sortStatus.direction);
+    
+      setArchivedRecordsData(sortedData.slice(from, to));
+    }, [page, pageSize, archivedRecords, sortStatus]);
+    
+    useEffect(() => {
+      const filteredData = archivedRecords.filter((item) =>
+        Object.values(item).some((value) =>
+          value?.toString().toLowerCase().includes(search.toLowerCase())
+        )
+      );
+    
+      const sortColumn = sortStatus.columnAccessor || "booking_datetime";
+      const sortedData = sortData(filteredData, sortColumn, sortStatus.direction);
+    
+      setArchivedRecordsData(sortedData.slice(0, pageSize));
+      setPage(1);
+    }, [search, archivedRecords, sortStatus]);
+    
+
+    const handleActionClick2 = (rowData: RowData) => {
+        // Navigate to home page with data
+        navigate(`/Approver_1/Bus/view/${rowData.id}`, { state: { rowData } });
+    };
+
+    //Cancelled
+    useEffect(() => {
+      const sortColumn = sortStatus.columnAccessor || "booking_datetime";
+      const sortedData = sortData(cancelledRecords, sortColumn, sortStatus.direction);
+      setCancelledRecordsData(sortedData.slice(0, pageSize));
+    }, [cancelledRecords, sortStatus, pageSize]);
+    
+    useEffect(() => {
+      const from = (page - 1) * pageSize;
+      const to = from + pageSize;
+    
+      const sortColumn = sortStatus.columnAccessor || "booking_datetime";
+      const sortedData = sortData(cancelledRecords, sortColumn, sortStatus.direction);
+    
+      setCancelledRecordsData(sortedData.slice(from, to));
+    }, [page, pageSize, cancelledRecords, sortStatus]);
+    
+    useEffect(() => {
+      const filteredData = cancelledRecords.filter((item) =>
+        Object.values(item).some((value) =>
+          value?.toString().toLowerCase().includes(search.toLowerCase())
+        )
+      );
+    
+      const sortColumn = sortStatus.columnAccessor || "booking_datetime";
+      const sortedData = sortData(filteredData, sortColumn, sortStatus.direction);
+    
+      setCancelledRecordsData(sortedData.slice(0, pageSize));
+      setPage(1);
+    }, [search, cancelledRecords, sortStatus]);
+    
+
+    const handleActionClick3 = (rowData: RowData) => {
+        // Navigate to home page with data
+        navigate(`/Approver_1/Bus/view/${rowData.id}`, { state: { rowData } });
+    };
+
+    //Spocapproval   
+  useEffect(() => {
+  const sortColumn = sortStatus.columnAccessor || "booking_datetime";
+  const sortedData = sortData(spocapproRecords, sortColumn, sortStatus.direction);
+  setSpocapproRecordsData(sortedData.slice(0, pageSize));
+}, [spocapproRecords, sortStatus, pageSize]);
+
+useEffect(() => {
+  const from = (page - 1) * pageSize;
+  const to = from + pageSize;
+
+  const sortColumn = sortStatus.columnAccessor || "booking_datetime";
+  const sortedData = sortData(spocapproRecords, sortColumn, sortStatus.direction);
+
+  setSpocapproRecordsData(sortedData.slice(from, to));
+}, [page, pageSize, spocapproRecords, sortStatus]);
+
+useEffect(() => {
+  const filteredData = spocapproRecords.filter((item) =>
+    Object.values(item).some((value) =>
+      value?.toString().toLowerCase().includes(search.toLowerCase())
+    )
+  );
+
+  const sortColumn = sortStatus.columnAccessor || "booking_datetime";
+  const sortedData = sortData(filteredData, sortColumn, sortStatus.direction);
+
+  setSpocapproRecordsData(sortedData.slice(0, pageSize));
+  setPage(1);
+}, [search, spocapproRecords, sortStatus]);
+
 
     const handleActionClick4 = (rowData: RowData) => {
         // Navigate to home page with data
@@ -755,39 +636,37 @@ const loderData = async () => {
             // console.error('Error fetching data');
         }
     };
+//admin   
+    useEffect(() => {
+      const sortColumn = sortStatus.columnAccessor || "booking_datetime";
+      const sortedData = sortData(adminapproRecords, sortColumn, sortStatus.direction);
+      setAdminapproRecordsData(sortedData.slice(0, pageSize));
+    }, [adminapproRecords, sortStatus, pageSize]);
     
     useEffect(() => {
-        setPage(1);
-    }, [pageSize]);
-
+      const from = (page - 1) * pageSize;
+      const to = from + pageSize;
+    
+      const sortColumn = sortStatus.columnAccessor || "booking_datetime";
+      const sortedData = sortData(adminapproRecords, sortColumn, sortStatus.direction);
+    
+      setAdminapproRecordsData(sortedData.slice(from, to));
+    }, [page, pageSize, adminapproRecords, sortStatus]);
+    
     useEffect(() => {
-        const from = (page - 1) * pageSize;
-        const to = from + pageSize;
-        setAdminapproRecordsData([...adminapproRecords.slice(from, to)]);
-    }, [page, pageSize, adminapproRecords]);
-
-    useEffect(() => {
-        const filteredData = adminapproRecords.filter((item) =>{
-            return Object.values(item).some((value) => value?.toString().toLowerCase().includes(search.toLowerCase()));
-          });
-        setAdminapproRecordsData(filteredData.slice(0, pageSize));
-        setPage(1);
-    }, [search]);
-
-    useEffect(() => {
-        const sortedData = [...adminapproRecords].sort((a, b) => {
-            if (a[sortStatus.columnAccessor] < b[sortStatus.columnAccessor]) {
-                return sortStatus.direction === 'asc' ? -1 : 1;
-            }
-            if (a[sortStatus.columnAccessor] > b[sortStatus.columnAccessor]) {
-                return sortStatus.direction === 'asc' ? 1 : -1;
-            }
-            return 0;
-        });
-        setAdminapproRecordsData(sortedData.slice(0, pageSize));
-        setPage(1);
-    }, [sortStatus]);
-
+      const filteredData = adminapproRecords.filter((item) =>
+        Object.values(item).some((value) =>
+          value?.toString().toLowerCase().includes(search.toLowerCase())
+        )
+      );
+    
+      const sortColumn = sortStatus.columnAccessor || "booking_datetime";
+      const sortedData = sortData(filteredData, sortColumn, sortStatus.direction);
+    
+      setAdminapproRecordsData(sortedData.slice(0, pageSize));
+      setPage(1);
+    }, [search, adminapproRecords, sortStatus]);
+    
     const handleActionClick5 = (rowData: RowData) => {
         // Navigate to home page with data
         navigate(`/Approver_1/Bus/view/${rowData.id}`, { state: { rowData } });
@@ -836,39 +715,37 @@ const loderData = async () => {
             // console.error('Error fetching data');
         }
     };
+ //Unbilled   
+    useEffect(() => {
+      const sortColumn = sortStatus.columnAccessor || "booking_datetime";
+      const sortedData = sortData(unbilledRecords, sortColumn, sortStatus.direction);
+      setUnbilledRecordsData(sortedData.slice(0, pageSize));
+    }, [unbilledRecords, sortStatus, pageSize]);
     
     useEffect(() => {
-        setPage(1);
-    }, [pageSize]);
-
+      const from = (page - 1) * pageSize;
+      const to = from + pageSize;
+    
+      const sortColumn = sortStatus.columnAccessor || "booking_datetime";
+      const sortedData = sortData(unbilledRecords, sortColumn, sortStatus.direction);
+    
+      setUnbilledRecordsData(sortedData.slice(from, to));
+    }, [page, pageSize, unbilledRecords, sortStatus]);
+    
     useEffect(() => {
-        const from = (page - 1) * pageSize;
-        const to = from + pageSize;
-        setUnbilledRecordsData([...unbilledRecords.slice(from, to)]);
-    }, [page, pageSize, unbilledRecords]);
-
-    useEffect(() => {
-        const filteredData = unbilledRecords.filter((item) =>{
-            return Object.values(item).some((value) => value?.toString().toLowerCase().includes(search.toLowerCase()));
-          });
-        setUnbilledRecordsData(filteredData.slice(0, pageSize));
-        setPage(1);
-    }, [search]);
-
-    useEffect(() => {
-        const sortedData = [...unbilledRecords].sort((a, b) => {
-            if (a[sortStatus.columnAccessor] < b[sortStatus.columnAccessor]) {
-                return sortStatus.direction === 'asc' ? -1 : 1;
-            }
-            if (a[sortStatus.columnAccessor] > b[sortStatus.columnAccessor]) {
-                return sortStatus.direction === 'asc' ? 1 : -1;
-            }
-            return 0;
-        });
-        setUnbilledRecordsData(sortedData.slice(0, pageSize));
-        setPage(1);
-    }, [sortStatus]);
-
+      const filteredData = unbilledRecords.filter((item) =>
+        Object.values(item).some((value) =>
+          value?.toString().toLowerCase().includes(search.toLowerCase())
+        )
+      );
+    
+      const sortColumn = sortStatus.columnAccessor || "booking_datetime";
+      const sortedData = sortData(filteredData, sortColumn, sortStatus.direction);
+    
+      setUnbilledRecordsData(sortedData.slice(0, pageSize));
+      setPage(1);
+    }, [search, unbilledRecords, sortStatus]);
+    
     const handleActionClick6 = (rowData: RowData) => {
         // Navigate to home page with data
         navigate(`/Approver_1/Bus/view/${rowData.id}`, { state: { rowData } });
@@ -917,39 +794,37 @@ const loderData = async () => {
             // console.error('Error fetching data');
         }
     };
+    //pending
+    useEffect(() => {
+      const sortColumn = sortStatus.columnAccessor || "booking_datetime";
+      const sortedData = sortData(pendingRecords, sortColumn, sortStatus.direction);
+      setPendingRecordsData(sortedData.slice(0, pageSize));
+    }, [pendingRecords, sortStatus, pageSize]);
     
     useEffect(() => {
-        setPage(1);
-    }, [pageSize]);
-
+      const from = (page - 1) * pageSize;
+      const to = from + pageSize;
+    
+      const sortColumn = sortStatus.columnAccessor || "booking_datetime";
+      const sortedData = sortData(pendingRecords, sortColumn, sortStatus.direction);
+    
+      setPendingRecordsData(sortedData.slice(from, to));
+    }, [page, pageSize, pendingRecords, sortStatus]);
+    
     useEffect(() => {
-        const from = (page - 1) * pageSize;
-        const to = from + pageSize;
-        setPendingRecordsData([...pendingRecords.slice(from, to)]);
-    }, [page, pageSize, pendingRecords]);
-
-    useEffect(() => {
-        const filteredData = pendingRecords.filter((item) => {
-            return Object.values(item).some((value) => value?.toString().toLowerCase().includes(search.toLowerCase()));
-          });
-        setPendingRecordsData(filteredData.slice(0, pageSize));
-        setPage(1);
-    }, [search]);
-
-    useEffect(() => {
-        const sortedData = [...pendingRecords].sort((a, b) => {
-            if (a[sortStatus.columnAccessor] < b[sortStatus.columnAccessor]) {
-                return sortStatus.direction === 'asc' ? -1 : 1;
-            }
-            if (a[sortStatus.columnAccessor] > b[sortStatus.columnAccessor]) {
-                return sortStatus.direction === 'asc' ? 1 : -1;
-            }
-            return 0;
-        });
-        setPendingRecordsData(sortedData.slice(0, pageSize));
-        setPage(1);
-    }, [sortStatus]);
-
+      const filteredData = pendingRecords.filter((item) =>
+        Object.values(item).some((value) =>
+          value?.toString().toLowerCase().includes(search.toLowerCase())
+        )
+      );
+    
+      const sortColumn = sortStatus.columnAccessor || "booking_datetime";
+      const sortedData = sortData(filteredData, sortColumn, sortStatus.direction);
+    
+      setPendingRecordsData(sortedData.slice(0, pageSize));
+      setPage(1);
+    }, [search, pendingRecords, sortStatus]);
+    
     const handleActionClick7 = (rowData: RowData) => {
         // Navigate to home page with data
         navigate(`/Approver_1/Bus/view/${rowData.id}`, { state: { rowData } });
@@ -997,38 +872,37 @@ const loderData = async () => {
             // console.error('Error fetching data');
         }
     };
+    //billunpiad
+    useEffect(() => {
+      const sortColumn = sortStatus.columnAccessor || "booking_datetime";
+      const sortedData = sortData(billunpaidRecords, sortColumn, sortStatus.direction);
+      setBillunpaidRecordsData(sortedData.slice(0, pageSize));
+    }, [billunpaidRecords, sortStatus, pageSize]);
     
     useEffect(() => {
-        setPage(1);
-    }, [pageSize]);
-
+      const from = (page - 1) * pageSize;
+      const to = from + pageSize;
+    
+      const sortColumn = sortStatus.columnAccessor || "booking_datetime";
+      const sortedData = sortData(billunpaidRecords, sortColumn, sortStatus.direction);
+    
+      setBillunpaidRecordsData(sortedData.slice(from, to));
+    }, [page, pageSize, billunpaidRecords, sortStatus]);
+    
     useEffect(() => {
-        const from = (page - 1) * pageSize;
-        const to = from + pageSize;
-        setBillunpaidRecordsData([...billunpaidRecords.slice(from, to)]);
-    }, [page, pageSize, billunpaidRecords]);
-
-    useEffect(() => {
-        const filteredData = billunpaidRecords.filter((item) =>{
-            return Object.values(item).some((value) => value?.toString().toLowerCase().includes(search.toLowerCase()));
-          });
-        setBillunpaidRecordsData(filteredData.slice(0, pageSize));
-        setPage(1);
-    }, [search]);
-
-    useEffect(() => {
-        const sortedData = [...billunpaidRecords].sort((a, b) => {
-            if (a[sortStatus.columnAccessor] < b[sortStatus.columnAccessor]) {
-                return sortStatus.direction === 'asc' ? -1 : 1;
-            }
-            if (a[sortStatus.columnAccessor] > b[sortStatus.columnAccessor]) {
-                return sortStatus.direction === 'asc' ? 1 : -1;
-            }
-            return 0;
-        });
-        setBillunpaidRecordsData(sortedData.slice(0, pageSize));
-        setPage(1);
-    }, [sortStatus]);
+      const filteredData = billunpaidRecords.filter((item) =>
+        Object.values(item).some((value) =>
+          value?.toString().toLowerCase().includes(search.toLowerCase())
+        )
+      );
+    
+      const sortColumn = sortStatus.columnAccessor || "booking_datetime";
+      const sortedData = sortData(filteredData, sortColumn, sortStatus.direction);
+    
+      setBillunpaidRecordsData(sortedData.slice(0, pageSize));
+      setPage(1);
+    }, [search, billunpaidRecords, sortStatus]);
+    
 
     const handleActionClick8 = (rowData: RowData) => {
         // Navigate to home page with data
@@ -1079,37 +953,37 @@ const loderData = async () => {
         }
     };
     
+    //Billpaid
     useEffect(() => {
-        setPage(1);
-    }, [pageSize]);
-
+      const sortColumn = sortStatus.columnAccessor || "booking_datetime";
+      const sortedData = sortData(billpaidRecords, sortColumn, sortStatus.direction);
+      setBillpaidRecordsData(sortedData.slice(0, pageSize));
+    }, [billpaidRecords, sortStatus, pageSize]);
+    
     useEffect(() => {
-        const from = (page - 1) * pageSize;
-        const to = from + pageSize;
-        setBillpaidRecordsData([...billpaidRecords.slice(from, to)]);
-    }, [page, pageSize, billpaidRecords]);
-
+      const from = (page - 1) * pageSize;
+      const to = from + pageSize;
+    
+      const sortColumn = sortStatus.columnAccessor || "booking_datetime";
+      const sortedData = sortData(billpaidRecords, sortColumn, sortStatus.direction);
+    
+      setBillpaidRecordsData(sortedData.slice(from, to));
+    }, [page, pageSize, billpaidRecords, sortStatus]);
+    
     useEffect(() => {
-        const filteredData = billpaidRecords.filter((item) =>{
-            return Object.values(item).some((value) => value?.toString().toLowerCase().includes(search.toLowerCase()));
-          });
-        setBillpaidRecordsData(filteredData.slice(0, pageSize));
-        setPage(1);
-    }, [search]);
-
-    useEffect(() => {
-        const sortedData = [...billpaidRecords].sort((a, b) => {
-            if (a[sortStatus.columnAccessor] < b[sortStatus.columnAccessor]) {
-                return sortStatus.direction === 'asc' ? -1 : 1;
-            }
-            if (a[sortStatus.columnAccessor] > b[sortStatus.columnAccessor]) {
-                return sortStatus.direction === 'asc' ? 1 : -1;
-            }
-            return 0;
-        });
-        setBillpaidRecordsData(sortedData.slice(0, pageSize));
-        setPage(1);
-    }, [sortStatus]);
+      const filteredData = billpaidRecords.filter((item) =>
+        Object.values(item).some((value) =>
+          value?.toString().toLowerCase().includes(search.toLowerCase())
+        )
+      );
+    
+      const sortColumn = sortStatus.columnAccessor || "booking_datetime";
+      const sortedData = sortData(filteredData, sortColumn, sortStatus.direction);
+    
+      setBillpaidRecordsData(sortedData.slice(0, pageSize));
+      setPage(1);
+    }, [search, billpaidRecords, sortStatus]);
+    
     const handleActionClick9 = (rowData: RowData) => {
         // Navigate to home page with data
         navigate(`/Approver_1/Bus/view/${rowData.id}`, { state: { rowData } });
@@ -2011,8 +1885,8 @@ const capitalizeFirstLetter = (text: string | null | undefined) => {
                                             onPageChange={(p) => setPage(p)}
                                             recordsPerPageOptions={PAGE_SIZES}
                                             onRecordsPerPageChange={setPageSize}
-                                            sortStatus={sortStatus}
-                                            onSortStatusChange={setSortStatus}
+                                            sortStatus={JourneysortStatus}
+                                            onSortStatusChange={setJourneySortStatus}
                                             minHeight={200}
                                             paginationText={({ from, to, totalRecords }) => `Showing ${from} to ${to} of ${totalRecords} entries`}
                                         />
@@ -2174,8 +2048,8 @@ const capitalizeFirstLetter = (text: string | null | undefined) => {
                                             onPageChange={(p) => setPage(p)}
                                             recordsPerPageOptions={PAGE_SIZES}
                                             onRecordsPerPageChange={setPageSize}
-                                            sortStatus={sortStatus}
-                                            onSortStatusChange={setSortStatus}
+                                            sortStatus={JourneysortStatus}
+                                            onSortStatusChange={setJourneySortStatus}
                                             minHeight={200}
                                             paginationText={({ from, to, totalRecords }) => `Showing ${from} to ${to} of ${totalRecords} entries`}
                                         />
