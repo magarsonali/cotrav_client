@@ -620,7 +620,9 @@ const ActiveUnassignFlightDetail: React.FC = () => {
                     <div className='timeline'>
                         <FontAwesomeIcon icon={faCheckCircle} fill='Green' style={{ height: '30px', color: 'orange' }} />
                         <div className="timeline-circle mt-2 ml-2" style={{ color: 'orange' }}>Booking Approved</div>
-                        <div className="timeline-text">{formatDate(Data?.auth_accept_time || "NA")}</div>
+                        <div className="timeline-text">{Data?.auth_accept_time === '0000-00-00 00:00:00' || Data?.auth_accept_time === 'NA' || Data?.auth_accept_time === null
+                                                                                ? 'NA'
+                                                                                : formatDate(Data?.auth_accept_time||'')}</div>
                     </div>
                 </div>
             );
@@ -635,7 +637,9 @@ const ActiveUnassignFlightDetail: React.FC = () => {
                     <div className='timeline'>
                         <FontAwesomeIcon icon={faCancel} fill='red' style={{ height: '25px', color: 'red' }} />
                         <div className="timeline-circle timeline mt-2 ml-2" style={{ color: 'Red' }}>Rejected By Cotrav</div>
-                        <div className="timeline-text">{formatDate(Data?.taxivaxi_reject_time || '')}</div>
+                        <div className="timeline-text">{Data?.taxivaxi_reject_time === '0000-00-00 00:00:00' || Data?.taxivaxi_reject_time === 'NA' || Data?.taxivaxi_reject_time === null
+                                                                                ? 'NA'
+                                                                                : formatDate(Data?.taxivaxi_reject_time||'')}</div>
                     </div>
                 </div>
             );
@@ -1066,7 +1070,7 @@ const ActiveUnassignFlightDetail: React.FC = () => {
                                                                     <td className="mb-5 mr-5 table-cell">{Data.seat_type}</td>
                                                                 </tr>
                                                                 <tr>
-                                                                    <td className="mb-5 mr-5 table-cell title">Preferred Flight</td>
+                                                                    <td className="mb-5 mr-5 table-cell title">Preferred Flight / Time</td>
                                                                     <td className="mb-5 mr-5 table-cell">{Data.preferred_flight || 'NA'}</td>
                                                                 </tr>
                                                                 <tr>
@@ -1078,12 +1082,25 @@ const ActiveUnassignFlightDetail: React.FC = () => {
                                                                     <td className="mb-5 mr-5 table-cell title">Booking Rasied By</td>
                                                                     <td className="mb-5 mr-5 table-cell">{Data.created_type || 'NA'}</td>
                                                                 </tr>
-                                                                {has_assessment_codes && (
-                                                                    <tr>
-                                                                        <td className="mb-5 mr-5 table-cell title">Assessment Code / Project Code</td>
-                                                                        <td className="mb-5 mr-5 table-cell">{Data.assessment_code || 'NA'}</td>
-                                                                    </tr>
-                                                                )}
+                                                                {has_assessment_codes ? (
+                                                                        <tr>
+                                                                            <td className="mb-5 mr-5 table-cell title">Assessment Code</td>
+                                                                            <td className="mb-5 mr-5 table-cell">
+                                                                                {Data.assessment_code === null || Data.assessment_code === 'NA' || Data.assessment_code === ''
+                                                                                    ? 'NA'
+                                                                                    : Data.assessment_code}
+                                                                            </td>
+                                                                        </tr>
+                                                                    ):(
+                                                                        <tr>
+                                                                            <td className="mb-5 mr-5 table-cell title">Project Code</td>
+                                                                            <td className="mb-5 mr-5 table-cell">
+                                                                                {Data.assessment_code === null || Data.assessment_code === 'NA' || Data.assessment_code === ''
+                                                                                    ? 'NA'
+                                                                                    : Data.assessment_code}
+                                                                            </td>
+                                                                        </tr>
+                                                                    )}
                                                                 <tr>
                                                                     <td className="mb-5 mr-5 table-cell title">Booking Reason</td>
                                                                     <td className="mb-5 mr-5 table-cell">{Data.reason_of_booking}</td>
@@ -1244,7 +1261,7 @@ const ActiveUnassignFlightDetail: React.FC = () => {
                                                                     <td className="mb-5 mr-5 table-cell">{Data.seat_type}</td>
                                                                 </tr>
                                                                 <tr>
-                                                                    <td className="mb-5 mr-5 table-cell title">Preferred Flight</td>
+                                                                    <td className="mb-5 mr-5 table-cell title">Preferred Flight / Time</td>
                                                                     <td className="mb-5 mr-5 table-cell">{Data.preferred_flight || 'NA'}</td>
                                                                 </tr>
                                                                 <tr>
@@ -1256,12 +1273,25 @@ const ActiveUnassignFlightDetail: React.FC = () => {
                                                                     <td className="mb-5 mr-5 table-cell title">Booking Rasied By</td>
                                                                     <td className="mb-5 mr-5 table-cell">{Data.created_type || 'NA'}</td>
                                                                 </tr>
-                                                                {has_assessment_codes && (
-                                                                    <tr>
-                                                                        <td className="mb-5 mr-5 table-cell title">Assessment Code / Project Code</td>
-                                                                        <td className="mb-5 mr-5 table-cell">{Data.assessment_code || 'NA'}</td>
-                                                                    </tr>
-                                                                )}
+                                                                {has_assessment_codes ? (
+                                                                        <tr>
+                                                                            <td className="mb-5 mr-5 table-cell title">Assessment Code</td>
+                                                                            <td className="mb-5 mr-5 table-cell">
+                                                                                {Data.assessment_code === null || Data.assessment_code === 'NA' || Data.assessment_code === ''
+                                                                                    ? 'NA'
+                                                                                    : Data.assessment_code}
+                                                                            </td>
+                                                                        </tr>
+                                                                    ):(
+                                                                        <tr>
+                                                                            <td className="mb-5 mr-5 table-cell title">Project Code</td>
+                                                                            <td className="mb-5 mr-5 table-cell">
+                                                                                {Data.assessment_code === null || Data.assessment_code === 'NA' || Data.assessment_code === ''
+                                                                                    ? 'NA'
+                                                                                    : Data.assessment_code}
+                                                                            </td>
+                                                                        </tr>
+                                                                    )}
                                                                 <tr>
                                                                     <td className="mb-5 mr-5 table-cell title">Booking Reason</td>
                                                                     <td className="mb-5 mr-5 table-cell">{Data.reason_of_booking}</td>
@@ -1419,7 +1449,7 @@ const ActiveUnassignFlightDetail: React.FC = () => {
                                                                     <td className="mb-5 mr-5 table-cell">{Data.seat_type}</td>
                                                                 </tr>
                                                                 <tr>
-                                                                    <td className="mb-5 mr-5 table-cell title">Preferred Flight</td>
+                                                                    <td className="mb-5 mr-5 table-cell title">Preferred Flight / Time</td>
                                                                     <td className="mb-5 mr-5 table-cell">{Data.preferred_flight || 'NA'}</td>
                                                                 </tr>
                                                                 <tr>
@@ -1431,12 +1461,25 @@ const ActiveUnassignFlightDetail: React.FC = () => {
                                                                     <td className="mb-5 mr-5 table-cell title">Booking Rasied By</td>
                                                                     <td className="mb-5 mr-5 table-cell">{Data.created_type || 'NA'}</td>
                                                                 </tr>
-                                                                {has_assessment_codes && (
-                                                                    <tr>
-                                                                        <td className="mb-5 mr-5 table-cell title">Assessment Code / Project Code</td>
-                                                                        <td className="mb-5 mr-5 table-cell">{Data.assessment_code || 'NA'}</td>
-                                                                    </tr>
-                                                                )}
+                                                                {has_assessment_codes ? (
+                                                                        <tr>
+                                                                            <td className="mb-5 mr-5 table-cell title">Assessment Code</td>
+                                                                            <td className="mb-5 mr-5 table-cell">
+                                                                                {Data.assessment_code === null || Data.assessment_code === 'NA' || Data.assessment_code === ''
+                                                                                    ? 'NA'
+                                                                                    : Data.assessment_code}
+                                                                            </td>
+                                                                        </tr>
+                                                                    ):(
+                                                                        <tr>
+                                                                            <td className="mb-5 mr-5 table-cell title">Project Code</td>
+                                                                            <td className="mb-5 mr-5 table-cell">
+                                                                                {Data.assessment_code === null || Data.assessment_code === 'NA' || Data.assessment_code === ''
+                                                                                    ? 'NA'
+                                                                                    : Data.assessment_code}
+                                                                            </td>
+                                                                        </tr>
+                                                                    )}
                                                                 <tr>
                                                                     <td className="mb-5 mr-5 table-cell title">Booking Reason</td>
                                                                     <td className="mb-5 mr-5 table-cell">{Data.reason_of_booking}</td>
@@ -1585,7 +1628,7 @@ const ActiveUnassignFlightDetail: React.FC = () => {
                                                                     <td className="mb-5 mr-5 table-cell">{Data.seat_type}</td>
                                                                 </tr>
                                                                 <tr>
-                                                                    <td className="mb-5 mr-5 table-cell title">Preferred Flight</td>
+                                                                    <td className="mb-5 mr-5 table-cell title">Preferred Flight / Time</td>
                                                                     <td className="mb-5 mr-5 table-cell">{Data.preferred_flight || 'NA'}</td>
                                                                 </tr>
                                                                 <tr>
@@ -1597,12 +1640,25 @@ const ActiveUnassignFlightDetail: React.FC = () => {
                                                                     <td className="mb-5 mr-5 table-cell title">Booking Rasied By</td>
                                                                     <td className="mb-5 mr-5 table-cell">{Data.created_type || 'NA'}</td>
                                                                 </tr>
-                                                                {has_assessment_codes && (
-                                                                    <tr>
-                                                                        <td className="mb-5 mr-5 table-cell title">Assessment Code / Project Code</td>
-                                                                        <td className="mb-5 mr-5 table-cell">{Data.assessment_code || 'NA'}</td>
-                                                                    </tr>
-                                                                )}
+                                                                {has_assessment_codes ? (
+                                                                        <tr>
+                                                                            <td className="mb-5 mr-5 table-cell title">Assessment Code</td>
+                                                                            <td className="mb-5 mr-5 table-cell">
+                                                                                {Data.assessment_code === null || Data.assessment_code === 'NA' || Data.assessment_code === ''
+                                                                                    ? 'NA'
+                                                                                    : Data.assessment_code}
+                                                                            </td>
+                                                                        </tr>
+                                                                    ):(
+                                                                        <tr>
+                                                                            <td className="mb-5 mr-5 table-cell title">Project Code</td>
+                                                                            <td className="mb-5 mr-5 table-cell">
+                                                                                {Data.assessment_code === null || Data.assessment_code === 'NA' || Data.assessment_code === ''
+                                                                                    ? 'NA'
+                                                                                    : Data.assessment_code}
+                                                                            </td>
+                                                                        </tr>
+                                                                    )}
                                                                 <tr>
                                                                     <td className="mb-5 mr-5 table-cell title">Booking Reason</td>
                                                                     <td className="mb-5 mr-5 table-cell">{Data.reason_of_booking}</td>
@@ -1876,7 +1932,7 @@ const ActiveUnassignFlightDetail: React.FC = () => {
                                                                     <td className="mb-5 mr-5 table-cell">{Data.seat_type}</td>
                                                                 </tr>
                                                                 <tr>
-                                                                    <td className="mb-5 mr-5 table-cell title">Preferred Flight</td>
+                                                                    <td className="mb-5 mr-5 table-cell title">Preferred Flight / Time</td>
                                                                     <td className="mb-5 mr-5 table-cell">{Data.preferred_flight || 'NA'}</td>
                                                                 </tr>
                                                                 <tr>
@@ -1888,12 +1944,25 @@ const ActiveUnassignFlightDetail: React.FC = () => {
                                                                     <td className="mb-5 mr-5 table-cell title">Booking Rasied By</td>
                                                                     <td className="mb-5 mr-5 table-cell">{Data.created_type || 'NA'}</td>
                                                                 </tr>
-                                                                {has_assessment_codes && (
-                                                                    <tr>
-                                                                        <td className="mb-5 mr-5 table-cell title">Assessment Code / Project Code</td>
-                                                                        <td className="mb-5 mr-5 table-cell">{Data.assessment_code || 'NA'}</td>
-                                                                    </tr>
-                                                                )}
+                                                                {has_assessment_codes ? (
+                                                                        <tr>
+                                                                            <td className="mb-5 mr-5 table-cell title">Assessment Code</td>
+                                                                            <td className="mb-5 mr-5 table-cell">
+                                                                                {Data.assessment_code === null || Data.assessment_code === 'NA' || Data.assessment_code === ''
+                                                                                    ? 'NA'
+                                                                                    : Data.assessment_code}
+                                                                            </td>
+                                                                        </tr>
+                                                                    ):(
+                                                                        <tr>
+                                                                            <td className="mb-5 mr-5 table-cell title">Project Code</td>
+                                                                            <td className="mb-5 mr-5 table-cell">
+                                                                                {Data.assessment_code === null || Data.assessment_code === 'NA' || Data.assessment_code === ''
+                                                                                    ? 'NA'
+                                                                                    : Data.assessment_code}
+                                                                            </td>
+                                                                        </tr>
+                                                                    )}
                                                                 <tr>
                                                                     <td className="mb-5 mr-5 table-cell title">Booking Reason</td>
                                                                     <td className="mb-5 mr-5 table-cell">{Data.reason_of_booking}</td>
@@ -2042,7 +2111,7 @@ const ActiveUnassignFlightDetail: React.FC = () => {
                                                                     <td className="mb-5 mr-5 table-cell">{Data.seat_type}</td>
                                                                 </tr>
                                                                 <tr>
-                                                                    <td className="mb-5 mr-5 table-cell title">Preferred Flight</td>
+                                                                    <td className="mb-5 mr-5 table-cell title">Preferred Flight / Time</td>
                                                                     <td className="mb-5 mr-5 table-cell">{Data.preferred_flight || 'NA'}</td>
                                                                 </tr>
                                                                 <tr>
@@ -2054,12 +2123,25 @@ const ActiveUnassignFlightDetail: React.FC = () => {
                                                                     <td className="mb-5 mr-5 table-cell title">Booking Rasied By</td>
                                                                     <td className="mb-5 mr-5 table-cell">{Data.created_type || 'NA'}</td>
                                                                 </tr>
-                                                                {has_assessment_codes && (
-                                                                    <tr>
-                                                                        <td className="mb-5 mr-5 table-cell title">Assessment Code / Project Code</td>
-                                                                        <td className="mb-5 mr-5 table-cell">{Data.assessment_code || 'NA'}</td>
-                                                                    </tr>
-                                                                )}
+                                                                {has_assessment_codes ? (
+                                                                        <tr>
+                                                                            <td className="mb-5 mr-5 table-cell title">Assessment Code</td>
+                                                                            <td className="mb-5 mr-5 table-cell">
+                                                                                {Data.assessment_code === null || Data.assessment_code === 'NA' || Data.assessment_code === ''
+                                                                                    ? 'NA'
+                                                                                    : Data.assessment_code}
+                                                                            </td>
+                                                                        </tr>
+                                                                    ):(
+                                                                        <tr>
+                                                                            <td className="mb-5 mr-5 table-cell title">Project Code</td>
+                                                                            <td className="mb-5 mr-5 table-cell">
+                                                                                {Data.assessment_code === null || Data.assessment_code === 'NA' || Data.assessment_code === ''
+                                                                                    ? 'NA'
+                                                                                    : Data.assessment_code}
+                                                                            </td>
+                                                                        </tr>
+                                                                    )}
                                                                 <tr>
                                                                     <td className="mb-5 mr-5 table-cell title">Booking Reason</td>
                                                                     <td className="mb-5 mr-5 table-cell">{Data.reason_of_booking}</td>
@@ -2208,7 +2290,7 @@ const ActiveUnassignFlightDetail: React.FC = () => {
                                                                     <td className="mb-5 mr-5 table-cell">{Data.seat_type}</td>
                                                                 </tr>
                                                                 <tr>
-                                                                    <td className="mb-5 mr-5 table-cell title">Preferred Flight</td>
+                                                                    <td className="mb-5 mr-5 table-cell title">Preferred Flight / Time</td>
                                                                     <td className="mb-5 mr-5 table-cell">{Data.preferred_flight || 'NA'}</td>
                                                                 </tr>
                                                                 <tr>
@@ -2220,12 +2302,25 @@ const ActiveUnassignFlightDetail: React.FC = () => {
                                                                     <td className="mb-5 mr-5 table-cell title">Booking Rasied By</td>
                                                                     <td className="mb-5 mr-5 table-cell">{Data.created_type || 'NA'}</td>
                                                                 </tr>
-                                                                {has_assessment_codes && (
-                                                                    <tr>
-                                                                        <td className="mb-5 mr-5 table-cell title">Assessment Code / Project Code</td>
-                                                                        <td className="mb-5 mr-5 table-cell">{Data.assessment_code || 'NA'}</td>
-                                                                    </tr>
-                                                                )}
+                                                                {has_assessment_codes ? (
+                                                                        <tr>
+                                                                            <td className="mb-5 mr-5 table-cell title">Assessment Code</td>
+                                                                            <td className="mb-5 mr-5 table-cell">
+                                                                                {Data.assessment_code === null || Data.assessment_code === 'NA' || Data.assessment_code === ''
+                                                                                    ? 'NA'
+                                                                                    : Data.assessment_code}
+                                                                            </td>
+                                                                        </tr>
+                                                                    ):(
+                                                                        <tr>
+                                                                            <td className="mb-5 mr-5 table-cell title">Project Code</td>
+                                                                            <td className="mb-5 mr-5 table-cell">
+                                                                                {Data.assessment_code === null || Data.assessment_code === 'NA' || Data.assessment_code === ''
+                                                                                    ? 'NA'
+                                                                                    : Data.assessment_code}
+                                                                            </td>
+                                                                        </tr>
+                                                                    )}
                                                                 <tr>
                                                                     <td className="mb-5 mr-5 table-cell title">Booking Reason</td>
                                                                     <td className="mb-5 mr-5 table-cell">{Data.reason_of_booking}</td>
@@ -2376,7 +2471,7 @@ const ActiveUnassignFlightDetail: React.FC = () => {
                                                                         <td className="mb-5 mr-5 table-cell">{Data.seat_type}</td>
                                                                     </tr>
                                                                     <tr>
-                                                                        <td className="mb-5 mr-5 table-cell title">Preferred Flight</td>
+                                                                        <td className="mb-5 mr-5 table-cell title">Preferred Flight / Time</td>
                                                                         <td className="mb-5 mr-5 table-cell">{Data.preferred_flight || 'NA'}</td>
                                                                     </tr>
                                                                     <tr>
@@ -2388,10 +2483,23 @@ const ActiveUnassignFlightDetail: React.FC = () => {
                                                                         <td className="mb-5 mr-5 table-cell title">Booking Rasied By</td>
                                                                         <td className="mb-5 mr-5 table-cell">{Data.created_type || 'NA'}</td>
                                                                     </tr>
-                                                                    {has_assessment_codes && (
+                                                                    {has_assessment_codes ? (
                                                                         <tr>
-                                                                            <td className="mb-5 mr-5 table-cell title">Assessment Code / Project Code</td>
-                                                                            <td className="mb-5 mr-5 table-cell">{Data.assessment_code || 'NA'}</td>
+                                                                            <td className="mb-5 mr-5 table-cell title">Assessment Code</td>
+                                                                            <td className="mb-5 mr-5 table-cell">
+                                                                                {Data.assessment_code === null || Data.assessment_code === 'NA' || Data.assessment_code === ''
+                                                                                    ? 'NA'
+                                                                                    : Data.assessment_code}
+                                                                            </td>
+                                                                        </tr>
+                                                                    ):(
+                                                                        <tr>
+                                                                            <td className="mb-5 mr-5 table-cell title">Project Code</td>
+                                                                            <td className="mb-5 mr-5 table-cell">
+                                                                                {Data.assessment_code === null || Data.assessment_code === 'NA' || Data.assessment_code === ''
+                                                                                    ? 'NA'
+                                                                                    : Data.assessment_code}
+                                                                            </td>
                                                                         </tr>
                                                                     )}
                                                                     <tr>
@@ -2746,7 +2854,7 @@ const ActiveUnassignFlightDetail: React.FC = () => {
                                                                                     <td className="mb-5 mr-5 table-cell">{Data.seat_type}</td>
                                                                                 </tr>
                                                                                 <tr>
-                                                                                    <td className="mb-5 mr-5 table-cell title">Preferred Flight</td>
+                                                                                    <td className="mb-5 mr-5 table-cell title">Preferred Flight / Time</td>
                                                                                     <td className="mb-5 mr-5 table-cell">{Data.preferred_flight || 'NA'}</td>
                                                                                 </tr>
                                                                                 <tr>
@@ -2758,12 +2866,25 @@ const ActiveUnassignFlightDetail: React.FC = () => {
                                                                                     <td className="mb-5 mr-5 table-cell title">Booking Rasied By</td>
                                                                                     <td className="mb-5 mr-5 table-cell">{Data.created_type || 'NA'}</td>
                                                                                 </tr>
-                                                                                {has_assessment_codes && (
-                                                                                    <tr>
-                                                                                        <td className="mb-5 mr-5 table-cell title">Assessment Code / Project Code</td>
-                                                                                        <td className="mb-5 mr-5 table-cell">{Data.assessment_code || 'NA'}</td>
-                                                                                    </tr>
-                                                                                )}
+                                                                                {has_assessment_codes ? (
+                                                                        <tr>
+                                                                            <td className="mb-5 mr-5 table-cell title">Assessment Code</td>
+                                                                            <td className="mb-5 mr-5 table-cell">
+                                                                                {Data.assessment_code === null || Data.assessment_code === 'NA' || Data.assessment_code === ''
+                                                                                    ? 'NA'
+                                                                                    : Data.assessment_code}
+                                                                            </td>
+                                                                        </tr>
+                                                                    ):(
+                                                                        <tr>
+                                                                            <td className="mb-5 mr-5 table-cell title">Project Code</td>
+                                                                            <td className="mb-5 mr-5 table-cell">
+                                                                                {Data.assessment_code === null || Data.assessment_code === 'NA' || Data.assessment_code === ''
+                                                                                    ? 'NA'
+                                                                                    : Data.assessment_code}
+                                                                            </td>
+                                                                        </tr>
+                                                                    )}
                                                                                 <tr>
                                                                                     <td className="mb-5 mr-5 table-cell title">Booking Reason</td>
                                                                                     <td className="mb-5 mr-5 table-cell">{Data.reason_of_booking}</td>

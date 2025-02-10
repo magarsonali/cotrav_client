@@ -957,7 +957,7 @@ const ActiveUnassignedFlightDetail: React.FC = () => {
                                                                         <td className="mb-5 mr-5 table-cell">{Data.seat_type}</td>
                                                                     </tr>
                                                                     <tr>
-                                                                        <td className="mb-5 mr-5 table-cell title">Preferred Flight</td>
+                                                                        <td className="mb-5 mr-5 table-cell title">Preferred Flight / Time</td>
                                                                         <td className="mb-5 mr-5 table-cell">{Data.preferred_flight}</td>
                                                                     </tr>
                                                                     <tr>
@@ -975,9 +975,18 @@ const ActiveUnassignedFlightDetail: React.FC = () => {
                                                                             {Data.created_type === null || Data.created_type === 'NA' || Data.created_type === '' ? 'NA' : Data.created_type}
                                                                         </td>
                                                                     </tr>
-                                                                    {has_assessment_codes && (
+                                                                    {has_assessment_codes ? (
                                                                         <tr>
                                                                             <td className="mb-5 mr-5 table-cell title">Assessment Code</td>
+                                                                            <td className="mb-5 mr-5 table-cell">
+                                                                                {Data.assessment_code === null || Data.assessment_code === 'NA' || Data.assessment_code === ''
+                                                                                    ? 'NA'
+                                                                                    : Data.assessment_code}
+                                                                            </td>
+                                                                        </tr>
+                                                                    ):(
+                                                                        <tr>
+                                                                            <td className="mb-5 mr-5 table-cell title">Project Code</td>
                                                                             <td className="mb-5 mr-5 table-cell">
                                                                                 {Data.assessment_code === null || Data.assessment_code === 'NA' || Data.assessment_code === ''
                                                                                     ? 'NA'
@@ -1169,7 +1178,7 @@ const ActiveUnassignedFlightDetail: React.FC = () => {
                                                                             <td className="mb-5 mr-5 table-cell">{Data.seat_type}</td>
                                                                         </tr>
                                                                         <tr>
-                                                                            <td className="mb-5 mr-5 table-cell title">Preferred Flight</td>
+                                                                            <td className="mb-5 mr-5 table-cell title">Preferred Flight / Time</td>
                                                                             <td className="mb-5 mr-5 table-cell">{Data.preferred_flight}</td>
                                                                         </tr>
                                                                         <tr>
@@ -1183,9 +1192,18 @@ const ActiveUnassignedFlightDetail: React.FC = () => {
                                                                             {Data.created_type === null || Data.created_type === 'NA' || Data.created_type === '' ? 'NA' : Data.created_type}
                                                                         </td>
                                                                     </tr>
-                                                                    {has_assessment_codes && (
+                                                                    {has_assessment_codes ? (
                                                                         <tr>
                                                                             <td className="mb-5 mr-5 table-cell title">Assessment Code</td>
+                                                                            <td className="mb-5 mr-5 table-cell">
+                                                                                {Data.assessment_code === null || Data.assessment_code === 'NA' || Data.assessment_code === ''
+                                                                                    ? 'NA'
+                                                                                    : Data.assessment_code}
+                                                                            </td>
+                                                                        </tr>
+                                                                    ):(
+                                                                        <tr>
+                                                                            <td className="mb-5 mr-5 table-cell title">Project Code</td>
                                                                             <td className="mb-5 mr-5 table-cell">
                                                                                 {Data.assessment_code === null || Data.assessment_code === 'NA' || Data.assessment_code === ''
                                                                                     ? 'NA'
@@ -1339,7 +1357,7 @@ const ActiveUnassignedFlightDetail: React.FC = () => {
                                                                         <td className="mb-5 mr-5 table-cell">{Data.seat_type}</td>
                                                                     </tr>
                                                                     <tr>
-                                                                        <td className="mb-5 mr-5 table-cell title">Preferred Flight</td>
+                                                                        <td className="mb-5 mr-5 table-cell title">Preferred Flight / Time</td>
                                                                         <td className="mb-5 mr-5 table-cell">{Data.preferred_flight}</td>
                                                                     </tr>
                                                                     <tr>
@@ -1353,9 +1371,18 @@ const ActiveUnassignedFlightDetail: React.FC = () => {
                                                                             {Data.created_type === null || Data.created_type === 'NA' || Data.created_type === '' ? 'NA' : Data.created_type}
                                                                         </td>
                                                                     </tr>
-                                                                    {has_assessment_codes && (
+                                                                    {has_assessment_codes ? (
                                                                         <tr>
                                                                             <td className="mb-5 mr-5 table-cell title">Assessment Code</td>
+                                                                            <td className="mb-5 mr-5 table-cell">
+                                                                                {Data.assessment_code === null || Data.assessment_code === 'NA' || Data.assessment_code === ''
+                                                                                    ? 'NA'
+                                                                                    : Data.assessment_code}
+                                                                            </td>
+                                                                        </tr>
+                                                                    ):(
+                                                                        <tr>
+                                                                            <td className="mb-5 mr-5 table-cell title">Project Code</td>
                                                                             <td className="mb-5 mr-5 table-cell">
                                                                                 {Data.assessment_code === null || Data.assessment_code === 'NA' || Data.assessment_code === ''
                                                                                     ? 'NA'
@@ -1530,7 +1557,7 @@ const ActiveUnassignedFlightDetail: React.FC = () => {
                                                                             <td className="mb-5 mr-5 table-cell">{Data.seat_type}</td>
                                                                         </tr>
                                                                         <tr>
-                                                                            <td className="mb-5 mr-5 table-cell title">Preferred Flight</td>
+                                                                            <td className="mb-5 mr-5 table-cell title">Preferred Flight / Time</td>
                                                                             <td className="mb-5 mr-5 table-cell">{Data.preferred_flight}</td>
                                                                         </tr>
                                                                         <tr>
@@ -1544,9 +1571,18 @@ const ActiveUnassignedFlightDetail: React.FC = () => {
                                                                             {Data.created_type === null || Data.created_type === 'NA' || Data.created_type === '' ? 'NA' : Data.created_type}
                                                                         </td>
                                                                     </tr>
-                                                                    {has_assessment_codes && (
+                                                                    {has_assessment_codes ? (
                                                                         <tr>
                                                                             <td className="mb-5 mr-5 table-cell title">Assessment Code</td>
+                                                                            <td className="mb-5 mr-5 table-cell">
+                                                                                {Data.assessment_code === null || Data.assessment_code === 'NA' || Data.assessment_code === ''
+                                                                                    ? 'NA'
+                                                                                    : Data.assessment_code}
+                                                                            </td>
+                                                                        </tr>
+                                                                    ):(
+                                                                        <tr>
+                                                                            <td className="mb-5 mr-5 table-cell title">Project Code</td>
                                                                             <td className="mb-5 mr-5 table-cell">
                                                                                 {Data.assessment_code === null || Data.assessment_code === 'NA' || Data.assessment_code === ''
                                                                                     ? 'NA'
@@ -1923,7 +1959,7 @@ const ActiveUnassignedFlightDetail: React.FC = () => {
                                                                             <td className="mb-5 mr-5 table-cell">{Data.seat_type}</td>
                                                                         </tr>
                                                                         <tr>
-                                                                            <td className="mb-5 mr-5 table-cell title">Preferred Flight</td>
+                                                                            <td className="mb-5 mr-5 table-cell title">Preferred Flight / Time</td>
                                                                             <td className="mb-5 mr-5 table-cell">{Data.preferred_flight}</td>
                                                                         </tr>
                                                                         <tr>
@@ -1937,9 +1973,18 @@ const ActiveUnassignedFlightDetail: React.FC = () => {
                                                                             {Data.created_type === null || Data.created_type === 'NA' || Data.created_type === '' ? 'NA' : Data.created_type}
                                                                         </td>
                                                                     </tr>
-                                                                    {has_assessment_codes && (
+                                                                    {has_assessment_codes ? (
                                                                         <tr>
                                                                             <td className="mb-5 mr-5 table-cell title">Assessment Code</td>
+                                                                            <td className="mb-5 mr-5 table-cell">
+                                                                                {Data.assessment_code === null || Data.assessment_code === 'NA' || Data.assessment_code === ''
+                                                                                    ? 'NA'
+                                                                                    : Data.assessment_code}
+                                                                            </td>
+                                                                        </tr>
+                                                                    ):(
+                                                                        <tr>
+                                                                            <td className="mb-5 mr-5 table-cell title">Project Code</td>
                                                                             <td className="mb-5 mr-5 table-cell">
                                                                                 {Data.assessment_code === null || Data.assessment_code === 'NA' || Data.assessment_code === ''
                                                                                     ? 'NA'
@@ -2324,7 +2369,7 @@ const ActiveUnassignedFlightDetail: React.FC = () => {
                                                                         <td className="mb-5 mr-5 table-cell">{Data.seat_type}</td>
                                                                     </tr>
                                                                     <tr>
-                                                                        <td className="mb-5 mr-5 table-cell title">Preferred Flight</td>
+                                                                        <td className="mb-5 mr-5 table-cell title">Preferred Flight / Time</td>
                                                                         <td className="mb-5 mr-5 table-cell">{Data.preferred_flight}</td>
                                                                     </tr>
                                                                     <tr>
@@ -2338,9 +2383,18 @@ const ActiveUnassignedFlightDetail: React.FC = () => {
                                                                             {Data.created_type === null || Data.created_type === 'NA' || Data.created_type === '' ? 'NA' : Data.created_type}
                                                                         </td>
                                                                     </tr>
-                                                                    {has_assessment_codes && (
+                                                                    {has_assessment_codes ? (
                                                                         <tr>
                                                                             <td className="mb-5 mr-5 table-cell title">Assessment Code</td>
+                                                                            <td className="mb-5 mr-5 table-cell">
+                                                                                {Data.assessment_code === null || Data.assessment_code === 'NA' || Data.assessment_code === ''
+                                                                                    ? 'NA'
+                                                                                    : Data.assessment_code}
+                                                                            </td>
+                                                                        </tr>
+                                                                    ):(
+                                                                        <tr>
+                                                                            <td className="mb-5 mr-5 table-cell title">Project Code</td>
                                                                             <td className="mb-5 mr-5 table-cell">
                                                                                 {Data.assessment_code === null || Data.assessment_code === 'NA' || Data.assessment_code === ''
                                                                                     ? 'NA'
@@ -2515,7 +2569,7 @@ const ActiveUnassignedFlightDetail: React.FC = () => {
                                                                         <td className="mb-5 mr-5 table-cell">{Data.seat_type}</td>
                                                                     </tr>
                                                                     <tr>
-                                                                        <td className="mb-5 mr-5 table-cell title">Preferred Flight</td>
+                                                                        <td className="mb-5 mr-5 table-cell title">Preferred Flight / Time</td>
                                                                         <td className="mb-5 mr-5 table-cell">{Data.preferred_flight}</td>
                                                                     </tr>
                                                                     <tr>
@@ -2529,9 +2583,18 @@ const ActiveUnassignedFlightDetail: React.FC = () => {
                                                                             {Data.created_type === null || Data.created_type === 'NA' || Data.created_type === '' ? 'NA' : Data.created_type}
                                                                         </td>
                                                                     </tr>
-                                                                    {has_assessment_codes && (
+                                                                    {has_assessment_codes ? (
                                                                         <tr>
                                                                             <td className="mb-5 mr-5 table-cell title">Assessment Code</td>
+                                                                            <td className="mb-5 mr-5 table-cell">
+                                                                                {Data.assessment_code === null || Data.assessment_code === 'NA' || Data.assessment_code === ''
+                                                                                    ? 'NA'
+                                                                                    : Data.assessment_code}
+                                                                            </td>
+                                                                        </tr>
+                                                                    ):(
+                                                                        <tr>
+                                                                            <td className="mb-5 mr-5 table-cell title">Project Code</td>
                                                                             <td className="mb-5 mr-5 table-cell">
                                                                                 {Data.assessment_code === null || Data.assessment_code === 'NA' || Data.assessment_code === ''
                                                                                     ? 'NA'
@@ -2705,7 +2768,7 @@ const ActiveUnassignedFlightDetail: React.FC = () => {
                                                                         <td className="mb-5 mr-5 table-cell">{Data.seat_type}</td>
                                                                     </tr>
                                                                     <tr>
-                                                                        <td className="mb-5 mr-5 table-cell title">Preferred Flight</td>
+                                                                        <td className="mb-5 mr-5 table-cell title">Preferred Flight / Time</td>
                                                                         <td className="mb-5 mr-5 table-cell">{Data.preferred_flight}</td>
                                                                     </tr>
                                                                     <tr>
@@ -2719,9 +2782,18 @@ const ActiveUnassignedFlightDetail: React.FC = () => {
                                                                             {Data.created_type === null || Data.created_type === 'NA' || Data.created_type === '' ? 'NA' : Data.created_type}
                                                                         </td>
                                                                     </tr>
-                                                                    {has_assessment_codes && (
+                                                                    {has_assessment_codes ? (
                                                                         <tr>
                                                                             <td className="mb-5 mr-5 table-cell title">Assessment Code</td>
+                                                                            <td className="mb-5 mr-5 table-cell">
+                                                                                {Data.assessment_code === null || Data.assessment_code === 'NA' || Data.assessment_code === ''
+                                                                                    ? 'NA'
+                                                                                    : Data.assessment_code}
+                                                                            </td>
+                                                                        </tr>
+                                                                    ):(
+                                                                        <tr>
+                                                                            <td className="mb-5 mr-5 table-cell title">Project Code</td>
                                                                             <td className="mb-5 mr-5 table-cell">
                                                                                 {Data.assessment_code === null || Data.assessment_code === 'NA' || Data.assessment_code === ''
                                                                                     ? 'NA'
