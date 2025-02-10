@@ -690,7 +690,7 @@ useEffect(() => {
         : new Date(b[sortStatus.columnAccessor]).getTime() - new Date(a[sortStatus.columnAccessor]).getTime()
     );
   
-    setArchivedRecordsData(sortedData.slice(0, pageSize));
+    setRejectedRecordsData(sortedData.slice(0, pageSize));
     setPage(1);
   }, [search, rejectedRecords, sortStatus]);
 //unbilled
