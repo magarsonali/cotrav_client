@@ -394,62 +394,62 @@ const Train: React.FC = () => {
     //Datatable sorting Function
     const sortData = (data: any[], column: string, direction: "asc" | "desc") => {
         return [...data].sort((a, b) => {
-          const valueA = a[column];
-          const valueB = b[column];
-      
-          if (!valueA || !valueB) return 0;
-      
-          // Check if the value is a date
-          if (column.includes("date") || column.includes("datetime")) {
+            const valueA = a[column];
+            const valueB = b[column];
+
+            if (!valueA || !valueB) return 0;
+
+            // Check if the value is a date
+            if (column.includes("date") || column.includes("datetime")) {
+                return direction === "asc"
+                    ? new Date(valueA).getTime() - new Date(valueB).getTime()
+                    : new Date(valueB).getTime() - new Date(valueA).getTime();
+            }
+
+            // Check if the value is a number
+            if (!isNaN(Number(valueA)) && !isNaN(Number(valueB))) {
+                return direction === "asc"
+                    ? Number(valueA) - Number(valueB)
+                    : Number(valueB) - Number(valueA);
+            }
+
+            // Default: String sorting (case-insensitive)
             return direction === "asc"
-              ? new Date(valueA).getTime() - new Date(valueB).getTime()
-              : new Date(valueB).getTime() - new Date(valueA).getTime();
-          }
-      
-          // Check if the value is a number
-          if (!isNaN(Number(valueA)) && !isNaN(Number(valueB))) {
-            return direction === "asc"
-              ? Number(valueA) - Number(valueB)
-              : Number(valueB) - Number(valueA);
-          }
-      
-          // Default: String sorting (case-insensitive)
-          return direction === "asc"
-            ? valueA.toString().localeCompare(valueB.toString())
-            : valueB.toString().localeCompare(valueA.toString());
+                ? valueA.toString().localeCompare(valueB.toString())
+                : valueB.toString().localeCompare(valueA.toString());
         });
-      };
-      
+    };
+
     //Assigned
     useEffect(() => {
         const sortColumn = sortStatus.columnAccessor || "date_of_journey";
         const sortedData = sortData(assignedRecords, sortColumn, JourneysortStatus.direction);
         setAssignedRecordsData(sortedData.slice(0, pageSize));
-      }, [assignedRecords, JourneysortStatus, pageSize]);
-      
-      useEffect(() => {
+    }, [assignedRecords, JourneysortStatus, pageSize]);
+
+    useEffect(() => {
         const from = (page - 1) * pageSize;
         const to = from + pageSize;
-      
+
         const sortColumn = JourneysortStatus.columnAccessor || "date_of_journey";
         const sortedData = sortData(assignedRecords, sortColumn, JourneysortStatus.direction);
-      
+
         setAssignedRecordsData(sortedData.slice(from, to));
-      }, [page, pageSize, assignedRecords, JourneysortStatus]);
-      
-      useEffect(() => {
+    }, [page, pageSize, assignedRecords, JourneysortStatus]);
+
+    useEffect(() => {
         const filteredData = assignedRecords.filter((item) =>
-          Object.values(item).some((value) =>
-            value?.toString().toLowerCase().includes(search.toLowerCase())
-          )
+            Object.values(item).some((value) =>
+                value?.toString().toLowerCase().includes(search.toLowerCase())
+            )
         );
-      
+
         const sortColumn = JourneysortStatus.columnAccessor || "date_of_journey";
         const sortedData = sortData(filteredData, sortColumn, JourneysortStatus.direction);
-      
+
         setAssignedRecordsData(sortedData.slice(0, pageSize));
         setPage(1);
-      }, [search, assignedRecords, JourneysortStatus]);
+    }, [search, assignedRecords, JourneysortStatus]);
 
     const handleActionClick = (rowData: RowData) => {
         // Navigate to home page with data
@@ -501,36 +501,36 @@ const Train: React.FC = () => {
         }
     };
 
-     //Unassigned
-     useEffect(() => {
+    //Unassigned
+    useEffect(() => {
         const sortColumn = sortStatus.columnAccessor || "date_of_journey";
         const sortedData = sortData(unassignedRecords, sortColumn, JourneysortStatus.direction);
         setUnassignedRecordsData(sortedData.slice(0, pageSize));
-      }, [unassignedRecords, JourneysortStatus, pageSize]);
-      
-      useEffect(() => {
+    }, [unassignedRecords, JourneysortStatus, pageSize]);
+
+    useEffect(() => {
         const from = (page - 1) * pageSize;
         const to = from + pageSize;
-      
+
         const sortColumn = JourneysortStatus.columnAccessor || "date_of_journey";
         const sortedData = sortData(unassignedRecords, sortColumn, JourneysortStatus.direction);
-      
+
         setUnassignedRecordsData(sortedData.slice(from, to));
-      }, [page, pageSize, unassignedRecords, JourneysortStatus]);
-      
-      useEffect(() => {
+    }, [page, pageSize, unassignedRecords, JourneysortStatus]);
+
+    useEffect(() => {
         const filteredData = unassignedRecords.filter((item) =>
-          Object.values(item).some((value) =>
-            value?.toString().toLowerCase().includes(search.toLowerCase())
-          )
+            Object.values(item).some((value) =>
+                value?.toString().toLowerCase().includes(search.toLowerCase())
+            )
         );
-      
+
         const sortColumn = JourneysortStatus.columnAccessor || "date_of_journey";
         const sortedData = sortData(filteredData, sortColumn, JourneysortStatus.direction);
-      
+
         setUnassignedRecordsData(sortedData.slice(0, pageSize));
         setPage(1);
-      }, [search, unassignedRecords, JourneysortStatus]);
+    }, [search, unassignedRecords, JourneysortStatus]);
 
     const handleActionClick1 = (rowData: RowData) => {
         // Navigate to home page with data
@@ -586,37 +586,37 @@ const Train: React.FC = () => {
         }
     };
 
-  //Archived
-  useEffect(() => {
-    const sortColumn = sortStatus.columnAccessor || "booking_datetime";
-    const sortedData = sortData(archivedRecords, sortColumn, sortStatus.direction);
-    setArchivedRecordsData(sortedData.slice(0, pageSize));
-  }, [archivedRecords, sortStatus, pageSize]);
-  
-  useEffect(() => {
-    const from = (page - 1) * pageSize;
-    const to = from + pageSize;
-  
-    const sortColumn = sortStatus.columnAccessor || "booking_datetime";
-    const sortedData = sortData(archivedRecords, sortColumn, sortStatus.direction);
-  
-    setArchivedRecordsData(sortedData.slice(from, to));
-  }, [page, pageSize, archivedRecords, sortStatus]);
-  
-  useEffect(() => {
-    const filteredData = archivedRecords.filter((item) =>
-      Object.values(item).some((value) =>
-        value?.toString().toLowerCase().includes(search.toLowerCase())
-      )
-    );
-  
-    const sortColumn = sortStatus.columnAccessor || "booking_datetime";
-    const sortedData = sortData(filteredData, sortColumn, sortStatus.direction);
-  
-    setArchivedRecordsData(sortedData.slice(0, pageSize));
-    setPage(1);
-  }, [search, archivedRecords, sortStatus]);
-  
+    //Archived
+    useEffect(() => {
+        const sortColumn = sortStatus.columnAccessor || "booking_datetime";
+        const sortedData = sortData(archivedRecords, sortColumn, sortStatus.direction);
+        setArchivedRecordsData(sortedData.slice(0, pageSize));
+    }, [archivedRecords, sortStatus, pageSize]);
+
+    useEffect(() => {
+        const from = (page - 1) * pageSize;
+        const to = from + pageSize;
+
+        const sortColumn = sortStatus.columnAccessor || "booking_datetime";
+        const sortedData = sortData(archivedRecords, sortColumn, sortStatus.direction);
+
+        setArchivedRecordsData(sortedData.slice(from, to));
+    }, [page, pageSize, archivedRecords, sortStatus]);
+
+    useEffect(() => {
+        const filteredData = archivedRecords.filter((item) =>
+            Object.values(item).some((value) =>
+                value?.toString().toLowerCase().includes(search.toLowerCase())
+            )
+        );
+
+        const sortColumn = sortStatus.columnAccessor || "booking_datetime";
+        const sortedData = sortData(filteredData, sortColumn, sortStatus.direction);
+
+        setArchivedRecordsData(sortedData.slice(0, pageSize));
+        setPage(1);
+    }, [search, archivedRecords, sortStatus]);
+
     interface InputValuesType {
         fromdate: string; // Or Date, if you are using Date objects
         todate: string; // Or Date, if you are using Date objects
@@ -714,31 +714,31 @@ const Train: React.FC = () => {
         const sortColumn = sortStatus.columnAccessor || "booking_datetime";
         const sortedData = sortData(cancelledRecords, sortColumn, sortStatus.direction);
         setCancelledRecordsData(sortedData.slice(0, pageSize));
-      }, [cancelledRecords, sortStatus, pageSize]);
-      
-      useEffect(() => {
+    }, [cancelledRecords, sortStatus, pageSize]);
+
+    useEffect(() => {
         const from = (page - 1) * pageSize;
         const to = from + pageSize;
-      
+
         const sortColumn = sortStatus.columnAccessor || "booking_datetime";
         const sortedData = sortData(cancelledRecords, sortColumn, sortStatus.direction);
-      
+
         setCancelledRecordsData(sortedData.slice(from, to));
-      }, [page, pageSize, cancelledRecords, sortStatus]);
-      
-      useEffect(() => {
+    }, [page, pageSize, cancelledRecords, sortStatus]);
+
+    useEffect(() => {
         const filteredData = cancelledRecords.filter((item) =>
-          Object.values(item).some((value) =>
-            value?.toString().toLowerCase().includes(search.toLowerCase())
-          )
+            Object.values(item).some((value) =>
+                value?.toString().toLowerCase().includes(search.toLowerCase())
+            )
         );
-      
+
         const sortColumn = sortStatus.columnAccessor || "booking_datetime";
         const sortedData = sortData(filteredData, sortColumn, sortStatus.direction);
-      
+
         setCancelledRecordsData(sortedData.slice(0, pageSize));
         setPage(1);
-      }, [search, cancelledRecords, sortStatus]);
+    }, [search, cancelledRecords, sortStatus]);
     const handleActionClick3 = (rowData: RowData) => {
         // Navigate to home page with data
         navigate(`/Approver_2/Train/view/${rowData.id}`, { state: { rowData } });
@@ -789,37 +789,37 @@ const Train: React.FC = () => {
         }
     };
 
- //Spocapproval   
- useEffect(() => {
-    const sortColumn = sortStatus.columnAccessor || "booking_datetime";
-    const sortedData = sortData(spocapproRecords, sortColumn, sortStatus.direction);
-    setSpocapproRecordsData(sortedData.slice(0, pageSize));
-  }, [spocapproRecords, sortStatus, pageSize]);
-  
-  useEffect(() => {
-    const from = (page - 1) * pageSize;
-    const to = from + pageSize;
-  
-    const sortColumn = sortStatus.columnAccessor || "booking_datetime";
-    const sortedData = sortData(spocapproRecords, sortColumn, sortStatus.direction);
-  
-    setSpocapproRecordsData(sortedData.slice(from, to));
-  }, [page, pageSize, spocapproRecords, sortStatus]);
-  
-  useEffect(() => {
-    const filteredData = spocapproRecords.filter((item) =>
-      Object.values(item).some((value) =>
-        value?.toString().toLowerCase().includes(search.toLowerCase())
-      )
-    );
-  
-    const sortColumn = sortStatus.columnAccessor || "booking_datetime";
-    const sortedData = sortData(filteredData, sortColumn, sortStatus.direction);
-  
-    setSpocapproRecordsData(sortedData.slice(0, pageSize));
-    setPage(1);
-  }, [search, spocapproRecords, sortStatus]);
-  
+    //Spocapproval   
+    useEffect(() => {
+        const sortColumn = sortStatus.columnAccessor || "booking_datetime";
+        const sortedData = sortData(spocapproRecords, sortColumn, sortStatus.direction);
+        setSpocapproRecordsData(sortedData.slice(0, pageSize));
+    }, [spocapproRecords, sortStatus, pageSize]);
+
+    useEffect(() => {
+        const from = (page - 1) * pageSize;
+        const to = from + pageSize;
+
+        const sortColumn = sortStatus.columnAccessor || "booking_datetime";
+        const sortedData = sortData(spocapproRecords, sortColumn, sortStatus.direction);
+
+        setSpocapproRecordsData(sortedData.slice(from, to));
+    }, [page, pageSize, spocapproRecords, sortStatus]);
+
+    useEffect(() => {
+        const filteredData = spocapproRecords.filter((item) =>
+            Object.values(item).some((value) =>
+                value?.toString().toLowerCase().includes(search.toLowerCase())
+            )
+        );
+
+        const sortColumn = sortStatus.columnAccessor || "booking_datetime";
+        const sortedData = sortData(filteredData, sortColumn, sortStatus.direction);
+
+        setSpocapproRecordsData(sortedData.slice(0, pageSize));
+        setPage(1);
+    }, [search, spocapproRecords, sortStatus]);
+
 
     const handleActionClick4 = (rowData: RowData) => {
         // Navigate to home page with data
@@ -870,36 +870,36 @@ const Train: React.FC = () => {
             console.error('Error fetching data');
         }
     };
-  //admin   
-  useEffect(() => {
-    const sortColumn = sortStatus.columnAccessor || "booking_datetime";
-    const sortedData = sortData(adminapproRecords, sortColumn, sortStatus.direction);
-    setAdminapproRecordsData(sortedData.slice(0, pageSize));
-  }, [adminapproRecords, sortStatus, pageSize]);
-  
-  useEffect(() => {
-    const from = (page - 1) * pageSize;
-    const to = from + pageSize;
-  
-    const sortColumn = sortStatus.columnAccessor || "booking_datetime";
-    const sortedData = sortData(adminapproRecords, sortColumn, sortStatus.direction);
-  
-    setAdminapproRecordsData(sortedData.slice(from, to));
-  }, [page, pageSize, adminapproRecords, sortStatus]);
-  
-  useEffect(() => {
-    const filteredData = adminapproRecords.filter((item) =>
-      Object.values(item).some((value) =>
-        value?.toString().toLowerCase().includes(search.toLowerCase())
-      )
-    );
-  
-    const sortColumn = sortStatus.columnAccessor || "booking_datetime";
-    const sortedData = sortData(filteredData, sortColumn, sortStatus.direction);
-  
-    setAdminapproRecordsData(sortedData.slice(0, pageSize));
-    setPage(1);
-  }, [search, adminapproRecords, sortStatus]);
+    //admin   
+    useEffect(() => {
+        const sortColumn = sortStatus.columnAccessor || "booking_datetime";
+        const sortedData = sortData(adminapproRecords, sortColumn, sortStatus.direction);
+        setAdminapproRecordsData(sortedData.slice(0, pageSize));
+    }, [adminapproRecords, sortStatus, pageSize]);
+
+    useEffect(() => {
+        const from = (page - 1) * pageSize;
+        const to = from + pageSize;
+
+        const sortColumn = sortStatus.columnAccessor || "booking_datetime";
+        const sortedData = sortData(adminapproRecords, sortColumn, sortStatus.direction);
+
+        setAdminapproRecordsData(sortedData.slice(from, to));
+    }, [page, pageSize, adminapproRecords, sortStatus]);
+
+    useEffect(() => {
+        const filteredData = adminapproRecords.filter((item) =>
+            Object.values(item).some((value) =>
+                value?.toString().toLowerCase().includes(search.toLowerCase())
+            )
+        );
+
+        const sortColumn = sortStatus.columnAccessor || "booking_datetime";
+        const sortedData = sortData(filteredData, sortColumn, sortStatus.direction);
+
+        setAdminapproRecordsData(sortedData.slice(0, pageSize));
+        setPage(1);
+    }, [search, adminapproRecords, sortStatus]);
 
     const handleActionClick5 = (rowData: RowData) => {
         // Navigate to home page with data
@@ -950,36 +950,36 @@ const Train: React.FC = () => {
             console.error('Error fetching data');
         }
     };
- //Unbilled   
- useEffect(() => {
-    const sortColumn = sortStatus.columnAccessor || "booking_datetime";
-    const sortedData = sortData(unbilledRecords, sortColumn, sortStatus.direction);
-    setUnbilledRecordsData(sortedData.slice(0, pageSize));
-  }, [unbilledRecords, sortStatus, pageSize]);
-  
-  useEffect(() => {
-    const from = (page - 1) * pageSize;
-    const to = from + pageSize;
-  
-    const sortColumn = sortStatus.columnAccessor || "booking_datetime";
-    const sortedData = sortData(unbilledRecords, sortColumn, sortStatus.direction);
-  
-    setUnbilledRecordsData(sortedData.slice(from, to));
-  }, [page, pageSize, unbilledRecords, sortStatus]);
-  
-  useEffect(() => {
-    const filteredData = unbilledRecords.filter((item) =>
-      Object.values(item).some((value) =>
-        value?.toString().toLowerCase().includes(search.toLowerCase())
-      )
-    );
-  
-    const sortColumn = sortStatus.columnAccessor || "booking_datetime";
-    const sortedData = sortData(filteredData, sortColumn, sortStatus.direction);
-  
-    setUnbilledRecordsData(sortedData.slice(0, pageSize));
-    setPage(1);
-  }, [search, unbilledRecords, sortStatus]);
+    //Unbilled   
+    useEffect(() => {
+        const sortColumn = sortStatus.columnAccessor || "booking_datetime";
+        const sortedData = sortData(unbilledRecords, sortColumn, sortStatus.direction);
+        setUnbilledRecordsData(sortedData.slice(0, pageSize));
+    }, [unbilledRecords, sortStatus, pageSize]);
+
+    useEffect(() => {
+        const from = (page - 1) * pageSize;
+        const to = from + pageSize;
+
+        const sortColumn = sortStatus.columnAccessor || "booking_datetime";
+        const sortedData = sortData(unbilledRecords, sortColumn, sortStatus.direction);
+
+        setUnbilledRecordsData(sortedData.slice(from, to));
+    }, [page, pageSize, unbilledRecords, sortStatus]);
+
+    useEffect(() => {
+        const filteredData = unbilledRecords.filter((item) =>
+            Object.values(item).some((value) =>
+                value?.toString().toLowerCase().includes(search.toLowerCase())
+            )
+        );
+
+        const sortColumn = sortStatus.columnAccessor || "booking_datetime";
+        const sortedData = sortData(filteredData, sortColumn, sortStatus.direction);
+
+        setUnbilledRecordsData(sortedData.slice(0, pageSize));
+        setPage(1);
+    }, [search, unbilledRecords, sortStatus]);
 
     const handleActionClick6 = (rowData: RowData) => {
         // Navigate to home page with data
@@ -1035,31 +1035,31 @@ const Train: React.FC = () => {
         const sortColumn = sortStatus.columnAccessor || "booking_datetime";
         const sortedData = sortData(pendingRecords, sortColumn, sortStatus.direction);
         setPendingRecordsData(sortedData.slice(0, pageSize));
-      }, [pendingRecords, sortStatus, pageSize]);
-      
-      useEffect(() => {
+    }, [pendingRecords, sortStatus, pageSize]);
+
+    useEffect(() => {
         const from = (page - 1) * pageSize;
         const to = from + pageSize;
-      
+
         const sortColumn = sortStatus.columnAccessor || "booking_datetime";
         const sortedData = sortData(pendingRecords, sortColumn, sortStatus.direction);
-      
+
         setPendingRecordsData(sortedData.slice(from, to));
-      }, [page, pageSize, pendingRecords, sortStatus]);
-      
-      useEffect(() => {
+    }, [page, pageSize, pendingRecords, sortStatus]);
+
+    useEffect(() => {
         const filteredData = pendingRecords.filter((item) =>
-          Object.values(item).some((value) =>
-            value?.toString().toLowerCase().includes(search.toLowerCase())
-          )
+            Object.values(item).some((value) =>
+                value?.toString().toLowerCase().includes(search.toLowerCase())
+            )
         );
-      
+
         const sortColumn = sortStatus.columnAccessor || "booking_datetime";
         const sortedData = sortData(filteredData, sortColumn, sortStatus.direction);
-      
+
         setPendingRecordsData(sortedData.slice(0, pageSize));
         setPage(1);
-      }, [search, pendingRecords, sortStatus]);
+    }, [search, pendingRecords, sortStatus]);
 
     const handleActionClick7 = (rowData: RowData) => {
         // Navigate to home page with data
@@ -1109,37 +1109,37 @@ const Train: React.FC = () => {
             console.error('Error fetching data');
         }
     };
-     //billunpiad
-     useEffect(() => {
+    //billunpiad
+    useEffect(() => {
         const sortColumn = sortStatus.columnAccessor || "booking_datetime";
         const sortedData = sortData(billunpaidRecords, sortColumn, sortStatus.direction);
         setBillunpaidRecordsData(sortedData.slice(0, pageSize));
-      }, [billunpaidRecords, sortStatus, pageSize]);
-      
-      useEffect(() => {
+    }, [billunpaidRecords, sortStatus, pageSize]);
+
+    useEffect(() => {
         const from = (page - 1) * pageSize;
         const to = from + pageSize;
-      
+
         const sortColumn = sortStatus.columnAccessor || "booking_datetime";
         const sortedData = sortData(billunpaidRecords, sortColumn, sortStatus.direction);
-      
+
         setBillunpaidRecordsData(sortedData.slice(from, to));
-      }, [page, pageSize, billunpaidRecords, sortStatus]);
-      
-      useEffect(() => {
+    }, [page, pageSize, billunpaidRecords, sortStatus]);
+
+    useEffect(() => {
         const filteredData = billunpaidRecords.filter((item) =>
-          Object.values(item).some((value) =>
-            value?.toString().toLowerCase().includes(search.toLowerCase())
-          )
+            Object.values(item).some((value) =>
+                value?.toString().toLowerCase().includes(search.toLowerCase())
+            )
         );
-      
+
         const sortColumn = sortStatus.columnAccessor || "booking_datetime";
         const sortedData = sortData(filteredData, sortColumn, sortStatus.direction);
-      
+
         setBillunpaidRecordsData(sortedData.slice(0, pageSize));
         setPage(1);
-      }, [search, billunpaidRecords, sortStatus]);
-      
+    }, [search, billunpaidRecords, sortStatus]);
+
     const handleActionClick8 = (rowData: RowData) => {
         // Navigate to home page with data
         navigate(`/Approver_2/Train/view/${rowData.id}`, { state: { rowData } });
@@ -1189,37 +1189,37 @@ const Train: React.FC = () => {
             console.error('Error fetching data');
         }
     };
-   
+
     //Billpaid
     useEffect(() => {
         const sortColumn = sortStatus.columnAccessor || "booking_datetime";
         const sortedData = sortData(billpaidRecords, sortColumn, sortStatus.direction);
         setBillpaidRecordsData(sortedData.slice(0, pageSize));
-      }, [billpaidRecords, sortStatus, pageSize]);
-      
-      useEffect(() => {
+    }, [billpaidRecords, sortStatus, pageSize]);
+
+    useEffect(() => {
         const from = (page - 1) * pageSize;
         const to = from + pageSize;
-      
+
         const sortColumn = sortStatus.columnAccessor || "booking_datetime";
         const sortedData = sortData(billpaidRecords, sortColumn, sortStatus.direction);
-      
+
         setBillpaidRecordsData(sortedData.slice(from, to));
-      }, [page, pageSize, billpaidRecords, sortStatus]);
-      
-      useEffect(() => {
+    }, [page, pageSize, billpaidRecords, sortStatus]);
+
+    useEffect(() => {
         const filteredData = billpaidRecords.filter((item) =>
-          Object.values(item).some((value) =>
-            value?.toString().toLowerCase().includes(search.toLowerCase())
-          )
+            Object.values(item).some((value) =>
+                value?.toString().toLowerCase().includes(search.toLowerCase())
+            )
         );
-      
+
         const sortColumn = sortStatus.columnAccessor || "booking_datetime";
         const sortedData = sortData(filteredData, sortColumn, sortStatus.direction);
-      
+
         setBillpaidRecordsData(sortedData.slice(0, pageSize));
         setPage(1);
-      }, [search, billpaidRecords, sortStatus]);
+    }, [search, billpaidRecords, sortStatus]);
     const handleActionClick9 = (rowData: RowData) => {
         // Navigate to home page with data
         navigate(`/Approver_2/Train/view/${rowData.id}`, { state: { rowData } });
@@ -1465,6 +1465,11 @@ const Train: React.FC = () => {
         if (!text) return 'NA'; // Handle null/undefined cases
         return text.charAt(0).toUpperCase() + text.slice(1);
     }
+    const replaceBrTag = (text: any) => {
+        if (!text) return ""; // Return empty string if text is null or undefined
+        return String(text).replace(/,/g, '<br/>');
+    };
+
     return (
         <div>
             <div className="mb-5">
@@ -1665,7 +1670,7 @@ const Train: React.FC = () => {
                 <div className="panel">
                     {/* <h5 className="font-semibold text-xs dark:text-white-light">Taxi</h5> */}
                     <Tab.Group>
-                        <Tab.List className="mt-3 flex  justify-center border-b border-white-light dark:border-[#191e3a]">
+                        {/* <Tab.List className="mt-3 flex  justify-center border-b border-white-light dark:border-[#191e3a]">
                             <Tab as={Fragment}>
                                 {({ selected }) => (
                                     <button
@@ -1686,11 +1691,42 @@ const Train: React.FC = () => {
                                     </button>
                                 )}
                             </Tab>
+                        </Tab.List> */}
+                        <Tab.List className="mt-3 flex justify-center border-b border-white-light gap-1 dark:border-[#191e3a] ">
+                        <Tab as={Fragment}>
+                                            {({ selected }) => (
+                                                <button
+                                                    className={`relative font-bold  px-4 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out 
+                                                        ${selected
+                                                            ? 'bg-gradient-to-r from-[#6d54f3] via-[#785eff] to-[#8a71ff] text-white shadow-md border-b-2 border-white dark:border-b-black'
+                                                            : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] hover:border-[#785eff]'
+                                                        }`}
+                                    >
+                                        Train Bookings
+                                        {selected && <span className="absolute bottom-0 left-0 w-full h-[3px] bg-[#785eff] transition-all duration-300"></span>}
+                                    </button>
+                                )}
+                            </Tab>
+                            <Tab as={Fragment}>
+                                            {({ selected }) => (
+                                                <button
+                                                    className={`relative font-bold px-4 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out 
+                                                        ${selected
+                                                            ? 'bg-gradient-to-r from-[#6d54f3] via-[#785eff] to-[#8a71ff] text-white shadow-md border-b-2 border-white dark:border-b-black'
+                                                            : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] hover:border-[#785eff]'
+                                                        }`}
+                                    >
+                                        Train Invoices
+                                        {selected && <span className="absolute bottom-0 left-0 w-full h-[3px] bg-[#785eff] transition-all duration-300"></span>}
+                                    </button>
+                                )}
+                            </Tab>
                         </Tab.List>
+
                         <Tab.Panels>
                             <Tab.Panel>
                                 <Tab.Group>
-                                    <Tab.List className="mt-3 flex  border-b border-white-light dark:border-[#191e3a]">
+                                    {/* <Tab.List className="mt-3 flex  border-b border-white-light dark:border-[#191e3a]">
                                         <Tab as={Fragment}>
                                             {({ selected }) => (
                                                 <button
@@ -1735,7 +1771,66 @@ const Train: React.FC = () => {
                                                 </button>
                                             )}
                                         </Tab>
+                                    </Tab.List> */}
+                                    <Tab.List className="mt-3 flex border-b border-white-light gap-1 dark:border-[#191e3a]">
+                                        <Tab as={Fragment}>
+                                            {({ selected }) => (
+                                                <button
+                                                    className={`relative font-bold text-xs px-4 py-2 lg:p-3.5 lg:py-2  transition-all duration-300 ease-in-out 
+                ${selected
+                                                            ? 'bg-gradient-to-r from-[#6d54f3] via-[#785eff] to-[#8a71ff] text-white shadow-md border-b-2 border-white dark:border-b-black'
+                                                            : ' border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] hover:border-[#785eff]'
+                                                        }`}
+                                                >
+                                                    Active Bookings: Unassigned
+                                                    {selected && <span className="absolute bottom-0 left-0 w-full h-[3px] bg-[#785eff] rounded-t-md transition-all duration-300"></span>}
+                                                </button>
+                                            )}
+                                        </Tab>
+                                        <Tab as={Fragment}>
+                                            {({ selected }) => (
+                                                <button
+                                                    className={`relative font-bold text-xs px-4 py-2 lg:p-3.5 lg:py-2  transition-all duration-300 ease-in-out 
+                ${selected
+                                                            ? 'bg-gradient-to-r from-[#6d54f3] via-[#785eff] to-[#8a71ff] text-white shadow-md border-b-2 border-white dark:border-b-black'
+                                                            : ' border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] hover:border-[#785eff]'
+                                                        }`}
+                                                >
+                                                    Active Bookings: Assigned
+                                                    {selected && <span className="absolute bottom-0 left-0 w-full h-[3px] bg-[#785eff] rounded-t-md transition-all duration-300"></span>}
+                                                </button>
+                                            )}
+                                        </Tab>
+                                        <Tab as={Fragment}>
+                                            {({ selected }) => (
+                                                <button
+                                                    className={`relative font-bold text-xs px-4 py-2 lg:p-3.5 lg:py-2  transition-all duration-300 ease-in-out 
+                ${selected
+                                                            ? 'bg-gradient-to-r from-[#6d54f3] via-[#785eff] to-[#8a71ff] text-white shadow-md border-b-2 border-white dark:border-b-black'
+                                                            : ' border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] hover:border-[#785eff]'
+                                                        }`}
+                                                >
+                                                    Archived Bookings
+                                                    {selected && <span className="absolute bottom-0 left-0 w-full h-[3px] bg-[#785eff] rounded-t-md transition-all duration-300"></span>}
+                                                </button>
+                                            )}
+                                        </Tab>
+                                        <Tab as={Fragment}>
+                                            {({ selected }) => (
+                                                <button
+                                                    className={`relative font-bold text-xs px-4 py-2 lg:p-3.5 lg:py-2  transition-all duration-300 ease-in-out 
+                                                    ${selected
+                                                            ? 'bg-gradient-to-r from-[#6d54f3] via-[#785eff] to-[#8a71ff] text-white  shadow-md border-b-2 border-white dark:border-b-black'
+                                                            : ' border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] hover:border-[#785eff]'
+                                                        }`}
+                                                >
+                                                    Cancelled / Rejected Bookings
+                                                    {selected && <span className="absolute bottom-0 left-0 w-full h-[3px] bg-[#785eff] rounded-t-md transition-all duration-300"></span>}
+                                                </button>
+                                            )}
+                                        </Tab>
                                     </Tab.List>
+
                                     <Tab.Panels>
                                         <Tab.Panel>
                                             <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5 mt-6">
@@ -1746,7 +1841,7 @@ const Train: React.FC = () => {
                                                         </button>
                                                     </div> */}
 
-                                                    <input type="text" className="form-input w-full" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
+                                                    <input type="text" className="form-input w-full shadow" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
                                                 </div>
                                             </div>
                                             {loading ? ( // Display loader if loading state is true
@@ -1754,10 +1849,11 @@ const Train: React.FC = () => {
                                                     <IconLoader className="w-full h-12 animate-[spin_2s_linear_infinite] inline-block align-middle ltr:ml-2 rtl:mr-2 shrink-0" />
                                                 </div>
                                             ) : (
-                                                <div className="datatables">
-                                                    <DataTable
-                                                        highlightOnHover
-                                                        className="responsive-table whitespace-nowrap table-striped table-hover table-bordered table-compact"
+                                                <div className="datatables pt-0 bg-white dark:bg-[#191e3a]">
+                                                <DataTable
+                                                    highlightOnHover
+                                                    className="responsive-table whitespace-nowrap shadow-md table-striped table-hover table-bordered table-compact
+                                                               border border-gray-300 dark:border-[#2c365d] rounded-sm overflow-hidden"
                                                         records={unassignedrecordsData}
                                                         columns={[
                                                             {
@@ -1805,19 +1901,38 @@ const Train: React.FC = () => {
 
                                                             {
                                                                 accessor: 'user_name',
-                                                                title: 'SPOC Name',
+                                                                title: 'Spoc Name',
                                                                 sortable: true,
                                                                 render: (row) => {
                                                                     const isMobileView = window.innerWidth <= 768;
                                                                     if (isMobileView) {
                                                                         return (
                                                                             <div className="table-row">
-                                                                                <span className="label">SPOC Name </span>
+                                                                                <span className="label">Spoc Name </span>
                                                                                 <span className="data">{row.user_name}</span>
                                                                             </div>
                                                                         );
                                                                     } else {
                                                                         return row.user_name; // or return an empty string, or a different JSX element
+                                                                    }
+                                                                },
+                                                            },
+                                                            {
+                                                                accessor: 'passenger_details',
+                                                                title: 'Passenger Names',
+                                                                sortable: true,
+                                                                render: (row) => {
+                                                                    const isMobileView = window.innerWidth <= 768;
+                                                                    const passengerDetails = replaceBrTag(row.passenger_details);
+                                                                    if (isMobileView) {
+                                                                        return (
+                                                                            <div className="table-row">
+                                                                                <span className="label">Passenger Names </span>
+                                                                                <span className="data" dangerouslySetInnerHTML={{ __html: passengerDetails }}></span>
+                                                                            </div>
+                                                                        );
+                                                                    } else {
+                                                                        return <span dangerouslySetInnerHTML={{ __html: passengerDetails }}></span>; // or return an empty string, or a different JSX element
                                                                     }
                                                                 },
                                                             },
@@ -2049,7 +2164,7 @@ const Train: React.FC = () => {
                                                         </button>
                                                     </div> */}
 
-                                                    <input type="text" className="form-input w-full" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
+                                                    <input type="text" className="form-input w-full shadow" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
                                                 </div>
                                             </div>
                                             {loading ? ( // Display loader if loading state is true
@@ -2057,10 +2172,11 @@ const Train: React.FC = () => {
                                                     <IconLoader className="w-full h-12 animate-[spin_2s_linear_infinite] inline-block align-middle ltr:ml-2 rtl:mr-2 shrink-0" />
                                                 </div>
                                             ) : (
-                                                <div className="datatables">
-                                                    <DataTable
-                                                        highlightOnHover
-                                                        className="responsive-table whitespace-nowrap table-striped table-hover table-bordered table-compact"
+                                                <div className="datatables pt-0 bg-white dark:bg-[#191e3a]">
+                                                <DataTable
+                                                    highlightOnHover
+                                                    className="responsive-table whitespace-nowrap shadow-md table-striped table-hover table-bordered table-compact
+                                                               border border-gray-300 dark:border-[#2c365d] rounded-sm overflow-hidden"
                                                         records={assignedrecordsData}
                                                         columns={[
                                                             {
@@ -2107,19 +2223,38 @@ const Train: React.FC = () => {
                                                             },
                                                             {
                                                                 accessor: 'user_name',
-                                                                title: 'SPOC Name',
+                                                                title: 'Spoc Name',
                                                                 sortable: true,
                                                                 render: (row) => {
                                                                     const isMobileView = window.innerWidth <= 768;
                                                                     if (isMobileView) {
                                                                         return (
                                                                             <div className="table-row">
-                                                                                <span className="label">SPOC Name </span>
+                                                                                <span className="label">Spoc Name </span>
                                                                                 <span className="data">{row.user_name}</span>
                                                                             </div>
                                                                         );
                                                                     } else {
                                                                         return row.user_name; // or return an empty string, or a different JSX element
+                                                                    }
+                                                                },
+                                                            },
+                                                            {
+                                                                accessor: 'passenger_details',
+                                                                title: 'Passenger Names',
+                                                                sortable: true,
+                                                                render: (row) => {
+                                                                    const isMobileView = window.innerWidth <= 768;
+                                                                    const passengerDetails = replaceBrTag(row.passenger_details);
+                                                                    if (isMobileView) {
+                                                                        return (
+                                                                            <div className="table-row">
+                                                                                <span className="label">Passenger Names </span>
+                                                                                <span className="data" dangerouslySetInnerHTML={{ __html: passengerDetails }}></span>
+                                                                            </div>
+                                                                        );
+                                                                    } else {
+                                                                        return <span dangerouslySetInnerHTML={{ __html: passengerDetails }}></span>; // or return an empty string, or a different JSX element
                                                                     }
                                                                 },
                                                             },
@@ -2245,7 +2380,7 @@ const Train: React.FC = () => {
                                                         </button>
                                                     </div> */}
 
-                                                    <input type="text" className="form-input w-full" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
+                                                    <input type="text" className="form-input w-full shadow" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
                                                 </div>
                                             </div>
                                             {loading ? ( // Display loader if loading state is true
@@ -2253,10 +2388,11 @@ const Train: React.FC = () => {
                                                     <IconLoader className="w-full h-12 animate-[spin_2s_linear_infinite] inline-block align-middle ltr:ml-2 rtl:mr-2 shrink-0" />
                                                 </div>
                                             ) : (
-                                                <div className="datatables">
-                                                    <DataTable
-                                                        highlightOnHover
-                                                        className="responsive-table whitespace-nowrap table-striped table-hover table-bordered table-compact"
+                                                <div className="datatables pt-0 bg-white dark:bg-[#191e3a]">
+                                                <DataTable
+                                                    highlightOnHover
+                                                    className="responsive-table whitespace-nowrap shadow-md table-striped table-hover table-bordered table-compact
+                                                               border border-gray-300 dark:border-[#2c365d] rounded-sm overflow-hidden"
                                                         records={archivedrecordsData}
                                                         columns={[
                                                             {
@@ -2303,19 +2439,38 @@ const Train: React.FC = () => {
                                                             },
                                                             {
                                                                 accessor: 'user_name',
-                                                                title: 'SPOC Name',
+                                                                title: 'Spoc Name',
                                                                 sortable: true,
                                                                 render: (row) => {
                                                                     const isMobileView = window.innerWidth <= 768;
                                                                     if (isMobileView) {
                                                                         return (
                                                                             <div className="table-row">
-                                                                                <span className="label">SPOC Name </span>
+                                                                                <span className="label">Spoc Name </span>
                                                                                 <span className="data">{row.user_name}</span>
                                                                             </div>
                                                                         );
                                                                     } else {
                                                                         return row.user_name; // or return an empty string, or a different JSX element
+                                                                    }
+                                                                },
+                                                            },
+                                                            {
+                                                                accessor: 'passenger_details',
+                                                                title: 'Passenger Names',
+                                                                sortable: true,
+                                                                render: (row) => {
+                                                                    const isMobileView = window.innerWidth <= 768;
+                                                                    const passengerDetails = replaceBrTag(row.passenger_details);
+                                                                    if (isMobileView) {
+                                                                        return (
+                                                                            <div className="table-row">
+                                                                                <span className="label">Passenger Names </span>
+                                                                                <span className="data" dangerouslySetInnerHTML={{ __html: passengerDetails }}></span>
+                                                                            </div>
+                                                                        );
+                                                                    } else {
+                                                                        return <span dangerouslySetInnerHTML={{ __html: passengerDetails }}></span>; // or return an empty string, or a different JSX element
                                                                     }
                                                                 },
                                                             },
@@ -2497,7 +2652,7 @@ const Train: React.FC = () => {
                                                         </button>
                                                     </div> */}
 
-                                                    <input type="text" className="form-input w-full" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
+                                                    <input type="text" className="form-input w-full shadow" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
                                                 </div>
                                             </div>
                                             {loading ? ( // Display loader if loading state is true
@@ -2505,11 +2660,11 @@ const Train: React.FC = () => {
                                                     <IconLoader className="w-full h-12 animate-[spin_2s_linear_infinite] inline-block align-middle ltr:ml-2 rtl:mr-2 shrink-0" />
                                                 </div>
                                             ) : (
-                                                <div className="datatables">
-                                                    <DataTable
-                                                        striped
-                                                        highlightOnHover
-                                                        className="responsive-table whitespace-nowrap table-striped table-hover table-bordered table-compact"
+                                                <div className="datatables pt-0 bg-white dark:bg-[#191e3a]">
+                                                <DataTable
+                                                    highlightOnHover
+                                                    className="responsive-table whitespace-nowrap shadow-md table-striped table-hover table-bordered table-compact
+                                                               border border-gray-300 dark:border-[#2c365d] rounded-sm overflow-hidden"
                                                         records={cancelledrecordsData}
                                                         columns={[
                                                             {
@@ -2556,19 +2711,38 @@ const Train: React.FC = () => {
                                                             },
                                                             {
                                                                 accessor: 'user_name',
-                                                                title: 'SPOC Name',
+                                                                title: 'Spoc Name',
                                                                 sortable: true,
                                                                 render: (row) => {
                                                                     const isMobileView = window.innerWidth <= 768;
                                                                     if (isMobileView) {
                                                                         return (
                                                                             <div className="table-row">
-                                                                                <span className="label">SPOC Name </span>
+                                                                                <span className="label">Spoc Name </span>
                                                                                 <span className="data">{row.user_name}</span>
                                                                             </div>
                                                                         );
                                                                     } else {
                                                                         return row.user_name; // or return an empty string, or a different JSX element
+                                                                    }
+                                                                },
+                                                            },
+                                                            {
+                                                                accessor: 'passenger_details',
+                                                                title: 'Passenger Names',
+                                                                sortable: true,
+                                                                render: (row) => {
+                                                                    const isMobileView = window.innerWidth <= 768;
+                                                                    const passengerDetails = replaceBrTag(row.passenger_details);
+                                                                    if (isMobileView) {
+                                                                        return (
+                                                                            <div className="table-row">
+                                                                                <span className="label">Passenger Names </span>
+                                                                                <span className="data" dangerouslySetInnerHTML={{ __html: passengerDetails }}></span>
+                                                                            </div>
+                                                                        );
+                                                                    } else {
+                                                                        return <span dangerouslySetInnerHTML={{ __html: passengerDetails }}></span>; // or return an empty string, or a different JSX element
                                                                     }
                                                                 },
                                                             },
@@ -2748,72 +2922,107 @@ const Train: React.FC = () => {
                             </Tab.Panel>
                             <Tab.Panel>
                                 <Tab.Group>
-                                    <Tab.List className="mt-3 flex  border-b border-white-light dark:border-[#191e3a]">
+                                    <Tab.List className="mt-3 flex border-b border-white-light gap-1 dark:border-[#191e3a]">
                                         <Tab as={Fragment}>
                                             {({ selected }) => (
                                                 <button
-                                                    className={`${selected ? '!border-white-light !border-b-white nav-color theme_color !outline-none dark:!border-[#191e3a] dark:!border-b-black' : ''
-                                                        } font-bold dark:hover:border-b-black -mb-[1px] block border border-transparent  lg:p-3.5 lg:py-2 lg:p-2 p-1 hover:border-white-light hover:border-b-white text-xs`}
+                                                    className={`relative font-bold text-xs px-4 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out 
+                                                        ${selected
+                                                            ? 'bg-gradient-to-r from-[#6d54f3] via-[#785eff] to-[#8a71ff] text-white shadow-md border-b-2 border-white dark:border-b-black'
+                                                            : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] hover:border-[#785eff]'
+                                                        }`}
                                                     onClick={() => handleTabClick('1')}
                                                 >
                                                     Unbilled | Pending SPOC Approval
+                                                    {selected && (
+                                                        <span className="absolute bottom-0 left-0 w-full h-[3px] bg-[#785eff] rounded-t-md transition-all duration-300"></span>
+                                                    )}
                                                 </button>
                                             )}
                                         </Tab>
+
                                         <Tab as={Fragment}>
                                             {({ selected }) => (
                                                 <button
-                                                    className={`${selected ? '!border-white-light !border-b-white nav-color theme_color !outline-none dark:!border-[#191e3a] dark:!border-b-black' : ''
-                                                        } font-bold dark:hover:border-b-black -mb-[1px] block border border-transparent  lg:p-3.5 lg:py-2 lg:p-2 p-1 hover:border-white-light hover:border-b-white text-xs`}
+                                                    className={`relative font-bold text-xs px-4 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out 
+                                                        ${selected
+                                                            ? 'bg-gradient-to-r from-[#6d54f3] via-[#785eff] to-[#8a71ff] text-white shadow-md border-b-2 border-white dark:border-b-black'
+                                                            : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] hover:border-[#785eff]'
+                                                        }`}
                                                     onClick={() => handleTabClick('2')}
                                                 >
                                                     Unbilled | Pending Admin Approval
+                                                    {selected && (
+                                                        <span className="absolute bottom-0 left-0 w-full h-[3px] bg-[#785eff] rounded-t-md transition-all duration-300"></span>
+                                                    )}
                                                 </button>
                                             )}
                                         </Tab>
                                         <Tab as={Fragment}>
                                             {({ selected }) => (
                                                 <button
-                                                    className={`${selected ? '!border-white-light !border-b-white nav-color theme_color !outline-none dark:!border-[#191e3a] dark:!border-b-black' : ''
-                                                        } font-bold dark:hover:border-b-black -mb-[1px] block border border-transparent  lg:p-3.5 lg:py-2 lg:p-2 p-1 hover:border-white-light hover:border-b-white text-xs`}
+                                                    className={`relative font-bold text-xs px-4 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out 
+                                                        ${selected
+                                                            ? 'bg-gradient-to-r from-[#6d54f3] via-[#785eff] to-[#8a71ff] text-white shadow-md border-b-2 border-white dark:border-b-black'
+                                                            : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] hover:border-[#785eff]'
+                                                        }`}
                                                     onClick={() => handleTabClick('6')}
                                                 >
                                                     Unbilled | Cleared For Billing
+                                                    {selected && (
+                                                        <span className="absolute bottom-0 left-0 w-full h-[3px] bg-[#785eff] rounded-t-md transition-all duration-300"></span>
+                                                    )}
                                                 </button>
                                             )}
                                         </Tab>
                                         <Tab as={Fragment}>
                                             {({ selected }) => (
                                                 <button
-                                                    className={`${selected ? '!border-white-light !border-b-white nav-color theme_color !outline-none dark:!border-[#191e3a] dark:!border-b-black' : ''
-                                                        } font-bold dark:hover:border-b-black -mb-[1px] block border border-transparent  lg:p-3.5 lg:py-2 p-2 hover:border-white-light hover:border-b-white text-xs`}
+                                                    className={`relative font-bold text-xs px-4 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out 
+                                                        ${selected
+                                                            ? 'bg-gradient-to-r from-[#6d54f3] via-[#785eff] to-[#8a71ff] text-white shadow-md border-b-2 border-white dark:border-b-black'
+                                                            : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] hover:border-[#785eff]'
+                                                        }`}
                                                     onClick={() => handleTabClick('3')}
                                                 >
                                                     Pending | Under Correction / Comments
+                                                    {selected && (
+                                                        <span className="absolute bottom-0 left-0 w-full h-[3px] bg-[#785eff] rounded-t-md transition-all duration-300"></span>
+                                                    )}
                                                 </button>
                                             )}
                                         </Tab>
                                         <Tab as={Fragment}>
                                             {({ selected }) => (
                                                 <button
-                                                    className={`${selected ? '!border-white-light !border-b-white nav-color theme_color !outline-none dark:!border-[#191e3a] dark:!border-b-black ' : ''
-                                                        } font-bold
-                                            dark:hover:border-b-black' -mb-[1px] block border border-transparent  lg:p-3.5 lg:py-2 p-2 hover:border-white-light hover:border-b-white text-xs`}
+                                                    className={`relative font-bold text-xs px-4 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out 
+                                                        ${selected
+                                                            ? 'bg-gradient-to-r from-[#6d54f3] via-[#785eff] to-[#8a71ff] text-white shadow-md border-b-2 border-white dark:border-b-black'
+                                                            : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] hover:border-[#785eff]'
+                                                        }`}
                                                     onClick={() => handleTabClick('4')}
                                                 >
                                                     Billed | Unpaid
+                                                    {selected && (
+                                                        <span className="absolute bottom-0 left-0 w-full h-[3px] bg-[#785eff] rounded-t-md transition-all duration-300"></span>
+                                                    )}
                                                 </button>
                                             )}
                                         </Tab>
                                         <Tab as={Fragment}>
                                             {({ selected }) => (
                                                 <button
-                                                    className={`${selected ? '!border-white-light !border-b-white nav-color theme_color !outline-none dark:!border-[#191e3a] dark:!border-b-black ' : ''
-                                                        } font-bold
-                                            dark:hover:border-b-black' -mb-[1px] block border border-transparent  lg:p-3.5 lg:py-2 p-2 hover:border-white-light hover:border-b-white text-xs`}
+                                                    className={`relative font-bold text-xs px-4 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out 
+                                                        ${selected
+                                                            ? 'bg-gradient-to-r from-[#6d54f3] via-[#785eff] to-[#8a71ff] text-white shadow-md border-b-2 border-white dark:border-b-black'
+                                                            : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] hover:border-[#785eff]'
+                                                        }`}
                                                     onClick={() => handleTabClick('5')}
                                                 >
                                                     Billed | Paid
+                                                    {selected && (
+                                                        <span className="absolute bottom-0 left-0 w-full h-[3px] bg-[#785eff] rounded-t-md transition-all duration-300"></span>
+                                                    )}
                                                 </button>
                                             )}
                                         </Tab>
@@ -2828,13 +3037,14 @@ const Train: React.FC = () => {
                                                         </button>
                                                     </div> */}
 
-                                                    <input type="text" className="form-input w-full" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
+                                                    <input type="text" className="form-input w-full shadow" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
                                                 </div>
                                             </div>
-                                            <div className="datatables">
+                                            <div className="datatables pt-0 bg-white dark:bg-[#191e3a]">
                                                 <DataTable
                                                     highlightOnHover
-                                                    className={`${isRtl ? 'responsive-table whitespace-wrap table-hover' : 'responsive-table whitespace-wrap table-hover'}`}
+                                                    className="responsive-table whitespace-nowrap shadow-md table-striped table-hover table-bordered table-compact
+                                                               border border-gray-300 dark:border-[#2c365d] rounded-sm overflow-hidden"
                                                     records={spocapprorecordsData}
                                                     columns={[
                                                         {
@@ -2882,19 +3092,38 @@ const Train: React.FC = () => {
 
                                                         {
                                                             accessor: 'user_name',
-                                                            title: 'SPOC Name',
+                                                            title: 'Spoc Name',
                                                             sortable: true,
                                                             render: (row) => {
                                                                 const isMobileView = window.innerWidth <= 768;
                                                                 if (isMobileView) {
                                                                     return (
                                                                         <div className="table-row">
-                                                                            <span className="label">SPOC Name</span>
+                                                                            <span className="label">Spoc Name</span>
                                                                             <span className="data">{row.user_name}</span>
                                                                         </div>
                                                                     );
                                                                 } else {
                                                                     return row.user_name; // or return an empty string, or a different JSX element
+                                                                }
+                                                            },
+                                                        },
+                                                        {
+                                                            accessor: 'passenger_details',
+                                                            title: 'Passenger Names',
+                                                            sortable: true,
+                                                            render: (row) => {
+                                                                const isMobileView = window.innerWidth <= 768;
+                                                                const passengerDetails = replaceBrTag(row.passenger_details);
+                                                                if (isMobileView) {
+                                                                    return (
+                                                                        <div className="table-row">
+                                                                            <span className="label">Passenger Names </span>
+                                                                            <span className="data" dangerouslySetInnerHTML={{ __html: passengerDetails }}></span>
+                                                                        </div>
+                                                                    );
+                                                                } else {
+                                                                    return <span dangerouslySetInnerHTML={{ __html: passengerDetails }}></span>; // or return an empty string, or a different JSX element
                                                                 }
                                                             },
                                                         },
@@ -3056,7 +3285,7 @@ const Train: React.FC = () => {
                                                         </button>
                                                     </div> */}
 
-                                                    <input type="text" className="form-input w-full" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
+                                                    <input type="text" className="form-input w-full shadow" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
                                                 </div>
                                             </div>
                                             {loading ? ( // Display loader if loading state is true
@@ -3064,10 +3293,11 @@ const Train: React.FC = () => {
                                                     <IconLoader className="w-full h-12 animate-[spin_2s_linear_infinite] inline-block align-middle ltr:ml-2 rtl:mr-2 shrink-0" />
                                                 </div>
                                             ) : (
-                                                <div className="datatables">
-                                                    <DataTable
-                                                        highlightOnHover
-                                                        className={`${isRtl ? 'responsive-table whitespace-wrap table-hover' : 'responsive-table whitespace-wrap table-hover'}`}
+                                                <div className="datatables pt-0 bg-white dark:bg-[#191e3a]">
+                                                <DataTable
+                                                    highlightOnHover
+                                                    className="responsive-table whitespace-nowrap shadow-md table-striped table-hover table-bordered table-compact
+                                                               border border-gray-300 dark:border-[#2c365d] rounded-sm overflow-hidden"
                                                         records={adminapprorecordsData}
                                                         columns={[
                                                             {
@@ -3115,19 +3345,38 @@ const Train: React.FC = () => {
 
                                                             {
                                                                 accessor: 'user_name',
-                                                                title: 'SPOC Name',
+                                                                title: 'Spoc Name',
                                                                 sortable: true,
                                                                 render: (row) => {
                                                                     const isMobileView = window.innerWidth <= 768;
                                                                     if (isMobileView) {
                                                                         return (
                                                                             <div className="table-row">
-                                                                                <span className="label">SPOC Name</span>
+                                                                                <span className="label">Spoc Name</span>
                                                                                 <span className="data">{row.user_name}</span>
                                                                             </div>
                                                                         );
                                                                     } else {
                                                                         return row.user_name; // or return an empty string, or a different JSX element
+                                                                    }
+                                                                },
+                                                            },
+                                                            {
+                                                                accessor: 'passenger_details',
+                                                                title: 'Passenger Names',
+                                                                sortable: true,
+                                                                render: (row) => {
+                                                                    const isMobileView = window.innerWidth <= 768;
+                                                                    const passengerDetails = replaceBrTag(row.passenger_details);
+                                                                    if (isMobileView) {
+                                                                        return (
+                                                                            <div className="table-row">
+                                                                                <span className="label">Passenger Names </span>
+                                                                                <span className="data" dangerouslySetInnerHTML={{ __html: passengerDetails }}></span>
+                                                                            </div>
+                                                                        );
+                                                                    } else {
+                                                                        return <span dangerouslySetInnerHTML={{ __html: passengerDetails }}></span>; // or return an empty string, or a different JSX element
                                                                     }
                                                                 },
                                                             },
@@ -3308,7 +3557,7 @@ const Train: React.FC = () => {
                                                         </button>
                                                     </div> */}
 
-                                                    <input type="text" className="form-input w-full" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
+                                                    <input type="text" className="form-input w-full shadow" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
                                                 </div>
                                             </div>
                                             {loading ? ( // Display loader if loading state is true
@@ -3316,10 +3565,11 @@ const Train: React.FC = () => {
                                                     <IconLoader className="w-full h-12 animate-[spin_2s_linear_infinite] inline-block align-middle ltr:ml-2 rtl:mr-2 shrink-0" />
                                                 </div>
                                             ) : (
-                                                <div className="datatables">
-                                                    <DataTable
-                                                        highlightOnHover
-                                                        className={`${isRtl ? 'responsive-table whitespace-wrap table-hover' : 'responsive-table whitespace-wrap table-hover'}`}
+                                                <div className="datatables pt-0 bg-white dark:bg-[#191e3a]">
+                                                <DataTable
+                                                    highlightOnHover
+                                                    className="responsive-table whitespace-nowrap shadow-md table-striped table-hover table-bordered table-compact
+                                                               border border-gray-300 dark:border-[#2c365d] rounded-sm overflow-hidden"
                                                         records={unbilledrecordsData}
                                                         columns={[
                                                             {
@@ -3367,19 +3617,38 @@ const Train: React.FC = () => {
 
                                                             {
                                                                 accessor: 'user_name',
-                                                                title: 'SPOC Name',
+                                                                title: 'Spoc Name',
                                                                 sortable: true,
                                                                 render: (row) => {
                                                                     const isMobileView = window.innerWidth <= 768;
                                                                     if (isMobileView) {
                                                                         return (
                                                                             <div className="table-row">
-                                                                                <span className="label">SPOC Name</span>
+                                                                                <span className="label">Spoc Name</span>
                                                                                 <span className="data">{row.user_name}</span>
                                                                             </div>
                                                                         );
                                                                     } else {
                                                                         return row.user_name; // or return an empty string, or a different JSX element
+                                                                    }
+                                                                },
+                                                            },
+                                                            {
+                                                                accessor: 'passenger_details',
+                                                                title: 'Passenger Names',
+                                                                sortable: true,
+                                                                render: (row) => {
+                                                                    const isMobileView = window.innerWidth <= 768;
+                                                                    const passengerDetails = replaceBrTag(row.passenger_details);
+                                                                    if (isMobileView) {
+                                                                        return (
+                                                                            <div className="table-row">
+                                                                                <span className="label">Passenger Names </span>
+                                                                                <span className="data" dangerouslySetInnerHTML={{ __html: passengerDetails }}></span>
+                                                                            </div>
+                                                                        );
+                                                                    } else {
+                                                                        return <span dangerouslySetInnerHTML={{ __html: passengerDetails }}></span>; // or return an empty string, or a different JSX element
                                                                     }
                                                                 },
                                                             },
@@ -3577,7 +3846,7 @@ const Train: React.FC = () => {
                                                         </button>
                                                     </div> */}
 
-                                                    <input type="text" className="form-input w-full" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
+                                                    <input type="text" className="form-input w-full shadow" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
                                                 </div>
                                             </div>
                                             {loading ? ( // Display loader if loading state is true
@@ -3585,10 +3854,11 @@ const Train: React.FC = () => {
                                                     <IconLoader className="w-full h-12 animate-[spin_2s_linear_infinite] inline-block align-middle ltr:ml-2 rtl:mr-2 shrink-0" />
                                                 </div>
                                             ) : (
-                                                <div className="datatables">
-                                                    <DataTable
-                                                        highlightOnHover
-                                                        className={`${isRtl ? 'responsive-table whitespace-wrap table-hover' : 'responsive-table whitespace-wrap table-hover'}`}
+                                                <div className="datatables pt-0 bg-white dark:bg-[#191e3a]">
+                                                <DataTable
+                                                    highlightOnHover
+                                                    className="responsive-table whitespace-nowrap shadow-md table-striped table-hover table-bordered table-compact
+                                                               border border-gray-300 dark:border-[#2c365d] rounded-sm overflow-hidden"
                                                         records={pendingrecordsData}
                                                         columns={[
                                                             {
@@ -3635,14 +3905,14 @@ const Train: React.FC = () => {
                                                             },
                                                             {
                                                                 accessor: 'user_name',
-                                                                title: 'SPOC Name',
+                                                                title: 'Spoc Name',
                                                                 sortable: true,
                                                                 render: (row) => {
                                                                     const isMobileView = window.innerWidth <= 768;
                                                                     if (isMobileView) {
                                                                         return (
                                                                             <div className="table-row">
-                                                                                <span className="label">SPOC Name </span>
+                                                                                <span className="label">Spoc Name </span>
                                                                                 <span className="data">{row.user_name}</span>
                                                                             </div>
                                                                         );
@@ -3651,7 +3921,25 @@ const Train: React.FC = () => {
                                                                     }
                                                                 },
                                                             },
-
+                                                            {
+                                                                accessor: 'passenger_details',
+                                                                title: 'Passenger Names',
+                                                                sortable: true,
+                                                                render: (row) => {
+                                                                    const isMobileView = window.innerWidth <= 768;
+                                                                    const passengerDetails = replaceBrTag(row.passenger_details);
+                                                                    if (isMobileView) {
+                                                                        return (
+                                                                            <div className="table-row">
+                                                                                <span className="label">Passenger Names </span>
+                                                                                <span className="data" dangerouslySetInnerHTML={{ __html: passengerDetails }}></span>
+                                                                            </div>
+                                                                        );
+                                                                    } else {
+                                                                        return <span dangerouslySetInnerHTML={{ __html: passengerDetails }}></span>; // or return an empty string, or a different JSX element
+                                                                    }
+                                                                },
+                                                            },
                                                             {
                                                                 accessor: 'from_city',
                                                                 title: 'Pickup Location',
@@ -3846,7 +4134,7 @@ const Train: React.FC = () => {
                                                         </button>
                                                     </div> */}
 
-                                                    <input type="text" className="form-input w-full" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
+                                                    <input type="text" className="form-input w-full shadow" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
                                                 </div>
                                             </div>
                                             {loading ? ( // Display loader if loading state is true
@@ -3854,10 +4142,11 @@ const Train: React.FC = () => {
                                                     <IconLoader className="w-full h-12 animate-[spin_2s_linear_infinite] inline-block align-middle ltr:ml-2 rtl:mr-2 shrink-0" />
                                                 </div>
                                             ) : (
-                                                <div className="datatables">
-                                                    <DataTable
-                                                        highlightOnHover
-                                                        className={`${isRtl ? 'responsive-table whitespace-wrap table-hover' : 'responsive-table whitespace-wrap table-hover'}`}
+                                                <div className="datatables pt-0 bg-white dark:bg-[#191e3a]">
+                                                <DataTable
+                                                    highlightOnHover
+                                                    className="responsive-table whitespace-nowrap shadow-md table-striped table-hover table-bordered table-compact
+                                                               border border-gray-300 dark:border-[#2c365d] rounded-sm overflow-hidden"
                                                         records={billunpaidrecordsData}
                                                         columns={[
                                                             {
@@ -3929,19 +4218,38 @@ const Train: React.FC = () => {
 
                                                             {
                                                                 accessor: 'user_name',
-                                                                title: 'SPOC Name',
+                                                                title: 'Spoc Name',
                                                                 sortable: true,
                                                                 render: (row) => {
                                                                     const isMobileView = window.innerWidth <= 768;
                                                                     if (isMobileView) {
                                                                         return (
                                                                             <div className="table-row">
-                                                                                <span className="label">SPOC Name</span>
+                                                                                <span className="label">Spoc Name</span>
                                                                                 <span className="data">{row.user_name}</span>
                                                                             </div>
                                                                         );
                                                                     } else {
                                                                         return row.user_name; // or return an empty string, or a different JSX element
+                                                                    }
+                                                                },
+                                                            },
+                                                            {
+                                                                accessor: 'passenger_details',
+                                                                title: 'Passenger Names',
+                                                                sortable: true,
+                                                                render: (row) => {
+                                                                    const isMobileView = window.innerWidth <= 768;
+                                                                    const passengerDetails = replaceBrTag(row.passenger_details);
+                                                                    if (isMobileView) {
+                                                                        return (
+                                                                            <div className="table-row">
+                                                                                <span className="label">Passenger Names </span>
+                                                                                <span className="data" dangerouslySetInnerHTML={{ __html: passengerDetails }}></span>
+                                                                            </div>
+                                                                        );
+                                                                    } else {
+                                                                        return <span dangerouslySetInnerHTML={{ __html: passengerDetails }}></span>; // or return an empty string, or a different JSX element
                                                                     }
                                                                 },
                                                             },
@@ -4068,7 +4376,7 @@ const Train: React.FC = () => {
                                                         </button>
                                                     </div> */}
 
-                                                    <input type="text" className="form-input w-full" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
+                                                    <input type="text" className="form-input w-full shadow" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
                                                 </div>
                                             </div>
                                             {loading ? ( // Display loader if loading state is true
@@ -4076,10 +4384,11 @@ const Train: React.FC = () => {
                                                     <IconLoader className="w-full h-12 animate-[spin_2s_linear_infinite] inline-block align-middle ltr:ml-2 rtl:mr-2 shrink-0" />
                                                 </div>
                                             ) : (
-                                                <div className="datatables">
-                                                    <DataTable
-                                                        highlightOnHover
-                                                        className={`${isRtl ? 'responsive-table whitespace-wrap table-hover' : 'responsive-table whitespace-wrap table-hover'}`}
+                                                <div className="datatables pt-0 bg-white dark:bg-[#191e3a]">
+                                                <DataTable
+                                                    highlightOnHover
+                                                    className="responsive-table whitespace-nowrap shadow-md table-striped table-hover table-bordered table-compact
+                                                               border border-gray-300 dark:border-[#2c365d] rounded-sm overflow-hidden"
                                                         records={billpaidrecordsData}
                                                         columns={[
                                                             {
@@ -4151,19 +4460,38 @@ const Train: React.FC = () => {
 
                                                             {
                                                                 accessor: 'user_name',
-                                                                title: 'SPOC ID|Name',
+                                                                title: 'Spoc Name',
                                                                 sortable: true,
                                                                 render: (row) => {
                                                                     const isMobileView = window.innerWidth <= 768;
                                                                     if (isMobileView) {
                                                                         return (
                                                                             <div className="table-row">
-                                                                                <span className="label">SPOC Name</span>
+                                                                                <span className="label">Spoc Name</span>
                                                                                 <span className="data">{row.user_name}</span>
                                                                             </div>
                                                                         );
                                                                     } else {
                                                                         return row.user_name; // or return an empty string, or a different JSX element
+                                                                    }
+                                                                },
+                                                            },
+                                                            {
+                                                                accessor: 'passenger_details',
+                                                                title: 'Passenger Names',
+                                                                sortable: true,
+                                                                render: (row) => {
+                                                                    const isMobileView = window.innerWidth <= 768;
+                                                                    const passengerDetails = replaceBrTag(row.passenger_details);
+                                                                    if (isMobileView) {
+                                                                        return (
+                                                                            <div className="table-row">
+                                                                                <span className="label">Passenger Names </span>
+                                                                                <span className="data" dangerouslySetInnerHTML={{ __html: passengerDetails }}></span>
+                                                                            </div>
+                                                                        );
+                                                                    } else {
+                                                                        return <span dangerouslySetInnerHTML={{ __html: passengerDetails }}></span>; // or return an empty string, or a different JSX element
                                                                     }
                                                                 },
                                                             },

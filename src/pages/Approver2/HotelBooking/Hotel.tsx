@@ -1412,7 +1412,8 @@ const sortData = (data: any[], column: string, direction: "asc" | "desc") => {
         return text.charAt(0).toUpperCase() + text.slice(1);
     }
     const replaceBrTag = (text: any) => {
-        return text.replace(/<br>/g, '<br/>');
+        if (!text) return ""; // Return empty string if text is null or undefined
+        return String(text).replace(/,/g, '<br/>');
     };
     return (
         <div>
@@ -1614,21 +1615,27 @@ const sortData = (data: any[], column: string, direction: "asc" | "desc") => {
                 {/* <h5 className="font-semibold text-xs dark:text-white-light">Taxi</h5> */}
                 <Tab.Group>
                     <Tab.List className="mt-3 flex flex-wrap justify-center border-b border-white-light dark:border-[#191e3a]">
-                        <Tab as={Fragment}>
-                            {({ selected }) => (
-                                <button
-                                    className={`${selected ? '!border-white-light !border-b-white nav-color theme_color !outline-none dark:!border-[#191e3a] dark:!border-b-black' : ''
-                                        }  ' font-bold -mb-[1px] block border border-transparent p-3.5 py-2 hover:border-white-light hover:border-b-white dark:hover:border-[#191e3a] dark:hover:border-b-black`}
+                    <Tab as={Fragment}>
+                                            {({ selected }) => (
+                                                <button
+                                                    className={`relative font-bold   px-4 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out 
+                                                        ${selected
+                                                            ? 'bg-gradient-to-r from-[#6d54f3] via-[#785eff] to-[#8a71ff] text-white shadow-md border-b-2 border-white dark:border-b-black'
+                                                            : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] hover:border-[#785eff]'
+                                                        }`}
                                 >
                                     Hotel Bookings
                                 </button>
                             )}
                         </Tab>
                         <Tab as={Fragment}>
-                            {({ selected }) => (
-                                <button
-                                    className={`${selected ? '!border-white-light !border-b-white nav-color theme_color !outline-none dark:!border-[#191e3a] dark:!border-b-black' : ''
-                                        }  font-bold dark:hover:border-b-black' -mb-[1px] block border border-transparent p-3.5 py-2 hover:border-white-light hover:border-b-white dark:hover:border-[#191e3a]`}
+                                            {({ selected }) => (
+                                                <button
+                                                    className={`relative font-bold  px-4 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out 
+                                                        ${selected
+                                                            ? 'bg-gradient-to-r from-[#6d54f3] via-[#785eff] to-[#8a71ff] text-white shadow-md border-b-2 border-white dark:border-b-black'
+                                                            : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] hover:border-[#785eff]'
+                                                        }`}
                                 >
                                     Hotel Invoices
                                 </button>
@@ -1638,47 +1645,63 @@ const sortData = (data: any[], column: string, direction: "asc" | "desc") => {
                     <Tab.Panels>
                         <Tab.Panel>
                             <Tab.Group>
-                                <Tab.List className="mt-3 flex  border-b border-white-light dark:border-[#191e3a]">
-                                    <Tab as={Fragment}>
-                                        {({ selected }) => (
-                                            <button
-                                                className={`${selected ? '!border-white-light !border-b-white  nav-color theme_color !outline-none dark:!border-[#191e3a] dark:!border-b-black ' : ''}
-                                                   font-bold  dark:hover:border-b-black' -mb-[1px] block border border-transparent  lg:p-3.5 lg:py-2 p-2 hover:border-white-light hover:border-b-white text-xs`}
+                                <Tab.List className="mt-3 flex gap-1 border-b border-white-light dark:border-[#191e3a]">
+                                <Tab as={Fragment}>
+                                            {({ selected }) => (
+                                                <button
+                                                    className={`relative font-bold text-xs  px-4 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out 
+                                                        ${selected
+                                                            ? 'bg-gradient-to-r from-[#6d54f3] via-[#785eff] to-[#8a71ff] text-white shadow-md border-b-2 border-white dark:border-b-black'
+                                                            : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] hover:border-[#785eff]'
+                                                        }`}
                                             >
                                                 Active Bookings: Unassigned
-                                            </button>
-                                        )}
-                                    </Tab>
-                                    <Tab as={Fragment}>
-                                        {({ selected }) => (
-                                            <button
-                                                className={`${selected ? '!border-white-light !border-b-white nav-color theme_color !outline-none dark:!border-[#191e3a] dark:!border-b-black ' : ''}
-                                                    font-bold dark:hover:border-b-black' -mb-[1px] block border border-transparent  lg:p-3.5 lg:py-2 p-2 hover:border-white-light hover:border-b-white text-xs`}
+                                                {selected && <span className="absolute bottom-0 left-0 w-full h-[3px] bg-[#785eff] transition-all duration-300"></span>}
+                                    </button>
+                                )}
+                            </Tab>
+                            <Tab as={Fragment}>
+                                            {({ selected }) => (
+                                                <button
+                                                    className={`relative font-bold text-xs  px-4 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out 
+                                                        ${selected
+                                                            ? 'bg-gradient-to-r from-[#6d54f3] via-[#785eff] to-[#8a71ff] text-white shadow-md border-b-2 border-white dark:border-b-black'
+                                                            : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] hover:border-[#785eff]'
+                                                        }`}
                                             >
                                                 Active Bookings: Assigned
-                                            </button>
-                                        )}
-                                    </Tab>
-                                    <Tab as={Fragment}>
-                                        {({ selected }) => (
-                                            <button
-                                                className={`${selected ? '!border-white-light !border-b-white nav-color theme_color !outline-none dark:!border-[#191e3a] dark:!border-b-black ' : ''}
-                                                font-bold dark:hover:border-b-black' -mb-[1px] block border border-transparent  lg:p-3.5 lg:py-2 p-2 hover:border-white-light hover:border-b-white text-xs`}
+                                                {selected && <span className="absolute bottom-0 left-0 w-full h-[3px] bg-[#785eff] transition-all duration-300"></span>}
+                                    </button>
+                                )}
+                            </Tab>
+                            <Tab as={Fragment}>
+                                            {({ selected }) => (
+                                                <button
+                                                    className={`relative font-bold text-xs  px-4 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out 
+                                                        ${selected
+                                                            ? 'bg-gradient-to-r from-[#6d54f3] via-[#785eff] to-[#8a71ff] text-white shadow-md border-b-2 border-white dark:border-b-black'
+                                                            : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] hover:border-[#785eff]'
+                                                        }`}
                                             >
                                                 Archived Bookings
-                                            </button>
-                                        )}
-                                    </Tab>
+                                                {selected && <span className="absolute bottom-0 left-0 w-full h-[3px] bg-[#785eff] transition-all duration-300"></span>}
+                                    </button>
+                                )}
+                            </Tab>
                                     <Tab as={Fragment}>
-                                        {({ selected }) => (
-                                            <button
-                                                className={`${selected ? '!border-white-light !border-b-white nav-color theme_color !outline-none dark:!border-[#191e3a] dark:!border-b-black ' : ''}
-                                                   font-bold  dark:hover:border-b-black' -mb-[1px] block border border-transparent  lg:p-3.5 lg:py-2 p-2 hover:border-white-light hover:border-b-white text-xs`}
+                                            {({ selected }) => (
+                                                <button
+                                                    className={`relative font-bold text-xs  px-4 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out 
+                                                        ${selected
+                                                            ? 'bg-gradient-to-r from-[#6d54f3] via-[#785eff] to-[#8a71ff] text-white shadow-md border-b-2 border-white dark:border-b-black'
+                                                            : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] hover:border-[#785eff]'
+                                                        }`}
                                             >
                                                 Cancelled / Rejected Bookings
-                                            </button>
-                                        )}
-                                    </Tab>
+                                                {selected && <span className="absolute bottom-0 left-0 w-full h-[3px] bg-[#785eff] transition-all duration-300"></span>}
+                                    </button>
+                                )}
+                            </Tab>
                                 </Tab.List>
                                 <Tab.Panels>
                                     <Tab.Panel>
@@ -1690,7 +1713,7 @@ const sortData = (data: any[], column: string, direction: "asc" | "desc") => {
                                                         </button>
                                                     </div> */}
 
-                                                <input type="text" className="form-input w-full" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
+                                                <input type="text" className="form-input w-full shadow" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
                                             </div>
                                         </div>
                                         {loading ? ( // Display loader if loading state is true
@@ -1698,10 +1721,11 @@ const sortData = (data: any[], column: string, direction: "asc" | "desc") => {
                                                 <IconLoader className="w-full h-12 animate-[spin_2s_linear_infinite] inline-block align-middle ltr:ml-2 rtl:mr-2 shrink-0" />
                                             </div>
                                         ) : (
-                                            <div className="datatables">
-                                                <DataTable
-                                                    highlightOnHover
-                                                    className="responsive-table whitespace-nowrap table-striped table-hover table-bordered table-compact"
+                                            <div className="datatables pt-0 bg-white dark:bg-[#191e3a]">
+                                            <DataTable
+                                                highlightOnHover
+                                                className="responsive-table whitespace-nowrap shadow-md table-striped table-hover table-bordered table-compact
+                                                           border border-gray-300 dark:border-[#2c365d] rounded-sm overflow-hidden"
                                                     records={unassignedrecordsData}
                                                     columns={[
                                                         {
@@ -2041,7 +2065,7 @@ const sortData = (data: any[], column: string, direction: "asc" | "desc") => {
                                                         </button>
                                                     </div> */}
 
-                                                <input type="text" className="form-input w-full" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
+                                                <input type="text" className="form-input w-full shadow" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
                                             </div>
                                         </div>
                                         {loading ? ( // Display loader if loading state is true
@@ -2049,10 +2073,11 @@ const sortData = (data: any[], column: string, direction: "asc" | "desc") => {
                                                 <IconLoader className="w-full h-12 animate-[spin_2s_linear_infinite] inline-block align-middle ltr:ml-2 rtl:mr-2 shrink-0" />
                                             </div>
                                         ) : (
-                                            <div className="datatables">
-                                                <DataTable
-                                                    highlightOnHover
-                                                    className="whitespace-nowrap responsive-table table-striped table-hover table-bordered table-compact"
+                                            <div className="datatables pt-0 bg-white dark:bg-[#191e3a]">
+                                            <DataTable
+                                                highlightOnHover
+                                                className="responsive-table whitespace-nowrap shadow-md table-striped table-hover table-bordered table-compact
+                                                           border border-gray-300 dark:border-[#2c365d] rounded-sm overflow-hidden"
                                                     records={assignedrecordsData}
                                                     columns={[
                                                         {
@@ -2291,7 +2316,7 @@ const sortData = (data: any[], column: string, direction: "asc" | "desc") => {
                                                         </button>
                                                     </div> */}
 
-                                                <input type="text" className="form-input w-full" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
+                                                <input type="text" className="form-input w-full shadow" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
                                             </div>
                                         </div>
                                         {loading ? ( // Display loader if loading state is true
@@ -2299,10 +2324,11 @@ const sortData = (data: any[], column: string, direction: "asc" | "desc") => {
                                                 <IconLoader className="w-full h-12 animate-[spin_2s_linear_infinite] inline-block align-middle ltr:ml-2 rtl:mr-2 shrink-0" />
                                             </div>
                                         ) : (
-                                            <div className="datatables">
-                                                <DataTable
-                                                    highlightOnHover
-                                                    className="responsive-table whitespace-nowrap table-striped table-hover table-bordered table-compact"
+                                            <div className="datatables pt-0 bg-white dark:bg-[#191e3a]">
+                                            <DataTable
+                                                highlightOnHover
+                                                className="responsive-table whitespace-nowrap shadow-md table-striped table-hover table-bordered table-compact
+                                                           border border-gray-300 dark:border-[#2c365d] rounded-sm overflow-hidden"
                                                     records={archivedrecordsData}
                                                     columns={[
                                                         {
@@ -2591,7 +2617,7 @@ const sortData = (data: any[], column: string, direction: "asc" | "desc") => {
                                                         </button>
                                                     </div> */}
 
-                                                <input type="text" className="form-input w-full" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
+                                                <input type="text" className="form-input w-full shadow" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
                                             </div>
                                         </div>
                                         {loading ? ( // Display loader if loading state is true
@@ -2599,10 +2625,11 @@ const sortData = (data: any[], column: string, direction: "asc" | "desc") => {
                                                 <IconLoader className="w-full h-12 animate-[spin_2s_linear_infinite] inline-block align-middle ltr:ml-2 rtl:mr-2 shrink-0" />
                                             </div>
                                         ) : (
-                                            <div className="datatables">
-                                                <DataTable
-                                                    highlightOnHover
-                                                    className="responsive-table whitespace-nowrap table-striped table-hover table-bordered table-compact"
+                                            <div className="datatables pt-0 bg-white dark:bg-[#191e3a]">
+                                            <DataTable
+                                                highlightOnHover
+                                                className="responsive-table whitespace-nowrap shadow-md table-striped table-hover table-bordered table-compact
+                                                           border border-gray-300 dark:border-[#2c365d] rounded-sm overflow-hidden"
                                                     records={cancelledrecordsData}
                                                     columns={[
                                                         {
@@ -2888,75 +2915,97 @@ const sortData = (data: any[], column: string, direction: "asc" | "desc") => {
                         </Tab.Panel>
                         <Tab.Panel>
                             <Tab.Group>
-                                <Tab.List className="mt-3 flex  border-b border-white-light dark:border-[#191e3a]">
-                                    <Tab as={Fragment}>
-                                        {({ selected }) => (
-                                            <button
-                                                className={`${selected ? '!border-white-light !border-b-white nav-color theme_color !outline-none dark:!border-[#191e3a] dark:!border-b-black' : ''
-                                                    }  font-bold dark:hover:border-b-black -mb-[1px] block border border-transparent  lg:p-3.5 lg:py-2 lg:p-2 p-1 hover:border-white-light hover:border-b-white text-xs`}
+                                <Tab.List className="mt-3 flex lg:gap-1 gap-0 border-b border-white-light dark:border-[#191e3a]">
+                                <Tab as={Fragment}>
+                                            {({ selected }) => (
+                                                <button
+                                                    className={`relative font-bold text-xs  px-2 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out 
+                                                        ${selected
+                                                            ? 'bg-gradient-to-r from-[#6d54f3] via-[#785eff] to-[#8a71ff] text-white shadow-md border-b-2 border-white dark:border-b-black'
+                                                            : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] hover:border-[#785eff]'
+                                                        }`}
                                                 onClick={() => handleTabClick('1')}
                                             >
                                                 Unbilled | Pending SPOC Approval
-                                            </button>
-                                        )}
-                                    </Tab>
+                                                {selected && <span className="absolute bottom-0 left-0 w-full h-[3px] bg-[#785eff] transition-all duration-300"></span>}
+                                    </button>
+                                )}
+                            </Tab>
                                     <Tab as={Fragment}>
-                                        {({ selected }) => (
-                                            <button
-                                                className={`${selected ? '!border-white-light !border-b-white nav-color theme_color !outline-none dark:!border-[#191e3a] dark:!border-b-black' : ''
-                                                    } font-bold dark:hover:border-b-black -mb-[1px] block border border-transparent  lg:p-3.5 lg:py-2 lg:p-2 p-1 hover:border-white-light hover:border-b-white text-xs`}
+                                            {({ selected }) => (
+                                                <button
+                                                    className={`relative font-bold text-xs  px-2 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out 
+                                                        ${selected
+                                                            ? 'bg-gradient-to-r from-[#6d54f3] via-[#785eff] to-[#8a71ff] text-white shadow-md border-b-2 border-white dark:border-b-black'
+                                                            : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] hover:border-[#785eff]'
+                                                        }`}
                                                 onClick={() => handleTabClick('2')}
                                             >
                                                 Unbilled | Pending Admin Approval
-                                            </button>
-                                        )}
-                                    </Tab>
+                                                {selected && <span className="absolute bottom-0 left-0 w-full h-[3px] bg-[#785eff] transition-all duration-300"></span>}
+                                    </button>
+                                )}
+                            </Tab>
                                     <Tab as={Fragment}>
-                                        {({ selected }) => (
-                                            <button
-                                                className={`${selected ? '!border-white-light !border-b-white nav-color theme_color !outline-none dark:!border-[#191e3a] dark:!border-b-black' : ''
-                                                    }  font-bold dark:hover:border-b-black -mb-[1px] block border border-transparent  lg:p-3.5 lg:py-2 lg:p-2 p-1 hover:border-white-light hover:border-b-white text-xs`}
+                                            {({ selected }) => (
+                                                <button
+                                                    className={`relative font-bold text-xs  px-2 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out 
+                                                        ${selected
+                                                            ? 'bg-gradient-to-r from-[#6d54f3] via-[#785eff] to-[#8a71ff] text-white shadow-md border-b-2 border-white dark:border-b-black'
+                                                            : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] hover:border-[#785eff]'
+                                                        }`}
                                                 onClick={() => handleTabClick('6')}
                                             >
                                                 Unbilled | Cleared For Billing
-                                            </button>
-                                        )}
-                                    </Tab>
+                                                {selected && <span className="absolute bottom-0 left-0 w-full h-[3px] bg-[#785eff] transition-all duration-300"></span>}
+                                    </button>
+                                )}
+                            </Tab>
                                     <Tab as={Fragment}>
-                                        {({ selected }) => (
-                                            <button
-                                                className={`${selected ? '!border-white-light !border-b-white nav-color theme_color !outline-none dark:!border-[#191e3a] dark:!border-b-black' : ''
-                                                    } font-bold dark:hover:border-b-black -mb-[1px] block border border-transparent  lg:p-3.5 lg:py-2 lg:p-2 p-1 hover:border-white-light hover:border-b-white text-xs`}
+                                            {({ selected }) => (
+                                                <button
+                                                    className={`relative font-bold text-xs  px-2 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out 
+                                                        ${selected
+                                                            ? 'bg-gradient-to-r from-[#6d54f3] via-[#785eff] to-[#8a71ff] text-white shadow-md border-b-2 border-white dark:border-b-black'
+                                                            : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] hover:border-[#785eff]'
+                                                        }`}
                                                 onClick={() => handleTabClick('3')}
                                             >
                                                 Pending | Under Correction / Comments
-                                            </button>
-                                        )}
-                                    </Tab>
+                                                {selected && <span className="absolute bottom-0 left-0 w-full h-[3px] bg-[#785eff] transition-all duration-300"></span>}
+                                    </button>
+                                )}
+                            </Tab>
                                     <Tab as={Fragment}>
-                                        {({ selected }) => (
-                                            <button
-                                                className={`${selected ? '!border-white-light !border-b-white nav-color theme_color !outline-none dark:!border-[#191e3a] dark:!border-b-black ' : ''
-                                                    } font-bold
-                                            dark:hover:border-b-black' -mb-[1px] block border border-transparent  lg:p-3.5 lg:py-2 lg:p-2 p-1 hover:border-white-light hover:border-b-white text-xs`}
+                                            {({ selected }) => (
+                                                <button
+                                                    className={`relative font-bold text-xs  px-2 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out 
+                                                        ${selected
+                                                            ? 'bg-gradient-to-r from-[#6d54f3] via-[#785eff] to-[#8a71ff] text-white shadow-md border-b-2 border-white dark:border-b-black'
+                                                            : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] hover:border-[#785eff]'
+                                                        }`}
                                                 onClick={() => handleTabClick('4')}
                                             >
                                                 Billed | Unpaid
-                                            </button>
-                                        )}
-                                    </Tab>
+                                                {selected && <span className="absolute bottom-0 left-0 w-full h-[3px] bg-[#785eff] transition-all duration-300"></span>}
+                                    </button>
+                                )}
+                            </Tab>
                                     <Tab as={Fragment}>
-                                        {({ selected }) => (
-                                            <button
-                                                className={`${selected ? '!border-white-light !border-b-white nav-color theme_color !outline-none dark:!border-[#191e3a] dark:!border-b-black ' : ''
-                                                    } font-bold
-                                            dark:hover:border-b-black' -mb-[1px] block border border-transparent lg:p-3.5 lg:py-2 p-2 hover:border-white-light hover:border-b-white text-xs`}
+                                            {({ selected }) => (
+                                                <button
+                                                    className={`relative font-bold text-xs  px-2 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out 
+                                                        ${selected
+                                                            ? 'bg-gradient-to-r from-[#6d54f3] via-[#785eff] to-[#8a71ff] text-white shadow-md border-b-2 border-white dark:border-b-black'
+                                                            : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] hover:border-[#785eff]'
+                                                        }`}
                                                 onClick={() => handleTabClick('5')}
                                             >
                                                 Billed | Paid
-                                            </button>
-                                        )}
-                                    </Tab>
+                                                {selected && <span className="absolute bottom-0 left-0 w-full h-[3px] bg-[#785eff] transition-all duration-300"></span>}
+                                    </button>
+                                )}
+                            </Tab>
                                 </Tab.List>
                                 <Tab.Panels>
                                     <Tab.Panel>
@@ -2968,7 +3017,7 @@ const sortData = (data: any[], column: string, direction: "asc" | "desc") => {
                                                         </button>
                                                     </div> */}
 
-                                                <input type="text" className="form-input w-full" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
+                                                <input type="text" className="form-input w-full shadow" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
                                             </div>
                                         </div>
                                         {loading ? ( // Display loader if loading state is true
@@ -2976,10 +3025,11 @@ const sortData = (data: any[], column: string, direction: "asc" | "desc") => {
                                                 <IconLoader className="w-full h-12 animate-[spin_2s_linear_infinite] inline-block align-middle ltr:ml-2 rtl:mr-2 shrink-0" />
                                             </div>
                                         ) : (
-                                            <div className="datatables">
-                                                <DataTable
-                                                    highlightOnHover
-                                                    className={`${isRtl ? 'responsive-table whitespace-wrap table-hover' : 'responsive-table whitespace-wrap table-hover'}`}
+                                            <div className="datatables pt-0 bg-white dark:bg-[#191e3a]">
+                                            <DataTable
+                                                highlightOnHover
+                                                className="responsive-table whitespace-nowrap shadow-md table-striped table-hover table-bordered table-compact
+                                                           border border-gray-300 dark:border-[#2c365d] rounded-sm overflow-hidden"
                                                     records={spocapprorecordsData}
                                                     columns={[
                                                         {
@@ -3236,7 +3286,7 @@ const sortData = (data: any[], column: string, direction: "asc" | "desc") => {
                                                         </button>
                                                     </div> */}
 
-                                                <input type="text" className="form-input w-full" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
+                                                <input type="text" className="form-input w-full shadow" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
                                             </div>
                                         </div>
                                         {loading ? ( // Display loader if loading state is true
@@ -3244,10 +3294,11 @@ const sortData = (data: any[], column: string, direction: "asc" | "desc") => {
                                                 <IconLoader className="w-full h-12 animate-[spin_2s_linear_infinite] inline-block align-middle ltr:ml-2 rtl:mr-2 shrink-0" />
                                             </div>
                                         ) : (
-                                            <div className="datatables">
-                                                <DataTable
-                                                    highlightOnHover
-                                                    className={`${isRtl ? 'responsive-table whitespace-wrap table-hover' : 'responsive-table whitespace-wrap table-hover'}`}
+                                            <div className="datatables pt-0 bg-white dark:bg-[#191e3a]">
+                                            <DataTable
+                                                highlightOnHover
+                                                className="responsive-table whitespace-nowrap shadow-md table-striped table-hover table-bordered table-compact
+                                                           border border-gray-300 dark:border-[#2c365d] rounded-sm overflow-hidden"
                                                     records={adminapprorecordsData}
                                                     columns={[
                                                         {
@@ -3521,7 +3572,7 @@ const sortData = (data: any[], column: string, direction: "asc" | "desc") => {
                                                         </button>
                                                     </div> */}
 
-                                                <input type="text" className="form-input w-full" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
+                                                <input type="text" className="form-input w-full shadow" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
                                             </div>
                                         </div>
                                         {loading ? ( // Display loader if loading state is true
@@ -3529,10 +3580,11 @@ const sortData = (data: any[], column: string, direction: "asc" | "desc") => {
                                                 <IconLoader className="w-full h-12 animate-[spin_2s_linear_infinite] inline-block align-middle ltr:ml-2 rtl:mr-2 shrink-0" />
                                             </div>
                                         ) : (
-                                            <div className="datatables">
-                                                <DataTable
-                                                    highlightOnHover
-                                                    className={`${isRtl ? 'responsive-table whitespace-wrap table-hover' : ' responsive-table whitespace-wrap table-hover'}`}
+                                            <div className="datatables pt-0 bg-white dark:bg-[#191e3a]">
+                                            <DataTable
+                                                highlightOnHover
+                                                className="responsive-table whitespace-nowrap shadow-md table-striped table-hover table-bordered table-compact
+                                                           border border-gray-300 dark:border-[#2c365d] rounded-sm overflow-hidden"
                                                     records={unbilledrecordsData}
                                                     columns={[
                                                         {
@@ -3825,7 +3877,7 @@ const sortData = (data: any[], column: string, direction: "asc" | "desc") => {
                                                         </button>
                                                     </div> */}
 
-                                                <input type="text" className="form-input w-full" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
+                                                <input type="text" className="form-input w-full shadow" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
                                             </div>
                                         </div>
                                         {loading ? ( // Display loader if loading state is true
@@ -3833,10 +3885,11 @@ const sortData = (data: any[], column: string, direction: "asc" | "desc") => {
                                                 <IconLoader className="w-full h-12 animate-[spin_2s_linear_infinite] inline-block align-middle ltr:ml-2 rtl:mr-2 shrink-0" />
                                             </div>
                                         ) : (
-                                            <div className="datatables">
-                                                <DataTable
-                                                    highlightOnHover
-                                                    className={`${isRtl ? 'responsive-table whitespace-wrap table-hover' : 'responsive-table whitespace-wrap table-hover'}`}
+                                            <div className="datatables pt-0 bg-white dark:bg-[#191e3a]">
+                                            <DataTable
+                                                highlightOnHover
+                                                className="responsive-table whitespace-nowrap shadow-md table-striped table-hover table-bordered table-compact
+                                                           border border-gray-300 dark:border-[#2c365d] rounded-sm overflow-hidden"
                                                     records={pendingrecordsData}
                                                     columns={[
                                                         {
@@ -4128,7 +4181,7 @@ const sortData = (data: any[], column: string, direction: "asc" | "desc") => {
                                                         </button>
                                                     </div> */}
 
-                                                <input type="text" className="form-input w-full" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
+                                                <input type="text" className="form-input w-full shadow" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
                                             </div>
                                         </div>
                                         {loading ? ( // Display loader if loading state is true
@@ -4136,10 +4189,11 @@ const sortData = (data: any[], column: string, direction: "asc" | "desc") => {
                                                 <IconLoader className="w-full h-12 animate-[spin_2s_linear_infinite] inline-block align-middle ltr:ml-2 rtl:mr-2 shrink-0" />
                                             </div>
                                         ) : (
-                                            <div className="datatables">
-                                                <DataTable
-                                                    highlightOnHover
-                                                    className={`${isRtl ? 'responsive-table whitespace-wrap table-hover' : 'responsive-table whitespace-wrap table-hover'}`}
+                                            <div className="datatables pt-0 bg-white dark:bg-[#191e3a]">
+                                            <DataTable
+                                                highlightOnHover
+                                                className="responsive-table whitespace-nowrap shadow-md table-striped table-hover table-bordered table-compact
+                                                           border border-gray-300 dark:border-[#2c365d] rounded-sm overflow-hidden"
                                                     records={billunpaidrecordsData}
                                                     columns={[
                                                         {
@@ -4385,7 +4439,7 @@ const sortData = (data: any[], column: string, direction: "asc" | "desc") => {
                                                         </button>
                                                     </div> */}
 
-                                                <input type="text" className="form-input w-full" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
+                                                <input type="text" className="form-input w-full shadow" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
                                             </div>
                                         </div>
                                         {loading ? ( // Display loader if loading state is true
@@ -4393,10 +4447,11 @@ const sortData = (data: any[], column: string, direction: "asc" | "desc") => {
                                                 <IconLoader className="w-full h-12 animate-[spin_2s_linear_infinite] inline-block align-middle ltr:ml-2 rtl:mr-2 shrink-0" />
                                             </div>
                                         ) : (
-                                            <div className="datatables">
-                                                <DataTable
-                                                    highlightOnHover
-                                                    className={`${isRtl ? 'responsive-table whitespace-wrap table-hover' : 'responsive-table whitespace-wrap table-hover'}`}
+                                            <div className="datatables pt-0 bg-white dark:bg-[#191e3a]">
+                                            <DataTable
+                                                highlightOnHover
+                                                className="responsive-table whitespace-nowrap shadow-md table-striped table-hover table-bordered table-compact
+                                                           border border-gray-300 dark:border-[#2c365d] rounded-sm overflow-hidden"
                                                     records={billpaidrecordsData}
                                                     columns={[
                                                         {

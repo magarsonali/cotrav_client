@@ -582,44 +582,60 @@ const Hotel: React.FC = () => {
                         </div>
                     )}
                    <Tab.Group defaultIndex={selectedIndex}>
-                        <Tab.List className="mt-3 flex font-bold flex-wrap border-b border-white-light dark:border-[#191e3a] justify-center">
-                            <Tab as={Fragment}>
-                                {({ selected }) => (
-                                    <button
-                                        className={`${selected ? '!border-white-light !border-b-white nav-color theme_color !outline-none dark:!border-[#191e3a] dark:!border-b-black ' : ''}
-                                 font-bold dark:hover:border-b-black' -mb-[1px] block border border-transparent p-3.5 py-2 hover:border-white-light hover:border-b-white text-xs`}
+                        <Tab.List className="mt-3 flex font-bold flex-wrap gap-0.5 border-b border-white-light dark:border-[#191e3a] justify-center">
+                        <Tab as={Fragment}>
+                                            {({ selected }) => (
+                                                <button
+                                                    className={`relative font-bold text-xs  px-4 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out 
+                                                        ${selected
+                                                            ? 'bg-gradient-to-r from-[#6d54f3] via-[#785eff] to-[#8a71ff] text-white shadow-md border-b-2 border-white dark:border-b-black'
+                                                            : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] hover:border-[#785eff]'
+                                                        }`}
                                     >
                                         Current
+                                        {selected && <span className="absolute bottom-0 left-0 w-full h-[3px] bg-[#785eff] transition-all duration-300"></span>}
                                     </button>
                                 )}
                             </Tab>
                             <Tab as={Fragment}>
-                                {({ selected }) => (
-                                    <button
-                                        className={`${selected ? '!border-white-light !border-b-white nav-color theme_color !outline-none dark:!border-[#191e3a] dark:!border-b-black ' : ''}
-                                 font-bold dark:hover:border-b-black' -mb-[1px] block border border-transparent p-3.5 py-2 hover:border-white-light hover:border-b-white text-xs`}
+                                            {({ selected }) => (
+                                                <button
+                                                    className={`relative font-bold text-xs  px-4 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out 
+                                                        ${selected
+                                                            ? 'bg-gradient-to-r from-[#6d54f3] via-[#785eff] to-[#8a71ff] text-white shadow-md border-b-2 border-white dark:border-b-black'
+                                                            : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] hover:border-[#785eff]'
+                                                        }`}
                                     >
                                         Upcoming
+                                        {selected && <span className="absolute bottom-0 left-0 w-full h-[3px] bg-[#785eff] transition-all duration-300"></span>}
                                     </button>
                                 )}
                             </Tab>
                             <Tab as={Fragment}>
-                                {({ selected }) => (
-                                    <button
-                                        className={`${selected ? '!border-white-light !border-b-white nav-color theme_color !outline-none dark:!border-[#191e3a] dark:!border-b-black ' : ''}
-                                 font-bold dark:hover:border-b-black' -mb-[1px] block border border-transparent p-3.5 py-2 hover:border-white-light hover:border-b-white text-xs`}
+                                            {({ selected }) => (
+                                                <button
+                                                    className={`relative font-bold text-xs  px-4 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out 
+                                                        ${selected
+                                                            ? 'bg-gradient-to-r from-[#6d54f3] via-[#785eff] to-[#8a71ff] text-white shadow-md border-b-2 border-white dark:border-b-black'
+                                                            : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] hover:border-[#785eff]'
+                                                        }`}
                                     >
                                         Archived
+                                        {selected && <span className="absolute bottom-0 left-0 w-full h-[3px] bg-[#785eff] transition-all duration-300"></span>}
                                     </button>
                                 )}
                             </Tab>
                             <Tab as={Fragment}>
-                                {({ selected }) => (
-                                    <button
-                                        className={`${selected ? '!border-white-light !border-b-white nav-color theme_color !outline-none dark:!border-[#191e3a] dark:!border-b-black ' : ''}
-                                 font-bold dark:hover:border-b-black' -mb-[1px] block border border-transparent p-3.5 py-2 hover:border-white-light hover:border-b-white text-xs`}
+                                            {({ selected }) => (
+                                                <button
+                                                    className={`relative font-bold text-xs  px-4 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out 
+                                                        ${selected
+                                                            ? 'bg-gradient-to-r from-[#6d54f3] via-[#785eff] to-[#8a71ff] text-white shadow-md border-b-2 border-white dark:border-b-black'
+                                                            : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] hover:border-[#785eff]'
+                                                        }`}
                                     >
                                         Cancelled
+                                        {selected && <span className="absolute bottom-0 left-0 w-full h-[3px] bg-[#785eff] transition-all duration-300"></span>}
                                     </button>
                                 )}
                             </Tab>
@@ -630,7 +646,7 @@ const Hotel: React.FC = () => {
                                     <div className="panel mt-6">
                                         <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5">
                                             <div className="ltr:ml-auto rtl:mr-auto">
-                                                <input type="text" className="form-input w-auto" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
+                                                <input type="text" className="form-input w-auto shadow" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
                                             </div>
                                         </div>
                                         {loading ? ( // Display loader if loading state is true
@@ -638,10 +654,11 @@ const Hotel: React.FC = () => {
                                                 <IconLoader className="w-full h-12 animate-[spin_2s_linear_infinite] inline-block align-middle ltr:ml-2 rtl:mr-2 shrink-0" />
                                             </div>
                                         ) : (
-                                            <div className="datatables">
-                                                <DataTable
-                                                    highlightOnHover
-                                                    className="responsive-table whitespace-nowrap table-striped table-hover table-bordered table-compact"
+                                            <div className="datatables pt-0 bg-white dark:bg-[#191e3a]">
+                                            <DataTable
+                                                highlightOnHover
+                                                className="responsive-table whitespace-nowrap shadow-md table-striped table-hover table-bordered table-compact
+                                                           border border-gray-300 dark:border-[#2c365d] rounded-sm overflow-hidden"
                                                     records={currentData}
                                                     columns={[
                                                         {
@@ -923,7 +940,7 @@ const Hotel: React.FC = () => {
                                     <div className="panel mt-6">
                                         <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5">
                                             <div className="ltr:ml-auto rtl:mr-auto">
-                                                <input type="text" className="form-input w-auto" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
+                                                <input type="text" className="form-input w-auto shadow" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
                                             </div>
                                         </div>
                                         {loading ? ( // Display loader if loading state is true
@@ -931,10 +948,11 @@ const Hotel: React.FC = () => {
                                                 <IconLoader className="w-full h-12 animate-[spin_2s_linear_infinite] inline-block align-middle ltr:ml-2 rtl:mr-2 shrink-0" />
                                             </div>
                                         ) : (
-                                            <div className="datatables">
-                                                <DataTable
-                                                    highlightOnHover
-                                                    className="whitespace-nowrap responsive-table table-striped table-hover table-bordered table-compact"
+                                            <div className="datatables pt-0 bg-white dark:bg-[#191e3a]">
+                                            <DataTable
+                                                highlightOnHover
+                                                className="responsive-table whitespace-nowrap shadow-md table-striped table-hover table-bordered table-compact
+                                                           border border-gray-300 dark:border-[#2c365d] rounded-sm overflow-hidden"
                                                     records={upcomingData}
                                                     columns={[
                                                         {
@@ -1218,7 +1236,7 @@ const Hotel: React.FC = () => {
                                     <div className="panel mt-6">
                                         <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5">
                                             <div className="ltr:ml-auto rtl:mr-auto">
-                                                <input type="text" className="form-input w-auto" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
+                                                <input type="text" className="form-input w-auto shadow" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
                                             </div>
                                         </div>
                                         {loading ? ( // Display loader if loading state is true
@@ -1226,10 +1244,11 @@ const Hotel: React.FC = () => {
                                                 <IconLoader className="w-full h-12 animate-[spin_2s_linear_infinite] inline-block align-middle ltr:ml-2 rtl:mr-2 shrink-0" />
                                             </div>
                                         ) : (
-                                            <div className="datatables">
-                                                <DataTable
-                                                    highlightOnHover
-                                                    className="whitespace-nowrap responsive-table table-striped table-hover table-bordered table-compact"
+                                            <div className="datatables pt-0 bg-white dark:bg-[#191e3a]">
+                                            <DataTable
+                                                highlightOnHover
+                                                className="responsive-table whitespace-nowrap shadow-md table-striped table-hover table-bordered table-compact
+                                                           border border-gray-300 dark:border-[#2c365d] rounded-sm overflow-hidden"
                                                     records={archivedData}
                                                     columns={[
                                                         {
@@ -1517,7 +1536,7 @@ const Hotel: React.FC = () => {
                                     <div className="panel mt-6">
                                         <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5">
                                             <div className="ltr:ml-auto rtl:mr-auto">
-                                                <input type="text" className="form-input w-auto" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
+                                                <input type="text" className="form-input w-auto shadow" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
                                             </div>
                                         </div>
                                         {loading ? ( // Display loader if loading state is true
@@ -1525,10 +1544,11 @@ const Hotel: React.FC = () => {
                                                 <IconLoader className="w-full h-12 animate-[spin_2s_linear_infinite] inline-block align-middle ltr:ml-2 rtl:mr-2 shrink-0" />
                                             </div>
                                         ) : (
-                                            <div className="datatables">
-                                                <DataTable
-                                                    highlightOnHover
-                                                    className="whitespace-nowrap responsive-table table-striped table-hover table-bordered table-compact"
+                                            <div className="datatables pt-0 bg-white dark:bg-[#191e3a]">
+                                            <DataTable
+                                                highlightOnHover
+                                                className="responsive-table whitespace-nowrap shadow-md table-striped table-hover table-bordered table-compact
+                                                           border border-gray-300 dark:border-[#2c365d] rounded-sm overflow-hidden"
                                                     records={cancelledData}
                                                     columns={[
                                                         {

@@ -957,3 +957,6 @@ margin-left: auto;
 .align-left{
     text-align:left !important;
 }
+.align-center{
+    text-align:center !important;
+}

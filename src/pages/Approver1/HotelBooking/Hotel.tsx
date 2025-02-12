@@ -81,8 +81,8 @@ const Hotel: React.FC = () => {
   const [billpaidrecordsData, setBillpaidRecordsData] = useState<RowData[]>([]);
   const [loading, setloading] = useState(true);
   const [search, setSearch] = useState('');
- const [sortStatus, setSortStatus] = useState<DataTableSortStatus>({ columnAccessor: 'booking_date', direction: 'desc' });
-     const [JourneysortStatus, setJourneySortStatus] = useState<DataTableSortStatus>({ columnAccessor: 'arrival_datetime', direction: 'asc' });
+  const [sortStatus, setSortStatus] = useState<DataTableSortStatus>({ columnAccessor: 'booking_date', direction: 'desc' });
+  const [JourneysortStatus, setJourneySortStatus] = useState<DataTableSortStatus>({ columnAccessor: 'arrival_datetime', direction: 'asc' });
   const access_token = localStorage.getItem('approver1_access_token');
   const formatDate = (dateString: string) => {
     const date = new Date(dateString);
@@ -401,57 +401,57 @@ const Hotel: React.FC = () => {
     return [...data].sort((a, b) => {
       const valueA = a[column];
       const valueB = b[column];
-  
+
       if (!valueA || !valueB) return 0;
-  
+
       // Check if the value is a date
       if (column.includes("date") || column.includes("datetime")) {
         return direction === "asc"
           ? new Date(valueA).getTime() - new Date(valueB).getTime()
           : new Date(valueB).getTime() - new Date(valueA).getTime();
       }
-  
+
       // Check if the value is a number
       if (!isNaN(Number(valueA)) && !isNaN(Number(valueB))) {
         return direction === "asc"
           ? Number(valueA) - Number(valueB)
           : Number(valueB) - Number(valueA);
       }
-  
+
       // Default: String sorting (case-insensitive)
       return direction === "asc"
         ? valueA.toString().localeCompare(valueB.toString())
         : valueB.toString().localeCompare(valueA.toString());
     });
   };
-  
+
   //Unassigned
   useEffect(() => {
     const sortColumn = sortStatus.columnAccessor || "arrival_datetime";
     const sortedData = sortData(unassignedRecords, sortColumn, JourneysortStatus.direction);
     setUnassignedRecordsData(sortedData.slice(0, pageSize));
   }, [unassignedRecords, JourneysortStatus, pageSize]);
-  
+
   useEffect(() => {
     const from = (page - 1) * pageSize;
     const to = from + pageSize;
-  
+
     const sortColumn = JourneysortStatus.columnAccessor || "arrival_datetime";
     const sortedData = sortData(unassignedRecords, sortColumn, JourneysortStatus.direction);
-  
+
     setUnassignedRecordsData(sortedData.slice(from, to));
   }, [page, pageSize, unassignedRecords, JourneysortStatus]);
-  
+
   useEffect(() => {
     const filteredData = unassignedRecords.filter((item) =>
       Object.values(item).some((value) =>
         value?.toString().toLowerCase().includes(search.toLowerCase())
       )
     );
-  
+
     const sortColumn = JourneysortStatus.columnAccessor || "arrival_datetime";
     const sortedData = sortData(filteredData, sortColumn, JourneysortStatus.direction);
-  
+
     setUnassignedRecordsData(sortedData.slice(0, pageSize));
     setPage(1);
   }, [search, unassignedRecords, JourneysortStatus]);
@@ -509,33 +509,33 @@ const Hotel: React.FC = () => {
     }
   };
 
-   //Assigned
-   useEffect(() => {
+  //Assigned
+  useEffect(() => {
     const sortColumn = sortStatus.columnAccessor || "arrival_datetime";
     const sortedData = sortData(assignedRecords, sortColumn, JourneysortStatus.direction);
     setAssignedRecordsData(sortedData.slice(0, pageSize));
   }, [assignedRecords, JourneysortStatus, pageSize]);
-  
+
   useEffect(() => {
     const from = (page - 1) * pageSize;
     const to = from + pageSize;
-  
+
     const sortColumn = JourneysortStatus.columnAccessor || "arrival_datetime";
     const sortedData = sortData(assignedRecords, sortColumn, JourneysortStatus.direction);
-  
+
     setAssignedRecordsData(sortedData.slice(from, to));
   }, [page, pageSize, assignedRecords, JourneysortStatus]);
-  
+
   useEffect(() => {
     const filteredData = assignedRecords.filter((item) =>
       Object.values(item).some((value) =>
         value?.toString().toLowerCase().includes(search.toLowerCase())
       )
     );
-  
+
     const sortColumn = JourneysortStatus.columnAccessor || "arrival_datetime";
     const sortedData = sortData(filteredData, sortColumn, JourneysortStatus.direction);
-  
+
     setAssignedRecordsData(sortedData.slice(0, pageSize));
     setPage(1);
   }, [search, assignedRecords, JourneysortStatus]);
@@ -596,36 +596,36 @@ const Hotel: React.FC = () => {
     }
   };
 
- //Archived
- useEffect(() => {
-  const sortColumn = sortStatus.columnAccessor || "booking_date";
-  const sortedData = sortData(archivedRecords, sortColumn, sortStatus.direction);
-  setArchivedRecordsData(sortedData.slice(0, pageSize));
-}, [archivedRecords, sortStatus, pageSize]);
+  //Archived
+  useEffect(() => {
+    const sortColumn = sortStatus.columnAccessor || "booking_date";
+    const sortedData = sortData(archivedRecords, sortColumn, sortStatus.direction);
+    setArchivedRecordsData(sortedData.slice(0, pageSize));
+  }, [archivedRecords, sortStatus, pageSize]);
 
-useEffect(() => {
-  const from = (page - 1) * pageSize;
-  const to = from + pageSize;
+  useEffect(() => {
+    const from = (page - 1) * pageSize;
+    const to = from + pageSize;
 
-  const sortColumn = sortStatus.columnAccessor || "booking_date";
-  const sortedData = sortData(archivedRecords, sortColumn, sortStatus.direction);
+    const sortColumn = sortStatus.columnAccessor || "booking_date";
+    const sortedData = sortData(archivedRecords, sortColumn, sortStatus.direction);
 
-  setArchivedRecordsData(sortedData.slice(from, to));
-}, [page, pageSize, archivedRecords, sortStatus]);
+    setArchivedRecordsData(sortedData.slice(from, to));
+  }, [page, pageSize, archivedRecords, sortStatus]);
 
-useEffect(() => {
-  const filteredData = archivedRecords.filter((item) =>
-    Object.values(item).some((value) =>
-      value?.toString().toLowerCase().includes(search.toLowerCase())
-    )
-  );
+  useEffect(() => {
+    const filteredData = archivedRecords.filter((item) =>
+      Object.values(item).some((value) =>
+        value?.toString().toLowerCase().includes(search.toLowerCase())
+      )
+    );
 
-  const sortColumn = sortStatus.columnAccessor || "booking_date";
-  const sortedData = sortData(filteredData, sortColumn, sortStatus.direction);
+    const sortColumn = sortStatus.columnAccessor || "booking_date";
+    const sortedData = sortData(filteredData, sortColumn, sortStatus.direction);
 
-  setArchivedRecordsData(sortedData.slice(0, pageSize));
-  setPage(1);
-}, [search, archivedRecords, sortStatus]);
+    setArchivedRecordsData(sortedData.slice(0, pageSize));
+    setPage(1);
+  }, [search, archivedRecords, sortStatus]);
 
   const handleActionClick2 = (rowData: RowData) => {
     // Navigate to home page with data
@@ -680,36 +680,36 @@ useEffect(() => {
     }
   };
 
- //Cancelled
- useEffect(() => {
-  const sortColumn = sortStatus.columnAccessor || "booking_date";
-  const sortedData = sortData(cancelledRecords, sortColumn, sortStatus.direction);
-  setCancelledRecordsData(sortedData.slice(0, pageSize));
-}, [cancelledRecords, sortStatus, pageSize]);
+  //Cancelled
+  useEffect(() => {
+    const sortColumn = sortStatus.columnAccessor || "booking_date";
+    const sortedData = sortData(cancelledRecords, sortColumn, sortStatus.direction);
+    setCancelledRecordsData(sortedData.slice(0, pageSize));
+  }, [cancelledRecords, sortStatus, pageSize]);
 
-useEffect(() => {
-  const from = (page - 1) * pageSize;
-  const to = from + pageSize;
+  useEffect(() => {
+    const from = (page - 1) * pageSize;
+    const to = from + pageSize;
 
-  const sortColumn = sortStatus.columnAccessor || "booking_date";
-  const sortedData = sortData(cancelledRecords, sortColumn, sortStatus.direction);
+    const sortColumn = sortStatus.columnAccessor || "booking_date";
+    const sortedData = sortData(cancelledRecords, sortColumn, sortStatus.direction);
 
-  setCancelledRecordsData(sortedData.slice(from, to));
-}, [page, pageSize, cancelledRecords, sortStatus]);
+    setCancelledRecordsData(sortedData.slice(from, to));
+  }, [page, pageSize, cancelledRecords, sortStatus]);
 
-useEffect(() => {
-  const filteredData = cancelledRecords.filter((item) =>
-    Object.values(item).some((value) =>
-      value?.toString().toLowerCase().includes(search.toLowerCase())
-    )
-  );
+  useEffect(() => {
+    const filteredData = cancelledRecords.filter((item) =>
+      Object.values(item).some((value) =>
+        value?.toString().toLowerCase().includes(search.toLowerCase())
+      )
+    );
 
-  const sortColumn = sortStatus.columnAccessor || "booking_date";
-  const sortedData = sortData(filteredData, sortColumn, sortStatus.direction);
+    const sortColumn = sortStatus.columnAccessor || "booking_date";
+    const sortedData = sortData(filteredData, sortColumn, sortStatus.direction);
 
-  setCancelledRecordsData(sortedData.slice(0, pageSize));
-  setPage(1);
-}, [search, cancelledRecords, sortStatus]);
+    setCancelledRecordsData(sortedData.slice(0, pageSize));
+    setPage(1);
+  }, [search, cancelledRecords, sortStatus]);
 
   const handleActionClick3 = (rowData: RowData) => {
     // Navigate to home page with data
@@ -759,36 +759,36 @@ useEffect(() => {
       // console.error('Error fetching data');
     }
   };
- //Spocapproval   
- useEffect(() => {
-  const sortColumn = sortStatus.columnAccessor || "booking_date";
-  const sortedData = sortData(spocapproRecords, sortColumn, sortStatus.direction);
-  setSpocapproRecordsData(sortedData.slice(0, pageSize));
-}, [spocapproRecords, sortStatus, pageSize]);
+  //Spocapproval   
+  useEffect(() => {
+    const sortColumn = sortStatus.columnAccessor || "booking_date";
+    const sortedData = sortData(spocapproRecords, sortColumn, sortStatus.direction);
+    setSpocapproRecordsData(sortedData.slice(0, pageSize));
+  }, [spocapproRecords, sortStatus, pageSize]);
 
-useEffect(() => {
-  const from = (page - 1) * pageSize;
-  const to = from + pageSize;
+  useEffect(() => {
+    const from = (page - 1) * pageSize;
+    const to = from + pageSize;
 
-  const sortColumn = sortStatus.columnAccessor || "booking_date";
-  const sortedData = sortData(spocapproRecords, sortColumn, sortStatus.direction);
+    const sortColumn = sortStatus.columnAccessor || "booking_date";
+    const sortedData = sortData(spocapproRecords, sortColumn, sortStatus.direction);
 
-  setSpocapproRecordsData(sortedData.slice(from, to));
-}, [page, pageSize, spocapproRecords, sortStatus]);
+    setSpocapproRecordsData(sortedData.slice(from, to));
+  }, [page, pageSize, spocapproRecords, sortStatus]);
 
-useEffect(() => {
-  const filteredData = spocapproRecords.filter((item) =>
-    Object.values(item).some((value) =>
-      value?.toString().toLowerCase().includes(search.toLowerCase())
-    )
-  );
+  useEffect(() => {
+    const filteredData = spocapproRecords.filter((item) =>
+      Object.values(item).some((value) =>
+        value?.toString().toLowerCase().includes(search.toLowerCase())
+      )
+    );
 
-  const sortColumn = sortStatus.columnAccessor || "booking_date";
-  const sortedData = sortData(filteredData, sortColumn, sortStatus.direction);
+    const sortColumn = sortStatus.columnAccessor || "booking_date";
+    const sortedData = sortData(filteredData, sortColumn, sortStatus.direction);
 
-  setSpocapproRecordsData(sortedData.slice(0, pageSize));
-  setPage(1);
-}, [search, spocapproRecords, sortStatus]);
+    setSpocapproRecordsData(sortedData.slice(0, pageSize));
+    setPage(1);
+  }, [search, spocapproRecords, sortStatus]);
 
 
   const handleActionClick4 = (rowData: RowData) => {
@@ -839,36 +839,36 @@ useEffect(() => {
       // console.error('Error fetching data');
     }
   };
- //admin   
- useEffect(() => {
-  const sortColumn = sortStatus.columnAccessor || "booking_date";
-  const sortedData = sortData(adminapproRecords, sortColumn, sortStatus.direction);
-  setAdminapproRecordsData(sortedData.slice(0, pageSize));
-}, [adminapproRecords, sortStatus, pageSize]);
+  //admin   
+  useEffect(() => {
+    const sortColumn = sortStatus.columnAccessor || "booking_date";
+    const sortedData = sortData(adminapproRecords, sortColumn, sortStatus.direction);
+    setAdminapproRecordsData(sortedData.slice(0, pageSize));
+  }, [adminapproRecords, sortStatus, pageSize]);
 
-useEffect(() => {
-  const from = (page - 1) * pageSize;
-  const to = from + pageSize;
+  useEffect(() => {
+    const from = (page - 1) * pageSize;
+    const to = from + pageSize;
 
-  const sortColumn = sortStatus.columnAccessor || "booking_date";
-  const sortedData = sortData(adminapproRecords, sortColumn, sortStatus.direction);
+    const sortColumn = sortStatus.columnAccessor || "booking_date";
+    const sortedData = sortData(adminapproRecords, sortColumn, sortStatus.direction);
 
-  setAdminapproRecordsData(sortedData.slice(from, to));
-}, [page, pageSize, adminapproRecords, sortStatus]);
+    setAdminapproRecordsData(sortedData.slice(from, to));
+  }, [page, pageSize, adminapproRecords, sortStatus]);
 
-useEffect(() => {
-  const filteredData = adminapproRecords.filter((item) =>
-    Object.values(item).some((value) =>
-      value?.toString().toLowerCase().includes(search.toLowerCase())
-    )
-  );
+  useEffect(() => {
+    const filteredData = adminapproRecords.filter((item) =>
+      Object.values(item).some((value) =>
+        value?.toString().toLowerCase().includes(search.toLowerCase())
+      )
+    );
 
-  const sortColumn = sortStatus.columnAccessor || "booking_date";
-  const sortedData = sortData(filteredData, sortColumn, sortStatus.direction);
+    const sortColumn = sortStatus.columnAccessor || "booking_date";
+    const sortedData = sortData(filteredData, sortColumn, sortStatus.direction);
 
-  setAdminapproRecordsData(sortedData.slice(0, pageSize));
-  setPage(1);
-}, [search, adminapproRecords, sortStatus]);
+    setAdminapproRecordsData(sortedData.slice(0, pageSize));
+    setPage(1);
+  }, [search, adminapproRecords, sortStatus]);
 
   const handleActionClick5 = (rowData: RowData) => {
     // Navigate to home page with data
@@ -919,36 +919,36 @@ useEffect(() => {
       // console.error('Error fetching data');
     }
   };
- //Unbilled   
- useEffect(() => {
-  const sortColumn = sortStatus.columnAccessor || "booking_date";
-  const sortedData = sortData(unbilledRecords, sortColumn, sortStatus.direction);
-  setUnbilledRecordsData(sortedData.slice(0, pageSize));
-}, [unbilledRecords, sortStatus, pageSize]);
+  //Unbilled   
+  useEffect(() => {
+    const sortColumn = sortStatus.columnAccessor || "booking_date";
+    const sortedData = sortData(unbilledRecords, sortColumn, sortStatus.direction);
+    setUnbilledRecordsData(sortedData.slice(0, pageSize));
+  }, [unbilledRecords, sortStatus, pageSize]);
 
-useEffect(() => {
-  const from = (page - 1) * pageSize;
-  const to = from + pageSize;
+  useEffect(() => {
+    const from = (page - 1) * pageSize;
+    const to = from + pageSize;
 
-  const sortColumn = sortStatus.columnAccessor || "booking_date";
-  const sortedData = sortData(unbilledRecords, sortColumn, sortStatus.direction);
+    const sortColumn = sortStatus.columnAccessor || "booking_date";
+    const sortedData = sortData(unbilledRecords, sortColumn, sortStatus.direction);
 
-  setUnbilledRecordsData(sortedData.slice(from, to));
-}, [page, pageSize, unbilledRecords, sortStatus]);
+    setUnbilledRecordsData(sortedData.slice(from, to));
+  }, [page, pageSize, unbilledRecords, sortStatus]);
 
-useEffect(() => {
-  const filteredData = unbilledRecords.filter((item) =>
-    Object.values(item).some((value) =>
-      value?.toString().toLowerCase().includes(search.toLowerCase())
-    )
-  );
+  useEffect(() => {
+    const filteredData = unbilledRecords.filter((item) =>
+      Object.values(item).some((value) =>
+        value?.toString().toLowerCase().includes(search.toLowerCase())
+      )
+    );
 
-  const sortColumn = sortStatus.columnAccessor || "booking_date";
-  const sortedData = sortData(filteredData, sortColumn, sortStatus.direction);
+    const sortColumn = sortStatus.columnAccessor || "booking_date";
+    const sortedData = sortData(filteredData, sortColumn, sortStatus.direction);
 
-  setUnbilledRecordsData(sortedData.slice(0, pageSize));
-  setPage(1);
-}, [search, unbilledRecords, sortStatus]);
+    setUnbilledRecordsData(sortedData.slice(0, pageSize));
+    setPage(1);
+  }, [search, unbilledRecords, sortStatus]);
 
   const handleActionClick6 = (rowData: RowData) => {
     // Navigate to home page with data
@@ -999,33 +999,33 @@ useEffect(() => {
       // console.error('Error fetching data');
     }
   };
-   //pending
-   useEffect(() => {
+  //pending
+  useEffect(() => {
     const sortColumn = sortStatus.columnAccessor || "booking_date";
     const sortedData = sortData(pendingRecords, sortColumn, sortStatus.direction);
     setPendingRecordsData(sortedData.slice(0, pageSize));
   }, [pendingRecords, sortStatus, pageSize]);
-  
+
   useEffect(() => {
     const from = (page - 1) * pageSize;
     const to = from + pageSize;
-  
+
     const sortColumn = sortStatus.columnAccessor || "booking_date";
     const sortedData = sortData(pendingRecords, sortColumn, sortStatus.direction);
-  
+
     setPendingRecordsData(sortedData.slice(from, to));
   }, [page, pageSize, pendingRecords, sortStatus]);
-  
+
   useEffect(() => {
     const filteredData = pendingRecords.filter((item) =>
       Object.values(item).some((value) =>
         value?.toString().toLowerCase().includes(search.toLowerCase())
       )
     );
-  
+
     const sortColumn = sortStatus.columnAccessor || "booking_date";
     const sortedData = sortData(filteredData, sortColumn, sortStatus.direction);
-  
+
     setPendingRecordsData(sortedData.slice(0, pageSize));
     setPage(1);
   }, [search, pendingRecords, sortStatus]);
@@ -1080,36 +1080,36 @@ useEffect(() => {
       // console.error('Error fetching data');
     }
   };
- //billunpiad
- useEffect(() => {
-  const sortColumn = sortStatus.columnAccessor || "booking_date";
-  const sortedData = sortData(billunpaidRecords, sortColumn, sortStatus.direction);
-  setBillunpaidRecordsData(sortedData.slice(0, pageSize));
-}, [billunpaidRecords, sortStatus, pageSize]);
+  //billunpiad
+  useEffect(() => {
+    const sortColumn = sortStatus.columnAccessor || "booking_date";
+    const sortedData = sortData(billunpaidRecords, sortColumn, sortStatus.direction);
+    setBillunpaidRecordsData(sortedData.slice(0, pageSize));
+  }, [billunpaidRecords, sortStatus, pageSize]);
 
-useEffect(() => {
-  const from = (page - 1) * pageSize;
-  const to = from + pageSize;
+  useEffect(() => {
+    const from = (page - 1) * pageSize;
+    const to = from + pageSize;
 
-  const sortColumn = sortStatus.columnAccessor || "booking_datetime";
-  const sortedData = sortData(billunpaidRecords, sortColumn, sortStatus.direction);
+    const sortColumn = sortStatus.columnAccessor || "booking_datetime";
+    const sortedData = sortData(billunpaidRecords, sortColumn, sortStatus.direction);
 
-  setBillunpaidRecordsData(sortedData.slice(from, to));
-}, [page, pageSize, billunpaidRecords, sortStatus]);
+    setBillunpaidRecordsData(sortedData.slice(from, to));
+  }, [page, pageSize, billunpaidRecords, sortStatus]);
 
-useEffect(() => {
-  const filteredData = billunpaidRecords.filter((item) =>
-    Object.values(item).some((value) =>
-      value?.toString().toLowerCase().includes(search.toLowerCase())
-    )
-  );
+  useEffect(() => {
+    const filteredData = billunpaidRecords.filter((item) =>
+      Object.values(item).some((value) =>
+        value?.toString().toLowerCase().includes(search.toLowerCase())
+      )
+    );
 
-  const sortColumn = sortStatus.columnAccessor || "booking_date";
-  const sortedData = sortData(filteredData, sortColumn, sortStatus.direction);
+    const sortColumn = sortStatus.columnAccessor || "booking_date";
+    const sortedData = sortData(filteredData, sortColumn, sortStatus.direction);
 
-  setBillunpaidRecordsData(sortedData.slice(0, pageSize));
-  setPage(1);
-}, [search, billunpaidRecords, sortStatus]);
+    setBillunpaidRecordsData(sortedData.slice(0, pageSize));
+    setPage(1);
+  }, [search, billunpaidRecords, sortStatus]);
 
 
   const handleActionClick8 = (rowData: RowData) => {
@@ -1161,37 +1161,37 @@ useEffect(() => {
       // console.error('Error fetching data');
     }
   };
- 
-    //Billpaid
-    useEffect(() => {
-      const sortColumn = sortStatus.columnAccessor || "booking_date";
-      const sortedData = sortData(billpaidRecords, sortColumn, sortStatus.direction);
-      setBillpaidRecordsData(sortedData.slice(0, pageSize));
-    }, [billpaidRecords, sortStatus, pageSize]);
-    
-    useEffect(() => {
-      const from = (page - 1) * pageSize;
-      const to = from + pageSize;
-    
-      const sortColumn = sortStatus.columnAccessor || "booking_date";
-      const sortedData = sortData(billpaidRecords, sortColumn, sortStatus.direction);
-    
-      setBillpaidRecordsData(sortedData.slice(from, to));
-    }, [page, pageSize, billpaidRecords, sortStatus]);
-    
-    useEffect(() => {
-      const filteredData = billpaidRecords.filter((item) =>
-        Object.values(item).some((value) =>
-          value?.toString().toLowerCase().includes(search.toLowerCase())
-        )
-      );
-    
-      const sortColumn = sortStatus.columnAccessor || "booking_date";
-      const sortedData = sortData(filteredData, sortColumn, sortStatus.direction);
-    
-      setBillpaidRecordsData(sortedData.slice(0, pageSize));
-      setPage(1);
-    }, [search, billpaidRecords, sortStatus]);
+
+  //Billpaid
+  useEffect(() => {
+    const sortColumn = sortStatus.columnAccessor || "booking_date";
+    const sortedData = sortData(billpaidRecords, sortColumn, sortStatus.direction);
+    setBillpaidRecordsData(sortedData.slice(0, pageSize));
+  }, [billpaidRecords, sortStatus, pageSize]);
+
+  useEffect(() => {
+    const from = (page - 1) * pageSize;
+    const to = from + pageSize;
+
+    const sortColumn = sortStatus.columnAccessor || "booking_date";
+    const sortedData = sortData(billpaidRecords, sortColumn, sortStatus.direction);
+
+    setBillpaidRecordsData(sortedData.slice(from, to));
+  }, [page, pageSize, billpaidRecords, sortStatus]);
+
+  useEffect(() => {
+    const filteredData = billpaidRecords.filter((item) =>
+      Object.values(item).some((value) =>
+        value?.toString().toLowerCase().includes(search.toLowerCase())
+      )
+    );
+
+    const sortColumn = sortStatus.columnAccessor || "booking_date";
+    const sortedData = sortData(filteredData, sortColumn, sortStatus.direction);
+
+    setBillpaidRecordsData(sortedData.slice(0, pageSize));
+    setPage(1);
+  }, [search, billpaidRecords, sortStatus]);
   const handleActionClick9 = (rowData: RowData) => {
     // Navigate to home page with data
     navigate(`/Approver_1/Hotel/view/${rowData.id}`, { state: { rowData } });
@@ -1512,10 +1512,11 @@ useEffect(() => {
   const capitalizeFirstLetter = (text: string | null | undefined) => {
     if (!text) return 'NA'; // Handle null/undefined cases
     return text.charAt(0).toUpperCase() + text.slice(1);
-}
-const replaceBrTag = (text: any) => {
-  return text.replace(/<br>/g, '<br/>');
-};
+  }
+  const replaceBrTag = (text: any) => {
+    if (!text) return ""; // Return empty string if text is null or undefined
+    return String(text).replace(/,/g, '<br/>');
+  };
   return (
     <div>
       <div className="mb-5">
@@ -1727,20 +1728,28 @@ const replaceBrTag = (text: any) => {
             <Tab as={Fragment}>
               {({ selected }) => (
                 <button
-                  className={`${selected ? '!border-white-light !border-b-white nav-color theme_color !outline-none dark:!border-[#191e3a] dark:!border-b-black' : ''
-                    } ' -mb-[1px] block border border-transparent p-3.5 py-2 hover:border-white-light hover:border-b-white dark:hover:border-[#191e3a] dark:hover:border-b-black`}
+                  className={`relative font-bold px-4 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out 
+                                                        ${selected
+                      ? 'bg-gradient-to-r from-[#6d54f3] via-[#785eff] to-[#8a71ff] text-white shadow-md border-b-2 border-white dark:border-b-black'
+                      : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] hover:border-[#785eff]'
+                    }`}
                 >
                   Hotel Bookings
+                  {selected && <span className="absolute bottom-0 left-0 w-full h-[3px] bg-[#785eff] transition-all duration-300"></span>}
                 </button>
               )}
             </Tab>
             <Tab as={Fragment}>
               {({ selected }) => (
                 <button
-                  className={`${selected ? '!border-white-light !border-b-white nav-color theme_color !outline-none dark:!border-[#191e3a] dark:!border-b-black' : ''
-                    } dark:hover:border-b-black' -mb-[1px] block border border-transparent p-3.5 py-2 hover:border-white-light hover:border-b-white dark:hover:border-[#191e3a]`}
+                  className={`relative font-bold  px-4 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out 
+                                                        ${selected
+                      ? 'bg-gradient-to-r from-[#6d54f3] via-[#785eff] to-[#8a71ff] text-white shadow-md border-b-2 border-white dark:border-b-black'
+                      : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] hover:border-[#785eff]'
+                    }`}
                 >
                   Hotel Invoices
+                  {selected && <span className="absolute bottom-0 left-0 w-full h-[3px] bg-[#785eff] transition-all duration-300"></span>}
                 </button>
               )}
             </Tab>
@@ -1748,44 +1757,60 @@ const replaceBrTag = (text: any) => {
           <Tab.Panels>
             <Tab.Panel>
               <Tab.Group>
-                <Tab.List className="mt-3 font-bold flex  border-b border-white-light dark:border-[#191e3a]">
+                <Tab.List className="mt-3 font-bold flex gap-1 border-b border-white-light dark:border-[#191e3a]">
                   <Tab as={Fragment}>
                     {({ selected }) => (
                       <button
-                        className={`${selected ? '!border-white-light !border-b-white  nav-color theme_color !outline-none dark:!border-[#191e3a] dark:!border-b-black ' : ''}
-                                                    dark:hover:border-b-black' -mb-[1px] block border border-transparent lg:p-3.5 lg:py-2 p-2 hover:border-white-light hover:border-b-white text-xs`}
+                        className={`relative font-bold text-xs  px-4 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out 
+                                                        ${selected
+                            ? 'bg-gradient-to-r from-[#6d54f3] via-[#785eff] to-[#8a71ff] text-white shadow-md border-b-2 border-white dark:border-b-black'
+                            : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] hover:border-[#785eff]'
+                          }`}
                       >
                         Active Bookings: Unassigned
+                        {selected && <span className="absolute bottom-0 left-0 w-full h-[3px] bg-[#785eff] transition-all duration-300"></span>}
                       </button>
                     )}
                   </Tab>
                   <Tab as={Fragment}>
                     {({ selected }) => (
                       <button
-                        className={`${selected ? '!border-white-light !border-b-white nav-color theme_color !outline-none dark:!border-[#191e3a] dark:!border-b-black ' : ''}
-                                                    dark:hover:border-b-black' -mb-[1px] block border border-transparent lg:p-3.5 lg:py-2 p-2 hover:border-white-light hover:border-b-white text-xs`}
+                        className={`relative font-bold text-xs  px-4 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out 
+                                                        ${selected
+                            ? 'bg-gradient-to-r from-[#6d54f3] via-[#785eff] to-[#8a71ff] text-white shadow-md border-b-2 border-white dark:border-b-black'
+                            : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] hover:border-[#785eff]'
+                          }`}
                       >
                         Active Bookings: Assigned
+                        {selected && <span className="absolute bottom-0 left-0 w-full h-[3px] bg-[#785eff] transition-all duration-300"></span>}
                       </button>
                     )}
                   </Tab>
                   <Tab as={Fragment}>
                     {({ selected }) => (
                       <button
-                        className={`${selected ? '!border-white-light !border-b-white nav-color theme_color !outline-none dark:!border-[#191e3a] dark:!border-b-black ' : ''}
-                                                dark:hover:border-b-black' -mb-[1px] block border border-transparent lg:p-3.5 lg:py-2 p-2 hover:border-white-light hover:border-b-white text-xs`}
+                        className={`relative font-bold text-xs  px-4 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out 
+                                                        ${selected
+                            ? 'bg-gradient-to-r from-[#6d54f3] via-[#785eff] to-[#8a71ff] text-white shadow-md border-b-2 border-white dark:border-b-black'
+                            : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] hover:border-[#785eff]'
+                          }`}
                       >
                         Archived Bookings
+                        {selected && <span className="absolute bottom-0 left-0 w-full h-[3px] bg-[#785eff] transition-all duration-300"></span>}
                       </button>
                     )}
                   </Tab>
                   <Tab as={Fragment}>
                     {({ selected }) => (
                       <button
-                        className={`${selected ? '!border-white-light !border-b-white nav-color theme_color !outline-none dark:!border-[#191e3a] dark:!border-b-black ' : ''}
-                                                    dark:hover:border-b-black' -mb-[1px] block border border-transparent lg:p-3.5 lg:py-2 p-2 hover:border-white-light hover:border-b-white text-xs`}
+                        className={`relative font-bold text-xs  px-4 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out 
+                                                        ${selected
+                            ? 'bg-gradient-to-r from-[#6d54f3] via-[#785eff] to-[#8a71ff] text-white shadow-md border-b-2 border-white dark:border-b-black'
+                            : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] hover:border-[#785eff]'
+                          }`}
                       >
                         Cancelled / Rejected Bookings
+                        {selected && <span className="absolute bottom-0 left-0 w-full h-[3px] bg-[#785eff] transition-all duration-300"></span>}
                       </button>
                     )}
                   </Tab>
@@ -1800,7 +1825,7 @@ const replaceBrTag = (text: any) => {
                                                         </button>
                                                     </div> */}
 
-                        <input type="text" className="form-input w-full" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
+                        <input type="text" className="form-input w-full shadow" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
                       </div>
                     </div>
                     {loading ? ( // Display loader if loading state is true
@@ -1808,10 +1833,11 @@ const replaceBrTag = (text: any) => {
                         <IconLoader className="w-full h-12 animate-[spin_2s_linear_infinite] inline-block align-middle ltr:ml-2 rtl:mr-2 shrink-0" />
                       </div>
                     ) : (
-                      <div className="datatables">
+                      <div className="datatables pt-0 bg-white dark:bg-[#191e3a]">
                         <DataTable
                           highlightOnHover
-                          className='responsive-table whitespace-nowrap table-striped table-hover table-bordered table-compact'
+                          className="responsive-table whitespace-nowrap shadow-md table-striped table-hover table-bordered table-compact
+                                     border border-gray-300 dark:border-[#2c365d] rounded-sm overflow-hidden"
                           records={unassignedrecordsData}
                           columns={[
                             {
@@ -1868,7 +1894,7 @@ const replaceBrTag = (text: any) => {
                                 }
                               },
                             },
-                            
+
                             {
                               accessor: 'passenger_details', title: 'Guest(s)', sortable: true, render: (row) => {
                                 const isMobileView = window.innerWidth <= 768;
@@ -2134,7 +2160,7 @@ const replaceBrTag = (text: any) => {
                                                         </button>
                                                     </div> */}
 
-                        <input type="text" className="form-input w-full" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
+                        <input type="text" className="form-input w-full shadow" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
                       </div>
                     </div>
                     {loading ? ( // Display loader if loading state is true
@@ -2142,10 +2168,11 @@ const replaceBrTag = (text: any) => {
                         <IconLoader className="w-full h-12 animate-[spin_2s_linear_infinite] inline-block align-middle ltr:ml-2 rtl:mr-2 shrink-0" />
                       </div>
                     ) : (
-                      <div className="datatables">
+                      <div className="datatables pt-0 bg-white dark:bg-[#191e3a]">
                         <DataTable
                           highlightOnHover
-                          className='responsive-table whitespace-nowrap table-striped table-hover table-bordered table-compact'
+                          className="responsive-table whitespace-nowrap shadow-md table-striped table-hover table-bordered table-compact
+                                     border border-gray-300 dark:border-[#2c365d] rounded-sm overflow-hidden"
                           records={assignedrecordsData}
                           columns={[
                             {
@@ -2353,7 +2380,7 @@ const replaceBrTag = (text: any) => {
                                                         </button>
                                                     </div> */}
 
-                        <input type="text" className="form-input w-full" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
+                        <input type="text" className="form-input w-full shadow" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
                       </div>
                     </div>
 
@@ -2363,10 +2390,11 @@ const replaceBrTag = (text: any) => {
                       </div>
                     ) : (
 
-                      <div className="datatables">
+                      <div className="datatables pt-0 bg-white dark:bg-[#191e3a]">
                         <DataTable
                           highlightOnHover
-                          className='responsive-table whitespace-nowrap table-striped table-hover table-bordered table-compact'
+                          className="responsive-table whitespace-nowrap shadow-md table-striped table-hover table-bordered table-compact
+                                                           border border-gray-300 dark:border-[#2c365d] rounded-sm overflow-hidden"
                           records={archivedrecordsData}
                           columns={[
                             {
@@ -2534,13 +2562,13 @@ const replaceBrTag = (text: any) => {
                               sortable: true,
                               render: (row) => {
                                 const isMobileView = window.innerWidth <= 768;
-                                const ClientStatus=()=>{
-                                  if(row.status_company === 'Approved'){
-                                      return <><span style={{ color: 'green' }}>Approved </span><p>({formatDate(row.auth_accept_time)})</p></>;
-                                  }else{
-                                      return <><span style={{ color: 'orange' }}>{row.status_company} </span></>;
+                                const ClientStatus = () => {
+                                  if (row.status_company === 'Approved') {
+                                    return <><span style={{ color: 'green' }}>Approved </span><p>({formatDate(row.auth_accept_time)})</p></>;
+                                  } else {
+                                    return <><span style={{ color: 'orange' }}>{row.status_company} </span></>;
                                   }
-                              }
+                                }
                                 if (isMobileView) {
                                   return (
                                     <div className="table-row">
@@ -2630,7 +2658,7 @@ const replaceBrTag = (text: any) => {
                                                         </button>
                                                     </div> */}
 
-                        <input type="text" className="form-input w-full" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
+                        <input type="text" className="form-input w-full shadow" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
                       </div>
                     </div>
 
@@ -2639,10 +2667,11 @@ const replaceBrTag = (text: any) => {
                         <IconLoader className="w-full h-12 animate-[spin_2s_linear_infinite] inline-block align-middle ltr:ml-2 rtl:mr-2 shrink-0" />
                       </div>
                     ) : (
-                      <div className="datatables">
+                      <div className="datatables pt-0 bg-white dark:bg-[#191e3a]">
                         <DataTable
                           highlightOnHover
-                          className='responsive-table whitespace-nowrap table-striped table-hover table-bordered table-compact'
+                          className="responsive-table whitespace-nowrap shadow-md table-striped table-hover table-bordered table-compact
+                                     border border-gray-300 dark:border-[#2c365d] rounded-sm overflow-hidden"
                           records={cancelledrecordsData}
                           columns={[
                             {
@@ -2904,75 +2933,97 @@ const replaceBrTag = (text: any) => {
             </Tab.Panel>
             <Tab.Panel>
               <Tab.Group>
-                <Tab.List className="mt-3 font-bold flex  border-b border-white-light dark:border-[#191e3a]">
+                <Tab.List className="mt-3 font-bold flex lg:gap-1 gap-0 border-b border-white-light dark:border-[#191e3a]">
                   <Tab as={Fragment}>
                     {({ selected }) => (
                       <button
-                        className={`${selected ? '!border-white-light !border-b-white nav-color theme_color !outline-none dark:!border-[#191e3a] dark:!border-b-black' : ''
-                          } dark:hover:border-b-black -mb-[1px] block border border-transparent lg:p-3.5 lg:py-2 lg:p-2 p-1 hover:border-white-light hover:border-b-white text-xs`}
+                        className={`relative font-bold text-xs  px-2 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out 
+                                                        ${selected
+                            ? 'bg-gradient-to-r from-[#6d54f3] via-[#785eff] to-[#8a71ff] text-white shadow-md border-b-2 border-white dark:border-b-black'
+                            : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] hover:border-[#785eff]'
+                          }`}
                         onClick={() => handleTabClick('1')}
                       >
                         Unbilled | Pending SPOC Approval
-                      </button>
-                    )}
-                  </Tab>
+                        {selected && <span className="absolute bottom-0 left-0 w-full h-[3px] bg-[#785eff] transition-all duration-300"></span>}
+                                    </button>
+                                )}
+                            </Tab>
                   <Tab as={Fragment}>
                     {({ selected }) => (
                       <button
-                        className={`${selected ? '!border-white-light !border-b-white nav-color theme_color !outline-none dark:!border-[#191e3a] dark:!border-b-black' : ''
-                          } dark:hover:border-b-black -mb-[1px] block border border-transparent lg:p-3.5 lg:py-2 lg:p-2 p-1 hover:border-white-light hover:border-b-white text-xs`}
+                        className={`relative font-bold text-xs  px-2 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out 
+                                                        ${selected
+                            ? 'bg-gradient-to-r from-[#6d54f3] via-[#785eff] to-[#8a71ff] text-white shadow-md border-b-2 border-white dark:border-b-black'
+                            : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] hover:border-[#785eff]'
+                          }`}
                         onClick={() => handleTabClick('2')}
                       >
                         Unbilled | Pending Admin Approval
-                      </button>
-                    )}
-                  </Tab>
+                        {selected && <span className="absolute bottom-0 left-0 w-full h-[3px] bg-[#785eff] transition-all duration-300"></span>}
+                                    </button>
+                                )}
+                            </Tab>
                   <Tab as={Fragment}>
                     {({ selected }) => (
                       <button
-                        className={`${selected ? '!border-white-light !border-b-white nav-color theme_color !outline-none dark:!border-[#191e3a] dark:!border-b-black' : ''
-                          } dark:hover:border-b-black -mb-[1px] block border border-transparent lg:p-3.5 lg:py-2 lg:p-2 p-1 hover:border-white-light hover:border-b-white text-xs`}
+                        className={`relative font-bold text-xs  px-2 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out 
+                                                        ${selected
+                            ? 'bg-gradient-to-r from-[#6d54f3] via-[#785eff] to-[#8a71ff] text-white shadow-md border-b-2 border-white dark:border-b-black'
+                            : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] hover:border-[#785eff]'
+                          }`}
                         onClick={() => handleTabClick('6')}
                       >
                         Unbilled | Cleared For Billing
-                      </button>
-                    )}
-                  </Tab>
+                        {selected && <span className="absolute bottom-0 left-0 w-full h-[3px] bg-[#785eff] transition-all duration-300"></span>}
+                                    </button>
+                                )}
+                            </Tab>
                   <Tab as={Fragment}>
                     {({ selected }) => (
                       <button
-                        className={`${selected ? '!border-white-light !border-b-white nav-color theme_color !outline-none dark:!border-[#191e3a] dark:!border-b-black' : ''
-                          } dark:hover:border-b-black -mb-[1px] block border border-transparent lg:p-3.5 lg:py-2 lg:p-2 p-1 hover:border-white-light hover:border-b-white text-xs`}
+                        className={`relative font-bold text-xs  px-2 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out 
+                                                        ${selected
+                            ? 'bg-gradient-to-r from-[#6d54f3] via-[#785eff] to-[#8a71ff] text-white shadow-md border-b-2 border-white dark:border-b-black'
+                            : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] hover:border-[#785eff]'
+                          }`}
                         onClick={() => handleTabClick('3')}
                       >
                         Pending | Under Correction / Comments
-                      </button>
-                    )}
-                  </Tab>
+                        {selected && <span className="absolute bottom-0 left-0 w-full h-[3px] bg-[#785eff] transition-all duration-300"></span>}
+                                    </button>
+                                )}
+                            </Tab>
                   <Tab as={Fragment}>
                     {({ selected }) => (
                       <button
-                        className={`${selected ? '!border-white-light !border-b-white nav-color theme_color !outline-none dark:!border-[#191e3a] dark:!border-b-black ' : ''
-                          }
-                                            dark:hover:border-b-black' -mb-[1px] block border border-transparent lg:p-3.5 lg:py-2 lg:p-2 p-1 hover:border-white-light hover:border-b-white text-xs`}
+                        className={`relative font-bold text-xs  px-2 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out 
+                                                        ${selected
+                            ? 'bg-gradient-to-r from-[#6d54f3] via-[#785eff] to-[#8a71ff] text-white shadow-md border-b-2 border-white dark:border-b-black'
+                            : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] hover:border-[#785eff]'
+                          }`}
                         onClick={() => handleTabClick('4')}
                       >
                         Billed | Unpaid
-                      </button>
-                    )}
-                  </Tab>
+                        {selected && <span className="absolute bottom-0 left-0 w-full h-[3px] bg-[#785eff] transition-all duration-300"></span>}
+                                    </button>
+                                )}
+                            </Tab>
                   <Tab as={Fragment}>
                     {({ selected }) => (
                       <button
-                        className={`${selected ? '!border-white-light !border-b-white nav-color theme_color !outline-none dark:!border-[#191e3a] dark:!border-b-black ' : ''
-                          }
-                                            dark:hover:border-b-black' -mb-[1px] block border border-transparent lg:p-3.5 lg:py-2 lg:p-2 p-1 hover:border-white-light hover:border-b-white text-xs`}
+                        className={`relative font-bold text-xs  px-2 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out 
+                                                        ${selected
+                            ? 'bg-gradient-to-r from-[#6d54f3] via-[#785eff] to-[#8a71ff] text-white shadow-md border-b-2 border-white dark:border-b-black'
+                            : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] hover:border-[#785eff]'
+                          }`}
                         onClick={() => handleTabClick('5')}
                       >
                         Billed | Paid
-                      </button>
-                    )}
-                  </Tab>
+                        {selected && <span className="absolute bottom-0 left-0 w-full h-[3px] bg-[#785eff] transition-all duration-300"></span>}
+                                    </button>
+                                )}
+                            </Tab>
                 </Tab.List>
                 <Tab.Panels>
                   <Tab.Panel>
@@ -2984,7 +3035,7 @@ const replaceBrTag = (text: any) => {
                                                         </button>
                                                     </div> */}
 
-                        <input type="text" className="form-input w-full" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
+                        <input type="text" className="form-input w-full shadow" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
                       </div>
                     </div>
 
@@ -2993,10 +3044,11 @@ const replaceBrTag = (text: any) => {
                         <IconLoader className="w-full h-12 animate-[spin_2s_linear_infinite] inline-block align-middle ltr:ml-2 rtl:mr-2 shrink-0" />
                       </div>
                     ) : (
-                      <div className="datatables">
-                        <DataTable
+                      <div className="datatables pt-0 bg-white dark:bg-[#191e3a]">
+                      <DataTable
                           highlightOnHover
-                          className={`${isRtl ? 'responsive-table whitespace-wrap table-hover' : 'responsive-table whitespace-wrap table-hover'}`}
+                          className="responsive-table whitespace-nowrap shadow-md table-striped table-hover table-bordered table-compact
+                                     border border-gray-300 dark:border-[#2c365d] rounded-sm overflow-hidden"
                           records={spocapprorecordsData}
                           columns={[
                             {
@@ -3221,7 +3273,7 @@ const replaceBrTag = (text: any) => {
                                                         </button>
                                                     </div> */}
 
-                        <input type="text" className="form-input w-full" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
+                        <input type="text" className="form-input w-full shadow" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
                       </div>
                     </div>
                     {loading ? ( // Display loader if loading state is true
@@ -3229,10 +3281,11 @@ const replaceBrTag = (text: any) => {
                         <IconLoader className="w-full h-12 animate-[spin_2s_linear_infinite] inline-block align-middle ltr:ml-2 rtl:mr-2 shrink-0" />
                       </div>
                     ) : (
-                      <div className="datatables">
-                        <DataTable
+                      <div className="datatables pt-0 bg-white dark:bg-[#191e3a]">
+                      <DataTable
                           highlightOnHover
-                          className={`${isRtl ? 'responsive-table whitespace-wrap table-hover' : 'responsive-table whitespace-wrap table-hover'}`}
+                          className="responsive-table whitespace-nowrap shadow-md table-striped table-hover table-bordered table-compact
+                                     border border-gray-300 dark:border-[#2c365d] rounded-sm overflow-hidden"
                           records={adminapprorecordsData}
                           columns={[
                             {
@@ -3474,7 +3527,7 @@ const replaceBrTag = (text: any) => {
                                                         </button>
                                                     </div> */}
 
-                        <input type="text" className="form-input w-full" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
+                        <input type="text" className="form-input w-full shadow" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
                       </div>
                     </div>
                     {loading ? ( // Display loader if loading state is true
@@ -3482,10 +3535,11 @@ const replaceBrTag = (text: any) => {
                         <IconLoader className="w-full h-12 animate-[spin_2s_linear_infinite] inline-block align-middle ltr:ml-2 rtl:mr-2 shrink-0" />
                       </div>
                     ) : (
-                      <div className="datatables">
-                        <DataTable
+                      <div className="datatables pt-0 bg-white dark:bg-[#191e3a]">
+                      <DataTable
                           highlightOnHover
-                          className={`${isRtl ? 'responsive-table whitespace-wrap table-hover' : 'responsive-table whitespace-wrap table-hover'}`}
+                          className="responsive-table whitespace-nowrap shadow-md table-striped table-hover table-bordered table-compact
+                                     border border-gray-300 dark:border-[#2c365d] rounded-sm overflow-hidden"
                           records={unbilledrecordsData}
                           columns={[
                             {
@@ -3741,7 +3795,7 @@ const replaceBrTag = (text: any) => {
                                                         </button>
                                                     </div> */}
 
-                        <input type="text" className="form-input w-full" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
+                        <input type="text" className="form-input w-full shadow" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
                       </div>
                     </div>
                     {loading ? ( // Display loader if loading state is true
@@ -3749,10 +3803,11 @@ const replaceBrTag = (text: any) => {
                         <IconLoader className="w-full h-12 animate-[spin_2s_linear_infinite] inline-block align-middle ltr:ml-2 rtl:mr-2 shrink-0" />
                       </div>
                     ) : (
-                      <div className="datatables">
-                        <DataTable
+                      <div className="datatables pt-0 bg-white dark:bg-[#191e3a]">
+                      <DataTable
                           highlightOnHover
-                          className={`${isRtl ? 'responsive-table whitespace-wrap table-hover' : 'responsive-table whitespace-wrap table-hover'}`}
+                          className="responsive-table whitespace-nowrap shadow-md table-striped table-hover table-bordered table-compact
+                                     border border-gray-300 dark:border-[#2c365d] rounded-sm overflow-hidden"
                           records={pendingrecordsData}
                           columns={[
                             {
@@ -4007,7 +4062,7 @@ const replaceBrTag = (text: any) => {
                                                         </button>
                                                     </div> */}
 
-                        <input type="text" className="form-input w-full" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
+                        <input type="text" className="form-input w-full shadow" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
                       </div>
                     </div>
                     {loading ? ( // Display loader if loading state is true
@@ -4015,10 +4070,11 @@ const replaceBrTag = (text: any) => {
                         <IconLoader className="w-full h-12 animate-[spin_2s_linear_infinite] inline-block align-middle ltr:ml-2 rtl:mr-2 shrink-0" />
                       </div>
                     ) : (
-                      <div className="datatables">
-                        <DataTable
+                      <div className="datatables pt-0 bg-white dark:bg-[#191e3a]">
+                      <DataTable
                           highlightOnHover
-                          className={`${isRtl ? 'responsive-table whitespace-wrap table-hover' : 'responsive-table whitespace-wrap table-hover'}`}
+                          className="responsive-table whitespace-nowrap shadow-md table-striped table-hover table-bordered table-compact
+                                     border border-gray-300 dark:border-[#2c365d] rounded-sm overflow-hidden"
                           records={billunpaidrecordsData}
                           columns={[
                             {
@@ -4245,7 +4301,7 @@ const replaceBrTag = (text: any) => {
                                                         </button>
                                                     </div> */}
 
-                        <input type="text" className="form-input w-full" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
+                        <input type="text" className="form-input w-full shadow" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
                       </div>
                     </div>
                     {loading ? ( // Display loader if loading state is true
@@ -4253,10 +4309,11 @@ const replaceBrTag = (text: any) => {
                         <IconLoader className="w-full h-12 animate-[spin_2s_linear_infinite] inline-block align-middle ltr:ml-2 rtl:mr-2 shrink-0" />
                       </div>
                     ) : (
-                      <div className="datatables">
-                        <DataTable
+                      <div className="datatables pt-0 bg-white dark:bg-[#191e3a]">
+                      <DataTable
                           highlightOnHover
-                          className={`${isRtl ? 'responsive-table whitespace-wrap table-hover' : 'responsive-table whitespace-wrap table-hover'}`}
+                          className="responsive-table whitespace-nowrap shadow-md table-striped table-hover table-bordered table-compact
+                                     border border-gray-300 dark:border-[#2c365d] rounded-sm overflow-hidden"
                           records={billpaidrecordsData}
                           columns={[
                             {

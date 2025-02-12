@@ -15,6 +15,7 @@ import { Dialog, Transition } from '@headlessui/react';
 import * as XLSX from 'xlsx';
 import IconX from '../../../components/Icon/IconX';
 import useAuth from '../../UseAuth';
+import { BackgroundImage } from '@mantine/core';
 interface InputState {
     fromdate: string;
     todate: string;
@@ -50,6 +51,9 @@ interface Booking {
 }
 
 interface FlightOption {
+    carrier: any;
+    duration: string;
+    is_refundable: string;
     fare_details: any;
     no_of_stops: string;
     via: string;
@@ -112,6 +116,7 @@ const Flight: React.FC = () => {
     const [billunpaidrecordsData, setBillunpaidRecordsData] = useState<RowData[]>([]);
     const [billpaidrecordsData, setBillpaidRecordsData] = useState<RowData[]>([]);
     const [loading, setloading] = useState(true);
+    const has_auth_level = localStorage.getItem('has_auth_level_after_options') ?? 0;
 
     const approver1_admin_id = localStorage.getItem('approver1_admin_id') || '';
     const [search, setSearch] = useState('');
@@ -1048,12 +1053,12 @@ const Flight: React.FC = () => {
         if (rowData.is_flight_options_available === '1') {
             return (
                 <button
-                    className="btn btn-primary details-button"
+                    className="btn btn-success"
                     onClick={() => {
                         handleDetailsButtonClick(rowData);
                     }}
                 >
-                    Flight Details
+                    Approve
                 </button>
             );
         }
@@ -1275,7 +1280,7 @@ const Flight: React.FC = () => {
         return text.charAt(0).toUpperCase() + text.slice(1);
     }
     const replaceBrTag = (text: any) => {
-        return text.replace(/<br>/g, '<br/>');
+        return text.replace(/,/g, '<br/>');
     };
     return (
         <div>
@@ -1293,7 +1298,6 @@ const Flight: React.FC = () => {
                         >
                             <div className="fixed inset-0" />
                         </Transition.Child>
-
                         <div className="fixed inset-0 z-[999] overflow-y-auto bg-[black]/60">
                             <div className="testste flex min-h-screen items-start justify-center px-4" style={{ width: '100%', margin: 'auto' }}>
                                 <Transition.Child
@@ -1305,61 +1309,87 @@ const Flight: React.FC = () => {
                                     leaveFrom="opacity-100 scale-100"
                                     leaveTo="opacity-0 scale-95"
                                 >
-                                    <Dialog.Panel as="div" className="panel my-8 w-full max-w-lg overflow-hidden rounded-lg border-0 p-0 text-black dark:text-white-dark">
+                                    <Dialog.Panel as="div" className="panel my-8 w-full max-w-5xl overflow-hidden rounded-lg border-0 p-0 text-black dark:text-white-dark">
                                         <div className="flex items-center justify-between bg-[#fbfbfb] px-5 py-3 dark:bg-[#121c2c]">
-                                            <div className="text-sm font-bold">Flight Details</div>
+                                            <div className="text-sm font-bold">Flight Options</div>
                                             <button type="button" className="text-white-dark hover:text-dark" style={{ color: 'red' }} onClick={() => handleClear()}>
                                                 <IconX />
                                             </button>
                                         </div>
 
-                                        <div className="p-5 space-y-5">
+                                        <div className="p-3 pt-2  space-y-5">
                                             <div className="overflow-x-auto">
                                                 <table className="table-auto w-full border-collapse border border-gray-300">
                                                     {/* Table Header */}
                                                     <thead>
-                                                        <tr className="bg-gray-100">
-                                                            <th className="border border-gray-300 text-xs px-4 py-2">Select</th>
-                                                            <th className="border border-gray-300 text-xs px-4 py-2">Flight Name</th>
-                                                            <th className="border border-gray-300 text-xs px-4 py-2">From City</th>
-                                                            <th className="border border-gray-300 text-xs px-4 py-2">To City</th>
-                                                            <th className="border border-gray-300 text-xs px-4 py-2">Via</th>
-                                                            <th className="border border-gray-300 text-xs px-4 py-2">Departure Time</th>
-                                                            <th className="border border-gray-300 text-xs px-4 py-2">Arival Time</th>
-                                                            <th className="border border-gray-300 text-xs px-4 py-2">No of Stops</th>
-                                                            <th className="border border-gray-300 text-xs px-4 py-2">Fare Type & Price</th>
+                                                        {/* <tr>
+                                                            <th colSpan={9} className="bg-[#785eff] text-white text-left px-2 py-2 ">
+                                                                Flight Options
+                                                                
+                                                            </th>
+                                                        </tr> */}
+                                                        <tr className="bg-[#785eff]-200" style={{ fontSize: '12px' }}>
+                                                            <th className="border border-gray-300  bg-[#785eff] text-white px-1 py-1 ">Select</th>
+                                                            <th className="border border-gray-300 bg-[#785eff] text-white px-2 py-2 ">Flight Name</th>
+                                                            <th className="border border-gray-300  bg-[#785eff] text-white px-2 py-2 ">Departure</th>
+                                                            <th className="border border-gray-300 bg-[#785eff] text-white px-2 py-2 ">Arival</th>
+                                                            <th className="border border-gray-300 bg-[#785eff] text-white px-2 py-2 ">Via</th>
+                                                            <th className="border border-gray-300 bg-[#785eff] text-white px-2 py-2 ">Duration</th>
+                                                            <th className="border border-gray-300 bg-[#785eff] text-white px-2 py-2 ">Total Price</th>
                                                         </tr>
                                                     </thead>
                                                     {/* Table Body */}
                                                     <tbody>
                                                         {flightOptions.map((Flights, index) => (
-
-                                                            <tr key={index} className="hover:bg-gray-50">
-                                                                <td className="border border-gray-300 text-xs px-4 py-2">
-                                                                    <input
-                                                                        type="checkbox"
-                                                                        value={Flights.id}
-                                                                        onChange={(e) => handleCheckboxChange(e, Flights)}
-                                                                        disabled={Flights.is_approved === '1' || (selectedFlights.length >= 2 && !selectedFlights.includes(Flights.id))}
-                                                                        className="form-checkbox h-4 w-4 text-blue-600"
-                                                                    />
-                                                                </td>
-                                                                <td className="border border-gray-300 text-xs px-4 py-2">
-                                                                    {Flights.flight_no} <br />
-                                                                    {Flights.airline_name}
-                                                                </td>
-                                                                <td className="border border-gray-300 text-xs px-4 py-2">{Flights.from_city}</td>
-                                                                <td className="border border-gray-300 text-xs px-4 py-2">{Flights.to_city}</td>
-                                                                <td className="border border-gray-300 text-xs px-4 py-2">{Flights.via}</td>
-                                                                <td className="border border-gray-300 text-xs px-4 py-2">{formatDate(Flights.departure_time)}</td>
-                                                                <td className="border border-gray-300 text-xs px-4 py-2">{formatDate(Flights.arrival_time)}</td>
-                                                                <td className="border border-gray-300 text-xs px-4 py-2">{Flights.no_of_stops}</td>
-                                                                {Flights.fare_details && JSON.parse(Flights.fare_details).map((fare: any, fareIndex: number) => (
-                                                                    <td key={`${index}-${fareIndex}`} className="border border-gray-300 text-xs px-4 py-2">
-                                                                        {fare.fare_type} <br />{fare.price}
+                                                            <>
+                                                                <tr key={index} className="hover:bg-gray-50">
+                                                                    <td className="border border-gray-300 text-xs px-2 py-2 align-center">
+                                                                        <input
+                                                                            type="checkbox"
+                                                                            value={Flights.id}
+                                                                            onChange={(e) => handleCheckboxChange(e, Flights)}
+                                                                            disabled={Flights.is_approved === '1' || (selectedFlights.length >= 2 && !selectedFlights.includes(Flights.id))}
+                                                                            className="form-checkbox h-4 w-4 text-blue-600"
+                                                                        />
                                                                     </td>
-                                                                ))}
-                                                            </tr>
+                                                                    <td className="border border-gray-300 text-xs px-2 py-2 align-justify" >
+                                                                        <div className="flex items-center">
+                                                                            <div className="flex flex-col items-start mr-2">
+                                                                                {Array.from(new Set(Flights.carrier.split(',').map((carrier: string) => carrier.trim()))) // Get unique values
+                                                                                    .map((carrier, index) => (
+                                                                                        <img
+                                                                                            key={index}
+                                                                                            src={`https://devapi.taxivaxi.com/airline_logo_images/${carrier}.png`}
+                                                                                            alt={Flights.airline_name}
+                                                                                            className="w-8 h-6 mb-1" // Adds spacing between images
+                                                                                        />
+                                                                                    ))
+                                                                                }
+                                                                            </div>
+
+                                                                            <div className='ml-2'>
+                                                                                {Flights.flight_no} <br />
+                                                                                {Flights.airline_name}
+                                                                            </div>
+                                                                        </div>
+                                                                    </td>
+                                                                    <td className="border border-gray-300 text-xs px-2 py-2 align-justify">{formatDate(Flights.departure_time)}<br /><p className='text-gray-600'>{Flights.from_city}</p></td>
+                                                                    <td className="border border-gray-300 text-xs px-2 py-2 align-justify">{formatDate(Flights.arrival_time)}<br /><p className='text-gray-600'>{Flights.to_city}</p></td>
+                                                                    <td className="border border-gray-300 text-xs px-2 py-2 align-justify">{Flights.via}</td>
+                                                                    <td className="border border-gray-300 text-xs px-2 py-2 align-justify">{Flights.duration}</td>
+                                                                    {Flights.fare_details && JSON.parse(Flights.fare_details).map((fare: any, fareIndex: number) => (
+                                                                        <>
+
+                                                                            <td key={`${index}-${fareIndex}`} className="border border-gray-300 text-xs px-2 py-2 align-justify">
+                                                                                {fare.price} <br /><p className='text-gray-600'>{fare.fare_type}<br />{Flights.is_refundable === '0' ? 'Not Refundable' : 'Refundable'}</p>
+                                                                            </td>
+                                                                        </>
+                                                                    ))}
+                                                                </tr>
+                                                                <tr>
+                                                                    <td colSpan={9} className='p-1 bg-gray-100'></td>
+                                                                </tr>
+                                                            </>
                                                         ))}
                                                     </tbody>
                                                 </table>
@@ -1565,20 +1595,28 @@ const Flight: React.FC = () => {
                         <Tab as={Fragment}>
                             {({ selected }) => (
                                 <button
-                                    className={`${selected ? '!border-white-light !border-b-white nav-color theme_color !outline-none dark:!border-[#191e3a] dark:!border-b-black' : ''
-                                        } ' -mb-[1px] block border border-transparent p-3.5 py-2 hover:border-white-light hover:border-b-white dark:hover:border-[#191e3a] dark:hover:border-b-black`}
+                                    className={`relative font-bold px-4 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out 
+                                                        ${selected
+                                            ? 'bg-gradient-to-r from-[#6d54f3] via-[#785eff] to-[#8a71ff] text-white shadow-md border-b-2 border-white dark:border-b-black'
+                                            : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] hover:border-[#785eff]'
+                                        }`}
                                 >
                                     Flight Bookings
+                                    {selected && <span className="absolute bottom-0 left-0 w-full h-[3px] bg-[#785eff] transition-all duration-300"></span>}
                                 </button>
                             )}
                         </Tab>
                         <Tab as={Fragment}>
                             {({ selected }) => (
                                 <button
-                                    className={`${selected ? '!border-white-light !border-b-white nav-color theme_color !outline-none dark:!border-[#191e3a] dark:!border-b-black' : ''
-                                        } dark:hover:border-b-black' -mb-[1px] block border border-transparent p-3.5 py-2 hover:border-white-light hover:border-b-white dark:hover:border-[#191e3a]`}
+                                    className={`relative font-bold  px-4 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out 
+                                                        ${selected
+                                            ? 'bg-gradient-to-r from-[#6d54f3] via-[#785eff] to-[#8a71ff] text-white shadow-md border-b-2 border-white dark:border-b-black'
+                                            : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] hover:border-[#785eff]'
+                                        }`}
                                 >
                                     Flight Invoices
+                                    {selected && <span className="absolute bottom-0 left-0 w-full h-[3px] bg-[#785eff] transition-all duration-300"></span>}
                                 </button>
                             )}
                         </Tab>
@@ -1586,45 +1624,61 @@ const Flight: React.FC = () => {
                     <Tab.Panels>
                         <Tab.Panel>
                             <Tab.Group>
-                                <Tab.List className="mt-3 font-bold  flex  border-b border-white-light dark:border-[#191e3a]">
+                                <Tab.List className="mt-3 font-bold  flex gap-1 border-b border-white-light dark:border-[#191e3a]">
                                     <Tab as={Fragment}>
                                         {({ selected }) => (
                                             <button
-                                                className={`${selected ? '!border-white-light !border-b-white  nav-color theme_color !outline-none dark:!border-[#191e3a] dark:!border-b-black ' : ''}
-                                                    dark:hover:border-b-black' -mb-[1px] block border border-transparent lg:p-3.5 lg:py-2 p-2 hover:border-white-light hover:border-b-white text-xs`}
+                                                className={`relative font-bold text-xs  px-4 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out 
+                                                        ${selected
+                                                        ? 'bg-gradient-to-r from-[#6d54f3] via-[#785eff] to-[#8a71ff] text-white shadow-md border-b-2 border-white dark:border-b-black'
+                                                        : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] hover:border-[#785eff]'
+                                                    }`}
                                             >
                                                 Active Bookings: Unassigned
+                                                {selected && <span className="absolute bottom-0 left-0 w-full h-[3px] bg-[#785eff] transition-all duration-300"></span>}
                                             </button>
                                         )}
                                     </Tab>
                                     <Tab as={Fragment}>
                                         {({ selected }) => (
                                             <button
-                                                className={`${selected ? '!border-white-light !border-b-white nav-color theme_color !outline-none dark:!border-[#191e3a] dark:!border-b-black ' : ''}
-                                                    dark:hover:border-b-black' -mb-[1px] block border border-transparent lg:p-3.5 lg:py-2 p-2 hover:border-white-light hover:border-b-white text-xs`}
+                                                className={`relative font-bold text-xs  px-4 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out 
+                                                        ${selected
+                                                        ? 'bg-gradient-to-r from-[#6d54f3] via-[#785eff] to-[#8a71ff] text-white shadow-md border-b-2 border-white dark:border-b-black'
+                                                        : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] hover:border-[#785eff]'
+                                                    }`}
                                             >
                                                 Active Bookings: Assigned
+                                                {selected && <span className="absolute bottom-0 left-0 w-full h-[3px] bg-[#785eff] transition-all duration-300"></span>}
                                             </button>
                                         )}
                                     </Tab>
                                     <Tab as={Fragment}>
                                         {({ selected }) => (
                                             <button
-                                                className={`${selected ? '!border-white-light !border-b-white nav-color theme_color !outline-none dark:!border-[#191e3a] dark:!border-b-black ' : ''}
-                                                dark:hover:border-b-black' -mb-[1px] block border border-transparent lg:p-3.5 lg:py-2 p-2 hover:border-white-light hover:border-b-white text-xs`}
+                                                className={`relative font-bold text-xs  px-4 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out 
+                                                        ${selected
+                                                        ? 'bg-gradient-to-r from-[#6d54f3] via-[#785eff] to-[#8a71ff] text-white shadow-md border-b-2 border-white dark:border-b-black'
+                                                        : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] hover:border-[#785eff]'
+                                                    }`}
                                             >
                                                 {' '}
                                                 Archived Bookings
+                                                {selected && <span className="absolute bottom-0 left-0 w-full h-[3px] bg-[#785eff] transition-all duration-300"></span>}
                                             </button>
                                         )}
                                     </Tab>
                                     <Tab as={Fragment}>
                                         {({ selected }) => (
                                             <button
-                                                className={`${selected ? '!border-white-light !border-b-white nav-color theme_color !outline-none dark:!border-[#191e3a] dark:!border-b-black ' : ''}
-                                                    dark:hover:border-b-black' -mb-[1px] block border border-transparent lg:p-3.5 lg:py-2 p-2 hover:border-white-light hover:border-b-white text-xs`}
+                                                className={`relative font-bold text-xs  px-4 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out 
+                                                        ${selected
+                                                        ? 'bg-gradient-to-r from-[#6d54f3] via-[#785eff] to-[#8a71ff] text-white shadow-md border-b-2 border-white dark:border-b-black'
+                                                        : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] hover:border-[#785eff]'
+                                                    }`}
                                             >
                                                 Cancelled / Rejected Bookings
+                                                {selected && <span className="absolute bottom-0 left-0 w-full h-[3px] bg-[#785eff] transition-all duration-300"></span>}
                                             </button>
                                         )}
                                     </Tab>
@@ -1639,7 +1693,7 @@ const Flight: React.FC = () => {
                                                         </button>
                                                     </div> */}
 
-                                                <input type="text" className="form-input w-full" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
+                                                <input type="text" className="form-input w-full shadow" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
                                             </div>
                                         </div>
                                         {loading ? ( // Display loader if loading state is true
@@ -1647,10 +1701,11 @@ const Flight: React.FC = () => {
                                                 <IconLoader className="w-full h-12 animate-[spin_2s_linear_infinite] inline-block align-middle ltr:ml-2 rtl:mr-2 shrink-0" />
                                             </div>
                                         ) : (
-                                            <div className="datatables">
-                                                <DataTable
-                                                    highlightOnHover
-                                                    className="responsive-table whitespace-nowrap table-striped table-hover table-bordered table-compact"
+                                            <div className="datatables pt-0 bg-white dark:bg-[#191e3a]">
+                                            <DataTable
+                                                highlightOnHover
+                                                className="responsive-table whitespace-nowrap shadow-md table-striped table-hover table-bordered table-compact
+                                                           border border-gray-300 dark:border-[#2c365d] rounded-sm overflow-hidden"
                                                     records={unassignedrecordsData}
                                                     columns={[
                                                         {
@@ -1812,7 +1867,7 @@ const Flight: React.FC = () => {
                                                                 const isMobileView = window.innerWidth <= 768;
                                                                 const ClientStatus = () => {
                                                                     if (row.status_company === 'Approved') {
-                                                                        return <><span style={{ color: 'green' }}>Approved </span><p>({formatDate(row.auth_accept_time)})</p></>;
+                                                                        return <><span style={{ color: 'green' }}>Approved </span><p>({row.auth_accept_time === '0000-00-00 00:00:00' || row.auth_accept_time === 'NA' || row.auth_accept_time === null ? 'NA' : formatDate(row.auth_accept_time)})</p></>;
                                                                     } else {
                                                                         return <><span style={{ color: 'orange' }}>{row.status_company} </span></>;
                                                                     }
@@ -1858,42 +1913,52 @@ const Flight: React.FC = () => {
                                                                 }
                                                             },
                                                         },
+
                                                         {
                                                             accessor: 'sbt_details',
-                                                            title: 'SBT Bookings',
-                                                            sortable: false,
-                                                            render: (rowData) => {
-                                                                const isMobileView = window.innerWidth <= 768;
-                                                                if (isMobileView) {
-                                                                    return (
-                                                                        <div className="table-row">
-                                                                            <span className="label">Client Approval Status </span>
-                                                                            <span className="data"> {renderActionButton(rowData)}</span>
-                                                                        </div>
-                                                                    );
-                                                                } else {
-                                                                    return renderActionButton(rowData); // or return an empty string, or a different JSX element
-                                                                }
-                                                            },
-                                                        },
-                                                        {
-                                                            accessor: 'Approve_booking',
                                                             title: 'Approve Booking',
                                                             sortable: false,
                                                             render: (rowData) => {
                                                                 const isMobileView = window.innerWidth <= 768;
-                                                                if (isMobileView) {
-                                                                    return (
+                                                                if (has_auth_level === '1') {
+                                                                    return isMobileView ? (
+                                                                        <div className="table-row">
+                                                                            <span className="label">Approve Booking</span>
+                                                                            <span className="data">{renderActionButton(rowData)}</span>
+                                                                        </div>
+                                                                    ) : (
+                                                                        renderActionButton(rowData)
+                                                                    );
+                                                                } else {
+                                                                    return isMobileView ? (
                                                                         <div className="table-row">
                                                                             <span className="label">Approve Booking</span>
                                                                             <span className="data">{renderAcceptButton(rowData)}</span>
                                                                         </div>
+                                                                    ) : (
+                                                                        renderAcceptButton(rowData)
                                                                     );
-                                                                } else {
-                                                                    return renderAcceptButton(rowData); // or return an empty string, or a different JSX element
                                                                 }
                                                             },
                                                         },
+                                                        // {
+                                                        //     accessor: 'Approve_booking',
+                                                        //     title: 'Approve Booking',
+                                                        //     sortable: false,
+                                                        //     render: (rowData) => {
+                                                        //         const isMobileView = window.innerWidth <= 768;
+                                                        //         if (isMobileView) {
+                                                        //             return (
+                                                        //                 <div className="table-row">
+                                                        //                     <span className="label">Approve Booking</span>
+                                                        //                     <span className="data">{renderAcceptButton(rowData)}</span>
+                                                        //                 </div>
+                                                        //             );
+                                                        //         } else {
+                                                        //             return renderAcceptButton(rowData); // or return an empty string, or a different JSX element
+                                                        //         }
+                                                        //     },
+                                                        // },
 
                                                         {
                                                             accessor: 'Reject_booking',
@@ -1976,7 +2041,7 @@ const Flight: React.FC = () => {
                                                         </button>
                                                     </div> */}
 
-                                                <input type="text" className="form-input w-full" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
+                                                <input type="text" className="form-input w-full shadow" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
                                             </div>
                                         </div>
                                         {loading ? ( // Display loader if loading state is true
@@ -1984,10 +2049,11 @@ const Flight: React.FC = () => {
                                                 <IconLoader className="w-full h-12 animate-[spin_2s_linear_infinite] inline-block align-middle ltr:ml-2 rtl:mr-2 shrink-0" />
                                             </div>
                                         ) : (
-                                            <div className="datatables">
+                                            <div className="datatables pt-0 bg-white dark:bg-[#191e3a]">
                                                 <DataTable
                                                     highlightOnHover
-                                                    className="responsive-table whitespace-nowrap table-striped table-hover table-bordered table-compact"
+                                                    className="responsive-table whitespace-nowrap shadow-md table-striped table-hover table-bordered table-compact
+                                                           border border-gray-300 dark:border-[#2c365d] rounded-sm overflow-hidden"
                                                     records={assignedrecordsData}
                                                     columns={[
                                                         {
@@ -2194,7 +2260,7 @@ const Flight: React.FC = () => {
                                                         </button>
                                                     </div> */}
 
-                                                <input type="text" className="form-input w-full" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
+                                                <input type="text" className="form-input w-full shadow" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
                                             </div>
                                         </div>
                                         {loading ? ( // Display loader if loading state is true
@@ -2202,10 +2268,11 @@ const Flight: React.FC = () => {
                                                 <IconLoader className="w-full h-12 animate-[spin_2s_linear_infinite] inline-block align-middle ltr:ml-2 rtl:mr-2 shrink-0" />
                                             </div>
                                         ) : (
-                                            <div className="datatables">
+                                            <div className="datatables pt-0 bg-white dark:bg-[#191e3a]">
                                                 <DataTable
                                                     highlightOnHover
-                                                    className="responsive-table whitespace-nowrap table-striped table-hover table-bordered table-compact"
+                                                    className="responsive-table whitespace-nowrap shadow-md table-striped table-hover table-bordered table-compact
+                                                           border border-gray-300 dark:border-[#2c365d] rounded-sm overflow-hidden"
                                                     records={archivedrecordsData}
                                                     columns={[
                                                         {
@@ -2466,7 +2533,7 @@ const Flight: React.FC = () => {
                                                         </button>
                                                     </div> */}
 
-                                                <input type="text" className="form-input w-full" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
+                                                <input type="text" className="form-input w-full shadow" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
                                             </div>
                                         </div>
                                         {loading ? ( // Display loader if loading state is true
@@ -2474,10 +2541,11 @@ const Flight: React.FC = () => {
                                                 <IconLoader className="w-full h-12 animate-[spin_2s_linear_infinite] inline-block align-middle ltr:ml-2 rtl:mr-2 shrink-0" />
                                             </div>
                                         ) : (
-                                            <div className="datatables">
+                                            <div className="datatables pt-0 bg-white dark:bg-[#191e3a]">
                                                 <DataTable
                                                     highlightOnHover
-                                                    className="responsive-table whitespace-nowrap table-striped table-hover table-bordered table-compact"
+                                                    className="responsive-table whitespace-nowrap shadow-md table-striped table-hover table-bordered table-compact
+                                                           border border-gray-300 dark:border-[#2c365d] rounded-sm overflow-hidden"
                                                     records={cancelledrecordsData}
                                                     columns={[
                                                         {
@@ -2735,70 +2803,94 @@ const Flight: React.FC = () => {
                         </Tab.Panel>
                         <Tab.Panel>
                             <Tab.Group>
-                                <Tab.List className="mt-3 font-bold flex  border-b border-white-light dark:border-[#191e3a]">
+                                <Tab.List className="mt-3 font-bold flex lg:gap-1 gap-0 border-b border-white-light dark:border-[#191e3a]">
                                     <Tab as={Fragment}>
                                         {({ selected }) => (
                                             <button
-                                                className={`${selected ? '!border-white-light !border-b-white nav-color theme_color !outline-none dark:!border-[#191e3a] dark:!border-b-black' : ''
-                                                    } dark:hover:border-b-black -mb-[1px] block border border-transparent lg:p-3.5 lg:py-2 lg:p-2 p-1 hover:border-white-light hover:border-b-white text-xs`}
+                                                className={`relative font-bold text-xs  px-2 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out 
+                                                        ${selected
+                                                        ? 'bg-gradient-to-r from-[#6d54f3] via-[#785eff] to-[#8a71ff] text-white shadow-md border-b-2 border-white dark:border-b-black'
+                                                        : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] hover:border-[#785eff]'
+                                                    }`}
                                                 onClick={() => handleTabClick('1')}
                                             >
                                                 Unbilled | Pending SPOC Approval
+                                                {selected && <span className="absolute bottom-0 left-0 w-full h-[3px] bg-[#785eff] transition-all duration-300"></span>}
                                             </button>
                                         )}
                                     </Tab>
                                     <Tab as={Fragment}>
                                         {({ selected }) => (
                                             <button
-                                                className={`${selected ? '!border-white-light !border-b-white nav-color theme_color !outline-none dark:!border-[#191e3a] dark:!border-b-black' : ''
-                                                    } dark:hover:border-b-black -mb-[1px] block border border-transparent lg:p-3.5 lg:py-2 lg:p-2 p-1 hover:border-white-light hover:border-b-white text-xs`}
+                                                className={`relative font-bold text-xs  px-2 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out 
+                                                        ${selected
+                                                        ? 'bg-gradient-to-r from-[#6d54f3] via-[#785eff] to-[#8a71ff] text-white shadow-md border-b-2 border-white dark:border-b-black'
+                                                        : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] hover:border-[#785eff]'
+                                                    }`}
                                                 onClick={() => handleTabClick('2')}
                                             >
                                                 Unbilled | Pending Admin Approval
+                                                {selected && <span className="absolute bottom-0 left-0 w-full h-[3px] bg-[#785eff] transition-all duration-300"></span>}
                                             </button>
                                         )}
                                     </Tab>
                                     <Tab as={Fragment}>
                                         {({ selected }) => (
                                             <button
-                                                className={`${selected ? '!border-white-light !border-b-white nav-color theme_color !outline-none dark:!border-[#191e3a] dark:!border-b-black' : ''
-                                                    } dark:hover:border-b-black -mb-[1px] block border border-transparent lg:p-3.5 lg:py-2 lg:p-2 p-1 hover:border-white-light hover:border-b-white text-xs`}
+                                                className={`relative font-bold text-xs  px-2 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out 
+                                                        ${selected
+                                                        ? 'bg-gradient-to-r from-[#6d54f3] via-[#785eff] to-[#8a71ff] text-white shadow-md border-b-2 border-white dark:border-b-black'
+                                                        : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] hover:border-[#785eff]'
+                                                    }`}
                                                 onClick={() => handleTabClick('6')}
                                             >
                                                 Unbilled | Cleared For Billing
+                                                {selected && <span className="absolute bottom-0 left-0 w-full h-[3px] bg-[#785eff] transition-all duration-300"></span>}
                                             </button>
                                         )}
                                     </Tab>
                                     <Tab as={Fragment}>
                                         {({ selected }) => (
                                             <button
-                                                className={`${selected ? '!border-white-light !border-b-white nav-color theme_color !outline-none dark:!border-[#191e3a] dark:!border-b-black' : ''
-                                                    } dark:hover:border-b-black -mb-[1px] block border border-transparent lg:p-3.5 lg:py-2 lg:p-2 p-1 hover:border-white-light hover:border-b-white text-xs`}
+                                                className={`relative font-bold text-xs  px-2 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out 
+                                                        ${selected
+                                                        ? 'bg-gradient-to-r from-[#6d54f3] via-[#785eff] to-[#8a71ff] text-white shadow-md border-b-2 border-white dark:border-b-black'
+                                                        : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] hover:border-[#785eff]'
+                                                    }`}
                                                 onClick={() => handleTabClick('3')}
                                             >
                                                 Pending | Under Correction / Comments
+                                                {selected && <span className="absolute bottom-0 left-0 w-full h-[3px] bg-[#785eff] transition-all duration-300"></span>}
                                             </button>
                                         )}
                                     </Tab>
                                     <Tab as={Fragment}>
                                         {({ selected }) => (
                                             <button
-                                                className={`${selected ? '!border-white-light !border-b-white nav-color theme_color !outline-none dark:!border-[#191e3a] dark:!border-b-black ' : ''}
-                                            dark:hover:border-b-black' -mb-[1px] block border border-transparent lg:p-3.5 lg:py-2 lg:p-2 p-1 hover:border-white-light hover:border-b-white text-xs`}
+                                                className={`relative font-bold text-xs  px-2 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out 
+                                                        ${selected
+                                                        ? 'bg-gradient-to-r from-[#6d54f3] via-[#785eff] to-[#8a71ff] text-white shadow-md border-b-2 border-white dark:border-b-black'
+                                                        : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] hover:border-[#785eff]'
+                                                    }`}
                                                 onClick={() => handleTabClick('4')}
                                             >
                                                 Billed | Unpaid
+                                                {selected && <span className="absolute bottom-0 left-0 w-full h-[3px] bg-[#785eff] transition-all duration-300"></span>}
                                             </button>
                                         )}
                                     </Tab>
                                     <Tab as={Fragment}>
                                         {({ selected }) => (
                                             <button
-                                                className={`${selected ? '!border-white-light !border-b-white nav-color theme_color !outline-none dark:!border-[#191e3a] dark:!border-b-black ' : ''}
-                                            dark:hover:border-b-black' -mb-[1px] block border border-transparent lg:p-3.5 lg:py-2 lg:p-2 p-1 hover:border-white-light hover:border-b-white text-xs`}
+                                                className={`relative font-bold text-xs  px-2 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out 
+                                                        ${selected
+                                                        ? 'bg-gradient-to-r from-[#6d54f3] via-[#785eff] to-[#8a71ff] text-white shadow-md border-b-2 border-white dark:border-b-black'
+                                                        : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] hover:border-[#785eff]'
+                                                    }`}
                                                 onClick={() => handleTabClick('5')}
                                             >
                                                 Billed | Paid
+                                                {selected && <span className="absolute bottom-0 left-0 w-full h-[3px] bg-[#785eff] transition-all duration-300"></span>}
                                             </button>
                                         )}
                                     </Tab>
@@ -2813,7 +2905,7 @@ const Flight: React.FC = () => {
                                                         </button>
                                                     </div> */}
 
-                                                <input type="text" className="form-input w-full" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
+                                                <input type="text" className="form-input w-full shadow" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
                                             </div>
                                         </div>
                                         {loading ? ( // Display loader if loading state is true
@@ -2821,10 +2913,11 @@ const Flight: React.FC = () => {
                                                 <IconLoader className="w-full h-12 animate-[spin_2s_linear_infinite] inline-block align-middle ltr:ml-2 rtl:mr-2 shrink-0" />
                                             </div>
                                         ) : (
-                                            <div className="datatables">
-                                                <DataTable
-                                                    highlightOnHover
-                                                    className={`${isRtl ? 'responsive-table whitespace-wrap table-hover' : 'responsive-table whitespace-wrap table-hover'}`}
+                                            <div className="datatables pt-0 bg-white dark:bg-[#191e3a]">
+                                            <DataTable
+                                                highlightOnHover
+                                                className="responsive-table whitespace-nowrap shadow-md table-striped table-hover table-bordered table-compact
+                                                           border border-gray-300 dark:border-[#2c365d] rounded-sm overflow-hidden"
                                                     records={spocapprorecordsData}
                                                     columns={[
                                                         {
@@ -3066,7 +3159,7 @@ const Flight: React.FC = () => {
                                                         </button>
                                                     </div> */}
 
-                                                <input type="text" className="form-input w-full" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
+                                                <input type="text" className="form-input w-full shadow" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
                                             </div>
                                         </div>
                                         {loading ? ( // Display loader if loading state is true
@@ -3074,10 +3167,11 @@ const Flight: React.FC = () => {
                                                 <IconLoader className="w-full h-12 animate-[spin_2s_linear_infinite] inline-block align-middle ltr:ml-2 rtl:mr-2 shrink-0" />
                                             </div>
                                         ) : (
-                                            <div className="datatables">
-                                                <DataTable
-                                                    highlightOnHover
-                                                    className={`${isRtl ? 'responsive-table whitespace-wrap table-hover' : 'responsive-table whitespace-wrap table-hover'}`}
+                                            <div className="datatables pt-0 bg-white dark:bg-[#191e3a]">
+                                            <DataTable
+                                                highlightOnHover
+                                                className="responsive-table whitespace-nowrap shadow-md table-striped table-hover table-bordered table-compact
+                                                           border border-gray-300 dark:border-[#2c365d] rounded-sm overflow-hidden"
                                                     records={adminapprorecordsData}
                                                     columns={[
                                                         {
@@ -3367,7 +3461,7 @@ const Flight: React.FC = () => {
                                                         </button>
                                                     </div> */}
 
-                                                <input type="text" className="form-input w-full" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
+                                                <input type="text" className="form-input w-full shadow" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
                                             </div>
                                         </div>
                                         {loading ? ( // Display loader if loading state is true
@@ -3375,10 +3469,11 @@ const Flight: React.FC = () => {
                                                 <IconLoader className="w-full h-12 animate-[spin_2s_linear_infinite] inline-block align-middle ltr:ml-2 rtl:mr-2 shrink-0" />
                                             </div>
                                         ) : (
-                                            <div className="datatables">
-                                                <DataTable
-                                                    highlightOnHover
-                                                    className={`${isRtl ? 'responsive-table whitespace-wrap table-hover' : 'responsive-table whitespace-wrap table-hover'}`}
+                                            <div className="datatables pt-0 bg-white dark:bg-[#191e3a]">
+                                            <DataTable
+                                                highlightOnHover
+                                                className="responsive-table whitespace-nowrap shadow-md table-striped table-hover table-bordered table-compact
+                                                           border border-gray-300 dark:border-[#2c365d] rounded-sm overflow-hidden"
                                                     records={unbilledrecordsData}
                                                     columns={[
                                                         {
@@ -3654,7 +3749,7 @@ const Flight: React.FC = () => {
                                                         </button>
                                                     </div> */}
 
-                                                <input type="text" className="form-input w-full" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
+                                                <input type="text" className="form-input w-full shadow" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
                                             </div>
                                         </div>
                                         {loading ? ( // Display loader if loading state is true
@@ -3662,10 +3757,11 @@ const Flight: React.FC = () => {
                                                 <IconLoader className="w-full h-12 animate-[spin_2s_linear_infinite] inline-block align-middle ltr:ml-2 rtl:mr-2 shrink-0" />
                                             </div>
                                         ) : (
-                                            <div className="datatables">
-                                                <DataTable
-                                                    highlightOnHover
-                                                    className={`${isRtl ? 'responsive-table whitespace-wrap table-hover' : 'responsive-table whitespace-wrap table-hover'}`}
+                                            <div className="datatables pt-0 bg-white dark:bg-[#191e3a]">
+                                            <DataTable
+                                                highlightOnHover
+                                                className="responsive-table whitespace-nowrap shadow-md table-striped table-hover table-bordered table-compact
+                                                           border border-gray-300 dark:border-[#2c365d] rounded-sm overflow-hidden"
                                                     records={pendingrecordsData}
                                                     columns={[
                                                         {
@@ -3942,7 +4038,7 @@ const Flight: React.FC = () => {
                                                         </button>
                                                     </div> */}
 
-                                                <input type="text" className="form-input w-full" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
+                                                <input type="text" className="form-input w-full shadow" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
                                             </div>
                                         </div>
                                         {loading ? ( // Display loader if loading state is true
@@ -3950,10 +4046,11 @@ const Flight: React.FC = () => {
                                                 <IconLoader className="w-full h-12 animate-[spin_2s_linear_infinite] inline-block align-middle ltr:ml-2 rtl:mr-2 shrink-0" />
                                             </div>
                                         ) : (
-                                            <div className="datatables">
-                                                <DataTable
-                                                    highlightOnHover
-                                                    className={`${isRtl ? 'responsive-table whitespace-wrap table-hover' : 'responsive-table whitespace-wrap table-hover'}`}
+                                            <div className="datatables pt-0 bg-white dark:bg-[#191e3a]">
+                                            <DataTable
+                                                highlightOnHover
+                                                className="responsive-table whitespace-nowrap shadow-md table-striped table-hover table-bordered table-compact
+                                                           border border-gray-300 dark:border-[#2c365d] rounded-sm overflow-hidden"
                                                     records={billunpaidrecordsData}
                                                     columns={[
                                                         {
@@ -4198,7 +4295,7 @@ const Flight: React.FC = () => {
                                                         </button>
                                                     </div> */}
 
-                                                <input type="text" className="form-input w-full" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
+                                                <input type="text" className="form-input w-full shadow" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
                                             </div>
                                         </div>
                                         {loading ? ( // Display loader if loading state is true
@@ -4206,10 +4303,11 @@ const Flight: React.FC = () => {
                                                 <IconLoader className="w-full h-12 animate-[spin_2s_linear_infinite] inline-block align-middle ltr:ml-2 rtl:mr-2 shrink-0" />
                                             </div>
                                         ) : (
-                                            <div className="datatables">
-                                                <DataTable
-                                                    highlightOnHover
-                                                    className={`${isRtl ? 'responsive-table whitespace-wrap table-hover' : 'responsive-table whitespace-wrap table-hover'}`}
+                                            <div className="datatables pt-0 bg-white dark:bg-[#191e3a]">
+                                            <DataTable
+                                                highlightOnHover
+                                                className="responsive-table whitespace-nowrap shadow-md table-striped table-hover table-bordered table-compact
+                                                           border border-gray-300 dark:border-[#2c365d] rounded-sm overflow-hidden"
                                                     records={billpaidrecordsData}
                                                     columns={[
                                                         {

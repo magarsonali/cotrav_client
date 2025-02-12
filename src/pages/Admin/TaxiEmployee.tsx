@@ -1526,13 +1526,14 @@ people_id:rowData.id,
                                     {/* Add&nbsp;New&nbsp;Group */}&nbsp;Add&nbsp;Employee&nbsp;
                                 </button>
                             </div>
-                            <input type="text" className="form-input" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
+                            <input type="text" className="form-input shadow" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
                         </div>
                     </div>
-                    <div className="datatables">
-                        <DataTable
-                            highlightOnHover
-                            className={`${isRtl ? 'responsive-table whitespace-wrap table-hover' : 'responsive-table whitespace-wrap table-hover'}`}
+                    <div className="datatables pt-0 bg-white dark:bg-[#191e3a]">
+                                            <DataTable
+                                                highlightOnHover
+                                                className="responsive-table whitespace-nowrap shadow-md table-striped table-hover table-bordered table-compact
+                                                           border border-gray-300 dark:border-[#2c365d] rounded-sm overflow-hidden"
                             records={recordsData}
                             columns={[
                                 {

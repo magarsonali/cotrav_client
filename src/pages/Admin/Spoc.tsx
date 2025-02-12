@@ -1324,7 +1324,7 @@ const Admin_id = localStorage.getItem('admin_admin_id')=='1';
                                 Add&nbsp;New&nbsp;User
                             </button>
                         </div>
-                        <input type="text" className="form-input" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
+                        <input type="text" className="form-input shadow" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
                     </div>
                 </div>
                 {loading ? (
@@ -1332,10 +1332,11 @@ const Admin_id = localStorage.getItem('admin_admin_id')=='1';
                         <IconLoader className="w-full h-12 animate-[spin_2s_linear_infinite] inline-block align-middle ltr:ml-2 rtl:mr-2 shrink-0" />
                     </div>
                 ) : (
-                    <div className="datatables">
-                        <DataTable
-                            highlightOnHover
-                            className={`${isRtl ? 'responsive-table whitespace-wrap table-hover' : 'responsive-table whitespace-wrap table-hover'}`}
+                    <div className="datatables pt-0 bg-white dark:bg-[#191e3a]">
+                                            <DataTable
+                                                highlightOnHover
+                                                className="responsive-table whitespace-nowrap shadow-md table-striped table-hover table-bordered table-compact
+                                                           border border-gray-300 dark:border-[#2c365d] rounded-sm overflow-hidden"
                             records={recordsData}
                             columns={[
                                 {

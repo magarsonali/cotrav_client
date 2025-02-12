@@ -676,64 +676,80 @@ const Bills: React.FC = () => {
             </div>
             <div className="panel ">
                 <Tab.Group>
-                    <Tab.List className="mt-3 flex flex-wrap font-bold justify-center border-b border-white-light dark:border-[#191e3a]">
+                    <Tab.List className="mt-3 flex flex-wrap gap-0.5 font-bold justify-center border-b border-white-light dark:border-[#191e3a]">
                         <Tab as={Fragment}>
                             {({ selected }) => (
                                 <button
-                                    className={`${selected ? '!border-white-light !border-b-white nav-color theme_color !outline-none dark:!border-[#191e3a] dark:!border-b-black ' : ''}
-                                dark:hover:border-b-black' -mb-[1px] block border border-transparent p-3.5 py-2 hover:border-white-light hover:border-b-white text-xs`}
+                                    className={`relative font-bold text-xs  px-4 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out 
+                                                        ${selected
+                                            ? 'bg-gradient-to-r from-[#6d54f3] via-[#785eff] to-[#8a71ff] text-white shadow-md border-b-2 border-white dark:border-b-black'
+                                            : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] hover:border-[#785eff]'
+                                        }`}
                                 >
                                     Bill Data For Verfication
-                                </button>
-                            )}
-                        </Tab>
+                                    {selected && <span className="absolute bottom-0 left-0 w-full h-[3px] bg-[#785eff] transition-all duration-300"></span>}
+                                    </button>
+                                )}
+                            </Tab>
                         <Tab as={Fragment}>
                             {({ selected }) => (
                                 <button
-                                    className={`${selected ? '!border-white-light !border-b-white nav-color theme_color !outline-none dark:!border-[#191e3a] dark:!border-b-black ' : ''}
-                                dark:hover:border-b-black' -mb-[1px] block border border-transparent p-3.5 py-2 hover:border-white-light hover:border-b-white text-xs`}
-                                >
+                                    className={`relative font-bold text-xs  px-4 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out 
+                                                        ${selected
+                                            ? 'bg-gradient-to-r from-[#6d54f3] via-[#785eff] to-[#8a71ff] text-white shadow-md border-b-2 border-white dark:border-b-black'
+                                            : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] hover:border-[#785eff]'
+                                        }`}    >
                                     Verified Billing Data
-                                </button>
-                            )}
-                        </Tab>
+                                    {selected && <span className="absolute bottom-0 left-0 w-full h-[3px] bg-[#785eff] transition-all duration-300"></span>}
+                                    </button>
+                                )}
+                            </Tab>
 
                         <Tab as={Fragment}>
                             {({ selected }) => (
                                 <button
-                                    className={`${selected ? '!border-white-light !border-b-white nav-color theme_color !outline-none dark:!border-[#191e3a] dark:!border-b-black ' : ''}
-                                dark:hover:border-b-black' -mb-[1px] block border border-transparent p-3.5 py-2 hover:border-white-light hover:border-b-white text-xs`}
-                                >
+                                    className={`relative font-bold text-xs  px-4 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out 
+                                                        ${selected
+                                            ? 'bg-gradient-to-r from-[#6d54f3] via-[#785eff] to-[#8a71ff] text-white shadow-md border-b-2 border-white dark:border-b-black'
+                                            : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] hover:border-[#785eff]'
+                                        }`}  >
                                     Unpaid Bills
-                                </button>
-                            )}
-                        </Tab>
+                                    {selected && <span className="absolute bottom-0 left-0 w-full h-[3px] bg-[#785eff] transition-all duration-300"></span>}
+                                    </button>
+                                )}
+                            </Tab>
                         <Tab as={Fragment}>
                             {({ selected }) => (
                                 <button
-                                    className={`${selected ? '!border-white-light !border-b-white nav-color theme_color !outline-none dark:!border-[#191e3a] dark:!border-b-black ' : ''}
-                                dark:hover:border-b-black' -mb-[1px] block border border-transparent p-3.5 py-2 hover:border-white-light hover:border-b-white text-xs`}
-                                >
+                                    className={`relative font-bold text-xs  px-4 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out 
+                                                        ${selected
+                                            ? 'bg-gradient-to-r from-[#6d54f3] via-[#785eff] to-[#8a71ff] text-white shadow-md border-b-2 border-white dark:border-b-black'
+                                            : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] hover:border-[#785eff]'
+                                        }`}  >
                                     Partially Paid Bills
-                                </button>
-                            )}
-                        </Tab>
+                                    {selected && <span className="absolute bottom-0 left-0 w-full h-[3px] bg-[#785eff] transition-all duration-300"></span>}
+                                    </button>
+                                )}
+                            </Tab>
                         <Tab as={Fragment}>
                             {({ selected }) => (
                                 <button
-                                    className={`${selected ? '!border-white-light !border-b-white nav-color theme_color !outline-none dark:!border-[#191e3a] dark:!border-b-black ' : ''}
-                                dark:hover:border-b-black' -mb-[1px] block border border-transparent p-3.5 py-2 hover:border-white-light hover:border-b-white text-xs`}
-                                >
+                                    className={`relative font-bold text-xs  px-4 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out 
+                                                        ${selected
+                                            ? 'bg-gradient-to-r from-[#6d54f3] via-[#785eff] to-[#8a71ff] text-white shadow-md border-b-2 border-white dark:border-b-black'
+                                            : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] hover:border-[#785eff]'
+                                        }`} >
                                     Paid Bills
-                                </button>
-                            )}
-                        </Tab>
+                                    {selected && <span className="absolute bottom-0 left-0 w-full h-[3px] bg-[#785eff] transition-all duration-300"></span>}
+                                    </button>
+                                )}
+                            </Tab>
                     </Tab.List>
                     <Tab.Panels>
                         <Tab.Panel>
                             <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5 mt-2">
                                 <div className="ltr:ml-auto rtl:mr-auto">
-                                    <input type="text" className="form-input w-auto" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
+                                    <input type="text" className="form-input w-auto shadow" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
                                 </div>
                             </div>
                             {loading ? (
@@ -741,10 +757,11 @@ const Bills: React.FC = () => {
                                     <IconLoader className="w-full h-12 animate-[spin_2s_linear_infinite] inline-block align-middle ltr:ml-2 rtl:mr-2 shrink-0" />
                                 </div>
                             ) : (
-                                <div className="datatables">
-                                    <DataTable
-                                        highlightOnHover
-                                        className={`${isRtl ? 'responsive-table whitespace-wrap table-hover' : 'responsive-table whitespace-wrap table-hover'}`}
+                                <div className="datatables pt-0 bg-white dark:bg-[#191e3a]">
+                                <DataTable
+                                    highlightOnHover
+                                    className="responsive-table whitespace-nowrap shadow-md table-striped table-hover table-bordered table-compact
+                                               border border-gray-300 dark:border-[#2c365d] rounded-sm overflow-hidden"
                                         records={unassignedRecordsData}
                                         columns={[
                                             {
@@ -913,15 +930,15 @@ const Bills: React.FC = () => {
                                                     // Check the status and set the appropriate label
                                                     if (status === 1) {
                                                         statusLabel = 'PAID';
-                                                        statusStyle = { color: 'green'};
-                                                      } else if (status === 2) {
+                                                        statusStyle = { color: 'green' };
+                                                    } else if (status === 2) {
                                                         statusLabel = 'PARTIAL';
-                                                        statusStyle = { color: 'blue'};
-                                                      }else{
-                                                        statusLabel ='PENDING';
-                                                         statusStyle = { color: 'orange'};
-                                                      }
-                                                  
+                                                        statusStyle = { color: 'blue' };
+                                                    } else {
+                                                        statusLabel = 'PENDING';
+                                                        statusStyle = { color: 'orange' };
+                                                    }
+
 
                                                     if (isMobileView) {
                                                         return (
@@ -989,7 +1006,7 @@ const Bills: React.FC = () => {
                         <Tab.Panel>
                             <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5 mt-2">
                                 <div className="ltr:ml-auto rtl:mr-auto">
-                                    <input type="text" className="form-input w-auto" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
+                                    <input type="text" className="form-input w-auto shadow" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
                                 </div>
                             </div>
                             {loading ? (
@@ -997,10 +1014,11 @@ const Bills: React.FC = () => {
                                     <IconLoader className="w-full h-12 animate-[spin_2s_linear_infinite] inline-block align-middle ltr:ml-2 rtl:mr-2 shrink-0" />
                                 </div>
                             ) : (
-                                <div className="datatables">
-                                    <DataTable
-                                        highlightOnHover
-                                        className={`${isRtl ? 'responsive-table whitespace-wrap table-hover' : 'responsive-table whitespace-wrap table-hover'}`}
+                                <div className="datatables pt-0 bg-white dark:bg-[#191e3a]">
+                                <DataTable
+                                    highlightOnHover
+                                    className="responsive-table whitespace-nowrap shadow-md table-striped table-hover table-bordered table-compact
+                                               border border-gray-300 dark:border-[#2c365d] rounded-sm overflow-hidden"
                                         records={assignedRecordsData}
                                         columns={[
                                             {
@@ -1160,14 +1178,14 @@ const Bills: React.FC = () => {
                                                 sortable: true,
                                                 render: (row) => {
                                                     const isMobileView = window.innerWidth <= 768;
-                                                    const Verified=() =>{
-                                                        if(row.verified_by && Number(row.verified_by) !== 0){
+                                                    const Verified = () => {
+                                                        if (row.verified_by && Number(row.verified_by) !== 0) {
                                                             return (<> {row.taxivaxi_verified_by} | {formatDate(row.taxivaxi_verified_at)}</>);
-                                                        }else if (row.approver_id && Number(row.approver_id) !== 0){
+                                                        } else if (row.approver_id && Number(row.approver_id) !== 0) {
                                                             return (<> {row.client_verified_by} | {formatDate(row.client_verified_at)}</>);
                                                         }
                                                     }
-                                                      
+
                                                     if (isMobileView) {
                                                         return (
                                                             <div className="table-row">
@@ -1194,15 +1212,15 @@ const Bills: React.FC = () => {
                                                     // Check the status and set the appropriate label
                                                     if (status === 1) {
                                                         statusLabel = 'PAID';
-                                                        statusStyle = { color: 'green'};
-                                                      } else if (status === 2) {
+                                                        statusStyle = { color: 'green' };
+                                                    } else if (status === 2) {
                                                         statusLabel = 'PARTIAL';
-                                                        statusStyle = { color: 'blue'};
-                                                      }else{
-                                                        statusLabel ='PENDING';
-                                                         statusStyle = { color: 'orange'};
-                                                      }
-                                                  
+                                                        statusStyle = { color: 'blue' };
+                                                    } else {
+                                                        statusLabel = 'PENDING';
+                                                        statusStyle = { color: 'orange' };
+                                                    }
+
 
                                                     if (isMobileView) {
                                                         return (
@@ -1321,10 +1339,10 @@ const Bills: React.FC = () => {
                         </Tab.Panel>
                         <Tab.Panel>
                             <div>
-                                <div className="panel mt-6">
-                                    <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5">
+                                
+                                    <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5 mt-2">
                                         <div className="ltr:ml-auto rtl:mr-auto">
-                                            <input type="text" className="form-input w-auto" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
+                                            <input type="text" className="form-input w-auto shadow" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
                                         </div>
                                     </div>
                                     {loading ? ( // Display loader if loading state is true
@@ -1332,10 +1350,11 @@ const Bills: React.FC = () => {
                                             <IconLoader className="w-full h-12 animate-[spin_2s_linear_infinite] inline-block align-middle ltr:ml-2 rtl:mr-2 shrink-0" />
                                         </div>
                                     ) : (
-                                        <div className="datatables">
-                                            <DataTable
-                                                highlightOnHover
-                                                className='responsive-table whitespace-nowrap table-striped table-hover table-bordered table-compact'
+                                        <div className="datatables pt-0 bg-white dark:bg-[#191e3a]">
+                                        <DataTable
+                                            highlightOnHover
+                                            className="responsive-table whitespace-nowrap shadow-md table-striped table-hover table-bordered table-compact
+                                                       border border-gray-300 dark:border-[#2c365d] rounded-sm overflow-hidden"
                                                 records={archivedData}
                                                 columns={[
                                                     {
@@ -1609,20 +1628,20 @@ const Bills: React.FC = () => {
                                                             let statusStyle = {};
                                                             // Convert the status to a number (coercing if it's a string)
                                                             const status = Number(row.payment_status);
-        
+
                                                             // Check the status and set the appropriate label
                                                             if (status === 1) {
                                                                 statusLabel = 'PAID';
-                                                                statusStyle = { color: 'green'};
-                                                              } else if (status === 2) {
+                                                                statusStyle = { color: 'green' };
+                                                            } else if (status === 2) {
                                                                 statusLabel = 'PARTIAL';
-                                                                statusStyle = { color: 'blue'};
-                                                              }else{
-                                                                statusLabel ='PENDING';
-                                                                 statusStyle = { color: 'orange'};
-                                                              }
-                                                          
-        
+                                                                statusStyle = { color: 'blue' };
+                                                            } else {
+                                                                statusLabel = 'PENDING';
+                                                                statusStyle = { color: 'orange' };
+                                                            }
+
+
                                                             if (isMobileView) {
                                                                 return (
                                                                     <div className="table-row">
@@ -1736,13 +1755,13 @@ const Bills: React.FC = () => {
                                                 paginationText={({ from, to, totalRecords }) => `Showing ${from} to ${to} of ${totalRecords} entries`}
                                             />
                                         </div>)}
-                                </div>
+                                
                             </div>
                         </Tab.Panel>
                         <Tab.Panel>
                             <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5 mt-2">
                                 <div className="ltr:ml-auto rtl:mr-auto">
-                                    <input type="text" className="form-input w-auto" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
+                                    <input type="text" className="form-input w-auto shadow" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
                                 </div>
                             </div>
                             {loading ? (
@@ -1750,10 +1769,11 @@ const Bills: React.FC = () => {
                                     <IconLoader className="w-full h-12 animate-[spin_2s_linear_infinite] inline-block align-middle ltr:ml-2 rtl:mr-2 shrink-0" />
                                 </div>
                             ) : (
-                                <div className="datatables">
-                                    <DataTable
-                                        highlightOnHover
-                                        className={`${isRtl ? 'responsive-table whitespace-wrap table-hover' : 'responsive-table whitespace-wrap table-hover'}`}
+                                <div className="datatables pt-0 bg-white dark:bg-[#191e3a]">
+                                <DataTable
+                                    highlightOnHover
+                                    className="responsive-table whitespace-nowrap shadow-md table-striped table-hover table-bordered table-compact
+                                               border border-gray-300 dark:border-[#2c365d] rounded-sm overflow-hidden"
                                         records={partialbillsRecordsData}
                                         columns={[
                                             {
@@ -2031,15 +2051,15 @@ const Bills: React.FC = () => {
                                                     // Check the status and set the appropriate label
                                                     if (status === 1) {
                                                         statusLabel = 'PAID';
-                                                        statusStyle = { color: 'green'};
-                                                      } else if (status === 2) {
+                                                        statusStyle = { color: 'green' };
+                                                    } else if (status === 2) {
                                                         statusLabel = 'PARTIAL';
-                                                        statusStyle = { color: 'blue'};
-                                                      }else{
-                                                        statusLabel ='PENDING';
-                                                         statusStyle = { color: 'orange'};
-                                                      }
-                                                  
+                                                        statusStyle = { color: 'blue' };
+                                                    } else {
+                                                        statusLabel = 'PENDING';
+                                                        statusStyle = { color: 'orange' };
+                                                    }
+
 
                                                     if (isMobileView) {
                                                         return (
@@ -2159,7 +2179,7 @@ const Bills: React.FC = () => {
                         <Tab.Panel>
                             <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5 mt-2">
                                 <div className="ltr:ml-auto rtl:mr-auto">
-                                    <input type="text" className="form-input w-auto" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
+                                    <input type="text" className="form-input w-auto shadow" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
                                 </div>
                             </div>
                             {loading ? (
@@ -2167,10 +2187,11 @@ const Bills: React.FC = () => {
                                     <IconLoader className="w-full h-12 animate-[spin_2s_linear_infinite] inline-block align-middle ltr:ml-2 rtl:mr-2 shrink-0" />
                                 </div>
                             ) : (
-                                <div className="datatables">
-                                    <DataTable
-                                        highlightOnHover
-                                        className={`${isRtl ? 'responsive-table whitespace-wrap table-hover' : 'responsive-table whitespace-wrap table-hover'}`}
+                                <div className="datatables pt-0 bg-white dark:bg-[#191e3a]">
+                                <DataTable
+                                    highlightOnHover
+                                    className="responsive-table whitespace-nowrap shadow-md table-striped table-hover table-bordered table-compact
+                                               border border-gray-300 dark:border-[#2c365d] rounded-sm overflow-hidden"
                                         records={paidbillsRecordsData}
                                         columns={[
                                             {
@@ -2465,15 +2486,15 @@ const Bills: React.FC = () => {
                                                     // Check the status and set the appropriate label
                                                     if (status === 1) {
                                                         statusLabel = 'PAID';
-                                                        statusStyle = { color: 'green'};
-                                                      } else if (status === 2) {
+                                                        statusStyle = { color: 'green' };
+                                                    } else if (status === 2) {
                                                         statusLabel = 'PARTIAL';
-                                                        statusStyle = { color: 'blue'};
-                                                      }else{
-                                                        statusLabel ='PENDING';
-                                                         statusStyle = { color: 'orange'};
-                                                      }
-                                                  
+                                                        statusStyle = { color: 'blue' };
+                                                    } else {
+                                                        statusLabel = 'PENDING';
+                                                        statusStyle = { color: 'orange' };
+                                                    }
+
 
                                                     if (isMobileView) {
                                                         return (

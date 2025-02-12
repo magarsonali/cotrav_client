@@ -236,7 +236,7 @@ const Bus: React.FC = () => {
   const handleTabClick = (status: any) => {
 
     setInvoiceStatus(status);
-    
+
   };
 
   const Reporting2 = async () => {
@@ -584,33 +584,33 @@ const Bus: React.FC = () => {
     );
     setUnAssignedRecordsData(sortedData.slice(0, pageSize));
   }, [unassignedRecords]);
-  
+
   useEffect(() => {
     const from = (page - 1) * pageSize;
     const to = from + pageSize;
-  
+
     const sortedData = [...unassignedRecords].sort((a, b) =>
       JourneysortStatus.direction === 'asc'
         ? new Date(a[JourneysortStatus.columnAccessor]).getTime() - new Date(b[JourneysortStatus.columnAccessor]).getTime()
         : new Date(b[JourneysortStatus.columnAccessor]).getTime() - new Date(a[JourneysortStatus.columnAccessor]).getTime()
     );
-  
+
     setUnAssignedRecordsData(sortedData.slice(from, to));
   }, [page, pageSize, unassignedRecords, JourneysortStatus]);
-  
+
   useEffect(() => {
     const filteredData = unassignedRecords.filter((item) =>
       Object.values(item).some((value) =>
         value?.toString().toLowerCase().includes(search.toLowerCase())
       )
     );
-  
+
     const sortedData = [...filteredData].sort((a, b) =>
       JourneysortStatus.direction === 'asc'
         ? new Date(a[JourneysortStatus.columnAccessor]).getTime() - new Date(b[JourneysortStatus.columnAccessor]).getTime()
         : new Date(b[JourneysortStatus.columnAccessor]).getTime() - new Date(a[JourneysortStatus.columnAccessor]).getTime()
     );
-  
+
     setUnAssignedRecordsData(sortedData.slice(0, pageSize));
     setPage(1);
   }, [search, unassignedRecords, JourneysortStatus]);
@@ -623,39 +623,39 @@ const Bus: React.FC = () => {
     );
     setAssignedRecordsData(sortedData.slice(0, pageSize));
   }, [assignedRecords]);
-  
+
   useEffect(() => {
     const from = (page - 1) * pageSize;
     const to = from + pageSize;
-  
+
     const sortedData = [...assignedRecords].sort((a, b) =>
       JourneysortStatus.direction === 'asc'
         ? new Date(a[JourneysortStatus.columnAccessor]).getTime() - new Date(b[JourneysortStatus.columnAccessor]).getTime()
         : new Date(b[JourneysortStatus.columnAccessor]).getTime() - new Date(a[JourneysortStatus.columnAccessor]).getTime()
     );
-  
+
     setAssignedRecordsData(sortedData.slice(from, to));
   }, [page, pageSize, assignedRecords, JourneysortStatus]);
-  
+
   useEffect(() => {
     const filteredData = assignedRecords.filter((item) =>
       Object.values(item).some((value) =>
         value?.toString().toLowerCase().includes(search.toLowerCase())
       )
     );
-  
+
     const sortedData = [...filteredData].sort((a, b) =>
       JourneysortStatus.direction === 'asc'
         ? new Date(a[JourneysortStatus.columnAccessor]).getTime() - new Date(b[JourneysortStatus.columnAccessor]).getTime()
         : new Date(b[JourneysortStatus.columnAccessor]).getTime() - new Date(a[JourneysortStatus.columnAccessor]).getTime()
     );
-  
+
     setAssignedRecordsData(sortedData.slice(0, pageSize));
     setPage(1);
   }, [search, assignedRecords, JourneysortStatus]);
 
   //Archived
- 
+
   useEffect(() => {
     // Ensure the data is sorted initially and when data updates
     const sortedData = [...archivedRecords].sort((a, b) =>
@@ -663,39 +663,39 @@ const Bus: React.FC = () => {
     );
     setArchivedRecordsData(sortedData.slice(0, pageSize));
   }, [archivedRecords]);
-  
+
   useEffect(() => {
     const from = (page - 1) * pageSize;
     const to = from + pageSize;
-  
+
     const sortedData = [...archivedRecords].sort((a, b) =>
       sortStatus.direction === 'asc'
         ? new Date(a[sortStatus.columnAccessor]).getTime() - new Date(b[sortStatus.columnAccessor]).getTime()
         : new Date(b[sortStatus.columnAccessor]).getTime() - new Date(a[sortStatus.columnAccessor]).getTime()
     );
-  
+
     setArchivedRecordsData(sortedData.slice(from, to));
   }, [page, pageSize, archivedRecords, sortStatus]);
-  
+
   useEffect(() => {
     const filteredData = archivedRecords.filter((item) =>
       Object.values(item).some((value) =>
         value?.toString().toLowerCase().includes(search.toLowerCase())
       )
     );
-  
+
     const sortedData = [...filteredData].sort((a, b) =>
       sortStatus.direction === 'asc'
         ? new Date(a[sortStatus.columnAccessor]).getTime() - new Date(b[sortStatus.columnAccessor]).getTime()
         : new Date(b[sortStatus.columnAccessor]).getTime() - new Date(a[sortStatus.columnAccessor]).getTime()
     );
-  
+
     setArchivedRecordsData(sortedData.slice(0, pageSize));
     setPage(1);
   }, [search, archivedRecords, sortStatus]);
 
   //Reject
- 
+
   useEffect(() => {
     // Ensure the data is sorted initially and when data updates
     const sortedData = [...rejectedRecords].sort((a, b) =>
@@ -703,33 +703,33 @@ const Bus: React.FC = () => {
     );
     setRejectedRecordsData(sortedData.slice(0, pageSize));
   }, [rejectedRecords]);
-  
+
   useEffect(() => {
     const from = (page - 1) * pageSize;
     const to = from + pageSize;
-  
+
     const sortedData = [...rejectedRecords].sort((a, b) =>
       sortStatus.direction === 'asc'
         ? new Date(a[sortStatus.columnAccessor]).getTime() - new Date(b[sortStatus.columnAccessor]).getTime()
         : new Date(b[sortStatus.columnAccessor]).getTime() - new Date(a[sortStatus.columnAccessor]).getTime()
     );
-  
+
     setRejectedRecordsData(sortedData.slice(from, to));
   }, [page, pageSize, rejectedRecords, sortStatus]);
-  
+
   useEffect(() => {
     const filteredData = rejectedRecords.filter((item) =>
       Object.values(item).some((value) =>
         value?.toString().toLowerCase().includes(search.toLowerCase())
       )
     );
-  
+
     const sortedData = [...filteredData].sort((a, b) =>
       sortStatus.direction === 'asc'
         ? new Date(a[sortStatus.columnAccessor]).getTime() - new Date(b[sortStatus.columnAccessor]).getTime()
         : new Date(b[sortStatus.columnAccessor]).getTime() - new Date(a[sortStatus.columnAccessor]).getTime()
     );
-  
+
     setRejectedRecordsData(sortedData.slice(0, pageSize));
     setPage(1);
   }, [search, rejectedRecords, sortStatus]);
@@ -742,33 +742,33 @@ const Bus: React.FC = () => {
     );
     setUnbilledRecordsData(sortedData.slice(0, pageSize));
   }, [unbilledRecords]);
-  
+
   useEffect(() => {
     const from = (page - 1) * pageSize;
     const to = from + pageSize;
-  
+
     const sortedData = [...unbilledRecords].sort((a, b) =>
       sortStatus.direction === 'asc'
         ? new Date(a[sortStatus.columnAccessor]).getTime() - new Date(b[sortStatus.columnAccessor]).getTime()
         : new Date(b[sortStatus.columnAccessor]).getTime() - new Date(a[sortStatus.columnAccessor]).getTime()
     );
-  
+
     setUnbilledRecordsData(sortedData.slice(from, to));
   }, [page, pageSize, unbilledRecords, sortStatus]);
-  
+
   useEffect(() => {
     const filteredData = unbilledRecords.filter((item) =>
       Object.values(item).some((value) =>
         value?.toString().toLowerCase().includes(search.toLowerCase())
       )
     );
-  
+
     const sortedData = [...filteredData].sort((a, b) =>
       sortStatus.direction === 'asc'
         ? new Date(a[sortStatus.columnAccessor]).getTime() - new Date(b[sortStatus.columnAccessor]).getTime()
         : new Date(b[sortStatus.columnAccessor]).getTime() - new Date(a[sortStatus.columnAccessor]).getTime()
     );
-  
+
     setUnbilledRecordsData(sortedData.slice(0, pageSize));
     setPage(1);
   }, [search, unbilledRecords, sortStatus]);
@@ -780,33 +780,33 @@ const Bus: React.FC = () => {
     );
     setPendingRecordsData(sortedData.slice(0, pageSize));
   }, [pendingRecords]);
-  
+
   useEffect(() => {
     const from = (page - 1) * pageSize;
     const to = from + pageSize;
-  
+
     const sortedData = [...pendingRecords].sort((a, b) =>
       sortStatus.direction === 'asc'
         ? new Date(a[sortStatus.columnAccessor]).getTime() - new Date(b[sortStatus.columnAccessor]).getTime()
         : new Date(b[sortStatus.columnAccessor]).getTime() - new Date(a[sortStatus.columnAccessor]).getTime()
     );
-  
+
     setPendingRecordsData(sortedData.slice(from, to));
   }, [page, pageSize, pendingRecords, sortStatus]);
-  
+
   useEffect(() => {
     const filteredData = pendingRecords.filter((item) =>
       Object.values(item).some((value) =>
         value?.toString().toLowerCase().includes(search.toLowerCase())
       )
     );
-  
+
     const sortedData = [...filteredData].sort((a, b) =>
       sortStatus.direction === 'asc'
         ? new Date(a[sortStatus.columnAccessor]).getTime() - new Date(b[sortStatus.columnAccessor]).getTime()
         : new Date(b[sortStatus.columnAccessor]).getTime() - new Date(a[sortStatus.columnAccessor]).getTime()
     );
-  
+
     setPendingRecordsData(sortedData.slice(0, pageSize));
     setPage(1);
   }, [search, pendingRecords, sortStatus]);
@@ -819,33 +819,33 @@ const Bus: React.FC = () => {
     );
     setClearedRecordsData(sortedData.slice(0, pageSize));
   }, [clearedRecords]);
-  
+
   useEffect(() => {
     const from = (page - 1) * pageSize;
     const to = from + pageSize;
-  
+
     const sortedData = [...clearedRecords].sort((a, b) =>
       sortStatus.direction === 'asc'
         ? new Date(a[sortStatus.columnAccessor]).getTime() - new Date(b[sortStatus.columnAccessor]).getTime()
         : new Date(b[sortStatus.columnAccessor]).getTime() - new Date(a[sortStatus.columnAccessor]).getTime()
     );
-  
+
     setClearedRecordsData(sortedData.slice(from, to));
   }, [page, pageSize, clearedRecords, sortStatus]);
-  
+
   useEffect(() => {
     const filteredData = clearedRecords.filter((item) =>
       Object.values(item).some((value) =>
         value?.toString().toLowerCase().includes(search.toLowerCase())
       )
     );
-  
+
     const sortedData = [...filteredData].sort((a, b) =>
       sortStatus.direction === 'asc'
         ? new Date(a[sortStatus.columnAccessor]).getTime() - new Date(b[sortStatus.columnAccessor]).getTime()
         : new Date(b[sortStatus.columnAccessor]).getTime() - new Date(a[sortStatus.columnAccessor]).getTime()
     );
-  
+
     setClearedRecordsData(sortedData.slice(0, pageSize));
     setPage(1);
   }, [search, clearedRecords, sortStatus]);
@@ -858,33 +858,33 @@ const Bus: React.FC = () => {
     );
     setCorreactionRecordsData(sortedData.slice(0, pageSize));
   }, [correactionRecords]);
-  
+
   useEffect(() => {
     const from = (page - 1) * pageSize;
     const to = from + pageSize;
-  
+
     const sortedData = [...correactionRecords].sort((a, b) =>
       sortStatus.direction === 'asc'
         ? new Date(a[sortStatus.columnAccessor]).getTime() - new Date(b[sortStatus.columnAccessor]).getTime()
         : new Date(b[sortStatus.columnAccessor]).getTime() - new Date(a[sortStatus.columnAccessor]).getTime()
     );
-  
+
     setCorreactionRecordsData(sortedData.slice(from, to));
   }, [page, pageSize, correactionRecords, sortStatus]);
-  
+
   useEffect(() => {
     const filteredData = correactionRecords.filter((item) =>
       Object.values(item).some((value) =>
         value?.toString().toLowerCase().includes(search.toLowerCase())
       )
     );
-  
+
     const sortedData = [...filteredData].sort((a, b) =>
       sortStatus.direction === 'asc'
         ? new Date(a[sortStatus.columnAccessor]).getTime() - new Date(b[sortStatus.columnAccessor]).getTime()
         : new Date(b[sortStatus.columnAccessor]).getTime() - new Date(a[sortStatus.columnAccessor]).getTime()
     );
-  
+
     setCorreactionRecordsData(sortedData.slice(0, pageSize));
     setPage(1);
   }, [search, correactionRecords, sortStatus]);
@@ -897,33 +897,33 @@ const Bus: React.FC = () => {
     );
     setUnpaidRecordsData(sortedData.slice(0, pageSize));
   }, [unpaidRecords]);
-  
+
   useEffect(() => {
     const from = (page - 1) * pageSize;
     const to = from + pageSize;
-  
+
     const sortedData = [...unpaidRecords].sort((a, b) =>
       sortStatus.direction === 'asc'
         ? new Date(a[sortStatus.columnAccessor]).getTime() - new Date(b[sortStatus.columnAccessor]).getTime()
         : new Date(b[sortStatus.columnAccessor]).getTime() - new Date(a[sortStatus.columnAccessor]).getTime()
     );
-  
+
     setUnpaidRecordsData(sortedData.slice(from, to));
   }, [page, pageSize, unpaidRecords, sortStatus]);
-  
+
   useEffect(() => {
     const filteredData = unpaidRecords.filter((item) =>
       Object.values(item).some((value) =>
         value?.toString().toLowerCase().includes(search.toLowerCase())
       )
     );
-  
+
     const sortedData = [...filteredData].sort((a, b) =>
       sortStatus.direction === 'asc'
         ? new Date(a[sortStatus.columnAccessor]).getTime() - new Date(b[sortStatus.columnAccessor]).getTime()
         : new Date(b[sortStatus.columnAccessor]).getTime() - new Date(a[sortStatus.columnAccessor]).getTime()
     );
-  
+
     setUnpaidRecordsData(sortedData.slice(0, pageSize));
     setPage(1);
   }, [search, unpaidRecords, sortStatus]);
@@ -936,33 +936,33 @@ const Bus: React.FC = () => {
     );
     setPaidRecordsData(sortedData.slice(0, pageSize));
   }, [paidRecords]);
-  
+
   useEffect(() => {
     const from = (page - 1) * pageSize;
     const to = from + pageSize;
-  
+
     const sortedData = [...paidRecords].sort((a, b) =>
       sortStatus.direction === 'asc'
         ? new Date(a[sortStatus.columnAccessor]).getTime() - new Date(b[sortStatus.columnAccessor]).getTime()
         : new Date(b[sortStatus.columnAccessor]).getTime() - new Date(a[sortStatus.columnAccessor]).getTime()
     );
-  
+
     setPaidRecordsData(sortedData.slice(from, to));
   }, [page, pageSize, paidRecords, sortStatus]);
-  
+
   useEffect(() => {
     const filteredData = paidRecords.filter((item) =>
       Object.values(item).some((value) =>
         value?.toString().toLowerCase().includes(search.toLowerCase())
       )
     );
-  
+
     const sortedData = [...filteredData].sort((a, b) =>
       sortStatus.direction === 'asc'
         ? new Date(a[sortStatus.columnAccessor]).getTime() - new Date(b[sortStatus.columnAccessor]).getTime()
         : new Date(b[sortStatus.columnAccessor]).getTime() - new Date(a[sortStatus.columnAccessor]).getTime()
     );
-  
+
     setPaidRecordsData(sortedData.slice(0, pageSize));
     setPage(1);
   }, [search, paidRecords, sortStatus]);
@@ -1363,8 +1363,12 @@ const Bus: React.FC = () => {
   const capitalizeFirstLetter = (text: string | null | undefined) => {
     if (!text) return 'NA'; // Handle null/undefined cases
     return text.charAt(0).toUpperCase() + text.slice(1);
-}
-    
+  }
+  const replaceBrTag = (text: any) => {
+    if (!text) return ""; // Return empty string if text is null or undefined
+    return String(text).replace(/,/g, '<br/>');
+};
+
   return (
     <div>
       <div className="mb-5">
@@ -1690,9 +1694,9 @@ const Bus: React.FC = () => {
                       </button>
                     </div>
                     <div className="p-5">
-                    <div className='mb-2 space-y-5 ml-2 item-center '>
-                                            <h1 style={{fontSize:'11px',color:'blue'}}>Please search using one parameter</h1>
-                                            </div>
+                      <div className='mb-2 space-y-5 ml-2 item-center '>
+                        <h1 style={{ fontSize: '11px', color: 'blue' }}>Please search using one parameter</h1>
+                      </div>
                       <form className="space-y-5 ml-2 item-center">
                         <div className="flex sm:flex-row flex-col">
                           <label htmlFor="horizontalEmail" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
@@ -1855,22 +1859,30 @@ const Bus: React.FC = () => {
             <Tab as={Fragment}>
               {({ selected }) => (
                 <button
-                  className={`${selected ? '!border-white-light !border-b-white nav-color theme_color !outline-none dark:!border-[#191e3a] dark:!border-b-black' : ''
-                    }  font-bold ' -mb-[1px] block border border-transparent p-3.5 py-2 hover:border-white-light hover:border-b-white dark:hover:border-[#191e3a] dark:hover:border-b-black`}
+                  className={`relative font-bold   px-4 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out 
+                                                        ${selected
+                      ? 'bg-gradient-to-r from-[#6d54f3] via-[#785eff] to-[#8a71ff] text-white shadow-md border-b-2 border-white dark:border-b-black'
+                      : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] hover:border-[#785eff]'
+                    }`}
                   onClick={() => { handleDownload('1') }}
                 >
                   Bus Bookings
+                  {selected && <span className="absolute bottom-0 left-0 w-full h-[3px] bg-[#785eff] transition-all duration-300"></span>}
                 </button>
               )}
             </Tab>
             <Tab as={Fragment}>
               {({ selected }) => (
                 <button
-                  className={`${selected ? '!border-white-light !border-b-white nav-color theme_color !outline-none dark:!border-[#191e3a] dark:!border-b-black' : ''
-                    }  font-bold dark:hover:border-b-black' -mb-[1px] block border border-transparent p-3.5 py-2 hover:border-white-light hover:border-b-white dark:hover:border-[#191e3a]`}
+                  className={`relative font-bold px-4 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out 
+                                                        ${selected
+                      ? 'bg-gradient-to-r from-[#6d54f3] via-[#785eff] to-[#8a71ff] text-white shadow-md border-b-2 border-white dark:border-b-black'
+                      : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] hover:border-[#785eff]'
+                    }`}
                   onClick={() => { handleDownload('2') }}
                 >
                   Bus Invoices
+                  {selected && <span className="absolute bottom-0 left-0 w-full h-[3px] bg-[#785eff] transition-all duration-300"></span>}
                 </button>
               )}
             </Tab>
@@ -1878,44 +1890,60 @@ const Bus: React.FC = () => {
           <Tab.Panels>
             <Tab.Panel>
               <Tab.Group>
-                <Tab.List className="mt-3 flex  border-b border-white-light dark:border-[#191e3a]">
+                <Tab.List className="mt-3 flex gap-1 border-b border-white-light dark:border-[#191e3a]">
                   <Tab as={Fragment}>
                     {({ selected }) => (
                       <button
-                        className={`${selected ? '!border-white-light !border-b-white  nav-color theme_color !outline-none dark:!border-[#191e3a] dark:!border-b-black ' : ''}
-                                                    font-bold dark:hover:border-b-black' -mb-[1px] block border border-transparent lg:p-3.5 lg:py-2 p-2 hover:border-white-light hover:border-b-white text-xs`}
+                        className={`relative font-bold text-xs  px-4 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out 
+                                                        ${selected
+                            ? 'bg-gradient-to-r from-[#6d54f3] via-[#785eff] to-[#8a71ff] text-white shadow-md border-b-2 border-white dark:border-b-black'
+                            : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] hover:border-[#785eff]'
+                          }`}
                       >
                         Active Bookings: Unassigned
+                        {selected && <span className="absolute bottom-0 left-0 w-full h-[3px] bg-[#785eff] transition-all duration-300"></span>}
                       </button>
                     )}
                   </Tab>
                   <Tab as={Fragment}>
                     {({ selected }) => (
                       <button
-                        className={`${selected ? '!border-white-light !border-b-white nav-color theme_color !outline-none dark:!border-[#191e3a] dark:!border-b-black ' : ''}
-                                                    font-bold dark:hover:border-b-black' -mb-[1px] block border border-transparent lg:p-3.5 lg:py-2 p-2 hover:border-white-light hover:border-b-white text-xs`}
+                        className={`relative font-bold text-xs  px-4 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out 
+                                                        ${selected
+                            ? 'bg-gradient-to-r from-[#6d54f3] via-[#785eff] to-[#8a71ff] text-white shadow-md border-b-2 border-white dark:border-b-black'
+                            : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] hover:border-[#785eff]'
+                          }`}
                       >
                         Active Bookings: Assigned
+                        {selected && <span className="absolute bottom-0 left-0 w-full h-[3px] bg-[#785eff] transition-all duration-300"></span>}
                       </button>
                     )}
                   </Tab>
                   <Tab as={Fragment}>
                     {({ selected }) => (
                       <button
-                        className={`${selected ? '!border-white-light !border-b-white nav-color theme_color !outline-none dark:!border-[#191e3a] dark:!border-b-black ' : ''}
-                                               font-bold  dark:hover:border-b-black' -mb-[1px] block border border-transparentlg:p-3.5 lg:py-2 p-2 hover:border-white-light hover:border-b-white text-xs`}
+                        className={`relative font-bold text-xs  px-4 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out 
+                                                        ${selected
+                            ? 'bg-gradient-to-r from-[#6d54f3] via-[#785eff] to-[#8a71ff] text-white shadow-md border-b-2 border-white dark:border-b-black'
+                            : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] hover:border-[#785eff]'
+                          }`}
                       >
                         Archived Bookings
+                        {selected && <span className="absolute bottom-0 left-0 w-full h-[3px] bg-[#785eff] transition-all duration-300"></span>}
                       </button>
                     )}
                   </Tab>
                   <Tab as={Fragment}>
                     {({ selected }) => (
                       <button
-                        className={`${selected ? '!border-white-light !border-b-white nav-color theme_color !outline-none dark:!border-[#191e3a] dark:!border-b-black ' : ''}
-                                                    font-bold dark:hover:border-b-black' -mb-[1px] block border border-transparent lg:p-3.5 lg:py-2 p-2 hover:border-white-light hover:border-b-white text-xs`}
+                        className={`relative font-bold text-xs  px-4 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out 
+                                                        ${selected
+                            ? 'bg-gradient-to-r from-[#6d54f3] via-[#785eff] to-[#8a71ff] text-white shadow-md border-b-2 border-white dark:border-b-black'
+                            : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] hover:border-[#785eff]'
+                          }`}
                       >
                         Cancelled / Rejected Bookings
+                        {selected && <span className="absolute bottom-0 left-0 w-full h-[3px] bg-[#785eff] transition-all duration-300"></span>}
                       </button>
                     )}
                   </Tab>
@@ -1933,7 +1961,7 @@ const Bus: React.FC = () => {
                                                         </button>
                                                     </div> */}
 
-                        <input type="text" className="form-input" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
+                        <input type="text" className="form-input shadow" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
                       </div>
                     </div>
                     {loading ? ( // Display loader if loading state is true
@@ -1941,10 +1969,11 @@ const Bus: React.FC = () => {
                         <IconLoader className="w-full h-12 animate-[spin_2s_linear_infinite] inline-block align-middle ltr:ml-2 rtl:mr-2 shrink-0" />
                       </div>
                     ) : (
-                      <div className="datatables">
+                      <div className="datatables pt-0 bg-white dark:bg-[#191e3a]">
                         <DataTable
                           highlightOnHover
-                          className={`${isRtl ? 'responsive-table whitespace-wrap table-hover' : 'responsive-table whitespace-wrap table-hover'}`}
+                          className="responsive-table whitespace-nowrap shadow-md table-striped table-hover table-bordered table-compact
+                                     border border-gray-300 dark:border-[#2c365d] rounded-sm overflow-hidden"
                           records={unassignedRecordsData}
                           columns={[
                             {
@@ -1955,16 +1984,16 @@ const Bus: React.FC = () => {
                                     <div className="table-row">
                                       <span className="label">Booking ID</span>
                                       <span className="data "> {' '}
-                                                                    <a className=" cursor-pointer hover:underline text-[#785eff]" onClick={() => handleClick(rowData)}>
-                                                                      {rowData.reference_no}
-                                                                    </a></span>
+                                        <a className=" cursor-pointer hover:underline text-[#785eff]" onClick={() => handleClick(rowData)}>
+                                          {rowData.reference_no}
+                                        </a></span>
                                     </div>
                                   );
                                 } else {
                                   return <span className="data "> {' '}
-                                  <a className=" cursor-pointer hover:underline text-[#785eff]" onClick={() => handleClick(rowData)}>
-                                    {rowData.reference_no}
-                                  </a></span>; // or return an empty string, or a different JSX element
+                                    <a className=" cursor-pointer hover:underline text-[#785eff]" onClick={() => handleClick(rowData)}>
+                                      {rowData.reference_no}
+                                    </a></span>; // or return an empty string, or a different JSX element
                                 }
                               },
                             },
@@ -2000,6 +2029,25 @@ const Bus: React.FC = () => {
                                   );
                                 } else {
                                   return row.user_name; // or return an empty string, or a different JSX element
+                                }
+                              },
+                            },
+                            {
+                              accessor: 'passenger_details',
+                              title: 'Passenger Names',
+                              sortable: true,
+                              render: (row) => {
+                                const isMobileView = window.innerWidth <= 768;
+                                const passengerDetails = replaceBrTag(row.passenger_details);
+                                if (isMobileView) {
+                                  return (
+                                    <div className="table-row">
+                                      <span className="label">Passenger Names </span>
+                                      <span className="data" dangerouslySetInnerHTML={{ __html: passengerDetails }}></span>
+                                    </div>
+                                  );
+                                } else {
+                                  return <span dangerouslySetInnerHTML={{ __html: passengerDetails }}></span>; // or return an empty string, or a different JSX element
                                 }
                               },
                             },
@@ -2070,13 +2118,13 @@ const Bus: React.FC = () => {
                               title: 'Client Approval Status',
                               sortable: true, render: (row) => {
                                 const isMobileView = window.innerWidth <= 768; // adjust the breakpoint value as needed
-                                const ClientStatus=()=>{
-                                  if(row.status_company === 'Approved'){
-                                      return <><span style={{ color: 'green' }}>Approved </span><p>({formatDate(row.auth_accept_time)})</p></>;
-                                  }else{
-                                      return <><span style={{ color: 'orange' }}>{row.status_company} </span></>;
+                                const ClientStatus = () => {
+                                  if (row.status_company === 'Approved') {
+                                    return <><span style={{ color: 'green' }}>Approved </span><p>({formatDate(row.auth_accept_time)})</p></>;
+                                  } else {
+                                    return <><span style={{ color: 'orange' }}>{row.status_company} </span></>;
                                   }
-                              }
+                                }
                                 if (isMobileView) {
                                   return (
                                     <div className="table-row">
@@ -2098,13 +2146,13 @@ const Bus: React.FC = () => {
                               title: 'Cotrav Status',
                               sortable: true, render: (rowData) => {
                                 const isMobileView = window.innerWidth <= 768; // adjust the breakpoint value as needed
-                                const CotravStatus=()=>{
-                                  if(rowData.status_taxivaxi == 'Accepted'){
-                                       return <><span style={{ color: 'blue' }}>{rowData.status_taxivaxi} </span><p>({formatDate(rowData.taxivaxi_accept_time)})</p></>;
-                                   }else{
-                                       return <><span style={{ color: 'orange' }}>{rowData.status_taxivaxi} </span></>;
-                                   }
-                               }
+                                const CotravStatus = () => {
+                                  if (rowData.status_taxivaxi == 'Accepted') {
+                                    return <><span style={{ color: 'blue' }}>{rowData.status_taxivaxi} </span><p>({formatDate(rowData.taxivaxi_accept_time)})</p></>;
+                                  } else {
+                                    return <><span style={{ color: 'orange' }}>{rowData.status_taxivaxi} </span></>;
+                                  }
+                                }
                                 if (isMobileView) {
                                   return (
                                     <div className="table-row">
@@ -2208,7 +2256,7 @@ const Bus: React.FC = () => {
                           </button>
                         </div> */}
 
-                        <input type="text" className="form-input" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
+                        <input type="text" className="form-input shadow" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
                       </div>
                     </div>
                     {loading ? ( // Display loader if loading state is true
@@ -2216,10 +2264,11 @@ const Bus: React.FC = () => {
                         <IconLoader className="w-full h-12 animate-[spin_2s_linear_infinite] inline-block align-middle ltr:ml-2 rtl:mr-2 shrink-0" />
                       </div>
                     ) : (
-                      <div className="datatables">
+                      <div className="datatables pt-0 bg-white dark:bg-[#191e3a]">
                         <DataTable
                           highlightOnHover
-                          className={`${isRtl ? 'responsive-table whitespace-wrap table-hover' : 'responsive-table whitespace-wrap table-hover'}`}
+                          className="responsive-table whitespace-nowrap shadow-md table-striped table-hover table-bordered table-compact
+                                                           border border-gray-300 dark:border-[#2c365d] rounded-sm overflow-hidden"
                           records={assignedRecordsData}
                           columns={[
                             {
@@ -2230,16 +2279,16 @@ const Bus: React.FC = () => {
                                     <div className="table-row">
                                       <span className="label">Booking ID</span>
                                       <span className="data "> {' '}
-                                                                    <a className=" cursor-pointer hover:underline text-[#785eff]" onClick={() => handleClick(rowData)}>
-                                                                      {rowData.reference_no}
-                                                                    </a></span>
+                                        <a className=" cursor-pointer hover:underline text-[#785eff]" onClick={() => handleClick(rowData)}>
+                                          {rowData.reference_no}
+                                        </a></span>
                                     </div>
                                   );
                                 } else {
                                   return <span className="data "> {' '}
-                                  <a className=" cursor-pointer hover:underline text-[#785eff]" onClick={() => handleClick(rowData)}>
-                                    {rowData.reference_no}
-                                  </a></span>; // or return an empty string, or a different JSX element
+                                    <a className=" cursor-pointer hover:underline text-[#785eff]" onClick={() => handleClick(rowData)}>
+                                      {rowData.reference_no}
+                                    </a></span>; // or return an empty string, or a different JSX element
                                 }
                               },
                             },
@@ -2273,6 +2322,25 @@ const Bus: React.FC = () => {
                                   );
                                 } else {
                                   return row.user_name; // or return an empty string, or a different JSX element
+                                }
+                              },
+                            },
+                            {
+                              accessor: 'passenger_details',
+                              title: 'Passenger Names',
+                              sortable: true,
+                              render: (row) => {
+                                const isMobileView = window.innerWidth <= 768;
+                                const passengerDetails = replaceBrTag(row.passenger_details);
+                                if (isMobileView) {
+                                  return (
+                                    <div className="table-row">
+                                      <span className="label">Passenger Names </span>
+                                      <span className="data" dangerouslySetInnerHTML={{ __html: passengerDetails }}></span>
+                                    </div>
+                                  );
+                                } else {
+                                  return <span dangerouslySetInnerHTML={{ __html: passengerDetails }}></span>; // or return an empty string, or a different JSX element
                                 }
                               },
                             },
@@ -2397,7 +2465,7 @@ const Bus: React.FC = () => {
                           </button>
                         </div> */}
 
-                        <input type="text" className="form-input" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
+                        <input type="text" className="form-input shadow" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
                       </div>
                     </div>
                     {loading ? ( // Display loader if loading state is true
@@ -2405,10 +2473,11 @@ const Bus: React.FC = () => {
                         <IconLoader className="w-full h-12 animate-[spin_2s_linear_infinite] inline-block align-middle ltr:ml-2 rtl:mr-2 shrink-0" />
                       </div>
                     ) : (
-                      <div className="datatables">
+                      <div className="datatables pt-0 bg-white dark:bg-[#191e3a]">
                         <DataTable
                           highlightOnHover
-                          className={`${isRtl ? 'responsive-table whitespace-wrap table-hover' : 'responsive-table whitespace-wrap table-hover'}`}
+                          className="responsive-table whitespace-nowrap shadow-md table-striped table-hover table-bordered table-compact
+                                     border border-gray-300 dark:border-[#2c365d] rounded-sm overflow-hidden"
                           records={archivedRecordsData}
                           columns={[
                             {
@@ -2419,16 +2488,16 @@ const Bus: React.FC = () => {
                                     <div className="table-row">
                                       <span className="label">Booking ID</span>
                                       <span className="data "> {' '}
-                                                                    <a className=" cursor-pointer hover:underline text-[#785eff]" onClick={() => handleClick(rowData)}>
-                                                                      {rowData.reference_no}
-                                                                    </a></span>
+                                        <a className=" cursor-pointer hover:underline text-[#785eff]" onClick={() => handleClick(rowData)}>
+                                          {rowData.reference_no}
+                                        </a></span>
                                     </div>
                                   );
                                 } else {
                                   return <span className="data "> {' '}
-                                  <a className=" cursor-pointer hover:underline text-[#785eff]" onClick={() => handleClick(rowData)}>
-                                    {rowData.reference_no}
-                                  </a></span>; // or return an empty string, or a different JSX element
+                                    <a className=" cursor-pointer hover:underline text-[#785eff]" onClick={() => handleClick(rowData)}>
+                                      {rowData.reference_no}
+                                    </a></span>; // or return an empty string, or a different JSX element
                                 }
                               },
                             },
@@ -2462,6 +2531,25 @@ const Bus: React.FC = () => {
                                   );
                                 } else {
                                   return row.user_name; // or return an empty string, or a different JSX element
+                                }
+                              },
+                            },
+                            {
+                              accessor: 'passenger_details',
+                              title: 'Passenger Names',
+                              sortable: true,
+                              render: (row) => {
+                                const isMobileView = window.innerWidth <= 768;
+                                const passengerDetails = replaceBrTag(row.passenger_details);
+                                if (isMobileView) {
+                                  return (
+                                    <div className="table-row">
+                                      <span className="label">Passenger Names </span>
+                                      <span className="data" dangerouslySetInnerHTML={{ __html: passengerDetails }}></span>
+                                    </div>
+                                  );
+                                } else {
+                                  return <span dangerouslySetInnerHTML={{ __html: passengerDetails }}></span>; // or return an empty string, or a different JSX element
                                 }
                               },
                             },
@@ -2531,13 +2619,13 @@ const Bus: React.FC = () => {
                               sortable: true,
                               render: (row) => {
                                 const isMobileView = window.innerWidth <= 768; // adjust the breakpoint value as needed
-                                const ClientStatus=()=>{
-                                  if(row.status_company === 'Approved'){
-                                      return <><span style={{ color: 'green' }}>Approved </span><p>({formatDate(row.auth_accept_time)})</p></>;
-                                  }else{
-                                      return <><span style={{ color: 'orange' }}>{row.status_company} </span></>;
+                                const ClientStatus = () => {
+                                  if (row.status_company === 'Approved') {
+                                    return <><span style={{ color: 'green' }}>Approved </span><p>({formatDate(row.auth_accept_time)})</p></>;
+                                  } else {
+                                    return <><span style={{ color: 'orange' }}>{row.status_company} </span></>;
                                   }
-                              }
+                                }
                                 if (isMobileView) {
                                   return (
                                     <div className="table-row">
@@ -2558,15 +2646,15 @@ const Bus: React.FC = () => {
                               title: 'Cotrav Status',
                               sortable: true, render: (rowData) => {
                                 const isMobileView = window.innerWidth <= 768; // adjust the breakpoint value as needed
-                                const CotravStatus=()=>{
-                                  if(rowData.status_taxivaxi == 'Accepted'){
-                                       return <><span style={{ color: 'blue' }}>{rowData.status_taxivaxi} </span><p>({formatDate(rowData.taxivaxi_accept_time)})</p></>;
-                                   }else if(rowData.status_taxivaxi === 'Assigned'){
+                                const CotravStatus = () => {
+                                  if (rowData.status_taxivaxi == 'Accepted') {
+                                    return <><span style={{ color: 'blue' }}>{rowData.status_taxivaxi} </span><p>({formatDate(rowData.taxivaxi_accept_time)})</p></>;
+                                  } else if (rowData.status_taxivaxi === 'Assigned') {
                                     return <><span style={{ color: 'blue' }}>{rowData.status_taxivaxi} </span><p>({formatDate(rowData.taxivaxi_assign_time)})</p></>;
-                                   }else{
-                                       return <><span style={{ color: 'orange' }}>{rowData.status_taxivaxi} </span></>;
-                                   }
-                               }
+                                  } else {
+                                    return <><span style={{ color: 'orange' }}>{rowData.status_taxivaxi} </span></>;
+                                  }
+                                }
                                 if (isMobileView) {
                                   return (
                                     <div className="table-row">
@@ -2628,7 +2716,7 @@ const Bus: React.FC = () => {
                           </button>
                         </div> */}
 
-                        <input type="text" className="form-input" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
+                        <input type="text" className="form-input shadow" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
                       </div>
                     </div>
                     {loading ? ( // Display loader if loading state is true
@@ -2636,10 +2724,11 @@ const Bus: React.FC = () => {
                         <IconLoader className="w-full h-12 animate-[spin_2s_linear_infinite] inline-block align-middle ltr:ml-2 rtl:mr-2 shrink-0" />
                       </div>
                     ) : (
-                      <div className="datatables">
+                      <div className="datatables pt-0 bg-white dark:bg-[#191e3a]">
                         <DataTable
                           highlightOnHover
-                          className={`${isRtl ? 'responsive-table whitespace-wrap table-hover' : 'responsive-table whitespace-wrap table-hover'}`}
+                          className="responsive-table whitespace-nowrap shadow-md table-striped table-hover table-bordered table-compact
+                                     border border-gray-300 dark:border-[#2c365d] rounded-sm overflow-hidden"
                           records={rejectedRecordsData}
                           columns={[
                             {
@@ -2650,16 +2739,16 @@ const Bus: React.FC = () => {
                                     <div className="table-row">
                                       <span className="label">Booking ID</span>
                                       <span className="data "> {' '}
-                                                                    <a className=" cursor-pointer hover:underline text-[#785eff]" onClick={() => handleClick(rowData)}>
-                                                                      {rowData.reference_no}
-                                                                    </a></span>
+                                        <a className=" cursor-pointer hover:underline text-[#785eff]" onClick={() => handleClick(rowData)}>
+                                          {rowData.reference_no}
+                                        </a></span>
                                     </div>
                                   );
                                 } else {
                                   return <span className="data "> {' '}
-                                  <a className=" cursor-pointer hover:underline text-[#785eff]" onClick={() => handleClick(rowData)}>
-                                    {rowData.reference_no}
-                                  </a></span>; // or return an empty string, or a different JSX element
+                                    <a className=" cursor-pointer hover:underline text-[#785eff]" onClick={() => handleClick(rowData)}>
+                                      {rowData.reference_no}
+                                    </a></span>; // or return an empty string, or a different JSX element
                                 }
                               },
                             },
@@ -2693,6 +2782,25 @@ const Bus: React.FC = () => {
                                   );
                                 } else {
                                   return row.user_name; // or return an empty string, or a different JSX element
+                                }
+                              },
+                            },
+                            {
+                              accessor: 'passenger_details',
+                              title: 'Passenger Names',
+                              sortable: true,
+                              render: (row) => {
+                                const isMobileView = window.innerWidth <= 768;
+                                const passengerDetails = replaceBrTag(row.passenger_details);
+                                if (isMobileView) {
+                                  return (
+                                    <div className="table-row">
+                                      <span className="label">Passenger Names </span>
+                                      <span className="data" dangerouslySetInnerHTML={{ __html: passengerDetails }}></span>
+                                    </div>
+                                  );
+                                } else {
+                                  return <span dangerouslySetInnerHTML={{ __html: passengerDetails }}></span>; // or return an empty string, or a different JSX element
                                 }
                               },
                             },
@@ -2761,15 +2869,15 @@ const Bus: React.FC = () => {
                               title: 'Client Approval Status',
                               sortable: true, render: (row) => {
                                 const isMobileView = window.innerWidth <= 768; // adjust the breakpoint value as needed
-                                const ClientStatus=()=>{
-                                  if(row.status_company === 'Approved'){
-                                      return <><span style={{ color: 'green' }}>Approved </span><p>({formatDate(row.auth_accept_time)})</p></>;
-                                  }else if(row.status_company === 'Rejected | Approver'){
-                                      return <><span style={{ color: 'red' }}>{row.status_company} </span><p>({formatDate(row.auth_reject_time)})</p></>;
-                                  }else if(row.status_company === 'Cancelled | SPOC'){
+                                const ClientStatus = () => {
+                                  if (row.status_company === 'Approved') {
+                                    return <><span style={{ color: 'green' }}>Approved </span><p>({formatDate(row.auth_accept_time)})</p></>;
+                                  } else if (row.status_company === 'Rejected | Approver') {
+                                    return <><span style={{ color: 'red' }}>{row.status_company} </span><p>({formatDate(row.auth_reject_time)})</p></>;
+                                  } else if (row.status_company === 'Cancelled | SPOC') {
                                     return <><span style={{ color: 'red' }}>{row.status_company} </span><p>({formatDate(row.spoc_cancel_date)})</p></>;
+                                  }
                                 }
-                              }
                                 if (isMobileView) {
                                   return (
                                     <div className="table-row">
@@ -2790,13 +2898,13 @@ const Bus: React.FC = () => {
                               title: 'Cotrav Status',
                               sortable: true, render: (rowData) => {
                                 const isMobileView = window.innerWidth <= 768; // adjust the breakpoint value as needed
-                                const CotravStatus=()=>{
-                                  if(rowData.status_taxivaxi == 'Rejected'){
-                                       return <><span style={{ color: 'red' }}>{rowData.status_taxivaxi} </span><p>({formatDate(rowData.taxivaxi_reject_time)})</p></>;
-                                   }else{
-                                       return <><span style={{ color: 'orange' }}>{rowData.status_taxivaxi} </span></>;
-                                   }
-                               }
+                                const CotravStatus = () => {
+                                  if (rowData.status_taxivaxi == 'Rejected') {
+                                    return <><span style={{ color: 'red' }}>{rowData.status_taxivaxi} </span><p>({formatDate(rowData.taxivaxi_reject_time)})</p></>;
+                                  } else {
+                                    return <><span style={{ color: 'orange' }}>{rowData.status_taxivaxi} </span></>;
+                                  }
+                                }
                                 if (isMobileView) {
                                   return (
                                     <div className="table-row">
@@ -2854,72 +2962,94 @@ const Bus: React.FC = () => {
             </Tab.Panel>
             <Tab.Panel>
               <Tab.Group>
-                <Tab.List className="mt-3 flex  border-b border-white-light dark:border-[#191e3a]">
+                <Tab.List className="mt-3 flex lg:gap-1 gap-0 border-b border-white-light dark:border-[#191e3a]">
                   <Tab as={Fragment}>
                     {({ selected }) => (
                       <button
-                        className={`${selected ? '!border-white-light !border-b-white nav-color theme_color !outline-none dark:!border-[#191e3a] dark:!border-b-black' : ''
-                          } font-bold dark:hover:border-b-black -mb-[1px] block border border-transparent lg:p-3.5 lg:py-2 lg:p-2 p-1 hover:border-white-light hover:border-b-white text-xs`}
+                        className={`relative font-bold text-xs  px-2 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out 
+                                                        ${selected
+                            ? 'bg-gradient-to-r from-[#6d54f3] via-[#785eff] to-[#8a71ff] text-white shadow-md border-b-2 border-white dark:border-b-black'
+                            : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] hover:border-[#785eff]'
+                          }`}
                         onClick={() => handleTabClick('1')}
                       >
                         Unbilled | Pending SPOC Approval
+                        {selected && <span className="absolute bottom-0 left-0 w-full h-[3px] bg-[#785eff] transition-all duration-300"></span>}
                       </button>
                     )}
                   </Tab>
                   <Tab as={Fragment}>
                     {({ selected }) => (
                       <button
-                        className={`${selected ? '!border-white-light !border-b-white nav-color theme_color !outline-none dark:!border-[#191e3a] dark:!border-b-black' : ''
-                          }  font-bold dark:hover:border-b-black -mb-[1px] block border border-transparent lg:p-3.5 lg:py-2 lg:p-2 p-1 hover:border-white-light hover:border-b-white text-xs`}
+                        className={`relative font-bold text-xs  px-2 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out 
+                                                        ${selected
+                            ? 'bg-gradient-to-r from-[#6d54f3] via-[#785eff] to-[#8a71ff] text-white shadow-md border-b-2 border-white dark:border-b-black'
+                            : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] hover:border-[#785eff]'
+                          }`}
                         onClick={() => handleTabClick('2')}
                       >
                         Unbilled | Pending Admin Approval
+                        {selected && <span className="absolute bottom-0 left-0 w-full h-[3px] bg-[#785eff] transition-all duration-300"></span>}
                       </button>
                     )}
                   </Tab>
                   <Tab as={Fragment}>
                     {({ selected }) => (
                       <button
-                        className={`${selected ? '!border-white-light !border-b-white nav-color theme_color !outline-none dark:!border-[#191e3a] dark:!border-b-black' : ''
-                          } font-bold dark:hover:border-b-black -mb-[1px] block border border-transparent lg:p-3.5 lg:py-2 lg:p-2 p-1 hover:border-white-light hover:border-b-white text-xs`}
+                        className={`relative font-bold text-xs  px-2 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out 
+                                                        ${selected
+                            ? 'bg-gradient-to-r from-[#6d54f3] via-[#785eff] to-[#8a71ff] text-white shadow-md border-b-2 border-white dark:border-b-black'
+                            : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] hover:border-[#785eff]'
+                          }`}
                         onClick={() => handleTabClick('6')}
                       >
                         Unbilled | Cleared For Billing
+                        {selected && <span className="absolute bottom-0 left-0 w-full h-[3px] bg-[#785eff] transition-all duration-300"></span>}
                       </button>
                     )}
                   </Tab>
                   <Tab as={Fragment}>
                     {({ selected }) => (
                       <button
-                        className={`${selected ? '!border-white-light !border-b-white nav-color theme_color !outline-none dark:!border-[#191e3a] dark:!border-b-black' : ''
-                          } font-bold dark:hover:border-b-black -mb-[1px] block border border-transparent lg:p-3.5 lg:py-2 lg:p-2 p-1 hover:border-white-light hover:border-b-white text-xs`}
+                        className={`relative font-bold text-xs  px-2 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out 
+                                                        ${selected
+                            ? 'bg-gradient-to-r from-[#6d54f3] via-[#785eff] to-[#8a71ff] text-white shadow-md border-b-2 border-white dark:border-b-black'
+                            : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] hover:border-[#785eff]'
+                          }`}
                         onClick={() => handleTabClick('3')}
                       >
                         Pending | Under Correction / Comments
+                        {selected && <span className="absolute bottom-0 left-0 w-full h-[3px] bg-[#785eff] transition-all duration-300"></span>}
                       </button>
                     )}
                   </Tab>
                   <Tab as={Fragment}>
                     {({ selected }) => (
                       <button
-                        className={`${selected ? '!border-white-light !border-b-white nav-color theme_color !outline-none dark:!border-[#191e3a] dark:!border-b-black ' : ''
-                          } font-bold
-                                            dark:hover:border-b-black' -mb-[1px] block border border-transparent lg:p-3.5 lg:py-2 lg:p-2 p-1 hover:border-white-light hover:border-b-white text-xs`}
+                        className={`relative font-bold text-xs  px-2 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out 
+                                                        ${selected
+                            ? 'bg-gradient-to-r from-[#6d54f3] via-[#785eff] to-[#8a71ff] text-white shadow-md border-b-2 border-white dark:border-b-black'
+                            : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] hover:border-[#785eff]'
+                          }`}
                         onClick={() => handleTabClick('4')}
                       >
                         Billed | Unpaid
+                        {selected && <span className="absolute bottom-0 left-0 w-full h-[3px] bg-[#785eff] transition-all duration-300"></span>}
                       </button>
                     )}
                   </Tab>
                   <Tab as={Fragment}>
                     {({ selected }) => (
                       <button
-                        className={`${selected ? '!border-white-light !border-b-white nav-color theme_color !outline-none dark:!border-[#191e3a] dark:!border-b-black ' : ''
-                          } font-bold
-                                            dark:hover:border-b-black' -mb-[1px] block border border-transparent lg:p-3.5 lg:py-2 lg:p-2 lg:p-2 p-1 hover:border-white-light hover:border-b-white text-xs`}
+                        className={`relative font-bold text-xs  px-2 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out 
+                                                        ${selected
+                            ? 'bg-gradient-to-r from-[#6d54f3] via-[#785eff] to-[#8a71ff] text-white shadow-md border-b-2 border-white dark:border-b-black'
+                            : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] hover:border-[#785eff]'
+                          }`}
                         onClick={() => handleTabClick('5')}
                       >
                         Billed | Paid
+                        {selected && <span className="absolute bottom-0 left-0 w-full h-[3px] bg-[#785eff] transition-all duration-300"></span>}
                       </button>
                     )}
                   </Tab>
@@ -2938,7 +3068,7 @@ const Bus: React.FC = () => {
                                                     </button>
                                                 </form> */}
 
-                        <input type="text" className="form-input" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
+                        <input type="text" className="form-input shadow" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
                       </div>
                     </div>
                     {loading ? ( // Display loader if loading state is true
@@ -2946,10 +3076,11 @@ const Bus: React.FC = () => {
                         <IconLoader className="w-full h-12 animate-[spin_2s_linear_infinite] inline-block align-middle ltr:ml-2 rtl:mr-2 shrink-0" />
                       </div>
                     ) : (
-                      <div className="datatables">
+                      <div className="datatables pt-0 bg-white dark:bg-[#191e3a]">
                         <DataTable
                           highlightOnHover
-                          className={`${isRtl ? 'responsive-table whitespace-wrap table-hover' : 'responsive-table whitespace-wrap table-hover'}`}
+                          className="responsive-table whitespace-nowrap shadow-md table-striped table-hover table-bordered table-compact
+                                     border border-gray-300 dark:border-[#2c365d] rounded-sm overflow-hidden"
                           records={unbilledRecordsData}
                           columns={[
                             {
@@ -2960,16 +3091,16 @@ const Bus: React.FC = () => {
                                     <div className="table-row">
                                       <span className="label">Booking ID</span>
                                       <span className="data "> {' '}
-                                                                    <a className=" cursor-pointer hover:underline text-[#785eff]" onClick={() => handleClick(rowData)}>
-                                                                      {rowData.reference_no}
-                                                                    </a></span>
+                                        <a className=" cursor-pointer hover:underline text-[#785eff]" onClick={() => handleClick(rowData)}>
+                                          {rowData.reference_no}
+                                        </a></span>
                                     </div>
                                   );
                                 } else {
                                   return <span className="data "> {' '}
-                                  <a className=" cursor-pointer hover:underline text-[#785eff]" onClick={() => handleClick(rowData)}>
-                                    {rowData.reference_no}
-                                  </a></span>; // or return an empty string, or a different JSX element
+                                    <a className=" cursor-pointer hover:underline text-[#785eff]" onClick={() => handleClick(rowData)}>
+                                      {rowData.reference_no}
+                                    </a></span>; // or return an empty string, or a different JSX element
                                 }
                               },
                             },
@@ -2993,17 +3124,36 @@ const Bus: React.FC = () => {
                             },
                             // { accessor: 'assessment_code', title: 'Assessment Code', sortable: true },
                             {
-                              accessor: 'user_name', title: 'SPOC Name', sortable: true, render: (row) => {
+                              accessor: 'user_name', title: 'Spoc Name', sortable: true, render: (row) => {
                                 const isMobileView = window.innerWidth <= 768; // adjust the breakpoint value as needed
                                 if (isMobileView) {
                                   return (
                                     <div className="table-row">
-                                      <span className="label">SPOC Name</span>
+                                      <span className="label">Spoc Name</span>
                                       <span className="data">{row.user_name}</span>
                                     </div>
                                   );
                                 } else {
                                   return row.user_name; // or return an empty string, or a different JSX element
+                                }
+                              },
+                            },
+                            {
+                              accessor: 'passenger_details',
+                              title: 'Passenger Names',
+                              sortable: true,
+                              render: (row) => {
+                                const isMobileView = window.innerWidth <= 768;
+                                const passengerDetails = replaceBrTag(row.passenger_details);
+                                if (isMobileView) {
+                                  return (
+                                    <div className="table-row">
+                                      <span className="label">Passenger Names </span>
+                                      <span className="data" dangerouslySetInnerHTML={{ __html: passengerDetails }}></span>
+                                    </div>
+                                  );
+                                } else {
+                                  return <span dangerouslySetInnerHTML={{ __html: passengerDetails }}></span>; // or return an empty string, or a different JSX element
                                 }
                               },
                             },
@@ -3286,7 +3436,7 @@ const Bus: React.FC = () => {
                           </button>
                         </form> */}
 
-                        <input type="text" className="form-input" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
+                        <input type="text" className="form-input shadow" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
                       </div>
                     </div>
                     {loading ? ( // Display loader if loading state is true
@@ -3294,10 +3444,11 @@ const Bus: React.FC = () => {
                         <IconLoader className="w-full h-12 animate-[spin_2s_linear_infinite] inline-block align-middle ltr:ml-2 rtl:mr-2 shrink-0" />
                       </div>
                     ) : (
-                      <div className="datatables">
+                      <div className="datatables pt-0 bg-white dark:bg-[#191e3a]">
                         <DataTable
                           highlightOnHover
-                          className={`${isRtl ? 'responsive-table whitespace-wrap table-hover' : 'responsive-table whitespace-wrap table-hover'}`}
+                          className="responsive-table whitespace-nowrap shadow-md table-striped table-hover table-bordered table-compact
+                                     border border-gray-300 dark:border-[#2c365d] rounded-sm overflow-hidden"
                           records={pendingRecordsData}
                           columns={[
                             {
@@ -3308,16 +3459,16 @@ const Bus: React.FC = () => {
                                     <div className="table-row">
                                       <span className="label">Booking ID</span>
                                       <span className="data "> {' '}
-                                                                    <a className=" cursor-pointer hover:underline text-[#785eff]" onClick={() => handleClick(rowData)}>
-                                                                      {rowData.reference_no}
-                                                                    </a></span>
+                                        <a className=" cursor-pointer hover:underline text-[#785eff]" onClick={() => handleClick(rowData)}>
+                                          {rowData.reference_no}
+                                        </a></span>
                                     </div>
                                   );
                                 } else {
                                   return <span className="data "> {' '}
-                                  <a className=" cursor-pointer hover:underline text-[#785eff]" onClick={() => handleClick(rowData)}>
-                                    {rowData.reference_no}
-                                  </a></span>; // or return an empty string, or a different JSX element
+                                    <a className=" cursor-pointer hover:underline text-[#785eff]" onClick={() => handleClick(rowData)}>
+                                      {rowData.reference_no}
+                                    </a></span>; // or return an empty string, or a different JSX element
                                 }
                               },
                             },
@@ -3341,17 +3492,36 @@ const Bus: React.FC = () => {
                             },
                             // { accessor: 'assessment_code', title: 'Assessment Code', sortable: true },
                             {
-                              accessor: 'user_name', title: 'SPOC Name', sortable: true, render: (row) => {
+                              accessor: 'user_name', title: 'Spoc Name', sortable: true, render: (row) => {
                                 const isMobileView = window.innerWidth <= 768; // adjust the breakpoint value as needed
                                 if (isMobileView) {
                                   return (
                                     <div className="table-row">
-                                      <span className="label">SPOC Name</span>
+                                      <span className="label">Spoc Name</span>
                                       <span className="data">{row.user_name}</span>
                                     </div>
                                   );
                                 } else {
                                   return row.user_name; // or return an empty string, or a different JSX element
+                                }
+                              },
+                            },
+                            {
+                              accessor: 'passenger_details',
+                              title: 'Passenger Names',
+                              sortable: true,
+                              render: (row) => {
+                                const isMobileView = window.innerWidth <= 768;
+                                const passengerDetails = replaceBrTag(row.passenger_details);
+                                if (isMobileView) {
+                                  return (
+                                    <div className="table-row">
+                                      <span className="label">Passenger Names </span>
+                                      <span className="data" dangerouslySetInnerHTML={{ __html: passengerDetails }}></span>
+                                    </div>
+                                  );
+                                } else {
+                                  return <span dangerouslySetInnerHTML={{ __html: passengerDetails }}></span>; // or return an empty string, or a different JSX element
                                 }
                               },
                             },
@@ -3499,7 +3669,7 @@ const Bus: React.FC = () => {
                           </button>
                         </form> */}
 
-                        <input type="text" className="form-input" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
+                        <input type="text" className="form-input shadow" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
                       </div>
                     </div>
                     {loading ? ( // Display loader if loading state is true
@@ -3507,10 +3677,11 @@ const Bus: React.FC = () => {
                         <IconLoader className="w-full h-12 animate-[spin_2s_linear_infinite] inline-block align-middle ltr:ml-2 rtl:mr-2 shrink-0" />
                       </div>
                     ) : (
-                      <div className="datatables">
+                      <div className="datatables pt-0 bg-white dark:bg-[#191e3a]">
                         <DataTable
                           highlightOnHover
-                          className={`${isRtl ? 'responsive-table whitespace-wrap table-hover' : 'responsive-table whitespace-wrap table-hover'}`}
+                          className="responsive-table whitespace-nowrap shadow-md table-striped table-hover table-bordered table-compact
+                                     border border-gray-300 dark:border-[#2c365d] rounded-sm overflow-hidden"
                           records={ClearedRecordsData}
                           columns={[
                             {
@@ -3521,16 +3692,16 @@ const Bus: React.FC = () => {
                                     <div className="table-row">
                                       <span className="label">Booking ID</span>
                                       <span className="data "> {' '}
-                                                                    <a className=" cursor-pointer hover:underline text-[#785eff]" onClick={() => handleClick(rowData)}>
-                                                                      {rowData.reference_no}
-                                                                    </a></span>
+                                        <a className=" cursor-pointer hover:underline text-[#785eff]" onClick={() => handleClick(rowData)}>
+                                          {rowData.reference_no}
+                                        </a></span>
                                     </div>
                                   );
                                 } else {
                                   return <span className="data "> {' '}
-                                  <a className=" cursor-pointer hover:underline text-[#785eff]" onClick={() => handleClick(rowData)}>
-                                    {rowData.reference_no}
-                                  </a></span>; // or return an empty string, or a different JSX element
+                                    <a className=" cursor-pointer hover:underline text-[#785eff]" onClick={() => handleClick(rowData)}>
+                                      {rowData.reference_no}
+                                    </a></span>; // or return an empty string, or a different JSX element
                                 }
                               },
                             },
@@ -3553,17 +3724,36 @@ const Bus: React.FC = () => {
                               },
                             },
                             {
-                              accessor: 'user_name', title: 'SPOC Name', sortable: true, render: (row) => {
+                              accessor: 'user_name', title: 'Spoc Name', sortable: true, render: (row) => {
                                 const isMobileView = window.innerWidth <= 768; // adjust the breakpoint value as needed
                                 if (isMobileView) {
                                   return (
                                     <div className="table-row">
-                                      <span className="label">SPOC Name</span>
+                                      <span className="label">Spoc Name</span>
                                       <span className="data">{row.user_name}</span>
                                     </div>
                                   );
                                 } else {
                                   return row.user_name; // or return an empty string, or a different JSX element
+                                }
+                              },
+                            },
+                            {
+                              accessor: 'passenger_details',
+                              title: 'Passenger Names',
+                              sortable: true,
+                              render: (row) => {
+                                const isMobileView = window.innerWidth <= 768;
+                                const passengerDetails = replaceBrTag(row.passenger_details);
+                                if (isMobileView) {
+                                  return (
+                                    <div className="table-row">
+                                      <span className="label">Passenger Names </span>
+                                      <span className="data" dangerouslySetInnerHTML={{ __html: passengerDetails }}></span>
+                                    </div>
+                                  );
+                                } else {
+                                  return <span dangerouslySetInnerHTML={{ __html: passengerDetails }}></span>; // or return an empty string, or a different JSX element
                                 }
                               },
                             },
@@ -3725,7 +3915,7 @@ const Bus: React.FC = () => {
                           </button>
                         </form> */}
 
-                        <input type="text" className="form-input" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
+                        <input type="text" className="form-input shadow" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
                       </div>
                     </div>
                     {loading ? ( // Display loader if loading state is true
@@ -3733,10 +3923,11 @@ const Bus: React.FC = () => {
                         <IconLoader className="w-full h-12 animate-[spin_2s_linear_infinite] inline-block align-middle ltr:ml-2 rtl:mr-2 shrink-0" />
                       </div>
                     ) : (
-                      <div className="datatables">
+                      <div className="datatables pt-0 bg-white dark:bg-[#191e3a]">
                         <DataTable
                           highlightOnHover
-                          className={`${isRtl ? 'responsive-table whitespace-wrap table-hover' : 'responsive-table whitespace-wrap table-hover'}`}
+                          className="responsive-table whitespace-nowrap shadow-md table-striped table-hover table-bordered table-compact
+                                     border border-gray-300 dark:border-[#2c365d] rounded-sm overflow-hidden"
                           records={CorreactionRecordsData}
                           columns={[
                             {
@@ -3747,16 +3938,16 @@ const Bus: React.FC = () => {
                                     <div className="table-row">
                                       <span className="label">Booking ID</span>
                                       <span className="data "> {' '}
-                                                                    <a className=" cursor-pointer hover:underline text-[#785eff]" onClick={() => handleClick(rowData)}>
-                                                                      {rowData.reference_no}
-                                                                    </a></span>
+                                        <a className=" cursor-pointer hover:underline text-[#785eff]" onClick={() => handleClick(rowData)}>
+                                          {rowData.reference_no}
+                                        </a></span>
                                     </div>
                                   );
                                 } else {
                                   return <span className="data "> {' '}
-                                  <a className=" cursor-pointer hover:underline text-[#785eff]" onClick={() => handleClick(rowData)}>
-                                    {rowData.reference_no}
-                                  </a></span>; // or return an empty string, or a different JSX element
+                                    <a className=" cursor-pointer hover:underline text-[#785eff]" onClick={() => handleClick(rowData)}>
+                                      {rowData.reference_no}
+                                    </a></span>; // or return an empty string, or a different JSX element
                                 }
                               },
                             },
@@ -3781,17 +3972,36 @@ const Bus: React.FC = () => {
                             // { accessor: 'user_name', title: 'Assessment Code', sortable: true },
                             // { accessor: 'tour_type', title: 'Usage Type	', sortable: true },
                             {
-                              accessor: 'user_name', title: 'SPOC ID|Name', sortable: true, render: (row) => {
+                              accessor: 'user_name', title: 'Spoc Name', sortable: true, render: (row) => {
                                 const isMobileView = window.innerWidth <= 768; // adjust the breakpoint value as needed
                                 if (isMobileView) {
                                   return (
                                     <div className="table-row">
-                                      <span className="label">SPOC ID|Name</span>
+                                      <span className="label">Spoc Name</span>
                                       <span className="data">{row.user_name}</span>
                                     </div>
                                   );
                                 } else {
                                   return row.user_name; // or return an empty string, or a different JSX element
+                                }
+                              },
+                            },
+                            {
+                              accessor: 'passenger_details',
+                              title: 'Passenger Names',
+                              sortable: true,
+                              render: (row) => {
+                                const isMobileView = window.innerWidth <= 768;
+                                const passengerDetails = replaceBrTag(row.passenger_details);
+                                if (isMobileView) {
+                                  return (
+                                    <div className="table-row">
+                                      <span className="label">Passenger Names </span>
+                                      <span className="data" dangerouslySetInnerHTML={{ __html: passengerDetails }}></span>
+                                    </div>
+                                  );
+                                } else {
+                                  return <span dangerouslySetInnerHTML={{ __html: passengerDetails }}></span>; // or return an empty string, or a different JSX element
                                 }
                               },
                             },
@@ -3953,7 +4163,7 @@ const Bus: React.FC = () => {
                           </button>
                         </form> */}
 
-                        <input type="text" className="form-input" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
+                        <input type="text" className="form-input shadow" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
                       </div>
                     </div>
                     {loading ? ( // Display loader if loading state is true
@@ -3961,10 +4171,11 @@ const Bus: React.FC = () => {
                         <IconLoader className="w-full h-12 animate-[spin_2s_linear_infinite] inline-block align-middle ltr:ml-2 rtl:mr-2 shrink-0" />
                       </div>
                     ) : (
-                      <div className="datatables">
+                      <div className="datatables pt-0 bg-white dark:bg-[#191e3a]">
                         <DataTable
                           highlightOnHover
-                          className={`${isRtl ? 'responsive-table whitespace-wrap table-hover' : 'responsive-table whitespace-wrap table-hover'}`}
+                          className="responsive-table whitespace-nowrap shadow-md table-striped table-hover table-bordered table-compact
+                                     border border-gray-300 dark:border-[#2c365d] rounded-sm overflow-hidden"
                           records={unpaidRecordsData}
                           columns={[
                             {
@@ -3975,16 +4186,16 @@ const Bus: React.FC = () => {
                                     <div className="table-row">
                                       <span className="label">Booking ID</span>
                                       <span className="data "> {' '}
-                                                                    <a className=" cursor-pointer hover:underline text-[#785eff]" onClick={() => handleClick(rowData)}>
-                                                                      {rowData.reference_no}
-                                                                    </a></span>
+                                        <a className=" cursor-pointer hover:underline text-[#785eff]" onClick={() => handleClick(rowData)}>
+                                          {rowData.reference_no}
+                                        </a></span>
                                     </div>
                                   );
                                 } else {
                                   return <span className="data "> {' '}
-                                  <a className=" cursor-pointer hover:underline text-[#785eff]" onClick={() => handleClick(rowData)}>
-                                    {rowData.reference_no}
-                                  </a></span>; // or return an empty string, or a different JSX element
+                                    <a className=" cursor-pointer hover:underline text-[#785eff]" onClick={() => handleClick(rowData)}>
+                                      {rowData.reference_no}
+                                    </a></span>; // or return an empty string, or a different JSX element
                                 }
                               },
                             },
@@ -4024,17 +4235,36 @@ const Bus: React.FC = () => {
                             // { accessor: 'Bill no', title: 'Bill ID | Date', sortable: true ,render: (rowData:RowData) => <span>{rowData.bill_reference_no}|<br/>{formatDate(rowData.bill_date)}</span>},
 
                             {
-                              accessor: 'user_name', title: 'SPOC Name', sortable: true, render: (row) => {
+                              accessor: 'user_name', title: 'Spoc Name', sortable: true, render: (row) => {
                                 const isMobileView = window.innerWidth <= 768; // adjust the breakpoint value as needed
                                 if (isMobileView) {
                                   return (
                                     <div className="table-row">
-                                      <span className="label">SPOC Name</span>
+                                      <span className="label">Spoc Name</span>
                                       <span className="data">{row.user_name}</span>
                                     </div>
                                   );
                                 } else {
                                   return row.user_name; // or return an empty string, or a different JSX element
+                                }
+                              },
+                            },
+                            {
+                              accessor: 'passenger_details',
+                              title: 'Passenger Names',
+                              sortable: true,
+                              render: (row) => {
+                                const isMobileView = window.innerWidth <= 768;
+                                const passengerDetails = replaceBrTag(row.passenger_details);
+                                if (isMobileView) {
+                                  return (
+                                    <div className="table-row">
+                                      <span className="label">Passenger Names </span>
+                                      <span className="data" dangerouslySetInnerHTML={{ __html: passengerDetails }}></span>
+                                    </div>
+                                  );
+                                } else {
+                                  return <span dangerouslySetInnerHTML={{ __html: passengerDetails }}></span>; // or return an empty string, or a different JSX element
                                 }
                               },
                             },
@@ -4150,7 +4380,7 @@ const Bus: React.FC = () => {
                           </button>
                         </form> */}
 
-                        <input type="text" className="form-input" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
+                        <input type="text" className="form-input shadow" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
                       </div>
                     </div>
                     {loading ? ( // Display loader if loading state is true
@@ -4158,10 +4388,11 @@ const Bus: React.FC = () => {
                         <IconLoader className="w-full h-12 animate-[spin_2s_linear_infinite] inline-block align-middle ltr:ml-2 rtl:mr-2 shrink-0" />
                       </div>
                     ) : (
-                      <div className="datatables">
+                      <div className="datatables pt-0 bg-white dark:bg-[#191e3a]">
                         <DataTable
                           highlightOnHover
-                          className={`${isRtl ? 'responsive-table whitespace-wrap table-hover' : 'responsive-table whitespace-wrap table-hover'}`}
+                          className="responsive-table whitespace-nowrap shadow-md table-striped table-hover table-bordered table-compact
+                                     border border-gray-300 dark:border-[#2c365d] rounded-sm overflow-hidden"
                           records={paidRecordData}
                           columns={[
                             {
@@ -4172,16 +4403,16 @@ const Bus: React.FC = () => {
                                     <div className="table-row">
                                       <span className="label">Booking ID</span>
                                       <span className="data "> {' '}
-                                                                    <a className=" cursor-pointer hover:underline text-[#785eff]" onClick={() => handleClick(rowData)}>
-                                                                      {rowData.reference_no}
-                                                                    </a></span>
+                                        <a className=" cursor-pointer hover:underline text-[#785eff]" onClick={() => handleClick(rowData)}>
+                                          {rowData.reference_no}
+                                        </a></span>
                                     </div>
                                   );
                                 } else {
                                   return <span className="data "> {' '}
-                                  <a className=" cursor-pointer hover:underline text-[#785eff]" onClick={() => handleClick(rowData)}>
-                                    {rowData.reference_no}
-                                  </a></span>; // or return an empty string, or a different JSX element
+                                    <a className=" cursor-pointer hover:underline text-[#785eff]" onClick={() => handleClick(rowData)}>
+                                      {rowData.reference_no}
+                                    </a></span>; // or return an empty string, or a different JSX element
                                 }
                               },
                             },
@@ -4221,17 +4452,36 @@ const Bus: React.FC = () => {
                             // { accessor: 'Bill no', title: 'Bill ID | Date', sortable: true ,render: (rowData:RowData) => <span>{rowData.bill_reference_no}|<br/>{formatDate(rowData.bill_date)}</span>},
 
                             {
-                              accessor: 'user_name', title: 'SPOC Name', sortable: true, render: (row) => {
+                              accessor: 'user_name', title: 'Spoc Name', sortable: true, render: (row) => {
                                 const isMobileView = window.innerWidth <= 768; // adjust the breakpoint value as needed
                                 if (isMobileView) {
                                   return (
                                     <div className="table-row">
-                                      <span className="label">SPOC Name</span>
+                                      <span className="label">Spoc Name</span>
                                       <span className="data">{row.user_name}</span>
                                     </div>
                                   );
                                 } else {
                                   return row.user_name; // or return an empty string, or a different JSX element
+                                }
+                              },
+                            },
+                            {
+                              accessor: 'passenger_details',
+                              title: 'Passenger Names',
+                              sortable: true,
+                              render: (row) => {
+                                const isMobileView = window.innerWidth <= 768;
+                                const passengerDetails = replaceBrTag(row.passenger_details);
+                                if (isMobileView) {
+                                  return (
+                                    <div className="table-row">
+                                      <span className="label">Passenger Names </span>
+                                      <span className="data" dangerouslySetInnerHTML={{ __html: passengerDetails }}></span>
+                                    </div>
+                                  );
+                                } else {
+                                  return <span dangerouslySetInnerHTML={{ __html: passengerDetails }}></span>; // or return an empty string, or a different JSX element
                                 }
                               },
                             },
