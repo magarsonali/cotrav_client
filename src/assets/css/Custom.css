@@ -465,6 +465,15 @@ label{
     background-color:#503faa!important;
     color:#785eff !important;
 }
+
+/* .active-nav-item {
+    background: linear-gradient(90deg, #503faa, #8c7fe9, #503faa) !important;
+    color: white !important;
+    border-radius: 6px; 
+    transition: all 0.3s ease-in-out; 
+    box-shadow: 0 4px 6px rgba(120, 84, 239, 0.4);
+} */
+
 .active-link{
     /* background-color: #a594ff !important; */
     color: #785eff !important;
@@ -518,15 +527,20 @@ label{
      .css-13cymwt-control{
 border-radius: 0px !important;
      }
-     .button_color{
-        background-color:#785eff !important;
+     .button_color {
+        background-color: #785eff !important;
         border-color: #785eff !important;
-     }
-     .button_color:hover {
-        background-image: linear-gradient(135deg, #3c2f80, #6c5ce7); /* background color on hover */
-        color: #fff; /* text color on hover */
-        /* box-shadow: 2px 4px 10px rgba(173, 163, 245, 0.6) !important ; */
+        transition: all 0.3s ease-in-out;
+        box-shadow: 0px 4px 8px rgba(120, 94, 255, 0.5);
     }
+    
+    .button_color:hover {
+        background-image: linear-gradient(135deg, #3c2f80, #6c5ce7);
+        color: #fff;
+        box-shadow: 0px 6px 15px rgba(120, 94, 255, 0.6); /* Glowing effect */
+        /* transform: scale(1.02); Slight zoom effect */
+    }
+    
   
      .mantine-Pagination-item[data-active]{
         background-color: #785eff !important;
@@ -953,6 +967,7 @@ margin-left: auto;
 }
 .align-right{
     text-align: right !important;
+    z-index: 99999;
 }
 .align-left{
     text-align:left !important;
@@ -960,3 +975,12 @@ margin-left: auto;
 .align-center{
     text-align:center !important;
 }
+ .search-width{
+width: 98% !important;
+
+ }
+
+
+
+
+

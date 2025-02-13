@@ -1647,7 +1647,7 @@ useEffect(() => {
                                                         </button>
                                                     </div> */}
 
-                                                <input type="text" className="form-input w-full shadow" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
+                                                <input type="text" className="form-input w-full shadow search-width" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
                                             </div>
                                         </div>
                                         {loading ? ( // Display loader if loading state is true
@@ -1998,7 +1998,7 @@ useEffect(() => {
                                                         </button>
                                                     </div> */}
 
-                                                <input type="text" className="form-input w-full shadow" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
+                                                <input type="text" className="form-input w-full shadow search-width"  placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
                                             </div>
                                         </div>
                                         {loading ? ( // Display loader if loading state is true
@@ -2217,7 +2217,7 @@ useEffect(() => {
                                                         </button>
                                                     </div> */}
 
-                                                <input type="text" className="form-input w-full shadow" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
+                                                <input type="text" className="form-input w-full shadow search-width" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
                                             </div>
                                         </div>
                                         {loading ? ( // Display loader if loading state is true
@@ -2490,7 +2490,7 @@ useEffect(() => {
                                                         </button>
                                                     </div> */}
 
-                                                <input type="text" className="form-input w-full shadow" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
+                                                <input type="text" className="form-input w-full shadow search-width" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
                                             </div>
                                         </div>
                                         {loading ? ( // Display loader if loading state is true
@@ -2861,7 +2861,7 @@ useEffect(() => {
                                                         </button>
                                                     </div> */}
 
-                                                <input type="text" className="form-input w-full shadow" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
+                                                <input type="text" className="form-input w-full shadow search-width" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
                                             </div>
                                         </div>
                                         {loading ? ( // Display loader if loading state is true
@@ -3060,7 +3060,7 @@ useEffect(() => {
                                                                         </div>
                                                                     );
                                                                 } else {
-                                                                    return row.sub_total; // or return an empty string, or a different JSX element
+                                                                    return <p className='align-right'>{row.sub_total}</p>; // or return an empty string, or a different JSX element
                                                                 }
                                                             },
                                                         },
@@ -3115,7 +3115,7 @@ useEffect(() => {
                                                         </button>
                                                     </div> */}
 
-                                                <input type="text" className="form-input w-full shadow" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
+                                                <input type="text" className="form-input w-full shadow search-width" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
                                             </div>
                                         </div>
                                         {loading ? ( // Display loader if loading state is true
@@ -3314,7 +3314,7 @@ useEffect(() => {
                                                                         </div>
                                                                     );
                                                                 } else {
-                                                                    return row.sub_total; // or return an empty string, or a different JSX element
+                                                                    return  <p className='align-right'>{row.sub_total}</p>; // or return an empty string, or a different JSX element
                                                                 }
                                                             },
                                                         },
@@ -3423,7 +3423,7 @@ useEffect(() => {
                                                         </button>
                                                     </div> */}
 
-                                                <input type="text" className="form-input w-full shadow" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
+                                                <input type="text" className="form-input w-full shadow search-width" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
                                             </div>
                                         </div>
                                         {loading ? ( // Display loader if loading state is true
@@ -3622,7 +3622,7 @@ useEffect(() => {
                                                                         </div>
                                                                     );
                                                                 } else {
-                                                                    return row.sub_total; // or return an empty string, or a different JSX element
+                                                                    return  <p className='align-right'>{row.sub_total}</p>; // or return an empty string, or a different JSX element
                                                                 }
                                                             },
                                                         },
@@ -3713,7 +3713,7 @@ useEffect(() => {
                                                         </button>
                                                     </div> */}
 
-                                                <input type="text" className="form-input w-full shadow" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
+                                                <input type="text" className="form-input w-full shadow search-width" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
                                             </div>
                                         </div>
                                         {loading ? ( // Display loader if loading state is true
@@ -3912,7 +3912,7 @@ useEffect(() => {
                                                                         </div>
                                                                     );
                                                                 } else {
-                                                                    return row.sub_total; // or return an empty string, or a different JSX element
+                                                                    return  <p className='align-right'>{row.sub_total}</p>; // or return an empty string, or a different JSX element
                                                                 }
                                                             },
                                                         },
@@ -4002,7 +4002,7 @@ useEffect(() => {
                                                         </button>
                                                     </div> */}
 
-                                                <input type="text" className="form-input w-full shadow" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
+                                                <input type="text" className="form-input w-full shadow search-width" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
                                             </div>
                                         </div>
                                         {loading ? ( // Display loader if loading state is true
@@ -4207,7 +4207,7 @@ useEffect(() => {
                                                                         </div>
                                                                     );
                                                                 } else {
-                                                                    return row.sub_total; // or return an empty string, or a different JSX element
+                                                                    return  <p className='align-right'>{row.sub_total}</p>; // or return an empty string, or a different JSX element
                                                                 }
                                                             },
                                                         },
@@ -4262,7 +4262,7 @@ useEffect(() => {
                                                         </button>
                                                     </div> */}
 
-                                                <input type="text" className="form-input w-full shadow" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
+                                                <input type="text" className="form-input w-full shadow search-width" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
                                             </div>
                                         </div>
                                         {loading ? ( // Display loader if loading state is true
@@ -4467,7 +4467,7 @@ useEffect(() => {
                                                                         </div>
                                                                     );
                                                                 } else {
-                                                                    return row.sub_total; // or return an empty string, or a different JSX element
+                                                                    return  <p className='align-right'>{row.sub_total}</p>; // or return an empty string, or a different JSX element
                                                                 }
                                                             },
                                                         },

@@ -1770,7 +1770,7 @@ const Train: React.FC = () => {
                                                         </button>
                                                     </div> */}
 
-                        <input type="text" className="form-input shadow" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
+                        <input type="text" className="form-input shadow search-width" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
                       </div>
                     </div>
                     {loading ? (
@@ -2020,7 +2020,7 @@ const Train: React.FC = () => {
                                                         </button>
                                                     </div> */}
 
-                        <input type="text" className="form-input shadow" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
+                        <input type="text" className="form-input shadow search-width" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
                       </div>
                     </div>
                     {loading ? (
@@ -2215,7 +2215,7 @@ const Train: React.FC = () => {
                                                         </button>
                                                     </div> */}
 
-                        <input type="text" className="form-input shadow" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
+                        <input type="text" className="form-input shadow search-width" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
                       </div>
                     </div>
                     {loading ? (
@@ -2465,7 +2465,7 @@ const Train: React.FC = () => {
                                                         </button>
                                                     </div> */}
 
-                        <input type="text" className="form-input shadow" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
+                        <input type="text" className="form-input shadow search-width" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
                       </div>
                     </div>
                     {loading ? (
@@ -2818,7 +2818,7 @@ const Train: React.FC = () => {
                                                     </button>
                                                 </form> */}
 
-                        <input type="text" className="form-input shadow" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
+                        <input type="text" className="form-input shadow search-width" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
                       </div>
                     </div>
                     {loading ? (
@@ -3005,7 +3005,7 @@ const Train: React.FC = () => {
                                     </div>
                                   );
                                 } else {
-                                  return rowData.sub_total; // or return an empty string, or a different JSX element
+                                  return  <p className='align-right'>{rowData.sub_total}</p>; // or return an empty string, or a different JSX element
                                 }
                               },
                             },
@@ -3060,7 +3060,7 @@ const Train: React.FC = () => {
                                                     </button>
                                                 </form> */}
 
-                        <input type="text" className="form-input shadow" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
+                        <input type="text" className="form-input shadow search-width" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
                       </div>
                     </div>
                     {loading ? (
@@ -3247,7 +3247,7 @@ const Train: React.FC = () => {
                                     </div>
                                   );
                                 } else {
-                                  return <span className='align-right'>{rowData.sub_total}</span>; // or return an empty string, or a different JSX element
+                                  return  <p className='align-right'>{rowData.sub_total}</p>; // or return an empty string, or a different JSX element
                                 }
                               },
                             },
@@ -3449,7 +3449,7 @@ const Train: React.FC = () => {
                                                     </button>
                                                 </form> */}
 
-                        <input type="text" className="form-input shadow" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
+                        <input type="text" className="form-input shadow search-width" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
                       </div>
                     </div>
                     {loading ? (
@@ -3624,7 +3624,7 @@ const Train: React.FC = () => {
                                     </div>
                                   );
                                 } else {
-                                  return rowData.sub_total; // or return an empty string, or a different JSX element
+                                  return  <p className='align-right'>{rowData.sub_total}</p>; // or return an empty string, or a different JSX element
                                 }
                               },
                             },
@@ -3709,7 +3709,7 @@ const Train: React.FC = () => {
                                                     </button>
                                                 </form> */}
 
-                        <input type="text" className="form-input shadow" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
+                        <input type="text" className="form-input shadow search-width" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
                       </div>
                     </div>
                     {loading ? (
@@ -3956,7 +3956,7 @@ const Train: React.FC = () => {
                                                     </button>
                                                 </form> */}
 
-                        <input type="text" className="form-input shadow" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
+                        <input type="text" className="form-input shadow search-width" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
                       </div>
                     </div>
                     {loading ? (
@@ -4000,11 +4000,11 @@ const Train: React.FC = () => {
                                   return (
                                     <div className="table-row">
                                       <span className="label">Bill ID |Date</span>
-                                      <span className="data">{rowData.bill_reference_no}|<br />{formatDate(rowData.bill_date)}</span>
+                                      <span className="data">{rowData.bill_reference_no}|<br />{rowData.bill_date === '0000-00-00 00:00:00' || rowData.bill_date === 'NA' || rowData.bill_date === null ? 'NA' : formatDate(rowData.bill_date)}</span>
                                     </div>
                                   );
                                 } else {
-                                  return <span>{rowData.bill_reference_no}|<br />{formatDate(rowData.bill_date)}</span>; // or return an empty string, or a different JSX element
+                                  return <span>{rowData.bill_reference_no}|<br />{rowData.bill_date === '0000-00-00 00:00:00' || rowData.bill_date === 'NA' || rowData.bill_date === null ? 'NA' : formatDate(rowData.bill_date)}</span>; // or return an empty string, or a different JSX element
                                 }
                               },
                             },
@@ -4131,7 +4131,7 @@ const Train: React.FC = () => {
                                     </div>
                                   );
                                 } else {
-                                  return rowData.sub_total; // or return an empty string, or a different JSX element
+                                  return  <p className='align-right'>{rowData.sub_total}</p>; // or return an empty string, or a different JSX element
                                 }
                               },
                             },
@@ -4186,7 +4186,7 @@ const Train: React.FC = () => {
                                                     </button>
                                                 </form> */}
 
-                        <input type="text" className="form-input shadow" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
+                        <input type="text" className="form-input shadow search-width" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
                       </div>
                     </div>
                     {loading ? (
@@ -4229,11 +4229,11 @@ const Train: React.FC = () => {
                                   return (
                                     <div className="table-row">
                                       <span className="label">Bill ID |Date</span>
-                                      <span className="data">{rowData.bill_reference_no}|<br />{formatDate(rowData.bill_date)}</span>
+                                      <span className="data">{rowData.bill_reference_no}|<br />{rowData.bill_date === '0000-00-00 00:00:00' || rowData.bill_date === 'NA' || rowData.bill_date === null ? 'NA' : formatDate(rowData.bill_date)}</span>
                                     </div>
                                   );
                                 } else {
-                                  return <span>{rowData.bill_reference_no}|<br />{formatDate(rowData.bill_date)}</span>; // or return an empty string, or a different JSX element
+                                  return <span>{rowData.bill_reference_no}|<br />{rowData.bill_date === '0000-00-00 00:00:00' || rowData.bill_date === 'NA' || rowData.bill_date === null ? 'NA' : formatDate(rowData.bill_date)}</span>; // or return an empty string, or a different JSX element
                                 }
                               },
                             },
@@ -4360,7 +4360,7 @@ const Train: React.FC = () => {
                                     </div>
                                   );
                                 } else {
-                                  return rowData.sub_total; // or return an empty string, or a different JSX element
+                                  return  <p className='align-right'>{rowData.sub_total}</p>; // or return an empty string, or a different JSX element
                                 }
                               },
                             },

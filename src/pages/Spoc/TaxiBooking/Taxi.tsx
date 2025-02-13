@@ -826,7 +826,7 @@ const OrderSorting: React.FC = () => {
         const sortedData = [...unpaidRecords].sort((a, b) =>
           new Date(b.booking_date).getTime() - new Date(a.booking_date).getTime()
         );
-        setUnbilledRecordsData(sortedData.slice(0, pageSize));
+        setUnpaidRecordsData(sortedData.slice(0, pageSize));
       }, [unpaidRecords]);
       
       useEffect(() => {
@@ -1866,7 +1866,7 @@ const OrderSorting: React.FC = () => {
                                                     </button>
                                                 </div> */}
                                                 <div>
-                                                    <input type="text" className="form-input shadow" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
+                                                    <input type="text" className="form-input shadow search-width" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
                                                 </div>
                                             </div>
                                         </div>
@@ -2212,7 +2212,7 @@ const OrderSorting: React.FC = () => {
                                                     </button>
                                                 </div> */}
 
-                                                <input type="text" className="form-input shadow" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
+                                                <input type="text" className="form-input shadow search-width" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
                                             </div>
                                         </div>
                                         {loading ? ( // Display loader if loading state is true
@@ -2486,7 +2486,7 @@ const OrderSorting: React.FC = () => {
                                                     </button>
                                                 </div> */}
 
-                                                <input type="text" className="form-input shadow" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
+                                                <input type="text" className="form-input shadow search-width" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
                                             </div>
                                         </div>
                                         {loading ? ( // Display loader if loading state is true
@@ -2817,7 +2817,7 @@ const OrderSorting: React.FC = () => {
                                                     </button>
                                                 </div> */}
 
-                                                <input type="text" className="form-input shadow" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
+                                                <input type="text" className="form-input shadow search-width" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
                                             </div>
                                         </div>
                                         {loading ? ( // Display loader if loading state is true
@@ -3221,7 +3221,7 @@ const OrderSorting: React.FC = () => {
                                                     </button>
                                                 </form> */}
 
-                                                <input type="text" className="form-input shadow" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
+                                                <input type="text" className="form-input shadow search-width" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
                                             </div>
                                         </div>
                                         {loading ? ( // Display loader if loading state is true
@@ -3554,7 +3554,7 @@ const OrderSorting: React.FC = () => {
                                                         Download&nbsp;Invoice&nbsp;Report
                                                     </button>
                                                 </form> */}
-                                                <input type="text" className="form-input shadow" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
+                                                <input type="text" className="form-input shadow search-width" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
                                             </div>
                                         </div>
                                         {loading ? ( // Display loader if loading state is true
@@ -3841,7 +3841,7 @@ const OrderSorting: React.FC = () => {
                                                     </button>
                                                 </form> */}
 
-                                                <input type="text" className="form-input shadow" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
+                                                <input type="text" className="form-input shadow search-width" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
                                             </div>
                                         </div>
                                         {loading ? ( // Display loader if loading state is true
@@ -4124,7 +4124,7 @@ const OrderSorting: React.FC = () => {
                                                     </button>
                                                 </form> */}
 
-                                                <input type="text" className="form-input shadow" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
+                                                <input type="text" className="form-input shadow search-width" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
                                             </div>
                                         </div>
                                         {loading ? ( // Display loader if loading state is true
@@ -4426,7 +4426,7 @@ const OrderSorting: React.FC = () => {
                                                     </button>
                                                 </form> */}
 
-                                                <input type="text" className="form-input shadow" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
+                                                <input type="text" className="form-input shadow search-width" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
                                             </div>
                                         </div>
                                         {loading ? ( // Display loader if loading state is true
@@ -4684,7 +4684,7 @@ const OrderSorting: React.FC = () => {
                                                     </button>
                                                 </form> */}
 
-                                                <input type="text" className="form-input shadow" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
+                                                <input type="text" className="form-input shadow search-width" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
                                             </div>
                                         </div>
                                         {loading ? ( // Display loader if loading state is true

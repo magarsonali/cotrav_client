@@ -529,7 +529,7 @@ const copyToClipboard = () => {
 };
     return (
         <div className="panel">
-                 {Apierror == 'You are not authorized to view or manage this booking.' &&(
+                 {Apierror == 'You are not authorized to view or manage this booking.' || Apierror =='No Result Found' &&(
                      <div className='p-2'>
                      <div>
                      <img src="/assets/images/Access Denied-05.png" alt="File not available" className="w-full h-full" />
@@ -627,12 +627,7 @@ const copyToClipboard = () => {
     </div>
           
             { renderNavigationButtons()}
-            <div className=" align-right">
-                                    <div className='ml-9'>
-                                    <button onClick={copyToClipboard} className='btn button_color test2  btn-success'>Copy To Clipboard</button>
-                                    <div className='pl-7'>{copied &&(<span className='text-green-500 text-xs'>Copied !</span>)}</div>
-                                </div>
-                                </div>
+            
             {Data && (
                 <div>
                     {loading ? ( // Display loader if loading state is true
@@ -641,6 +636,12 @@ const copyToClipboard = () => {
                         </div>
                     ) : (
                         <div className=" ">
+                            <div className=" align-right">
+                                    <div className='ml-9'>
+                                    <button onClick={copyToClipboard} className='btn button_color test2  btn-success'>Copy To Clipboard</button>
+                                    <div className='pl-7'>{copied &&(<span className='text-green-500 text-xs'>Copied !</span>)}</div>
+                                </div>
+                                </div>
                             {Data.booking_status == 'Pending for Approval' && (
                                 <div className="grid lg:grid-cols-3">
                                     <div className="py-4 px-6  md:py-6 md:px-5 lg:py-4 lg:px-5 ">

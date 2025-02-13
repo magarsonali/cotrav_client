@@ -640,7 +640,7 @@ const Taxi: React.FC = () => {
                     {/* The rest of your component */}
                 </div>
                 <div className="mb-5">
-                    {employee_admin_id == '76' && (is_local == '1' || is_outstation == '1' || is_radio == '1') && (
+                    {(employee_admin_id == '76' ||employee_admin_id == '231' || employee_admin_id == '232') && (is_local == '1' || is_outstation == '1' || is_radio == '1') && (
                         <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5 mt-6">
                             <div className="ltr:ml-auto rtl:mr-auto">
                                 <button className="btn btn-success test2 mr-2 w-auto button_color" onClick={handleAdd}>
@@ -714,7 +714,7 @@ const Taxi: React.FC = () => {
                                     <div className="panel mt-6">
                                         <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5">
                                             <div className="ltr:ml-auto rtl:mr-auto">
-                                                <input type="text" className="form-input w-auto shadow" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
+                                                <input type="text" className="form-input w-auto shadow search-width" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
                                             </div>
                                         </div>
                                         {loading ? ( // Display loader if loading state is true
@@ -1000,7 +1000,7 @@ const Taxi: React.FC = () => {
                                     <div className="panel mt-6">
                                         <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5">
                                             <div className="ltr:ml-auto rtl:mr-auto">
-                                                <input type="text" className="form-input w-auto shadow" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
+                                                <input type="text" className="form-input w-auto shadow search-width" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
                                             </div>
                                         </div>
                                         {loading ? ( // Display loader if loading state is true
@@ -1290,7 +1290,7 @@ const Taxi: React.FC = () => {
                                     <div className="panel mt-6">
                                         <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5">
                                             <div className="ltr:ml-auto rtl:mr-auto">
-                                                <input type="text" className="form-input w-auto shadow" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
+                                                <input type="text" className="form-input w-auto shadow search-width" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
                                             </div>
                                         </div>
                                         {loading ? ( // Display loader if loading state is true
@@ -1585,7 +1585,7 @@ const Taxi: React.FC = () => {
                                     <div className="panel mt-6">
                                         <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5">
                                             <div className="ltr:ml-auto rtl:mr-auto">
-                                                <input type="text" className="form-input w-auto shadow" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
+                                                <input type="text" className="form-input w-auto shadow search-width" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
                                             </div>
                                         </div>
                                         {loading ? ( // Display loader if loading state is true

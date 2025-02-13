@@ -501,12 +501,7 @@ const ActiveUnassignedHotelDetail: React.FC = () => {
     return (
         <div className="panel">
             {renderNavigationButtons()}
-            <div className=" align-right">
-                                    <div className='ml-6'>
-                                    <button onClick={copyToClipboard} className='btn button_color test2  btn-success'>Copy To Clipboard</button>
-                                    <div className='pl-7'>{copied &&(<span className='text-green-500 text-xs'>Copied !</span>)}</div>
-                                </div>
-                                </div>
+            
             <div className="mb-1">
                 <Transition appear show={modal1} as={Fragment}>
                     <Dialog as="div" open={modal1} onClose={() => setModal1(false)}>
@@ -573,7 +568,7 @@ const ActiveUnassignedHotelDetail: React.FC = () => {
                     </Dialog>
                 </Transition>
             </div>
-            {Apierror == 'You are not authorized to view or manage this booking.' &&(
+            {Apierror == 'You are not authorized to view or manage this booking.' || Apierror =='No Result Found' &&(
                    <div className='p-2'>
                    <div>
                    <img src="/assets/images/Access Denied-05.png" alt="File not available" className="w-full h-full" />
@@ -592,6 +587,12 @@ const ActiveUnassignedHotelDetail: React.FC = () => {
                 <div className=" ">
                     {Data &&(
                     <>
+                    <div className=" align-right">
+                                    <div className='ml-6'>
+                                    <button onClick={copyToClipboard} className='btn button_color test2  btn-success'>Copy To Clipboard</button>
+                                    <div className='pl-7'>{copied &&(<span className='text-green-500 text-xs'>Copied !</span>)}</div>
+                                </div>
+                                </div>
                     {Data.status == 'Approved' && (
                         <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-3">
                             <div className="py-4 px-6  md:py-6 md:px-5 lg:py-4 lg:px-5 ">

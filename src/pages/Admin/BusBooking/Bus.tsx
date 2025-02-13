@@ -1705,7 +1705,7 @@ const Bus: React.FC = () => {
                                                     </button>
                                                 </div> */}
 
-                                                <input type="text" className="form-input shadow" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
+                                                <input type="text" className="form-input shadow search-width"  placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
                                             </div>
                                         </div>
                                         {loading ? (
@@ -1879,7 +1879,7 @@ const Bus: React.FC = () => {
                                                                 const isMobileView = window.innerWidth <= 768;
                                                                 const ClientStatus = () => {
                                                                     if (row.status_company === 'Approved') {
-                                                                        return <><span style={{ color: 'green' }}>Approved </span><p>({formatDate(row.auth_accept_time)})</p></>;
+                                                                        return <><span style={{ color: 'green' }}>Approved </span><p>({row.auth_accept_time === '0000-00-00 00:00:00' || row.auth_accept_time === 'NA' || row.auth_accept_time === null ? 'NA' : formatDate(row.auth_accept_time)})</p></>;
                                                                     } else {
                                                                         return <><span style={{ color: 'orange' }}>{row.status_company} </span></>;
                                                                     }
@@ -1907,7 +1907,7 @@ const Bus: React.FC = () => {
                                                                 const isMobileView = window.innerWidth <= 768; // adjust the breakpoint value as needed
                                                                 const CotravStatus = () => {
                                                                     if (rowData.status_taxivaxi == 'Accepted') {
-                                                                        return <><span style={{ color: 'blue' }}>{rowData.status_taxivaxi} </span><p>({formatDate(rowData.taxivaxi_accept_time)})</p></>;
+                                                                        return <><span style={{ color: 'blue' }}>{rowData.status_taxivaxi} </span><p>({rowData.taxivaxi_accept_time === '0000-00-00 00:00:00' || rowData.taxivaxi_accept_time === 'NA' || rowData.taxivaxi_accept_time === null ? 'NA' : formatDate(rowData.taxivaxi_accept_time)})</p></>;
                                                                     } else {
                                                                         return <><span style={{ color: 'orange' }}>{rowData.status_taxivaxi} </span></>;
                                                                     }
@@ -1977,7 +1977,7 @@ const Bus: React.FC = () => {
                                                     </button>
                                                 </div> */}
 
-                                                <input type="text" className="form-input shadow" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
+                                                <input type="text" className="form-input shadow search-width" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
                                             </div>
                                         </div>
                                         {loading ? (
@@ -2193,7 +2193,7 @@ const Bus: React.FC = () => {
                                                     </button>
                                                 </div> */}
 
-                                                <input type="text" className="form-input shadow" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
+                                                <input type="text" className="form-input shadow search-width" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
                                             </div>
                                         </div>
                                         {loading ? (
@@ -2367,7 +2367,7 @@ const Bus: React.FC = () => {
                                                                 const isMobileView = window.innerWidth <= 768;
                                                                 const ClientStatus = () => {
                                                                     if (row.status_company === 'Approved') {
-                                                                        return <><span style={{ color: 'green' }}>Approved </span><p>({formatDate(row.auth_accept_time)})</p></>;
+                                                                        return <><span style={{ color: 'green' }}>Approved </span><p>({row.auth_accept_time === '0000-00-00 00:00:00' || row.auth_accept_time === 'NA' || row.auth_accept_time === null ? 'NA' : formatDate(row.auth_accept_time)})</p></>;
                                                                     } else {
                                                                         return <><span style={{ color: 'orange' }}>{row.status_company} </span></>;
                                                                     }
@@ -2394,9 +2394,9 @@ const Bus: React.FC = () => {
                                                                 const isMobileView = window.innerWidth <= 768;
                                                                 const CotravStatus = () => {
                                                                     if (rowData.status_taxivaxi == 'Accepted') {
-                                                                        return <><span style={{ color: 'blue' }}>{rowData.status_taxivaxi} </span><p>({formatDate(rowData.taxivaxi_accept_time)})</p></>;
+                                                                        return <><span style={{ color: 'blue' }}>{rowData.status_taxivaxi} </span><p>({rowData.taxivaxi_accept_time === '0000-00-00 00:00:00' || rowData.taxivaxi_accept_time === 'NA' || rowData.taxivaxi_accept_time === null ? 'NA' : formatDate(rowData.taxivaxi_accept_time)})</p></>;
                                                                     } else if (rowData.status_taxivaxi === 'Assigned') {
-                                                                        return <><span style={{ color: 'green' }}>{rowData.status_taxivaxi} </span><p>({formatDate(rowData.taxivaxi_assign_time)})</p></>;
+                                                                        return <><span style={{ color: 'green' }}>{rowData.status_taxivaxi} </span><p>({rowData.taxivaxi_assign_time === '0000-00-00 00:00:00' || rowData.taxivaxi_assign_time === 'NA' || rowData.taxivaxi_assign_time === null ? 'NA' : formatDate(rowData.taxivaxi_assign_time)})</p></>;
                                                                     } else {
                                                                         return <><span style={{ color: 'orange' }}>{rowData.status_taxivaxi} </span></>;
                                                                     }
@@ -2465,7 +2465,7 @@ const Bus: React.FC = () => {
                                                     </button>
                                                 </div> */}
 
-                                                <input type="text" className="form-input shadow" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
+                                                <input type="text" className="form-input shadow search-width" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
                                             </div>
                                         </div>
                                         {loading ? (
@@ -2639,12 +2639,12 @@ const Bus: React.FC = () => {
                                                                 const isMobileView = window.innerWidth <= 768;
                                                                 const ClientStatus = () => {
                                                                     if (row.status_company === 'Approved') {
-                                                                        return <><span style={{ color: 'green' }}>Approved </span><p>({formatDate(row.auth_accept_time)})</p></>;
+                                                                        return <><span style={{ color: 'green' }}>Approved </span><p>({row.auth_accept_time === '0000-00-00 00:00:00' || row.auth_accept_time === 'NA' || row.auth_accept_time === null ? 'NA' : formatDate(row.auth_accept_time)})</p></>;
                                                                     }
                                                                     else if (row.status_company === 'Rejected | Approver') {
-                                                                        return <><span style={{ color: 'red' }}>{row.status_company} </span><p>({formatDate(row.auth_reject_time)})</p></>;
+                                                                        return <><span style={{ color: 'red' }}>{row.status_company} </span><p>({row.auth_reject_time === '0000-00-00 00:00:00' || row.auth_reject_time === 'NA' || row.auth_reject_time === null ? 'NA' : formatDate(row.auth_reject_time)})</p></>;
                                                                     } else if (row.status_company === 'Cancelled | SPOC') {
-                                                                        return <><span style={{ color: 'red' }}>{row.status_company} </span><p>({formatDate(row.spoc_cancel_date)})</p></>;
+                                                                        return <><span style={{ color: 'red' }}>{row.status_company} </span><p>({row.spoc_cancel_date === '0000-00-00 00:00:00' || row.spoc_cancel_date === 'NA' || row.spoc_cancel_date === null ? 'NA' : formatDate(row.spoc_cancel_date)})</p></>;
                                                                     }
                                                                 }
                                                                 if (isMobileView) {
@@ -2669,7 +2669,7 @@ const Bus: React.FC = () => {
                                                                 const isMobileView = window.innerWidth <= 768;
                                                                 const CotravStatus = () => {
                                                                     if (rowData.status_taxivaxi == 'Rejected') {
-                                                                        return <><span style={{ color: 'red' }}>{rowData.status_taxivaxi} </span><p>({formatDate(rowData.taxivaxi_reject_time)})</p></>;
+                                                                        return <><span style={{ color: 'red' }}>{rowData.status_taxivaxi} </span><p>({rowData.taxivaxi_reject_time === '0000-00-00 00:00:00' || rowData.taxivaxi_reject_time === 'NA' || rowData.taxivaxi_reject_time === null ? 'NA' : formatDate(rowData.taxivaxi_reject_time)})</p></>;
                                                                     } else {
                                                                         return <><span style={{ color: 'orange' }}>{rowData.status_taxivaxi} </span></>;
                                                                     }
@@ -2840,7 +2840,7 @@ const Bus: React.FC = () => {
                                                     </button>
                                                 </form> */}
 
-                                                <input type="text" className="form-input shadow" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
+                                                <input type="text" className="form-input shadow search-width" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
                                             </div>
                                         </div>
                                         {loading ? (
@@ -3051,12 +3051,12 @@ const Bus: React.FC = () => {
                                                                 if (isMobileView) {
                                                                     return (
                                                                         <div className="table-row">
-                                                                            <span className="label">Invoice Amount </span>
-                                                                            <span className="data">{row.sub_total}</span>
+                                                                            <span className="label align-right">Invoice Amount </span>
+                                                                            <span className="data align-right">{row.sub_total}</span>
                                                                         </div>
                                                                     );
                                                                 } else {
-                                                                    return row.sub_total; // or return an empty string, or a different JSX element
+                                                                    return <p className='align-right'>{row.sub_total}</p>; // or return an empty string, or a different JSX element
                                                                 }
                                                             },
                                                         },
@@ -3116,7 +3116,7 @@ const Bus: React.FC = () => {
                                                     </button>
                                                 </form> */}
 
-                                                <input type="text" className="form-input shadow" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
+                                                <input type="text" className="form-input shadow search-width" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
                                             </div>
                                         </div>
                                         {loading ? (
@@ -3332,7 +3332,7 @@ const Bus: React.FC = () => {
                                                                         </div>
                                                                     );
                                                                 } else {
-                                                                    return row.sub_total; // or return an empty string, or a different JSX element
+                                                                    return <p className='align-right'>{row.sub_total}</p>; // or return an empty string, or a different JSX element
                                                                 }
                                                             },
                                                         },
@@ -3346,11 +3346,11 @@ const Bus: React.FC = () => {
                                                                     return (
                                                                         <div className="table-row">
                                                                             <span className="label">SPOC Clearance Date | Time </span>
-                                                                            <span className="data">{formatDate(row.spoc_accept_time)}</span>
+                                                                            <span className="data">{row.spoc_accept_time === '0000-00-00 00:00:00' || row.spoc_accept_time === 'NA' || row.spoc_accept_time === null ? 'NA' : formatDate(row.spoc_accept_time)}</span>
                                                                         </div>
                                                                     );
                                                                 } else {
-                                                                    return formatDate(row.spoc_accept_time); // or return an empty string, or a different JSX element
+                                                                    return <span>{row.spoc_accept_time === '0000-00-00 00:00:00' || row.spoc_accept_time === 'NA' || row.spoc_accept_time === null ? 'NA' : formatDate(row.spoc_accept_time)}</span>; // or return an empty string, or a different JSX element
                                                                 }
                                                             },
                                                         },
@@ -3526,7 +3526,7 @@ const Bus: React.FC = () => {
                                                     </button>
                                                 </form> */}
 
-                                                <input type="text" className="form-input shadow" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
+                                                <input type="text" className="form-input shadow search-width" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
                                             </div>
                                         </div>
                                         {loading ? (
@@ -3724,7 +3724,7 @@ const Bus: React.FC = () => {
                                                                         </div>
                                                                     );
                                                                 } else {
-                                                                    return row.sub_total; // or return an empty string, or a different JSX element
+                                                                    return <p className='align-right'>{row.sub_total}</p>; // or return an empty string, or a different JSX element
                                                                 }
                                                             },
                                                         },
@@ -3738,11 +3738,11 @@ const Bus: React.FC = () => {
                                                                     return (
                                                                         <div className="table-row">
                                                                             <span className="label">SPOC Clearance Date | Time </span>
-                                                                            <span className="data">{formatDate(row.spoc_accept_time)}</span>
+                                                                            <span className="data">{row.spoc_accept_time === '0000-00-00 00:00:00' || row.spoc_accept_time === 'NA' || row.spoc_accept_time === null ? 'NA' : formatDate(row.spoc_accept_time)}</span>
                                                                         </div>
                                                                     );
                                                                 } else {
-                                                                    return formatDate(row.spoc_accept_time); // or return an empty string, or a different JSX element
+                                                                    return <span>{row.spoc_accept_time === '0000-00-00 00:00:00' || row.spoc_accept_time === 'NA' || row.spoc_accept_time === null ? 'NA' : formatDate(row.spoc_accept_time)}</span>; // or return an empty string, or a different JSX element
                                                                 }
                                                             },
                                                         },
@@ -3756,11 +3756,11 @@ const Bus: React.FC = () => {
                                                                     return (
                                                                         <div className="table-row">
                                                                             <span className="label">Admin Clearance Date | Time </span>
-                                                                            <span className="data">{formatDate(row.admin_accept_time)}</span>
+                                                                            <span className="data">{row.admin_accept_time === '0000-00-00 00:00:00' || row.admin_accept_time === 'NA' || row.admin_accept_time === null ? 'NA' : formatDate(row.admin_accept_time)}</span>
                                                                         </div>
                                                                     );
                                                                 } else {
-                                                                    return formatDate(row.admin_accept_time); // or return an empty string, or a different JSX element
+                                                                    return <span>{row.admin_accept_time === '0000-00-00 00:00:00' || row.admin_accept_time === 'NA' || row.admin_accept_time === null ? 'NA' : formatDate(row.admin_accept_time)}</span>; // or return an empty string, or a different JSX element
                                                                 }
                                                             },
                                                         },
@@ -3819,7 +3819,7 @@ const Bus: React.FC = () => {
                                                     </button>
                                                 </form> */}
 
-                                                <input type="text" className="form-input shadow" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
+                                                <input type="text" className="form-input shadow search-width" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
                                             </div>
                                         </div>
                                         {loading ? (
@@ -4000,7 +4000,7 @@ const Bus: React.FC = () => {
                                                                         </div>
                                                                     );
                                                                 } else {
-                                                                    return row.sub_total; // or return an empty string, or a different JSX element
+                                                                    return <p className='align-right'>{row.sub_total}</p>; // or return an empty string, or a different JSX element
                                                                 }
                                                             },
                                                         },
@@ -4095,7 +4095,7 @@ const Bus: React.FC = () => {
                                                     </button>
                                                 </form> */}
 
-                                                <input type="text" className="form-input shadow" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
+                                                <input type="text" className="form-input shadow search-width" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
                                             </div>
                                         </div>
                                         {loading ? (
@@ -4302,7 +4302,7 @@ const Bus: React.FC = () => {
                                                                         </div>
                                                                     );
                                                                 } else {
-                                                                    return row.sub_total; // or return an empty string, or a different JSX element
+                                                                    return <p className='align-right'>{row.sub_total}</p>; // or return an empty string, or a different JSX element
                                                                 }
                                                             },
                                                         },
@@ -4362,7 +4362,7 @@ const Bus: React.FC = () => {
                                                     </button>
                                                 </form> */}
 
-                                                <input type="text" className="form-input shadow" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
+                                                <input type="text" className="form-input shadow search-width" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
                                             </div>
                                         </div>
                                         {loading ? (
@@ -4570,7 +4570,7 @@ const Bus: React.FC = () => {
                                                                         </div>
                                                                     );
                                                                 } else {
-                                                                    return row.sub_total; // or return an empty string, or a different JSX element
+                                                                    return <p className='align-right'>{row.sub_total}</p>; // or return an empty string, or a different JSX element
                                                                 }
                                                             },
                                                         },
@@ -4584,11 +4584,11 @@ const Bus: React.FC = () => {
                                                                     return (
                                                                         <div className="table-row">
                                                                             <span className="label">Payment Date</span>
-                                                                            <span className="data">{formatDate(row.payment_date)}</span>
+                                                                            <span className="data">{row.payment_date === '0000-00-00 00:00:00' || row.payment_date === 'NA' || row.payment_date === null ? 'NA' : formatDate(row.payment_date)}</span>
                                                                         </div>
                                                                     );
                                                                 } else {
-                                                                    return formatDate(row.payment_date); // or return an empty string, or a different JSX element
+                                                                    return <span>{row.payment_date === '0000-00-00 00:00:00' || row.payment_date === 'NA' || row.payment_date === null ? 'NA' : formatDate(row.payment_date)}</span>; // or return an empty string, or a different JSX element
                                                                 }
                                                             },
                                                         },

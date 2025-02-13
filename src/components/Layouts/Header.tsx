@@ -16,6 +16,9 @@ import IconLogout from '../Icon/IconLogout';
 import IconMenuDocumentation from '../Icon/Menu/IconMenuDocumentation';
 
 import {
+    faBell,
+    faBellConcierge,
+    faBellSlash,
     faBottleWater,
     faBowlFood,
     faBus,
@@ -51,7 +54,7 @@ interface CustomNotification {
     reference_no: string;
     booking_datetime: string;
     type: string;
-    booking_date:string;
+    booking_date: string;
 }
 import Swal from 'sweetalert2';
 import { event } from 'jquery';
@@ -62,7 +65,7 @@ const Header: React.FC = () => {
     const userRole = localStorage.getItem('userRole');
     const [modal1, setModal1] = useState(false);
 
-     const userName = localStorage.getItem(`${userRole}_userName`) || '';
+    const userName = localStorage.getItem(`${userRole}_userName`) || '';
     const userEmail = localStorage.getItem('userEmail');
     const has_assessment_codes = localStorage.getItem('admin_has_assessment_codes') == '1';
     const has_auth_level = localStorage.getItem('admin_has_auth_level') == '1';
@@ -78,11 +81,11 @@ const Header: React.FC = () => {
         setNotifications([]);
         localStorage.clear();
 
-      
+
     };
- const handleAlert = () => {
+    const handleAlert = () => {
         // event.preventDefault();
-        
+
         Swal.fire({
             title: 'Are you sure?',
             text: "Do you really want to Sign Out?",
@@ -92,7 +95,7 @@ const Header: React.FC = () => {
             cancelButtonColor: '#d33',  // Color for "No" button
             confirmButtonText: 'Yes, Sign Out!',
             cancelButtonText: 'No, stay',
-            customClass:'sweet-alerts',
+            customClass: 'sweet-alerts',
         }).then((result) => {
             if (result.isConfirmed) {
                 // User clicked "Yes"
@@ -101,7 +104,7 @@ const Header: React.FC = () => {
                 // Reloads the page
             } else {
                 // User clicked "No" or dismissed the alert
-                
+
             }
         });
     };
@@ -120,10 +123,16 @@ const Header: React.FC = () => {
     const UserRole5 = localStorage.getItem('userRole') == 'employee';
     const DefaultUser = localStorage.getItem('user');
     const access_token = localStorage.getItem('access_token');
+    if(UserRole3){
+    const approver_access_token =localStorage.getItem('');
+    }
+    if(UserRole4){
+    const approver_access_token =localStorage.getItem('');
+    }
     const defaultRoute = location.pathname;
 
     const selected = location.pathname;
-    const handleSelect = (route: string) => {};
+    const handleSelect = (route: string) => { };
     const [selectedRole, setSelectedRole] = useState<string>('');
     const [availableRoles, setAvailableRoles] = useState<{ name: string }[]>([]);
 
@@ -163,10 +172,10 @@ const Header: React.FC = () => {
         if (roleData && roleData.data?.access_token) {
             const roleData = rolesData.find((role: { name: string }) => role.name.toLowerCase() === newRole.toLowerCase());
             // console.log('Role Data:', roleData);
-            
+
             if (roleData && roleData.data?.access_token) {
                 const lowerCaseRole = newRole.toLowerCase();
-            
+
                 // Set the dynamic role-related localStorage values
                 const roleValues = {
                     currentRole: lowerCaseRole,
@@ -193,49 +202,50 @@ const Header: React.FC = () => {
                     [`${lowerCaseRole}_userID`]: roleData.data.employee_id,
                     [`${lowerCaseRole}_company_name`]: roleData.data.corporate_name,
                 };
-            
+
                 // Set localStorage values and log them
                 Object.entries(roleValues).forEach(([key, value]) => {
                     localStorage.setItem(key, value);
                     console.log(`localStorage Key: ${key}, Value: ${value}`);
                 });
-            
+
                 setSelectedRole(newRole);
-            
+
                 // Navigate to the respective dashboard
                 const path = `/${newRole.charAt(0).toUpperCase() + newRole.slice(1)}/Dashboard`;
-                console.log('Navigating to:', path);
+                // console.log('Navigating to:', path);
                 navigate(path);
-            
+
                 // Close the modal
                 setModal1(false);
             }
-            
-        } 
+
+        }
         else {
             alert(`You do not have access for the ${newRole.charAt(0).toUpperCase() + newRole.slice(1)} portal.`);
         }
     };
 
-  
+
 
     const handleNotificationClick = (type: string, id: string) => {
         let route = '';
+        const bookingid = id.replace(/\D/g, "");
         switch (type) {
             case 'Taxi':
-                route = '/Taxi';
+                route = `/Taxi/view/${bookingid}`;
                 break;
             case 'Flight':
-                route = '/Flight';
+                route = `/Flight/view/${bookingid}`;
                 break;
             case 'Train':
-                route = '/Train';
+                route = `/Train/view/${bookingid}`;
                 break;
             case 'Bus':
-                route = '/Bus';
+                route = `/Bus/view/${bookingid}`;
                 break;
             case 'Hotel':
-                route = '/Hotel';
+                route = `/Hotel/view/${bookingid}`;
                 break;
             default:
                 route = '/';
@@ -250,8 +260,8 @@ const Header: React.FC = () => {
             navigate(finalRoute, { state: { bookingId: id } });
             setShowCustomizer(false);
         }
-       
-       
+
+
     }
 
     const [notifications, setNotifications] = useState<CustomNotification[]>([]); // Use an array type
@@ -267,14 +277,18 @@ const Header: React.FC = () => {
         }
     }, [UserRole3, UserRole4]);
     
+    let approver_access_token ='';
+    if(UserRole3){ approver_access_token =localStorage.getItem('approver1_access_token')||'';}
+    else if(UserRole4){ approver_access_token =localStorage.getItem('approver2_access_token')||'';}
 
     const fetchNotifications = async () => {
+        
         try {
-            if (access_token && userRole) {
-            //   const  userRole='Approver 1';
+            if (approver_access_token && userRole) {
+                //   const  userRole='Approver 1';
 
                 const formData = new URLSearchParams();
-                formData.append('access_token', access_token);
+                formData.append('access_token', approver_access_token);
                 formData.append('user_type', userRole);
 
                 const response = await fetch(`${API_BASE_URL}/notification/getAllApproverBookings`, {
@@ -425,7 +439,7 @@ const Header: React.FC = () => {
 
                         {defaultRoute == '/login' || defaultRoute == '/sign_up' || defaultRoute == '/' ? (
                             <div className="hideheader testMenu justify-end flex">
-                              
+
                                 <ul className=" font-bold   bg-white  border-[#ebedf2] dark:border-[#191e3a] dark:bg-black text-black dark:text-white-dark nav-h">
                                     <li>
                                         <NavLink to="https://cotrav.co/" target="_blank">
@@ -445,9 +459,8 @@ const Header: React.FC = () => {
                                         <NavLink to="/login" className="">
                                             <div className="flex items-center" onClick={() => handleSelect('/login')}>
                                                 <span
-                                                    className={`px-3 text-sm sm:text-base hover:active-link font-semibold ${
-                                                        selected === '/login' ? 'active-link font-bold' : ' text-black hover:text-[#785eff] '
-                                                    }`}
+                                                    className={`px-3 text-sm sm:text-base hover:active-link font-semibold ${selected === '/login' ? 'active-link font-bold' : ' text-black hover:text-[#785eff] '
+                                                        }`}
                                                 >
                                                     {t('Login')}
                                                 </span>
@@ -458,9 +471,8 @@ const Header: React.FC = () => {
                                         <NavLink to="/sign_up" className="">
                                             <div className="flex items-center" onClick={() => handleSelect('/sign_up')}>
                                                 <span
-                                                    className={`px-3 text-sm sm:text-base hover:active-link font-semibold ${
-                                                        selected === '/sign_up' ? 'active-link font-bold' : ' text-black hover:text-[#785eff] '
-                                                    }`}
+                                                    className={`px-3 text-sm sm:text-base hover:active-link font-semibold ${selected === '/sign_up' ? 'active-link font-bold' : ' text-black hover:text-[#785eff] '
+                                                        }`}
                                                 >
                                                     {t('Sign up')}
                                                 </span>
@@ -508,7 +520,12 @@ const Header: React.FC = () => {
                                             btnClassName="relative block p-2 rounded-full bg-white-light/40 dark:bg-dark/40 hover:text-primary hover:bg-white-light/90 dark:hover:bg-dark/60"
                                             button={
                                                 <span>
-                                                    <IconBellBing />
+                                                    <button onClick={fetchNotifications}>
+                                                     <FontAwesomeIcon
+                                                icon={faBell}
+                                                style={{ width: '25px',height:'16px' ,color:'#785eff'}}/>
+                                                </button>
+                                                    {/* <IconBellBing /> */}
                                                     {notifications.length > 0 && (
                                                         <span className="flex absolute w-3 h-3 ltr:right-0 rtl:left-0 top-0">
                                                             <span className="animate-ping absolute ltr:-left-[3px] rtl:-right-[3px] -top-[3px] inline-flex h-full w-full rounded-full bg-success/50 opacity-75"></span>
@@ -520,12 +537,12 @@ const Header: React.FC = () => {
                                         >
                                             <ul className="!py-0 text-dark dark:text-white-dark w-[100px] sm:w-[280px] divide-y dark:divide-white/10">
                                                 <li>
-                                                {notifications.length ?
-                                                    <div className="flex items-center px-4 py-2 justify-between font-semibold">
-                                                        <h4 className="text-sm">Remainder</h4>
-                                                      <span className="badge button_color">{notifications.length} New</span> 
-                                                    </div>
-:''}
+                                                    {notifications.length ?
+                                                        <div className="flex items-center px-4 py-2 justify-between font-semibold">
+                                                            <h4 className="text-sm">Remainder</h4>
+                                                            <span className="badge button_color">{notifications.length} New</span>
+                                                        </div>
+                                                        : ''}
                                                 </li>
                                                 {notifications.slice(0, showAll ? notifications.length : 3).map((notification: CustomNotification) => (
                                                     <li key={notification.reference_no} className="group flex items-center px-4 py-2 notify" onClick={() => handleNotificationClick(notification.type, notification.reference_no)}>
@@ -540,14 +557,14 @@ const Header: React.FC = () => {
                                                             <h6 className="text-xs font-medium">
                                                                 Booking ID: <span className="id-font">{notification.reference_no} </span> <p >Pending For Approval</p>
                                                             </h6>
-                                                            <p className="text-xs text-gray-500">{getTimeDifference(notification.booking_datetime|| notification.booking_date)}</p>
+                                                            <p className="text-xs text-gray-500">{getTimeDifference(notification.booking_datetime || notification.booking_date)}</p>
                                                         </div>
                                                     </li>
                                                 ))}
                                                 {notifications.length > 3 && (
                                                     <li>
                                                         <div className="p-4">
-                                                            <button className="btn button_color w-full" style={{ color: 'white',height: '30px' }} onClick={() => setShowCustomizer(true)}>
+                                                            <button className="btn button_color w-full" style={{ color: 'white', height: '30px' }} onClick={() => setShowCustomizer(true)}>
                                                                 Read All Notifications
                                                             </button>
                                                         </div>
@@ -1206,39 +1223,38 @@ const Header: React.FC = () => {
                 <div className={`${(showCustomizer && '!block') || ''} fixed inset-0 bg-[black]/60 z-[51] px-4 hidden transition-[display]`} onClick={() => setShowCustomizer(false)}></div>
 
                 <nav
-                    className={`${
-                        (showCustomizer && 'ltr:!right-3 rtl:!left-0') || ''
-                    } bg-white fixed ltr:-right-[400px] rtl:-left-[400px] notifications top-0 bottom-0 w-full max-w-[286px] shadow-[5px_0_25px_0_rgba(94,92,154,0.1)] transition-[right] duration-300 z-[51] dark:bg-black p-4`}
+                    className={`${(showCustomizer && 'ltr:!right-3 rtl:!left-0') || ''
+                        } bg-white fixed ltr:-right-[400px] rtl:-left-[400px] notifications top-0 bottom-0 w-full max-w-[286px] shadow-[5px_0_25px_0_rgba(94,92,154,0.1)] transition-[right] duration-300 z-[51] dark:bg-black p-4`}
                 >
                     <div className="flex items-center justify-between font-semibold mb-4">
                         <h4 className="text-sm">Remainder</h4>
                         {notifications.length > 0 && <span className="badge button_color">{notifications.length} New</span>}
                     </div>
 
-                     <ul className="divide-y dark:divide-white/10 notification_card">
-            {notifications.map((notification: CustomNotification) => (
-                <li
-                    key={notification.reference_no}
-                    className="py-3 ml-3 flex items-start cursor-pointer notify"
-                    onClick={() => handleNotificationClick(notification.type, notification.reference_no)}
-                >
-                    <div className="w-5 h-5 flex justify-center items-center bg-gray-100 rounded-full">
-                        {notification.type === 'Taxi' && <FontAwesomeIcon icon={faCab} className="w-4 h-4 text-primary" />}
-                        {notification.type === 'Flight' && <FontAwesomeIcon icon={faPlaneDeparture} className="w-4 h-4 text-blue-500" />}
-                        {notification.type === 'Train' && <FontAwesomeIcon icon={faTrainSubway} className="w-4 h-4 text-green-500" />}
-                        {notification.type === 'Bus' && <FontAwesomeIcon icon={faBusSimple} className="w-4 h-4 text-yellow-500" />}
-                        {notification.type === 'Hotel' && <FontAwesomeIcon icon={faHotel} className="w-4 h-4 text-red-500" />}
-                    </div>
-                    <div className="ml-3 flex-1">
-                        <h6 className="text-xs font-medium">
-                            Booking ID: <span className="id-font">{notification.reference_no}</span>
-                            <p>Pending For Approval</p>
-                        </h6>
-                        <p className="text-xs text-gray-500">{getTimeDifference(notification.booking_datetime)}</p>
-                    </div>
-                </li>
-            ))}
-        </ul>
+                    <ul className="divide-y dark:divide-white/10 notification_card">
+                        {notifications.map((notification: CustomNotification) => (
+                            <li
+                                key={notification.reference_no}
+                                className="py-3 ml-3 flex items-start cursor-pointer notify"
+                                onClick={() => handleNotificationClick(notification.type, notification.reference_no)}
+                            >
+                                <div className="w-5 h-5 flex justify-center items-center bg-gray-100 rounded-full">
+                                    {notification.type === 'Taxi' && <FontAwesomeIcon icon={faCab} className="w-4 h-4 text-primary" />}
+                                    {notification.type === 'Flight' && <FontAwesomeIcon icon={faPlaneDeparture} className="w-4 h-4 text-blue-500" />}
+                                    {notification.type === 'Train' && <FontAwesomeIcon icon={faTrainSubway} className="w-4 h-4 text-green-500" />}
+                                    {notification.type === 'Bus' && <FontAwesomeIcon icon={faBusSimple} className="w-4 h-4 text-yellow-500" />}
+                                    {notification.type === 'Hotel' && <FontAwesomeIcon icon={faHotel} className="w-4 h-4 text-red-500" />}
+                                </div>
+                                <div className="ml-3 flex-1">
+                                    <h6 className="text-xs font-medium">
+                                        Booking ID: <span className="id-font">{notification.reference_no}</span>
+                                        <p>Pending For Approval</p>
+                                    </h6>
+                                    <p className="text-xs text-gray-500">{getTimeDifference(notification.booking_datetime || notification.booking_date)}</p>
+                                </div>
+                            </li>
+                        ))}
+                    </ul>
 
                     {/* {notifications.length > 3 && (
                         <button className="btn w-full button_color text-white mt-4" onClick={() => setShowAll(!showAll)}>

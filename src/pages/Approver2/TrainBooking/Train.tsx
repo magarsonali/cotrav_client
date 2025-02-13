@@ -1841,7 +1841,7 @@ const Train: React.FC = () => {
                                                         </button>
                                                     </div> */}
 
-                                                    <input type="text" className="form-input w-full shadow" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
+                                                    <input type="text" className="form-input w-full shadow search-width" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
                                                 </div>
                                             </div>
                                             {loading ? ( // Display loader if loading state is true
@@ -2164,7 +2164,7 @@ const Train: React.FC = () => {
                                                         </button>
                                                     </div> */}
 
-                                                    <input type="text" className="form-input w-full shadow" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
+                                                    <input type="text" className="form-input w-full shadow search-width" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
                                                 </div>
                                             </div>
                                             {loading ? ( // Display loader if loading state is true
@@ -2380,7 +2380,7 @@ const Train: React.FC = () => {
                                                         </button>
                                                     </div> */}
 
-                                                    <input type="text" className="form-input w-full shadow" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
+                                                    <input type="text" className="form-input w-full shadow search-width" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
                                                 </div>
                                             </div>
                                             {loading ? ( // Display loader if loading state is true
@@ -2652,7 +2652,7 @@ const Train: React.FC = () => {
                                                         </button>
                                                     </div> */}
 
-                                                    <input type="text" className="form-input w-full shadow" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
+                                                    <input type="text" className="form-input w-full shadow search-width" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
                                                 </div>
                                             </div>
                                             {loading ? ( // Display loader if loading state is true
@@ -3037,7 +3037,7 @@ const Train: React.FC = () => {
                                                         </button>
                                                     </div> */}
 
-                                                    <input type="text" className="form-input w-full shadow" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
+                                                    <input type="text" className="form-input w-full shadow search-width" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
                                                 </div>
                                             </div>
                                             <div className="datatables pt-0 bg-white dark:bg-[#191e3a]">
@@ -3231,7 +3231,7 @@ const Train: React.FC = () => {
                                                                         </div>
                                                                     );
                                                                 } else {
-                                                                    return row.sub_total; // or return an empty string, or a different JSX element
+                                                                    return  <p className='align-right'>{row.sub_total}</p>; // or return an empty string, or a different JSX element
                                                                 }
                                                             },
                                                         },
@@ -3285,7 +3285,7 @@ const Train: React.FC = () => {
                                                         </button>
                                                     </div> */}
 
-                                                    <input type="text" className="form-input w-full shadow" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
+                                                    <input type="text" className="form-input w-full shadow search-width" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
                                                 </div>
                                             </div>
                                             {loading ? ( // Display loader if loading state is true
@@ -3484,7 +3484,7 @@ const Train: React.FC = () => {
                                                                             </div>
                                                                         );
                                                                     } else {
-                                                                        return row.sub_total; // or return an empty string, or a different JSX element
+                                                                        return  <p className='align-right'>{row.sub_total}</p>; // or return an empty string, or a different JSX element
                                                                     }
                                                                 },
                                                             },
@@ -3557,7 +3557,7 @@ const Train: React.FC = () => {
                                                         </button>
                                                     </div> */}
 
-                                                    <input type="text" className="form-input w-full shadow" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
+                                                    <input type="text" className="form-input w-full shadow search-width" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
                                                 </div>
                                             </div>
                                             {loading ? ( // Display loader if loading state is true
@@ -3756,7 +3756,7 @@ const Train: React.FC = () => {
                                                                             </div>
                                                                         );
                                                                     } else {
-                                                                        return row.sub_total; // or return an empty string, or a different JSX element
+                                                                        return  <p className='align-right'>{row.sub_total}</p>; // or return an empty string, or a different JSX element
                                                                     }
                                                                 },
                                                             },
@@ -3846,7 +3846,7 @@ const Train: React.FC = () => {
                                                         </button>
                                                     </div> */}
 
-                                                    <input type="text" className="form-input w-full shadow" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
+                                                    <input type="text" className="form-input w-full shadow search-width" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
                                                 </div>
                                             </div>
                                             {loading ? ( // Display loader if loading state is true
@@ -4044,7 +4044,7 @@ const Train: React.FC = () => {
                                                                             </div>
                                                                         );
                                                                     } else {
-                                                                        return row.sub_total; // or return an empty string, or a different JSX element
+                                                                        return  <p className='align-right'>{row.sub_total}</p>; // or return an empty string, or a different JSX element
                                                                     }
                                                                 },
                                                             },
@@ -4134,7 +4134,7 @@ const Train: React.FC = () => {
                                                         </button>
                                                     </div> */}
 
-                                                    <input type="text" className="form-input w-full shadow" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
+                                                    <input type="text" className="form-input w-full shadow search-width" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
                                                 </div>
                                             </div>
                                             {loading ? ( // Display loader if loading state is true
@@ -4325,7 +4325,24 @@ const Train: React.FC = () => {
                                                                     }
                                                                 },
                                                             },
-                                                            { accessor: 'sub_total', title: 'Invoice Amount', sortable: true },
+                                                            {
+                                                                accessor: 'sub_total',
+                                                                title: 'Invoice Amount',
+                                                                sortable: true,
+                                                                render: (row) => {
+                                                                    const isMobileView = window.innerWidth <= 768;
+                                                                    if (isMobileView) {
+                                                                        return (
+                                                                            <div className="table-row">
+                                                                                <span className="label">Invoice Amount </span>
+                                                                                <span className="data">{row.sub_total}</span>
+                                                                            </div>
+                                                                        );
+                                                                    } else {
+                                                                        return  <p className='align-right'>{row.sub_total}</p>; // or return an empty string, or a different JSX element
+                                                                    }
+                                                                },
+                                                            },
                                                             {
                                                                 accessor: 'details',
                                                                 title: 'Details',
@@ -4376,7 +4393,7 @@ const Train: React.FC = () => {
                                                         </button>
                                                     </div> */}
 
-                                                    <input type="text" className="form-input w-full shadow" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
+                                                    <input type="text" className="form-input w-full shadow search-width" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
                                                 </div>
                                             </div>
                                             {loading ? ( // Display loader if loading state is true
@@ -4581,7 +4598,7 @@ const Train: React.FC = () => {
                                                                             </div>
                                                                         );
                                                                     } else {
-                                                                        return row.sub_total; // or return an empty string, or a different JSX element
+                                                                        return  <p className='align-right'>{row.sub_total}</p>; // or return an empty string, or a different JSX element
                                                                     }
                                                                 },
                                                             },

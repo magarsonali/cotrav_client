@@ -572,7 +572,7 @@ const ActiveUnassignedFlightDetail: React.FC = () => {
                     </Dialog>
                 </Transition>
             </div>
-            {Apierror == 'You are not authorized to view or manage this booking.' && (
+            {Apierror == 'You are not authorized to view or manage this booking.' || Apierror =='No Result Found' && (
                 <div className='p-2'>
                     <div>
                         <img src="/assets/images/Access Denied-05.png" alt="File not available" className="w-full h-full" />
@@ -584,12 +584,7 @@ const ActiveUnassignedFlightDetail: React.FC = () => {
             )}
 
             {renderNavigationButtons()}
-            <div className=" align-right">
-                <div className='ml-6'>
-                    <button onClick={copyToClipboard} className='btn button_color test2  btn-success'>Copy To Clipboard</button>
-                    <div className='pl-7'>{copied && (<span className='text-green-500 text-xs'>Copied !</span>)}</div>
-                </div>
-            </div>
+           
             {loading ? ( // Display loader if loading state is true
                 <div className="loader custom-loader item-center justify-center">
                     <IconLoader className="w-full h-12 animate-[spin_2s_linear_infinite] inline-block align-middle ltr:ml-2 rtl:mr-2 shrink-0" />
@@ -598,6 +593,12 @@ const ActiveUnassignedFlightDetail: React.FC = () => {
                 <div>
                     {Data && (
                         <div className=" ">
+                             <div className=" align-right">
+                <div className='ml-6'>
+                    <button onClick={copyToClipboard} className='btn button_color test2  btn-success'>Copy To Clipboard</button>
+                    <div className='pl-7'>{copied && (<span className='text-green-500 text-xs'>Copied !</span>)}</div>
+                </div>
+            </div>
                             {Data.status == 'Approved' && (
                                 <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-3">
                                     <div className="py-4 px-6  md:py-6 md:px-5 lg:py-4 lg:px-5 ">

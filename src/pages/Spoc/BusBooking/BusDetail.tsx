@@ -1211,7 +1211,7 @@ const ActveUnassignBustDetail: React.FC = () => {
                 </Transition>
             </div>
             <div className='flex flex-wrap justify-center '>
-                {Apierror == 'You are not authorized to view or manage this booking.' && (
+                {Apierror == 'You are not authorized to view or manage this booking.' || Apierror =='No Result Found' && (
                     <div className='p-2'>
                         <div>
                             <img src="/assets/images/Access Denied-05.png" alt="File not available" className="w-full h-full" />

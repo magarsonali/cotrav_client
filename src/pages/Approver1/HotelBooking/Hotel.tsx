@@ -1825,7 +1825,7 @@ const Hotel: React.FC = () => {
                                                         </button>
                                                     </div> */}
 
-                        <input type="text" className="form-input w-full shadow" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
+                        <input type="text" className="form-input w-full shadow search-width" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
                       </div>
                     </div>
                     {loading ? ( // Display loader if loading state is true
@@ -2160,7 +2160,7 @@ const Hotel: React.FC = () => {
                                                         </button>
                                                     </div> */}
 
-                        <input type="text" className="form-input w-full shadow" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
+                        <input type="text" className="form-input w-full shadow search-width" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
                       </div>
                     </div>
                     {loading ? ( // Display loader if loading state is true
@@ -2380,7 +2380,7 @@ const Hotel: React.FC = () => {
                                                         </button>
                                                     </div> */}
 
-                        <input type="text" className="form-input w-full shadow" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
+                        <input type="text" className="form-input w-full shadow search-width" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
                       </div>
                     </div>
 
@@ -2658,7 +2658,7 @@ const Hotel: React.FC = () => {
                                                         </button>
                                                     </div> */}
 
-                        <input type="text" className="form-input w-full shadow" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
+                        <input type="text" className="form-input w-full shadow search-width" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
                       </div>
                     </div>
 
@@ -3035,7 +3035,7 @@ const Hotel: React.FC = () => {
                                                         </button>
                                                     </div> */}
 
-                        <input type="text" className="form-input w-full shadow" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
+                        <input type="text" className="form-input w-full shadow search-width" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
                       </div>
                     </div>
 
@@ -3273,7 +3273,7 @@ const Hotel: React.FC = () => {
                                                         </button>
                                                     </div> */}
 
-                        <input type="text" className="form-input w-full shadow" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
+                        <input type="text" className="form-input w-full shadow search-width" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
                       </div>
                     </div>
                     {loading ? ( // Display loader if loading state is true
@@ -3527,7 +3527,7 @@ const Hotel: React.FC = () => {
                                                         </button>
                                                     </div> */}
 
-                        <input type="text" className="form-input w-full shadow" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
+                        <input type="text" className="form-input w-full shadow search-width" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
                       </div>
                     </div>
                     {loading ? ( // Display loader if loading state is true
@@ -3795,7 +3795,7 @@ const Hotel: React.FC = () => {
                                                         </button>
                                                     </div> */}
 
-                        <input type="text" className="form-input w-full shadow" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
+                        <input type="text" className="form-input w-full shadow search-width" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
                       </div>
                     </div>
                     {loading ? ( // Display loader if loading state is true
@@ -4062,7 +4062,7 @@ const Hotel: React.FC = () => {
                                                         </button>
                                                     </div> */}
 
-                        <input type="text" className="form-input w-full shadow" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
+                        <input type="text" className="form-input w-full shadow search-width" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
                       </div>
                     </div>
                     {loading ? ( // Display loader if loading state is true
@@ -4301,7 +4301,7 @@ const Hotel: React.FC = () => {
                                                         </button>
                                                     </div> */}
 
-                        <input type="text" className="form-input w-full shadow" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
+                        <input type="text" className="form-input w-full shadow search-width " placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
                       </div>
                     </div>
                     {loading ? ( // Display loader if loading state is true
