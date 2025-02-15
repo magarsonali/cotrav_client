@@ -54,7 +54,7 @@ const Train : React.FC = () => {
     const currentRole = localStorage.getItem('currentRole');
     const is_train =localStorage.getItem(`${currentRole}_is_train`);
     const { state } = location || {};
-    console.log(employee_admin_id)
+    // console.log(employee_admin_id)
     const selectedIndex = state?.selectedIndex ?? 0;
     useEffect(() => {
         if (location.state && location.state.message) {

@@ -132,7 +132,7 @@ const ActveUnassignBustDetail: React.FC = () => {
     const [status, setStatus] = useState('');
     const [loading, setLoading] = useState(true); // State to track loading
     const access_token = localStorage.getItem('spoc_access_token');
-    const has_auth_level = localStorage.getItem('spoc_has_auth_level') === '1';
+    const has_auth_level = localStorage.getItem('spoc_has_auth_level') || '';
     const [reference, setReference] = useState('');
     const [currentBookingIndex, setCurrentBookingIndex] = useState(index);
     const [fetchBookingId, setFetchBookingId] = useState<number | null>(null); // Change to single number
@@ -823,15 +823,28 @@ const ActveUnassignBustDetail: React.FC = () => {
                     <div className="timeline-arrow" style={{ backgroundColor: "orange" }}></div>
                     <div className='timeline'>
                         <FontAwesomeIcon icon={faExclamationCircle} fill='orange' style={{ height: '30px', color: 'orange' }} />
-                        <div className="timeline-circle mt-2 ml-2" style={{ color: 'orange' }}>Booking Approved</div>
+                        <div className="timeline-circle mt-2 ml-2" style={{ color: 'orange' }}>Pending for Approval</div>
                         <div className="timeline-text" >Pending</div>
                     </div>
                 </div>
             );
         }
-
+        if (BookingStatus === 'Approved' && has_auth_level ==='0' ) {
+            steps.push(
+                <div className="timeline-step " key="pending-approval">
+                    <div className="timeline-arrow" style={{ backgroundColor: 'orange' }}></div>
+                    <div className="timeline">
+                        <FontAwesomeIcon icon={faExclamationCircle} fill="orange" style={{ height: '30px', color: 'orange' }} />
+                        <div className="timeline-circle mt-2 ml-2" style={{ color: 'orange' }}>
+                            Pending from  Cotrav 
+                        </div>
+                        <div className="timeline-text">Pending</div>
+                    </div>
+                </div>
+            );
+        }
         // Approved Date with Icon and Arrow
-        if (BookingStatus === 'Approved' || BookingStatus === 'Assigned' || BookingStatus === 'Rejected By Cotrav' || BookingStatus === 'Accepted By Cotrav') {
+        if ((BookingStatus === 'Approved' || BookingStatus === 'Assigned' || BookingStatus === 'Rejected By Cotrav' || BookingStatus === 'Accepted By Cotrav') && has_auth_level=='1') {
             steps.push(
 
                 <div className="timeline-step" key="approved">
@@ -941,7 +954,6 @@ const ActveUnassignBustDetail: React.FC = () => {
 
         let details =
             `Booking ID :${Data?.reference_no}
-            Booking Date | Time : ${formatDate(Data?.booking_datetime || '')}
             Booking Status : ${Data?.booking_status}
             Pickup City: ${Data?.pickup_city}
             Drop City:${Data?.drop_city}
@@ -950,7 +962,6 @@ const ActveUnassignBustDetail: React.FC = () => {
             Employee Details:  ${employeeNames}`;
         if (Data?.booking_status === 'Assigned') {
             details += `
-            Assigned Date | Time : ${formatDate(Data?.taxivaxi_assign_time || '')}
             Bus Type: ${Data?.bus_type_allocated}
             Ticket Number : ${Data?.ticket_number}
             PNR Number: ${Data?.pnr_number}
@@ -1802,7 +1813,7 @@ const ActveUnassignBustDetail: React.FC = () => {
                                                         </div>
                                                     </div>
                                                 </div>
-                                                {has_auth_level && (
+                                                {has_auth_level =='1' && (
                                                     <div className="py-4 px-6  md:py-6 md:px-5 lg:py-4 lg:px-5">
                                                         <div className=" w-full bg-white card_shadow  rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none">
                                                             <div className="py-7 px-6 cards-top-border">
@@ -2025,7 +2036,7 @@ const ActveUnassignBustDetail: React.FC = () => {
                                                     </div>
                                                 </div>
                                             </div>
-                                            {has_auth_level && (
+                                            {has_auth_level == '1'&& (
                                                 <div className="py-4 px-6  md:py-6 md:px-5 lg:py-4 lg:px-5">
                                                     <div className=" w-full bg-white card_shadow  rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none">
                                                         <div className="py-7 px-6 cards-top-border">
@@ -2226,7 +2237,7 @@ const ActveUnassignBustDetail: React.FC = () => {
                                                     </div>
                                                 </div>
                                             </div>
-                                            {has_auth_level && (
+                                            {has_auth_level =='1' && (
                                                 <div className="py-4 px-6  md:py-6 md:px-5 lg:py-4 lg:px-5">
                                                     <div className=" w-full bg-white card_shadow  rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none">
                                                         <div className="py-7 px-6 cards-top-border">
@@ -2448,7 +2459,7 @@ const ActveUnassignBustDetail: React.FC = () => {
                                                     </div>
                                                 </div>
                                             </div>
-                                            {has_auth_level && (
+                                            {has_auth_level =='1' && (
                                                 <div className="py-4 px-6  md:py-6 md:px-5 lg:py-4 lg:px-5">
                                                     <div className=" w-full bg-white card_shadow  rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none">
                                                         <div className="py-7 px-6 cards-top-border">
@@ -2676,7 +2687,7 @@ const ActveUnassignBustDetail: React.FC = () => {
                                                     </div>
                                                 </div>
                                             </div>
-                                            {has_auth_level && (
+                                            {has_auth_level =='1'&& (
                                                 <div className="py-4 px-6  md:py-6 md:px-5 lg:py-4 lg:px-5">
                                                     <div className=" w-full bg-white card_shadow  rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none">
                                                         <div className="py-7 px-6 cards-top-border">
@@ -2906,7 +2917,7 @@ const ActveUnassignBustDetail: React.FC = () => {
                                                     </div>
                                                 </div>
                                             </div>
-                                            {has_auth_level && (
+                                            {has_auth_level =='1' && (
                                                 <div className="py-4 px-6  md:py-6 md:px-5 lg:py-4 lg:px-5">
                                                     <div className=" w-full bg-white card_shadow  rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none">
                                                         <div className="py-7 px-6 cards-top-border">
@@ -3130,7 +3141,7 @@ const ActveUnassignBustDetail: React.FC = () => {
                                                     </div>
                                                 </div>
                                             </div>
-                                            {has_auth_level && (
+                                            {has_auth_level =='1' && (
                                                 <div className="py-4 px-6  md:py-6 md:px-5 lg:py-4 lg:px-5">
                                                     <div className=" w-full bg-white card_shadow  rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none">
                                                         <div className="py-7 px-6 cards-top-border">
@@ -3358,7 +3369,7 @@ const ActveUnassignBustDetail: React.FC = () => {
                                                     </div>
                                                 </div>
                                             </div>
-                                            {has_auth_level && (
+                                            {has_auth_level =='1' && (
                                                 <div className="py-4 px-6  md:py-6 md:px-5 lg:py-4 lg:px-5">
                                                     <div className=" w-full bg-white card_shadow  rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none">
                                                         <div className="py-7 px-6 cards-top-border">

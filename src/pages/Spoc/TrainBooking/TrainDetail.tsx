@@ -136,7 +136,7 @@ const Detail: React.FC = () => {
     var paramsId = useParams(); // Destructure 'id' from the params
     const [modal1, setModal1] = useState(false);
     const [Package, setPackage] = useState('');
-    const has_auth_level = localStorage.getItem('spoc_has_auth_level') === '1';
+    const has_auth_level = localStorage.getItem('spoc_has_auth_level')|| '';
     const [Pending_Approval, setPendingApproval] = useState(false);
     const [BookingStatus, setBookingStatus] =useState('');
     const [InputValues, setInputValues] = useState<InputState>({
@@ -804,15 +804,28 @@ const Detail: React.FC = () => {
                 <div className="timeline-arrow" style={{backgroundColor:"orange"}}></div>
                 <div className='timeline'>
                 <FontAwesomeIcon icon={faExclamationCircle} fill='orange' style={{ height: '30px' ,color:'orange'}}/>
-                <div className="timeline-circle mt-2 ml-2"style={{color:'orange'}}>Booking Approved</div>
+                <div className="timeline-circle mt-2 ml-2"style={{color:'orange'}}>Pending for Approval</div>
                 <div className="timeline-text" >Pending</div>
                 </div>
             </div>
         );
     }
-
+    if (BookingStatus === 'Approved' && has_auth_level ==='0' ) {
+        steps.push(
+            <div className="timeline-step " key="pending-approval">
+                <div className="timeline-arrow" style={{ backgroundColor: 'orange' }}></div>
+                <div className="timeline">
+                    <FontAwesomeIcon icon={faExclamationCircle} fill="orange" style={{ height: '30px', color: 'orange' }} />
+                    <div className="timeline-circle mt-2 ml-2" style={{ color: 'orange' }}>
+                        Pending from  Cotrav 
+                    </div>
+                    <div className="timeline-text">Pending</div>
+                </div>
+            </div>
+        );
+    }
     // Approved Date with Icon and Arrow
-    if (BookingStatus === 'Approved' || BookingStatus === 'Assigned' || BookingStatus === 'Rejected By Cotrav' || BookingStatus === 'Accepted By Cotrav') {
+    if ((BookingStatus === 'Approved' || BookingStatus === 'Assigned' || BookingStatus === 'Rejected By Cotrav' || BookingStatus === 'Accepted By Cotrav') && has_auth_level=='1') {
         steps.push(
             
             <div className="timeline-step" key="approved">
@@ -920,7 +933,6 @@ const copyToClipboard = () => {
 
     let details=
     `Booking ID :${Data?.reference_no}
-    Booking Date | Time : ${formatDate(Data?.booking_datetime||'')}
     Booking Status : ${Data?.booking_status}
     From City: ${Data?.from_city}
     To City:${Data?.to_city}
@@ -929,7 +941,6 @@ const copyToClipboard = () => {
     Employee Details:  ${employeeNames}`;
     if(Data?.booking_status==='Assigned'){
     details +=`
-    Assigned Date | Time : ${formatDate(Data?.taxivaxi_assign_time||'')}
     Coach Type: ${Data?.coach_type_allocated}
     Train Name: ${Data?.train_name}
     Train Number:${Data?.train_number}
@@ -964,7 +975,7 @@ const copyToClipboard = () => {
     }
 };
     return (
-        <div className="">
+        <div className=" mt-2">
             {status === '1' && renderNavigationButtons()}
             <div className='flex flex-wrap justify-center '>
             {Apierror == 'You are not authorized to view or manage this booking.' || Apierror =='No Result Found' &&(
@@ -1418,7 +1429,7 @@ const copyToClipboard = () => {
                                                     </div>
                                                 </div>
                                             </div>
-                                            {has_auth_level && (
+                                            {has_auth_level == '1' && (
                                                 <div className="py-4 px-6  md:py-6 md:px-5 lg:py-4 lg:px-5 ">
                                                     <div className=" w-full bg-white card_shadow  rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none">
                                                         <div className="py-7 px-6 cards-top-border">
@@ -1576,7 +1587,7 @@ const copyToClipboard = () => {
                                                     </div>
                                                 </div>
                                             </div>
-                                            {has_auth_level && (
+                                            {has_auth_level =='1' && (
                                                 <div className="py-4 px-6  md:py-6 md:px-5 lg:py-4 lg:px-5 ">
                                                     <div className=" w-full bg-white card_shadow  rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none">
                                                         <div className="py-7 px-6 cards-top-border">
@@ -1928,7 +1939,7 @@ const copyToClipboard = () => {
                                                     </div>
                                                 </div>
                                             </div>
-                                            {has_auth_level && (
+                                            {has_auth_level == '1' && (
                                                 <div className="py-4 px-6  md:py-6 md:px-5 lg:py-4 lg:px-5 ">
                                                     <div className=" w-full bg-white card_shadow  rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none">
                                                         <div className="py-7 px-6 cards-top-border">
@@ -2123,7 +2134,7 @@ const copyToClipboard = () => {
                                                     </div>
                                                 </div>
                                             </div>
-                                            {has_auth_level && (
+                                            {has_auth_level =='1' && (
                                                 <div className="py-4 px-6  md:py-6 md:px-5 lg:py-4 lg:px-5 ">
                                                     <div className=" w-full bg-white card_shadow  rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none">
                                                         <div className="py-7 px-6 cards-top-border">
@@ -2329,7 +2340,7 @@ const copyToClipboard = () => {
                                                     </div>
                                                 </div>
                                             </div>
-                                            {has_auth_level && (
+                                            {has_auth_level =='1' && (
                                                 <div className="py-4 px-6  md:py-6 md:px-5 lg:py-4 lg:px-5 ">
                                                     <div className=" w-full bg-white card_shadow  rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none">
                                                         <div className="py-7 px-6 cards-top-border">
@@ -2533,7 +2544,7 @@ const copyToClipboard = () => {
                                                     </div>
                                                 </div>
                                             </div>
-                                            {has_auth_level && (
+                                            {has_auth_level =='1' && (
                                                 <div className="py-4 px-6  md:py-6 md:px-5 lg:py-4 lg:px-5 ">
                                                     <div className=" w-full bg-white card_shadow  rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none">
                                                         <div className="py-7 px-6 cards-top-border">
@@ -2740,7 +2751,7 @@ const copyToClipboard = () => {
                                                     </div>
                                                 </div>
                                             </div>
-                                            {has_auth_level && (
+                                            {has_auth_level =='1'&& (
                                                 <div className="py-4 px-6  md:py-6 md:px-5 lg:py-4 lg:px-5 ">
                                                     <div className=" w-full bg-white card_shadow  rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none">
                                                         <div className="py-7 px-6 cards-top-border">

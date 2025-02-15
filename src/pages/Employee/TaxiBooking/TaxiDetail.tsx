@@ -128,7 +128,7 @@ const ActiveUnassignedTaxiDetail: React.FC = () => {
     const [loading, setLoading] = useState(true); // State to track loading
     const access_token = localStorage.getItem('employee_access_token');
     const has_assessment_codes = localStorage.getItem('employee_has_assessment_codes') == '1';
-    const has_auth_level = localStorage.getItem('employee_has_auth_level') == '1';
+    const has_auth_level = localStorage.getItem('employee_has_auth_level') ||'';
     const Employee_admin_id = localStorage.getItem('employee_admin_id') == '1';
     const emp_id = localStorage.getItem('employee_emp_id');
     // const [employee_id, setemployee_id] = useState('');
@@ -503,16 +503,29 @@ const ActiveUnassignedTaxiDetail: React.FC = () => {
                     <div className="timeline">
                         <FontAwesomeIcon icon={faExclamationCircle} fill="orange" style={{ height: '30px', color: 'orange' }} />
                         <div className="timeline-circle mt-2 ml-2" style={{ color: 'orange' }}>
-                           Booking Approved
+                           Pending for Approval
                         </div>
                         <div className="timeline-text">Pending</div>
                     </div>
                 </div>
             );
         }
-
+        if (BookingStatus === 'Approved' && has_auth_level ==='0' ) {
+            steps.push(
+                <div className="timeline-step " key="pending-approval">
+                    <div className="timeline-arrow" style={{ backgroundColor: 'orange' }}></div>
+                    <div className="timeline">
+                        <FontAwesomeIcon icon={faExclamationCircle} fill="orange" style={{ height: '30px', color: 'orange' }} />
+                        <div className="timeline-circle mt-2 ml-2" style={{ color: 'orange' }}>
+                            Pending from  Cotrav 
+                        </div>
+                        <div className="timeline-text">Pending</div>
+                    </div>
+                </div>
+            );
+        }
         // Approved Date with Icon and Arrow
-        if (BookingStatus === 'Approved' || BookingStatus === 'Assigned' || BookingStatus === 'Rejected By Cotrav' || BookingStatus === 'Accepted By Cotrav') {
+        if ((BookingStatus === 'Approved' || BookingStatus === 'Assigned' || BookingStatus === 'Rejected By Cotrav' || BookingStatus === 'Accepted By Cotrav') && has_auth_level =='1') {
             steps.push(
                 <div className="timeline-step" key="approved">
                     {/* <FaStopCircle fill='#785eff' /> */}
@@ -635,7 +648,6 @@ const ActiveUnassignedTaxiDetail: React.FC = () => {
 
         let details=
         `Booking ID :${Data?.reference_no}
-        Booking Date | Time : ${formatDate(Data?.booking_date||'')}
         Booking Status : ${Data?.booking_status}
         Pickup City: ${Data?.pickup_location}
         Drop City:${Data?.drop_location || 'NA'}
@@ -646,7 +658,6 @@ const ActiveUnassignedTaxiDetail: React.FC = () => {
         Employee Details:  ${employeeNames}`;
         if(Data?.booking_status==='Assigned'){
         details +=`
-        Assigned Date | Time : ${formatDate(Data?.assign_date||'')}
         Model Name: ${Data?.taxi_model_name_o}
         Registration Number : ${Data?.taxi_reg_no}
         Operator Number:${Data?.driver_contact}
@@ -1099,7 +1110,7 @@ const ActiveUnassignedTaxiDetail: React.FC = () => {
                                                                 </div>
                                                             </div>
                                                         </div>
-                                                        {has_auth_level && (
+                                                        {has_auth_level == '1' && (
                                                             <div className="py-4 px-6  md:py-6 md:px-5 lg:py-4 lg:px-5 ">
                                                                 <div className="w-full bg-white card_shadow  rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
                                                                     <div className="py-7 px-6 cards-top-border">
@@ -1352,7 +1363,7 @@ const ActiveUnassignedTaxiDetail: React.FC = () => {
                                                                 </div>
                                                             </div>
                                                         </div>
-                                                        {has_auth_level && (
+                                                        {has_auth_level =='1' && (
                                                             <div className="py-4 px-6  md:py-6 md:px-5 lg:py-4 lg:px-5 ">
                                                                 <div className="w-full bg-white card_shadow  rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
                                                                     <div className="py-7 px-6 cards-top-border">
@@ -1573,7 +1584,7 @@ const ActiveUnassignedTaxiDetail: React.FC = () => {
                                                                 </div>
                                                             </div>
                                                         </div>
-                                                        {has_auth_level && (
+                                                        {has_auth_level =='1' && (
                                                             <div className="py-4 px-6  md:py-6 md:px-5 lg:py-4 lg:px-5">
                                                                 <div className="w-full bg-white card_shadow  rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
                                                                     <div className="py-7 px-6 cards-top-border">
@@ -1791,7 +1802,7 @@ const ActiveUnassignedTaxiDetail: React.FC = () => {
                                                                 </div>
                                                             </div>
                                                         </div>
-                                                        {has_auth_level && (
+                                                        {has_auth_level == '1' && (
                                                             <div className="py-4 px-6  md:py-6 md:px-5 lg:py-4 lg:px-5 ">
                                                                 <div className="w-full bg-white card_shadow  rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
                                                                     <div className="py-7 px-6 cards-top-border">
@@ -2045,7 +2056,7 @@ const ActiveUnassignedTaxiDetail: React.FC = () => {
                                                                 </div>
                                                             </div>
                                                         </div>
-                                                        {has_auth_level && (
+                                                        {has_auth_level == '1'&& (
                                                             <div className="py-4 px-6  md:py-6 md:px-5 lg:py-4 lg:px-5 ">
                                                                 <div className="w-full bg-white card_shadow  rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
                                                                     <div className="py-7 px-6 cards-top-border">

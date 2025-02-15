@@ -1167,8 +1167,10 @@ const Train: React.FC = () => {
 
                 }
               },
-            });
-            // Update UI to reflect cancellation
+            }).then(() => {
+              location.reload(); // Reload the page after clicking OK
+          });
+            // Udate UI to reflect cancellation
             setCancelledIds(prevIds => [...prevIds, id]);
           } else {
             // Handle error or display error message
@@ -1246,7 +1248,9 @@ const Train: React.FC = () => {
 
               icon: 'success',
               customClass: 'sweet-alerts',
-            });
+            }).then(() => {
+              location.reload(); // Reload the page after clicking OK
+          });
 
             // Display success message
 

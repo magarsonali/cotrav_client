@@ -92,6 +92,7 @@ const ActiveUnassignedTrainDetail: React.FC = () => {
     const has_assessment_codes = localStorage.getItem('approver2_has_assessment_codes') == '1';
     const [Apierror , setApierror] =useState('');
     const [JourneyDate , setJourneyDate] =useState('');
+    const [referenceno,setreferenceno] =useState('');
     useEffect(() => {
         const fetchData = async () => {
             try {
@@ -126,6 +127,8 @@ const ActiveUnassignedTrainDetail: React.FC = () => {
                     const data = responseData.response.BookingDetail;
                     // console.log(data);
                     const Journey= data.date_of_journey;
+                    const reference=data.reference_no;
+                    setreferenceno(reference);
                     setJourneyDate(Journey);
                     const bookings = responseData.response.BookingDetail.People;
                     const Invoice = responseData.response.BookingDetail.InvoiceDetail;
@@ -253,8 +256,8 @@ const ActiveUnassignedTrainDetail: React.FC = () => {
     const Approve = async () => {
         try {
             if (access_token) {
-                const id = rowData.id;
-                const reference_no= rowData.reference_no;
+                const id:any = ParamsId.id;
+                // const reference_no= rowData.reference_no;
                 const formData = new URLSearchParams();
                 const send_sms='1';
                 const send_email ='1';
@@ -266,7 +269,7 @@ const ActiveUnassignedTrainDetail: React.FC = () => {
                 const confirmation = await Swal.fire({
                     title: 'Approve Booking',
                     // text: 'Are You Sure You Want To Approve Bus Booking',
-                    html: `<span style="color: green;">Are you sure you want to approve this train booking?</span><br/><span style="color:blue;">Booking ID: ${reference_no}</span>`,
+                    html: `<span style="color: green;">Are you sure you want to approve this train booking?</span><br/><span style="color:blue;">Booking ID: ${referenceno}</span>`,
                     // icon: 'warning',
                     showCancelButton: true,
                     confirmButtonColor: '#008000',
@@ -317,21 +320,26 @@ const ActiveUnassignedTrainDetail: React.FC = () => {
             return; // Exit if the comment is empty
         }
         try {
+    
             if (access_token) {
-                const id = rowData.id;
-                const reference_no= rowData.reference_no;
+                const id : any= ParamsId.id;
+                // const reference_no= rowData.reference_no;
+                // console.log(reference_no)
             const formData = new URLSearchParams();
+            
             const send_sms='1';
             const send_email ='1';
             formData.append('access_token', access_token);
             formData.append('booking_id', id);
             formData.append('send_sms',send_sms);
             formData.append('send_email',send_email);
+            console.log(send_email)
             formData.append('reason_cancel',InputValues.Comment);
-                // console.log('Form Data:', formData.toString());
+            console.log(InputValues.Comment)
+                console.log('Form Data:', formData.toString());
                 const confirmation = await Swal.fire({
                     title: 'Reject Booking',
-                    html: `<span style="color: red;">Are you sure you want to reject this train booking?</span><br/><strong>Booking ID: ${reference_no}</strong>`,
+                    html: `<span style="color: red;">Are you sure you want to reject this train booking?</span><br/><strong>Booking ID: ${referenceno}</strong>`,
                     // icon: 'warning',
                     showCancelButton: true,
                     confirmButtonColor: '#d33',
@@ -361,7 +369,7 @@ const ActiveUnassignedTrainDetail: React.FC = () => {
                     if (response.ok && data.success === '1') {
                         Swal.fire({
                             title: 'Booking Rejected',
-                            html: `<span style="color: red;">The booking has been successfully rejected</span><br/><strong>Booking ID: ${reference_no}</strong>`,
+                            html: `<span style="color: red;">The booking has been successfully rejected</span><br/><strong>Booking ID: ${referenceno}</strong>`,
                             iconHtml: '<i class="fa fa-check" style="font-size: 2rem; color: red;"></i>', // Custom check icon in red
                             customClass: {
                                 popup: 'sweet-alerts',
@@ -489,7 +497,6 @@ const copyToClipboard = () => {
 
     let details=
     `Booking ID :${Data?.reference_no}
-    Booking Date | Time : ${formatDate(Data?.booking_datetime||'')}
     Booking Status : ${Data?.booking_status}
     From City: ${Data?.from_city}
     To City:${Data?.to_city}
@@ -498,7 +505,6 @@ const copyToClipboard = () => {
     Employee Details:  ${employeeNames}`;
     if(Data?.booking_status==='Assigned'){
     details +=`
-    Assigned Date | Time : ${formatDate(Data?.taxivaxi_assign_time||'')}
     Coach Type: ${Data?.coach_type_allocated}
     Train Name: ${Data?.train_name}
     Train Number:${Data?.train_number}
@@ -646,7 +652,7 @@ const copyToClipboard = () => {
                                     <button onClick={copyToClipboard} className='btn button_color test2  btn-success'>Copy To Clipboard</button>
                                     <div className='pl-7'>{copied &&(<span className='text-green-500 text-xs'>Copied !</span>)}</div>
                                 </div>
-                                </div>s
+                                </div>
                             {Data.booking_status == 'Pending for Approval' && (
                                 <div className="grid lg:grid-cols-3">
                                     <div className="py-4 px-6  md:py-6 md:px-5 lg:py-4 lg:px-5 ">

@@ -1311,6 +1311,8 @@ const Train: React.FC = () => {
                                     iconElement.style.borderColor = 'red'; // Set the border color of the icon
                                 }
                             },
+                        }).then(() => {
+                            location.reload(); // Reload the page after clicking OK
                         });
                         // Update UI to reflect cancellation
                         setCancelledIds((prevIds) => [...prevIds, id]);
@@ -1366,13 +1368,7 @@ const Train: React.FC = () => {
 
                 if (confirmation.isConfirmed) {
                     // Immediately show "Accepted"
-                    Swal.fire({
-                        title: 'Booking Approved',
-                        html: `<span style="color: green;">The booking has been successfully approved</span><br/><span style="color:blue;">Booking ID: ${reference_no}</span>`,
-
-                        icon: 'success',
-                        customClass: 'sweet-alerts',
-                    });
+               
 
                     setAcceptIds((prevIds) => [...prevIds, id]);
 
@@ -1388,7 +1384,15 @@ const Train: React.FC = () => {
                     const data = await response.json();
                     if (response.ok && data.success == '1') {
                         // Display success message
+                        Swal.fire({
+                            title: 'Booking Approved',
+                            html: `<span style="color: green;">The booking has been successfully approved</span><br/><span style="color:blue;">Booking ID: ${reference_no}</span>`,
 
+                            icon: 'success',
+                            customClass: 'sweet-alerts',
+                        }).then(() => {
+                            location.reload(); // Reload the page after clicking OK
+                        });
                         // Set a timeout to transition from "Accepted" to hidden after 2 seconds
                         setTimeout(() => {
                             setAcceptIds((prevIds) => prevIds.filter((acceptId) => acceptId !== id));

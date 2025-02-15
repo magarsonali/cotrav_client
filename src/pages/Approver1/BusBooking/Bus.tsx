@@ -1064,20 +1064,20 @@ const Bus: React.FC = () => {
                 html: `<span style="color: red;">The booking has been successfully rejected</span><br/><strong>Booking ID: ${reference_no}</strong>`,
                 iconHtml: '<i class="fa fa-check" style="font-size: 2rem; color: red;"></i>', // Custom check icon in red
                 customClass: {
-                  popup: 'sweet-alerts',
-                  icon: 'no-circle', // Custom class for further styling
+                    popup: 'sweet-alerts',
+                    icon: 'no-circle', // Custom class for further styling
                 },
                 didOpen: () => {
-                  // This will target the icon container (not the icon itself) if necessary
-                  const iconElement = document.querySelector('.swal2-icon.no-circle') as HTMLElement;
-                  if (iconElement) {
-                    iconElement.style.borderColor = 'red'; // Set the border color of the icon
-
-                  }
-                },
-
-              });
-
+                    // This will target the icon container (not the icon itself) if necessary
+                    const iconElement = document.querySelector('.swal2-icon.no-circle') as HTMLElement;
+                    if (iconElement) {
+                        iconElement.style.borderColor = 'red'; // Set the border color of the icon
+                    }
+                }
+            }).then(() => {
+                location.reload(); // Reload the page after clicking OK
+            });
+            
               // Update UI to reflect cancellation
               setCancelledIds(prevIds => [...prevIds, id]);
             } else {
@@ -1156,8 +1156,9 @@ const Bus: React.FC = () => {
 
                 icon: 'success',
                 customClass: 'sweet-alerts',
-              });
-
+              }).then(() => {
+                location.reload(); // Reload the page after clicking OK
+            });
               // Set a timeout to transition from "Accepted" to hidden after 2 seconds
               setTimeout(() => {
                 setAcceptIds((prevIds) => prevIds.filter((acceptId) => acceptId !== id));

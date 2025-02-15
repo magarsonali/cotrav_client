@@ -118,6 +118,7 @@ const ActiveUnassignedBusDetails: React.FC = () => {
     const [fetchBookingId, setFetchBookingId] = useState<number | null>(null);
     const user_type = localStorage.getItem('userRole');
    const { bookingId } = location.state || {};
+   const [referenceno,setreferenceno] =useState('');
    const [Apierror , setApierror] =useState('');
        // console.log(bookingId);
        useEffect(() => {
@@ -155,7 +156,8 @@ const ActiveUnassignedBusDetails: React.FC = () => {
                     }
                        const data = responseData.response.BookingDetail;
                       
-       
+                       const reference=data.reference_no;
+                       setreferenceno(reference);
                        const bookings = responseData.response.BookingDetail.People;
                        const Invoice = responseData.response.BookingDetail.InvoiceDetail;
        
@@ -295,8 +297,8 @@ const ActiveUnassignedBusDetails: React.FC = () => {
  const Approve = async () => {
         try {
             if (access_token) {
-                const id = rowData.id;
-                const reference_no = rowData.reference_no;
+                const id:any = ParamsId.id;
+                
                 // console.log(reference_no);
                 const formData = new URLSearchParams();
                 const send_sms = '1';
@@ -309,7 +311,7 @@ const ActiveUnassignedBusDetails: React.FC = () => {
                 const confirmation = await Swal.fire({
                     title: 'Approve Booking',
                     // text: 'Are You Sure You Want To Approve Bus Booking',
-                    html: `<span style="color: green;">Are you sure you want to approve this bus booking?</span><br/><span style="color:blue;">Booking ID: ${reference_no}</span>`,
+                    html: `<span style="color: green;">Are you sure you want to approve this bus booking?</span><br/><span style="color:blue;">Booking ID: ${referenceno}</span>`,
                     // icon: 'warning',
                     showCancelButton: true,
                     confirmButtonColor: '#008000',
@@ -361,8 +363,8 @@ const ActiveUnassignedBusDetails: React.FC = () => {
         }
         try {
             if (access_token) {
-                const id = rowData.id;
-                const reference_no = rowData.reference_no;
+                const id:any = ParamsId.id;
+         
                 const formData = new URLSearchParams();
                 const send_sms = '1';
                 const send_email = '1';
@@ -374,7 +376,7 @@ const ActiveUnassignedBusDetails: React.FC = () => {
                 // console.log('Form Data:', formData.toString());
                 const confirmation = await Swal.fire({
                     title: 'Reject Booking',
-                    html: `<span style="color: red;">Are you sure you want to reject this bus booking?</span><br/><strong>Booking ID: ${reference_no}</strong>`,
+                    html: `<span style="color: red;">Are you sure you want to reject this bus booking?</span><br/><strong>Booking ID: ${referenceno}</strong>`,
                     // icon: 'warning',
                     showCancelButton: true,
                     confirmButtonColor: '#d33',
@@ -404,7 +406,7 @@ const ActiveUnassignedBusDetails: React.FC = () => {
                     if (response.ok && data.success === '1') {
                         Swal.fire({
                             title: 'Booking Rejected',
-                            html: `<span style="color: red;">The booking has been successfully rejected</span><br/><strong>Booking ID: ${reference_no}</strong>`,
+                            html: `<span style="color: red;">The booking has been successfully rejected</span><br/><strong>Booking ID: ${referenceno}</strong>`,
                             iconHtml: '<i class="fa fa-check" style="font-size: 2rem; color: red;"></i>', // Custom check icon in red
                             customClass: {
                                 popup: 'sweet-alerts',
@@ -532,7 +534,6 @@ const ActiveUnassignedBusDetails: React.FC = () => {
     
             let details=
             `Booking ID :${Data?.reference_no}
-            Booking Date | Time : ${formatDate(Data?.booking_datetime||'')}
             Booking Status : ${Data?.booking_status}
             Pickup City: ${Data?.pickup_city}
             Drop City:${Data?.drop_city}
@@ -541,7 +542,6 @@ const ActiveUnassignedBusDetails: React.FC = () => {
             Employee Details:  ${employeeNames}`;
             if(Data?.booking_status==='Assigned'){
             details +=`
-            Assigned Date | Time : ${formatDate(Data?.taxivaxi_assign_time||'')}
             Bus Type: ${Data?.bus_type_allocated}
             Ticket Number : ${Data?.ticket_number}
             PNR Number: ${Data?.pnr_number}

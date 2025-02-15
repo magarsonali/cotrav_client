@@ -957,6 +957,8 @@ const sortData = (data: any[], column: string, direction: "asc" | "desc") => {
 
                                 }
                             },
+                        }).then(() => {
+                            location.reload(); // Reload the page after clicking OK
                         });
 
 
@@ -1037,6 +1039,8 @@ const sortData = (data: any[], column: string, direction: "asc" | "desc") => {
 
                             icon: 'success',
                             customClass: 'sweet-alerts',
+                        }).then(() => {
+                            location.reload(); // Reload the page after clicking OK
                         });
                         // Display success message
                         // Immediately show "Accepted"

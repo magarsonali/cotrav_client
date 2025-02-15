@@ -99,6 +99,7 @@ const ActiveUnassignedHotelDetail: React.FC = () => {
     const has_assessment_codes = localStorage.getItem('approver2_has_assessment_codes') == '1';
     const [ArrivalDate,setArrivaleDate]= useState('');
     const [Apierror , setApierror] =useState('');
+    const [referenceno,setreferenceno] =useState('');
     useEffect(() => {
         const fetchData = async () => {
             try {
@@ -131,6 +132,8 @@ const ActiveUnassignedHotelDetail: React.FC = () => {
                         console.log(error)
                     }
                     const data = responseData.response.BookingDetail;
+                    const reference=data.reference_no;
+                    setreferenceno(reference);
                     const Arrival = data.arrival_datetime;
                     setArrivaleDate(Arrival);
                     // console.log(data);
@@ -214,9 +217,8 @@ const ActiveUnassignedHotelDetail: React.FC = () => {
     const Approve = async () => {
         try {
             if (access_token) {
-                const id = rowData.id;
-                const reference_no = rowData.reference_no;
-                // console.log(reference_no);
+                const id:any = ParamsId.id;
+               
                 const formData = new URLSearchParams();
                 const send_sms = '1';
                 const send_email = '1';
@@ -228,7 +230,7 @@ const ActiveUnassignedHotelDetail: React.FC = () => {
                 const confirmation = await Swal.fire({
                     title: 'Approve Booking',
                     // text: 'Are You Sure You Want To Approve Bus Booking',
-                    html: `<span style="color: green;">Are you sure you want to approve this hotel booking?</span><br/><span style="color:blue;">Booking ID: ${reference_no}</span>`,
+                    html: `<span style="color: green;">Are you sure you want to approve this hotel booking?</span><br/><span style="color:blue;">Booking ID: ${referenceno}</span>`,
                     // icon: 'warning',
                     showCancelButton: true,
                     confirmButtonColor: '#008000',
@@ -279,8 +281,8 @@ const ActiveUnassignedHotelDetail: React.FC = () => {
         }
         try {
             if (access_token) {
-                const id = rowData.id;
-                const reference_no = rowData.reference_no;
+                const id:any = ParamsId.id;
+               
                 const formData = new URLSearchParams();
                 const send_sms = '1';
                 const send_email = '1';
@@ -292,7 +294,7 @@ const ActiveUnassignedHotelDetail: React.FC = () => {
                 // console.log('Form Data:', formData.toString());
                 const confirmation = await Swal.fire({
                     title: 'Reject Booking',
-                    html: `<span style="color: red;">Are you sure you want to reject this hotel booking?</span><br/><strong>Booking ID: ${reference_no}</strong>`,
+                    html: `<span style="color: red;">Are you sure you want to reject this hotel booking?</span><br/><strong>Booking ID: ${referenceno}</strong>`,
                     // icon: 'warning',
                     showCancelButton: true,
                     confirmButtonColor: '#d33',
@@ -322,7 +324,7 @@ const ActiveUnassignedHotelDetail: React.FC = () => {
                     if (response.ok && data.success === '1') {
                        Swal.fire({
                                                   title: 'Booking Rejected',
-                                                  html: `<span style="color: red;">The booking has been successfully rejected</span><br/><strong>Booking ID: ${reference_no}</strong>`,
+                                                  html: `<span style="color: red;">The booking has been successfully rejected</span><br/><strong>Booking ID: ${referenceno}</strong>`,
                                                   iconHtml: '<i class="fa fa-check" style="font-size: 2rem; color: red;"></i>', // Custom check icon in red
                                                   customClass: {
                                                       popup: 'sweet-alerts',
@@ -455,7 +457,6 @@ const ActiveUnassignedHotelDetail: React.FC = () => {
     
         let details=
         `Booking ID :${Data?.reference_no}
-        Booking Date | Time : ${formatDate(Data?.booking_date||'')}
         Booking Status : ${Data?.status}
         Visiting City: ${Data?.city}
         NearBy Location City:${Data?.nearby_location}
@@ -465,7 +466,6 @@ const ActiveUnassignedHotelDetail: React.FC = () => {
         Employee Details:  ${employeeNames}`;
         if(Data?.status==='Assigned' || Data?.status ==='Assigned and Invoice Created'){
         details +=`
-        Assigned Date | Time : ${formatDate(Data?.taxivaxi_assign_time||'Assigned and Invoice Created')}
         Hotel Name : ${Data?.assigned_hotel}
         Hotel Address : ${Data?.assigned_hotel_address}
         Room Type: ${Data?.assigned_room_type}

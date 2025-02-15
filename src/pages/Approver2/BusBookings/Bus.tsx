@@ -1269,6 +1269,8 @@ const Bus: React.FC = () => {
 
                                 }
                             },
+                        }).then(() => {
+                            location.reload(); // Reload the page after clicking OK
                         });
                         // Update UI to reflect cancellation
                         setCancelledIds(prevIds => [...prevIds, id]);
@@ -1343,6 +1345,8 @@ const Bus: React.FC = () => {
 
                             icon: 'success',
                             customClass: 'sweet-alerts',
+                        }).then(() => {
+                            location.reload(); // Reload the page after clicking OK
                         });
 
 

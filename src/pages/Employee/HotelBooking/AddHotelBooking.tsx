@@ -104,7 +104,7 @@ const AddHotelBookings: React.FC = () => {
     const [budget,setbudget] = useState<budget>();
     const [reqerrors, setReqErrors] = useState<Partial<InputState>>({});
     const isRtl = useSelector((state: IRootState) => state.themeConfig.rtlClass) === 'rtl' ? true : false;
-
+    const has_auth_level =localStorage.getItem('employee_has_auth_level');
     const currentRole = localStorage.getItem('currentRole');
     const [hasSingleEmployee, setHasSingleEmployee] = useState<number | null>(null);
     const Employee_Band = localStorage.getItem('band') || '';
@@ -1725,7 +1725,7 @@ const AddHotelBookings: React.FC = () => {
                     </div>
                     {is_hotel_0 && <h6 className="red-text text-center">You do not have access to request Hotel Booking.</h6>}
 
-                    {/* {has_auth_level && is_hotel && ( */}
+                    {has_auth_level =='1' ?(
                     <div className="flex justify-center mb-5 gap-20 mt-6">
                         <div>
                             <button type="submit" className="btn btn-primary mr-2 button_color" disabled={buttonDisabled}>
@@ -1733,7 +1733,17 @@ const AddHotelBookings: React.FC = () => {
                             </button>
                         </div>
                     </div>
-                    {/* )} */}
+                    ):(
+                        <div className="flex  justify-center">
+                        <div className="flex-col">
+                            <div>
+                                <button type="submit" className="btn btn-primary mr-2 button_color" disabled={buttonDisabled}>
+                                    Book Now
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    )}
                     {/* {has_auth_level2  && is_hotel&& (
                     <div className="flex justify-center">
                         <div>

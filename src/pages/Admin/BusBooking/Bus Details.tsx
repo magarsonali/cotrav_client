@@ -121,6 +121,7 @@ const ActiveUnassignBusDetail: React.FC = () => {
     const [reference, setReference] = useState('');
     const [invoice, setInvoice] = useState('');
     const navigate = useNavigate();
+    const has_auth_level =localStorage.getItem('admin_has_auth_level')||'';
     const [userFeedback, setuserfeedback] = useState<FeedbackDetails[]>([])
     const [loading, setLoading] = useState(true); // State to track loading
     const [InputValues, setInputValues] = useState<InputState>({
@@ -581,15 +582,28 @@ const ActiveUnassignBusDetail: React.FC = () => {
                     <div className="timeline-arrow" style={{ backgroundColor: "orange" }}></div>
                     <div className='timeline'>
                         <FontAwesomeIcon icon={faExclamationCircle} fill='orange' style={{ height: '30px', color: 'orange' }} />
-                        <div className="timeline-circle mt-2 ml-2" style={{ color: 'orange' }}>Booking Approved</div>
+                        <div className="timeline-circle mt-2 ml-2" style={{ color: 'orange' }}>Pending for Approval</div>
                         <div className="timeline-text" >Pending</div>
                     </div>
                 </div>
             );
         }
-
+  if ((BookingStatus === 'Approved' || BookingStatus =='Booking Requested' )&& has_auth_level ==='0' ) {
+        steps.push(
+            <div className="timeline-step " key="pending-approval">
+                <div className="timeline-arrow" style={{ backgroundColor: 'orange' }}></div>
+                <div className="timeline">
+                    <FontAwesomeIcon icon={faExclamationCircle} fill="orange" style={{ height: '30px', color: 'orange' }} />
+                    <div className="timeline-circle mt-2 ml-2" style={{ color: 'orange' }}>
+                        Pending from  Cotrav 
+                    </div>
+                    <div className="timeline-text">Pending</div>
+                </div>
+            </div>
+        );
+    }
         // Approved Date with Icon and Arrow
-        if (BookingStatus === 'Approved' || BookingStatus === 'Assigned' || BookingStatus === 'Invoice Cancelled'|| BookingStatus === 'Rejected By Cotrav' || BookingStatus === 'Accepted By Cotrav') {
+        if ((BookingStatus === 'Approved' || BookingStatus === 'Assigned' || BookingStatus === 'Invoice Cancelled'|| BookingStatus === 'Rejected By Cotrav' || BookingStatus === 'Accepted By Cotrav')&& has_auth_level=='1') {
             steps.push(
 
                 <div className="timeline-step" key="approved">
@@ -711,7 +725,6 @@ const ActiveUnassignBusDetail: React.FC = () => {
 
         let details=
         `Booking ID :${Data?.reference_no}
-        Booking Date | Time : ${formatDate(Data?.booking_datetime||'')}
         Booking Status : ${Data?.booking_status}
         Pickup City: ${Data?.pickup_city}
         Drop City:${Data?.drop_city}
@@ -720,7 +733,6 @@ const ActiveUnassignBusDetail: React.FC = () => {
         Employee Details:  ${employeeNames}`;
         if(Data?.booking_status==='Assigned'){
         details +=`
-        Assigned Date | Time : ${formatDate(Data?.taxivaxi_assign_time||'')}
         Bus Type: ${Data?.bus_type_allocated}
         Ticket Number : ${Data?.ticket_number}
         PNR Number: ${Data?.pnr_number}

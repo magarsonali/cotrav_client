@@ -918,6 +918,8 @@ const Flight: React.FC = () => {
                                     iconElement.style.borderColor = 'red'; // Set the border color of the icon
                                 }
                             },
+                        }).then(() => {
+                            location.reload(); // Reload the page after clicking OK
                         });
                         // Update UI to reflect cancellation
                         setCancelledIds((prevIds) => [...prevIds, id]);
@@ -996,6 +998,8 @@ const Flight: React.FC = () => {
 
                             icon: 'success',
                             customClass: 'sweet-alerts',
+                        }).then(() => {
+                            location.reload(); // Reload the page after clicking OK
                         });
 
                         // Set a timeout to transition from "Accepted" to hidden after 2 seconds

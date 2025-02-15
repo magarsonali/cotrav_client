@@ -132,9 +132,8 @@ const AddTaxiBookings: React.FC = () => {
     const currentRole = localStorage.getItem('currentRole');
     const [is_flight, setIsFlight] = useState<boolean | null>(null);
     const [is_flight_0, setIsFlight_0] = useState<boolean | null>(null);
-
-    const [has_auth_level, setHasAuthLevel] = useState<boolean | null>(null);
-    const [has_auth_level2, setHasAuthLevel_2] = useState<boolean | null>(null);
+    const has_auth_level =localStorage.getItem('employee_has_auth_level');
+   
     const [loading, setLoading] = useState(true);
     const employee_mail = localStorage.getItem('userEmail') || '';
     const employee_id = localStorage.getItem(`${currentRole}_userID`) || '';
@@ -1617,7 +1616,7 @@ const AddTaxiBookings: React.FC = () => {
                                         Travel Policy
                                     </a>
                                 </div>
-                                {/* {has_auth_level && is_flight && ( */}
+                                {has_auth_level == '1' ? (
                                 <div className="flex justify-center">
                                     <div>
                                         <button type="submit" className="btn btn-primary mr-2 button_color" disabled={buttonDisabled}>
@@ -1625,7 +1624,17 @@ const AddTaxiBookings: React.FC = () => {
                                         </button>
                                     </div>
                                 </div>
-                                {/* )} */}
+                                ):(
+                                    <div className="flex  justify-center">
+                        <div className="flex-col">
+                            <div>
+                                <button type="submit" className="btn btn-primary mr-2 button_color" disabled={buttonDisabled}>
+                                Book Now
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                                )}
                                 {/* {has_auth_level2 && is_flight && (
 <div className="flex justify-center">
 <div>

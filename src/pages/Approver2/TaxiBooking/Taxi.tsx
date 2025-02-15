@@ -1316,7 +1316,9 @@ const Taxi: React.FC = () => {
 
               icon: 'error',
               customClass: 'sweet-alerts',
-            });
+            }).then(() => {
+              location.reload(); // Reload the page after clicking OK
+          });
             // Update UI to reflect cancellation
             setCancelledIds(prevIds => [...prevIds, id]);
           } else {
@@ -1383,13 +1385,7 @@ const Taxi: React.FC = () => {
 
         if (confirmation.isConfirmed) {
           // Immediately show "Accepted"
-          Swal.fire({
-            title: 'Booking Approved',
-            html: `<span style="color: green;">The booking has been successfully approved</span><br/><span style="color:blue;">Booking ID: ${reference_no}</span>`,
-
-            icon: 'success',
-            customClass: 'sweet-alerts',
-          });
+         
 
           setAcceptIds((prevIds) => [...prevIds, id]);
 
@@ -1406,6 +1402,15 @@ const Taxi: React.FC = () => {
           // console.log(data);
           if (response.ok && data.success === '1') {
             // Display success message
+            Swal.fire({
+              title: 'Booking Approved',
+              html: `<span style="color: green;">The booking has been successfully approved</span><br/><span style="color:blue;">Booking ID: ${reference_no}</span>`,
+
+              icon: 'success',
+              customClass: 'sweet-alerts',
+          }).then(() => {
+              location.reload(); // Reload the page after clicking OK
+          });
             // Immediately show "Accepted"
             setAcceptIds((prevIds) => [...prevIds, id]);
 
