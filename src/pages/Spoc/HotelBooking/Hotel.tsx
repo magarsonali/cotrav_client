@@ -3083,7 +3083,9 @@ const Hotel: React.FC = () => {
                                     return <><span style={{ color: 'red' }}>{row.status_company} </span><p>({formatDate(row.auth_reject_time)})</p></>;
                                   } else if (row.status_company === 'Cancelled | SPOC') {
                                     return <><span style={{ color: 'red' }}>{row.status_company} </span><p>({formatDate(row.spoc_cancel_date)})</p></>;
-                                  } else {
+                                  } else if(row.status_company === 'Cancelled | Employee') {
+                                    return <><span style={{ color: 'red' }}>{row.status_company}</span><p>({formatDate(row.employee_cancel_date)})</p></>;
+                                  }else {
                                     return <span style={{ color: 'red' }}>{row.status_company}</span>;
                                   }
                                 }

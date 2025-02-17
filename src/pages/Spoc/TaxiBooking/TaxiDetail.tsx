@@ -99,6 +99,8 @@ interface PackageData {
     feedback_comment: string;
     rejected_date: string;
     tv_accept_reject_date:string;
+    employee_cancel_date:string;
+    employee_cancel_reason:string;
     Feedback_Details: FeedbackDetails[];
 }
 type FeedbackType = {
@@ -725,6 +727,7 @@ const Detail: React.FC = () => {
             case 'Rejected By Cotrav':
             case 'Cancelled':
             case 'Cancelled By SPOC':
+            case 'Cancelled By Employee':
                 return 'text-red-500'; // red color class
             default:
                 return 'text-black'; // default color
@@ -921,7 +924,23 @@ const Detail: React.FC = () => {
             </div>
         );
     }
-
+    if (BookingStatus === 'Cancelled By Employee' ) {
+        steps.push(
+            <div className="timeline-step" key="cancelled-by-spoc">
+                <div className="timeline-arrow" style={{ backgroundColor: 'red' }}></div>
+                {/* <FaStopCircle fill='#785eff' /> */}
+                <div className="timeline">
+                    <FontAwesomeIcon icon={faCancel} fill="red" style={{ height: '25px', color: 'red' }} />
+                    <div className="timeline-circle timeline mt-2 ml-2" style={{ color: 'Red' }}>
+                        Cancelled By Employee
+                    </div>
+                    <div className="timeline-text">{Data?.employee_cancel_date === '0000-00-00 00:00:00' || Data?.employee_cancel_date === 'NA' || Data?.employee_cancel_date === null
+                                                                            ? 'NA'
+                                                                            : formatDate(Data?.employee_cancel_date||'')}</div>
+                </div>
+            </div>
+        );
+    }
     // Rejected by Approver Date with Icon and Arrow
     if (BookingStatus === 'Rejected By Approver') {
         steps.push(
@@ -997,7 +1016,7 @@ return (
         <div className="panel">
             {status === '1' && renderNavigationButtons()}
             <div className='flex flex-wrap justify-center '>
-            {Apierror == 'You are not authorized to view or manage this booking.' || Apierror =='No Result Found' &&(
+            {(Apierror == 'You are not authorized to view or manage this booking.' || Apierror =='No Result Found') &&(
                      <div className='p-2'>
                      <div>
                      <img src="/assets/images/Access Denied-05.png" alt="File not available" className="w-full h-full" />
@@ -1639,10 +1658,22 @@ return (
                                                                                     <td className="mb-5 mr-5 table-cell title">Cancellation Reason</td>
                                                                                     <td className="mb-5 mr-5 table-cell text-red-500 title">{Data.spoc_cancel_reason}</td>
                                                                                 </tr><tr>
-                                                                                        <td className="mb-5 mr-5 table-cell title">Rejection Date | Time</td>
+                                                                                        <td className="mb-5 mr-5 table-cell title">Cancellation Date | Time</td>
                                                                                         <td className="mb-5 mr-5 table-cell">{formatDate(Data.user_cancel_date)}</td>
                                                                                     </tr></>
                                                                             )}
+                                                                            {Data.booking_status == 'Cancelled By Employee' && (
+                                                                                    <>
+                                                                                        <tr>
+                                                                                            <td className="mb-5 mr-5 table-cell title">Rejection Reason</td>
+                                                                                            <td className="mb-5 mr-5 table-cell title text-red-500">{Data.employee_cancel_reason}</td>
+                                                                                        </tr>
+                                                                                        <tr>
+                                                                                            <td className="mb-5 mr-5 table-cell title">Rejection Date | Time</td>
+                                                                                            <td className="mb-5 mr-5 table-cell">{formatDate(Data.employee_cancel_date)}</td>
+                                                                                        </tr>
+                                                                                    </>
+                                                                                )}
                                                                             {Data.booking_status == 'Rejected By Approver' && (
                                                                                 <><tr>
                                                                                     <td className="mb-5 mr-5 table-cell title">Rejection Reason</td>

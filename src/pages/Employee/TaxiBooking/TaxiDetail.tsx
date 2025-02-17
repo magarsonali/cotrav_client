@@ -60,6 +60,8 @@ interface PackageData {
     booking_date: string;
     pickup_datetime: string;
     city: string;
+    employee_cancel_date:string;
+    employee_cancel_reason:string;
     status: string;
     booking_status: string;
     rate_name: string; // Add other properties as needed
@@ -456,6 +458,7 @@ const ActiveUnassignedTaxiDetail: React.FC = () => {
             case 'Cancelled':
             case 'Cancelled By SPOC':
             case 'Rejected | Approver':
+            case 'Cancelled By Employee':
                 return 'text-red-500'; // red color class
             default:
                 return 'text-black'; // default color
@@ -482,9 +485,7 @@ const ActiveUnassignedTaxiDetail: React.FC = () => {
         const steps = [];
 
         // Booking Date
-        if(BookingStatus === 'Pending for Approval'|| BookingStatus === 'Rejected By Approver' ||BookingStatus === 'Cancelled By SPOC' || BookingStatus === 'Invoice Cancelled' ||
-            BookingStatus === 'Approved' || BookingStatus === 'Assigned' || BookingStatus === 'Rejected By Cotrav' || BookingStatus === 'Accepted By Cotrav'
-        ){
+      
         steps.push(
             <div className="timeline-step timeline" key="booking">
                 <FontAwesomeIcon icon={faCheckCircle} fill="Green" style={{ height: '30px', color: '#785eff' }} />
@@ -494,7 +495,7 @@ const ActiveUnassignedTaxiDetail: React.FC = () => {
                 <div className="timeline-text">{formatDate(Data?.booking_date || 'NA')}</div>
             </div>
         );
-    }
+
         // Arrow and Icon for Pending for Approval
         if (BookingStatus === 'Pending for Approval') {
             steps.push(
@@ -616,7 +617,23 @@ const ActiveUnassignedTaxiDetail: React.FC = () => {
                 </div>
             );
         }
-
+   if (BookingStatus === 'Cancelled By Employee' ) {
+            steps.push(
+                <div className="timeline-step" key="cancelled-by-spoc">
+                    <div className="timeline-arrow" style={{ backgroundColor: 'red' }}></div>
+                    {/* <FaStopCircle fill='#785eff' /> */}
+                    <div className="timeline">
+                        <FontAwesomeIcon icon={faCancel} fill="red" style={{ height: '25px', color: 'red' }} />
+                        <div className="timeline-circle timeline mt-2 ml-2" style={{ color: 'Red' }}>
+                            Cancelled By Employee
+                        </div>
+                        <div className="timeline-text">{Data?.employee_cancel_date === '0000-00-00 00:00:00' || Data?.employee_cancel_date === 'NA' || Data?.employee_cancel_date === null
+                                                                                ? 'NA'
+                                                                                : formatDate(Data?.employee_cancel_date||'')}</div>
+                    </div>
+                </div>
+            );
+        }
         // Rejected by Approver Date with Icon and Arrow
         if (BookingStatus === 'Rejected By Approver') {
             steps.push(
@@ -693,7 +710,7 @@ const ActiveUnassignedTaxiDetail: React.FC = () => {
     return (
         <div>
             <div className="flex flex-wrap justify-center ">
-            {Apierror == 'You are not authorized to view or manage this booking.' || Apierror =='No Result Found' &&(
+            {(Apierror =='You are not authorized to view or manage this booking.' || Apierror =='No Result Found' )&&(
                      <div className='p-2'>
                      <div>
                      <img src="/assets/images/Access Denied-05.png" alt="File not available" className="w-full h-full" />
@@ -1253,6 +1270,18 @@ const ActiveUnassignedTaxiDetail: React.FC = () => {
                                                                                         <tr>
                                                                                             <td className="mb-5 mr-5 table-cell title">Rejection Date | Time</td>
                                                                                             <td className="mb-5 mr-5 table-cell">{formatDate(Data.rejected_date)}</td>
+                                                                                        </tr>
+                                                                                    </>
+                                                                                )}
+                                                                                {Data.booking_status == 'Cancelled By Employee' && (
+                                                                                    <>
+                                                                                        <tr>
+                                                                                            <td className="mb-5 mr-5 table-cell title">Cancellation Reason</td>
+                                                                                            <td className="mb-5 mr-5 table-cell title text-red-500">{Data.employee_cancel_reason}</td>
+                                                                                        </tr>
+                                                                                        <tr>
+                                                                                            <td className="mb-5 mr-5 table-cell title">Cancellation Date | Time</td>
+                                                                                            <td className="mb-5 mr-5 table-cell">{formatDate(Data.employee_cancel_date)}</td>
                                                                                         </tr>
                                                                                     </>
                                                                                 )}

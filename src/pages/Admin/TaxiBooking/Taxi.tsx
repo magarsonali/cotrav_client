@@ -2943,6 +2943,8 @@ const Taxi: React.FC = () => {
                                                                         return <><span style={{ color: 'red' }}>{row.status_company} </span><p>( {row.rejected_date === '0000-00-00 00:00:00' || row.rejected_date === 'NA' || row.rejected_date === null ? 'NA' : formatDate(row.rejected_date)})</p></>;
                                                                     }else if(row.status_company === 'Cancelled | SPOC'){
                                                                         return <><span style={{ color: 'red' }}>{row.status_company} </span><p>({formatDate(row.user_cancel_date)})</p></>;
+                                                                    }else if(row.status_company === 'Cancelled | Employee'){
+                                                                        return <><span style={{ color: 'red' }}>{row.status_company} </span><p>({formatDate(row.employee_cancel_date)})</p></>;
                                                                     }
                                                                 }
                                                                 if (isMobileView) {

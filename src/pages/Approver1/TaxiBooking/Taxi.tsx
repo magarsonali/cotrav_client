@@ -2562,6 +2562,8 @@ const sortData = (data: any[], column: string, direction: "asc" | "desc") => {
                                                                             : formatDate(row.rejected_date)})</p></>;
                                                                     } else if (row.status_company === 'Cancelled | SPOC') {
                                                                         return <><span style={{ color: 'red' }}>{row.status_company} </span><p>({formatDate(row.user_cancel_date)})</p></>;
+                                                                    }else if(row.status_company === 'Cancelled | Employee'){
+                                                                        return <><span style={{ color: 'red' }}>{row.status_company} </span><p>({formatDate(row.employee_cancel_date)})</p></>;
                                                                     }
                                                                 }
                                                                 if (isMobileView) {

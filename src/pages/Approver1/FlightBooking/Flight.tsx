@@ -1085,7 +1085,7 @@ const Flight: React.FC = () => {
 
     const [modal6, setModal6] = useState(false);
     const [flightOptions, setFlightOptions] = useState<FlightOption[]>([]);
-    // const [Faredetails,setfaredetails] = useState<Faredetails[]>([])
+   
     const handleDetailsButtonClick = async (rowData: any) => {
         try {
             if (access_token) {
@@ -1284,7 +1284,8 @@ const Flight: React.FC = () => {
         return text.charAt(0).toUpperCase() + text.slice(1);
     }
     const replaceBrTag = (text: any) => {
-        return text.replace(/,/g, '<br/>');
+        if (!text) return ""; // Return empty string if text is null or undefined
+        return String(text).replace(/,/g, '<br/>');
     };
     return (
         <div>
@@ -2714,10 +2715,12 @@ const Flight: React.FC = () => {
                                                                         return <><span style={{ color: 'green' }}>Approved </span><p>({formatDate(row.auth_accept_time)})</p></>;
                                                                     }
                                                                     else if (row.status_company === 'Rejected | Approver') {
-                                                                        return <><span style={{ color: 'red' }}>{row.status_company} </span><p>({formatDate(row.auth_reject_time)})</p></>;
+                                                                        return <><span style={{ color: 'red' }}>{row.status_company} </span><p>({row.auth_reject_time === '0000-00-00 00:00:00' || row.auth_reject_time === 'NA' || row.auth_reject_time === null ? 'NA' :formatDate(row.auth_reject_time)})</p></>;
                                                                     } else if (row.status_company === 'Cancelled | SPOC') {
-                                                                        return <><span style={{ color: 'red' }}>{row.status_company} </span><p>({formatDate(row.spoc_cancel_date)})</p></>;
-                                                                    }
+                                                                        return <><span style={{ color: 'red' }}>{row.status_company} </span><p>({row.spoc_cancel_date === '0000-00-00 00:00:00' || row.spoc_cancel_date === 'NA' || row.spoc_cancel_date === null ? 'NA' :formatDate(row.spoc_cancel_date)})</p></>;
+                                                                    }else if (row.status_company === 'Cancelled | Employee') {
+                                                                        return <><span style={{ color: 'red' }}>{row.status_company} </span><p>({row.employee_cancel_date === '0000-00-00 00:00:00' || row.employee_cancel_date === 'NA' || row.employee_cancel_date === null ? 'NA' :formatDate(row.employee_cancel_date)})</p></>;
+                                                                      }
                                                                 }
                                                                 if (isMobileView) {
                                                                     return (

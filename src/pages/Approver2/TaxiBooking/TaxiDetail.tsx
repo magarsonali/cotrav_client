@@ -61,6 +61,8 @@ interface PackageData {
     is_invoice:string|number;
     tax: string;
     total: string;
+    employee_cancel_date:string;
+    employee_cancel_reason:string;
     taxi_mgmt_fee: string;
     taxivaxi_tax_charge: string;
     sub_total: string;
@@ -318,7 +320,7 @@ const Detail: React.FC = () => {
             case 'Rejected By Approver':
             case 'Rejected By Cotrav':
             case 'Cancelled':
-
+            case 'Cancelled By Employee':
             case 'Cancelled By SPOC':
                 return 'text-red-500'; // red color class
             default:
@@ -677,7 +679,7 @@ const Detail: React.FC = () => {
             </Dialog>
         </Transition>
     </div>
-    {Apierror == 'You are not authorized to view or manage this booking.' || Apierror =='No Result Found' &&(
+    {(Apierror == 'You are not authorized to view or manage this booking.' || Apierror =='No Result Found') &&(
                    <div className='p-2'>
                    <div>
                    <img src="/assets/images/Access Denied-05.png" alt="File not available" className="w-full h-full" />
@@ -1001,6 +1003,18 @@ const Detail: React.FC = () => {
                                                                         <td className="mb-5 mr-5 table-cell">{formatDate(Data.user_cancel_date)}</td>
                                                                     </tr></>
                                                                     )}
+                                                                    {Data.booking_status == 'Cancelled By Employee' && (
+                                                                                    <>
+                                                                                        <tr>
+                                                                                            <td className="mb-5 mr-5 table-cell title">Cancellation Reason</td>
+                                                                                            <td className="mb-5 mr-5 table-cell title text-red-500">{Data.employee_cancel_reason}</td>
+                                                                                        </tr>
+                                                                                        <tr>
+                                                                                            <td className="mb-5 mr-5 table-cell title">Cancellation Date | Time</td>
+                                                                                            <td className="mb-5 mr-5 table-cell">{formatDate(Data.employee_cancel_date)}</td>
+                                                                                        </tr>
+                                                                                    </>
+                                                                                )}
                                                             {Data.booking_status=='Rejected By Approver' &&(
                                                                     <><tr>
                                                                          <td className="mb-5 mr-5 table-cell title"> Rejection Reason </td>
