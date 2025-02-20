@@ -9,6 +9,7 @@ import IconLoader from '../../../components/Icon/IconLoader';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faArrowLeft, faArrowRight, faBusSimple, faCancel, faCheckCircle, faExclamationCircle, faLock } from '@fortawesome/free-solid-svg-icons';
 import { FaStar } from 'react-icons/fa';
+import { Rating } from '@mantine/core';
 interface Passenger {
     people_cid: string;
     people_name: string;
@@ -709,7 +710,7 @@ const ActiveUnassignBusDetail: React.FC = () => {
                     {/* <FaStopCircle fill='#785eff' /> */}
                     <div className='timeline'>
                         <FontAwesomeIcon icon={faCancel} fill='red' style={{ height: '25px', color: 'red' }} />
-                        <div className="timeline-circle timeline mt-2 ml-2" style={{ color: 'red' }}>Rejected By Cotrav</div>
+                        <div className="timeline-circle timeline mt-2 ml-2" style={{ color: 'red' }}>Invoice Cancelled</div>
                         <div className="timeline-text">{formatDate(Data?.last_reject_date || '')}</div>
                     </div>
                 </div>
@@ -981,9 +982,9 @@ const ActiveUnassignBusDetail: React.FC = () => {
                                     <button onClick={copyToClipboard} className='btn button_color test2  btn-success'>Copy To Clipboard</button>
                                     <div className='pl-7'>{copied &&(<span className='text-green-500 text-xs'>Copied !</span>)}</div>
                                 </div>
-                                <div>
+                                <div className='content-center'>
                             {Data.date_of_journey && Data.booking_status && new Date() > new Date(Data.date_of_journey.toString()) && (
-                                <div>
+                               
                                     <div className="flex md:items-center md:flex-row flex-col">
                                         <div className="ltr:ml-auto rtl:mr-auto flex gap-2">
 
@@ -992,17 +993,7 @@ const ActiveUnassignBusDetail: React.FC = () => {
                                                     <label htmlFor="horizontalPassword" className="mb-0 sm:w-1/2 sm:ltr:mr-2 rtl:ml-2 mt-1  text-xs">
                                                         User Rating
                                                     </label>
-                                                    {[1, 2, 3, 4, 5].map((starValue) => (
-                                                        <FaStar
-                                                            key={starValue}
-                                                            size={20}
-                                                            color={
-                                                                starValue <= Number(userFeedback.filter((feedback: any) => feedback.user_id[0]).map((feedback: any) => feedback.average_rating)[0]) // Convert Data.rating to number
-                                                                    ? '#FFD700'
-                                                                    : '#C0C0C0'
-                                                            }
-                                                        />
-                                                    ))}
+                                                   <Rating value={Number(userFeedback.filter((feedback: any) => feedback.user_id[0]).map((feedback: any) => feedback.average_rating)[0])} readOnly size='xs' style={{alignItems:'center'}}/>
                                                 </div>
 
 
@@ -1011,22 +1002,12 @@ const ActiveUnassignBusDetail: React.FC = () => {
                                                     <label htmlFor="horizontalPassword" className="mb-0 sm:w-1/2 sm:ltr:mr-2 rtl:ml-2 mt-1  text-xs">
                                                         User Rating
                                                     </label>
-                                                    {[1, 2, 3, 4, 5].map((starValue) => (
-                                                        <FaStar
-                                                            key={starValue}
-                                                            size={20}
-                                                            color={
-                                                                starValue <= Number(userFeedback.filter((feedback: any) => feedback.user_id[0]).map((feedback: any) => feedback.average_rating)[0]) // Convert Data.rating to number
-                                                                    ? '#FFD700'
-                                                                    : '#C0C0C0'
-                                                            }
-                                                        />
-                                                    ))}
+                                                    <Rating value={userFeedback.filter((feedback: any) => feedback.user_id[0]).map((feedback: any) => feedback.average_rating)[0]} fractions={2} readOnly size='xs' style={{alignItems:'center'}} />
                                                 </div>
                                             )}
                                         </div>
                                     </div>
-                                </div>
+                                
                             )}
                             </div>
                             </div>

@@ -9,6 +9,7 @@ import Swal from 'sweetalert2';
 import { Dialog, Transition } from '@headlessui/react';
 import IconX from '../../../components/Icon/IconX';
 import { FaStar } from 'react-icons/fa';
+import { Rating } from '@mantine/core';
 interface Passenger {
     people_cid: string;
     people_name: string;
@@ -986,7 +987,7 @@ const ActiveUnassignFlightDetail: React.FC = () => {
                                     <button onClick={copyToClipboard} className='btn button_color test2  btn-success'>Copy To Clipboard</button>
                                     <div className='pl-7'>{copied &&(<span className='text-green-500 text-xs'>Copied !</span>)}</div>
                                 </div>
-                                <div>
+                                <div className='content-center'>
                             {Data.departure_date && Data.status && new Date() > new Date(Data.departure_date.toString()) && (
                                 <div>
                                     <div className="flex md:items-center md:flex-row flex-col">
@@ -997,17 +998,7 @@ const ActiveUnassignFlightDetail: React.FC = () => {
                                                     <label htmlFor="horizontalPassword" className="mb-0 sm:w-1/2 sm:ltr:mr-2 rtl:ml-2 mt-1  text-xs">
                                                         User Rating
                                                     </label>
-                                                    {[1, 2, 3, 4, 5].map((starValue) => (
-                                                        <FaStar
-                                                            key={starValue}
-                                                            size={20}
-                                                            color={
-                                                                starValue <= Number(userFeedback.filter((feedback: any) => feedback.user_id[0]).map((feedback: any) => feedback.average_rating)[0]) // Convert Data.rating to number
-                                                                    ? '#FFD700'
-                                                                    : '#C0C0C0'
-                                                            }
-                                                        />
-                                                    ))}
+                                                    <Rating value={userFeedback.filter((feedback: any) => feedback.user_id[0]).map((feedback: any) => feedback.average_rating)[0]} fractions={2} readOnly size='xs' style={{alignItems:'center'}} />
                                                 </div>
 
                                             ) : (
@@ -1015,17 +1006,7 @@ const ActiveUnassignFlightDetail: React.FC = () => {
                                                     <label htmlFor="horizontalPassword" className="mb-0 sm:w-1/2 sm:ltr:mr-2 rtl:ml-2 mt-1 text-xs">
                                                         User Rating
                                                     </label>
-                                                    {[1, 2, 3, 4, 5].map((starValue) => (
-                                                        <FaStar
-                                                            key={starValue}
-                                                            size={20}
-                                                            color={
-                                                                starValue <= Number(userFeedback.filter((feedback: any) => feedback.user_id[0]).map((feedback: any) => feedback.average_rating)[0]) // Convert Data.rating to number
-                                                                    ? '#FFD700'
-                                                                    : '#C0C0C0'
-                                                            }
-                                                        />
-                                                    ))}
+                                                       <Rating value={userFeedback.filter((feedback: any) => feedback.user_id[0]).map((feedback: any) => feedback.average_rating)[0]} fractions={2} readOnly size='xs' style={{alignItems:'center'}} />
                                                 </div>
                                             )}
                                         </div>

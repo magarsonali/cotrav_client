@@ -26,6 +26,7 @@ interface Passenger {
     // Add other properties if needed
 }
 interface PackageData {
+    status_auth_taxivaxi: string;
     days: string;
     tour_type: string;
     created_type:string;
@@ -510,7 +511,7 @@ const Detail: React.FC = () => {
                          </button>
                      </>
                     )}
-                     {Data.booking_status == 'Approved' && rowData.status_auth_taxivaxi == '0' &&(
+                     {Data.booking_status == 'Approved' && Data.status_auth_taxivaxi == '0' &&(
                     <>
                        <button type='submit' className='btn btn-outline-danger' onClick={() => setModal1(true)}>
                              Reject

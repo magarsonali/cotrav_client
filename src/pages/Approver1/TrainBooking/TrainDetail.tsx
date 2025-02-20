@@ -27,6 +27,7 @@ interface InputState {
     Comment: string;
 }
 interface PackageData {
+    status_auth_taxivaxi: string;
     coach_type_allocated: any;
     coach_type_priority_1: string;
     coach_type_priority_2: string;
@@ -419,7 +420,7 @@ const ActiveUnassignedTrainDetail: React.FC = () => {
                          </button>
                      </>
                     )}
-                     {Data.booking_status == 'Approved' && rowData.status_auth_taxivaxi == '0' &&(
+                     {Data.booking_status == 'Approved' && Data.status_auth_taxivaxi == '0' &&(
                     <>
                        <button type='submit' className='btn btn-outline-danger' onClick={() => setModal1(true)}>
                              Reject

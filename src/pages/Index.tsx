@@ -44,6 +44,7 @@ const LoginWithOTP = () => {
     const [message2, setMessage2] = useState('');
     const [fadeOut, setFadeOut] = useState(false);
     const [showMessage, setshowMessage] = useState(true);
+    const [Successfulllogin,setsuccessfullogin]=useState('0');
     localStorage.setItem('userRole', '');
 
     // useEffect(() => {
@@ -233,6 +234,7 @@ if (userAgent.includes('Edg/')) {
             }
 
             if (validationCode?.toString().trim() === otp.trim() && storedResponseData) {
+                setsuccessfullogin('1');
                 const { Employee, SPOC, Approver1, Approver2, Admin } = storedResponseData.response;
 
                 // Collect roles with available access tokens
@@ -468,6 +470,7 @@ if (userAgent.includes('Edg/')) {
             }
         });
     };
+   
     return (
         <div>
             <div className="relative flex  items-center justify-center  bg-cover bg-center bg-no-repeat dark:bg-[#060818] sm:px-16">
@@ -492,11 +495,17 @@ if (userAgent.includes('Edg/')) {
                     <div className="relative flex w-full flex-col items-center justify-center gap-6 px-4 pb-10 pt-4 sm:px-6 lg:max-w-[667px]">
                         <div className="w-full max-w-[440px] lg:mt-16">
                             <div className="mb-10">
+                                {Successfulllogin =='0' &&(
                                 <h1 className="text-3xl font-extrabold uppercase !leading-snug  md:text-4xl" style={{ color: '#785eff' }}>
                                     Sign in
                                 </h1>
+                                )}
                                 {!showOtp && !selectUser && !showRoleDropdown && <p className="text-base font-bold leading-normal text-white-dark ">Enter your email</p>}
+                                {Successfulllogin =='0' &&(
+                                <>
                                 {showOtp && <p className="text-base font-bold leading-normal text-white-dark ">Enter your OTP</p>}
+                                </>
+                                )}
                                 {showRoleDropdown && !showOtp && <p className="text-base font-bold leading-normal text-white-dark ">Please Select The Role </p>}
                             </div>
                             <form className="space-y-5 dark:text-white">
@@ -576,7 +585,7 @@ if (userAgent.includes('Edg/')) {
                                 {/* Checkbox for Terms & Conditions */}
                                 {!showRoleDropdown && !showOtp && (
                                     <p className="text-center">
-                                        <input type="checkbox" className="form-checkbox w-4 h-4" onChange={handleCheckboxChange} />I accept the all{' '}
+                                        <input type="checkbox" className="form-checkbox w-4 h-4" onChange={handleCheckboxChange} />I accept all the{' '}
                                         <a href="https://cotrav.co/terms-and-conditions" style={{ color: 'blue' }}>
                                             Terms & Conditions
                                         </a>
@@ -677,7 +686,7 @@ if (userAgent.includes('Edg/')) {
                                     </button>
                                 )} */}
                                 {showOtp && !showRoleDropdown && (
-                                    <button type="submit" className="btn btn-gradient !mt-6 w-full border-0 uppercase shadow-[0_10px_20px_-10px_rgba(199, 94, 255,1)]" onClick={handleLogin}>
+                                    <button type="submit" className="btn btn-gradient !mt-6 w-full border-0 uppercase shadow-[0_10px_20px_-10px_rgba(199, 94, 255,1)]" onClick={handleLogin} >
                                         Verify OTP
                                     </button>
                                 )}

@@ -981,6 +981,21 @@ width: 98% !important;
  }
 
 
+.mantine-1jqub9a{
+    stroke:#FFD700 !important;
+    fill:#FFD700 !important;
 
+}
+.mantine-bjxshs{
+    stroke: #FFD700 !important;
+    fill: #FFD700 !important;
+}
 
-
+.Feedback-popup{
+    width:14% !important;
+    /* height:% !important; */
+}
+.inline-block{
+    display: flex !important;
+    align-items: center !important;
+}

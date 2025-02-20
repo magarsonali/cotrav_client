@@ -9,6 +9,7 @@ import Swal from 'sweetalert2';
 import { Dialog, Transition } from '@headlessui/react';
 import IconX from '../../../components/Icon/IconX';
 import { FaCheck, FaPlane, FaStar } from 'react-icons/fa';
+import { Rating } from '@mantine/core';
 interface Passenger {
     people_cid: string;
     people_name: string;
@@ -105,6 +106,7 @@ type FeedbackDetails = {
     created: string;
     modified: string;
     issue_types: string;
+    user_type:string;
     // feedback_detail: string;
     feedback_comment: string;
     feedback_detail: string
@@ -151,6 +153,7 @@ const ActiveUnassignedFlightDetail: React.FC = () => {
 
     const spoc_id = localStorage.getItem('spoc_id');
     const [modal3, setModal3] = useState(false);
+    const [modal2, setModal2] = useState(false);
     const [booking_ids, setBooking_id] = useState('');
     const [feedbackTypes, setFeedbackTypes] = useState<FeedbackType[]>([]);
     const [feedbackDetails, setFeedbackDetails] = useState<FeedbackDetails[]>([]);
@@ -676,6 +679,7 @@ const ActiveUnassignedFlightDetail: React.FC = () => {
     };
     const handleClear = () => {
         setModal3(false);
+        setModal2(false);
         setModal1(false);
         setInputValues({
             //   fromdate: '',
@@ -1050,7 +1054,7 @@ const ActiveUnassignedFlightDetail: React.FC = () => {
                                                             <tr>
                                                                 <td className="text-sm title">Rating</td>
                                                                 <td className="text-xs">
-                                                                    {userFeedback.some((feedback) => feedback.user_id !== spoc_id) || userFeedback.length === 0 ? (
+                                                                    {userFeedback.every((feedback) => feedback.user_id !== spoc_id) || userFeedback.length === 0 ? (
                                                                         <div className="flex gap-4">
                                                                             {[1, 2, 3, 4, 5].map((starValue) => (
                                                                                 <FaStar
@@ -1082,7 +1086,7 @@ const ActiveUnassignedFlightDetail: React.FC = () => {
                                                                 <tr>
                                                                     <td className="text-sm title">Issue Type</td>
                                                                     <td className="text-xs">
-                                                                        {userFeedback.some((feedback) => feedback.user_id !== spoc_id) || userFeedback.length === 0 ? (
+                                                                        {userFeedback.every((feedback) => feedback.user_id !== spoc_id) || userFeedback.length === 0 ? (
                                                                             <select id="ctnSelect1" className="form-select text-white-dark" onChange={(e) => setSelectedFeedback(e.target.value)}>
                                                                                 <option value="">--Select One--</option>
                                                                                 {feedbackTypes.map((feedback, index) => (
@@ -1106,7 +1110,7 @@ const ActiveUnassignedFlightDetail: React.FC = () => {
                                                                 <tr>
                                                                     <td className="text-sm title">Reason</td>
                                                                     <td className="text-xs">
-                                                                        {userFeedback.some((feedback) => feedback.user_id !== spoc_id) || userFeedback.length === 0 ? (
+                                                                        {userFeedback.every((feedback) => feedback.user_id !== spoc_id) || userFeedback.length === 0 ? (
                                                                             <select id="ctnSelect2" className="form-select text-white-dark" onChange={(e) => setSelectedFeedbackDetails(e.target.value)}>
                                                                                 <option value="">--Select One--</option>
                                                                                 {feedbackDetails.map((detail, index) => (
@@ -1161,13 +1165,104 @@ const ActiveUnassignedFlightDetail: React.FC = () => {
                                 </div>
                             </Dialog>
                         </Transition>
-                    </div><div>
-                        <div>
+                    </div>
+                    <div className="mb-1">
+                        <Transition appear show={modal2} as={Fragment}>
+                            <Dialog as="div" open={modal2} onClose={() => setModal2(true)}>
+                                <Transition.Child
+                                    as={Fragment}
+                                    enter="ease-out duration-300"
+                                    enterFrom="opacity-0"
+                                    enterTo="opacity-100"
+                                    leave="ease-in duration-200"
+                                    leaveFrom="opacity-100"
+                                    leaveTo="opacity-0"
+                                >
+                                    <div className="fixed inset-0" />
+                                </Transition.Child>
+                                <div className="fixed inset-0 z-[999] overflow-y-auto bg-[black]/60">
+                                    <div className="testste flex min-h-screen items-start justify-center px-4" style={{ width: '100%', margin: 'auto' }}>
+                                        <Transition.Child
+                                            as={Fragment}
+                                            enter="ease-out duration-300"
+                                            enterFrom="opacity-0 scale-95"
+                                            enterTo="opacity-100 scale-100"
+                                            leave="ease-in duration-200"
+                                            leaveFrom="opacity-100 scale-100"
+                                            leaveTo="opacity-0 scale-95"
+                                        >
+                                            <Dialog.Panel as="div" className="panel my-8 w-full max-w-2xl overflow-hidden rounded-lg border-0 p-0 text-black dark:text-white-dark">
+                                                <div className="flex items-center justify-between bg-[#fbfbfb] px-5 py-3 dark:bg-[#121c2c]">
+                                                    <div className="text-sm font-bold">Employee Feedback </div>
+                                                    <button type="button" className="text-white-dark hover:text-dark" style={{ color: 'red' }} onClick={() => handleClear()}>
+                                                        <IconX />
+                                                    </button>
+                                                </div>
+                                                <div className="p-5 space-y-5">
+                                                    <div className="overflow-x-auto">
+                                                        <table className="table-auto w-full border-collapse border border-gray-300">
+                                                            {/* Table Header */}
+                                                            <thead>
+                                                                <tr className="bg-gray-100">
+                                                                    <th className="border border-gray-300 text-xs px-4 py-2">User Type</th>
+                                                                    <th className="border border-gray-300 text-xs px-4 py-2">User Name</th>
+                                                                    <th className="border border-gray-300 text-xs px-4 py-2">User ID</th>
+                                                                    <th className="border border-gray-300 text-xs px-4 py-2">Rating</th>
+                                                                    <th className="border border-gray-300 text-xs px-4 py-2">Issue Type</th>
+                                                                    <th className="border border-gray-300 text-xs px-4 py-2">Reason</th>
+                                                                    <th className="border border-gray-300 text-xs px-4 py-2">Remark</th>
+                                                                </tr>
+                                                            </thead>
+                                                            {/* Table Body */}
+                                                            <tbody>
+                                                            {userFeedback.filter((feedback: any) => feedback.user_type === 'employee')
+                                                            .map((feedback: any) => (
+                                                                        <tr key={index} className="hover:bg-gray-50">
+                                                                            <td className="border border-gray-300 text-xs px-4 py-2">{feedback.user_type}</td>
+                                                                            <td className="border border-gray-300 text-xs px-4 py-2">{feedback.user_name}</td>
+                                                                            <td className="border border-gray-300 text-xs px-4 py-2">{feedback.user_id}</td>
+                                                                            <td className="border border-gray-300 text-xs px-4 py-2">
+                                                                                <div className="flex gap-1 justify-center">
+                                                                                    {[1, 2, 3, 4, 5].map((starValue) => (
+                                                                                        <FaStar
+                                                                                            key={starValue}
+                                                                                            size={16}
+                                                                                            color={starValue <= Number(feedback.rating) ? '#FFD700' : '#C0C0C0'}
+                                                                                        />
+                                                                                    ))}
+                                                                                </div>
+                                                                            </td>
+                                                                            <td className="border border-gray-300 text-xs px-4 py-2">
+                                                                                {feedback.rating !== '5' ? feedback.issue_types : 'N/A'}
+                                                                            </td>
+                                                                            <td className="border border-gray-300 text-xs px-4 py-2">
+                                                                                {feedback.rating !== '5' ? feedback.feedback_detail : 'N/A'}
+                                                                            </td>
+                                                                            <td className="border border-gray-300 text-xs px-4 py-2">{feedback.comment}</td>
+                                                                        </tr>
+                                                                    ))}
 
+                                                            </tbody>
+                                                        </table>
+                                                    </div>
+                                                    {/* Close Button */}
 
-                        </div>
+                                                    <div className="mt-8 flex items-center justify-end">
+                                                        <button type="button" className="btn btn-danger" onClick={handleClear}>
+                                                            Close
+                                                        </button>
+                                                    </div>
 
-                    </div></>
+                                                </div>
+
+                                            </Dialog.Panel>
+                                        </Transition.Child>
+                                    </div>
+                                </div>
+                            </Dialog>
+                        </Transition>
+                    </div>
+                   </>
             )}
             <div className=" flex-wrap justify-center ">
                 <div className="mb-1">
@@ -1253,7 +1348,7 @@ const ActiveUnassignedFlightDetail: React.FC = () => {
                             </div>
                             <div>
                                 {Data.departure_date && (Data.status == 'Assigned' || Data.status == 'Invoice Created') && new Date() > new Date(Data.departure_date.toString()) && (
-                                    <div>
+                              
                                         <div className="flex md:items-center md:flex-row flex-col">
                                             <div className="ltr:ml-auto rtl:mr-auto flex gap-2">
                                                 {userFeedback.every((feedback) => feedback.user_id !== spoc_id) || userFeedback.length === 0 ? (
@@ -1263,19 +1358,25 @@ const ActiveUnassignedFlightDetail: React.FC = () => {
                                                 ) : (
                                                     <div className="flex buttonmargin" onClick={() => setModal3(true)}>
                                                         <label htmlFor="horizontalPassword" className="mb-0 sm:w-1/2 sm:ltr:mr-2 rtl:ml-2 mt-1  text-xs">
-                                                            User Rating
+                                                            Your Rating
                                                         </label>
-                                                        {[1, 2, 3, 4, 5].map((starValue) => (
-                                                            <FaStar
-                                                                key={starValue}
-                                                                size={15}
-                                                                color={starValue <= Number(userFeedback.filter((feedback: any) => feedback.user_id === spoc_id).map((feedback: any) => feedback.rating)[0]) ? '#FFD700' : '#C0C0C0'} />
-                                                        ))}
+                                                       <Rating value={Number(userFeedback.filter((feedback: any) => feedback.user_id === spoc_id).map((feedback: any) => feedback.rating)[0])} readOnly size='xs' style={{alignItems:'center'}}/>
                                                     </div>
                                                 )}
                                             </div>
+                                            <div className='rtl:mr-auto flex gap-2 ml-1'>
+                                                    {userFeedback.some((feedback) => feedback.user_type === 'employee') && (
+                                                        <div className="flex buttonmargin " onClick={() => setModal2(true)}>
+                                                            <label htmlFor="horizontalPassword" className="  mb-0 sm:w-1/2 sm:ltr:mr-1 rtl:ml-1 mt-1  text-xs" style={{marginRight:'1.25rem'}}>
+                                                                Passenger Rating
+                                                            </label>
+                                                           <Rating value={Number(userFeedback.filter((feedback: any) => feedback.user_type === 'employee').map((feedback: any) => feedback.average_rating)[0])} readOnly fractions={2} size='xs' style={{alignItems:'center'}}/>
+                                                        </div>
+                                                    )
+                                                    }
+                                                </div>
                                         </div>
-                                    </div>
+                                    
                                 )}
                             </div>
                         </div>

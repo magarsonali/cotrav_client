@@ -1312,8 +1312,9 @@ const Train : React.FC = () => {
                                                 const Rejectbooking = () => {
                                                   const id = rowData.id;
                                                   // const Createdby = row;
+                                                  const { status_tv } = rowData;
                                                   const { created_type } = rowData
-                                                  if (created_type === 'spoc' || created_type === 'Spoc') {
+                                                  if ((created_type === 'spoc' || created_type === 'Spoc')|| status_tv == 'Accepted' ) {
                                                     return null; // Hide the Cancel button
                                                   }
                                                   return (
@@ -1334,7 +1335,7 @@ const Train : React.FC = () => {
                                                   return (
                                                     <div className="table-row">
                                                       <span className="label">Cancel Booking</span>
-                                                      {/* <span className="data">{formatDateTime(row.pickup_location)}</span> */}
+                                                      <span className="data">{Rejectbooking()}</span>
                                                     </div>
                                                   );
                                                 } else {

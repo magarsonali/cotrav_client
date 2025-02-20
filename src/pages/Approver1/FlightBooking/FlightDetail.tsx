@@ -25,6 +25,7 @@ interface Passenger {
     // Add other properties if needed
 }
 interface PackageData {
+    status_auth_taxivaxi: string;
     spoc_comment: string;
     taxivaxi_reject_time: string;
     comment_taxivaxi: string;
@@ -395,7 +396,7 @@ const ActiveUnassignedFlightDetail: React.FC = () => {
                                     </button>
                                 </>
                             )}
-                            {Data.status == 'Approved' && rowData.status_auth_taxivaxi == '0' && approver1_admin_id !== '1' && (
+                            {Data.status == 'Approved' && Data.status_auth_taxivaxi == '0' && approver1_admin_id !== '1' && (
                                 <>
                                     <button type="submit" className="btn btn-outline-danger" onClick={() => setModal1(true)}>
                                         Reject

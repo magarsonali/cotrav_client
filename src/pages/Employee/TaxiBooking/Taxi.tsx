@@ -1437,13 +1437,14 @@ const Taxi: React.FC = () => {
                                                             },
                                                         },
                                                         {
-                                                            accessor: 'cancel_booking', title: 'Cancel Booking', sortable: true, render: (row) => {
+                                                            accessor: 'cancel_booking', title: 'Cancel Booking', sortable: true, render: (rowData) => {
                                                               const isMobileView = window.innerWidth <= 768;
                                                               const Rejectbooking = () => {
-                                                                const id = row.booking_id;
+                                                                const id = rowData.booking_id;
                                                                 // const Createdby = row;
-                                                                const { created_type } = row
-                                                                if (created_type === 'spoc' || created_type === 'Spoc') {
+                                                                const { created_type } = rowData;
+                                                                const { status_tv } = rowData;
+                                                                if ((created_type === 'spoc' || created_type === 'Spoc')||  status_tv == 'Accepted' ) {
                                                                   return null; // Hide the Cancel button
                                                                 }
                                                                 return (
@@ -1453,7 +1454,7 @@ const Taxi: React.FC = () => {
                                                                   //   </p>
                               
                                                                   // ) : (
-                                                                    <button className="btn btn-danger datatable-icon danger" onClick={() => handleCancelspoc(row)}>
+                                                                    <button className="btn btn-danger datatable-icon danger" onClick={() => handleCancelspoc(rowData)}>
                                                                       Cancel
                                                                     </button>
                                                                   // )
@@ -1464,7 +1465,7 @@ const Taxi: React.FC = () => {
                                                                 return (
                                                                   <div className="table-row">
                                                                     <span className="label">Cancel Booking</span>
-                                                                    <span className="data">{formatDateTime(row.pickup_location)}</span>
+                                                                    <span className="data">{Rejectbooking()}</span>
                                                                   </div>
                                                                 );
                                                               } else {

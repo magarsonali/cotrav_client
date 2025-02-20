@@ -37,6 +37,7 @@ interface Company {
     status: string;
 }
 interface PackageData {
+    status_auth_taxivaxi: string;
     ticket: string | undefined;
     created: string;
     user_contact: string;
@@ -483,7 +484,7 @@ const ActiveUnassignedBusDetails: React.FC = () => {
                                     </button>
                                 </>
                             )}
-                            {Data.booking_status == 'Approved' && rowData.status_auth_taxivaxi == '0' && (
+                            {Data.booking_status == 'Approved' && Data.status_auth_taxivaxi == '0' && (
                                 <>
                                     <button type="submit" className="btn btn-outline-danger" onClick={() => setModal1(true)}>
                                         Reject

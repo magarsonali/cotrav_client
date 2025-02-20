@@ -1098,9 +1098,10 @@ const handleClear=()=>{
                                     </div>
                                   );
                                 } else {
-                                  return <button className="btn btn-primary details-button" style={{ backgroundColor: '#785eff' }} onClick={() => handleActionClick(rowData)}>
+                                  return <><button className="btn btn-primary details-button" style={{ backgroundColor: '#785eff' }} onClick={() => handleActionClick(rowData)}>
                                     Details
-                                  </button>; // or return an empty string, or a different JSX element
+                                  </button>
+                                  </>; // or return an empty string, or a different JSX element
                                 }
                               },
 
@@ -1291,7 +1292,7 @@ const handleClear=()=>{
                                     return <span style={{ color: 'Orange' }}>Pending</span>;
                                   }
                                   else if (rowData.status_tv === 'Accepted') {
-                                    return <><span style={{ color: 'blue' }}>Accepted</span><p>({rowData.taxivaxi_accept_time === '0000-00-00 00:00:00' || rowData.taxivaxi_accept_time === 'NA' || rowData.taxivaxi_accept_time === null ? 'NA' : formatDate(rowData.taxivaxi_assign_time)})</p></>;
+                                    return <><span style={{ color: 'blue' }}>Accepted</span><p>({rowData.taxivaxi_accept_time === '0000-00-00 00:00:00' || rowData.taxivaxi_accept_time === 'NA' || rowData.taxivaxi_accept_time === null ? 'NA' : formatDate(rowData.taxivaxi_accept_time)})</p></>;
                                   } else if (rowData.status_tv === 'NA') {
                                     return <span style={{ color: 'orange' }}>Pending</span>;
                                   }
@@ -1311,13 +1312,14 @@ const handleClear=()=>{
 
                             },
                             {
-                              accessor: 'cancel_booking', title: 'Cancel Booking', sortable: true, render: (row) => {
+                              accessor: 'cancel_booking', title: 'Cancel Booking', sortable: true, render: (rowData) => {
                                 const isMobileView = window.innerWidth <= 768;
                                 const Rejectbooking = () => {
-                                  const id = row.booking_id;
+                                  const id = rowData.booking_id;
                                   // const Createdby = row;
-                                  const { created_type } = row
-                                  if (created_type === 'spoc' || created_type === 'Spoc') {
+                                  const { created_type } = rowData;
+                                  const { status_tv } = rowData;
+                                  if ((created_type === 'spoc' || created_type === 'Spoc') || status_tv == 'Accepted'  ) {
                                     return null; // Hide the Cancel button
                                   }
                                   return (
@@ -1327,7 +1329,7 @@ const handleClear=()=>{
                                     //   </p>
 
                                     // ) : (
-                                      <button className="btn btn-danger datatable-icon danger" onClick={() => handleCancelspoc(row)}>
+                                      <button className="btn btn-danger datatable-icon danger" onClick={() => handleCancelspoc(rowData)}>
                                         Cancel
                                       </button>
                                     // )
@@ -1338,7 +1340,7 @@ const handleClear=()=>{
                                   return (
                                     <div className="table-row">
                                       <span className="label">Cancel Booking</span>
-                                      <span className="data">{formatDateTime(row.pickup_location)}</span>
+                                      <span className="data">{Rejectbooking()}</span>
                                     </div>
                                   );
                                 } else {

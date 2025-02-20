@@ -17,7 +17,8 @@ import Swal from 'sweetalert2';
 import Flatpickr from 'react-flatpickr';
 import { format } from 'date-fns'; // Import date-fns to handle date formatting
 import 'flatpickr/dist/flatpickr.css';
-
+import { Rating,Popover,Text } from '@mantine/core';
+import { FaStar } from 'react-icons/fa';
 interface RowData {
   [key: string]: string;
   reference_no: string;
@@ -61,7 +62,14 @@ interface Comments {
 interface VisibleButtons {
   [key: string]: boolean;
 }
-
+type Feedback = {
+  name: string;
+  rating: number;
+};
+interface RatingWithFeedbackProps {
+  value: number;
+  feedbacks: Feedback[];
+}
 const Train: React.FC = () => {
   useAuth();
   const dispatch = useDispatch();
@@ -1260,6 +1268,49 @@ const Train: React.FC = () => {
     if (!text) return ""; // Return empty string if text is null or undefined
     return String(text).replace(/,/g, '<br/>');
 };
+const parseFeedback = (feedbackString: string): Feedback[] => {
+  if (!feedbackString) return [];
+  return feedbackString.split(",").map((entry) => {
+    const match = entry.match(/(.*) \((\d+)\)/);
+    return match ? { name: match[1].trim(), rating: parseInt(match[2]) } : null;
+  }).filter(Boolean) as Feedback[];
+};
+const RatingWithFeedback: React.FC<RatingWithFeedbackProps> = ({ value, feedbacks }) => {
+  const [opened, setOpened] = useState(false);
+
+  return (
+    <Popover
+      opened={opened}
+      onClose={() => setOpened(false)}
+      position="left"
+      withArrow
+      shadow="md"
+    >
+      <Popover.Target>
+        <div
+          className="cursor-pointer"
+          onMouseEnter={() => setOpened(true)}
+          onMouseLeave={() => setOpened(false)}
+        >
+          <Rating fractions={2} value={value} readOnly size="xs" />
+        </div>
+      </Popover.Target>
+      <Popover.Dropdown >
+        {feedbacks.length > 0 ? (
+          feedbacks.map((feedback, index) => (
+            <Text key={index} size="xs">
+              <div className="inline-block">
+                {capitalizeFirstLetter(feedback.name)} &nbsp;:&nbsp;<FaStar color='#FFD700'/>&nbsp;{feedback.rating}
+              </div>
+            </Text>
+          ))
+        ) : (
+          <Text size="sm">No feedback available</Text>
+        )}
+      </Popover.Dropdown>
+    </Popover>
+  );
+};
   return (
     <div>
       <div className="mb-5">
@@ -2442,6 +2493,33 @@ const Train: React.FC = () => {
                               },
 
                             },
+                            {
+                              accessor: 'Rating',
+                             title:'User Rating',
+                              sortable: false,
+                              render: (rowData) => {
+                                const isMobileView = window.innerWidth <= 768;
+                                const Userrating=()=>{
+                                const {average_rating}= rowData;
+                                if (average_rating == null){
+                                  return <>No Rating</>
+                                }else{
+                                  return <RatingWithFeedback value={Number(rowData.average_rating)|| 0} feedbacks={parseFeedback(rowData.userf_name_with_ratings)} />
+                                }
+                              }
+                                if (isMobileView) {
+                                  return (
+                                    <div className="table-row">
+                                      <span className="label">User Rating </span>
+                                      <span className="data">{Userrating()}</span>
+                                    </div>
+                                  );
+                                } else {
+                                 return Userrating(); // or return an empty string, or a different JSX element
+                                }
+                              },
+
+                            },
                           ]}
                           totalRecords={archivedRecords.length}
                           recordsPerPage={pageSize}
@@ -3035,6 +3113,33 @@ const Train: React.FC = () => {
                               },
 
                             },
+                            {
+                              accessor: 'Rating',
+                             title:'User Rating',
+                              sortable: false,
+                              render: (rowData) => {
+                                const isMobileView = window.innerWidth <= 768;
+                                const Userrating=()=>{
+                                const {average_rating}= rowData;
+                                if (average_rating == null){
+                                  return <>No Rating</>
+                                }else{
+                                  return <RatingWithFeedback value={Number(rowData.average_rating)|| 0} feedbacks={parseFeedback(rowData.userf_name_with_ratings)} />
+                                }
+                              }
+                                if (isMobileView) {
+                                  return (
+                                    <div className="table-row">
+                                      <span className="label">User Rating </span>
+                                      <span className="data">{Userrating()}</span>
+                                    </div>
+                                  );
+                                } else {
+                                 return Userrating(); // or return an empty string, or a different JSX element
+                                }
+                              },
+
+                            },
                           ]}
                           totalRecords={unbilledRecords.length}
                           recordsPerPage={pageSize}
@@ -3424,6 +3529,33 @@ const Train: React.FC = () => {
                                 }
                               },
                             },
+                            {
+                              accessor: 'Rating',
+                             title:'User Rating',
+                              sortable: false,
+                              render: (rowData) => {
+                                const isMobileView = window.innerWidth <= 768;
+                                const Userrating=()=>{
+                                const {average_rating}= rowData;
+                                if (average_rating == null){
+                                  return <>No Rating</>
+                                }else{
+                                  return <RatingWithFeedback value={Number(rowData.average_rating)|| 0} feedbacks={parseFeedback(rowData.userf_name_with_ratings)} />
+                                }
+                              }
+                                if (isMobileView) {
+                                  return (
+                                    <div className="table-row">
+                                      <span className="label">User Rating </span>
+                                      <span className="data">{Userrating()}</span>
+                                    </div>
+                                  );
+                                } else {
+                                 return Userrating(); // or return an empty string, or a different JSX element
+                                }
+                              },
+
+                            },
                           ]}
                           totalRecords={pendingRecords.length}
                           recordsPerPage={pageSize}
@@ -3684,6 +3816,33 @@ const Train: React.FC = () => {
                               },
 
                             },
+                            {
+                              accessor: 'Rating',
+                             title:'User Rating',
+                              sortable: false,
+                              render: (rowData) => {
+                                const isMobileView = window.innerWidth <= 768;
+                                const Userrating=()=>{
+                                const {average_rating}= rowData;
+                                if (average_rating == null){
+                                  return <>No Rating</>
+                                }else{
+                                  return <RatingWithFeedback value={Number(rowData.average_rating)|| 0} feedbacks={parseFeedback(rowData.userf_name_with_ratings)} />
+                                }
+                              }
+                                if (isMobileView) {
+                                  return (
+                                    <div className="table-row">
+                                      <span className="label">User Rating </span>
+                                      <span className="data">{Userrating()}</span>
+                                    </div>
+                                  );
+                                } else {
+                                 return Userrating(); // or return an empty string, or a different JSX element
+                                }
+                              },
+
+                            },
                           ]}
                           totalRecords={clearedRecords.length}
                           recordsPerPage={pageSize}
@@ -3931,6 +4090,33 @@ const Train: React.FC = () => {
                               },
 
                             },
+                            {
+                              accessor: 'Rating',
+                             title:'User Rating',
+                              sortable: false,
+                              render: (rowData) => {
+                                const isMobileView = window.innerWidth <= 768;
+                                const Userrating=()=>{
+                                const {average_rating}= rowData;
+                                if (average_rating == null){
+                                  return <>No Rating</>
+                                }else{
+                                  return <RatingWithFeedback value={Number(rowData.average_rating)|| 0} feedbacks={parseFeedback(rowData.userf_name_with_ratings)} />
+                                }
+                              }
+                                if (isMobileView) {
+                                  return (
+                                    <div className="table-row">
+                                      <span className="label">User Rating </span>
+                                      <span className="data">{Userrating()}</span>
+                                    </div>
+                                  );
+                                } else {
+                                 return Userrating(); // or return an empty string, or a different JSX element
+                                }
+                              },
+
+                            },
                           ]}
                           totalRecords={correactionRecords.length}
                           recordsPerPage={pageSize}
@@ -4157,6 +4343,33 @@ const Train: React.FC = () => {
                                   return <button className="btn btn-primary details-button" style={{ backgroundColor: '#785eff' }} onClick={() => handleUnpaidClick(rowData)}>
                                     Details
                                   </button>; // or return an empty string, or a different JSX element
+                                }
+                              },
+
+                            },
+                            {
+                              accessor: 'Rating',
+                             title:'User Rating',
+                              sortable: false,
+                              render: (rowData) => {
+                                const isMobileView = window.innerWidth <= 768;
+                                const Userrating=()=>{
+                                const {average_rating}= rowData;
+                                if (average_rating == null){
+                                  return <>No Rating</>
+                                }else{
+                                  return <RatingWithFeedback value={Number(rowData.average_rating)|| 0} feedbacks={parseFeedback(rowData.userf_name_with_ratings)} />
+                                }
+                              }
+                                if (isMobileView) {
+                                  return (
+                                    <div className="table-row">
+                                      <span className="label">User Rating </span>
+                                      <span className="data">{Userrating()}</span>
+                                    </div>
+                                  );
+                                } else {
+                                 return Userrating(); // or return an empty string, or a different JSX element
                                 }
                               },
 
@@ -4400,6 +4613,33 @@ const Train: React.FC = () => {
                                   return <button className="btn btn-primary details-button" style={{ backgroundColor: '#785eff' }} onClick={() => handlePaidClick(rowData)}>
                                     Details
                                   </button>; // or return an empty string, or a different JSX element
+                                }
+                              },
+
+                            },
+                            {
+                              accessor: 'Rating',
+                             title:'User Rating',
+                              sortable: false,
+                              render: (rowData) => {
+                                const isMobileView = window.innerWidth <= 768;
+                                const Userrating=()=>{
+                                const {average_rating}= rowData;
+                                if (average_rating == null){
+                                  return <>No Rating</>
+                                }else{
+                                  return <RatingWithFeedback value={Number(rowData.average_rating)|| 0} feedbacks={parseFeedback(rowData.userf_name_with_ratings)} />
+                                }
+                              }
+                                if (isMobileView) {
+                                  return (
+                                    <div className="table-row">
+                                      <span className="label">User Rating </span>
+                                      <span className="data">{Userrating()}</span>
+                                    </div>
+                                  );
+                                } else {
+                                 return Userrating(); // or return an empty string, or a different JSX element
                                 }
                               },
 

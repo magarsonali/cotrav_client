@@ -202,7 +202,7 @@ const ActiveUnassignedFlightDetail: React.FC = () => {
             }
             const reference_no = reference;
             const booking_id = booking_ids;
-            const user_type = 'spoc';
+            const user_type = 'employee';
 
             const formData = new URLSearchParams();
             formData.append('access_token', access_token);
@@ -759,7 +759,7 @@ const ActiveUnassignedFlightDetail: React.FC = () => {
                                                             <tr>
                                                                 <td className="text-sm title">Rating</td>
                                                                 <td className="text-xs">
-                                                                    {userFeedback.some((feedback) => feedback.user_id !== employee_id) || userFeedback.length === 0 ? (
+                                                                    {userFeedback.every((feedback) => feedback.user_id !== employee_id) || userFeedback.length === 0 ? (
                                                                         <div className="flex gap-4">
                                                                             {[1, 2, 3, 4, 5].map((starValue) => (
                                                                                 <FaStar
@@ -790,7 +790,7 @@ const ActiveUnassignedFlightDetail: React.FC = () => {
                                                                 <tr>
                                                                     <td className="text-sm title">Issue Type</td>
                                                                     <td className="text-xs">
-                                                                        {userFeedback.some((feedback) => feedback.user_id !== employee_id) || userFeedback.length === 0 ? (
+                                                                        {userFeedback.every((feedback) => feedback.user_id !== employee_id) || userFeedback.length === 0 ? (
                                                                             <select id="ctnSelect1" className="form-select text-white-dark" onChange={(e) => setSelectedFeedback(e.target.value)}>
                                                                                 <option value="">--Select One--</option>
                                                                                 {feedbackTypes.map((feedback, index) => (
@@ -817,7 +817,7 @@ const ActiveUnassignedFlightDetail: React.FC = () => {
                                                                 <tr>
                                                                     <td className="text-sm title">Reason</td>
                                                                     <td className="text-xs">
-                                                                        {userFeedback.some((feedback) => feedback.user_id !== employee_id) || userFeedback.length === 0 ? (
+                                                                        {userFeedback.every((feedback) => feedback.user_id !== employee_id) || userFeedback.length === 0 ? (
                                                                             <select
                                                                                 id="ctnSelect2"
                                                                                 className="form-select text-white-dark"
@@ -863,7 +863,7 @@ const ActiveUnassignedFlightDetail: React.FC = () => {
                                                         </tbody>
                                                     </table>
 
-                                                    {userFeedback.some((feedback) => feedback.user_id !== employee_id) && (
+                                                    {userFeedback.every((feedback) => feedback.user_id !== employee_id) && (
                                                         <div className="mt-8 flex items-center justify-end">
                                                             <button type="button" className="btn btn-danger" onClick={() => handleClear()}>
                                                                 Close
