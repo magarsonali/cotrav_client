@@ -825,7 +825,7 @@ const handleClear=()=>{
 
         </div>
         <div className="mb-5">
-          {(employee_admin_id == '76' || employee_admin_id == '231' || employee_admin_id == '232')&& is_bus && (
+          { is_bus && (
             <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5 mt-6">
               <div className="ltr:ml-auto rtl:mr-auto">
                 <button className="btn btn-success button_color test2 mr-2 w-auto" onClick={handleAdd}>
