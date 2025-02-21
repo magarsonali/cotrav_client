@@ -7,70 +7,30 @@ const NotFound = lazy(() => import('../pages/Pages/NotFound'));
 //ADMIN
 const Admindashboard = lazy (() => import('../pages/Admin/AdminDashboard'));
 const AdminTaxi = lazy(() => import('../pages/Admin/TaxiBooking/Taxi'));
-const AdminAssignedTaxi= lazy(() => import ('../pages/Admin/TaxiBooking/ActiveAssignedTaxiDetail'));
 const AdminUnassignedTaxi= lazy(() => import ('../pages/Admin/TaxiBooking/TaxiDetails'));
-const AdminArchivedTaxi= lazy(() => import ('../pages/Admin/TaxiBooking/ArchivedTaxiDetail'));
-const AdminCancelledTaxi= lazy(() => import ('../pages/Admin/TaxiBooking/CancelledTaxiDetail'));
 const AdminTaxiInvoiceDetails= lazy(() => import ('../pages/Admin/TaxiBooking/TaxiInvoiceDetails'));
-const AdminPendingAdminTaxi= lazy(() => import ('../pages/Admin/TaxiBooking/PendingAdminApproverTaxiDetail'));
-const AdminClearForBillingTaxi= lazy(() => import ('../pages/Admin/TaxiBooking/ClearForBillingTaxiDetail'));
-const AdminUnderCorreactionTaxi= lazy(() => import ('../pages/Admin/TaxiBooking/UnderCorreactionTaxiDetail'));
-const AdminUnpaidTaxi= lazy(() => import ('../pages/Admin/TaxiBooking/UnpaidTaxiDetail'));
-const AdminPaidTaxi= lazy(() => import ('../pages/Admin/TaxiBooking/PaidTaxiDetail'));
 const AdminSearchTaxi= lazy(() => import ('../pages/Admin/TaxiBooking/Search'));
 
 const AdminBus = lazy(() => import('../pages/Admin/BusBooking/Bus'));
-const AdminAssignedBus = lazy (() => import('../pages/Admin/BusBooking/ActiveAssignedBusDetail'));
 const AdminBusDetails =lazy (() => import('../pages/Admin/BusBooking/Bus Details'));
-const AdminArchivedBus =lazy (() => import ('../pages/Admin/BusBooking/ArchivedBusDetail'));
-const AdminCancelledBus = lazy (() => import('../pages/Admin/BusBooking/CancelledBusDetail'));
-const AdminPendingAdminBus = lazy(() => import('../pages/Admin/BusBooking/PendingAdminApprovalBusDetail'));
 const AdminBusInvoiceDetail = lazy(() => import('../pages/Admin/BusBooking/BusInvoiceDetail'));
-const AdminClearForBillingBus = lazy(() => import('../pages/Admin/BusBooking/ClearForBillingBusDetail'));
-const AdminUnderCorreactionBus = lazy(() => import('../pages/Admin/BusBooking/UnderCorreactionBusDetail'));
-const AdminUnPaidBus = lazy(() => import('../pages/Admin/BusBooking/UnpaidBusDetail'));
-const AdminPaidBus = lazy(() => import('../pages/Admin/BusBooking/PaidBusDetail'));
 const AdminSearchBus= lazy(() => import ('../pages/Admin/BusBooking/SearchBus'));
 // const AdminSerchBusDetails = lazy(()=> import('../pages/Admin/BusBooking/SerachBusDetails'));
 
 const AdminTrain = lazy(() => import('../pages/Admin/TrainBooking/Train'));
-const AdminAssignedTrain = lazy (() => import('../pages/Admin/TrainBooking/ActiveAssignedTrainDetail'));
 const AdminTrainDetail =lazy (() => import('../pages/Admin/TrainBooking/TrainDetails'));
-const AdminArchivedTrain =lazy (() => import ('../pages/Admin/TrainBooking/ArchivedTrainDetail'));
-const AdminCancelledTrain= lazy (() => import('../pages/Admin/TrainBooking/CancelledTrainDetail'));
-const AdminPendingAdminTrain= lazy(() => import('../pages/Admin/TrainBooking/PendingAdminApprovalTrainDetail'));
 const AdminTrainInvoiceDetail = lazy(() => import('../pages/Admin/TrainBooking/TrainInvoiceDetail'));
-const AdminClearForBillingTrain = lazy(() => import('../pages/Admin/TrainBooking/ClearForBillingTrainDetail'));
-const AdminUnderCorreactionTrain = lazy(() => import('../pages/Admin/TrainBooking/UnderCorreactionTraindetail'));
-const AdminUnpaidTrain = lazy(() => import('../pages/Admin/TrainBooking/UnpaidTrainDetail'));
-const AdminPaidTrain = lazy(() => import('../pages/Admin/TrainBooking/PaidTraindetail'));
 const AdminSearchTrain= lazy(() => import ('../pages/Admin/TrainBooking/SearchTrain'));
 // const AdminSearchTrainDetails =lazy(()=> import('../pages/Admin/TrainBooking/SearchTrainDeatils'))
 
 const AdminHotel = lazy(() => import('../pages/Admin/HotelBooking/Hotel'));
-const AdminAssignedHotel = lazy (() => import('../pages/Admin/HotelBooking/ActiveAssignedHoteldetail'));
 const AdminHotelDetail=lazy (() => import('../pages/Admin/HotelBooking/HotelDetail'));
-const AdminArchivedHotel =lazy (() => import ('../pages/Admin/HotelBooking/ArchivedHotelDetail'));
-const AdminCancelledHotel = lazy (() => import('../pages/Admin/HotelBooking/CancelledHoteldetail'));
-const AdminPendingAdminHotel= lazy(() => import('../pages/Admin/HotelBooking/PendingAdminHotelDetail'));
 const AdminHotelInvoiceDetail = lazy(() => import('../pages/Admin/HotelBooking/HotelInvoiceDetail'));
-const AdminClearForBillingHotel = lazy(() => import('../pages/Admin/HotelBooking/ClearForBillingHotelDetail'));
-const AdminUnderCorreactionHotel = lazy(() => import('../pages/Admin/HotelBooking/UnderCorreactionHotelDetail'));
-const AdminUnPaidHotel = lazy(() => import('../pages/Admin/HotelBooking/UnpaidHotelDetail'));
-const AdminPaidHotel = lazy(() => import('../pages/Admin/HotelBooking/PaidHotelDetail'));
 const AdminSearchHotel= lazy(() => import ('../pages/Admin/HotelBooking/SearchHotel'));
 
 const AdminFlight = lazy(() => import('../pages/Admin/FlightBooking/Flight'));
-const AdminAssignedFlight = lazy (() => import('../pages/Admin/FlightBooking/ActiveAssignedFlightDetail'));
 const AdminFlightDetail =lazy (() => import('../pages/Admin/FlightBooking/FlightDetail'));
-const AdminArchivedFlight =lazy (() => import ('../pages/Admin/FlightBooking/ArchivedFlightDetail'));
-const AdminCancelledFlight= lazy (() => import('../pages/Admin/FlightBooking/CancelledFlightDetail'));
 const AdminFlightInvoiceDetail= lazy(() => import('../pages/Admin/FlightBooking/FlightInvoiceDetail'));
-const AdminPendingSpocFlight= lazy(() => import('../pages/Admin/FlightBooking/PendingAdminApprovalFlightDetail'));
-const AdminClearForBillingFlight = lazy(() => import('../pages/Admin/FlightBooking/ClearForBillingFlightDetail'));
-const AdminUnderCorreactionFlight = lazy(() => import('../pages/Admin/FlightBooking/UnderCorreactionFlightDeatil'));
-const AdminUnPaidFlight = lazy(() => import('../pages/Admin/FlightBooking/UnpaidFlightDetail'));
-const AdminPaidFlight = lazy(() => import('../pages/Admin/FlightBooking/PaidFlightDetail'));
 const AdminSearchFlight= lazy(() => import ('../pages/Admin/FlightBooking/SearchFlight'));
 
 const AdminAssessmentCode = lazy (() => import('../pages/Admin/AssessmentCode'));
@@ -85,68 +45,34 @@ const AdminSpoc = lazy (() => import('../pages/Admin/Spoc'));
 //SPOC 
 const Dashborad_spoc = lazy(() => import('../pages/Spoc/Dashborad'));
 const Spoc_Taxi = lazy(() => import('../pages/Spoc/TaxiBooking/Taxi'));
-const Spoc_AssignedTaxi = lazy(() => import('../pages/Spoc/TaxiBooking/ActiveAssignTaxiDetails'));
 const Spoc_TaxiDetail = lazy(() => import('../pages/Spoc/TaxiBooking/TaxiDetail'));
-const Spoc_ArchivedTaxi = lazy(() => import('../pages/Spoc/TaxiBooking/ArchiveTaxiDetails'));
-const Spoc_CancelTaxi = lazy(() => import('../pages/Spoc/TaxiBooking/CancelTaxiDetails'));
-const Spoc_adminApproverTaxi = lazy(() => import('../pages/Spoc/TaxiBooking/PendingAdminTaxiDetails'));
 const Spoc_TaxiInvoiceDetail = lazy(() => import('../pages/Spoc/TaxiBooking/TaxiInvoiceDetail'));
-const Spoc_UndercorrelationTaxi = lazy(() => import('../pages/Spoc/TaxiBooking/UnderCorreationTaxiDetails'));
 const Spoc_ClearedForBillingTaxi = lazy(() => import('../pages/Spoc/TaxiBooking/SeachTaxi'));
-const Spoc_UnpaidTaxi = lazy(() => import('../pages/Spoc/TaxiBooking/UnpaidTaxiDetails'));
-const Spoc_PaidTaxi = lazy(() => import('../pages/Spoc/TaxiBooking/PaidTaxiDetails'));
 const AddTaxiBooking = lazy(()=> import('../pages/Spoc/TaxiBooking/AddTaxiBooking'));
 const Spoc_Employee = lazy(()=> import('../pages/Spoc/Employee'));
 
 const Spoc_Bus = lazy(() => import('../pages/Spoc/BusBooking/Bus'));
-const Spoc_AssignedBus = lazy(() => import('../pages/Spoc/BusBooking/ActiveAssignedBusDetails'));
 const Spoc_BusDetail = lazy(() => import('../pages/Spoc/BusBooking/BusDetail'));
-const Spoc_ArchivedBus = lazy(() => import('../pages/Spoc/BusBooking/ArchiveBusDetails'));
 const Spoc_CancelBus = lazy(() => import('../pages/Spoc/BusBooking/SearchBus'));
-const Spoc_adminApproverBus = lazy(() => import('../pages/Spoc/BusBooking/PendingAdminBusDetails'));
 const Spoc_BusInvoiceDetail = lazy(() => import('../pages/Spoc/BusBooking/BusInvoiceDetail'));
-const Spoc_UndercorrelationBus = lazy(() => import('../pages/Spoc/BusBooking/UnderCorreationBusDetails'));
-const Spoc_ClearedForBillingBus = lazy(() => import('../pages/Spoc/BusBooking/ClearedForBiilingBusDetails'));
-const Spoc_UnpaidBus = lazy(() => import('../pages/Spoc/BusBooking/UnpaidBusDetails'));
-const Spoc_PaidBus = lazy(() => import('../pages/Spoc/BusBooking/PaidBusDetails'));
 const AddBusBooking = lazy(()=> import('../pages/Spoc/BusBooking/AddBusBooking'));
 
 const Spoc_Hotel = lazy(() => import('../pages/Spoc/HotelBooking/Hotel'));
-const Spoc_AssignedHotel = lazy(() => import('../pages/Spoc/HotelBooking/ActiveAssignedHotelDetails'));
 const Spoc_HotelDetail = lazy(() => import('../pages/Spoc/HotelBooking/HotelDetail'));
-const Spoc_ArchivedHotel = lazy(() => import('../pages/Spoc/HotelBooking/ArchiveHotelDetails'));
-const Spoc_CancelHotel = lazy(() => import('../pages/Spoc/HotelBooking/CancelHotelDetails'));
-const Spoc_adminApproverHotel = lazy(() => import('../pages/Spoc/HotelBooking/PendingAdminHotelDetails'));
 const Spoc_HotelInvoiceDetail = lazy(() => import('../pages/Spoc/HotelBooking/HotelInvoiceDetail'));
-const Spoc_UndercorrelationHotel = lazy(() => import('../pages/Spoc/HotelBooking/UnderCorreationHotelDetaails'));
-const Spoc_ClearedForBillingHotel = lazy(() => import('../pages/Spoc/HotelBooking/ClearedForBillingHotelDetails'));
-const Spoc_UnpaidHotel = lazy(() => import('../pages/Spoc/HotelBooking/UnpaidHotelDetails'));
 const Spoc_PaidHotel = lazy(() => import('../pages/Spoc/HotelBooking/SearchHotel'));
 const AddHotelBooking = lazy(()=> import('../pages/Spoc/HotelBooking/AddHotelBooking'));
 
 const Spoc_Train = lazy(() => import('../pages/Spoc/TrainBooking/Train'));
-const Spoc_AssignedTrain = lazy(() => import('../pages/Spoc/TrainBooking/ActiveAssigneTrainDetails'));
 const Spoc_TrainDetail = lazy(() => import('../pages/Spoc/TrainBooking/TrainDetail'));
 const Spoc_ArchivedTrain = lazy(() => import('../pages/Spoc/TrainBooking/TrainInvoiceDetail'));
-const Spoc_CancelTrain = lazy(() => import('../pages/Spoc/TrainBooking/CancelTrainDetails'));
 const Spoc_adminApproverTrain = lazy(() => import('../pages/Spoc/TrainBooking/SearchTrain'));
 const Spoc_TrainInvoiceDetail = lazy(() => import('../pages/Spoc/TrainBooking/TrainInvoiceDetail'));
-const Spoc_UndercorrelationTrain = lazy(() => import('../pages/Spoc/TrainBooking/UnderCorreationTrainDetails'));
-const Spoc_ClearedForBillingTrain = lazy(() => import('../pages/Spoc/TrainBooking/ClearedForBillingTrainDetails'));
-const Spoc_UnpaidTrain = lazy(() => import('../pages/Spoc/TrainBooking/UnpaidTrainDetails'));
-const Spoc_PaidTrain = lazy(() => import('../pages/Spoc/TrainBooking/PaidTrainDetails'));
 const AddTrainBooking = lazy(()=>import('../pages/Spoc/TrainBooking/AddTrainBooking'));
 
 const Spoc_Flight = lazy(() => import('../pages/Spoc/FlightBooking/Flight'));
-// const Spoc_AssignedFlight = lazy(() => import('../pages/Spoc/FlightBooking/ActiveAssignedFlightDetails'));
 const Spoc_FlightDetail = lazy(() => import('../pages/Spoc/FlightBooking/FlightDetail'));
-// const Spoc_ArchivedFlight = lazy(() => import('../pages/Spoc/FlightBooking/ArchivedFlightDetails'));
-// const Spoc_CancelFlight = lazy(() => import('../pages/Spoc/FlightBooking/CancelFlightDeatils'));
-const Spoc_adminApproverFlight = lazy(() => import('../pages/Spoc/FlightBooking/PendingAdminFlightDetails'));
 const Spoc_FlightInvoiceDetail = lazy(() => import('../pages/Spoc/FlightBooking/FlightInvoiceDetail'));
-const Spoc_UndercorrelationFlight = lazy(() => import('../pages/Spoc/FlightBooking/UnderCorreationFlightDetails'));
-const Spoc_ClearedForBillingFlight = lazy(() => import('../pages/Spoc/FlightBooking/ClearedForBillingFlightDetails'));
-const Spoc_UnpaidFlight = lazy(() => import('../pages/Spoc/FlightBooking/UnpaidFlightDetails'));
 const Spoc_PaidFlight = lazy(() => import('../pages/Spoc/FlightBooking/SeachFlight'));
 const AddFlightBooking = lazy(()=> import('../pages/Spoc/FlightBooking/AddFlightBooking'));
 
@@ -154,28 +80,12 @@ const AddFlightBooking = lazy(()=> import('../pages/Spoc/FlightBooking/AddFlight
 //Approver1
 const Dashborad_Approver1 = lazy(() => import('../pages/Approver1/Dashborad'));
 const Approver1_Taxi = lazy(() => import('../pages/Approver1/TaxiBooking/Taxi'));
-const Approver1_AssignedTaxi = lazy(() => import('../pages/Approver1/TaxiBooking/ActiveAssignedTaxiDetails'));
 const Approver1_TaxiDetail = lazy(() => import('../pages/Approver1/TaxiBooking/TaxiDetail'));
-const Approver1_ArchivedTaxi = lazy(() => import('../pages/Approver1/TaxiBooking/ArchiveTaxiDetails'));
-const Approver1_CancelTaxi = lazy(() => import('../pages/Approver1/TaxiBooking/CancelTaxiDetails'));
-const Approver1_adminApproverTaxi = lazy(() => import('../pages/Approver1/TaxiBooking/AdminApproveTaxiDetails'));
 const Approver1_TaxiInvoiceDetail = lazy(() => import('../pages/Approver1/TaxiBooking/TaxiInvoiceDetail'));
-const Approver1_UndercorrelationTaxi = lazy(() => import('../pages/Approver1/TaxiBooking/UnderCorreationTaxi'));
-const Approver1_ClearedForBillingTaxi = lazy(() => import('../pages/Approver1/TaxiBooking/ClearedForBillingTaxiDetails'));
-const Approver1_UnpaidTaxi = lazy(() => import('../pages/Approver1/TaxiBooking/UnpaidTaxi'));
-const Approver1_PaidTaxi = lazy(() => import('../pages/Approver1/TaxiBooking/PaidTaxiDetails'));
 
 const Approver1_Bus = lazy(() => import('../pages/Approver1/BusBooking/Bus'));
-const Approver1_AssignedBus = lazy(() => import('../pages/Approver1/BusBooking/ActiveAssignBusDetails'));
 const Approver1_BusDetail = lazy(() => import('../pages/Approver1/BusBooking/BusDetail'));
-const Approver1_ArchivedBus = lazy(() => import('../pages/Approver1/BusBooking/ArchivedBusDetails'));
-const Approver1_CancelBus = lazy(() => import('../pages/Approver1/BusBooking/CancelBusDetails'));
-const Approver1_adminApproverBus = lazy(() => import('../pages/Approver1/BusBooking/AdminApproverBusDetails'));
 const Approver1_BusInvoiceDetail = lazy(() => import('../pages/Approver1/BusBooking/BusInvoiceDetail'));
-const Approver1_UndercorrelationBus = lazy(() => import('../pages/Approver1/BusBooking/UnderCorreationBusDetails'));
-const Approver1_ClearedForBillingBus = lazy(() => import('../pages/Approver1/BusBooking/ClearedForrBillingBusDetails'));
-const Approver1_UnpaidBus = lazy(() => import('../pages/Approver1/BusBooking/UnpaidBusDetails'));
-const Approver1_PaidBus = lazy(() => import('../pages/Approver1/BusBooking/PaidBusDetails'));
 
 const Approver1_Hotel = lazy(() => import('../pages/Approver1/HotelBooking/Hotel'));
 const Approver1_AssignedHotel = lazy(() => import('../pages/Approver1/HotelBooking/ActiveAssignedHotelDetails'));
@@ -190,128 +100,59 @@ const Approver1_UnpaidHotel = lazy(() => import('../pages/Approver1/HotelBooking
 const Approver1_PaidHotel = lazy(() => import('../pages/Approver1/HotelBooking/PaidHotelDetails'));
 
 const Approver1_Train = lazy(() => import('../pages/Approver1/TrainBooking/Train'));
-const Approver1_AssignedTrain = lazy(() => import('../pages/Approver1/TrainBooking/ActiveAssignedTrainDetails'));
 const Approver1_TrainDetail = lazy(() => import('../pages/Approver1/TrainBooking/TrainDetail'));
-const Approver1_ArchivedTrain = lazy(() => import('../pages/Approver1/TrainBooking/ArchivedTrainDetails'));
-const Approver1_CancelTrain = lazy(() => import('../pages/Approver1/TrainBooking/CancelTrainDetails'));
-const Approver1_adminApproverTrain = lazy(() => import('../pages/Approver1/TrainBooking/AdminApproverTrainDetails'));
 const Approver1_TrainInvoiceDetail = lazy(() => import('../pages/Approver1/TrainBooking/TrainInvoiceDetail'));
-const Approver1_UndercorrelationTrain = lazy(() => import('../pages/Approver1/TrainBooking/UnderCorreationTrainDetails'));
-const Approver1_ClearedForBillingTrain = lazy(() => import('../pages/Approver1/TrainBooking/ClearedForBillingTrain'));
-const Approver1_UnpaidTrain = lazy(() => import('../pages/Approver1/TrainBooking/UnpaidTrainDetails'));
-const Approver1_PaidTrain = lazy(() => import('../pages/Approver1/TrainBooking/PaidTrainDetaails'));
 
 const Approver1_Flight = lazy(() => import('../pages/Approver1/FlightBooking/Flight'));
-const Approver1_AssignedFlight = lazy(() => import('../pages/Approver1/FlightBooking/ActiveAssignedFlightDetails'));
 const Approver1_FlightDetail = lazy(() => import('../pages/Approver1/FlightBooking/FlightDetail'));
 // const Approver1_ArchivedFlight = lazy(() => import('../pages/Approver1/FlightBooking/ArchivedFlightDetails'));
 // const Approver1_CancelFlight = lazy(() => import('../pages/Approver1/FlightBooking/CancelFlightDetails'));
 
 
-const Approver1_UndercorrelationFlight = lazy(() => import('../pages/Approver1/FlightBooking/UndercorreationFlightDetails'));
-const Approver1_ClearedForBillingFlight = lazy(() => import('../pages/Approver1/FlightBooking/ClearedForBillingFlightDetails'));
-const Approver1_UnpaidFlight = lazy(() => import('../pages/Approver1/FlightBooking/UnpaidFlightDetails'));
-const Approver1_PaidFlight = lazy(() => import('../pages/Approver1/FlightBooking/PaidFlightDetails'));
-
 //EMPLOYEE
  
 const EmployeeDashboard = lazy (() => import('../pages/Employee/EmployeeDashboard'));
 const Employee_Taxi = lazy (() => import('../pages/Employee/TaxiBooking/Taxi'));
-const Employee_CurrentTaxi = lazy (() => import('../pages/Employee/TaxiBooking/CurrentTaxiDetail'));
-const Employee_UpcomingtTaxi = lazy (() => import('../pages/Employee/TaxiBooking/UpcomingTaxiDetail'));
 const Employee_TaxiDetail = lazy (() => import('../pages/Employee/TaxiBooking/TaxiDetail'));
-const Employee_CancelledTaxi = lazy (() => import('../pages/Employee/TaxiBooking/CancelledTaxiDetail'));
 const Employee_AddTaxiBooking = lazy (() => import('../pages/Employee/TaxiBooking/AddTaxiBooking'));
 
 const Employee_Bus = lazy (() => import('../pages/Employee/BusBooking/Bus'));
-const Employee_CurrentBus = lazy (() => import('../pages/Employee/BusBooking/CurrentBusBooking'));
-const Employee_UpcomingtBus = lazy (() => import('../pages/Employee/BusBooking/UpcomingBusBooking'));
 const Employee_BusDetail= lazy (() => import('../pages/Employee/BusBooking/BusDetail'));
-const Employee_CancelledBus = lazy (() => import('../pages/Employee/BusBooking/CancelledBusBooking'));
 const Employee_AddBusBooking = lazy (() => import('../pages/Employee/BusBooking/AddBusBooking'));
 
 const Employee_Train = lazy (() => import('../pages/Employee/TrainBooking/Train'));
-const Employee_CurrentTrain = lazy (() => import('../pages/Employee/TrainBooking/CurrentTrainDetail'));
-const Employee_UpcomingtTrain = lazy (() => import('../pages/Employee/TrainBooking/UpcomingTrainDetail'));
 const Employee_TrainDetail = lazy (() => import('../pages/Employee/TrainBooking/TrainDetail'));
-const Employee_CancelledTrain = lazy (() => import('../pages/Employee/TrainBooking/CancelledTrainDetail'));
 const Employee_AddTrainBooking = lazy (() => import('../pages/Employee/TrainBooking/AddTrainBooking'));
 
 const Employee_Hotel = lazy (() => import('../pages/Employee/HotelBooking/Hotel'));
-const Employee_CurrentHotel = lazy (() => import('../pages/Employee/HotelBooking/CurrentHotelDetail'));
-const Employee_UpcomingtHotel = lazy (() => import('../pages/Employee/HotelBooking/UpcomingHotelDetail'));
 const Employee_HotelDetail = lazy (() => import('../pages/Employee/HotelBooking/HotelDetail'));
-const Employee_CancelledHotel = lazy (() => import('../pages/Employee/HotelBooking/CancelledHotelDetail'));
 const Employee_AddHotelBooking = lazy (() => import('../pages/Employee/HotelBooking/AddHotelBooking'));
 
 const Employee_Flight = lazy (() => import('../pages/Employee/FlightBooking/Flight'));
-const Employee_CurrentFlight = lazy (() => import('../pages/Employee/FlightBooking/CurrentFlightBooking'));
-const Employee_UpcomingtFlight = lazy (() => import('../pages/Employee/FlightBooking/UpcomingFlightBooking'));
 const Employee_FlightDetail = lazy (() => import('../pages/Employee/FlightBooking/FlightDetail'));
-const Employee_CancelledFlight = lazy (() => import('../pages/Employee/FlightBooking/CancelledFlightBooking'));
 const Employee_AddFlightBooking = lazy (() => import('../pages/Employee/FlightBooking/AddFlightBooking'));
 
 //Approver 2
 const Dashborad_Approver2 = lazy(() => import('../pages/Approver2/Dashbord'));
 const Approver2_Taxi = lazy(() => import('../pages/Approver2/TaxiBooking/Taxi'));
-const Approver2_AssignedTaxi = lazy(() => import('../pages/Approver2/TaxiBooking/ActiveAssignedTaxiDetail'));
 const Approver2_TaxiDetail = lazy(() => import('../pages/Approver2/TaxiBooking/TaxiDetail'));
-const Approver2_ArchivedTaxi = lazy(() => import('../pages/Approver2/TaxiBooking/ArchivedTaxiDetail'));
-const Approver2_CancelTaxi = lazy(() => import('../pages/Approver2/TaxiBooking/CancelledTaxiDetail'));
-const Approver2_adminApproverTaxi = lazy(() => import('../pages/Approver2/TaxiBooking/PendingAdminApprovalTaxiDetail'));
 const Approver2_TaxiInvoiceDetail = lazy(() => import('../pages/Approver2/TaxiBooking/TaxiInvoiceDetail'));
-const Approver2_UndercorrelationTaxi = lazy(() => import('../pages/Approver2/TaxiBooking/UnderCorreactionTaxiDetail'));
-const Approver2_ClearedForBillingTaxi = lazy(() => import('../pages/Approver2/TaxiBooking/ClearedForBillingTaxiDetail'));
-const Approver2_UnpaidTaxi = lazy(() => import('../pages/Approver2/TaxiBooking/UnpaidTaxiDetail'));
-const Approver2_PaidTaxi = lazy(() => import('../pages/Approver2/TaxiBooking/PaidTaxiDetail'));
 
 const Approver2_Bus = lazy(() => import('../pages/Approver2/BusBookings/Bus'));
-const Approver2_AssignedBus = lazy(() => import('../pages/Approver2/BusBookings/ActiveAssignedBusDetail'));
 const Approver2_BusDetail = lazy(() => import('../pages/Approver2/BusBookings/BusDetail'));
-const Approver2_ArchivedBus = lazy(() => import('../pages/Approver2/BusBookings/ArchivedBusDetail'));
-const Approver2_CancelBus = lazy(() => import('../pages/Approver2/BusBookings/CancelledBusDetail'));
-const Approver2_adminApproverBus = lazy(() => import('../pages/Approver2/BusBookings/PendingAdminApprovalBusDetail'));
 const Approver2_BusInvoiceDetail = lazy(() => import('../pages/Approver2/BusBookings/BusInvoiceDetail'));
-const Approver2_UndercorrelationBus = lazy(() => import('../pages/Approver2/BusBookings/UnderCorreactionBusDetail'));
-const Approver2_ClearedForBillingBus = lazy(() => import('../pages/Approver2/BusBookings/ClearForBillingBusDetail'));
-const Approver2_UnpaidBus = lazy(() => import('../pages/Approver2/BusBookings/UnpaidBusDetail'));
-const Approver2_PaidBus = lazy(() => import('../pages/Approver2/BusBookings/PaidBusDetail'));
 
 const Approver2_Hotel = lazy(() => import('../pages/Approver2/HotelBooking/Hotel'));
-const Approver2_AssignedHotel = lazy(() => import('../pages/Approver2/HotelBooking/ActiveAssignedHotelDetail'));
 const Approver2_HotelDetail = lazy(() => import('../pages/Approver2/HotelBooking/HotelDetail'));
-const Approver2_ArchivedHotel = lazy(() => import('../pages/Approver2/HotelBooking/ArchivedHotelDetail'));
-const Approver2_CancelHotel = lazy(() => import('../pages/Approver2/HotelBooking/CancelledHotelDetail'));
-const Approver2_adminApproverHotel = lazy(() => import('../pages/Approver2/HotelBooking/PendingAdminApprovalHotelDetail'));
 const Approver2_HotelInvoiceDetail = lazy(() => import('../pages/Approver2/HotelBooking/HotelInvoiceDetail'));
-const Approver2_UndercorrelationHotel = lazy(() => import('../pages/Approver2/HotelBooking/UnderCorreactionHotelDetail'));
-const Approver2_ClearedForBillingHotel = lazy(() => import('../pages/Approver2/HotelBooking/ClearForBillingHotelDetail'));
-const Approver2_UnpaidHotel = lazy(() => import('../pages/Approver2/HotelBooking/UnpaidHotelDetail'));
-const Approver2_PaidHotel = lazy(() => import('../pages/Approver2/HotelBooking/PaidHotelDetail'));
 
 const Approver2_Train = lazy(() => import('../pages/Approver2/TrainBooking/Train'));
-const Approver2_AssignedTrain = lazy(() => import('../pages/Approver2/TrainBooking/ActiveAssignedTrainDetail'));
 const Approver2_TrainDetail = lazy(() => import('../pages/Approver2/TrainBooking/TrainDetail'));
-const Approver2_ArchivedTrain = lazy(() => import('../pages/Approver2/TrainBooking/ArchivedTrainDetail'));
-const Approver2_CancelTrain = lazy(() => import('../pages/Approver2/TrainBooking/CancelledTrainDetail'));
-const Approver2_adminApproverTrain = lazy(() => import('../pages/Approver2/TrainBooking/PendingAdminApprovalTrainDetail'));
 const Approver2_TrainInvoiceDetail = lazy(() => import('../pages/Approver2/TrainBooking/TrainInvoiceDetail'));
-const Approver2_UndercorrelationTrain = lazy(() => import('../pages/Approver2/TrainBooking/UnderCorreactinTrainDetail'));
-const Approver2_ClearedForBillingTrain = lazy(() => import('../pages/Approver2/TrainBooking/ClearForBillingTrainDetail'));
-const Approver2_UnpaidTrain = lazy(() => import('../pages/Approver2/TrainBooking/UnpaidTrainDetail'));
-const Approver2_PaidTrain = lazy(() => import('../pages/Approver2/TrainBooking/PaidTrainDetail'));
 
 const Approver2_Flight = lazy(() => import('../pages/Approver2/FlightBooking/Flight'));
-const Approver2_AssignedFlight = lazy(() => import('../pages/Approver2/FlightBooking/ActiveAssignedFlightDetail'));
 const Approver2_FlightDetail = lazy(() => import('../pages/Approver2/FlightBooking/FlightDetail'));
-const Approver2_ArchivedFlight = lazy(() => import('../pages/Approver2/FlightBooking/ArchivedFlightDetail'));
-// const Approver2_CancelFlight = lazy(() => import('../pages/Approver2/FlightBooking/CancelledFlightDetail'));
-const Approver2_adminApproverFlight = lazy(() => import('../pages/Approver2/FlightBooking/PendingAdminApprovalFlightDetail'));
 const Approver2_FlightInvoiceDetail = lazy(() => import('../pages/Approver2/FlightBooking/FlightInvoiceDetail'));
-const Approver2_UndercorrelationFlight = lazy(() => import('../pages/Approver2/FlightBooking/UnderCorreactionFlightDetail'));
-const Approver2_ClearedForBillingFlight = lazy(() => import('../pages/Approver2/FlightBooking/ClearForBillingFlightDetail'));
-const Approver2_UnpaidFlight = lazy(() => import('../pages/Approver2/FlightBooking/UnpaidFlightDetail'));
-const Approver2_PaidFlight = lazy(() => import('../pages/Approver2/FlightBooking/PaidFightDetail'));
 
 const Analytics = lazy(() => import('../pages/Analytics'));
 const Finance = lazy(() => import('../pages/Finance'));
@@ -450,44 +291,16 @@ const routes = [
         element: <Spoc_Employee />,
     },
     {
-        path: '/Spoc/Taxi/ActiveAssigned/view/:id',
-        element: <Spoc_AssignedTaxi />,
-    },
-    {
         path: '/Spoc/Taxi/view/:id',
         element: <Spoc_TaxiDetail />,
-    },
-    {
-        path: '/Spoc/Taxi/Archived/view/:id',
-        element: <Spoc_ArchivedTaxi />,
-    },
-    {
-        path: '/Spoc/Taxi/Cancelled/view/:id',
-        element: <Spoc_CancelTaxi />,
-    },
-    {
-        path: '/Spoc/Taxi/Pending_Admin/view/:id',
-        element: <Spoc_adminApproverTaxi />,
     },
     {
         path: '/Spoc/Taxi/Invoice/view/:id',
         element: <Spoc_TaxiInvoiceDetail />,
     },
     {
-        path: '/Spoc/Taxi/Undercorrelation/view/:id',
-        element: <Spoc_UndercorrelationTaxi />,
-    },
-    {
         path: '/Spoc/Taxi/Search',
         element: <Spoc_ClearedForBillingTaxi />,
-    },
-    {
-        path: '/Spoc/Taxi/Unpaid/view/:id',
-        element: <Spoc_UnpaidTaxi />,
-    },
-    {
-        path: '/Spoc/Taxi/Paid/view/:id',
-        element: <Spoc_PaidTaxi />,
     },
     {
         path: '/Spoc/Taxi/AddBooking',
@@ -501,44 +314,16 @@ const routes = [
         element: <Spoc_Bus />,
     },
     {
-        path: '/Spoc/Bus/ActiveAssigned/view/:id',
-        element: <Spoc_AssignedBus />,
-    },
-    {
         path: '/Spoc/Bus/view/:id',
         element: <Spoc_BusDetail />,
-    },
-    {
-        path: '/Spoc/Bus/Archived/view/:id',
-        element: <Spoc_ArchivedBus />,
     },
     {
         path: '/Spoc/Bus/Search',
         element: <Spoc_CancelBus />,
     },
     {
-        path: '/Spoc/Bus/Pending_Admin/view/:id',
-        element: <Spoc_adminApproverBus />,
-    },
-    {
         path: '/Spoc/Bus/Invoice/view/:id',
         element: <Spoc_BusInvoiceDetail />,
-    },
-    {
-        path: '/Spoc/Bus/Undercorrelation/view/:id',
-        element: <Spoc_UndercorrelationBus />,
-    },
-    {
-        path: '/Spoc/Bus/ClearedForBilling/view/:id',
-        element: <Spoc_ClearedForBillingBus />,
-    },
-    {
-        path: '/Spoc/Bus/Unpaid/view/:id',
-        element: <Spoc_UnpaidBus />,
-    },
-    {
-        path: '/Spoc/Bus/Paid/view/:id',
-        element: <Spoc_PaidBus />,
     },
     {
         path: '/Spoc/Bus/Add_Booking',
@@ -551,40 +336,12 @@ const routes = [
         element: <Spoc_Hotel />,
     },
     {
-        path: '/Spoc/Hotel/ActiveAssigned/view/:id',
-        element: <Spoc_AssignedHotel />,
-    },
-    {
         path: '/Spoc/Hotel/view/:id',
         element: <Spoc_HotelDetail />,
     },
     {
-        path: '/Spoc/Hotel/Archived/view/:id',
-        element: <Spoc_ArchivedHotel />,
-    },
-    {
-        path: '/Spoc/Hotel/Cancelled/view/:id',
-        element: <Spoc_CancelHotel />,
-    },
-    {
-        path: '/Spoc/Hotel/Pending_Admin/view/:id',
-        element: <Spoc_adminApproverHotel />,
-    },
-    {
         path: '/Spoc/Hotel/Invoice/view/:id',
         element: <Spoc_HotelInvoiceDetail />,
-    },
-    {
-        path: '/Spoc/Hotel/Undercorrelation/view/:id',
-        element: <Spoc_UndercorrelationHotel />,
-    },
-    {
-        path: '/Spoc/Hotel/ClearedForBilling/view/:id',
-        element: <Spoc_ClearedForBillingHotel />,
-    },
-    {
-        path: '/Spoc/Hotel/Unpaid/view/:id',
-        element: <Spoc_UnpaidHotel />,
     },
     {
         path: '/Spoc/Hotel/Search',
@@ -600,10 +357,6 @@ const routes = [
         element: <Spoc_Train />,
     },
     {
-        path: '/Spoc/Train/ActiveAssigned/view/:id',
-        element: <Spoc_AssignedTrain />,
-    },
-    {
         path: '/Spoc/Train/view/:id',
         element: <Spoc_TrainDetail />,
     },
@@ -612,32 +365,12 @@ const routes = [
         element: <Spoc_ArchivedTrain />,
     },
     {
-        path: '/Spoc/Train/Cancelled/view/:id',
-        element: <Spoc_CancelTrain />,
-    },
-    {
         path: '/Spoc/Train/Search',
         element: <Spoc_adminApproverTrain />,
     },
     {
         path: '/Spoc/Train/Invoice/view/:id',
         element: <Spoc_TrainInvoiceDetail />,
-    },
-    {
-        path: '/Spoc/Train/Undercorrelation/view/:id',
-        element: <Spoc_UndercorrelationTrain />,
-    },
-    {
-        path: '/Spoc/Train/ClearedForBilling/view/:id',
-        element: <Spoc_ClearedForBillingTrain />,
-    },
-    {
-        path: '/Spoc/Train/Unpaid/view/:id',
-        element: <Spoc_UnpaidTrain />,
-    },
-    {
-        path: '/Spoc/Train/Paid/view/:id',
-        element: <Spoc_PaidTrain />,
     },
     {
         path: '/Spoc/Train/AddBooking',
@@ -649,41 +382,13 @@ const routes = [
         path: '/Spoc/Flight',
         element: <Spoc_Flight />,
     },
-    // {
-    //     path: '/Spoc/Flight/ActiveAssigned/view/:id',
-    //     element: <Spoc_AssignedFlight />,
-    // },
     {
         path: '/Spoc/Flight/view/:id',
         element: <Spoc_FlightDetail />,
     },
-    // {
-    //     path: '/Spoc/Flight/Archived/view/:id',
-    //     element: <Spoc_ArchivedFlight />,
-    // },
-    // {
-    //     path: '/Spoc/Flight/Cancelled/view/:id',
-    //     element: <Spoc_CancelFlight />,
-    // },
-    {
-        path: '/Spoc/Flight/Pending_Admin/view/:id',
-        element: <Spoc_adminApproverFlight />,
-    },
     {
         path: '/Spoc/Flight/Invoice/view/:id',
         element: <Spoc_FlightInvoiceDetail />,
-    },
-    {
-        path: '/Spoc/Flight/Undercorrelation/view/:id',
-        element: <Spoc_UndercorrelationFlight />,
-    },
-    {
-        path: '/Spoc/Flight/ClearedForBilling/view/:id',
-        element: <Spoc_ClearedForBillingFlight />,
-    },
-    {
-        path: '/Spoc/Flight/Unpaid/view/:id',
-        element: <Spoc_UnpaidFlight />,
     },
     {
         path: '/Spoc/Flight/Search',
@@ -718,45 +423,13 @@ const routes = [
         element:<AdminTaxi/>
     },
     {
-        path:'/Admin/Taxi/ActiveAssigned/view/:id',
-        element:<AdminAssignedTaxi/>
-    },
-    {
         path:'/Admin/Taxi/view/:id',
         element:<AdminUnassignedTaxi/>
-    },
-    {
-        path:'/Admin/Taxi/Archived/view/:id',
-        element:<AdminArchivedTaxi/>
-    },
-    {
-        path:'/Admin/Taxi/Cancelled/view/:id',
-        element:<AdminCancelledTaxi/>
     },
    
     {
         path:'/Admin/Taxi/Invoice/view/:id',
         element:<AdminTaxiInvoiceDetails/>
-    },
-    {
-        path:'/Admin/Taxi/PendingAdmin/view/:id',
-        element:<AdminPendingAdminTaxi/>
-    },
-    {
-        path:'/Admin/Taxi/ClearForBilling/view/:id',
-        element:<AdminClearForBillingTaxi/>
-    },
-    {
-        path:'/Admin/Taxi/UnderCorreaction/view/:id',
-        element:<AdminUnderCorreactionTaxi/>
-    },
-    {
-        path:'/Admin/Taxi/Unpaid/view/:id',
-        element:<AdminUnpaidTaxi/>
-    },
-    {
-        path:'/Admin/Taxi/Paid/view/:id',
-        element:<AdminPaidTaxi/>
     },
     {
         path:'/Admin/Taxi/SearchTaxi',
@@ -770,45 +443,13 @@ const routes = [
         element:<AdminBus/>
     },
     {
-        path:'/Admin/Bus/ActiveAssigned/view/:id',
-        element:<AdminAssignedBus/>
-    },
-    {
         path:'/Admin/Bus/view/:id',
         element:<AdminBusDetails/>
-    },
-    {
-        path:'/Admin/Bus/Archived/view/:id',
-        element:<AdminArchivedBus/>
-    },
-    {
-        path:'/Admin/Bus/Cancelled/view/:id',
-        element:<AdminCancelledBus/>
     },
    
     {
         path:'/Admin/Bus/Invoice/view/:id',
         element:<AdminBusInvoiceDetail/>
-    },
-    {
-        path:'/Admin/Bus/PendingAdmin/view/:id',
-        element:<AdminPendingAdminBus/>
-    },
-    {
-        path:'/Admin/Bus/ClearForBilling/view/:id',
-        element:<AdminClearForBillingBus/>
-    },
-    {
-        path:'/Admin/Bus/UnderCorreaction/view/:id',
-        element:<AdminUnderCorreactionBus/>
-    },
-    {
-        path:'/Admin/Bus/Unpaid/view/:id',
-        element:<AdminUnPaidBus/>
-    },
-    {
-        path:'/Admin/Bus/Paid/view/:id',
-        element:<AdminPaidBus/>
     },
     {
         path:'/Admin/Bus/SearchBus',
@@ -826,45 +467,13 @@ const routes = [
         element:<AdminTrain/>
     },
     {
-        path:'/Admin/Train/ActiveAssigned/view/:id',
-        element:<AdminAssignedTrain/>
-    },
-    {
         path:'/Admin/Train/view/:id',
         element:<AdminTrainDetail/>
-    },
-    {
-        path:'/Admin/Train/Archived/view/:id',
-        element:<AdminArchivedTrain/>
-    },
-    {
-        path:'/Admin/Train/Cancelled/view/:id',
-        element:<AdminCancelledTrain/>
     },
    
     {
         path:'/Admin/Train/Invoice/view/:id',
         element:<AdminTrainInvoiceDetail/>
-    },
-    {
-        path:'/Admin/Train/PendingAdmin/view/:id',
-        element:<AdminPendingAdminTrain/>
-    },
-    {
-        path:'/Admin/Train/ClearForBilling/view/:id',
-        element:<AdminClearForBillingTrain/>
-    },
-    {
-        path:'/Admin/Train/UnderCorreaction/view/:id',
-        element:<AdminUnderCorreactionTrain/>
-    },
-    {
-        path:'/Admin/Train/Unpaid/view/:id',
-        element:<AdminUnpaidTrain/>
-    },
-    {
-        path:'/Admin/Train/Paid/view/:id',
-        element:<AdminPaidTrain/>
     },
     {
         path:'/Admin/Train/SearchTrain',
@@ -880,45 +489,13 @@ const routes = [
         element:<AdminHotel/>
     },
     {
-        path:'/Admin/Hotel/ActiveAssigned/view/:id',
-        element:<AdminAssignedHotel/>
-    },
-    {
         path:'/Admin/Hotel/view/:id',
         element:<AdminHotelDetail/>
-    },
-    {
-        path:'/Admin/hotel/Archived/view/:id',
-        element:<AdminArchivedHotel/>
-    },
-    {
-        path:'/Admin/Hotel/Cancelled/view/:id',
-        element:<AdminCancelledHotel/>
     },
    
     {
         path:'/Admin/Hotel/Invoice/view/:id',
         element:<AdminHotelInvoiceDetail/>
-    },
-    {
-        path:'/Admin/Hotel/PendingAdmin/view/:id',
-        element:<AdminPendingAdminHotel/>
-    },
-    {
-        path:'/Admin/Hotel/ClearForBilling/view/:id',
-        element:<AdminClearForBillingHotel/>
-    },
-    {
-        path:'/Admin/Hotel/UnderCorreaction/view/:id',
-        element:<AdminUnderCorreactionHotel/>
-    },
-    {
-        path:'/Admin/Hotel/Unpaid/view/:id',
-        element:<AdminUnPaidHotel/>
-    },
-    {
-        path:'/Admin/Hotel/Paid/view/:id',
-        element:<AdminPaidHotel/>
     },
     {
         path:'/Admin/Hotel/SearchHotel',
@@ -931,45 +508,12 @@ const routes = [
         element:<AdminFlight/>
     },
     {
-        path:'/Admin/Flight/ActiveAssigned/view/:id',
-        element:<AdminAssignedFlight/>
-    },
-    {
         path:'/Admin/Flight/view/:id',
         element:<AdminFlightDetail/>
     },
     {
-        path:'/Admin/Flight/Archived/view/:id',
-        element:<AdminArchivedFlight/>
-    },
-    {
-        path:'/Admin/Flight/Cancelled/view/:id',
-        element:<AdminCancelledFlight/>
-    },
-   
-    {
-        path:'/Admin/Flight/PendingSpoc/view/:id',
-        element:<AdminPendingSpocFlight/>
-    },
-    {
         path:'/Admin/Flight/Invoice/view/:id',
         element:<AdminFlightInvoiceDetail/>
-    },
-    {
-        path:'/Admin/Flight/ClearForBilling/view/:id',
-        element:<AdminClearForBillingFlight/>
-    },
-    {
-        path:'/Admin/Flight/UnderCorreaction/view/:id',
-        element:<AdminUnderCorreactionFlight/>
-    },
-    {
-        path:'/Admin/Flight/Unpaid/view/:id',
-        element:<AdminUnPaidFlight/>
-    },
-    {
-        path:'/Admin/Flight/Paid/view/:id',
-        element:<AdminPaidFlight/>
     },
     {
         path:'/Admin/Flight/SearchFlight',
@@ -1019,44 +563,12 @@ const routes = [
         element: <Approver1_Taxi />,
     },
     {
-        path: '/Approver_1/Taxi/ActiveAssigned/view/:id',
-        element: <Approver1_AssignedTaxi />,
-    },
-    {
         path: '/Approver_1/Taxi/view/:id',
         element: <Approver1_TaxiDetail />,
     },
     {
-        path: '/Approver_1/Taxi/Archived/view/:id',
-        element: <Approver1_ArchivedTaxi />,
-    },
-    {
-        path: '/Approver_1/Taxi/Cancelled/view/:id',
-        element: <Approver1_CancelTaxi />,
-    },
-    {
-        path: '/Approver_1/Taxi/Pending_Admin/view/:id',
-        element: <Approver1_adminApproverTaxi />,
-    },
-    {
         path: '/Approver_1/Taxi/Invoice/view/:id',
         element: <Approver1_TaxiInvoiceDetail />,
-    },
-    {
-        path: '/Approver_1/Taxi/Undercorrelation/view/:id',
-        element: <Approver1_UndercorrelationTaxi />,
-    },
-    {
-        path: '/Approver_1/Taxi/ClearedForBilling/view/:id',
-        element: <Approver1_ClearedForBillingTaxi />,
-    },
-    {
-        path: '/Approver_1/Taxi/Unpaid/view/:id',
-        element: <Approver1_UnpaidTaxi />,
-    },
-    {
-        path: '/Approver_1/Taxi/Paid/view/:id',
-        element: <Approver1_PaidTaxi />,
     },
 
     //Bus
@@ -1065,44 +577,12 @@ const routes = [
         element: <Approver1_Bus />,
     },
     {
-        path: '/Approver_1/Bus/ActiveAssigned/view/:id',
-        element: <Approver1_AssignedBus />,
-    },
-    {
         path: '/Approver_1/Bus/view/:id',
         element: <Approver1_BusDetail />,
     },
     {
-        path: '/Approver_1/Bus/Archived/view/:id',
-        element: <Approver1_ArchivedBus />,
-    },
-    {
-        path: '/Approver_1/Bus/Cancelled/view/:id',
-        element: <Approver1_CancelBus />,
-    },
-    {
-        path: '/Approver_1/Bus/Pending_Admin/view/:id',
-        element: <Approver1_adminApproverBus />,
-    },
-    {
         path: '/Approver_1/Bus/Invoice/view/:id',
         element: <Approver1_BusInvoiceDetail />,
-    },
-    {
-        path: '/Approver_1/Bus/Undercorrelation/view/:id',
-        element: <Approver1_UndercorrelationBus />,
-    },
-    {
-        path: '/Approver_1/Bus/ClearedForBilling/view/:id',
-        element: <Approver1_ClearedForBillingBus />,
-    },
-    {
-        path: '/Approver_1/Bus/Unpaid/view/:id',
-        element: <Approver1_UnpaidBus />,
-    },
-    {
-        path: '/Approver_1/Bus/Paid/view/:id',
-        element: <Approver1_PaidBus />,
     },
 
     //Hotel
@@ -1156,54 +636,18 @@ const routes = [
         element: <Approver1_Train />,
     },
     {
-        path: '/Approver_1/Train/ActiveAssigned/view/:id',
-        element: <Approver1_AssignedTrain />,
-    },
-    {
         path: '/Approver_1/Train/view/:id',
         element: <Approver1_TrainDetail />,
     },
     {
-        path: '/Approver_1/Train/Archived/view/:id',
-        element: <Approver1_ArchivedTrain />,
-    },
-    {
-        path: '/Approver_1/Train/Cancelled/view/:id',
-        element: <Approver1_CancelTrain />,
-    },
-    {
-        path: '/Approver_1/Train/Pending_Admin/view/:id',
-        element: <Approver1_adminApproverTrain />,
-    },
-    {
         path: '/Approver_1/Train/Invoice/view/:id',
         element: <Approver1_TrainInvoiceDetail />,
-    },
-    {
-        path: '/Approver_1/Train/Undercorrelation/view/:id',
-        element: <Approver1_UndercorrelationTrain />,
-    },
-    {
-        path: '/Approver_1/Train/ClearedForBilling/view/:id',
-        element: <Approver1_ClearedForBillingTrain />,
-    },
-    {
-        path: '/Approver_1/Train/Unpaid/view/:id',
-        element: <Approver1_UnpaidTrain />,
-    },
-    {
-        path: '/Approver_1/Train/Paid/view/:id',
-        element: <Approver1_PaidTrain />,
     },
 
     //Flight
     {
         path: '/Approver_1/Flight',
         element: <Approver1_Flight />,
-    },
-    {
-        path: '/Approver_1/Flight/ActiveAssigned/view/:id',
-        element: <Approver1_AssignedFlight />,
     },
     {
         path: '/Approver_1/Flight/view/:id',
@@ -1218,22 +662,6 @@ const routes = [
     //     element: <Approver1_CancelFlight />,
     // },
    
-    {
-        path: '/Approver_1/Flight/Undercorrelation/view/:id',
-        element: <Approver1_UndercorrelationFlight />,
-    },
-    {
-        path: '/Approver_1/Flight/ClearedForBilling/view/:id',
-        element: <Approver1_ClearedForBillingFlight />,
-    },
-    {
-        path: '/Approver_1/Flight/Unpaid/view/:id',
-        element: <Approver1_UnpaidFlight />,
-    },
-    {
-        path: '/Approver_1/Flight/Paid/view/:id',
-        element: <Approver1_PaidFlight />,
-    },
 
 //Approver2
 {
@@ -1247,44 +675,12 @@ const routes = [
     element: <Approver2_Taxi />,
 },
 {
-    path: '/Approver_2/Taxi/ActiveAssigned/view/:id',
-    element: <Approver2_AssignedTaxi />,
-},
-{
     path: '/Approver_2/Taxi/view/:id',
     element: <Approver2_TaxiDetail />,
 },
 {
-    path: '/Approver_2/Taxi/Archived/view/:id',
-    element: <Approver2_ArchivedTaxi />,
-},
-{
-    path: '/Approver_2/Taxi/Cancelled/view/:id',
-    element: <Approver2_CancelTaxi />,
-},
-{
-    path: '/Approver_2/Taxi/Pending_Admin/view/:id',
-    element: <Approver2_adminApproverTaxi />,
-},
-{
     path: '/Approver_2/Taxi/Invoice/view/:id',
     element: <Approver2_TaxiInvoiceDetail />,
-},
-{
-    path: '/Approver_2/Taxi/Undercorrelation/view/:id',
-    element: <Approver2_UndercorrelationTaxi />,
-},
-{
-    path: '/Approver_2/Taxi/ClearedForBilling/view/:id',
-    element: <Approver2_ClearedForBillingTaxi />,
-},
-{
-    path: '/Approver_2/Taxi/Unpaid/view/:id',
-    element: <Approver2_UnpaidTaxi />,
-},
-{
-    path: '/Approver_2/Taxi/Paid/view/:id',
-    element: <Approver2_PaidTaxi />,
 },
 
 //Bus
@@ -1293,44 +689,12 @@ const routes = [
     element: <Approver2_Bus />,
 },
 {
-    path: '/Approver_2/Bus/ActiveAssigned/view/:id',
-    element: <Approver2_AssignedBus />,
-},
-{
     path: '/Approver_2/Bus/view/:id',
     element: <Approver2_BusDetail />,
 },
 {
-    path: '/Approver_2/Bus/Archived/view/:id',
-    element: <Approver2_ArchivedBus />,
-},
-{
-    path: '/Approver_2/Bus/Cancelled/view/:id',
-    element: <Approver2_CancelBus />,
-},
-{
-    path: '/Approver_2/Bus/Pending_Admin_Approval/view/:id',
-    element: <Approver2_adminApproverBus />,
-},
-{
     path: '/Approver_2/Bus/Invoice/view/:id',
     element: <Approver2_BusInvoiceDetail/>,
-},
-{
-    path: '/Approver_2/Bus/Undercorrelation/view/:id',
-    element: <Approver2_UndercorrelationBus />,
-},
-{
-    path: '/Approver_2/Bus/ClearedForBilling/view/:id',
-    element: <Approver2_ClearedForBillingBus />,
-},
-{
-    path: '/Approver_2/Bus/Unpaid/view/:id',
-    element: <Approver2_UnpaidBus />,
-},
-{
-    path: '/Approver_2/Bus/Paid/view/:id',
-    element: <Approver2_PaidBus />,
 },
 
 //Hotel
@@ -1339,44 +703,12 @@ const routes = [
     element: <Approver2_Hotel />,
 },
 {
-    path: '/Approver_2/Hotel/ActiveAssigned/view/:id',
-    element: <Approver2_AssignedHotel />,
-},
-{
     path: '/Approver_2/Hotel/view/:id',
     element: <Approver2_HotelDetail />,
 },
 {
-    path: '/Approver_2/Hotel/Archived/view/:id',
-    element: <Approver2_ArchivedHotel />,
-},
-{
-    path: '/Approver_2/Hotel/Cancelled/view/:id',
-    element: <Approver2_CancelHotel />,
-},
-{
-    path: '/Approver_2/Hotel/Pending_Admin_Approval/view/:id',
-    element: <Approver2_adminApproverHotel />,
-},
-{
     path: '/Approver_2/Hotel/Invoice/view/:id',
     element: <Approver2_HotelInvoiceDetail />,
-},
-{
-    path: '/Approver_2/Hotel/Undercorrelation/view/:id',
-    element: <Approver2_UndercorrelationHotel />,
-},
-{
-    path: '/Approver_2/Hotel/ClearedForBilling/view/:id',
-    element: <Approver2_ClearedForBillingHotel />,
-},
-{
-    path: '/Approver_2/Hotel/Unpaid/view/:id',
-    element: <Approver2_UnpaidHotel />,
-},
-{
-    path: '/Approver_2/Hotel/Paid/view/:id',
-    element: <Approver2_PaidHotel />,
 },
 //Train
 {
@@ -1384,44 +716,12 @@ const routes = [
     element: <Approver2_Train />,
 },
 {
-    path: '/Approver_2/Train/ActiveAssigned/view/:id',
-    element: <Approver2_AssignedTrain />,
-},
-{
     path: '/Approver_2/Train/view/:id',
     element: <Approver2_TrainDetail />,
 },
 {
-    path: '/Approver_2/Train/Archived/view/:id',
-    element: <Approver2_ArchivedTrain />,
-},
-{
-    path: '/Approver_2/Train/Cancelled/view/:id',
-    element: <Approver2_CancelTrain />,
-},
-{
-    path: '/Approver_2/Train/Pending_Admin/view/:id',
-    element: <Approver2_adminApproverTrain />,
-},
-{
     path: '/Approver_2/Train/Invoice/view/:id',
     element: <Approver2_TrainInvoiceDetail />,
-},
-{
-    path: '/Approver_2/Train/Undercorrelation/view/:id',
-    element: <Approver2_UndercorrelationTrain />,
-},
-{
-    path: '/Approver_2/Train/ClearedForBilling/view/:id',
-    element: <Approver2_ClearedForBillingTrain />,
-},
-{
-    path: '/Approver_2/Train/Unpaid/view/:id',
-    element: <Approver2_UnpaidTrain />,
-},
-{
-    path: '/Approver_2/Train/Paid/view/:id',
-    element: <Approver2_PaidTrain />,
 },
 
 //Flight
@@ -1430,44 +730,12 @@ const routes = [
     element: <Approver2_Flight />,
 },
 {
-    path: '/Approver_2/Flight/ActiveAssigned/view/:id',
-    element: <Approver2_AssignedFlight />,
-},
-{
     path: '/Approver_2/Flight/view/:id',
     element: <Approver2_FlightDetail />,
 },
 {
-    path: '/Approver_2/Flight/Archived/view/:id',
-    element: <Approver2_ArchivedFlight />,
-},
-// {
-//     path: '/Approver_2/Flight/Cancel/view/:id',
-//     element: <Approver2_CancelFlight />,
-// },
-{
-    path: '/Approver_2/Flight/Pending_Admin/view/:id',
-    element: <Approver2_adminApproverFlight />,
-},
-{
     path: '/Approver_2/Flight/Invoice/view/:id',
     element: <Approver2_FlightInvoiceDetail />,
-},
-{
-    path: '/Approver_2/Flight/Undercorrelation/view/:id',
-    element: <Approver2_UndercorrelationFlight />,
-},
-{
-    path: '/Approver_2/Flight/ClearedForBilling/view/:id',
-    element: <Approver2_ClearedForBillingFlight />,
-},
-{
-    path: '/Approver_2/Flight/Unpaid/view/:id',
-    element: <Approver2_UnpaidFlight />,
-},
-{
-    path: '/Approver_2/Flight/Paid/view/:id',
-    element: <Approver2_PaidFlight />,
 },
 
 
@@ -1478,20 +746,8 @@ const routes = [
         element: <Employee_Taxi/>,
     },
     {
-        path: '/Employee/Taxi/Current/view/:id',
-        element: <Employee_CurrentTaxi/>,
-    },
-    {
-        path: '/Employee/Taxi/Upcoming/view/:id',
-        element: <Employee_UpcomingtTaxi/>,
-    },
-    {
         path: '/Employee/Taxi/view/:booking_id',
         element: <Employee_TaxiDetail/>,
-    },
-    {
-        path: '/Employee/Taxi/Cancelled/view/:id',
-        element: <Employee_CancelledTaxi/>,
     },
     {
         path: '/Employee/Taxi/AddTaxiBooking',
@@ -1503,20 +759,8 @@ const routes = [
         element: <Employee_Bus/>,
     },
     {
-        path: '/Employee/Bus/Current/view/:id',
-        element: <Employee_CurrentBus/>,
-    },
-    {
-        path: '/Employee/Bus/Upcoming/view/:id',
-        element: <Employee_UpcomingtBus/>,
-    },
-    {
         path: '/Employee/Bus/view/:booking_id',
         element: <Employee_BusDetail/>,
-    },
-    {
-        path: '/Employee/Bus/Cancelled/view/:id',
-        element: <Employee_CancelledBus/>,
     },
     {
         path: '/Employee/Bus/AddBusBooking',
@@ -1528,20 +772,8 @@ const routes = [
         element: <Employee_Train/>,
     },
     {
-        path: '/Employee/Train/Current/view/:id',
-        element: <Employee_CurrentTrain/>,
-    },
-    {
-        path: '/Employee/Train/Upcoming/view/:id',
-        element: <Employee_UpcomingtTrain/>,
-    },
-    {
         path: '/Employee/Train/view/:id',
         element: <Employee_TrainDetail/>,
-    },
-    {
-        path: '/Employee/Train/Cancelled/view/:id',
-        element: <Employee_CancelledTrain/>,
     },
     {
         path: '/Employee/Train/AddTrainBooking',
@@ -1553,20 +785,8 @@ const routes = [
         element: <Employee_Hotel/>,
     },
     {
-        path: '/Employee/Hotel/Current/view/:id',
-        element: <Employee_CurrentHotel/>,
-    },
-    {
-        path: '/Employee/Hotel/Upcoming/view/:id',
-        element: <Employee_UpcomingtHotel/>,
-    },
-    {
         path: '/Employee/Hotel/view/:id',
         element: <Employee_HotelDetail/>,
-    },
-    {
-        path: '/Employee/Hotel/Cancelled/view/:id',
-        element: <Employee_CancelledHotel/>,
     },
     {
         path: '/Employee/Hotel/AddHotelBooking',
@@ -1578,20 +798,8 @@ const routes = [
         element: <Employee_Flight/>,
     },
     {
-        path: '/Employee/Flight/Current/view/:id',
-        element: <Employee_CurrentFlight/>,
-    },
-    {
-        path: '/Employee/Flight/Upcoming/view/:id',
-        element: <Employee_UpcomingtFlight/>,
-    },
-    {
         path: '/Employee/Flight/view/:id',
         element: <Employee_FlightDetail/>,
-    },
-    {
-        path: '/Employee/Flight/Cancelled/view/:id',
-        element: <Employee_CancelledFlight/>,
     },
     {
         path: '/Employee/Flight/AddFlightBooking',

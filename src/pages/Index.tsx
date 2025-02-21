@@ -463,6 +463,7 @@ if (userAgent.includes('Edg/')) {
         }).then((result) => {
             if (result.isConfirmed) {
                 // User clicked "Yes"
+                localStorage.clear();
                 window.location.reload();  // Reloads the page
             } else {
                 // User clicked "No" or dismissed the alert

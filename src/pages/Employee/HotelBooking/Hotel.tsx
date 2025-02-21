@@ -1392,7 +1392,7 @@ const handleClear=()=>{
                                                                 // const Createdby = row;
                                                                 const { status_tv } = rowData;
                                                                 const { created_type } = rowData
-                                                                if ((created_type === 'spoc' || created_type === 'Spoc') || status_tv == 'Accepted' ) {
+                                                                if ((created_type === 'spoc' || created_type === 'Spoc') ||  (status_tv == 'Accepted' || status_tv=='Assigned')) {
                                                                   return null; // Hide the Cancel button
                                                                 }
                                                                 return (
