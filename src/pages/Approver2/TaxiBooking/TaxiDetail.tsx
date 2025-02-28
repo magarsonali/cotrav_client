@@ -551,8 +551,8 @@ const Detail: React.FC = () => {
         let details=
         `Booking ID :${Data?.reference_no}
         Booking Status : ${Data?.booking_status}
-        Pickup City: ${Data?.pickup_location}
-        Drop City:${Data?.drop_location || 'NA'}
+        Pickup Location: ${Data?.pickup_location}
+        Drop Location:${Data?.drop_location || 'NA'}
         Usage Type : ${Data?.tour_type_name}
         Taxi Type: ${Data?.taxi_type_name}
         Package : ${Data?.rate_name}
