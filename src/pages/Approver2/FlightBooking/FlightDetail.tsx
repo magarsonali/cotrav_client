@@ -385,7 +385,7 @@ const ActiveUnassignedFlightDetail: React.FC = () => {
                 <div className="flex justify-center gap-2">
                     {Data && (
                         <>
-                            {Data.status == 'Pending for Approval' && approver1_admin_id !== '1' && (
+                            {Data.status == 'Pending for Approval'  && (
                                 <>
                                     <button type="submit" className="btn btn-outline-success" onClick={Approve}>
                                         Approve
@@ -395,7 +395,7 @@ const ActiveUnassignedFlightDetail: React.FC = () => {
                                     </button>
                                 </>
                             )}
-                            {Data.status == 'Approved' && Data.status_auth_taxivaxi == '0' && approver1_admin_id !== '1' && (
+                            {Data.status == 'Approved' && Data.status_auth_taxivaxi == '0'&& (
                                 <>
                                     <button type="submit" className="btn btn-outline-danger" onClick={() => setModal1(true)}>
                                         Reject

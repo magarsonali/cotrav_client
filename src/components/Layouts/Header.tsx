@@ -64,7 +64,7 @@ const Header: React.FC = () => {
 
     const userRole = localStorage.getItem('userRole');
     const [modal1, setModal1] = useState(false);
-
+    const currentRole = localStorage.getItem('currentRole');
     const userName = localStorage.getItem(`${userRole}_userName`) || '';
     const userEmail = localStorage.getItem('userEmail');
     const has_assessment_codes = localStorage.getItem('admin_has_assessment_codes') == '1';
@@ -122,6 +122,8 @@ const Header: React.FC = () => {
     const UserRole4 = localStorage.getItem('userRole') == 'approver2';
     const UserRole5 = localStorage.getItem('userRole') == 'employee';
     const DefaultUser = localStorage.getItem('user');
+    const web_logo =localStorage.getItem(`${currentRole}_web_logo`);
+   
     const access_token = localStorage.getItem('access_token');
     if(UserRole3){
     const approver_access_token =localStorage.getItem('');
@@ -201,6 +203,7 @@ const Header: React.FC = () => {
                     [`${lowerCaseRole}_userName`]: roleData.data.employee_name,
                     [`${lowerCaseRole}_userID`]: roleData.data.employee_id,
                     [`${lowerCaseRole}_company_name`]: roleData.data.corporate_name,
+                    [`${lowerCaseRole}_web_logo`]:roleData.data.website_logo,
                 };
 
                 // Set localStorage values and log them
@@ -356,11 +359,11 @@ const Header: React.FC = () => {
                                         <img
                                             className="w-8 ltr:-ml-1 rtl:-mr-1 inline"
                                             onClick={() => handleSelect('/Admin/Dashboard')}
-                                            style={{ width: '200px', height: '50px' }}
-                                            src="/assets/images/taxivaxi_logo.svg"
+                                            style={{ width: '150px', height: '30px' }}
+                                            src={`${web_logo}`}
                                             alt="logo"
                                         />
-                                    </Link>
+                                    </Link>         
                                 )}
                                 {UserRole2 && (
                                     <Link to="/Spoc/Dashboard">
@@ -368,8 +371,8 @@ const Header: React.FC = () => {
                                         <img
                                             className="w-8 ltr:-ml-1 rtl:-mr-1 inline"
                                             onClick={() => handleSelect('/Spoc/Dashboard')}
-                                            style={{ width: '200px', height: '50px' }}
-                                            src="/assets/images/taxivaxi_logo.svg"
+                                            style={{width: '150px', height: '30px'  }}
+                                            src={`${web_logo}`}
                                             alt="logo"
                                         />
                                     </Link>
@@ -380,8 +383,8 @@ const Header: React.FC = () => {
                                         <img
                                             className="w-8 ltr:-ml-1 rtl:-mr-1 inline"
                                             onClick={() => handleSelect('/Approver1/Dashboard')}
-                                            style={{ width: '200px', height: '50px' }}
-                                            src="/assets/images/taxivaxi_logo.svg"
+                                            style={{width: '150px', height: '30px'  }}
+                                            src={`${web_logo}`}
                                             alt="logo"
                                         />
                                     </Link>
@@ -392,8 +395,8 @@ const Header: React.FC = () => {
                                         <img
                                             className="w-8 ltr:-ml-1 rtl:-mr-1 inline"
                                             onClick={() => handleSelect('/Approver2/Dashboard')}
-                                            style={{ width: '200px', height: '50px' }}
-                                            src="/assets/images/taxivaxi_logo.svg"
+                                            style={{width: '150px', height: '30px'  }}
+                                            src={`${web_logo}`}
                                             alt="logo"
                                         />
                                     </Link>
@@ -404,8 +407,8 @@ const Header: React.FC = () => {
                                         <img
                                             className="w-8 ltr:-ml-1 rtl:-mr-1 inline"
                                             onClick={() => handleSelect('/Employee/Dashboard')}
-                                            style={{ width: '200px', height: '50px' }}
-                                            src="/assets/images/taxivaxi_logo.svg"
+                                            style={{ width: '150px', height: '30px'  }}
+                                            src={`${web_logo}`}
                                             alt="logo"
                                         />
                                     </Link>

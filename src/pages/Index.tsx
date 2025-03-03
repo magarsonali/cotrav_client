@@ -302,7 +302,10 @@ if (userAgent.includes('Edg/')) {
                 localStorage.setItem('currentRole', 'employee');
                 localStorage.setItem('designation', roleData.designation);
                 localStorage.setItem('band', roleData.band_name);
+                localStorage.setItem('employee_web_logo',roleData.website_logo);
                 // console.log(roleData.employee_id);
+                console.log(roleData.website_logo)
+
                 navigate('/Employee/Dashboard', { replace: true });
                 break;
             case 'SPOC':
@@ -332,7 +335,9 @@ if (userAgent.includes('Edg/')) {
                 localStorage.setItem('spoc_userName', roleData.employee_name);
                 localStorage.setItem('userEmail', roleData.email);
                 localStorage.setItem('spoc_company_name', roleData.corporate_name);
+                localStorage.setItem('spoc_web_logo',roleData.website_logo);
                 localStorage.setItem('contact', roleData.user_contact);
+                console.log(roleData.website_logo)
                
     // console.log(roleData.id);
                 navigate('/Spoc/Dashboard', { replace: true });
@@ -350,7 +355,9 @@ if (userAgent.includes('Edg/')) {
                 localStorage.setItem('approver1_admin_id', roleData.admin_id);
                 localStorage.setItem('has_auth_level_after_options',roleData.has_auth_level_after_options)
                 localStorage.setItem('currentRole', 'approver1');
-    
+                localStorage.setItem('approver1_web_logo',roleData.website_logo);
+                console.log(roleData.website_logo)
+
                 navigate('/Approver1/Dashboard', { replace: true });
                 break;
             case 'Approver2':
@@ -366,8 +373,10 @@ if (userAgent.includes('Edg/')) {
                 localStorage.setItem('approver2_admin_id', roleData.admin_id);
                 localStorage.setItem('currentRole', 'approver2');
                 localStorage.setItem('has_auth_level_after_options',roleData.has_auth_level_after_options)
+                localStorage.setItem('approver2_web_logo',roleData.website_logo);
+
                 navigate('/Approver2/Dashboard', { replace: true });
-                console.log(roleData.has_auth_level_after_options)
+                console.log(roleData.website_logo)
                 break;
             case 'Admin':
                 localStorage.setItem('access_token', roleData.access_token);
@@ -382,6 +391,9 @@ if (userAgent.includes('Edg/')) {
                 localStorage.setItem('has_assessment_codes', roleData.has_assessment_codes);
                 localStorage.setItem('admin_has_auth_level',roleData.has_auth_level);
                 localStorage.setItem('currentRole', 'admin');
+                localStorage.setItem('admin_web_logo',roleData.website_logo);
+                console.log(roleData.website_logo)
+
                 navigate('/Admin/Dashboard', { replace: true });
                 break;
             default:

@@ -28,6 +28,7 @@ interface InputState {
 }
 
 interface PackageData {
+    status_auth_taxivaxi: string;
     nearby_location: string;
     taxivaxi_reject_reason: string;
     spoc_cancel_reason: string;
@@ -387,7 +388,7 @@ const ActiveUnassignedHotelDetail: React.FC = () => {
                                     </button>
                                 </>
                             )}
-                            {Data.booking_status == 'Approved' && rowData.status_auth_taxivaxi == '0' && (
+                            {Data.status == 'Approved' && Data.status_auth_taxivaxi == '0' && (
                                 <>
                                     <button type="submit" className="btn btn-outline-danger" onClick={() => setModal1(true)}>
                                         Reject
