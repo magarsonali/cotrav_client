@@ -108,10 +108,9 @@ const AddBusBookings: React.FC = () => {
     const currentRole = localStorage.getItem('currentRole');
     const [is_bus, setIsBus] = useState<boolean | null>(null);
     const [is_bus_0, setIsBus_0] = useState<boolean | null>(null);
-    const [has_auth_level, setHasAuthLevel] = useState<boolean | null>(null);
     const has_assessment_codes = localStorage.getItem('employee_has_assessment_codes') == '1';
-    const [has_auth_level2, setHasAuthLevel_2] = useState<boolean | null>(null);
     const [pickup, setpickup] = useState('');
+    const has_auth_level =localStorage.getItem('employee_has_auth_level');
     const [drop, setdrop] = useState('');
     const [isChecked, setIsChecked] = useState(false);
     const employee_mail = localStorage.getItem('userEmail') || '';
@@ -300,7 +299,7 @@ const AddBusBookings: React.FC = () => {
                 setcodeOptions(formatted); // Set the fetched cities to state
             }
         } catch (error) {
-            console.error('Error fetching :', error);
+            // console.error('Error fetching :', error);
         }
     };
     const handleCodeChange = (selectedOption: SingleValue<codeOption>, fieldName: string) => {
@@ -1449,7 +1448,7 @@ const AddBusBookings: React.FC = () => {
 
                     {is_bus_0 && <h6 className="red-text text-center">You do not have access to request Bus Booking.</h6>}
 
-                    {/* {has_auth_level && is_bus && ( */}
+                    {has_auth_level == '1' ?(
                     <div className="flex  justify-center">
                         <div className="flex-col">
                             <div>
@@ -1459,7 +1458,17 @@ const AddBusBookings: React.FC = () => {
                             </div>
                         </div>
                     </div>
-                    {/* )} */}
+                    ):(
+                        <div className="flex  justify-center">
+                        <div className="flex-col">
+                            <div>
+                                <button type="submit" className="btn btn-primary mr-2 button_color" disabled={buttonDisabled}>
+                                    Book Now
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    )}
                     {/* {has_auth_level2 && is_bus && (
         <div className="flex justify-center">
             <div>

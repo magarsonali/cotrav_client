@@ -1167,8 +1167,10 @@ const Train: React.FC = () => {
 
                 }
               },
-            });
-            // Update UI to reflect cancellation
+            }).then(() => {
+              location.reload(); // Reload the page after clicking OK
+          });
+            // Udate UI to reflect cancellation
             setCancelledIds(prevIds => [...prevIds, id]);
           } else {
             // Handle error or display error message
@@ -1246,7 +1248,9 @@ const Train: React.FC = () => {
 
               icon: 'success',
               customClass: 'sweet-alerts',
-            });
+            }).then(() => {
+              location.reload(); // Reload the page after clicking OK
+          });
 
             // Display success message
 
@@ -2550,7 +2554,9 @@ const Train: React.FC = () => {
                                       return <><span style={{ color: 'red' }}>{row.status_company} </span><p>({formatDate(row.auth_reject_time)})</p></>;
                                     } else if (row.status_company === 'Cancelled | SPOC') {
                                       return <><span style={{ color: 'red' }}>{row.status_company} </span><p>({formatDate(row.spoc_cancel_date)})</p></>;
-                                    }
+                                    }else if(row.status_company === 'Cancelled | Employee'){
+                                      return <><span style={{ color: 'red' }}>{row.status_company} </span><p>({formatDate(row.employee_cancel_date)})</p></>;
+                                  }
                                   }
                                   if (isMobileView) {
                                     return (

@@ -4,10 +4,13 @@ import { useLocation, useNavigate } from 'react-router-dom';
 import { setPageTitle } from '../../../store/themeConfigSlice';
 import { IRootState } from '../../../store';
 import { DataTable, DataTableSortStatus } from 'mantine-datatable';
-import { Tab } from '@headlessui/react';
+import { Dialog, Tab, Transition } from '@headlessui/react';
 import IconLoader from '../../../components/Icon/IconLoader';
 import {API_BASE_URL} from '../../API';
 import useAuth from '../../UseAuth';
+import { faL } from '@fortawesome/free-solid-svg-icons';
+import Swal from 'sweetalert2';
+import IconX from '../../../components/Icon/IconX';
 interface RowData {
     [key: string]: string;
     bookingId: string;
@@ -18,6 +21,9 @@ interface RowData {
     companyStatus: string;
     taxivaxiStatus: string;
     created_type:string;
+}
+interface InputState{
+  Comment:string;
 }
 const Train : React.FC = () => {
     useAuth();
@@ -54,7 +60,8 @@ const Train : React.FC = () => {
     const currentRole = localStorage.getItem('currentRole');
     const is_train =localStorage.getItem(`${currentRole}_is_train`);
     const { state } = location || {};
-    console.log(employee_admin_id)
+    const [modal3,setmodal3] =useState(false);
+    // console.log(employee_admin_id)
     const selectedIndex = state?.selectedIndex ?? 0;
     useEffect(() => {
         if (location.state && location.state.message) {
@@ -621,9 +628,210 @@ const Train : React.FC = () => {
 
     // If neither date nor time are in the correct format, return the fully formatted date and time
     return `${formattedDate} | ${formattedTime}`;
-  };      
+  };  
+  
+   const [InputValues, setInputValues] = useState<InputState>({
+      Comment: '',
+    });
+    const handleInputChange = (field: string, value: any) => {
+      setInputValues((prevValues) => ({ ...prevValues, [field]: value }));
+    };
+    const [selectedRowData1, setSelectedRowData1] = useState<RowData | null>(null);
+    const handleCancelspoc = (rowData: RowData) => {
+      setSelectedRowData1(rowData); // Store the rowData in state
+      setmodal3(true); // Open the modal
+    };
+    // Function to handle cancellation request
+    const handleCancel = async (rowData: RowData) => {
+      const { reference_no: referenceNo } = rowData;
+      try {
+  
+        if (access_token) {
+          const reference_no = rowData.reference_no;
+          const id = rowData.id;
+          console.log(id)
+          console.log(reference_no)
+          const formData = new URLSearchParams();
+          formData.append('access_token', access_token);
+          formData.append('booking_id', id);
+          formData.append('reason_cancel', InputValues.Comment)
+          // console.log(formData.toString());
+          // Show confirmation dialog
+          const confirmation = await Swal.fire({
+            title: 'Confirm Cancellation',
+            html: `<span style="color: red;">Are you sure you want to cancel this bus booking?</span><br/><strong>Booking ID: ${reference_no}</strong>`,
+            // icon: 'warning',
+            showCancelButton: true,
+            confirmButtonColor: '#d33',
+            cancelButtonColor: '#d33',
+            // cancelButtonText:'No',
+            confirmButtonText: 'Yes, cancel it!',
+            customClass: 'sweet-alerts',
+          });
+  
+          if (confirmation.isConfirmed) {
+            // Proceed with cancellation
+            const response = await fetch(`${API_BASE_URL}/employee/rejectEmployeeTrainBooking`, {
+              method: 'POST',
+              headers: {
+                'Content-Type': 'application/x-www-form-urlencoded',
+              },
+              body: formData.toString(),
+            });
+  
+            const data = await response.json();
+            // console.log(data);
+            // console.log(data);
+            if (data.success == '1') {
+              // Display success message
+              setmodal3(false);
+              Swal.fire({
+                title: 'Booking Cancelled',
+                html: `<span style="color: red;">The booking has been successfully cancelled</span><br/><strong>Booking ID: ${reference_no}</strong>`,
+                // text: 'The booking has been successfully cancelled.',
+                color: "#716add",
+                iconHtml: '<i class="fa fa-check" style="font-size: 2rem; color: red;"></i>', // Custom check icon in red
+                customClass: {
+                  popup: 'sweet-alerts',
+                  icon: 'no-circle', // Custom class for further styling
+                },
+                didOpen: () => {
+                  // This will target the icon container (not the icon itself) if necessary
+                  const iconElement = document.querySelector('.swal2-icon.no-circle') as HTMLElement;
+                  if (iconElement) {
+                    iconElement.style.borderColor = 'red'; // Set the border color of the icon
+  
+                  }
+                },
+  
+              }).then((result) => {
+                if (result.isConfirmed) {
+                  window.location.reload(); // Reload the page after the user clicks "OK"
+                }
+              });
+  
+              // Update UI to reflect cancellation
+              // setCancelledIds(prevIds => [...prevIds, id]);
+            } else {
+              // Handle error or display error message
+              Swal.fire({
+                title: 'Cancellation Denied',
+                text: 'You are not allowed to cancel this booking.',
+                icon: 'error',
+                customClass: 'sweet-alerts',
+              });
+  
+            }
+          }
+        }
+      } catch (error) {
+        // console.error('Error cancelling booking:', error);
+        // Handle error, e.g., display a generic error message
+        Swal.fire({
+          title: 'Error',
+          text: 'An error occurred while processing your request. Please try again later.',
+          icon: 'error',
+          customClass: 'sweet-alerts',
+        });
+      }
+    };
+  
+    // Function to render cancel button with proper status
+    
+  const handleClear=()=>{
+    setmodal3(false);
+  };
     return ( 
     <div>
+       <div className="mb-5">
+        <Transition appear show={modal3} as={Fragment}>
+          <Dialog as="div" open={modal3} onClose={() => setmodal3(false)}>
+            <Transition.Child
+              as={Fragment}
+              enter="ease-out duration-300"
+              enterFrom="opacity-0"
+              enterTo="opacity-100"
+              leave="ease-in duration-200"
+              leaveFrom="opacity-100"
+              leaveTo="opacity-0"
+            >
+              <div className="fixed inset-0" />
+            </Transition.Child>
+
+            <div className="fixed inset-0 z-[999] overflow-y-auto bg-[black]/60">
+              <div className="testste flex min-h-screen items-start justify-center px-4" style={{ width: "30%", margin: "auto" }}>
+                <Transition.Child
+                  as={Fragment}
+                  enter="ease-out duration-300"
+                  enterFrom="opacity-0 scale-95"
+                  enterTo="opacity-100 scale-100"
+                  leave="ease-in duration-200"
+                  leaveFrom="opacity-100 scale-100"
+                  leaveTo="opacity-0 scale-95"
+                >
+                  <Dialog.Panel
+                    as="div"
+                    className="panel my-8 w-full max-w-lg overflow-hidden rounded-lg border-0 p-0 text-black dark:text-white-dark"
+                  >
+                    <div className="flex items-center justify-between bg-[#fbfbfb] px-5 py-3 dark:bg-[#121c2c]">
+                      <div className="text-sm font-bold">Reason</div>
+                      <button
+                        type="button"
+                        className="text-white-dark hover:text-dark"
+                        style={{ color: 'red' }}
+                        onClick={() => handleClear()}
+                      >
+                        <IconX />
+                      </button>
+                    </div>
+
+                    <div className="p-5">
+                      <div className="flex sm:flex-row flex-col">
+                        <label
+                          htmlFor="horizontalAssessmentCode"
+                          className="mb-0 sm:w-1/2 sm:ltr:mr-2 rtl:ml-2"
+                        >
+                          Cancellation Reason
+                        </label>
+                        <textarea
+                          id="horizontalAssessmentCode"
+                          // type="text"
+                          placeholder="Enter the cancellation reason"
+                          value={InputValues.Comment}
+                          onChange={(e) => handleInputChange('Comment', e.target.value)}
+                          className="textarea"
+                          required
+                        />
+                      </div>
+
+                      <div className="mt-8 flex items-center justify-end">
+                        <button
+                          type="button"
+                          className="btn btn-danger danger test2"
+                          onClick={() => handleClear()}
+                        >
+                          Close
+                        </button>
+                        <button
+                          type="submit"
+                          className="btn btn-primary details-button test2 ltr:ml-4 rtl:mr-4"
+                          onClick={() => {
+                            if (selectedRowData1) {
+                              handleCancel(selectedRowData1);
+                            }
+                          }}
+                        >
+                          Submit
+                        </button>
+                      </div>
+                    </div>
+                  </Dialog.Panel>
+                </Transition.Child>
+              </div>
+            </div>
+          </Dialog>
+        </Transition>
+      </div>
         {/* {loading ? ( // Display loader if loading state is true
             <div className="loader custom-loader item-center justify-center">
                 <IconLoader className="w-full h-12 animate-[spin_2s_linear_infinite] inline-block align-middle ltr:ml-2 rtl:mr-2 shrink-0" />
@@ -644,7 +852,7 @@ const Train : React.FC = () => {
                         {/* The rest of your component */}
                     </div>
             <div className="mb-5">
-            {(employee_admin_id =='76' || employee_admin_id == '231' || employee_admin_id == '232') && is_train == '1' && (
+            {is_train == '1' && (
             <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5 mt-6">
                  <div className="ltr:ml-auto rtl:mr-auto">
                      <button className="btn btn-success test2 mr-2 w-auto button_color" onClick={handleAdd}>
@@ -1098,6 +1306,43 @@ const Train : React.FC = () => {
                                                     }
                                                   },
                                              },
+                                             {
+                                              accessor: 'cancel_booking', title: 'Cancel Booking', sortable: true, render: (rowData) => {
+                                                const isMobileView = window.innerWidth <= 768;
+                                                const Rejectbooking = () => {
+                                                  const id = rowData.id;
+                                                  // const Createdby = row;
+                                                  const { status_tv } = rowData;
+                                                  const { created_type } = rowData
+                                                  if ((created_type === 'spoc' || created_type === 'Spoc')|| (status_tv == 'Accepted' || status_tv=='Assigned') ) {
+                                                    return null; // Hide the Cancel button
+                                                  }
+                                                  return (
+                                                    // // isCancelled ? (
+                                                    //   <p style={{ color: 'red' }}>
+                                                    //     Cancel
+                                                    //   </p>
+                
+                                                    // ) : (
+                                                      <button className="btn btn-danger datatable-icon danger" onClick={() => handleCancelspoc(rowData)}>
+                                                        Cancel
+                                                      </button>
+                                                    // )
+                                                  );
+                
+                                                }
+                                                if (isMobileView) {
+                                                  return (
+                                                    <div className="table-row">
+                                                      <span className="label">Cancel Booking</span>
+                                                      <span className="data">{Rejectbooking()}</span>
+                                                    </div>
+                                                  );
+                                                } else {
+                                                  return Rejectbooking(); // or return an empty string, or a different JSX element
+                                                }
+                                              },
+                                            },
                                             {
                                                 accessor: 'details',
                                                 title: 'Details',
@@ -1500,7 +1745,9 @@ const Train : React.FC = () => {
                                                             return <span style={{ color: 'red' }}>Cancelled|Approver</span>;
                                                         } else if (rowData.status_company === 'Cancelled | SPOC') {
                                                             return<> <span style={{ color: 'red' }}>Cancelled | SPOC</span><p>({formatDate(rowData.spoc_cancel_date)})</p></>;
-                                                        } else if (rowData.status_company === 'NA') {
+                                                        } else if (rowData.status_company === 'Cancelled | Employee') {
+                                                          return <><span style={{ color: 'red' }}>Cancelled | Employee</span><p>({rowData.employee_cancel_date === '0000-00-00 00:00:00' || rowData.employee_cancel_date === 'NA' || rowData.employee_cancel_date === null ? 'NA' : formatDate(rowData.employee_cancel_date)})</p></>;
+                                                      }else if (rowData.status_company === 'NA') {
                                                             return <span style={{ color: 'Black' }}>NA</span>;
                                                         }
                                                     }

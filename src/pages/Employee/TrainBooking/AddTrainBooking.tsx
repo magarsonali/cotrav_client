@@ -120,6 +120,7 @@ const AddTrainBookings: React.FC = () => {
     const Employee_designation = localStorage.getItem('designation') || '';
     const [modal2, setModal2] = useState(false);
     const [budget, setbudget] = useState<budget>();
+    const has_auth_level =localStorage.getItem('employee_has_auth_level');
     const [reqerrors, setReqErrors] = useState<Partial<InputState>>({});
     // console.log(group_id);
     const isRtl = useSelector((state: IRootState) => state.themeConfig.rtlClass) === 'rtl' ? true : false;
@@ -1546,7 +1547,7 @@ const AddTrainBookings: React.FC = () => {
                     {is_train_0 && <h6 className="red-text text-center">You do not have access to request Train Booking.</h6>}
 
 
-                    {/* {has_auth_level && is_train && ( */}
+                    {has_auth_level == '1' ? (
                     <div className="flex justify-center">
                         <div>
                             <button type="submit" className="btn btn-primary mr-2 button_color" disabled={buttonDisabled} >
@@ -1554,7 +1555,17 @@ const AddTrainBookings: React.FC = () => {
                             </button>
                         </div>
                     </div>
-                    {/* )} */}
+                    ):(
+                        <div className="flex  justify-center">
+                        <div className="flex-col">
+                            <div>
+                                <button type="submit" className="btn btn-primary mr-2 button_color" disabled={buttonDisabled}>
+                                    Book Now
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    )}
                     {/* {has_auth_level2 && is_train && (
                                     <div className="flex justify-center">
                                         <div>

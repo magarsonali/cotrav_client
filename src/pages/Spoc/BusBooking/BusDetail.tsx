@@ -10,6 +10,7 @@ import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faArrowLeft, faArrowRight, faBusSimple, faCancel, faCheckCircle, faExclamationCircle, faLock } from '@fortawesome/free-solid-svg-icons';
 import { FaStar } from 'react-icons/fa';
 import { Rating } from '@mantine/core';
+import { isEmptyArray } from 'formik';
 interface Passenger {
     people_cid: string;
     people_name: string;
@@ -25,6 +26,7 @@ interface InputState {
     Comment: string;
 }
 interface PackageData {
+    last_reject_reason: string;
     user_contact: string;
     user_name: string;
     created_type: string;
@@ -83,7 +85,8 @@ interface PackageData {
     time_range: string;
     date_of_journey: string;
     boarding_point: string;
-
+    employee_cancel_date: string;
+    employee_cancel_reason: string;
 }
 interface Company {
     invoice_status_str: string;
@@ -99,6 +102,7 @@ type FeedbackType = {
     type: string;
 };
 type FeedbackDetails = {
+    user_type: string;
     id: string;
     booking_id: string;
     user_id: string;
@@ -132,7 +136,7 @@ const ActveUnassignBustDetail: React.FC = () => {
     const [status, setStatus] = useState('');
     const [loading, setLoading] = useState(true); // State to track loading
     const access_token = localStorage.getItem('spoc_access_token');
-    const has_auth_level = localStorage.getItem('spoc_has_auth_level') === '1';
+    const has_auth_level = localStorage.getItem('spoc_has_auth_level') || '';
     const [reference, setReference] = useState('');
     const [currentBookingIndex, setCurrentBookingIndex] = useState(index);
     const [fetchBookingId, setFetchBookingId] = useState<number | null>(null); // Change to single number
@@ -144,6 +148,7 @@ const ActveUnassignBustDetail: React.FC = () => {
 
     const spoc_id = localStorage.getItem('spoc_id');
     const [modal3, setModal3] = useState(false);
+    const [modal2, setModal2] = useState(false);
     const [booking_ids, setBooking_id] = useState('');
     const [feedbackTypes, setFeedbackTypes] = useState<FeedbackType[]>([]);
     const [feedbackDetails, setFeedbackDetails] = useState<FeedbackDetails[]>([]);
@@ -156,6 +161,7 @@ const ActveUnassignBustDetail: React.FC = () => {
     const [userFeedback, setuserfeedback] = useState<FeedbackDetails[]>([])
     const user_type = localStorage.getItem('userRole');
     const [Apierror, setApierror] = useState('');
+    
     const handleInputChange = (field: string, value: any) => {
         setInputValues((prevValues) => ({ ...prevValues, [field]: value }));
     };
@@ -388,18 +394,12 @@ const ActveUnassignBustDetail: React.FC = () => {
                         setInvoice(invoice_id);
                         setStatus(status);
                     }
-                    // console.log(invoice_id);
-                    // const invoice = Company.invoice_id;
-                    // setInvoice(invoice_id);
-                    // console.log(invoice);
-                    // setStatus(status);
+                    
                     setCompany(Company);
                     setData(data);
                     setPassengerData(bookings);
                     const userfeedback = data.Feedback_details;
-                    // console.log(userfeedback)
                     setuserfeedback(userfeedback);
-                    // console.log(userFeedback)
                     setLoading(false); // Set loading state to false when data fetching is complete
                 }
             } catch (error) {
@@ -777,6 +777,7 @@ const ActveUnassignBustDetail: React.FC = () => {
             case 'Cancelled By SPOC':
             case 'Invoice Cancelled':
             case 'Rejected | Approver':
+            case 'Cancelled By Employee':
                 return 'text-red-500'; // red color class
             default:
                 return 'text-black'; // default color
@@ -784,6 +785,7 @@ const ActveUnassignBustDetail: React.FC = () => {
     };
     const handleClear = async () => {
         setModal1(false);
+        setModal2(false);
         setModal3(false);
         setInputValues({
             Comment: '',
@@ -823,15 +825,28 @@ const ActveUnassignBustDetail: React.FC = () => {
                     <div className="timeline-arrow" style={{ backgroundColor: "orange" }}></div>
                     <div className='timeline'>
                         <FontAwesomeIcon icon={faExclamationCircle} fill='orange' style={{ height: '30px', color: 'orange' }} />
-                        <div className="timeline-circle mt-2 ml-2" style={{ color: 'orange' }}>Booking Approved</div>
+                        <div className="timeline-circle mt-2 ml-2" style={{ color: 'orange' }}>Pending for Approval</div>
                         <div className="timeline-text" >Pending</div>
                     </div>
                 </div>
             );
         }
-
+        if (BookingStatus === 'Approved' && has_auth_level === '0') {
+            steps.push(
+                <div className="timeline-step " key="pending-approval">
+                    <div className="timeline-arrow" style={{ backgroundColor: 'orange' }}></div>
+                    <div className="timeline">
+                        <FontAwesomeIcon icon={faExclamationCircle} fill="orange" style={{ height: '30px', color: 'orange' }} />
+                        <div className="timeline-circle mt-2 ml-2" style={{ color: 'orange' }}>
+                            Pending from  Cotrav
+                        </div>
+                        <div className="timeline-text">Pending</div>
+                    </div>
+                </div>
+            );
+        }
         // Approved Date with Icon and Arrow
-        if (BookingStatus === 'Approved' || BookingStatus === 'Assigned' || BookingStatus === 'Rejected By Cotrav' || BookingStatus === 'Accepted By Cotrav') {
+        if ((BookingStatus === 'Approved' || BookingStatus === 'Assigned' || BookingStatus === 'Rejected By Cotrav' || BookingStatus === 'Accepted By Cotrav' || BookingStatus === 'Invoice Cancelled') && has_auth_level == '1') {
             steps.push(
 
                 <div className="timeline-step" key="approved">
@@ -864,9 +879,25 @@ const ActveUnassignBustDetail: React.FC = () => {
                 </div>
             );
         }
-
+        if (BookingStatus === 'Cancelled By Employee') {
+            steps.push(
+                <div className="timeline-step" key="cancelled-by-spoc">
+                    <div className="timeline-arrow" style={{ backgroundColor: 'red' }}></div>
+                    {/* <FaStopCircle fill='#785eff' /> */}
+                    <div className="timeline">
+                        <FontAwesomeIcon icon={faCancel} fill="red" style={{ height: '25px', color: 'red' }} />
+                        <div className="timeline-circle timeline mt-2 ml-2" style={{ color: 'Red' }}>
+                            Cancelled By Employee
+                        </div>
+                        <div className="timeline-text">{Data?.employee_cancel_date === '0000-00-00 00:00:00' || Data?.employee_cancel_date === 'NA' || Data?.employee_cancel_date === null
+                            ? 'NA'
+                            : formatDate(Data?.employee_cancel_date || '')}</div>
+                    </div>
+                </div>
+            );
+        }
         // Accepted by Cotrav Date with Icon and Arrow
-        if (BookingStatus === 'Accepted By Cotrav' || BookingStatus === 'Assigned') {
+        if (BookingStatus === 'Accepted By Cotrav' || BookingStatus === 'Assigned' || BookingStatus === 'Invoice Cancelled') {
             steps.push(
                 <div className="timeline-step" key="accepted-by-cotrav">
                     <div className="timeline-arrow" style={{ backgroundColor: "green" }}></div>
@@ -880,7 +911,7 @@ const ActveUnassignBustDetail: React.FC = () => {
                 </div>
             );
         }
-        if (BookingStatus === 'Assigned') {
+        if (BookingStatus === 'Assigned' || BookingStatus === 'Invoice Cancelled') {
             steps.push(
                 <div className="timeline-step" key="Assigned">
                     <div className="timeline-arrow" style={{ backgroundColor: "green" }}></div>
@@ -896,7 +927,7 @@ const ActveUnassignBustDetail: React.FC = () => {
             );
         }
         // Cancelled by SPOC Date with Icon and Arrow
-        if (BookingStatus === 'Cancelled By SPOC' || BookingStatus === 'Invoice Cancelled') {
+        if (BookingStatus === 'Cancelled By SPOC') {
             steps.push(
                 <div className="timeline-step" key="cancelled-by-spoc">
                     <div className="timeline-arrow" style={{ backgroundColor: "red" }}></div>
@@ -911,7 +942,21 @@ const ActveUnassignBustDetail: React.FC = () => {
                 </div>
             );
         }
-
+        if (BookingStatus === 'Invoice Cancelled') {
+            steps.push(
+                <div className="timeline-step" key="cancelled-by-spoc">
+                    <div className="timeline-arrow" style={{ backgroundColor: "red" }}></div>
+                    {/* <FaStopCircle fill='#785eff' /> */}
+                    <div className='timeline'>
+                        <FontAwesomeIcon icon={faCancel} fill='red' style={{ height: '25px', color: 'red' }} />
+                        <div className="timeline-circle timeline mt-2 ml-2" style={{ color: 'Red' }}>Invoice Cancelled</div>
+                        <div className="timeline-text">{Data?.last_reject_date === '0000-00-00 00:00:00' || Data?.last_reject_date === 'NA' || Data?.last_reject_date === null
+                            ? 'NA'
+                            : formatDate(Data?.last_reject_date || '')}</div>
+                    </div>
+                </div>
+            );
+        }
         // Rejected by Approver Date with Icon and Arrow
         if (BookingStatus === 'Rejected By Approver') {
             steps.push(
@@ -941,7 +986,6 @@ const ActveUnassignBustDetail: React.FC = () => {
 
         let details =
             `Booking ID :${Data?.reference_no}
-            Booking Date | Time : ${formatDate(Data?.booking_datetime || '')}
             Booking Status : ${Data?.booking_status}
             Pickup City: ${Data?.pickup_city}
             Drop City:${Data?.drop_city}
@@ -950,7 +994,6 @@ const ActveUnassignBustDetail: React.FC = () => {
             Employee Details:  ${employeeNames}`;
         if (Data?.booking_status === 'Assigned') {
             details += `
-            Assigned Date | Time : ${formatDate(Data?.taxivaxi_assign_time || '')}
             Bus Type: ${Data?.bus_type_allocated}
             Ticket Number : ${Data?.ticket_number}
             PNR Number: ${Data?.pnr_number}
@@ -988,52 +1031,53 @@ const ActveUnassignBustDetail: React.FC = () => {
         <div className="panel">
 
             {Data && (
-                <div className="mb-5">
-                    <Transition appear show={modal3} as={Fragment}>
-                        <Dialog as="div" open={modal3} onClose={() => setModal3(false)}>
-                            <Transition.Child
-                                as={Fragment}
-                                enter="ease-out duration-300"
-                                enterFrom="opacity-0"
-                                enterTo="opacity-100"
-                                leave="ease-in duration-200"
-                                leaveFrom="opacity-100"
-                                leaveTo="opacity-0"
-                            >
-                                <div className="fixed inset-0" />
-                            </Transition.Child>
+                <>
+                    <div className="mb-5">
+                        <Transition appear show={modal3} as={Fragment}>
+                            <Dialog as="div" open={modal3} onClose={() => setModal3(false)}>
+                                <Transition.Child
+                                    as={Fragment}
+                                    enter="ease-out duration-300"
+                                    enterFrom="opacity-0"
+                                    enterTo="opacity-100"
+                                    leave="ease-in duration-200"
+                                    leaveFrom="opacity-100"
+                                    leaveTo="opacity-0"
+                                >
+                                    <div className="fixed inset-0" />
+                                </Transition.Child>
 
-                            <div className="fixed inset-0 z-[999] overflow-y-auto bg-[black]/60">
-                                <div className="flex min-h-screen items-start justify-center px-4" style={{ width: '30%', margin: 'auto' }}>
-                                    <Transition.Child
-                                        as={Fragment}
-                                        enter="ease-out duration-300"
-                                        enterFrom="opacity-0 scale-95"
-                                        enterTo="opacity-100 scale-100"
-                                        leave="ease-in duration-200"
-                                        leaveFrom="opacity-100 scale-100"
-                                        leaveTo="opacity-0 scale-95"
-                                    >
-                                        <Dialog.Panel as="div" className="panel my-8 w-full max-w-lg overflow-hidden rounded-lg border-0 p-0 text-black dark:text-white-dark">
-                                            <div className="flex items-center justify-between bg-[#fbfbfb] px-5 py-3 dark:bg-[#121c2c]">
-                                                <div className="text-sm font-bold">Feedback </div>
-                                                <button type="button" className="text-white-dark hover:text-dark" style={{ color: 'red' }} onClick={() => handleClear()}>
-                                                    <IconX />
-                                                </button>
-                                            </div>
+                                <div className="fixed inset-0 z-[999] overflow-y-auto bg-[black]/60">
+                                    <div className="flex min-h-screen items-start justify-center px-4" style={{ width: '30%', margin: 'auto' }}>
+                                        <Transition.Child
+                                            as={Fragment}
+                                            enter="ease-out duration-300"
+                                            enterFrom="opacity-0 scale-95"
+                                            enterTo="opacity-100 scale-100"
+                                            leave="ease-in duration-200"
+                                            leaveFrom="opacity-100 scale-100"
+                                            leaveTo="opacity-0 scale-95"
+                                        >
+                                            <Dialog.Panel as="div" className="panel my-8 w-full max-w-lg overflow-hidden rounded-lg border-0 p-0 text-black dark:text-white-dark">
+                                                <div className="flex items-center justify-between bg-[#fbfbfb] px-5 py-3 dark:bg-[#121c2c]">
+                                                    <div className="text-sm font-bold">Feedback </div>
+                                                    <button type="button" className="text-white-dark hover:text-dark" style={{ color: 'red' }} onClick={() => handleClear()}>
+                                                        <IconX />
+                                                    </button>
+                                                </div>
 
-                                            <div className="p-5 space-y-5 ">
-                                                {/* Rating */}
+                                                <div className="p-5 space-y-5 ">
+                                                    {/* Rating */}
 
-                                                <table className="table-auto w-full">
-                                                    <tbody className="table_border">
-                                                        {/* Rating */}
-                                                        <tr>
-                                                            <td className="text-sm title">Rating</td>
-                                                            <td className="text-xs">
-                                                                {userFeedback.some((feedback) => feedback.user_id !== spoc_id) || userFeedback.length === 0 ? (
-                                                                    <div className="flex gap-4">
-                                                                           {[1, 2, 3, 4, 5].map((starValue) => (
+                                                    <table className="table-auto w-full">
+                                                        <tbody className="table_border">
+                                                            {/* Rating */}
+                                                            <tr>
+                                                                <td className="text-sm title">Rating</td>
+                                                                <td className="text-xs">
+                                                                    {userFeedback.every((feedback) => feedback.user_id !== spoc_id) || userFeedback.length === 0 ? (
+                                                                        <div className="flex gap-4">
+                                                                            {[1, 2, 3, 4, 5].map((starValue) => (
                                                                                 <FaStar
                                                                                     key={starValue}
                                                                                     size={23}
@@ -1041,110 +1085,207 @@ const ActveUnassignBustDetail: React.FC = () => {
                                                                                     color={starValue <= rating ? '#FFD700' : '#C0C0C0'}
                                                                                     onClick={() => handleRatingChange(starValue)} />
                                                                             ))}
-                                                                    </div>
+                                                                        </div>
 
 
-                                                                ) : (
-                                                                    userFeedback.filter((feedback: any) => feedback.user_id === spoc_id)
-                                                                        .map((feedback: any) => (
-                                                                            <div key={feedback.user_id} className="flex gap-3">
-                                                                                   {[1, 2, 3, 4, 5].map((starValue) => (
+                                                                    ) : (
+                                                                        userFeedback.filter((feedback: any) => feedback.user_id === spoc_id)
+                                                                            .map((feedback: any) => (
+                                                                                <div key={feedback.user_id} className="flex gap-3">
+                                                                                    {[1, 2, 3, 4, 5].map((starValue) => (
                                                                                         <FaStar
                                                                                             key={starValue}
                                                                                             size={23}
                                                                                             color={starValue <= feedback.rating ? '#FFD700' : '#C0C0C0'} />
                                                                                     ))}
-                                                                            </div>
-                                                                        ))
-                                                                )}
-                                                            </td>
-                                                        </tr>
-
-                                                        {/* Issue Type */}
-                                                        {rating < 5 && Data.rating !== '5' && (
-                                                            <tr>
-                                                                <td className="text-sm title">Issue Type</td>
-                                                                <td className="text-xs">
-                                                                    {userFeedback.some((feedback) => feedback.user_id !== spoc_id) || userFeedback.length === 0 ? (
-                                                                        <select id="ctnSelect1" className="form-select text-white-dark" onChange={(e) => setSelectedFeedback(e.target.value)}>
-                                                                            <option value="">--Select One--</option>
-                                                                            {feedbackTypes.map((feedback, index) => (
-                                                                                <option key={index} value={feedback.id}>
-                                                                                    {feedback.type}
-                                                                                </option>
-                                                                            ))}
-                                                                        </select>
-                                                                    ) : (
-                                                                        userFeedback.filter((feedback: any) => feedback.user_id === spoc_id)
-                                                                            .map((feedback: any) => (
-                                                                                <div key={feedback.user_id} className="text-xs">{feedback.issue_types}</div>
+                                                                                </div>
                                                                             ))
                                                                     )}
                                                                 </td>
                                                             </tr>
-                                                        )}
 
-                                                        {/* Feedback Reason */}
-                                                        {rating < 5 && Data.rating !== '5' && (
+                                                            {/* Issue Type */}
+                                                            {rating < 5 && Data.rating !== '5' && (
+                                                                <tr>
+                                                                    <td className="text-sm title">Issue Type</td>
+                                                                    <td className="text-xs">
+                                                                        {userFeedback.every((feedback) => feedback.user_id !== spoc_id) || userFeedback.length === 0 ? (
+                                                                            <select id="ctnSelect1" className="form-select text-white-dark" onChange={(e) => setSelectedFeedback(e.target.value)}>
+                                                                                <option value="">--Select One--</option>
+                                                                                {feedbackTypes.map((feedback, index) => (
+                                                                                    <option key={index} value={feedback.id}>
+                                                                                        {feedback.type}
+                                                                                    </option>
+                                                                                ))}
+                                                                            </select>
+                                                                        ) : (
+                                                                            userFeedback.filter((feedback: any) => feedback.user_id === spoc_id)
+                                                                                .map((feedback: any) => (
+                                                                                    <div key={feedback.user_id} className="text-xs">{feedback.issue_types}</div>
+                                                                                ))
+                                                                        )}
+                                                                    </td>
+                                                                </tr>
+                                                            )}
+
+                                                            {/* Feedback Reason */}
+                                                            {rating < 5 && Data.rating !== '5' && (
+                                                                <tr>
+                                                                    <td className="text-sm title">Reason</td>
+                                                                    <td className="text-xs">
+                                                                        {userFeedback.every((feedback) => feedback.user_id !== spoc_id) || userFeedback.length === 0 ? (
+                                                                            <select id="ctnSelect2" className="form-select text-white-dark" onChange={(e) => setSelectedFeedbackDetails(e.target.value)}>
+                                                                                <option value="">--Select One--</option>
+                                                                                {feedbackDetails.map((detail, index) => (
+                                                                                    <option key={index} value={detail.id}>
+                                                                                        {detail.feedback_detail}
+                                                                                    </option>
+                                                                                ))}
+                                                                            </select>
+                                                                        ) : (
+                                                                            userFeedback.filter((feedback: any) => feedback.user_id === spoc_id)
+                                                                                .map((feedback: any) => (
+                                                                                    <div key={feedback.user_id} className="text-xs">{feedback.feedback_detail}</div>
+                                                                                ))
+                                                                        )}
+                                                                    </td>
+                                                                </tr>
+                                                            )}
+
+                                                            {/* Comments */}
                                                             <tr>
-                                                                <td className="text-sm title">Reason</td>
+                                                                <td className="text-sm title">Remark</td>
                                                                 <td className="text-xs">
-                                                                    {userFeedback.some((feedback) => feedback.user_id !== spoc_id) || userFeedback.length === 0 ? (
-                                                                        <select id="ctnSelect2" className="form-select text-white-dark" onChange={(e) => setSelectedFeedbackDetails(e.target.value)}>
-                                                                            <option value="">--Select One--</option>
-                                                                            {feedbackDetails.map((detail, index) => (
-                                                                                <option key={index} value={detail.id}>
-                                                                                    {detail.feedback_detail}
-                                                                                </option>
-                                                                            ))}
-                                                                        </select>
+                                                                    {userFeedback.every((feedback) => feedback.user_id !== spoc_id) || userFeedback.length === 0 ? (
+                                                                        <textarea id="comment" placeholder="Enter your remark" className="textarea" onChange={(e) => handlecomment(e.target.value)} />
                                                                     ) : (
                                                                         userFeedback.filter((feedback: any) => feedback.user_id === spoc_id)
                                                                             .map((feedback: any) => (
-                                                                                <div key={feedback.user_id} className="text-xs">{feedback.feedback_detail}</div>
+                                                                                <div key={feedback.user_id} className="text-xs">{feedback.comment}</div>
                                                                             ))
                                                                     )}
                                                                 </td>
                                                             </tr>
-                                                        )}
+                                                        </tbody>
+                                                    </table>
 
-                                                        {/* Comments */}
-                                                        <tr>
-                                                            <td className="text-sm title">Remark</td>
-                                                            <td className="text-xs">
-                                                                {userFeedback.every((feedback) => feedback.user_id !== spoc_id) || userFeedback.length === 0 ? (
-                                                                    <textarea id="comment" placeholder="Enter your remark" className="textarea" onChange={(e) => handlecomment(e.target.value)} />
-                                                                ) : (
-                                                                    userFeedback.filter((feedback: any) => feedback.user_id === spoc_id)
-                                                                        .map((feedback: any) => (
-                                                                            <div key={feedback.user_id} className="text-xs">{feedback.comment}</div>
-                                                                        ))
-                                                                )}
-                                                            </td>
-                                                        </tr>
-                                                    </tbody>
-                                                </table>
+                                                    {userFeedback.every((feedback) => feedback.user_id !== spoc_id) && (
+                                                        <div className="mt-8 flex items-center justify-end">
+                                                            <button type="button" className="btn btn-danger" onClick={() => handleClear()}>
+                                                                Close
+                                                            </button>
+                                                            <button type="submit" className="btn btn-primary ltr:ml-4 rtl:mr-4" onClick={handlesubmit}>
+                                                                Submit
+                                                            </button>
+                                                        </div>
+                                                    )}
+                                                </div>
 
-                                                {userFeedback.every((feedback) => feedback.user_id !== spoc_id) && (
+                                                {/* Submit and Close Buttons */}
+                                            </Dialog.Panel>
+                                        </Transition.Child>
+                                    </div>
+                                </div>
+                            </Dialog>
+                        </Transition>
+                    </div>
+                    <div className="mb-1">
+                        <Transition appear show={modal2} as={Fragment}>
+                            <Dialog as="div" open={modal2} onClose={() => setModal2(true)}>
+                                <Transition.Child
+                                    as={Fragment}
+                                    enter="ease-out duration-300"
+                                    enterFrom="opacity-0"
+                                    enterTo="opacity-100"
+                                    leave="ease-in duration-200"
+                                    leaveFrom="opacity-100"
+                                    leaveTo="opacity-0"
+                                >
+                                    <div className="fixed inset-0" />
+                                </Transition.Child>
+                                <div className="fixed inset-0 z-[999] overflow-y-auto bg-[black]/60">
+                                    <div className="testste flex min-h-screen items-start justify-center px-4" style={{ width: '100%', margin: 'auto' }}>
+                                        <Transition.Child
+                                            as={Fragment}
+                                            enter="ease-out duration-300"
+                                            enterFrom="opacity-0 scale-95"
+                                            enterTo="opacity-100 scale-100"
+                                            leave="ease-in duration-200"
+                                            leaveFrom="opacity-100 scale-100"
+                                            leaveTo="opacity-0 scale-95"
+                                        >
+                                            <Dialog.Panel as="div" className="panel my-8 w-full max-w-2xl overflow-hidden rounded-lg border-0 p-0 text-black dark:text-white-dark">
+                                                <div className="flex items-center justify-between bg-[#fbfbfb] px-5 py-3 dark:bg-[#121c2c]">
+                                                    <div className="text-sm font-bold">Employee Feedback </div>
+                                                    <button type="button" className="text-white-dark hover:text-dark" style={{ color: 'red' }} onClick={() => handleClear()}>
+                                                        <IconX />
+                                                    </button>
+                                                </div>
+                                                <div className="p-5 space-y-5">
+                                                    <div className="overflow-x-auto">
+                                                        <table className="table-auto w-full border-collapse border border-gray-300">
+                                                            {/* Table Header */}
+                                                            <thead>
+                                                                <tr className="bg-gray-100">
+                                                                    <th className="border border-gray-300 text-xs px-4 py-2">User Type</th>
+                                                                    <th className="border border-gray-300 text-xs px-4 py-2">User Name</th>
+                                                                    <th className="border border-gray-300 text-xs px-4 py-2">User ID</th>
+                                                                    <th className="border border-gray-300 text-xs px-4 py-2">Rating</th>
+                                                                    <th className="border border-gray-300 text-xs px-4 py-2">Issue Type</th>
+                                                                    <th className="border border-gray-300 text-xs px-4 py-2">Reason</th>
+                                                                    <th className="border border-gray-300 text-xs px-4 py-2">Remark</th>
+                                                                </tr>
+                                                            </thead>
+                                                            {/* Table Body */}
+                                                            <tbody>
+                                                            {userFeedback.filter((feedback: any) => feedback.user_type === 'employee')
+                                                            .map((feedback: any) => (
+                                                                        <tr key={index} className="hover:bg-gray-50">
+                                                                            <td className="border border-gray-300 text-xs px-4 py-2">{feedback.user_type}</td>
+                                                                            <td className="border border-gray-300 text-xs px-4 py-2">{feedback.user_name}</td>
+                                                                            <td className="border border-gray-300 text-xs px-4 py-2">{feedback.user_id}</td>
+                                                                            <td className="border border-gray-300 text-xs px-4 py-2">
+                                                                                <div className="flex gap-1 justify-center">
+                                                                                    {[1, 2, 3, 4, 5].map((starValue) => (
+                                                                                        <FaStar
+                                                                                            key={starValue}
+                                                                                            size={16}
+                                                                                            color={starValue <= Number(feedback.rating) ? '#FFD700' : '#C0C0C0'}
+                                                                                        />
+                                                                                    ))}
+                                                                                </div>
+                                                                            </td>
+                                                                            <td className="border border-gray-300 text-xs px-4 py-2">
+                                                                                {feedback.rating !== '5' ? feedback.issue_types : 'N/A'}
+                                                                            </td>
+                                                                            <td className="border border-gray-300 text-xs px-4 py-2">
+                                                                                {feedback.rating !== '5' ? feedback.feedback_detail : 'N/A'}
+                                                                            </td>
+                                                                            <td className="border border-gray-300 text-xs px-4 py-2">{feedback.comment}</td>
+                                                                        </tr>
+                                                                    ))}
+
+                                                            </tbody>
+                                                        </table>
+                                                    </div>
+                                                    {/* Close Button */}
+
                                                     <div className="mt-8 flex items-center justify-end">
-                                                        <button type="button" className="btn btn-danger" onClick={() => handleClear()}>
+                                                        <button type="button" className="btn btn-danger" onClick={handleClear}>
                                                             Close
                                                         </button>
-                                                        <button type="submit" className="btn btn-primary ltr:ml-4 rtl:mr-4" onClick={handlesubmit}>
-                                                            Submit
-                                                        </button>
                                                     </div>
-                                                )}
-                                            </div>
 
-                                            {/* Submit and Close Buttons */}
-                                        </Dialog.Panel>
-                                    </Transition.Child>
+                                                </div>
+
+                                            </Dialog.Panel>
+                                        </Transition.Child>
+                                    </div>
                                 </div>
-                            </div>
-                        </Dialog>
-                    </Transition>
-                </div>
+                            </Dialog>
+                        </Transition>
+                    </div>
+                </>
             )}
             {Company.length > 0 && Company[0].status === '1' && renderNavigationButtons()}
             <div className="mb-1">
@@ -1211,7 +1352,7 @@ const ActveUnassignBustDetail: React.FC = () => {
                 </Transition>
             </div>
             <div className='flex flex-wrap justify-center '>
-                {Apierror == 'You are not authorized to view or manage this booking.' || Apierror =='No Result Found' && (
+                {(Apierror == 'You are not authorized to view or manage this booking.' || Apierror == 'No Result Found') && (
                     <div className='p-2'>
                         <div>
                             <img src="/assets/images/Access Denied-05.png" alt="File not available" className="w-full h-full" />
@@ -1240,34 +1381,42 @@ const ActveUnassignBustDetail: React.FC = () => {
                                     <button onClick={copyToClipboard} className='btn button_color test2  btn-success'>Copy To Clipboard</button>
                                     <div className='pl-7'>{copied && (<span className='text-green-500 text-xs'>Copied !</span>)}</div>
                                 </div>
-                                <div>
+                                <div className='content-center'>
                                     {Data.pickup_datetime_taxivaxi && Data.booking_status == 'Assigned' && new Date() > new Date(Data.pickup_datetime_taxivaxi.toString()) && (
-                                        <div>
+                                        <>
                                             <div className="flex md:items-center md:flex-row flex-col">
-                                                <div className="ltr:ml-auto rtl:mr-auto flex gap-2">
+                                                <div className="ltr:ml-auto rtl:mr-auto flex ">
                                                     {userFeedback.every((feedback) => feedback.user_id !== spoc_id) || userFeedback.length === 0 ? (
                                                         <button className="btn button_color btn-success test2 buttonmargin" onClick={() => setModal3(true)}>
                                                             Share Your Feedback
                                                         </button>
                                                     ) : (
-                                                        <div className="flex buttonmargin" onClick={() => setModal3(true)}>
+                                                        <div className="flex buttonmargin  " onClick={() => setModal3(true)}  >
                                                             <label htmlFor="horizontalPassword" className="mb-0 sm:w-1/2 sm:ltr:mr-2 rtl:ml-2 mt-1  text-xs">
-                                                                User Rating
-                                                            </label>
-                                                            {[1, 2, 3, 4, 5].map((starValue) => (
-                                                                <FaStar
-                                                                    key={starValue}
-                                                                    size={15}
-                                                                    color={starValue <= Number(userFeedback.filter((feedback: any) => feedback.user_id === spoc_id).map((feedback: any) => feedback.rating)[0]) ? '#FFD700' : '#C0C0C0'}
-                                                                />
-                                                            ))}
+                                                                Your Rating
+                                                            </label> 
+                                                            <Rating value={Number(userFeedback.filter((feedback: any) => feedback.user_id === spoc_id).map((feedback: any) => feedback.rating)[0])} fractions={2} readOnly size='xs' style={{alignItems:'center'}}/>
                                                         </div>
                                                     )}
 
                                                 </div>
+                                                <div className='rtl:mr-auto flex gap-2 ml-1 '>
+                                                    {userFeedback.some((feedback) => feedback.user_type === 'employee') && (
+                                                        <div className="flex buttonmargin " onClick={() => setModal2(true)}>
+                                                            <label htmlFor="horizontalPassword" className="  mb-0 sm:w-1/2 sm:ltr:mr-1 rtl:ml-1 mt-1  text-xs" style={{marginRight:'1.25rem'}}>
+                                                                Passenger Rating
+                                                            </label>
+                                                           <Rating value={Number(userFeedback.filter((feedback: any) => feedback.user_type === 'employee').map((feedback: any) => feedback.average_rating)[0])} readOnly fractions={2} size='xs' style={{alignItems:'center'}}/>
+                                                        </div>
+                                                    )
+                                                    }
+                                                </div>
                                             </div>
-                                        </div>
+                                       
+
+                                        </>
                                     )}
+
                                 </div>
                             </div>
                             <div className="">
@@ -1802,7 +1951,7 @@ const ActveUnassignBustDetail: React.FC = () => {
                                                         </div>
                                                     </div>
                                                 </div>
-                                                {has_auth_level && (
+                                                {has_auth_level == '1' && (
                                                     <div className="py-4 px-6  md:py-6 md:px-5 lg:py-4 lg:px-5">
                                                         <div className=" w-full bg-white card_shadow  rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none">
                                                             <div className="py-7 px-6 cards-top-border">
@@ -2025,7 +2174,7 @@ const ActveUnassignBustDetail: React.FC = () => {
                                                     </div>
                                                 </div>
                                             </div>
-                                            {has_auth_level && (
+                                            {has_auth_level == '1' && (
                                                 <div className="py-4 px-6  md:py-6 md:px-5 lg:py-4 lg:px-5">
                                                     <div className=" w-full bg-white card_shadow  rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none">
                                                         <div className="py-7 px-6 cards-top-border">
@@ -2226,7 +2375,7 @@ const ActveUnassignBustDetail: React.FC = () => {
                                                     </div>
                                                 </div>
                                             </div>
-                                            {has_auth_level && (
+                                            {has_auth_level == '1' && (
                                                 <div className="py-4 px-6  md:py-6 md:px-5 lg:py-4 lg:px-5">
                                                     <div className=" w-full bg-white card_shadow  rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none">
                                                         <div className="py-7 px-6 cards-top-border">
@@ -2448,7 +2597,7 @@ const ActveUnassignBustDetail: React.FC = () => {
                                                     </div>
                                                 </div>
                                             </div>
-                                            {has_auth_level && (
+                                            {has_auth_level == '1' && (
                                                 <div className="py-4 px-6  md:py-6 md:px-5 lg:py-4 lg:px-5">
                                                     <div className=" w-full bg-white card_shadow  rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none">
                                                         <div className="py-7 px-6 cards-top-border">
@@ -2540,7 +2689,214 @@ const ActveUnassignBustDetail: React.FC = () => {
                                         </div>
                                     </div>
                                 )}
+                                {Data.booking_status == 'Cancelled By Employee' && (
+                                    <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-3">
+                                        <div className="py-4 px-6  md:py-6 md:px-5 lg:py-4 lg:px-5">
+                                            <div className=" w-full bg-white card_shadow  rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none">
+                                                <div className="py-7 px-6 cards-top-border">
+                                                    <h5 className="theme text-[#3b3f5c] text-sm  mb-4 dark:text-white-light">BOOKING DETAILS</h5>
+                                                    <div className=" overflow-x-auto whitespace-nowrap table-bordered table-striped">
+                                                        <table className="w-full table-auto table-striped">
+                                                            <tbody>
+                                                                <tr>
+                                                                    <td className="mb-5 mr-5 table-cell title">Booking ID</td>
+                                                                    <td className="mb-5 mr-5 table-cell">{Data.reference_no}</td>
+                                                                </tr>
+                                                                <tr>
+                                                                    <td className="mb-5 mr-5 table-cell title">Booking Date | Time </td>
+                                                                    <td className="mb-5 mr-5 table-cell">{formatDate(Data.booking_datetime)}</td>
+                                                                </tr>
+                                                                <tr>
+                                                                    <td className="mb-5 mr-5 table-cell title">Approval Date | Time </td>
+                                                                    <td className="mb-5 mr-5 table-cell">
+                                                                        {Data.auth_accept_time === '0000-00-00 00:00:00' || Data.auth_accept_time === 'NA' || Data.auth_accept_time === null || Data.auth_accept_time === '1970-01-01 05:30:00' ?
+                                                                            'NA'
+                                                                            : formatDate(Data.auth_accept_time)}
+                                                                    </td>
+                                                                </tr>
+                                                                <tr>
+                                                                    <td className="mb-5 mr-5 table-cell title">Booking Status</td>
+                                                                    <td className={`mb-5 mr-5 table-cell title ${getStatusClass(Data.booking_status)}`}>{Data.booking_status}</td>
+                                                                </tr>
+                                                                <tr>
+                                                                    <td className="mb-5 mr-5 table-cell title">Cancellation Reason</td>
+                                                                    <td className="mb-5 mr-5 table-cell text-red-500 title">{Data.employee_cancel_reason || 'NA'}</td>
+                                                                </tr>
+                                                                <tr>
+                                                                    <td className="mb-5 mr-5 table-cell title">Cancellation Date | Time</td>
+                                                                    <td className="mb-5 mr-5 table-cell">{Data?.employee_cancel_date === '0000-00-00 00:00:00' || Data?.employee_cancel_date === 'NA' || Data?.employee_cancel_date === null
+                                                                        ? 'NA'
+                                                                        : formatDate(Data?.employee_cancel_date || '')}</td>
+                                                                </tr>
 
+                                                                <tr>
+                                                                    <td className="mb-5 mr-5 table-cell title">Bus Priority Requested</td>
+                                                                    <td className="mb-5 mr-5 table-cell">
+                                                                        {Data.bus_type_priority_1}
+                                                                        <br />
+                                                                        {Data.bus_type_priority_2}
+                                                                        <br />
+                                                                        {Data.bus_type_priority_3}
+                                                                    </td>
+                                                                </tr>
+                                                                <tr>
+                                                                    <td className="mb-5 mr-5 table-cell title">Pickup City</td>
+                                                                    <td className="mb-5 mr-5 table-cell">{Data.pickup_city}</td>
+                                                                </tr>
+                                                                <tr>
+                                                                    <td className="mb-5 mr-5 table-cell title">Drop City</td>
+                                                                    <td className="mb-5 mr-5 table-cell">{Data.drop_city}</td>
+                                                                </tr>
+                                                                <tr>
+                                                                    <td className="mb-5 mr-5 table-cell title">Preferred Bus</td>
+                                                                    <td className="mb-5 mr-5 table-cell">{Data.preferred_bus}</td>
+                                                                </tr>
+                                                                <tr>
+                                                                    <td className="mb-5 mr-5 table-cell title">Preferred Boarding Point</td>
+                                                                    <td className="mb-5 mr-5 table-cell">{Data.boarding_point}</td>
+                                                                </tr>
+                                                                <tr>
+                                                                    <td className="mb-5 mr-5 table-cell title">Requested Time Range</td>
+                                                                    <td className="mb-5 mr-5 table-cell">{formatDateTime(Data.time_range)}</td>
+                                                                </tr>
+                                                                <tr>
+                                                                    <td className="mb-5 mr-5 table-cell title">Pickup Date | Time</td>
+                                                                    <td className="mb-5 mr-5 table-cell">{formatDate(Data.date_of_journey)}</td>
+                                                                </tr>
+                                                                <tr>
+                                                                    <td className="mb-5 mr-5 table-cell title">Booking Rasied By</td>
+                                                                    <td className="mb-5 mr-5 table-cell">{Data.created_type || 'NA'}</td>
+                                                                </tr>
+                                                                {has_assessment_codes ? (
+                                                                    <tr>
+                                                                        <td className="mb-5 mr-5 table-cell title">Assessment Code</td>
+                                                                        <td className="mb-5 mr-5 table-cell">
+                                                                            {Data.assessment_code === null || Data.assessment_code === 'NA' || Data.assessment_code === ''
+                                                                                ? 'NA'
+                                                                                : Data.assessment_code}
+                                                                        </td>
+                                                                    </tr>
+                                                                ) : (
+                                                                    <tr>
+                                                                        <td className="mb-5 mr-5 table-cell title">Project Code</td>
+                                                                        <td className="mb-5 mr-5 table-cell">
+                                                                            {Data.assessment_code === null || Data.assessment_code === 'NA' || Data.assessment_code === ''
+                                                                                ? 'NA'
+                                                                                : Data.assessment_code}
+                                                                        </td>
+                                                                    </tr>
+                                                                )}
+                                                                <tr>
+                                                                    <td className="mb-5 mr-5 table-cell title">Booking Reason</td>
+                                                                    <td className="mb-5 mr-5 table-cell">{Data.reason_of_booking}</td>
+                                                                </tr>
+                                                            </tbody>
+                                                        </table>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div>
+                                            <div className="py-4 px-6  md:py-6 md:px-5 lg:py-4 lg:px-5">
+                                                <div className=" w-full bg-white card_shadow  rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none">
+                                                    <div className="py-7 px-6 cards-top-border">
+                                                        <h5 className="theme text-[#3b3f5c] text-sm  mb-4 dark:text-white-light">SPOC DETAILS</h5>
+                                                        <div className="overflow-x-auto whitespace-nowrap table-bordered table-striped">
+                                                            <table className="overflow-x-auto table-striped">
+                                                                {Data && (
+                                                                    <tbody>
+                                                                        <tr>
+                                                                            <td className="mb-5 mr-5 table-cell title">Name</td>
+                                                                            <td className="mb-5 mr-5 table-cell">{Data.user_name}</td>
+                                                                        </tr>
+                                                                        <tr>
+                                                                            <td className="mb-5 mr-5 table-cell title">Contact</td>
+                                                                            <td className="mb-5 mr-5 table-cell">{Data.user_contact}</td>
+                                                                        </tr>
+                                                                        <tr>
+                                                                            <td className="mb-5 mr-5 table-cell title">Email</td>
+                                                                            <td className="mb-5 mr-5 table-cell">{Data.user_email}</td>
+                                                                        </tr>
+                                                                    </tbody>
+                                                                )}
+                                                            </table>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            {has_auth_level == '1' && (
+                                                <div className="py-4 px-6  md:py-6 md:px-5 lg:py-4 lg:px-5">
+                                                    <div className=" w-full bg-white card_shadow  rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none">
+                                                        <div className="py-7 px-6 cards-top-border">
+                                                            <h5 className="theme text-[#3b3f5c] text-sm  mb-4 dark:text-white-light">APPROVER DETAILS</h5>
+                                                            <div className="overflow-x-auto whitespace-nowrap table-bordered table-striped">
+                                                                <table className="w-full table-auto table-striped">
+                                                                    <tbody>
+                                                                        <tr>
+                                                                            <td className="mb-5 mr-5 table-cell title">Approver 1 </td>
+                                                                            <td className="mb-5 mr-5 table-cell">
+                                                                                {Data.approver1_name}( {Data.approver1_contact})
+                                                                            </td>
+                                                                        </tr>
+                                                                        <tr>
+                                                                            <td className="mb-5 mr-5 table-cell title">Approver 2 </td>
+                                                                            <td className="mb-5 mr-5 table-cell">
+                                                                                {Data.approver2_name}( {Data.approver2_contact})
+                                                                            </td>
+                                                                        </tr>
+                                                                    </tbody>
+                                                                </table>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            )}
+
+
+                                        </div>
+                                        <div>
+                                            <div className="py-4 px-6  md:py-6 md:px-5 lg:py-4 lg:px-5">
+                                                <div className=" w-full bg-white card_shadow  rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none">
+                                                    <div className="py-7 px-6 cards-top-border">
+                                                        <h5 className="theme text-[#3b3f5c] text-sm  mb-4 dark:text-white-light">PASSENGER DETAILS</h5>
+                                                        <div className="overflow-x-auto whitespace-nowrap table-bordered table-striped">
+                                                            <table className="w-full table-auto table-striped">
+                                                                <tbody>
+                                                                    {passengerData.map((passenger, index) => (
+                                                                        <React.Fragment key={index}>
+                                                                            <tr>
+                                                                                <th colSpan={2} className=" nav-color2 p-2 ">
+                                                                                    Passenger {index + 1}
+                                                                                </th>
+                                                                            </tr>
+                                                                            <tr>
+                                                                                <td className="mb-5 mr-5 table-cell title">Employee Id</td>
+                                                                                <td className="mb-5 mr-5 table-cell">{passenger.people_cid}</td>
+                                                                            </tr>
+                                                                            <tr>
+                                                                                <td className="mb-5 mr-5 table-cell title">Name</td>
+                                                                                <td className="mb-5 mr-5 table-cell">{passenger.people_name}</td>
+                                                                            </tr>
+                                                                            <tr>
+                                                                                <td className="mb-5 mr-5 table-cell title">Email</td>
+                                                                                <td className="mb-5 mr-5 table-cell">{passenger.people_email}</td>
+                                                                            </tr>
+                                                                            <tr>
+                                                                                <td className="mb-5 mr-5 table-cell title">Contact Number</td>
+                                                                                <td className="mb-5 mr-5 table-cell">{passenger.people_contact || 'NA'}</td>
+                                                                            </tr>
+
+                                                                        </React.Fragment>
+                                                                    ))}
+                                                                </tbody>
+                                                            </table>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                )}
                                 {Data.booking_status == 'Cancelled By SPOC' && (
                                     <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-3">
                                         <div className="py-4 px-6  md:py-6 md:px-5 lg:py-4 lg:px-5">
@@ -2575,7 +2931,7 @@ const ActveUnassignBustDetail: React.FC = () => {
                                                                     <td className="mb-5 mr-5 table-cell text-red-500 title">{Data.spoc_cancel_reason || 'NA'}</td>
                                                                 </tr>
                                                                 <tr>
-                                                                    <td className="mb-5 mr-5 table-cell title">Rejection Date | Time</td>
+                                                                    <td className="mb-5 mr-5 table-cell title">Cancellation Date | Time</td>
                                                                     <td className="mb-5 mr-5 table-cell">{Data?.spoc_cancel_date === '0000-00-00 00:00:00' || Data?.spoc_cancel_date === 'NA' || Data?.spoc_cancel_date === null
                                                                         ? 'NA'
                                                                         : formatDate(Data?.spoc_cancel_date || '')}</td>
@@ -2676,7 +3032,7 @@ const ActveUnassignBustDetail: React.FC = () => {
                                                     </div>
                                                 </div>
                                             </div>
-                                            {has_auth_level && (
+                                            {has_auth_level == '1' && (
                                                 <div className="py-4 px-6  md:py-6 md:px-5 lg:py-4 lg:px-5">
                                                     <div className=" w-full bg-white card_shadow  rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none">
                                                         <div className="py-7 px-6 cards-top-border">
@@ -2704,27 +3060,6 @@ const ActveUnassignBustDetail: React.FC = () => {
                                                 </div>
                                             )}
 
-                                            <div className="py-4 px-6  md:py-6 md:px-5 lg:py-4 lg:px-5">
-                                                <div className=" w-full bg-white card_shadow  rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none">
-                                                    <div className="py-7 px-6 cards-top-border">
-                                                        <h5 className="theme text-[#3b3f5c] text-sm  mb-4 dark:text-white-light">COMMENTS</h5>
-                                                        <div className="overflow-x-auto whitespace-nowrap table-bordered table-striped">
-                                                            <table className="w-full table-auto table-striped">
-                                                                <tbody>
-                                                                    <tr>
-                                                                        <td className="mb-5 mr-5 table-cell title">Client Comment</td>
-                                                                        <td className="mb-5 mr-5  table-cell">{Data.comment_client || 'NA'}</td>
-                                                                    </tr>
-                                                                    <tr>
-                                                                        <td className="mb-5 mr-5 table-cell title">Cotrav Reply</td>
-                                                                        <td className="mb-5 mr-5 table-cell">{Data.taxi_model_name || 'NA'}</td>
-                                                                    </tr>
-                                                                </tbody>
-                                                            </table>
-                                                        </div>
-                                                    </div>
-                                                </div>
-                                            </div>
                                         </div>
                                         <div>
                                             <div className="py-4 px-6  md:py-6 md:px-5 lg:py-4 lg:px-5">
@@ -2906,7 +3241,7 @@ const ActveUnassignBustDetail: React.FC = () => {
                                                     </div>
                                                 </div>
                                             </div>
-                                            {has_auth_level && (
+                                            {has_auth_level == '1' && (
                                                 <div className="py-4 px-6  md:py-6 md:px-5 lg:py-4 lg:px-5">
                                                     <div className=" w-full bg-white card_shadow  rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none">
                                                         <div className="py-7 px-6 cards-top-border">
@@ -3130,7 +3465,7 @@ const ActveUnassignBustDetail: React.FC = () => {
                                                     </div>
                                                 </div>
                                             </div>
-                                            {has_auth_level && (
+                                            {has_auth_level == '1' && (
                                                 <div className="py-4 px-6  md:py-6 md:px-5 lg:py-4 lg:px-5">
                                                     <div className=" w-full bg-white card_shadow  rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none">
                                                         <div className="py-7 px-6 cards-top-border">
@@ -3255,13 +3590,13 @@ const ActveUnassignBustDetail: React.FC = () => {
                                                                 </tr>
                                                                 <tr>
                                                                     <td className="mb-5 mr-5 table-cell title">Rejection Reason</td>
-                                                                    <td className="mb-5 mr-5 table-cell">{Data.spoc_cancel_reason}</td>
+                                                                    <td className="mb-5 mr-5 table-cell text-red-500">{Data.last_reject_reason}</td>
                                                                 </tr>
                                                                 <tr>
                                                                     <td className="mb-5 mr-5 table-cell title">Rejection Date | Time</td>
-                                                                    <td className="mb-5 mr-5 table-cell">{Data?.spoc_cancel_date === '0000-00-00 00:00:00' || Data?.spoc_cancel_date === 'NA' || Data?.spoc_cancel_date === null
+                                                                    <td className="mb-5 mr-5 table-cell">{Data?.last_reject_date === '0000-00-00 00:00:00' || Data?.last_reject_date === 'NA' || Data?.last_reject_date === null
                                                                         ? 'NA'
-                                                                        : formatDate(Data?.spoc_cancel_date || '')}</td>
+                                                                        : formatDate(Data?.last_reject_date || '')}</td>
                                                                 </tr>
                                                                 <tr>
                                                                     <td className="mb-5 mr-5 table-cell title">Bus Priority Requested</td>
@@ -3358,7 +3693,7 @@ const ActveUnassignBustDetail: React.FC = () => {
                                                     </div>
                                                 </div>
                                             </div>
-                                            {has_auth_level && (
+                                            {has_auth_level == '1' && (
                                                 <div className="py-4 px-6  md:py-6 md:px-5 lg:py-4 lg:px-5">
                                                     <div className=" w-full bg-white card_shadow  rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none">
                                                         <div className="py-7 px-6 cards-top-border">

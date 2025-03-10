@@ -44,6 +44,7 @@ const LoginWithOTP = () => {
     const [message2, setMessage2] = useState('');
     const [fadeOut, setFadeOut] = useState(false);
     const [showMessage, setshowMessage] = useState(true);
+    const [Successfulllogin,setsuccessfullogin]=useState('0');
     localStorage.setItem('userRole', '');
 
     // useEffect(() => {
@@ -233,6 +234,7 @@ if (userAgent.includes('Edg/')) {
             }
 
             if (validationCode?.toString().trim() === otp.trim() && storedResponseData) {
+                setsuccessfullogin('1');
                 const { Employee, SPOC, Approver1, Approver2, Admin } = storedResponseData.response;
 
                 // Collect roles with available access tokens
@@ -300,7 +302,10 @@ if (userAgent.includes('Edg/')) {
                 localStorage.setItem('currentRole', 'employee');
                 localStorage.setItem('designation', roleData.designation);
                 localStorage.setItem('band', roleData.band_name);
+                localStorage.setItem('employee_web_logo',roleData.website_logo);
                 // console.log(roleData.employee_id);
+                console.log(roleData.website_logo)
+
                 navigate('/Employee/Dashboard', { replace: true });
                 break;
             case 'SPOC':
@@ -330,7 +335,9 @@ if (userAgent.includes('Edg/')) {
                 localStorage.setItem('spoc_userName', roleData.employee_name);
                 localStorage.setItem('userEmail', roleData.email);
                 localStorage.setItem('spoc_company_name', roleData.corporate_name);
+                localStorage.setItem('spoc_web_logo',roleData.website_logo);
                 localStorage.setItem('contact', roleData.user_contact);
+                console.log(roleData.website_logo)
                
     // console.log(roleData.id);
                 navigate('/Spoc/Dashboard', { replace: true });
@@ -348,7 +355,9 @@ if (userAgent.includes('Edg/')) {
                 localStorage.setItem('approver1_admin_id', roleData.admin_id);
                 localStorage.setItem('has_auth_level_after_options',roleData.has_auth_level_after_options)
                 localStorage.setItem('currentRole', 'approver1');
-    
+                localStorage.setItem('approver1_web_logo',roleData.website_logo);
+                console.log(roleData.website_logo)
+
                 navigate('/Approver1/Dashboard', { replace: true });
                 break;
             case 'Approver2':
@@ -364,8 +373,10 @@ if (userAgent.includes('Edg/')) {
                 localStorage.setItem('approver2_admin_id', roleData.admin_id);
                 localStorage.setItem('currentRole', 'approver2');
                 localStorage.setItem('has_auth_level_after_options',roleData.has_auth_level_after_options)
+                localStorage.setItem('approver2_web_logo',roleData.website_logo);
+
                 navigate('/Approver2/Dashboard', { replace: true });
-                console.log(roleData.has_auth_level_after_options)
+                console.log(roleData.website_logo)
                 break;
             case 'Admin':
                 localStorage.setItem('access_token', roleData.access_token);
@@ -380,6 +391,9 @@ if (userAgent.includes('Edg/')) {
                 localStorage.setItem('has_assessment_codes', roleData.has_assessment_codes);
                 localStorage.setItem('admin_has_auth_level',roleData.has_auth_level);
                 localStorage.setItem('currentRole', 'admin');
+                localStorage.setItem('admin_web_logo',roleData.website_logo);
+                console.log(roleData.website_logo)
+
                 navigate('/Admin/Dashboard', { replace: true });
                 break;
             default:
@@ -461,6 +475,7 @@ if (userAgent.includes('Edg/')) {
         }).then((result) => {
             if (result.isConfirmed) {
                 // User clicked "Yes"
+                localStorage.clear();
                 window.location.reload();  // Reloads the page
             } else {
                 // User clicked "No" or dismissed the alert
@@ -468,6 +483,7 @@ if (userAgent.includes('Edg/')) {
             }
         });
     };
+   
     return (
         <div>
             <div className="relative flex  items-center justify-center  bg-cover bg-center bg-no-repeat dark:bg-[#060818] sm:px-16">
@@ -492,11 +508,17 @@ if (userAgent.includes('Edg/')) {
                     <div className="relative flex w-full flex-col items-center justify-center gap-6 px-4 pb-10 pt-4 sm:px-6 lg:max-w-[667px]">
                         <div className="w-full max-w-[440px] lg:mt-16">
                             <div className="mb-10">
+                                {Successfulllogin =='0' &&(
                                 <h1 className="text-3xl font-extrabold uppercase !leading-snug  md:text-4xl" style={{ color: '#785eff' }}>
                                     Sign in
                                 </h1>
+                                )}
                                 {!showOtp && !selectUser && !showRoleDropdown && <p className="text-base font-bold leading-normal text-white-dark ">Enter your email</p>}
+                                {Successfulllogin =='0' &&(
+                                <>
                                 {showOtp && <p className="text-base font-bold leading-normal text-white-dark ">Enter your OTP</p>}
+                                </>
+                                )}
                                 {showRoleDropdown && !showOtp && <p className="text-base font-bold leading-normal text-white-dark ">Please Select The Role </p>}
                             </div>
                             <form className="space-y-5 dark:text-white">
@@ -576,7 +598,7 @@ if (userAgent.includes('Edg/')) {
                                 {/* Checkbox for Terms & Conditions */}
                                 {!showRoleDropdown && !showOtp && (
                                     <p className="text-center">
-                                        <input type="checkbox" className="form-checkbox w-4 h-4" onChange={handleCheckboxChange} />I accept the all{' '}
+                                        <input type="checkbox" className="form-checkbox w-4 h-4" onChange={handleCheckboxChange} />I accept all the{' '}
                                         <a href="https://cotrav.co/terms-and-conditions" style={{ color: 'blue' }}>
                                             Terms & Conditions
                                         </a>
@@ -677,7 +699,7 @@ if (userAgent.includes('Edg/')) {
                                     </button>
                                 )} */}
                                 {showOtp && !showRoleDropdown && (
-                                    <button type="submit" className="btn btn-gradient !mt-6 w-full border-0 uppercase shadow-[0_10px_20px_-10px_rgba(199, 94, 255,1)]" onClick={handleLogin}>
+                                    <button type="submit" className="btn btn-gradient !mt-6 w-full border-0 uppercase shadow-[0_10px_20px_-10px_rgba(199, 94, 255,1)]" onClick={handleLogin} >
                                         Verify OTP
                                     </button>
                                 )}

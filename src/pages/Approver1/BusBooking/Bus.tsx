@@ -1064,20 +1064,20 @@ const Bus: React.FC = () => {
                 html: `<span style="color: red;">The booking has been successfully rejected</span><br/><strong>Booking ID: ${reference_no}</strong>`,
                 iconHtml: '<i class="fa fa-check" style="font-size: 2rem; color: red;"></i>', // Custom check icon in red
                 customClass: {
-                  popup: 'sweet-alerts',
-                  icon: 'no-circle', // Custom class for further styling
+                    popup: 'sweet-alerts',
+                    icon: 'no-circle', // Custom class for further styling
                 },
                 didOpen: () => {
-                  // This will target the icon container (not the icon itself) if necessary
-                  const iconElement = document.querySelector('.swal2-icon.no-circle') as HTMLElement;
-                  if (iconElement) {
-                    iconElement.style.borderColor = 'red'; // Set the border color of the icon
-
-                  }
-                },
-
-              });
-
+                    // This will target the icon container (not the icon itself) if necessary
+                    const iconElement = document.querySelector('.swal2-icon.no-circle') as HTMLElement;
+                    if (iconElement) {
+                        iconElement.style.borderColor = 'red'; // Set the border color of the icon
+                    }
+                }
+            }).then(() => {
+                location.reload(); // Reload the page after clicking OK
+            });
+            
               // Update UI to reflect cancellation
               setCancelledIds(prevIds => [...prevIds, id]);
             } else {
@@ -1156,8 +1156,9 @@ const Bus: React.FC = () => {
 
                 icon: 'success',
                 customClass: 'sweet-alerts',
-              });
-
+              }).then(() => {
+                location.reload(); // Reload the page after clicking OK
+            });
               // Set a timeout to transition from "Accepted" to hidden after 2 seconds
               setTimeout(() => {
                 setAcceptIds((prevIds) => prevIds.filter((acceptId) => acceptId !== id));
@@ -2575,6 +2576,9 @@ const Bus: React.FC = () => {
                                       return <><span style={{ color: 'red' }}>{row.status_company} </span><p>({row.auth_reject_time === '0000-00-00 00:00:00' || row.auth_reject_time === 'NA' || row.auth_reject_time === null ? 'NA' : formatDate(row.auth_reject_time)})</p></>;
                                     } else if (row.status_company === 'Cancelled | SPOC') {
                                       return <><span style={{ color: 'red' }}>{row.status_company} </span><p>({row.spoc_cancel_date === '0000-00-00 00:00:00' || row.spoc_cancel_date === 'NA' || row.spoc_cancel_date === null ? 'NA' : formatDate(row.spoc_cancel_date)})</p></>;
+                                    }
+                                    else if (row.status_company === 'Cancelled | Employee') {
+                                      return <><span style={{ color: 'red' }}>{row.status_company} </span><p>({row.employee_cancel_date === '0000-00-00 00:00:00' || row.employee_cancel_date === 'NA' || row.employee_cancel_date === null ? 'NA' :formatDate(row.employee_cancel_date)})</p></>;
                                     }
                                   }
                                   if (isMobileView) {

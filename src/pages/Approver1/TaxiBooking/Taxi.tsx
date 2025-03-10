@@ -957,6 +957,8 @@ const sortData = (data: any[], column: string, direction: "asc" | "desc") => {
 
                                 }
                             },
+                        }).then(() => {
+                            location.reload(); // Reload the page after clicking OK
                         });
 
 
@@ -1037,6 +1039,8 @@ const sortData = (data: any[], column: string, direction: "asc" | "desc") => {
 
                             icon: 'success',
                             customClass: 'sweet-alerts',
+                        }).then(() => {
+                            location.reload(); // Reload the page after clicking OK
                         });
                         // Display success message
                         // Immediately show "Accepted"
@@ -2558,6 +2562,8 @@ const sortData = (data: any[], column: string, direction: "asc" | "desc") => {
                                                                             : formatDate(row.rejected_date)})</p></>;
                                                                     } else if (row.status_company === 'Cancelled | SPOC') {
                                                                         return <><span style={{ color: 'red' }}>{row.status_company} </span><p>({formatDate(row.user_cancel_date)})</p></>;
+                                                                    }else if(row.status_company === 'Cancelled | Employee'){
+                                                                        return <><span style={{ color: 'red' }}>{row.status_company} </span><p>({formatDate(row.employee_cancel_date)})</p></>;
                                                                     }
                                                                 }
                                                                 if (isMobileView) {

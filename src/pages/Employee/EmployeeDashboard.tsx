@@ -162,7 +162,7 @@ const dashboard : React.FC = () => {
 
             
             //UPCOOMINGTRIPS
-            const Totalupcoming= data.response.UpcomingBookings;
+            const Totalupcoming= data.response.CompletedBookings;
             const TaxiUpcoming =Totalupcoming.taxi_bookings_count;
             settaxiupcoming(TaxiUpcoming);
 
@@ -489,7 +489,7 @@ const fetchData1 = async () => {
                             </div>
                         </div>
             </div>
-            <h5 className="text-black font-semibold text-sm text-base dark:text-white-light flex tems-center  ">TRIPS TOMMOROW</h5>
+            <h5 className="text-black font-semibold text-sm text-base dark:text-white-light flex tems-center  ">TRIPS TODAY / TOMORROW</h5>
             
             <div className="grid grid-cols-1 lg:grid-cols-6 ">
             <div className="mb-5 flex items-center justify-center width-adjustment cards-1 ">
@@ -560,7 +560,7 @@ const fetchData1 = async () => {
                         </div>
             </div>
 
-            <h5 className="text-black font-semibold text-sm text-base dark:text-white-light flex tems-center  ">UPCOMING TRIPS</h5>
+            <h5 className="text-black font-semibold text-sm text-base dark:text-white-light flex tems-center  ">TRIPS DONE</h5>
             
             <div className="grid grid-cols-1 lg:grid-cols-6 ">
             <div className="mb-5 flex items-center justify-center width-adjustment cards-1 ">

@@ -1206,6 +1206,8 @@ const sortData = (data: any[], column: string, direction: "asc" | "desc") => {
                                     iconElement.style.borderColor = 'red'; // Set the border color of the icon
                                 }
                             },
+                        }).then(() => {
+                            location.reload(); // Reload the page after clicking OK
                         });
                         // Update UI to reflect cancellation
                         setCancelledIds((prevIds) => [...prevIds, id]);
@@ -1260,13 +1262,7 @@ const sortData = (data: any[], column: string, direction: "asc" | "desc") => {
 
                 if (confirmation.isConfirmed) {
                     // Immediately show "Accepted"
-                    Swal.fire({
-                        title: 'Booking Approved',
-                        html: `<span style="color: green;">The booking has been successfully approved</span><br/><span style="color:blue;">Booking ID: ${reference_no}</span>`,
-
-                        icon: 'success',
-                        customClass: 'sweet-alerts',
-                    });
+                 
 
                     setAcceptIds((prevIds) => [...prevIds, id]);
 
@@ -1282,7 +1278,15 @@ const sortData = (data: any[], column: string, direction: "asc" | "desc") => {
                     const data = await response.json();
                     if (response.ok && data.success == '1') {
                         // Display success message
+                        Swal.fire({
+                            title: 'Booking Approved',
+                            html: `<span style="color: green;">The booking has been successfully approved</span><br/><span style="color:blue;">Booking ID: ${reference_no}</span>`,
 
+                            icon: 'success',
+                            customClass: 'sweet-alerts',
+                        }).then(() => {
+                            location.reload(); // Reload the page after clicking OK
+                        });
                         // Set a timeout to transition from "Accepted" to hidden after 2 seconds
                         setTimeout(() => {
                             setAcceptIds((prevIds) => prevIds.filter((acceptId) => acceptId !== id));
@@ -2826,7 +2830,9 @@ const sortData = (data: any[], column: string, direction: "asc" | "desc") => {
                                                                         return <><span style={{ color: 'red' }}>{row.status_company} </span><p>({formatDate(row.auth_reject_time)})</p></>;
                                                                     } else if (row.status_company === 'Cancelled | SPOC') {
                                                                         return <><span style={{ color: 'red' }}>{row.status_company} </span><p>({formatDate(row.spoc_cancel_date)})</p></>;
-                                                                    }
+                                                                    }else if (row.status_company === 'Cancelled | Employee') {
+                                                                        return <><span style={{ color: 'red' }}>{row.status_company} </span><p>({formatDate(row.employee_cancel_date)})</p></>;
+                                                                      }
                                                                 }
                                                                 if (isMobileView) {
                                                                     return (

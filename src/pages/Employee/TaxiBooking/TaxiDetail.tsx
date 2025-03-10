@@ -60,6 +60,8 @@ interface PackageData {
     booking_date: string;
     pickup_datetime: string;
     city: string;
+    employee_cancel_date:string;
+    employee_cancel_reason:string;
     status: string;
     booking_status: string;
     rate_name: string; // Add other properties as needed
@@ -128,7 +130,7 @@ const ActiveUnassignedTaxiDetail: React.FC = () => {
     const [loading, setLoading] = useState(true); // State to track loading
     const access_token = localStorage.getItem('employee_access_token');
     const has_assessment_codes = localStorage.getItem('employee_has_assessment_codes') == '1';
-    const has_auth_level = localStorage.getItem('employee_has_auth_level') == '1';
+    const has_auth_level = localStorage.getItem('employee_has_auth_level') ||'';
     const Employee_admin_id = localStorage.getItem('employee_admin_id') == '1';
     const emp_id = localStorage.getItem('employee_emp_id');
     // const [employee_id, setemployee_id] = useState('');
@@ -456,6 +458,7 @@ const ActiveUnassignedTaxiDetail: React.FC = () => {
             case 'Cancelled':
             case 'Cancelled By SPOC':
             case 'Rejected | Approver':
+            case 'Cancelled By Employee':
                 return 'text-red-500'; // red color class
             default:
                 return 'text-black'; // default color
@@ -482,9 +485,7 @@ const ActiveUnassignedTaxiDetail: React.FC = () => {
         const steps = [];
 
         // Booking Date
-        if(BookingStatus === 'Pending for Approval'|| BookingStatus === 'Rejected By Approver' ||BookingStatus === 'Cancelled By SPOC' || BookingStatus === 'Invoice Cancelled' ||
-            BookingStatus === 'Approved' || BookingStatus === 'Assigned' || BookingStatus === 'Rejected By Cotrav' || BookingStatus === 'Accepted By Cotrav'
-        ){
+      
         steps.push(
             <div className="timeline-step timeline" key="booking">
                 <FontAwesomeIcon icon={faCheckCircle} fill="Green" style={{ height: '30px', color: '#785eff' }} />
@@ -494,7 +495,7 @@ const ActiveUnassignedTaxiDetail: React.FC = () => {
                 <div className="timeline-text">{formatDate(Data?.booking_date || 'NA')}</div>
             </div>
         );
-    }
+
         // Arrow and Icon for Pending for Approval
         if (BookingStatus === 'Pending for Approval') {
             steps.push(
@@ -503,16 +504,29 @@ const ActiveUnassignedTaxiDetail: React.FC = () => {
                     <div className="timeline">
                         <FontAwesomeIcon icon={faExclamationCircle} fill="orange" style={{ height: '30px', color: 'orange' }} />
                         <div className="timeline-circle mt-2 ml-2" style={{ color: 'orange' }}>
-                           Booking Approved
+                           Pending for Approval
                         </div>
                         <div className="timeline-text">Pending</div>
                     </div>
                 </div>
             );
         }
-
+        if (BookingStatus === 'Approved' && has_auth_level ==='0' ) {
+            steps.push(
+                <div className="timeline-step " key="pending-approval">
+                    <div className="timeline-arrow" style={{ backgroundColor: 'orange' }}></div>
+                    <div className="timeline">
+                        <FontAwesomeIcon icon={faExclamationCircle} fill="orange" style={{ height: '30px', color: 'orange' }} />
+                        <div className="timeline-circle mt-2 ml-2" style={{ color: 'orange' }}>
+                            Pending from  Cotrav 
+                        </div>
+                        <div className="timeline-text">Pending</div>
+                    </div>
+                </div>
+            );
+        }
         // Approved Date with Icon and Arrow
-        if (BookingStatus === 'Approved' || BookingStatus === 'Assigned' || BookingStatus === 'Rejected By Cotrav' || BookingStatus === 'Accepted By Cotrav') {
+        if ((BookingStatus === 'Approved' || BookingStatus === 'Assigned' || BookingStatus === 'Rejected By Cotrav' || BookingStatus === 'Accepted By Cotrav') && has_auth_level =='1') {
             steps.push(
                 <div className="timeline-step" key="approved">
                     {/* <FaStopCircle fill='#785eff' /> */}
@@ -603,7 +617,23 @@ const ActiveUnassignedTaxiDetail: React.FC = () => {
                 </div>
             );
         }
-
+   if (BookingStatus === 'Cancelled By Employee' ) {
+            steps.push(
+                <div className="timeline-step" key="cancelled-by-spoc">
+                    <div className="timeline-arrow" style={{ backgroundColor: 'red' }}></div>
+                    {/* <FaStopCircle fill='#785eff' /> */}
+                    <div className="timeline">
+                        <FontAwesomeIcon icon={faCancel} fill="red" style={{ height: '25px', color: 'red' }} />
+                        <div className="timeline-circle timeline mt-2 ml-2" style={{ color: 'Red' }}>
+                            Cancelled By Employee
+                        </div>
+                        <div className="timeline-text">{Data?.employee_cancel_date === '0000-00-00 00:00:00' || Data?.employee_cancel_date === 'NA' || Data?.employee_cancel_date === null
+                                                                                ? 'NA'
+                                                                                : formatDate(Data?.employee_cancel_date||'')}</div>
+                    </div>
+                </div>
+            );
+        }
         // Rejected by Approver Date with Icon and Arrow
         if (BookingStatus === 'Rejected By Approver') {
             steps.push(
@@ -635,10 +665,9 @@ const ActiveUnassignedTaxiDetail: React.FC = () => {
 
         let details=
         `Booking ID :${Data?.reference_no}
-        Booking Date | Time : ${formatDate(Data?.booking_date||'')}
         Booking Status : ${Data?.booking_status}
-        Pickup City: ${Data?.pickup_location}
-        Drop City:${Data?.drop_location || 'NA'}
+        Pickup Location: ${Data?.pickup_location}
+        Drop Location:${Data?.drop_location || 'NA'}
         Usage Type : ${Data?.tour_type_name}
         Taxi Type: ${Data?.taxi_type_name}
         Package : ${Data?.rate_name}
@@ -646,7 +675,6 @@ const ActiveUnassignedTaxiDetail: React.FC = () => {
         Employee Details:  ${employeeNames}`;
         if(Data?.booking_status==='Assigned'){
         details +=`
-        Assigned Date | Time : ${formatDate(Data?.assign_date||'')}
         Model Name: ${Data?.taxi_model_name_o}
         Registration Number : ${Data?.taxi_reg_no}
         Operator Number:${Data?.driver_contact}
@@ -682,7 +710,7 @@ const ActiveUnassignedTaxiDetail: React.FC = () => {
     return (
         <div>
             <div className="flex flex-wrap justify-center ">
-            {Apierror == 'You are not authorized to view or manage this booking.' || Apierror =='No Result Found' &&(
+            {(Apierror =='You are not authorized to view or manage this booking.' || Apierror =='No Result Found' )&&(
                      <div className='p-2'>
                      <div>
                      <img src="/assets/images/Access Denied-05.png" alt="File not available" className="w-full h-full" />
@@ -1099,7 +1127,7 @@ const ActiveUnassignedTaxiDetail: React.FC = () => {
                                                                 </div>
                                                             </div>
                                                         </div>
-                                                        {has_auth_level && (
+                                                        {has_auth_level == '1' && (
                                                             <div className="py-4 px-6  md:py-6 md:px-5 lg:py-4 lg:px-5 ">
                                                                 <div className="w-full bg-white card_shadow  rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
                                                                     <div className="py-7 px-6 cards-top-border">
@@ -1245,6 +1273,18 @@ const ActiveUnassignedTaxiDetail: React.FC = () => {
                                                                                         </tr>
                                                                                     </>
                                                                                 )}
+                                                                                {Data.booking_status == 'Cancelled By Employee' && (
+                                                                                    <>
+                                                                                        <tr>
+                                                                                            <td className="mb-5 mr-5 table-cell title">Cancellation Reason</td>
+                                                                                            <td className="mb-5 mr-5 table-cell title text-red-500">{Data.employee_cancel_reason}</td>
+                                                                                        </tr>
+                                                                                        <tr>
+                                                                                            <td className="mb-5 mr-5 table-cell title">Cancellation Date | Time</td>
+                                                                                            <td className="mb-5 mr-5 table-cell">{formatDate(Data.employee_cancel_date)}</td>
+                                                                                        </tr>
+                                                                                    </>
+                                                                                )}
                                                                                 <tr>
                                                                                     <td className="mb-5 mr-5 table-cell title">Usage Type</td>
                                                                                     <td className="mb-5 mr-5 table-cell">{Data.tour_type_name}</td>
@@ -1352,7 +1392,7 @@ const ActiveUnassignedTaxiDetail: React.FC = () => {
                                                                 </div>
                                                             </div>
                                                         </div>
-                                                        {has_auth_level && (
+                                                        {has_auth_level =='1' && (
                                                             <div className="py-4 px-6  md:py-6 md:px-5 lg:py-4 lg:px-5 ">
                                                                 <div className="w-full bg-white card_shadow  rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
                                                                     <div className="py-7 px-6 cards-top-border">
@@ -1573,7 +1613,7 @@ const ActiveUnassignedTaxiDetail: React.FC = () => {
                                                                 </div>
                                                             </div>
                                                         </div>
-                                                        {has_auth_level && (
+                                                        {has_auth_level =='1' && (
                                                             <div className="py-4 px-6  md:py-6 md:px-5 lg:py-4 lg:px-5">
                                                                 <div className="w-full bg-white card_shadow  rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
                                                                     <div className="py-7 px-6 cards-top-border">
@@ -1791,7 +1831,7 @@ const ActiveUnassignedTaxiDetail: React.FC = () => {
                                                                 </div>
                                                             </div>
                                                         </div>
-                                                        {has_auth_level && (
+                                                        {has_auth_level == '1' && (
                                                             <div className="py-4 px-6  md:py-6 md:px-5 lg:py-4 lg:px-5 ">
                                                                 <div className="w-full bg-white card_shadow  rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
                                                                     <div className="py-7 px-6 cards-top-border">
@@ -2045,7 +2085,7 @@ const ActiveUnassignedTaxiDetail: React.FC = () => {
                                                                 </div>
                                                             </div>
                                                         </div>
-                                                        {has_auth_level && (
+                                                        {has_auth_level == '1'&& (
                                                             <div className="py-4 px-6  md:py-6 md:px-5 lg:py-4 lg:px-5 ">
                                                                 <div className="w-full bg-white card_shadow  rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
                                                                     <div className="py-7 px-6 cards-top-border">

@@ -61,6 +61,8 @@ interface PackageData {
     is_invoice:string|number;
     tax: string;
     total: string;
+    employee_cancel_date:string;
+    employee_cancel_reason:string;
     taxi_mgmt_fee: string;
     taxivaxi_tax_charge: string;
     sub_total: string;
@@ -110,7 +112,7 @@ const Detail: React.FC = () => {
     const user_type = localStorage.getItem('userRole');
     const [PickupDate, setPickupDate] =useState('');
     const [Apierror , setApierror] =useState('');
-
+    const [referenceno,setreferenceno] =useState('');
     // const [loading, setloading] = useState(true);
     const issues = (e: any) => {
         setIssueType(e);
@@ -158,6 +160,8 @@ const Detail: React.FC = () => {
                     }
                     // console.log(responseData);
                     const data = responseData.response.BookingDetail;
+                    const reference=data.reference_no;
+                    setreferenceno(reference);
                     const Pickup= data.pickup_datetime;
                     setPickupDate(Pickup);
                     const packages = data.tour_type_name;
@@ -316,7 +320,7 @@ const Detail: React.FC = () => {
             case 'Rejected By Approver':
             case 'Rejected By Cotrav':
             case 'Cancelled':
-
+            case 'Cancelled By Employee':
             case 'Cancelled By SPOC':
                 return 'text-red-500'; // red color class
             default:
@@ -326,9 +330,8 @@ const Detail: React.FC = () => {
     const Approve = async () => {
         try {
             if (access_token) {
-                const id = rowData.id;
-                const reference_no= rowData.reference_no;
-                // console.log(reference_no);
+                const id:any = ParamsId.id;
+               
                 const formData = new URLSearchParams();
                 const send_sms='1';
                 const send_email ='1';
@@ -340,7 +343,7 @@ const Detail: React.FC = () => {
                 const confirmation = await Swal.fire({
                     title: 'Approve Booking',
                     // text: 'Are You Sure You Want To Approve Bus Booking',
-                    html: `<span style="color: green;">Are you sure you want to approve this taxi booking?</span><br/><span style="color:blue;">Booking ID: ${reference_no}</span>`,
+                    html: `<span style="color: green;">Are you sure you want to approve this taxi booking?</span><br/><span style="color:blue;">Booking ID: ${referenceno}</span>`,
                     // icon: 'warning',
                     showCancelButton: true,
                     confirmButtonColor: '#008000',
@@ -404,8 +407,8 @@ const Detail: React.FC = () => {
         }
         try {
             if (access_token) {
-                const id = rowData.id;
-                const reference_no= rowData.reference_no;
+                const id:any = ParamsId.id;
+             
             const formData = new URLSearchParams();
             const send_sms='1';
             const send_email ='1';
@@ -417,7 +420,7 @@ const Detail: React.FC = () => {
                 // console.log('Form Data:', formData.toString());
                 const confirmation = await Swal.fire({
                     title: 'Reject Booking',
-                    html: `<span style="color: red;">Are you sure you want to reject this taxi booking?</span><br/><strong>Booking ID: ${reference_no}</strong>`,
+                    html: `<span style="color: red;">Are you sure you want to reject this taxi booking?</span><br/><strong>Booking ID: ${referenceno}</strong>`,
                     // icon: 'warning',
                     showCancelButton: true,
                     confirmButtonColor: '#d33',
@@ -447,7 +450,7 @@ const Detail: React.FC = () => {
                     if (response.ok && data.success === '1') {
                         Swal.fire({
                             title: 'Booking Rejected',
-                            html: `<span style="color: red;">The booking has been successfully rejected</span><br/><strong>Booking ID: ${reference_no}</strong>`,
+                            html: `<span style="color: red;">The booking has been successfully rejected</span><br/><strong>Booking ID: ${referenceno}</strong>`,
                             iconHtml: '<i class="fa fa-check" style="font-size: 2rem; color: red;"></i>', // Custom check icon in red
                             customClass: {
                                 popup: 'sweet-alerts',
@@ -547,10 +550,9 @@ const Detail: React.FC = () => {
 
         let details=
         `Booking ID :${Data?.reference_no}
-        Booking Date | Time : ${formatDate(Data?.booking_date||'')}
         Booking Status : ${Data?.booking_status}
-        Pickup City: ${Data?.pickup_location}
-        Drop City:${Data?.drop_location || 'NA'}
+        Pickup Location: ${Data?.pickup_location}
+        Drop Location:${Data?.drop_location || 'NA'}
         Usage Type : ${Data?.tour_type_name}
         Taxi Type: ${Data?.taxi_type_name}
         Package : ${Data?.rate_name}
@@ -558,7 +560,6 @@ const Detail: React.FC = () => {
         Employee Details:  ${employeeNames}`;
         if(Data?.booking_status==='Assigned'){
         details +=`
-        Assigned Date | Time : ${formatDate(Data?.assign_date||'')}
         Model Name: ${Data?.taxi_model_name_o}
         Registration Number : ${Data?.taxi_reg_no}
         Operator Number:${Data?.driver_contact}
@@ -678,7 +679,7 @@ const Detail: React.FC = () => {
             </Dialog>
         </Transition>
     </div>
-    {Apierror == 'You are not authorized to view or manage this booking.' || Apierror =='No Result Found' &&(
+    {(Apierror == 'You are not authorized to view or manage this booking.' || Apierror =='No Result Found') &&(
                    <div className='p-2'>
                    <div>
                    <img src="/assets/images/Access Denied-05.png" alt="File not available" className="w-full h-full" />
@@ -1002,6 +1003,18 @@ const Detail: React.FC = () => {
                                                                         <td className="mb-5 mr-5 table-cell">{formatDate(Data.user_cancel_date)}</td>
                                                                     </tr></>
                                                                     )}
+                                                                    {Data.booking_status == 'Cancelled By Employee' && (
+                                                                                    <>
+                                                                                        <tr>
+                                                                                            <td className="mb-5 mr-5 table-cell title">Cancellation Reason</td>
+                                                                                            <td className="mb-5 mr-5 table-cell title text-red-500">{Data.employee_cancel_reason}</td>
+                                                                                        </tr>
+                                                                                        <tr>
+                                                                                            <td className="mb-5 mr-5 table-cell title">Cancellation Date | Time</td>
+                                                                                            <td className="mb-5 mr-5 table-cell">{formatDate(Data.employee_cancel_date)}</td>
+                                                                                        </tr>
+                                                                                    </>
+                                                                                )}
                                                             {Data.booking_status=='Rejected By Approver' &&(
                                                                     <><tr>
                                                                          <td className="mb-5 mr-5 table-cell title"> Rejection Reason </td>
