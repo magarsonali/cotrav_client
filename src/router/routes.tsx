@@ -5,6 +5,7 @@ const Index = lazy(() => import('../pages/Index'));
 const Signup = lazy(() => import('../pages/signup'));
 const NotFound = lazy(() => import('../pages/Pages/NotFound'));
 const Esclation = lazy (() => import('../pages/EscalationMatrix'));
+// const Innovativelogin =lazy(() => import('../pages/Innovativelogin'));
 //ADMIN
 const Admindashboard = lazy (() => import('../pages/Admin/AdminDashboard'));
 const AdminTaxi = lazy(() => import('../pages/Admin/TaxiBooking/Taxi'));
@@ -267,6 +268,10 @@ const routes = [
         path: '/',
         element: <Index />,
     },
+    // {
+    //     path:'/login',
+    //     element:<Innovativelogin/>
+    // },
     {
         path: '/Escalation_Matrix',
         element: <Esclation />,
