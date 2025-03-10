@@ -171,7 +171,7 @@ const Footer = () => {
                     <a href="https://cotrav.co/relationship-manager/" target="_blank" className="p-2 custom-hover">
                         Customer Care
                     </a>
-                    <a href="https://cotrav.co/escalation-matrix" target="_blank" className="p-2 pl-2 custom-hover">
+                    <a href="/Escalation_Matrix" target="_blank" className="p-2 pl-2 custom-hover">
                         Escalation Matrix
                     </a>
                     <a href="	https://cotrav.co/relationship-manager/" target="blank" className="p-2 pl-2 custom-hover">
