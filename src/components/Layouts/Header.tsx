@@ -627,7 +627,7 @@ const Header: React.FC = () => {
                 </div>
 
                 <div>
-                    {UserRole1 && defaultRoute !== '/login' && (
+                    {UserRole1 && defaultRoute !== '/login' && defaultRoute !== '/Escalation_Matrix' && (
                         <div className="hideheader testMenu" style={{ backgroundColor: '#785eff' }}>
                             <ul
                                 className=" font-bold  rtl:space-x-reverse bg-white  border-[#ebedf2] dark:border-[#191e3a] dark:bg-black text-black dark:text-white-dark nav-h"
@@ -827,7 +827,7 @@ const Header: React.FC = () => {
                             </ul>
                         </div>
                     )}
-                    {UserRole2 && defaultRoute !== '/login' && (
+                    {UserRole2 && defaultRoute !== '/login' &&  defaultRoute !== '/Escalation_Matrix' &&(
                         <div className="hideheader testMenu" style={{ backgroundColor: '#785eff' }}>
                             <ul
                                 className="font-bold px-6 lg:space-x-1.5 xl:space-x-8 rtl:space-x-reverse bg-white border-[#ebedf2] dark:border-[#191e3a] dark:bg-black text-black dark:text-white-dark nav-h"
@@ -916,7 +916,7 @@ const Header: React.FC = () => {
                             </ul>
                         </div>
                     )}
-                    {UserRole3 && defaultRoute !== '/login' && (
+                    {UserRole3 && defaultRoute !== '/login' &&  defaultRoute !== '/Escalation_Matrix' &&(
                         <div className="hideheader testMenu" style={{ backgroundColor: '#785eff' }}>
                             <ul
                                 className="font-bold px-6 lg:space-x-1.5 xl:space-x-8 rtl:space-x-reverse bg-white  border-[#ebedf2] dark:border-[#191e3a] dark:bg-black text-black dark:text-white-dark nav-h"
@@ -999,7 +999,7 @@ const Header: React.FC = () => {
                             </ul>
                         </div>
                     )}
-                    {UserRole4 && defaultRoute !== '/login' && (
+                    {UserRole4 && defaultRoute !== '/login' &&  defaultRoute !== '/Escalation_Matrix' && (
                         <div className="hideheader testMenu" style={{ backgroundColor: '#785eff' }}>
                             <ul
                                 className="font-bold px-6 lg:space-x-1.5 xl:space-x-8 rtl:space-x-reverse bg-white border-[#ebedf2] dark:border-[#191e3a] dark:bg-black text-black dark:text-white-dark nav-h"
@@ -1080,7 +1080,7 @@ const Header: React.FC = () => {
                             </ul>
                         </div>
                     )}
-                    {UserRole5 && defaultRoute !== '/login' && (
+                    {UserRole5 && defaultRoute !== '/login' && defaultRoute !== '/Escalation_Matrix' && (
                         <div className="hideheader testMenu" style={{ backgroundColor: '#785eff' }}>
                             <ul
                                 className="font-bold px-6 lg:space-x-1.5 xl:space-x-8 rtl:space-x-reverse bg-white  border-[#ebedf2] dark:border-[#191e3a] dark:bg-black text-black dark:text-white-dark nav-h"

@@ -74,16 +74,20 @@ const Footer = () => {
                                     About us
                                 </a>
                            </li>
-                            <li>
-                                <a href="/login"  className="p-2 footer_font">
-                                    Login
-                                </a>
-                            </li>
-                            <li>
-                                <a href="/sign_up" className="p-2 footer_font">
-                                    Sign up
-                                </a>
-                            </li>
+                           {defaultRoute !== '/Escalation_Matrix'&& (
+                <>
+                    <li>
+                        <a href="/login" className="p-2 footer_font">
+                            Login
+                        </a>
+                    </li>
+                    <li>
+                        <a href="/sign_up" className="p-2 footer_font">
+                            Sign up
+                        </a>
+                    </li>
+                </>
+            )}
                            </ul>
                         </div>
                     </div>
@@ -166,7 +170,7 @@ const Footer = () => {
             </div>
             )}
             <div className="text-center test pt-1">
-            {(UserRole1 || UserRole2 || UserRole3 || UserRole4 || UserRole5) && defaultRoute !== '/' &&(
+            {(UserRole1 || UserRole2 || UserRole3 || UserRole4 || UserRole5) && defaultRoute !== '/' && defaultRoute !== '/Escalation_Matrix' &&(
                 <div className="text-center">
                     <a href="https://cotrav.co/relationship-manager/" target="_blank" className="p-2 custom-hover">
                         Customer Care
@@ -205,6 +209,7 @@ const Footer = () => {
                     {/* <a href="#" target="blank" className="p-2 pl-2 custom-hover"> Refer & Feedback</a> */}
                 </div>
             )}
+            
                 <a href="https://cotrav.co/disclaimer" target="_blank" className="p-2 link custom-hover-test">
                     Disclaimer
                 </a>
