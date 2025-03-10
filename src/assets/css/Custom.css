@@ -1,3 +1,12 @@
+:root {
+  --variable-main-themebg: #785eff;
+  --variable--header--bgcolor: #a50f0a;
+  --variable--header--hovercolor: #aaa33f;
+  --variable--header--text: #454545;
+}
+.header-theme{
+    background-color: var(--variable--header--bgcolor) !important;
+}
 .myComponent {
     background-color: lightblue;
   }
@@ -205,7 +214,7 @@
 }
 .nav-item:hover .nav-color, 
 .nav-item:hover .nav-icon-color {
-    color: #785eff; /* Change this to your desired hover color */
+    color:white; /* Change this to your desired hover color */
     font-weight: bold; /* Makes the text bold */
 }
 
@@ -447,23 +456,23 @@ label{
 .nav-link.active {
     /* text-decoration: underline;  */
  /* color: white; */
-    background-color: #503faa; 
+    background-color: var(--variable--header--hovercolor); 
     color: #ffffff; 
    /* border-radius:    5px;  */
   }
   .nav-item:hover {
     /* background-color:aliceblue !important;  */
-    background-color:#503faa!important;
+    background-color:var(--variable--header--hovercolor);
     color:#ffffff !important;/* Change this to your desired hover color */
     
 }
 .nav-item.active{
-    background-color:#503faa!important;
-    color:#785eff !important;
+    background-color:var(--variable--header--hovercolor);
+    color:var(--variable--header--bgcolor);
 }
 .active-nav-item {
-    background-color:#503faa!important;
-    color:#785eff !important;
+    background-color:var(--variable--header--hovercolor);
+    color:var(--variable--header--bgcolor) ;
 }
 
 /* .active-nav-item {
@@ -492,7 +501,7 @@ label{
     color: red !important;
 }
 .table-background{
-    background-color: #785eff;
+    background-color: var(--variable-main-themebg);
     color: white;
 }
 .footer a h1{
@@ -610,9 +619,7 @@ border-radius: 0px !important;
   .responsive-table thead {
     display: none;
   }
-   /* .datatables td:last-child {
-        margin-bottom: 45px;
-    } */
+ 
   .responsive-table td .label {
     font-weight: bold;
     width: 100%;

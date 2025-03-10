@@ -17,10 +17,12 @@ import { setPageTitle } from '../store/themeConfigSlice';
 import IconX from '../components/Icon/IconX';
 import { Dialog, Transition } from '@headlessui/react';
 import Swal from 'sweetalert2';
+import { parseJSON } from 'date-fns';
 interface Role {
     name: string;
     data: any; // Replace 'any' with the actual type if possible
 }
+
 const LoginWithOTP = () => {
     const [email, setEmail] = useState('');
     const dispatch = useDispatch();
@@ -130,7 +132,8 @@ const LoginWithOTP = () => {
     const [availableRoles, setAvailableRoles] = useState<Role[]>([]);
     const [showRoleDropdown, setShowRoleDropdown] = useState(false);
     const [selectedRole, setSelectedRole] = useState<Role | null>(null);
-
+    const [colors, setColors] = useState<Record<string, any> | null>(null);
+    const defaultHeaderBgColor = "#ffc0bb"; 
     useEffect(() => {
         if (otpExpiration) {
             const interval = setInterval(() => {
@@ -303,9 +306,10 @@ if (userAgent.includes('Edg/')) {
                 localStorage.setItem('designation', roleData.designation);
                 localStorage.setItem('band', roleData.band_name);
                 localStorage.setItem('employee_web_logo',roleData.website_logo);
-                // console.log(roleData.employee_id);
-                console.log(roleData.website_logo)
-
+                localStorage.setItem('employee_colors',JSON.stringify(roleData.colors));
+                // console.log(JSON.stringify(roleData.colors.header["Background-color"]))
+                document.documentElement.style.setProperty('--variable-header-bgcolor',JSON.stringify(roleData.colors.header["Background-color"]) || defaultHeaderBgColor);
+                document.documentElement.style.setProperty('--variable--header--hovercolor', JSON.stringify(roleData.colors.header["hover-color"]) || "#765eef");
                 navigate('/Employee/Dashboard', { replace: true });
                 break;
             case 'SPOC':
@@ -337,7 +341,7 @@ if (userAgent.includes('Edg/')) {
                 localStorage.setItem('spoc_company_name', roleData.corporate_name);
                 localStorage.setItem('spoc_web_logo',roleData.website_logo);
                 localStorage.setItem('contact', roleData.user_contact);
-                console.log(roleData.website_logo)
+                // console.log(roleData.website_logo)
                
     // console.log(roleData.id);
                 navigate('/Spoc/Dashboard', { replace: true });
@@ -356,8 +360,8 @@ if (userAgent.includes('Edg/')) {
                 localStorage.setItem('has_auth_level_after_options',roleData.has_auth_level_after_options)
                 localStorage.setItem('currentRole', 'approver1');
                 localStorage.setItem('approver1_web_logo',roleData.website_logo);
-                console.log(roleData.website_logo)
-
+                // console.log(roleData.website_logo)
+// 
                 navigate('/Approver1/Dashboard', { replace: true });
                 break;
             case 'Approver2':
@@ -376,7 +380,7 @@ if (userAgent.includes('Edg/')) {
                 localStorage.setItem('approver2_web_logo',roleData.website_logo);
 
                 navigate('/Approver2/Dashboard', { replace: true });
-                console.log(roleData.website_logo)
+                // console.log(roleData.website_logo)
                 break;
             case 'Admin':
                 localStorage.setItem('access_token', roleData.access_token);
@@ -392,7 +396,13 @@ if (userAgent.includes('Edg/')) {
                 localStorage.setItem('admin_has_auth_level',roleData.has_auth_level);
                 localStorage.setItem('currentRole', 'admin');
                 localStorage.setItem('admin_web_logo',roleData.website_logo);
-                console.log(roleData.website_logo)
+                localStorage.setItem('Themecolor',roleData.main_color);
+
+                console.log(roleData)
+                document.documentElement.style.setProperty('--variable-main-themebg', roleData.main_color);
+
+                
+                // console.log(roleData.website_logo)
 
                 navigate('/Admin/Dashboard', { replace: true });
                 break;

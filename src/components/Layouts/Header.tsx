@@ -59,6 +59,7 @@ interface CustomNotification {
 import Swal from 'sweetalert2';
 import { event } from 'jquery';
 
+
 const Header: React.FC = () => {
     // const location = useLocation();
 
@@ -73,6 +74,18 @@ const Header: React.FC = () => {
     const isRtl = useSelector((state: IRootState) => state.themeConfig.rtlClass) === 'rtl' ? true : false;
 
     const themeConfig = useSelector((state: IRootState) => state.themeConfig);
+    
+    const storedThemeColor=localStorage.getItem(`${currentRole}_colors`);
+    if (storedThemeColor) {
+        // Parse the string into an object
+        const themeColor = JSON.parse(storedThemeColor);
+    //    console.log(themeColor)
+        // Set CSS variable for hover color
+        document.documentElement.style.setProperty('--variable--header--bgcolor', themeColor.header["Background-color"]);
+    
+        document.documentElement.style.setProperty('--variable--header--hovercolor', themeColor.header["hover-color"]);
+      }
+      
     const dispatch = useDispatch();
     const [showCustomizer, setShowCustomizer] = useState(false);
     const { t } = useTranslation();
@@ -628,10 +641,10 @@ const Header: React.FC = () => {
 
                 <div>
                     {UserRole1 && defaultRoute !== '/login' && (
-                        <div className="hideheader testMenu" style={{ backgroundColor: '#785eff' }}>
+                        <div className="hideheader testMenu header-theme">
                             <ul
-                                className=" font-bold  rtl:space-x-reverse bg-white  border-[#ebedf2] dark:border-[#191e3a] dark:bg-black text-black dark:text-white-dark nav-h"
-                                style={{ backgroundColor: '#785eff' }}
+                                className=" font-bold  rtl:space-x-reverse bg-white  border-[#ebedf2] dark:border-[#191e3a] dark:bg-black text-black dark:text-white-dark nav-h header-theme "
+                                
                             >
                                 <li className={`menu nav-item relative ${selected === '/Admin/Dashboard' ? 'active-nav-item' : ''}`} onClick={() => handleSelect('/Admin/Dashboard')}>
                                     <NavLink to="/Admin/Dashboard" className="nav-link">
@@ -828,10 +841,10 @@ const Header: React.FC = () => {
                         </div>
                     )}
                     {UserRole2 && defaultRoute !== '/login' && (
-                        <div className="hideheader testMenu" style={{ backgroundColor: '#785eff' }}>
+                        <div className="hideheader testMenu header-theme" >
                             <ul
-                                className="font-bold px-6 lg:space-x-1.5 xl:space-x-8 rtl:space-x-reverse bg-white border-[#ebedf2] dark:border-[#191e3a] dark:bg-black text-black dark:text-white-dark nav-h"
-                                style={{ backgroundColor: '#785eff' }}
+                                className="font-bold px-6 lg:space-x-1.5 xl:space-x-8 rtl:space-x-reverse bg-white border-[#ebedf2] dark:border-[#191e3a] dark:bg-black text-black dark:text-white-dark nav-h header-theme"
+
                             >
                                 <li className={`menu nav-item relative ${selected === '/Spoc/Dashboard' ? 'active-nav-item' : ''}`} onClick={() => handleSelect('/Spoc/Dashboard')}>
                                     <NavLink to="/Spoc/Dashboard" className="nav-link  ">
@@ -917,10 +930,9 @@ const Header: React.FC = () => {
                         </div>
                     )}
                     {UserRole3 && defaultRoute !== '/login' && (
-                        <div className="hideheader testMenu" style={{ backgroundColor: '#785eff' }}>
+                        <div className="hideheader testMenu header-theme" >
                             <ul
-                                className="font-bold px-6 lg:space-x-1.5 xl:space-x-8 rtl:space-x-reverse bg-white  border-[#ebedf2] dark:border-[#191e3a] dark:bg-black text-black dark:text-white-dark nav-h"
-                                style={{ backgroundColor: '#785eff' }}
+                                className="header-theme font-bold px-6 lg:space-x-1.5 xl:space-x-8 rtl:space-x-reverse bg-white  border-[#ebedf2] dark:border-[#191e3a] dark:bg-black text-black dark:text-white-dark nav-h"
                             >
                                 <li className={`menu nav-item relative ${selected === '/Approver1/Dashboard' ? 'active-nav-item' : ''}`} onClick={() => handleSelect('/Approver1/Dashboard')}>
                                     <NavLink to="/Approver1/Dashboard" className="nav-link">
@@ -1000,10 +1012,9 @@ const Header: React.FC = () => {
                         </div>
                     )}
                     {UserRole4 && defaultRoute !== '/login' && (
-                        <div className="hideheader testMenu" style={{ backgroundColor: '#785eff' }}>
+                        <div className="hideheader testMenu header-theme" >
                             <ul
-                                className="font-bold px-6 lg:space-x-1.5 xl:space-x-8 rtl:space-x-reverse bg-white border-[#ebedf2] dark:border-[#191e3a] dark:bg-black text-black dark:text-white-dark nav-h"
-                                style={{ backgroundColor: '#785eff' }}
+                                className=" header-theme font-bold px-6 lg:space-x-1.5 xl:space-x-8 rtl:space-x-reverse bg-white border-[#ebedf2] dark:border-[#191e3a] dark:bg-black text-black dark:text-white-dark nav-h"
                             >
                                 <li className={`menu nav-item relative ${selected === '/Approver2/Dashboard' ? 'active-nav-item' : ''}`} onClick={() => handleSelect('/Approver2/Dashboard')}>
                                     <NavLink to="/Approver2/Dashboard" className="nav-link">
@@ -1081,10 +1092,9 @@ const Header: React.FC = () => {
                         </div>
                     )}
                     {UserRole5 && defaultRoute !== '/login' && (
-                        <div className="hideheader testMenu" style={{ backgroundColor: '#785eff' }}>
+                        <div className="hideheader testMenu header-theme">
                             <ul
-                                className="font-bold px-6 lg:space-x-1.5 xl:space-x-8 rtl:space-x-reverse bg-white  border-[#ebedf2] dark:border-[#191e3a] dark:bg-black text-black dark:text-white-dark nav-h"
-                                style={{ backgroundColor: '#785eff' }}
+                                className="header-theme font-bold px-6 lg:space-x-1.5 xl:space-x-8 rtl:space-x-reverse bg-white  border-[#ebedf2] dark:border-[#191e3a] dark:bg-black text-black dark:text-white-dark nav-h"
                             >
                                 <li className={`menu nav-item relative ${selected === '/Employee/Dashboard' ? 'active-nav-item' : ''}`} onClick={() => handleSelect('/Employee/Dashboard')}>
                                     <NavLink to="/Employee/Dashboard" className="nav-link">
