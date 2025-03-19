@@ -107,6 +107,14 @@ const Flight: React.FC = () => {
     const has_auth_level =localStorage.getItem('has_auth_level_after_options')?? 0;
     const approver2_admin_id = localStorage.getItem('approver2_admin_id');
     const [modal1, setModal1] = useState(false);
+    const currentRole = localStorage.getItem('currentRole');
+    const storedThemeColor=localStorage.getItem(`${currentRole}_colors`);
+    if (storedThemeColor) {
+        // Parse the string into an object
+        const themeColor = JSON.parse(storedThemeColor);
+         document.documentElement.style.setProperty('--variable--body--maincolor', themeColor.Body["main color"]);
+        document.documentElement.style.setProperty('--variable--body--hovercolor', themeColor.Body["Hover-color"]);
+      }
     const formatDate = (dateString: string) => {
         const date = new Date(dateString);
 
@@ -1267,19 +1275,19 @@ useEffect(() => {
                                                     {/* Table Header */}
                                                     <thead>
                                                         {/* <tr>
-                                                            <th colSpan={9} className="bg-[#785eff] text-white text-left px-2 py-2 ">
+                                                            <th colSpan={9} className="theme_color text-white text-left px-2 py-2 ">
                                                                 Flight Options
                                                                 
                                                             </th>
                                                         </tr> */}
-                                                        <tr className="bg-[#785eff]-200" style={{ fontSize: '12px' }}>
-                                                            <th className="border border-gray-300  bg-[#785eff] text-white px-1 py-1 ">Select</th>
-                                                            <th className="border border-gray-300 bg-[#785eff] text-white px-2 py-2 ">Flight Name</th>
-                                                            <th className="border border-gray-300  bg-[#785eff] text-white px-2 py-2 ">Departure</th>
-                                                            <th className="border border-gray-300 bg-[#785eff] text-white px-2 py-2 ">Arival</th>
-                                                            <th className="border border-gray-300 bg-[#785eff] text-white px-2 py-2 ">Via</th>
-                                                            <th className="border border-gray-300 bg-[#785eff] text-white px-2 py-2 ">Duration</th>
-                                                            <th className="border border-gray-300 bg-[#785eff] text-white px-2 py-2 ">Total Price</th>
+                                                        <tr className="theme_color-200" style={{ fontSize: '12px' }}>
+                                                            <th className="border border-gray-300  theme_color text-white px-1 py-1 ">Select</th>
+                                                            <th className="border border-gray-300 theme_color text-white px-2 py-2 ">Flight Name</th>
+                                                            <th className="border border-gray-300  theme_color text-white px-2 py-2 ">Departure</th>
+                                                            <th className="border border-gray-300 theme_color text-white px-2 py-2 ">Arival</th>
+                                                            <th className="border border-gray-300 theme_color text-white px-2 py-2 ">Via</th>
+                                                            <th className="border border-gray-300 theme_color text-white px-2 py-2 ">Duration</th>
+                                                            <th className="border border-gray-300 theme_color text-white px-2 py-2 ">Total Price</th>
                                                         </tr>
                                                     </thead>
                                                     {/* Table Body */}
@@ -1556,12 +1564,12 @@ useEffect(() => {
                                                 <button
                                                     className={`relative font-bold  px-4 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out 
                                                         ${selected
-                                                            ? 'bg-gradient-to-r from-[#6d54f3] via-[#785eff] to-[#8a71ff] text-white shadow-md border-b-2 border-white dark:border-b-black'
-                                                            : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] hover:border-[#785eff]'
+                                                            ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
+                                                            : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] tabs-border'
                                                         }`}
                                 >
                                     Flight Bookings
-                                    {selected && <span className="absolute bottom-0 left-0 w-full h-[3px] bg-[#785eff] transition-all duration-300"></span>}
+                                    {selected && <span className="absolute bottom-0 left-0 w-full h-[3px] theme_color transition-all duration-300"></span>}
                                     </button>
                                 )}
                             </Tab>
@@ -1570,12 +1578,12 @@ useEffect(() => {
                                                 <button
                                                     className={`relative font-bold   px-4 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out 
                                                         ${selected
-                                                            ? 'bg-gradient-to-r from-[#6d54f3] via-[#785eff] to-[#8a71ff] text-white shadow-md border-b-2 border-white dark:border-b-black'
-                                                            : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] hover:border-[#785eff]'
+                                                            ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
+                                                            : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] tabs-border'
                                                         }`}
                                 >
                                     Flight Invoices
-                                    {selected && <span className="absolute bottom-0 left-0 w-full h-[3px] bg-[#785eff] transition-all duration-300"></span>}
+                                    {selected && <span className="absolute bottom-0 left-0 w-full h-[3px] theme_color transition-all duration-300"></span>}
                                     </button>
                                 )}
                             </Tab>
@@ -1589,12 +1597,12 @@ useEffect(() => {
                                                 <button
                                                     className={`relative font-bold text-xs  px-4 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out 
                                                         ${selected
-                                                            ? 'bg-gradient-to-r from-[#6d54f3] via-[#785eff] to-[#8a71ff] text-white shadow-md border-b-2 border-white dark:border-b-black'
-                                                            : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] hover:border-[#785eff]'
+                                                            ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
+                                                            : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] tabs-border'
                                                         }`}
                                             >
                                                 Active Bookings: Unassigned
-                                                {selected && <span className="absolute bottom-0 left-0 w-full h-[3px] bg-[#785eff] transition-all duration-300"></span>}
+                                                {selected && <span className="absolute bottom-0 left-0 w-full h-[3px] theme_color transition-all duration-300"></span>}
                                     </button>
                                 )}
                             </Tab>
@@ -1603,12 +1611,12 @@ useEffect(() => {
                                                 <button
                                                     className={`relative font-bold text-xs  px-4 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out 
                                                         ${selected
-                                                            ? 'bg-gradient-to-r from-[#6d54f3] via-[#785eff] to-[#8a71ff] text-white shadow-md border-b-2 border-white dark:border-b-black'
-                                                            : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] hover:border-[#785eff]'
+                                                            ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
+                                                            : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] tabs-border'
                                                         }`}
                                             >
                                                 Active Bookings: Assigned
-                                                {selected && <span className="absolute bottom-0 left-0 w-full h-[3px] bg-[#785eff] transition-all duration-300"></span>}
+                                                {selected && <span className="absolute bottom-0 left-0 w-full h-[3px] theme_color transition-all duration-300"></span>}
                                     </button>
                                 )}
                             </Tab>
@@ -1617,12 +1625,12 @@ useEffect(() => {
                                                 <button
                                                     className={`relative font-bold text-xs  px-4 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out 
                                                         ${selected
-                                                            ? 'bg-gradient-to-r from-[#6d54f3] via-[#785eff] to-[#8a71ff] text-white shadow-md border-b-2 border-white dark:border-b-black'
-                                                            : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] hover:border-[#785eff]'
+                                                            ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
+                                                            : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] tabs-border'
                                                         }`}
                                             >
                                                 Archived Bookings
-                                                {selected && <span className="absolute bottom-0 left-0 w-full h-[3px] bg-[#785eff] transition-all duration-300"></span>}
+                                                {selected && <span className="absolute bottom-0 left-0 w-full h-[3px] theme_color transition-all duration-300"></span>}
                                     </button>
                                 )}
                             </Tab>
@@ -1631,12 +1639,12 @@ useEffect(() => {
                                                 <button
                                                     className={`relative font-bold text-xs  px-4 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out 
                                                         ${selected
-                                                            ? 'bg-gradient-to-r from-[#6d54f3] via-[#785eff] to-[#8a71ff] text-white shadow-md border-b-2 border-white dark:border-b-black'
-                                                            : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] hover:border-[#785eff]'
+                                                            ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
+                                                            : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] tabs-border'
                                                         }`}
                                             >
                                                 Cancelled | Rejected Bookings
-                                                {selected && <span className="absolute bottom-0 left-0 w-full h-[3px] bg-[#785eff] transition-all duration-300"></span>}
+                                                {selected && <span className="absolute bottom-0 left-0 w-full h-[3px] theme_color transition-all duration-300"></span>}
                                     </button>
                                 )}
                             </Tab>
@@ -1677,14 +1685,14 @@ useEffect(() => {
                                                                         <div className="table-row">
                                                                             <span className="label">Booking ID </span>
                                                                             <span className="data "> {' '}
-                                                                                <a className=" cursor-pointer hover:underline  text-[#785eff]" onClick={() => handleActionClick(rowData)}>
+                                                                                <a className=" cursor-pointer hover:underline  color-text" onClick={() => handleActionClick(rowData)}>
                                                                                     {rowData.reference_no}
                                                                                 </a></span>
                                                                         </div>
                                                                     );
                                                                 } else {
                                                                     return <span className="data "> {' '}
-                                                                        <a className=" cursor-pointer hover:underline  text-[#785eff]" onClick={() => handleActionClick(rowData)}>
+                                                                        <a className=" cursor-pointer hover:underline  color-text" onClick={() => handleActionClick(rowData)}>
                                                                             {rowData.reference_no}
                                                                         </a></span>; // or return an empty string, or a different JSX element
                                                                 }
@@ -2028,14 +2036,14 @@ useEffect(() => {
                                                                         <div className="table-row">
                                                                             <span className="label">Booking ID </span>
                                                                             <span className="data "> {' '}
-                                                                                <a className=" cursor-pointer hover:underline  text-[#785eff]" onClick={() => handleActionClick(rowData)}>
+                                                                                <a className=" cursor-pointer hover:underline  color-text" onClick={() => handleActionClick(rowData)}>
                                                                                     {rowData.reference_no}
                                                                                 </a></span>
                                                                         </div>
                                                                     );
                                                                 } else {
                                                                     return <span className="data "> {' '}
-                                                                        <a className=" cursor-pointer hover:underline  text-[#785eff]" onClick={() => handleActionClick(rowData)}>
+                                                                        <a className=" cursor-pointer hover:underline  color-text" onClick={() => handleActionClick(rowData)}>
                                                                             {rowData.reference_no}
                                                                         </a></span>; // or return an empty string, or a different JSX element
                                                                 }
@@ -2247,14 +2255,14 @@ useEffect(() => {
                                                                         <div className="table-row">
                                                                             <span className="label">Booking ID </span>
                                                                             <span className="data "> {' '}
-                                                                                <a className=" cursor-pointer hover:underline  text-[#785eff]" onClick={() => handleActionClick(rowData)}>
+                                                                                <a className=" cursor-pointer hover:underline  color-text" onClick={() => handleActionClick(rowData)}>
                                                                                     {rowData.reference_no}
                                                                                 </a></span>
                                                                         </div>
                                                                     );
                                                                 } else {
                                                                     return <span className="data "> {' '}
-                                                                        <a className=" cursor-pointer hover:underline  text-[#785eff]" onClick={() => handleActionClick(rowData)}>
+                                                                        <a className=" cursor-pointer hover:underline  color-text" onClick={() => handleActionClick(rowData)}>
                                                                             {rowData.reference_no}
                                                                         </a></span>; // or return an empty string, or a different JSX element
                                                                 }
@@ -2520,14 +2528,14 @@ useEffect(() => {
                                                                         <div className="table-row">
                                                                             <span className="label">Booking ID </span>
                                                                             <span className="data "> {' '}
-                                                                                <a className=" cursor-pointer hover:underline  text-[#785eff]" onClick={() => handleActionClick(rowData)}>
+                                                                                <a className=" cursor-pointer hover:underline  color-text" onClick={() => handleActionClick(rowData)}>
                                                                                     {rowData.reference_no}
                                                                                 </a></span>
                                                                         </div>
                                                                     );
                                                                 } else {
                                                                     return <span className="data "> {' '}
-                                                                        <a className=" cursor-pointer hover:underline  text-[#785eff]" onClick={() => handleActionClick(rowData)}>
+                                                                        <a className=" cursor-pointer hover:underline  color-text" onClick={() => handleActionClick(rowData)}>
                                                                             {rowData.reference_no}
                                                                         </a></span>; // or return an empty string, or a different JSX element
                                                                 }
@@ -2772,13 +2780,13 @@ useEffect(() => {
                                                 <button
                                                     className={`relative font-bold text-xs  px-2 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out 
                                                         ${selected
-                                                            ? 'bg-gradient-to-r from-[#6d54f3] via-[#785eff] to-[#8a71ff] text-white shadow-md border-b-2 border-white dark:border-b-black'
-                                                            : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] hover:border-[#785eff]'
+                                                            ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
+                                                            : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] tabs-border'
                                                         }`}
                                                 onClick={() => handleTabClick('1')}
                                             >
                                                 Unbilled | Pending SPOC Approval
-                                                {selected && <span className="absolute bottom-0 left-0 w-full h-[3px] bg-[#785eff] transition-all duration-300"></span>}
+                                                {selected && <span className="absolute bottom-0 left-0 w-full h-[3px] theme_color transition-all duration-300"></span>}
                                     </button>
                                 )}
                             </Tab>
@@ -2787,13 +2795,13 @@ useEffect(() => {
                                                 <button
                                                     className={`relative font-bold text-xs  px-2 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out 
                                                         ${selected
-                                                            ? 'bg-gradient-to-r from-[#6d54f3] via-[#785eff] to-[#8a71ff] text-white shadow-md border-b-2 border-white dark:border-b-black'
-                                                            : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] hover:border-[#785eff]'
+                                                            ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
+                                                            : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] tabs-border'
                                                         }`}
                                                 onClick={() => handleTabClick('2')}
                                             >
                                                 Unbilled | Pending Admin Approval
-                                                {selected && <span className="absolute bottom-0 left-0 w-full h-[3px] bg-[#785eff] transition-all duration-300"></span>}
+                                                {selected && <span className="absolute bottom-0 left-0 w-full h-[3px] theme_color transition-all duration-300"></span>}
                                     </button>
                                 )}
                             </Tab>
@@ -2802,13 +2810,13 @@ useEffect(() => {
                                                 <button
                                                     className={`relative font-bold text-xs  px-2 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out 
                                                         ${selected
-                                                            ? 'bg-gradient-to-r from-[#6d54f3] via-[#785eff] to-[#8a71ff] text-white shadow-md border-b-2 border-white dark:border-b-black'
-                                                            : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] hover:border-[#785eff]'
+                                                            ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
+                                                            : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] tabs-border'
                                                         }`}
                                                 onClick={() => handleTabClick('6')}
                                             >
                                                 Unbilled | Cleared For Billing
-                                                {selected && <span className="absolute bottom-0 left-0 w-full h-[3px] bg-[#785eff] transition-all duration-300"></span>}
+                                                {selected && <span className="absolute bottom-0 left-0 w-full h-[3px] theme_color transition-all duration-300"></span>}
                                     </button>
                                 )}
                             </Tab>
@@ -2817,13 +2825,13 @@ useEffect(() => {
                                                 <button
                                                     className={`relative font-bold text-xs  px-2 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out 
                                                         ${selected
-                                                            ? 'bg-gradient-to-r from-[#6d54f3] via-[#785eff] to-[#8a71ff] text-white shadow-md border-b-2 border-white dark:border-b-black'
-                                                            : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] hover:border-[#785eff]'
+                                                            ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
+                                                            : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] tabs-border'
                                                         }`}
                                                 onClick={() => handleTabClick('3')}
                                             >
                                                 Pending | Under Correction / Comments
-                                                {selected && <span className="absolute bottom-0 left-0 w-full h-[3px] bg-[#785eff] transition-all duration-300"></span>}
+                                                {selected && <span className="absolute bottom-0 left-0 w-full h-[3px] theme_color transition-all duration-300"></span>}
                                     </button>
                                 )}
                             </Tab>
@@ -2832,13 +2840,13 @@ useEffect(() => {
                                                 <button
                                                     className={`relative font-bold text-xs  px-2 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out 
                                                         ${selected
-                                                            ? 'bg-gradient-to-r from-[#6d54f3] via-[#785eff] to-[#8a71ff] text-white shadow-md border-b-2 border-white dark:border-b-black'
-                                                            : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] hover:border-[#785eff]'
+                                                            ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
+                                                            : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] tabs-border'
                                                         }`}
                                                 onClick={() => handleTabClick('4')}
                                             >
                                                 Billed | Unpaid
-                                                {selected && <span className="absolute bottom-0 left-0 w-full h-[3px] bg-[#785eff] transition-all duration-300"></span>}
+                                                {selected && <span className="absolute bottom-0 left-0 w-full h-[3px] theme_color transition-all duration-300"></span>}
                                     </button>
                                 )}
                             </Tab>
@@ -2847,12 +2855,12 @@ useEffect(() => {
                                                 <button
                                                     className={`relative font-bold text-xs  px-2 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out 
                                                         ${selected
-                                                            ? 'bg-gradient-to-r from-[#6d54f3] via-[#785eff] to-[#8a71ff] text-white shadow-md border-b-2 border-white dark:border-b-black'
-                                                            : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] hover:border-[#785eff]'
+                                                            ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
+                                                            : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] tabs-border'
                                                         }`}
                                             >
                                                 Billed | Paid
-                                                {selected && <span className="absolute bottom-0 left-0 w-full h-[3px] bg-[#785eff] transition-all duration-300"></span>}
+                                                {selected && <span className="absolute bottom-0 left-0 w-full h-[3px] theme_color transition-all duration-300"></span>}
                                     </button>
                                 )}
                             </Tab>
@@ -2893,14 +2901,14 @@ useEffect(() => {
                                                                         <div className="table-row">
                                                                             <span className="label">Booking ID </span>
                                                                             <span className="data "> {' '}
-                                                                                <a className=" cursor-pointer hover:underline  text-[#785eff]" onClick={() => handleActionClick(rowData)}>
+                                                                                <a className=" cursor-pointer hover:underline  color-text" onClick={() => handleActionClick(rowData)}>
                                                                                     {rowData.reference_no}
                                                                                 </a></span>
                                                                         </div>
                                                                     );
                                                                 } else {
                                                                     return <span className="data "> {' '}
-                                                                        <a className=" cursor-pointer hover:underline  text-[#785eff]" onClick={() => handleActionClick(rowData)}>
+                                                                        <a className=" cursor-pointer hover:underline  color-text" onClick={() => handleActionClick(rowData)}>
                                                                             {rowData.reference_no}
                                                                         </a></span>; // or return an empty string, or a different JSX element
                                                                 }
@@ -3147,14 +3155,14 @@ useEffect(() => {
                                                                         <div className="table-row">
                                                                             <span className="label">Booking ID </span>
                                                                             <span className="data "> {' '}
-                                                                                <a className=" cursor-pointer hover:underline  text-[#785eff]" onClick={() => handleActionClick(rowData)}>
+                                                                                <a className=" cursor-pointer hover:underline  color-text" onClick={() => handleActionClick(rowData)}>
                                                                                     {rowData.reference_no}
                                                                                 </a></span>
                                                                         </div>
                                                                     );
                                                                 } else {
                                                                     return <span className="data "> {' '}
-                                                                        <a className=" cursor-pointer hover:underline  text-[#785eff]" onClick={() => handleActionClick(rowData)}>
+                                                                        <a className=" cursor-pointer hover:underline  color-text" onClick={() => handleActionClick(rowData)}>
                                                                             {rowData.reference_no}
                                                                         </a></span>; // or return an empty string, or a different JSX element
                                                                 }
@@ -3455,14 +3463,14 @@ useEffect(() => {
                                                                         <div className="table-row">
                                                                             <span className="label">Booking ID </span>
                                                                             <span className="data "> {' '}
-                                                                                <a className=" cursor-pointer hover:underline  text-[#785eff]" onClick={() => handleActionClick(rowData)}>
+                                                                                <a className=" cursor-pointer hover:underline  color-text" onClick={() => handleActionClick(rowData)}>
                                                                                     {rowData.reference_no}
                                                                                 </a></span>
                                                                         </div>
                                                                     );
                                                                 } else {
                                                                     return <span className="data "> {' '}
-                                                                        <a className=" cursor-pointer hover:underline  text-[#785eff]" onClick={() => handleActionClick(rowData)}>
+                                                                        <a className=" cursor-pointer hover:underline  color-text" onClick={() => handleActionClick(rowData)}>
                                                                             {rowData.reference_no}
                                                                         </a></span>; // or return an empty string, or a different JSX element
                                                                 }
@@ -3745,14 +3753,14 @@ useEffect(() => {
                                                                         <div className="table-row">
                                                                             <span className="label">Booking ID </span>
                                                                             <span className="data "> {' '}
-                                                                                <a className=" cursor-pointer hover:underline  text-[#785eff]" onClick={() => handleActionClick(rowData)}>
+                                                                                <a className=" cursor-pointer hover:underline  color-text" onClick={() => handleActionClick(rowData)}>
                                                                                     {rowData.reference_no}
                                                                                 </a></span>
                                                                         </div>
                                                                     );
                                                                 } else {
                                                                     return <span className="data "> {' '}
-                                                                        <a className=" cursor-pointer hover:underline  text-[#785eff]" onClick={() => handleActionClick(rowData)}>
+                                                                        <a className=" cursor-pointer hover:underline  color-text" onClick={() => handleActionClick(rowData)}>
                                                                             {rowData.reference_no}
                                                                         </a></span>; // or return an empty string, or a different JSX element
                                                                 }
@@ -4034,14 +4042,14 @@ useEffect(() => {
                                                                         <div className="table-row">
                                                                             <span className="label">Booking ID </span>
                                                                             <span className="data "> {' '}
-                                                                                <a className=" cursor-pointer hover:underline  text-[#785eff]" onClick={() => handleActionClick(rowData)}>
+                                                                                <a className=" cursor-pointer hover:underline  color-text" onClick={() => handleActionClick(rowData)}>
                                                                                     {rowData.reference_no}
                                                                                 </a></span>
                                                                         </div>
                                                                     );
                                                                 } else {
                                                                     return <span className="data "> {' '}
-                                                                        <a className=" cursor-pointer hover:underline  text-[#785eff]" onClick={() => handleActionClick(rowData)}>
+                                                                        <a className=" cursor-pointer hover:underline  color-text" onClick={() => handleActionClick(rowData)}>
                                                                             {rowData.reference_no}
                                                                         </a></span>; // or return an empty string, or a different JSX element
                                                                 }
@@ -4294,14 +4302,14 @@ useEffect(() => {
                                                                         <div className="table-row">
                                                                             <span className="label">Booking ID </span>
                                                                             <span className="data "> {' '}
-                                                                                <a className=" cursor-pointer hover:underline  text-[#785eff]" onClick={() => handleActionClick(rowData)}>
+                                                                                <a className=" cursor-pointer hover:underline  color-text" onClick={() => handleActionClick(rowData)}>
                                                                                     {rowData.reference_no}
                                                                                 </a></span>
                                                                         </div>
                                                                     );
                                                                 } else {
                                                                     return <span className="data "> {' '}
-                                                                        <a className=" cursor-pointer hover:underline  text-[#785eff]" onClick={() => handleActionClick(rowData)}>
+                                                                        <a className=" cursor-pointer hover:underline  color-text" onClick={() => handleActionClick(rowData)}>
                                                                             {rowData.reference_no}
                                                                         </a></span>; // or return an empty string, or a different JSX element
                                                                 }

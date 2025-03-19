@@ -102,6 +102,14 @@ const Profile: React.FC = () => {
     const UserRole5 = localStorage.getItem('access_token'); // employee token
     const Designation =localStorage.getItem('designation');
     const Band = localStorage.getItem('band');
+    const storedThemeColor=localStorage.getItem(`${currentRole}_colors`);
+    if (storedThemeColor) {
+        const themeColor = JSON.parse(storedThemeColor);
+        document.documentElement.style.setProperty('--variable--body--maincolor', themeColor.Body["main color"]);
+        
+        document.documentElement.style.setProperty('--variable--body--hovercolor', themeColor.Body["Hover-color"]);
+      }
+    
     const handleSubmit = async (event: any) => {
         event.preventDefault();
         if (!access_token) {
@@ -480,7 +488,7 @@ const Profile: React.FC = () => {
                             <img src="/assets/images/user-profile.jpeg" alt="User Profile" className=" rounded-full object-cover mb-4 shadow-md profile-photo" />
 
                             <div>
-                                <p className="font-semibold text-lg text-indigo-600"> {userName ? userName.charAt(0).toUpperCase() + userName.slice(1) : 'Guest'}</p>
+                                <p className="font-semibold text-lg theme-text"> {userName ? userName.charAt(0).toUpperCase() + userName.slice(1) : 'Guest'}</p>
                                 <h2 className="text-xs ltr:ml-2 userRole rtl:mr-3  sm:mt-0">
                                     Role : <span style={{ color: 'green', fontWeight: 'bold' }}>{userRole}</span>
                                 </h2>
@@ -546,7 +554,7 @@ const Profile: React.FC = () => {
                         {(userRole === 'spoc' || userRole === 'employee') && (
 
                             <div className="max-w-lg mx-auto pt-2 bg-white mt-2 ">
-                                <h6 className="font-medium text-indigo-600 text-center">
+                                <h6 className="font-medium theme-text text-center">
                                     {userRole ? userRole.charAt(0).toUpperCase() + userRole.slice(1) : 'Guest'} Access
                                 </h6>
                                 <div className="grid grid-cols-3 sm:grid-cols-4  mt-4">
@@ -615,7 +623,7 @@ const Profile: React.FC = () => {
                         {/* Admin, Approver 1, Approver 2 */}
                         {(userRole === 'admin' || userRole === 'approver1' || userRole === 'approver2') && (
                             <div className="max-w-lg mx-auto pt-2 bg-white mt-2 ">
-                                <h6 className="font-medium text-indigo-600 text-center">
+                                <h6 className="font-medium theme-text text-center">
                                     {userRole ? userRole.charAt(0).toUpperCase() + userRole.slice(1) : 'Guest'} Access
                                 </h6>
                                 <div className="grid grid-cols-3 sm:grid-cols-4  mt-4">
@@ -684,11 +692,11 @@ const Profile: React.FC = () => {
                             <h5 className="font-semibold text-xl text-gray-800 dark:text-white mb-4">Upcoming Bookings</h5>
                             <div className="space-y-4">
                                 {[
-                                    { type: 'Taxi', progress: Taxi, color: 'bg-red-500', icon: <FontAwesomeIcon icon={faCab} style={{ color: '#785eff', width: '30px' }} /> },
-                                    { type: 'Bus ', progress: Bus, color: 'bg-blue-500', icon: <FontAwesomeIcon icon={faBusSimple} style={{ color: '#785eff', width: '30px' }} /> },
-                                    { type: 'Train', progress: Train, color: 'bg-yellow-500', icon: <FontAwesomeIcon icon={faTrainSubway} style={{ color: '#785eff', width: '30px' }} /> },
-                                    { type: 'Hotel', progress: Hotel, color: 'bg-green-500', icon: <FontAwesomeIcon icon={faHotel} style={{ color: '#785eff', width: '30px' }} /> },
-                                    { type: 'Flight', progress: Flight, color: 'bg-purple-500', icon: <FontAwesomeIcon icon={faPlaneDeparture} style={{ color: '#785eff', width: '30px' }} /> },
+                                    { type: 'Taxi', progress: Taxi, color: 'bg-red-500', icon: <FontAwesomeIcon icon={faCab} style={{ width: '30px' }} className='profile-icon' /> },
+                                    { type: 'Bus ', progress: Bus, color: 'bg-blue-500', icon: <FontAwesomeIcon icon={faBusSimple} style={{ width: '30px' }} className='profile-icon'/> },
+                                    { type: 'Train', progress: Train, color: 'bg-yellow-500', icon: <FontAwesomeIcon icon={faTrainSubway} style={{  width: '30px' }} className='profile-icon'/> },
+                                    { type: 'Hotel', progress: Hotel, color: 'bg-green-500', icon: <FontAwesomeIcon icon={faHotel} style={{ width: '30px' }} className='profile-icon' /> },
+                                    { type: 'Flight', progress: Flight, color: 'bg-purple-500', icon: <FontAwesomeIcon icon={faPlaneDeparture} style={{ width: '30px' }} className='profile-icon' /> },
                                 ].map(({ type, progress, color, icon }) => (
                                     <div key={type} className="flex items-center justify-between p-1 bg-white dark:bg-gray-900 rounded-lg shadow-md">
                                         <div className="flex items-center gap-4">
@@ -721,7 +729,7 @@ const Profile: React.FC = () => {
                             <h5 className="font-semibold text-lg dark:text-white-light">Summary</h5>
                         </div>
                         <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
-                            <div className="border rounded-lg bg-[#785eff] p-6 shadow-lg dark:border-0 dark:bg-[#785eff]">
+                            <div className="border rounded-lg theme_color p-6 shadow-lg dark:border-0 dark:theme_color">
                                 <div className="flex items-center space-x-4">
                                     <div className="p-4 rounded-lg bg-white text-secondary ">
                                         <IconShoppingBag />
@@ -733,7 +741,7 @@ const Profile: React.FC = () => {
                                 </div>
                             </div>
 
-                            <div className="border rounded-lg bg-[#785eff] p-6 shadow-lg dark:border-0 dark:bg-[#785eff]">
+                            <div className="border rounded-lg theme_color p-6 shadow-lg dark:border-0 dark:theme_color">
                                 <div className="flex items-center space-x-4">
                                     <div className="p-4 rounded-lg bg-white text-info ">
                                         <IconBook />
@@ -745,7 +753,7 @@ const Profile: React.FC = () => {
                                 </div>
                             </div>
 
-                            <div className="border rounded-lg bg-[#785eff] p-6 shadow-lg dark:border-0 dark:bg-[#785eff]">
+                            <div className="border rounded-lg theme_color p-6 shadow-lg dark:border-0 dark:theme_color">
                                 <div className="flex items-center space-x-4">
                                     <div className="p-4 rounded-lg bg-white text-info ">
                                         <IconTag />
@@ -757,7 +765,7 @@ const Profile: React.FC = () => {
                                 </div>
                             </div>
 
-                            <div className="border rounded-lg bg-[#785eff] p-6 shadow-lg dark:border-0 dark:bg-[#785eff]">
+                            <div className="border rounded-lg theme_color p-6 shadow-lg dark:border-0 dark:theme_color">
                                 <div className="flex items-center space-x-4">
                                     <div className="p-4 rounded-lg bg-white text-warning ">
                                         <IconCreditCard />

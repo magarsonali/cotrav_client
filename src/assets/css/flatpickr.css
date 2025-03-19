@@ -187,15 +187,7 @@
     border-color: #060818;
     box-shadow: -5px 0 0 #060818, 5px 0 0 #060818;
 }
-.flatpickr-day.selected{
-  
-    border-color: #785eff !important;
-    background-color:#785eff !important;
 
-}
-.flatpickr-months, .flatpickr-weekdays{
-    background-color: #785eff !important ;
-}
 .flatpickr-current-month .flatpickr-monthDropdown-months , span.flatpickr-weekday,.flatpickr-current-month input.cur-year  {
     color: White !important;
 }

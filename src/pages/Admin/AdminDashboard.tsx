@@ -70,7 +70,27 @@ const dashborad: React.FC = () => {
     const Admin_id = localStorage.getItem('admin_admin_id') == '1';
     const isDark = useSelector((state: IRootState) => state.themeConfig.theme === 'dark' || state.themeConfig.isDarkMode);
     const isRtl = useSelector((state: IRootState) => state.themeConfig.rtlClass) === 'rtl' ? true : false;
+    const currentRole = localStorage.getItem('currentRole');
+    const storedThemeColor=localStorage.getItem(`${currentRole}_colors`);
+    if (storedThemeColor) {
+        const themeColor = JSON.parse(storedThemeColor);
+        document.documentElement.style.setProperty('--variable--body--maincolor', themeColor.Body["main color"]);
+        document.documentElement.style.setProperty('--variable--body--text2',themeColor.Body["textColor2"]);
+        document.documentElement.style.setProperty('--variable--body--hovercolor', themeColor.Body["Hover-color"]);
+        document.documentElement.style.setProperty('--variable--pie--shade1',themeColor.Pie_chart_color["shadeColor1"]);
+        document.documentElement.style.setProperty('--variable--pie--shade2',themeColor.Pie_chart_color["shadeColor2"]);
+        document.documentElement.style.setProperty('--variable--pie--shade3',themeColor.Pie_chart_color["shadeColor3"]);
+        document.documentElement.style.setProperty('--variable--pie--shade4',themeColor.Pie_chart_color["shadeColor4"]);
+        document.documentElement.style.setProperty('--variable--pie--shade5',themeColor.Pie_chart_color["shadeColor5"]);
 
+      }
+    const themecolor =getComputedStyle(document.documentElement).getPropertyValue('--variable--body--maincolor').trim();
+    const shade1 = getComputedStyle(document.documentElement).getPropertyValue('--variable--pie--shade1').trim();
+    const shade2 = getComputedStyle(document.documentElement).getPropertyValue('--variable--pie--shade2').trim();
+    const shade3 = getComputedStyle(document.documentElement).getPropertyValue('--variable--pie--shade3').trim();
+    const shade4 = getComputedStyle(document.documentElement).getPropertyValue('--variable--pie--shade4').trim();
+    const shade5 = getComputedStyle(document.documentElement).getPropertyValue('--variable--pie--shade5').trim();
+    
     const currentYear = new Date().getFullYear();
     const [inputValues, setInputValues] = useState({
         year: currentYear.toString(),
@@ -495,6 +515,8 @@ const dashborad: React.FC = () => {
         },
         series: [],
     });
+    const barChartColors = [shade1, shade2, shade3, shade4, shade5];
+
     useEffect(() => {
         fetchData2();
     }, [inputValues.year]); // Fetch data when the year change
@@ -536,27 +558,27 @@ const dashborad: React.FC = () => {
                         {
                             name: 'Taxi',
                             data: Object.values(taxiVolume).map((value: any) => parseInt(value)),
-                            color: '#644ed4',
+                           
                         },
                         {
                             name: 'Bus',
                             data: Object.values(BusVolume).map((value: any) => parseInt(value)),
-                            color: '#bcafff',
+                            
                         },
                         {
                             name: 'Train',
                             data: Object.values(TrainVolume).map((value: any) => parseInt(value)),
-                            color: '#785eff',
+                            
                         },
                         {
                             name: 'Hotel',
                             data: Object.values(HotelVolume).map((value: any) => parseInt(value)),
-                            color: '#a594ff',
+                           
                         },
                         {
                             name: 'Flight',
                             data: Object.values(FlightVolume).map((value: any) => parseInt(value)),
-                            color: '#8f79ff',
+                            
                         },
                     ];
 
@@ -590,7 +612,7 @@ const dashborad: React.FC = () => {
 
                     // const categories = Object.keys(filteredBooking);
                     const values2 = Object.values(filteredBooking).map((value: any) => parseInt(value));
-
+                    const pieChartColors = [shade1, shade2, shade3, shade4, shade5];
                     const pieData = {
                         options: {
                             chart: {
@@ -598,7 +620,7 @@ const dashborad: React.FC = () => {
                                 type: 'pie',
                             },
                             labels: ['Taxi', 'Bus', 'Train', 'Hotel', 'Flight'],
-                            colors: ['#bcafff', '#a594ff', '#8f79ff', '#785eff', '#644ed4'],
+                            colors: pieChartColors,
                             responsive: [
                                 {
                                     breakpoint: 480,
@@ -850,27 +872,27 @@ const dashborad: React.FC = () => {
                         {
                             name: 'Taxi',
                             data: Object.values(taxiDays).map((value: any) => parseInt(value)),
-                            color: '#644ed4',
+                            // color: '#644ed4',
                         },
                         {
                             name: 'Bus',
                             data: Object.values(BusDays).map((value: any) => parseInt(value)),
-                            color: '#bcafff',
+                            // color: '#bcafff',
                         },
                         {
                             name: 'Train',
                             data: Object.values(TrainDays).map((value: any) => parseInt(value)),
-                            color: '#785eff',
+                            // color: '#785eff',
                         },
                         {
                             name: 'Hotel',
                             data: Object.values(HotelDays).map((value: any) => parseInt(value)),
-                            color: '#a594ff',
+                            // color: '#a594ff',
                         },
                         {
                             name: 'Flight',
                             data: Object.values(FlightDays).map((value: any) => parseInt(value)),
-                            color: '#8f79ff',
+                            // color: '#8f79ff',
                         },
                     ];
 
@@ -904,7 +926,7 @@ const dashborad: React.FC = () => {
                                 type: 'pie',
                             },
                             labels: categories10,
-                            colors: ['#bcafff', '#a594ff', '#8f79ff', '#785eff', '#644ed4', '#503faa', '#3c2f80', '#d2c9ff'],
+                            colors: pieChartColors,
                             responsive: [
                                 {
                                     breakpoint: 480,
@@ -939,7 +961,7 @@ const dashborad: React.FC = () => {
                                 type: 'pie',
                             },
                             labels: categories11,
-                            colors: ['#bcafff', '#a594ff', '#8f79ff', '#785eff', '#644ed4', '#503faa', '#3c2f80', '#d2c9ff'],
+                            colors: pieChartColors,
                             responsive: [
                                 {
                                     breakpoint: 480,
@@ -975,7 +997,7 @@ const dashborad: React.FC = () => {
                                 type: 'pie',
                             },
                             labels: categories12,
-                            colors: ['#bcafff', '#a594ff', '#8f79ff', '#785eff', '#644ed4', '#503faa', '#3c2f80', '#d2c9ff'],
+                            colors: pieChartColors,
                             responsive: [
                                 {
                                     breakpoint: 480,
@@ -1010,7 +1032,7 @@ const dashborad: React.FC = () => {
                                 type: 'pie',
                             },
                             labels: categories13,
-                            colors: ['#bcafff', '#a594ff', '#8f79ff', '#785eff', '#644ed4', '#503faa', '#3c2f80', '#d2c9ff'],
+                            colors: pieChartColors,
                             responsive: [
                                 {
                                     breakpoint: 480,
@@ -1161,7 +1183,9 @@ const dashborad: React.FC = () => {
                                             dataLabels: {
                                                 enabled: false,
                                             },
+                                            colors: barChartColors,
                                         }}
+                                        
                                         series={chartData2.series}
                                         type="bar"
                                         // width="auto"
@@ -1209,6 +1233,7 @@ const dashborad: React.FC = () => {
                                             dataLabels: {
                                                 enabled: false,
                                             },
+                                            colors:barChartColors,
                                         }}
                                         series={chartData.series}
                                         type="bar"
