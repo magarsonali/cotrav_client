@@ -3,7 +3,7 @@
     --variable--header--bgcolor: #795eff;
     --variable--header--hovercolor: #503faa;
     --variable--header--text: #ffffff;
-    --variable--body--maincolor: #785eff;
+    --variable--body--maincolor: rgb(230, 56, 85);
     --variable--body--hovercolor: #503faa;
     --variable--body--text1: #ffffff;
     --variable--body--text2: #785eff;
@@ -265,7 +265,7 @@ tr {
 } */
 .nav-color2 {
     color: white;
-    background-color: var(--variable--body--hovercolor);
+    background-color: var(--variable--body--maincolor);
     text-align: center !important;
 }
 
@@ -323,7 +323,7 @@ tr {
     height: auto !important;
     width: auto !important;
     box-sizing: border-box !important;
-    border-top: 3px solid var(--variable--body--hovercolor) !important;
+    border-top: 3px solid var(--variable--body--maincolor) !important;
     border-radius: 10px;
 }
 

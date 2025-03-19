@@ -66,6 +66,14 @@ const OrderSorting: React.FC = () => {
     const [sortStatus, setSortStatus] = useState<DataTableSortStatus>({ columnAccessor: 'reference_no', direction: 'asc' });
     const [errors, setErrors] = useState<Partial<InputState>>({});
     const isMobileView = window.innerWidth <= 768;
+    const currentRole = localStorage.getItem('currentRole');
+    const storedThemeColor=localStorage.getItem(`${currentRole}_colors`);
+    if (storedThemeColor) {
+        const themeColor = JSON.parse(storedThemeColor);
+        document.documentElement.style.setProperty('--variable--body--maincolor', themeColor.Body["main color"]);
+    
+        document.documentElement.style.setProperty('--variable--body--hovercolor', themeColor.Body["Hover-color"]);
+      }
     const [inputValues, setInputValues] = useState({
         subgroup_auth_email: '',
         subgroup_auth_contact: '',

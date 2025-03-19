@@ -22,6 +22,9 @@ interface Passenger {
     people_contact: string;
     id_proof_type: string;
     id_proof_no: string;
+    taxi_budget:string;
+    quota_name:string;
+    taxi_city_names:string;
     // Add other properties if needed
 }
 interface PackageData {
@@ -155,7 +158,14 @@ const Detail: React.FC = () => {
     const has_auth_level = localStorage.getItem('spoc_has_auth_level') || '';
     const [Apierror , setApierror] =useState('');
     // console.log(has_auth_level);
-
+    const currentRole = localStorage.getItem('currentRole');
+    const storedThemeColor=localStorage.getItem(`${currentRole}_colors`);
+    if (storedThemeColor) {
+        const themeColor = JSON.parse(storedThemeColor);
+        document.documentElement.style.setProperty('--variable--body--maincolor', themeColor.Body["main color"]);
+    
+        document.documentElement.style.setProperty('--variable--body--hovercolor', themeColor.Body["Hover-color"]);
+      }
     var paramsId = useParams(); // Destructure 'id' from the params
 
     const [InputValues, setInputValues] = useState<InputState>({
@@ -1677,7 +1687,14 @@ return (
                                                                                             <td className="mb-5 mr-5 table-cell title">Contact Number</td>
                                                                                             <td className="mb-5 mr-5 table-cell">{passenger.people_contact || 'NA'}</td>
                                                                                         </tr>
-                                                                                        
+                                                                                        <tr>
+                                                                                                <td className="mb-5 mr-5 table-cell title">Allocated Budget</td>
+                                                                                                <td className="mb-5 mr-5 table-cell">{passenger.taxi_budget || 'NA'}</td>
+                                                                                            </tr>
+                                                                                            <tr>
+                                                                                                <td className="mb-5 mr-5 table-cell title">Eligibility</td>
+                                                                                                <td className="mb-5 mr-5 table-cell">{passenger.quota_name || 'NA'} ({passenger.taxi_city_names})</td>
+                                                                                            </tr>
                                                                                     </React.Fragment>
                                                                                 ))}
                                                                             </tbody>
@@ -1939,7 +1956,14 @@ return (
                                                                                             <td className="mb-5 mr-5 table-cell title">Contact Number</td>
                                                                                             <td className="mb-5 mr-5 table-cell">{passenger.people_contact || 'NA'}</td>
                                                                                         </tr>
-                                                                                        
+                                                                                        <tr>
+                                                                                                <td className="mb-5 mr-5 table-cell title">Allocated Budget</td>
+                                                                                                <td className="mb-5 mr-5 table-cell">{passenger.taxi_budget || 'NA'}</td>
+                                                                                            </tr>
+                                                                                            <tr>
+                                                                                                <td className="mb-5 mr-5 table-cell title">Eligibility</td>
+                                                                                                <td className="mb-5 mr-5 table-cell">{passenger.quota_name || 'NA'} ({passenger.taxi_city_names})</td>
+                                                                                            </tr>
                                                                                     </React.Fragment>
                                                                                 ))}
                                                                             </tbody>
@@ -2177,7 +2201,14 @@ return (
                                                                                             <td className="mb-5 mr-5 table-cell title">Contact Number</td>
                                                                                             <td className="mb-5 mr-5 table-cell">{passenger.people_contact || 'NA'}</td>
                                                                                         </tr>
-                                                                                      
+                                                                                        <tr>
+                                                                                                <td className="mb-5 mr-5 table-cell title">Allocated Budget</td>
+                                                                                                <td className="mb-5 mr-5 table-cell">{passenger.taxi_budget || 'NA'}</td>
+                                                                                            </tr>
+                                                                                            <tr>
+                                                                                                <td className="mb-5 mr-5 table-cell title">Eligibility</td>
+                                                                                                <td className="mb-5 mr-5 table-cell">{passenger.quota_name || 'NA'} ({passenger.taxi_city_names})</td>
+                                                                                            </tr>
                                                                                     </React.Fragment>
                                                                                 ))}
                                                                             </tbody>
@@ -2872,6 +2903,14 @@ return (
                                                                                                 <td className="mb-5 mr-5 table-cell title">Contact Number</td>
                                                                                                 <td className="mb-5 mr-5 table-cell">{passenger.people_contact || 'NA'}</td>
                                                                                             </tr>
+                                                                                            <tr>
+                                                                                                <td className="mb-5 mr-5 table-cell title">Allocated Budget</td>
+                                                                                                <td className="mb-5 mr-5 table-cell">{passenger.taxi_budget || 'NA'}</td>
+                                                                                            </tr>
+                                                                                            <tr>
+                                                                                                <td className="mb-5 mr-5 table-cell title">Eligibility</td>
+                                                                                                <td className="mb-5 mr-5 table-cell">{passenger.quota_name || 'NA'} ({passenger.taxi_city_names})</td>
+                                                                                            </tr>
                                                                                             {/* <tr>
                                                                                                 <td className="mb-5 mr-5 table-cell title">Govt. ID Type | Number</td>
                                                                                                 <td className="mb-5 mr-5 table-cell">
@@ -3193,7 +3232,14 @@ return (
                                                                                                 <td className="mb-5 mr-5 table-cell title">Contact Number</td>
                                                                                                 <td className="mb-5 mr-5 table-cell">{passenger.people_contact || 'NA'}</td>
                                                                                             </tr>
-                                                                                           
+                                                                                            <tr>
+                                                                                                <td className="mb-5 mr-5 table-cell title">Allocated Budget</td>
+                                                                                                <td className="mb-5 mr-5 table-cell">{passenger.taxi_budget || 'NA'}</td>
+                                                                                            </tr>
+                                                                                            <tr>
+                                                                                                <td className="mb-5 mr-5 table-cell title">Eligibility</td>
+                                                                                                <td className="mb-5 mr-5 table-cell">{passenger.quota_name || 'NA'} ({passenger.taxi_city_names})</td>
+                                                                                            </tr>
                                                                                         </React.Fragment>
                                                                                     ))}
                                                                                 </tbody>

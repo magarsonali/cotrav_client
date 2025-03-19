@@ -952,14 +952,14 @@ const Taxi: React.FC = () => {
                                                                         <div className="table-row">
                                                                             <span className="label">Booking ID </span>
                                                                             <span className="data "> {' '}
-                                                                                <a className=" cursor-pointer hover:underline text-[#785eff]" onClick={() => handleActionClick(rowData)}>
+                                                                                <a className=" cursor-pointer hover:underline color-text" onClick={() => handleActionClick(rowData)}>
                                                                                     {rowData.reference_no}
                                                                                 </a></span>
                                                                         </div>
                                                                     );
                                                                 } else {
                                                                     return <span className="data "> {' '}
-                                                                        <a className=" cursor-pointer hover:underline text-[#785eff]" onClick={() => handleActionClick(rowData)}>
+                                                                        <a className=" cursor-pointer hover:underline color-text" onClick={() => handleActionClick(rowData)}>
                                                                             {rowData.reference_no}
                                                                         </a></span>; // or return an empty string, or a different JSX element
                                                                 }
@@ -1238,14 +1238,14 @@ const Taxi: React.FC = () => {
                                                                         <div className="table-row">
                                                                             <span className="label">Booking ID </span>
                                                                             <span className="data "> {' '}
-                                                                                <a className=" cursor-pointer hover:underline text-[#785eff]" onClick={() => handleActionClick(rowData)}>
+                                                                                <a className=" cursor-pointer hover:underline color-text" onClick={() => handleActionClick(rowData)}>
                                                                                     {rowData.reference_no}
                                                                                 </a></span>
                                                                         </div>
                                                                     );
                                                                 } else {
                                                                     return <span className="data "> {' '}
-                                                                        <a className=" cursor-pointer hover:underline text-[#11284c]" onClick={() => handleActionClick(rowData)}>
+                                                                        <a className=" cursor-pointer hover:underline color-text" onClick={() => handleActionClick(rowData)}>
                                                                             {rowData.reference_no}
                                                                         </a></span>; // or return an empty string, or a different JSX element
                                                                 }
@@ -1565,14 +1565,14 @@ const Taxi: React.FC = () => {
                                                                         <div className="table-row">
                                                                             <span className="label">Booking ID </span>
                                                                             <span className="data "> {' '}
-                                                                                <a className=" cursor-pointer hover:underline text-[#785eff]" onClick={() => handleActionClick(rowData)}>
+                                                                                <a className=" cursor-pointer hover:underline color-text" onClick={() => handleActionClick(rowData)}>
                                                                                     {rowData.reference_no}
                                                                                 </a></span>
                                                                         </div>
                                                                     );
                                                                 } else {
                                                                     return <span className="data "> {' '}
-                                                                        <a className=" cursor-pointer hover:underline text-[#785eff]" onClick={() => handleActionClick(rowData)}>
+                                                                        <a className=" cursor-pointer hover:underline color-text" onClick={() => handleActionClick(rowData)}>
                                                                             {rowData.reference_no}
                                                                         </a></span>; // or return an empty string, or a different JSX element
                                                                 }
@@ -1860,14 +1860,14 @@ const Taxi: React.FC = () => {
                                                                         <div className="table-row">
                                                                             <span className="label">Booking ID </span>
                                                                             <span className="data "> {' '}
-                                                                                <a className=" cursor-pointer hover:underline text-[#785eff]" onClick={() => handleActionClick(rowData)}>
+                                                                                <a className=" cursor-pointer hover:underline color-text" onClick={() => handleActionClick(rowData)}>
                                                                                     {rowData.reference_no}
                                                                                 </a></span>
                                                                         </div>
                                                                     );
                                                                 } else {
                                                                     return <span className="data "> {' '}
-                                                                        <a className=" cursor-pointer hover:underline text-[#785eff]" onClick={() => handleActionClick(rowData)}>
+                                                                        <a className=" cursor-pointer hover:underline color-text" onClick={() => handleActionClick(rowData)}>
                                                                             {rowData.reference_no}
                                                                         </a></span>; // or return an empty string, or a different JSX element
                                                                 }

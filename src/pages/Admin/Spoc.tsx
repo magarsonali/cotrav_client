@@ -92,7 +92,14 @@ const Admin_id = localStorage.getItem('admin_admin_id')=='1';
     const [sortStatus, setSortStatus] = useState<DataTableSortStatus>({ columnAccessor: 'reference_no', direction: 'asc' });
     const access_token = localStorage.getItem('admin_access_token');
     const [errors, setErrors] = useState<Partial<InputState>>({});
-
+    const currentRole = localStorage.getItem('currentRole');
+    const storedThemeColor=localStorage.getItem(`${currentRole}_colors`);
+    if (storedThemeColor) {
+        const themeColor = JSON.parse(storedThemeColor);
+        document.documentElement.style.setProperty('--variable--body--maincolor', themeColor.Body["main color"]);
+    
+        document.documentElement.style.setProperty('--variable--body--hovercolor', themeColor.Body["Hover-color"]);
+      }
     const [activeTab, setActiveTab] = useState<any>(1);
     const [activeTab1, setActiveTab1] = useState<any>(1);
     // const [activeTab2, setActiveTab2] = useState<any>(1);

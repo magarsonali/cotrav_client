@@ -18,6 +18,11 @@ interface Passenger {
     people_contact: string;
     id_proof_type: string;
     id_proof_no: string;
+    hotel_city_names:string;
+    hotel_budget:string;
+    hotel_eligibility_tier:string;
+    hotel_categories:string;
+    hotel_eligibility_meal:string;
     // Add other properties if needed
 }
 interface PackageData {
@@ -134,6 +139,14 @@ const ActiveUnassignHotelDetail: React.FC = () => {
     const user_type = localStorage.getItem('userRole');
     const [Apierror , setApierror] =useState('');
     const has_auth_level=localStorage.getItem('admin_has_auth_level');
+    const currentRole = localStorage.getItem('currentRole');
+    const storedThemeColor=localStorage.getItem(`${currentRole}_colors`);
+    if (storedThemeColor) {
+        const themeColor = JSON.parse(storedThemeColor);
+        document.documentElement.style.setProperty('--variable--body--maincolor', themeColor.Body["main color"]);
+    
+        document.documentElement.style.setProperty('--variable--body--hovercolor', themeColor.Body["Hover-color"]);
+      }
     // const bookingIds = id;
     // console.log(bookingIds);
     useEffect(() => {
@@ -1168,7 +1181,14 @@ const ActiveUnassignHotelDetail: React.FC = () => {
                                                                                 <td className="mb-5 mr-5 table-cell title">Contact Number</td>
                                                                                 <td className="mb-5 mr-5 table-cell">{passenger.people_contact || 'NA' || 'NA'}</td>
                                                                             </tr>
-                                                                            
+                                                                            <tr>
+                                                                                <td className="mb-5 mr-5 table-cell title">Allocated Budget</td>
+                                                                                <td className="mb-5 mr-5 table-cell">{passenger.hotel_budget || 'NA'}</td>
+                                                                            </tr>
+                                                                            <tr>
+                                                                                <td className="mb-5 mr-5 table-cell title">Eligibility</td>
+                                                                                <td className="mb-5 mr-5 table-cell">{passenger.hotel_eligibility_tier || 'Tier'} : {passenger.hotel_city_names || 'NA'} ({passenger.hotel_categories||'NA'})<br />Meal : {passenger.hotel_eligibility_meal||"NA"} </td>
+                                                                            </tr>
                                                                         </tbody>
                                                                     </React.Fragment>
                                                                 ))}
@@ -1386,7 +1406,14 @@ const ActiveUnassignHotelDetail: React.FC = () => {
                                                                                 <td className="mb-5 mr-5 table-cell title">Contact Number</td>
                                                                                 <td className="mb-5 mr-5 table-cell">{passenger.people_contact || 'NA' || 'NA'}</td>
                                                                             </tr>
-                                                                            
+                                                                            <tr>
+                                                                                <td className="mb-5 mr-5 table-cell title">Allocated Budget</td>
+                                                                                <td className="mb-5 mr-5 table-cell">{passenger.hotel_budget || 'NA'}</td>
+                                                                            </tr>
+                                                                            <tr>
+                                                                                <td className="mb-5 mr-5 table-cell title">Eligibility</td>
+                                                                                <td className="mb-5 mr-5 table-cell">{passenger.hotel_eligibility_tier || 'Tier'} : {passenger.hotel_city_names || 'NA'} ({passenger.hotel_categories||'NA'})<br />Meal : {passenger.hotel_eligibility_meal||"NA"} </td>
+                                                                            </tr>
                                                                         </tbody>
                                                                     </React.Fragment>
                                                                 ))}
@@ -1593,7 +1620,14 @@ const ActiveUnassignHotelDetail: React.FC = () => {
                                                                                 <td className="mb-5 mr-5 table-cell title">Contact Number</td>
                                                                                 <td className="mb-5 mr-5 table-cell">{passenger.people_contact || 'NA' || 'NA'}</td>
                                                                             </tr>
-                                                                           
+                                                                            <tr>
+                                                                                <td className="mb-5 mr-5 table-cell title">Allocated Budget</td>
+                                                                                <td className="mb-5 mr-5 table-cell">{passenger.hotel_budget || 'NA'}</td>
+                                                                            </tr>
+                                                                            <tr>
+                                                                                <td className="mb-5 mr-5 table-cell title">Eligibility</td>
+                                                                                <td className="mb-5 mr-5 table-cell">{passenger.hotel_eligibility_tier || 'Tier'} : {passenger.hotel_city_names || 'NA'} ({passenger.hotel_categories||'NA'})<br />Meal : {passenger.hotel_eligibility_meal||"NA"} </td>
+                                                                            </tr>
                                                                         </tbody>
                                                                     </React.Fragment>
                                                                 ))}
@@ -1800,7 +1834,14 @@ const ActiveUnassignHotelDetail: React.FC = () => {
                                                                                 <td className="mb-5 mr-5 table-cell title">Contact Number</td>
                                                                                 <td className="mb-5 mr-5 table-cell">{passenger.people_contact || 'NA' || 'NA'}</td>
                                                                             </tr>
-                                                                          
+                                                                            <tr>
+                                                                                <td className="mb-5 mr-5 table-cell title">Allocated Budget</td>
+                                                                                <td className="mb-5 mr-5 table-cell">{passenger.hotel_budget || 'NA'}</td>
+                                                                            </tr>
+                                                                            <tr>
+                                                                                <td className="mb-5 mr-5 table-cell title">Eligibility</td>
+                                                                                <td className="mb-5 mr-5 table-cell">{passenger.hotel_eligibility_tier || 'Tier'} : {passenger.hotel_city_names || 'NA'} ({passenger.hotel_categories||'NA'})<br />Meal : {passenger.hotel_eligibility_meal||"NA"} </td>
+                                                                            </tr>
                                                                         </tbody>
                                                                     </React.Fragment>
                                                                 ))}
@@ -2019,7 +2060,14 @@ const ActiveUnassignHotelDetail: React.FC = () => {
                                                                                 <td className="mb-5 mr-5 table-cell title">Contact Number</td>
                                                                                 <td className="mb-5 mr-5 table-cell">{passenger.people_contact || 'NA' || 'NA'}</td>
                                                                             </tr>
-                                                                            
+                                                                            <tr>
+                                                                                <td className="mb-5 mr-5 table-cell title">Allocated Budget</td>
+                                                                                <td className="mb-5 mr-5 table-cell">{passenger.hotel_budget || 'NA'}</td>
+                                                                            </tr>
+                                                                            <tr>
+                                                                                <td className="mb-5 mr-5 table-cell title">Eligibility</td>
+                                                                                <td className="mb-5 mr-5 table-cell">{passenger.hotel_eligibility_tier || 'Tier'} : {passenger.hotel_city_names || 'NA'} ({passenger.hotel_categories||'NA'})<br />Meal : {passenger.hotel_eligibility_meal||"NA"} </td>
+                                                                            </tr>
                                                                            
                                                                         </tbody>
                                                                     </React.Fragment>
@@ -2246,7 +2294,14 @@ const ActiveUnassignHotelDetail: React.FC = () => {
                                                                                 <td className="mb-5 mr-5 table-cell title">Contact Number</td>
                                                                                 <td className="mb-5 mr-5 table-cell">{passenger.people_contact || 'NA' || 'NA'}</td>
                                                                             </tr>
-                                                                           
+                                                                            <tr>
+                                                                                <td className="mb-5 mr-5 table-cell title">Allocated Budget</td>
+                                                                                <td className="mb-5 mr-5 table-cell">{passenger.hotel_budget || 'NA'}</td>
+                                                                            </tr>
+                                                                            <tr>
+                                                                                <td className="mb-5 mr-5 table-cell title">Eligibility</td>
+                                                                                <td className="mb-5 mr-5 table-cell">{passenger.hotel_eligibility_tier || 'Tier'} : {passenger.hotel_city_names || 'NA'} ({passenger.hotel_categories||'NA'})<br />Meal : {passenger.hotel_eligibility_meal||"NA"} </td>
+                                                                            </tr>
                                                                         </tbody>
                                                                     </React.Fragment>
                                                                 ))}
@@ -2471,7 +2526,14 @@ const ActiveUnassignHotelDetail: React.FC = () => {
                                                                                 <td className="mb-5 mr-5 table-cell title">Contact Number</td>
                                                                                 <td className="mb-5 mr-5 table-cell">{passenger.people_contact || 'NA' || 'NA'}</td>
                                                                             </tr>
-                                                                           
+                                                                            <tr>
+                                                                                <td className="mb-5 mr-5 table-cell title">Allocated Budget</td>
+                                                                                <td className="mb-5 mr-5 table-cell">{passenger.hotel_budget || 'NA'}</td>
+                                                                            </tr>
+                                                                            <tr>
+                                                                                <td className="mb-5 mr-5 table-cell title">Eligibility</td>
+                                                                                <td className="mb-5 mr-5 table-cell">{passenger.hotel_eligibility_tier || 'Tier'} : {passenger.hotel_city_names || 'NA'} ({passenger.hotel_categories||'NA'})<br />Meal : {passenger.hotel_eligibility_meal||"NA"} </td>
+                                                                            </tr>
                                                                         </tbody>
                                                                     </React.Fragment>
                                                                 ))}
@@ -2696,7 +2758,14 @@ const ActiveUnassignHotelDetail: React.FC = () => {
                                                                                 <td className="mb-5 mr-5 table-cell title">Contact Number</td>
                                                                                 <td className="mb-5 mr-5 table-cell">{passenger.people_contact || 'NA' || 'NA'}</td>
                                                                             </tr>
-                                                                          
+                                                                            <tr>
+                                                                                <td className="mb-5 mr-5 table-cell title">Allocated Budget</td>
+                                                                                <td className="mb-5 mr-5 table-cell">{passenger.hotel_budget || 'NA'}</td>
+                                                                            </tr>
+                                                                            <tr>
+                                                                                <td className="mb-5 mr-5 table-cell title">Eligibility</td>
+                                                                                <td className="mb-5 mr-5 table-cell">{passenger.hotel_eligibility_tier || 'Tier'} : {passenger.hotel_city_names || 'NA'} ({passenger.hotel_categories||'NA'})<br />Meal : {passenger.hotel_eligibility_meal||"NA"} </td>
+                                                                            </tr>
                                                                         </tbody>
                                                                     </React.Fragment>
                                                                 ))}
@@ -2975,7 +3044,14 @@ const ActiveUnassignHotelDetail: React.FC = () => {
                                                                                 <td className="mb-5 mr-5 table-cell title">Contact Number</td>
                                                                                 <td className="mb-5 mr-5 table-cell">{passenger.people_contact || 'NA' || 'NA'}</td>
                                                                             </tr>
-                                                                           
+                                                                            <tr>
+                                                                                <td className="mb-5 mr-5 table-cell title">Allocated Budget</td>
+                                                                                <td className="mb-5 mr-5 table-cell">{passenger.hotel_budget || 'NA'}</td>
+                                                                            </tr>
+                                                                            <tr>
+                                                                                <td className="mb-5 mr-5 table-cell title">Eligibility</td>
+                                                                                <td className="mb-5 mr-5 table-cell">{passenger.hotel_eligibility_tier || 'Tier'} : {passenger.hotel_city_names || 'NA'} ({passenger.hotel_categories||'NA'})<br />Meal : {passenger.hotel_eligibility_meal||"NA"} </td>
+                                                                            </tr>
                                                                         </tbody>
                                                                     </React.Fragment>
                                                                 ))}
@@ -3323,7 +3399,14 @@ const ActiveUnassignHotelDetail: React.FC = () => {
                                                                                 <td className="mb-5 mr-5 table-cell title">Contact Number</td>
                                                                                 <td className="mb-5 mr-5 table-cell">{passenger.people_contact || 'NA' || 'NA'}</td>
                                                                             </tr>
-                                                                            
+                                                                            <tr>
+                                                                                <td className="mb-5 mr-5 table-cell title">Allocated Budget</td>
+                                                                                <td className="mb-5 mr-5 table-cell">{passenger.hotel_budget || 'NA'}</td>
+                                                                            </tr>
+                                                                            <tr>
+                                                                                <td className="mb-5 mr-5 table-cell title">Eligibility</td>
+                                                                                <td className="mb-5 mr-5 table-cell">{passenger.hotel_eligibility_tier || 'Tier'} : {passenger.hotel_city_names || 'NA'} ({passenger.hotel_categories||'NA'})<br />Meal : {passenger.hotel_eligibility_meal||"NA"} </td>
+                                                                            </tr>
                                                                            
                                                                         </tbody>
                                                                     </React.Fragment>
@@ -3515,7 +3598,14 @@ const ActiveUnassignHotelDetail: React.FC = () => {
                                                                                 <td className="mb-5 mr-5 table-cell title">Contact Number</td>
                                                                                 <td className="mb-5 mr-5 table-cell">{passenger.people_contact || 'NA' || 'NA'}</td>
                                                                             </tr>
-                                                                          
+                                                                            <tr>
+                                                                                <td className="mb-5 mr-5 table-cell title">Allocated Budget</td>
+                                                                                <td className="mb-5 mr-5 table-cell">{passenger.hotel_budget || 'NA'}</td>
+                                                                            </tr>
+                                                                            <tr>
+                                                                                <td className="mb-5 mr-5 table-cell title">Eligibility</td>
+                                                                                <td className="mb-5 mr-5 table-cell">{passenger.hotel_eligibility_tier || 'Tier'} : {passenger.hotel_city_names || 'NA'} ({passenger.hotel_categories||'NA'})<br />Meal : {passenger.hotel_eligibility_meal||"NA"} </td>
+                                                                            </tr>
                                                                         </tbody>
                                                                     </React.Fragment>
                                                                 ))}
@@ -3741,7 +3831,14 @@ const ActiveUnassignHotelDetail: React.FC = () => {
                                                                                 <td className="mb-5 mr-5 table-cell title">Contact Number</td>
                                                                                 <td className="mb-5 mr-5 table-cell">{passenger.people_contact || 'NA' || 'NA'}</td>
                                                                             </tr>
-                                                                           
+                                                                            <tr>
+                                                                                <td className="mb-5 mr-5 table-cell title">Allocated Budget</td>
+                                                                                <td className="mb-5 mr-5 table-cell">{passenger.hotel_budget || 'NA'}</td>
+                                                                            </tr>
+                                                                            <tr>
+                                                                                <td className="mb-5 mr-5 table-cell title">Eligibility</td>
+                                                                                <td className="mb-5 mr-5 table-cell">{passenger.hotel_eligibility_tier || 'Tier'} : {passenger.hotel_city_names || 'NA'} ({passenger.hotel_categories||'NA'})<br />Meal : {passenger.hotel_eligibility_meal||"NA"} </td>
+                                                                            </tr>
                                                                         </tbody>
                                                                     </React.Fragment>
                                                                 ))}
@@ -3962,7 +4059,14 @@ const ActiveUnassignHotelDetail: React.FC = () => {
                                                                                 <td className="mb-5 mr-5 table-cell title">Contact Number</td>
                                                                                 <td className="mb-5 mr-5 table-cell">{passenger.people_contact || 'NA' || 'NA'}</td>
                                                                             </tr>
-                                                                           
+                                                                            <tr>
+                                                                                <td className="mb-5 mr-5 table-cell title">Allocated Budget</td>
+                                                                                <td className="mb-5 mr-5 table-cell">{passenger.hotel_budget || 'NA'}</td>
+                                                                            </tr>
+                                                                            <tr>
+                                                                                <td className="mb-5 mr-5 table-cell title">Eligibility</td>
+                                                                                <td className="mb-5 mr-5 table-cell">{passenger.hotel_eligibility_tier || 'Tier'} : {passenger.hotel_city_names || 'NA'} ({passenger.hotel_categories||'NA'})<br />Meal : {passenger.hotel_eligibility_meal||"NA"} </td>
+                                                                            </tr>
                                                                         </tbody>
                                                                     </React.Fragment>
                                                                 ))}
