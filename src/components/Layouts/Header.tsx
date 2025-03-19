@@ -59,7 +59,6 @@ interface CustomNotification {
 import Swal from 'sweetalert2';
 import { event } from 'jquery';
 
-
 const Header: React.FC = () => {
     // const location = useLocation();
 
@@ -74,27 +73,54 @@ const Header: React.FC = () => {
     const isRtl = useSelector((state: IRootState) => state.themeConfig.rtlClass) === 'rtl' ? true : false;
 
     const themeConfig = useSelector((state: IRootState) => state.themeConfig);
+    const dispatch = useDispatch();
+    const [showCustomizer, setShowCustomizer] = useState(false);
+    const { t } = useTranslation();
     
+    // const access_token = localStorage.getItem('access_token');
+    const Train = localStorage.getItem('is_train') == '1';
+    const Bus = localStorage.getItem('is_bus') == '1';
+    const Hotel = localStorage.getItem('is_hotel') == '1';
+    const Flight = localStorage.getItem('is_flight') == '1';
+    const Admin_id = localStorage.getItem('admin_admin_id') == '1';
+    const Spoc_Admin_id = localStorage.getItem('spoc_admin_id') == '1';
+    // const Employee = localStorage.getItem('is_employee_self_spoc') == '0';
+    const UserRole1 = localStorage.getItem('userRole') == 'admin';
+    const UserRole2 = localStorage.getItem('userRole') == 'spoc';
+    const UserRole3 = localStorage.getItem('userRole') == 'approver1';
+    const UserRole4 = localStorage.getItem('userRole') == 'approver2';
+    const UserRole5 = localStorage.getItem('userRole') == 'employee';
+    const DefaultUser = localStorage.getItem('user');
+    const web_logo =localStorage.getItem(`${currentRole}_web_logo`);
     const storedThemeColor=localStorage.getItem(`${currentRole}_colors`);
     if (storedThemeColor) {
-        // Parse the string into an object
+    
         const themeColor = JSON.parse(storedThemeColor);
-    //    console.log(themeColor)
-        // Set CSS variable for hover color
+
         document.documentElement.style.setProperty('--variable--header--bgcolor', themeColor.header["Background-color"]);
     
         document.documentElement.style.setProperty('--variable--header--hovercolor', themeColor.header["hover-color"]);
       }
-      
-    const dispatch = useDispatch();
-    const [showCustomizer, setShowCustomizer] = useState(false);
-    const { t } = useTranslation();
+    
+      const themeColor = getComputedStyle(document.documentElement).getPropertyValue('--variable--header--bgcolor').trim();
+     
+      const access_token = localStorage.getItem('access_token');
+    if(UserRole3){
+    const approver_access_token =localStorage.getItem('');
+    }
+    if(UserRole4){
+    const approver_access_token =localStorage.getItem('');
+    }
+    const defaultRoute = location.pathname;
+
+    const selected = location.pathname;
+    const handleSelect = (route: string) => { };
+    const [selectedRole, setSelectedRole] = useState<string>('');
+    const [availableRoles, setAvailableRoles] = useState<{ name: string }[]>([]);
     const handleLogout = () => {
         // Clear all items from session storage
         setNotifications([]);
         localStorage.clear();
-
-
     };
     const handleAlert = () => {
         // event.preventDefault();
@@ -104,7 +130,7 @@ const Header: React.FC = () => {
             text: "Do you really want to Sign Out?",
             // icon: 'warning',
             showCancelButton: true,  // Shows the "No" button
-            confirmButtonColor: '#785eff',  // Color for "Yes" button
+            confirmButtonColor: themeColor,  // Color for "Yes" button
             cancelButtonColor: '#d33',  // Color for "No" button
             confirmButtonText: 'Yes, Sign Out!',
             cancelButtonText: 'No, stay',
@@ -121,36 +147,6 @@ const Header: React.FC = () => {
             }
         });
     };
-    // const access_token = localStorage.getItem('access_token');
-    const Train = localStorage.getItem('is_train') == '1';
-    const Bus = localStorage.getItem('is_bus') == '1';
-    const Hotel = localStorage.getItem('is_hotel') == '1';
-    const Flight = localStorage.getItem('is_flight') == '1';
-    const Admin_id = localStorage.getItem('admin_admin_id') == '1';
-    const Spoc_Admin_id = localStorage.getItem('spoc_admin_id') == '1';
-    // const Employee = localStorage.getItem('is_employee_self_spoc') == '0';
-    const UserRole1 = localStorage.getItem('userRole') == 'admin';
-    const UserRole2 = localStorage.getItem('userRole') == 'spoc';
-    const UserRole3 = localStorage.getItem('userRole') == 'approver1';
-    const UserRole4 = localStorage.getItem('userRole') == 'approver2';
-    const UserRole5 = localStorage.getItem('userRole') == 'employee';
-    const DefaultUser = localStorage.getItem('user');
-    const web_logo =localStorage.getItem(`${currentRole}_web_logo`);
-   
-    const access_token = localStorage.getItem('access_token');
-    if(UserRole3){
-    const approver_access_token =localStorage.getItem('');
-    }
-    if(UserRole4){
-    const approver_access_token =localStorage.getItem('');
-    }
-    const defaultRoute = location.pathname;
-
-    const selected = location.pathname;
-    const handleSelect = (route: string) => { };
-    const [selectedRole, setSelectedRole] = useState<string>('');
-    const [availableRoles, setAvailableRoles] = useState<{ name: string }[]>([]);
-
     useEffect(() => {
         const storedCurrentRole = localStorage.getItem('userRole') || '';
         // console.log('Stored Current Role:', storedCurrentRole); // Debugging line
@@ -217,6 +213,7 @@ const Header: React.FC = () => {
                     [`${lowerCaseRole}_userID`]: roleData.data.employee_id,
                     [`${lowerCaseRole}_company_name`]: roleData.data.corporate_name,
                     [`${lowerCaseRole}_web_logo`]:roleData.data.website_logo,
+                    [`${lowerCaseRole}_colors`]:JSON.stringify(roleData.data.colors),
                 };
 
                 // Set localStorage values and log them
@@ -292,13 +289,13 @@ const Header: React.FC = () => {
             fetchNotifications();
         }
     }, [UserRole3, UserRole4]);
-    
+   
     let approver_access_token ='';
     if(UserRole3){ approver_access_token =localStorage.getItem('approver1_access_token')||'';}
     else if(UserRole4){ approver_access_token =localStorage.getItem('approver2_access_token')||'';}
 
     const fetchNotifications = async () => {
-        
+       
         try {
             if (approver_access_token && userRole) {
                 //   const  userRole='Approver 1';
@@ -306,7 +303,7 @@ const Header: React.FC = () => {
                 const formData = new URLSearchParams();
                 formData.append('access_token', approver_access_token);
                 formData.append('user_type', userRole);
-
+                console.log(formData.toString())
                 const response = await fetch(`${API_BASE_URL}/notification/getAllApproverBookings`, {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
@@ -359,7 +356,7 @@ const Header: React.FC = () => {
                                 <img
                                     className="w-8 ltr:-ml-1 rtl:-mr-1 inline"
                                     onClick={() => handleSelect('/login')}
-                                    style={{ width: '200px', height: '50px' }}
+                                    style={{ width: '150px', height: '30px' }}
                                     src="/assets/images/taxivaxi_logo.svg"
                                     alt="logo"
                                 />
@@ -376,7 +373,7 @@ const Header: React.FC = () => {
                                             src={`${web_logo}`}
                                             alt="logo"
                                         />
-                                    </Link>         
+                                    </Link>        
                                 )}
                                 {UserRole2 && (
                                     <Link to="/Spoc/Dashboard">
@@ -453,7 +450,7 @@ const Header: React.FC = () => {
                     <div className=" sm:flex-1  ltr:sm:ml-0 ltr:ml-auto sm:rtl:mr-0 rtl:mr-auto flex  sm:flex-row items-center space-y-2 sm:space-y-0 space-x-0 sm:space-x-1.5 lg:space-x-2  rtl:space-x-reverse dark:text-[#d0d2d6]">
                         <div className=" sm:ltr:mr-auto sm:rtl:ml-auto"></div>
 
-                        {defaultRoute == '/login' || defaultRoute == '/sign_up' || defaultRoute == '/' ? (
+                        {defaultRoute == '/login' || defaultRoute == '/sign_up' || defaultRoute == '/' || defaultRoute == '/Escalation_Matrix'? (
                             <div className="hideheader testMenu justify-end flex">
 
                                 <ul className=" font-bold   bg-white  border-[#ebedf2] dark:border-[#191e3a] dark:bg-black text-black dark:text-white-dark nav-h">
@@ -539,7 +536,8 @@ const Header: React.FC = () => {
                                                     <button onClick={fetchNotifications}>
                                                      <FontAwesomeIcon
                                                 icon={faBell}
-                                                style={{ width: '25px',height:'16px' ,color:'#785eff'}}/>
+                                                style={{ width: '25px',height:'16px',color:themeColor}}
+                                                />
                                                 </button>
                                                     {/* <IconBellBing /> */}
                                                     {notifications.length > 0 && (
@@ -640,11 +638,10 @@ const Header: React.FC = () => {
                 </div>
 
                 <div>
-                    {UserRole1 && defaultRoute !== '/login' && (
-                        <div className="hideheader testMenu header-theme">
+                    {UserRole1 && defaultRoute !== '/login' && defaultRoute !== '/Escalation_Matrix' && (
+                        <div className="hideheader testMenu header-theme" >
                             <ul
-                                className=" font-bold  rtl:space-x-reverse bg-white  border-[#ebedf2] dark:border-[#191e3a] dark:bg-black text-black dark:text-white-dark nav-h header-theme "
-                                
+                                className="header-theme font-bold  rtl:space-x-reverse bg-white  border-[#ebedf2] dark:border-[#191e3a] dark:bg-black text-black dark:text-white-dark nav-h"
                             >
                                 <li className={`menu nav-item relative ${selected === '/Admin/Dashboard' ? 'active-nav-item' : ''}`} onClick={() => handleSelect('/Admin/Dashboard')}>
                                     <NavLink to="/Admin/Dashboard" className="nav-link">
@@ -840,12 +837,11 @@ const Header: React.FC = () => {
                             </ul>
                         </div>
                     )}
-                    {UserRole2 && defaultRoute !== '/login' && (
+                    {UserRole2 && defaultRoute !== '/login' &&  defaultRoute !== '/Escalation_Matrix' &&(
                         <div className="hideheader testMenu header-theme" >
                             <ul
-                                className="font-bold px-6 lg:space-x-1.5 xl:space-x-8 rtl:space-x-reverse bg-white border-[#ebedf2] dark:border-[#191e3a] dark:bg-black text-black dark:text-white-dark nav-h header-theme"
-
-                            >
+                                className=" header-theme font-bold px-6 lg:space-x-1.5 xl:space-x-8 rtl:space-x-reverse bg-white border-[#ebedf2] dark:border-[#191e3a] dark:bg-black text-black dark:text-white-dark nav-h"
+                             >
                                 <li className={`menu nav-item relative ${selected === '/Spoc/Dashboard' ? 'active-nav-item' : ''}`} onClick={() => handleSelect('/Spoc/Dashboard')}>
                                     <NavLink to="/Spoc/Dashboard" className="nav-link  ">
                                         <div className="flex items-center nav-item">
@@ -929,7 +925,7 @@ const Header: React.FC = () => {
                             </ul>
                         </div>
                     )}
-                    {UserRole3 && defaultRoute !== '/login' && (
+                    {UserRole3 && defaultRoute !== '/login' &&  defaultRoute !== '/Escalation_Matrix' &&(
                         <div className="hideheader testMenu header-theme" >
                             <ul
                                 className="header-theme font-bold px-6 lg:space-x-1.5 xl:space-x-8 rtl:space-x-reverse bg-white  border-[#ebedf2] dark:border-[#191e3a] dark:bg-black text-black dark:text-white-dark nav-h"
@@ -1011,11 +1007,11 @@ const Header: React.FC = () => {
                             </ul>
                         </div>
                     )}
-                    {UserRole4 && defaultRoute !== '/login' && (
+                    {UserRole4 && defaultRoute !== '/login' &&  defaultRoute !== '/Escalation_Matrix' && (
                         <div className="hideheader testMenu header-theme" >
                             <ul
-                                className=" header-theme font-bold px-6 lg:space-x-1.5 xl:space-x-8 rtl:space-x-reverse bg-white border-[#ebedf2] dark:border-[#191e3a] dark:bg-black text-black dark:text-white-dark nav-h"
-                            >
+                                className="header-theme font-bold px-6 lg:space-x-1.5 xl:space-x-8 rtl:space-x-reverse bg-white border-[#ebedf2] dark:border-[#191e3a] dark:bg-black text-black dark:text-white-dark nav-h"
+                             >
                                 <li className={`menu nav-item relative ${selected === '/Approver2/Dashboard' ? 'active-nav-item' : ''}`} onClick={() => handleSelect('/Approver2/Dashboard')}>
                                     <NavLink to="/Approver2/Dashboard" className="nav-link">
                                         <div className="flex items-center">
@@ -1091,8 +1087,8 @@ const Header: React.FC = () => {
                             </ul>
                         </div>
                     )}
-                    {UserRole5 && defaultRoute !== '/login' && (
-                        <div className="hideheader testMenu header-theme">
+                    {UserRole5 && defaultRoute !== '/login' && defaultRoute !== '/Escalation_Matrix' && (
+                        <div className="hideheader testMenu header-theme" >
                             <ul
                                 className="header-theme font-bold px-6 lg:space-x-1.5 xl:space-x-8 rtl:space-x-reverse bg-white  border-[#ebedf2] dark:border-[#191e3a] dark:bg-black text-black dark:text-white-dark nav-h"
                             >

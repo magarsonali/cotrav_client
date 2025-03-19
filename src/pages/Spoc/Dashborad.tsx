@@ -28,6 +28,28 @@ const Dashboard : React.FC = () => {
     const [Card5, setCard5] = useState([]);
     const [Card6, setCard6] = useState([]);
     const [loading, setLoading] = useState(true);
+    const currentRole = localStorage.getItem('currentRole');
+    const storedThemeColor=localStorage.getItem(`${currentRole}_colors`);
+    if (storedThemeColor) {
+        const themeColor = JSON.parse(storedThemeColor);
+        document.documentElement.style.setProperty('--variable--body--maincolor', themeColor.Body["main color"]);
+        document.documentElement.style.setProperty('--variable--body--text2',themeColor.Body["textColor2"]);
+        document.documentElement.style.setProperty('--variable--body--hovercolor', themeColor.Body["Hover-color"]);
+        document.documentElement.style.setProperty('--variable--pie--shade1',themeColor.Pie_chart_color["shadeColor1"]);
+        document.documentElement.style.setProperty('--variable--pie--shade2',themeColor.Pie_chart_color["shadeColor2"]);
+        document.documentElement.style.setProperty('--variable--pie--shade3',themeColor.Pie_chart_color["shadeColor3"]);
+        document.documentElement.style.setProperty('--variable--pie--shade4',themeColor.Pie_chart_color["shadeColor4"]);
+        document.documentElement.style.setProperty('--variable--pie--shade5',themeColor.Pie_chart_color["shadeColor5"]);
+
+      }
+    const themecolor =getComputedStyle(document.documentElement).getPropertyValue('--variable--body--maincolor').trim();
+    const shade1 = getComputedStyle(document.documentElement).getPropertyValue('--variable--pie--shade1').trim();
+    const shade2 = getComputedStyle(document.documentElement).getPropertyValue('--variable--pie--shade2').trim();
+    const shade3 = getComputedStyle(document.documentElement).getPropertyValue('--variable--pie--shade3').trim();
+    const shade4 = getComputedStyle(document.documentElement).getPropertyValue('--variable--pie--shade4').trim();
+    const shade5 = getComputedStyle(document.documentElement).getPropertyValue('--variable--pie--shade5').trim();
+    
+
     const [chartData, setChartData] = useState<{
         options: {
             chart: {
@@ -184,6 +206,7 @@ const Dashboard : React.FC = () => {
                 // console.log(Flight);
                 const values = Object.values(filteredBooking).map((value: any) => parseInt(value));
                 const categories4 = ['Taxi', ' Bus', 'Train', 'Hotel', 'Flight'];
+                const pieChartColors = [shade1, shade2, shade3, shade4, shade5];
                 const chartData = {
                     options: {
                         chart: {
@@ -191,7 +214,7 @@ const Dashboard : React.FC = () => {
                             type: 'pie',
                         },
                         labels: categories4,
-                        colors: ['#7a9fd3', '#1578CF', '#77C2FE', '#249CFF', '#0A579E', '#97A1D9', '#6978C9', '#4A5596', '#2C3365', '#62BEB6', '#0B9A8D', '#323B81'],
+                        colors: pieChartColors,
                         responsive: [
                             {
                                 breakpoint: 480,
@@ -239,7 +262,7 @@ const Dashboard : React.FC = () => {
                             type: 'pie',
                         },
                         labels: categories3,
-                        colors: ['#bcafff', '#a594ff', '#8f79ff', '#785eff', '#644ed4'],
+                        colors: pieChartColors,
                         responsive: [
                             {
                                 breakpoint: 480,
@@ -287,7 +310,7 @@ const Dashboard : React.FC = () => {
                             type: 'pie',
                         },
                         labels: categories2,
-                        colors: ['#bcafff', '#a594ff', '#8f79ff', '#785eff', '#644ed4'],
+                        colors: pieChartColors,
                         responsive: [
                             {
                                 breakpoint: 480,
@@ -335,7 +358,7 @@ const Dashboard : React.FC = () => {
                             type: 'pie',
                         },
                         labels: categories,
-                        colors: ['#bcafff', '#a594ff', '#8f79ff', '#785eff', '#644ed4'],
+                        colors:pieChartColors,
                         responsive: [
                             {
                                 breakpoint: 480,

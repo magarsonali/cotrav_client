@@ -132,6 +132,7 @@ const ActiveUnassignFlightDetail: React.FC = () => {
     const [InputValues, setInputValues] = useState<InputState>({
         Comment: '',
     });
+    
     const handleInputChange = (field: string, value: any) => {
         setInputValues((prevValues) => ({ ...prevValues, [field]: value }));
     };

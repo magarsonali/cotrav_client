@@ -19,9 +19,9 @@ const Footer = () => {
     const UserRole5 = localStorage.getItem('userRole') == 'employee';
     return (
         <div className=" p-1  custom-footer">
-            {((defaultRoute === '/login' || defaultRoute == '/sign_up') || defaultRoute === '/') && (
+            {((defaultRoute === '/login' || defaultRoute == '/sign_up') || defaultRoute === '/' || defaultRoute ==='/Escalation_Matrix') && (
             <div>
-            <div className=" p-2 table-background footer test w-full" >
+            <div className=" p-2 table-background footer test w-full"  >
                 <div className="grid grid-cols-1 md:grid-cols-12 lg:grid-cols-12  ">
                     <div className='sm:col-span-1  md:col-span-3 lg:col-span-3  '>
                         <h1 className=" px-10 p-3 font-semibold px-3 footer_font_label ">Follow Us</h1>
@@ -74,16 +74,20 @@ const Footer = () => {
                                     About us
                                 </a>
                            </li>
-                            <li>
-                                <a href="/login"  className="p-2 footer_font">
-                                    Login
-                                </a>
-                            </li>
-                            <li>
-                                <a href="/sign_up" className="p-2 footer_font">
-                                    Sign up
-                                </a>
-                            </li>
+                           {defaultRoute !== '/Escalation_Matrix'&& (
+                <>
+                    <li>
+                        <a href="/login" className="p-2 footer_font">
+                            Login
+                        </a>
+                    </li>
+                    <li>
+                        <a href="/sign_up" className="p-2 footer_font">
+                            Sign up
+                        </a>
+                    </li>
+                </>
+            )}
                            </ul>
                         </div>
                     </div>
@@ -144,9 +148,10 @@ const Footer = () => {
                                 </div>
                                 <div className="text-container ml-3">
                                 <span className="float-justify footer_font">
-                                   <b> BAI Infosolutions Private Limited</b><br />
-                                    6th Floor, Unit No. 603, Global Business Park, Tower B,<br />
-                                    Gurugram, Haryana 122002
+                                   <b>BAI Infosolutions Private Limited</b><br />
+                                   6th Floor , Unit No.603 , Global<br />
+                                   Business Park , Tower B<br/>
+                                   Gurugram , Harayana 122002
                                 </span>
                                 </div>
                             </a>
@@ -166,12 +171,12 @@ const Footer = () => {
             </div>
             )}
             <div className="text-center test pt-1">
-            {(UserRole1 || UserRole2 || UserRole3 || UserRole4 || UserRole5) && defaultRoute !== '/' &&(
+            {(UserRole1 || UserRole2 || UserRole3 || UserRole4 || UserRole5) && defaultRoute !== '/' && defaultRoute !== '/Escalation_Matrix' &&(
                 <div className="text-center">
                     <a href="https://cotrav.co/relationship-manager/" target="_blank" className="p-2 custom-hover">
                         Customer Care
                     </a>
-                    <a href="https://cotrav.co/escalation-matrix" target="_blank" className="p-2 pl-2 custom-hover">
+                    <a href="/Escalation_Matrix" target="_blank" className="p-2 pl-2 custom-hover">
                         Escalation Matrix
                     </a>
                     <a href="	https://cotrav.co/relationship-manager/" target="blank" className="p-2 pl-2 custom-hover">
@@ -205,6 +210,7 @@ const Footer = () => {
                     {/* <a href="#" target="blank" className="p-2 pl-2 custom-hover"> Refer & Feedback</a> */}
                 </div>
             )}
+            
                 <a href="https://cotrav.co/disclaimer" target="_blank" className="p-2 link custom-hover-test">
                     Disclaimer
                 </a>
@@ -221,7 +227,7 @@ const Footer = () => {
                     FAQ
                 </a>
             </div>
-            <div className="dark:text-white-dark text-center ">© {new Date().getFullYear()}. BAI Infosolution Private Limited All rights reserved.</div>
+            <div className="dark:text-white-dark text-center ">© {new Date().getFullYear()}.BAI Infosolutions Private Limited All rights reserved.</div>
         </div>
     );
 };

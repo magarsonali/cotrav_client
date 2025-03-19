@@ -693,7 +693,7 @@ const Admin_id = localStorage.getItem('admin_admin_id')=='1';
                                             </button>
                                         </div>
                                         <div className="mb-5">
-                                            <div className="inline-block w-full">
+                                            <div className=" w-full">
                                                 <ul className="mb-5 grid grid-cols-2 text-center">
                                                     <li>
                                                         <div
