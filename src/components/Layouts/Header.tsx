@@ -170,7 +170,7 @@ const Header: React.FC = () => {
     const handleRoleChange = (newRole: string) => {
         // console.log('Selected Role:', newRole);
         const rolesData = JSON.parse(localStorage.getItem('availableRoles') || '[]');
-        // console.log(rolesData);
+        // console.log(rolesData);  
 
         if (!Array.isArray(rolesData) || rolesData.length === 0) {
             alert('No available roles found.');
@@ -213,7 +213,7 @@ const Header: React.FC = () => {
                     [`${lowerCaseRole}_userID`]: roleData.data.employee_id,
                     [`${lowerCaseRole}_company_name`]: roleData.data.corporate_name,
                     [`${lowerCaseRole}_web_logo`]:roleData.data.website_logo,
-                    [`${lowerCaseRole}_colors`]:JSON.stringify(roleData.data.colors),
+                    // [`${lowerCaseRole}_colors`]:JSON.stringify(roleData.data.colors),
                 };
 
                 // Set localStorage values and log them
@@ -1169,7 +1169,65 @@ const Header: React.FC = () => {
                     )}
                 </div>
             </div>
-       
+            <div className="">
+                <Transition appear show={modal1} as={Fragment}>
+                    <Dialog as="div" open={modal1} onClose={() => setModal1(false)}>
+                        <Transition.Child
+                            as={Fragment}
+                            enter="ease-out duration-300"
+                            enterFrom="opacity-0"
+                            enterTo="opacity-100"
+                            leave="ease-in duration-200"
+                            leaveFrom="opacity-100"
+                            leaveTo="opacity-0"
+                        >
+                            <div className="fixed inset-0" />
+                        </Transition.Child>
+                        <div className="fixed inset-0 z-[999] overflow-y-auto bg-[black]/60">
+                            <div className="testste flex min-h-screen items-start justify-center px-4" style={{ width: '30%', margin: 'auto' }}>
+                                <Transition.Child
+                                    as={Fragment}
+                                    enter="ease-out duration-300"
+                                    enterFrom="opacity-0 scale-95"
+                                    enterTo="opacity-100 scale-100"
+                                    leave="ease-in duration-200"
+                                    leaveFrom="opacity-100 scale-100"
+                                    leaveTo="opacity-0 scale-95"
+                                >
+                                    <Dialog.Panel as="div" className="panel my-8 w-full max-w-lg overflow-hidden rounded-lg border-0 p-0 text-black dark:text-white-dark">
+                                        <div className="flex items-center justify-between bg-[#fbfbfb] px-5 py-3 dark:bg-[#121c2c]">
+                                            <div className="text-sm font-bold">Select the Role</div>
+                                            <button type="button" className="text-white-dark hover:text-dark" style={{ color: 'red' }} onClick={() => setModal1(false)}>
+                                                <IconX />
+                                            </button>
+                                        </div>
+                                        <div className="p-5">
+                                            <div className="button-container flex flex-row gap-3 justify-center mb-2 px-3 py-2 flex-wrap">
+                                                {availableRoles.length > 0 ? (
+                                                    availableRoles
+                                                        .filter((role) => role.name.toLowerCase() !== selectedRole.toLowerCase())
+                                                        .map((role, index) => (
+                                                            <button
+                                                                key={index}
+                                                                onClick={() => handleRoleChange(role.name)}
+                                                                className="flex items-center justify-center px-2 py-2 btn-success button_color text-white transition-all"
+                                                                style={{ flexGrow: 0, minWidth: '30%' }}
+                                                            >
+                                                                {role.name}
+                                                            </button>
+                                                        ))
+                                                ) : (
+                                                    <p>No available roles found.</p>
+                                                )}
+                                            </div>
+                                        </div>
+                                    </Dialog.Panel>
+                                </Transition.Child>
+                            </div>
+                        </div>
+                    </Dialog>
+                </Transition>
+            </div>
             <div>
                 <div className={`${(showCustomizer && '!block') || ''} fixed inset-0 bg-[black]/60 z-[51] px-4 hidden transition-[display]`} onClick={() => setShowCustomizer(false)}></div>
 
