@@ -125,6 +125,9 @@ interface budget {
     taxi_eligibility:string;
     train_eligibility:string;
     bus_eligibilty:string;
+    taxi_city_names:string;
+    hotel_categories:string;
+    hotel_city_names:string;
 }
 const AddTaxiBookings: React.FC = () => {
     useAuth();
@@ -1748,7 +1751,7 @@ const AddTaxiBookings: React.FC = () => {
                                                             <tr>
                                                                 <td className="border border-gray-300 text-xs px-4 py-2">Accommodation</td>
                                                                 <td className="border border-gray-300 text-xs px-4 py-2 align-right">{budget.hotel_budget}</td>
-                                                                <td className="border border-gray-300 text-xs px-2 py-2">{budget.hotel_eligibility_tier} : Abu Dhabi,Adoni <br/> 3 star,5 star <br/> Meal : {budget.hotel_eligibility_meal}</td>
+                                                                <td className="border border-gray-300 text-xs px-2 py-2">{budget.hotel_eligibility_tier} : {budget.hotel_city_names} <br/> {budget.hotel_categories} <br/> Meal : {budget.hotel_eligibility_meal}</td>
                                                             </tr>
                                                         )}
                                                         {employee_is_flight && (
@@ -1762,7 +1765,7 @@ const AddTaxiBookings: React.FC = () => {
                                                             <tr>
                                                                 <td className="border border-gray-300 text-xs px-4 py-2">Cab/Car Rentals</td>
                                                                 <td className="border border-gray-300 text-xs px-4 py-2 align-right">{budget.taxi_budget}</td>
-                                                                <td className="border border-gray-300 text-xs px-2 py-2">{budget.taxi_eligibility} (Gurgaon,New Delhi)</td>
+                                                                <td className="border border-gray-300 text-xs px-2 py-2">{budget.taxi_eligibility} ({budget.taxi_city_names})</td>
                                                             </tr>
                                                         )}
                                                         {employee_is_train && (
