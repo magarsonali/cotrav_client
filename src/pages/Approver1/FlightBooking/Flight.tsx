@@ -117,7 +117,6 @@ const Flight: React.FC = () => {
     const [billpaidrecordsData, setBillpaidRecordsData] = useState<RowData[]>([]);
     const [loading, setloading] = useState(true);
     const has_auth_level = localStorage.getItem('has_auth_level_after_options') ?? 0;
-
     const approver1_admin_id = localStorage.getItem('approver1_admin_id') || '';
     const [search, setSearch] = useState('');
     const [sortStatus, setSortStatus] = useState<DataTableSortStatus>({ columnAccessor: 'booking_datetime', direction: 'desc' });

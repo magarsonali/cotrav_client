@@ -43,6 +43,20 @@ interface Booking {
     date_of_journey: string;
     // Add other properties as needed
 }
+interface HotelOption {
+    carrier: any;
+    hotel_name: string;
+    hotel_code: string;
+    total_fare: string;
+    id: any;
+    base_fares: string;
+    checkout_date: string;
+    checkin_date: string;
+    tax: string;
+    hotel_address: string;
+    is_approved: string;
+    Hotels: string;
+}
 const Hotel: React.FC = () => {
     useAuth();
     const dispatch = useDispatch();
@@ -83,6 +97,7 @@ const Hotel: React.FC = () => {
     const [sortStatus, setSortStatus] = useState<DataTableSortStatus>({ columnAccessor: 'booking_date', direction: 'desc' });
     const [JourneysortStatus, setJourneySortStatus] = useState<DataTableSortStatus>({ columnAccessor: 'arrival_datetime', direction: 'asc' });
     const access_token = localStorage.getItem('approver2_access_token');
+    const has_auth_level = localStorage.getItem('has_auth_level_after_options') ?? 0;
 
     const [modal1, setModal1] = useState(false);
     const currentRole = localStorage.getItem('currentRole');
@@ -1345,6 +1360,166 @@ const sortData = (data: any[], column: string, direction: "asc" | "desc") => {
             </button>
         );
     };
+     const renderActionButton = (rowData: any) => {
+            if (rowData.if_hotel_sbt_option_avaiilable === '1') {
+                return (
+                    <button
+                        className="btn btn-success"
+                        onClick={() => {
+                            handleDetailsButtonClick(rowData);
+                        }}
+                    >
+                        Approve
+                    </button>
+                );
+            }
+            //  else if (rowData.is_approved === '1') {
+            //     return (
+            //         <button
+            //             className="btn btn-primary details-button"
+            //             onClick={() => {
+            //                 handleDetailsButtonClick(rowData);
+            //             }}
+            //         >
+            //             Reselect Flight Details
+            //         </button>
+            //     );
+            // }
+            else {
+                return null;
+            }
+        };
+    
+        const [modal6, setModal6] = useState(false);
+        const [hotelOptions, setHotelOptions] = useState<HotelOption[]>([]);
+    
+        const handleDetailsButtonClick = async (rowData: any) => {
+            try {
+                if (access_token && currentRole) {
+                    const booking_id = rowData.id;
+                    const formData = new URLSearchParams();
+                    formData.append('user_type ', currentRole);
+                    formData.append('access_token', access_token);
+                    formData.append('booking_id', booking_id);
+    
+                    console.log(formData.toString());
+                    const response = await fetch(`${API_BASE_URL}/hotels/showHotelOptionsToApprover`, {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/x-www-form-urlencoded',
+                        },
+                        body: formData.toString(),
+                    });
+    
+                    if (!response.ok) {
+                        throw new Error('Network response was not ok');
+                    }
+    
+                    const responseData = await response.json();
+                    const data = responseData.result;
+                    setHotelOptions(data);
+                    // setFlightOptions(data);
+                    setModal6(true);
+                }
+            } catch (error) {
+                // console.error('Error fetching data:', error);
+            }
+        };
+        const [selectedHotels, setSelectedHotels] = useState<string[]>([]);
+    
+        const handleCheckboxChange = (e: React.ChangeEvent<HTMLInputElement>, hotelId: string) => {
+            const { checked } = e.target;
+    
+            setSelectedHotels((prev) => {
+                if (checked) {
+                    if (prev.length >= 2) {
+                        Swal.fire({
+                            icon: 'warning',
+                            title: 'Limit Reached',
+                            text: 'You can only select up to 2 hotels.',
+                        });
+                        return prev; // Prevent adding more than 2 hotels
+                    }
+                    return [...prev, hotelId]; // Add new selection
+                } else {
+                    return prev.filter((id) => id !== hotelId); // Remove if unchecked
+                }
+            });
+        };
+    
+        const handleApproveHotelSBT = async (selectedHotels: any) => {
+            try {
+                if (!selectedHotels.length) {
+                    Swal.fire({
+                        icon: 'warning',
+                        title: 'No Hotels Selected',
+                        text: 'Please select hotels before approving.',
+                    });
+                    return;
+                }
+    
+                if (access_token) {
+                    const id = JSON.stringify(selectedHotels);
+    
+                    const formData = new URLSearchParams();
+                    formData.append('access_token', access_token);
+                    formData.append('option_ids', id);
+    
+                    console.log('Form Data:', formData.toString());
+    
+                    const confirmation = await Swal.fire({
+                        title: 'Approve Options',
+                        html: `<span style="color: green;">Are you sure you want to approve these hotel options?</span>`,
+                        showCancelButton: true,
+                        confirmButtonColor: '#008000',
+                        cancelButtonColor: '#3085d6',
+                        confirmButtonText: 'Yes!',
+                        customClass: 'sweet-alerts',
+                    });
+    
+                    if (confirmation.isConfirmed) {
+                        Swal.fire({
+                            title: 'Options Approved',
+                            html: `<span style="color: green;">The options have been successfully approved</span>`,
+                            icon: 'success',
+                            customClass: 'sweet-alerts',
+                        });
+    
+                        setAcceptIds((prevIds) => [...prevIds, ...selectedHotels]); // Update approved IDs
+    
+                        // Proceed with approval request
+                        const response = await fetch(`${API_BASE_URL}/hotels/hotelSbtOptionsApproved`, {
+                            method: 'POST',
+                            headers: {
+                                'Content-Type': 'application/x-www-form-urlencoded',
+                            },
+                            body: formData.toString(),
+                        });
+    
+                        const data = await response.json();
+                        console.log(data);
+    
+                        if (response.ok && data.success === '1') {
+                            setModal6(false);
+                            setSelectedHotels([]); // **Clear previously selected hotels**
+                        } else {
+                            Swal.fire({
+                                title: 'Something Went Wrong',
+                                text: 'Please try again later.',
+                                icon: 'error',
+                                customClass: 'sweet-alerts',
+                            });
+                        }
+                    }
+                }
+            } catch (error) {
+                Swal.fire({
+                    title: 'Error',
+                    text: 'An error occurred while processing your request. Please try again later.',
+                    icon: 'error',
+                });
+            }
+        };
     useEffect(() => {
         // Retrieve hidden IDs from local storage on initial load
         const storedHiddenIds = localStorage.getItem('hiddenIds');
@@ -1408,6 +1583,7 @@ const sortData = (data: any[], column: string, direction: "asc" | "desc") => {
     };
     const handleClear = () => {
         setModal5(false);
+        setModal6(false);
         setInputValues({
             fromdate: '',
             todate: '',
@@ -1428,6 +1604,140 @@ const sortData = (data: any[], column: string, direction: "asc" | "desc") => {
     };
     return (
         <div>
+   <div className="mb-5">
+                <Transition appear show={modal6} as={Fragment}>
+                    <Dialog as="div" open={modal6} onClose={() => setModal6(true)}>
+                        <Transition.Child
+                            as={Fragment}
+                            enter="ease-out duration-300"
+                            enterFrom="opacity-0"
+                            enterTo="opacity-100"
+                            leave="ease-in duration-200"
+                            leaveFrom="opacity-100"
+                            leaveTo="opacity-0"
+                        >
+                            <div className="fixed inset-0" />
+                        </Transition.Child>
+                        <div className="fixed inset-0 z-[999] overflow-y-auto bg-[black]/60">
+                            <div className="testste flex min-h-screen items-start justify-center px-4" style={{ width: '100%', margin: 'auto' }}>
+                                <Transition.Child
+                                    as={Fragment}
+                                    enter="ease-out duration-300"
+                                    enterFrom="opacity-0 scale-95"
+                                    enterTo="opacity-100 scale-100"
+                                    leave="ease-in duration-200"
+                                    leaveFrom="opacity-100 scale-100"
+                                    leaveTo="opacity-0 scale-95"
+                                >
+                                    <Dialog.Panel as="div" className="panel my-8 w-full max-w-5xl overflow-hidden rounded-lg border-0 p-0 text-black dark:text-white-dark">
+                                        <div className="flex items-center justify-between bg-[#fbfbfb] px-5 py-3 dark:bg-[#121c2c]">
+                                            <div className="text-sm font-bold">Hotel Options</div>
+                                            <button type="button" className="text-white-dark hover:text-dark" style={{ color: 'red' }} onClick={() => handleClear()}>
+                                                <IconX />
+                                            </button>
+                                        </div>
+
+                                        <div className="p-3 pt-2  space-y-5">
+                                            <div className="overflow-x-auto">
+                                                <table className="table-auto w-full border-collapse border border-gray-300">
+                                                    {/* Table Header */}
+                                                    <thead>
+                                                        {/* <tr>
+                                                            <th colSpan={9} className="theme_color text-white text-left px-2 py-2 ">
+                                                                Flight Options
+                                                                
+                                                            </th>
+                                                        </tr> */}
+                                                        <tr className="theme_color-200" style={{ fontSize: '12px' }}>
+                                                            <th className="border border-gray-300  theme_color text-white px-1 py-1 ">Select</th>
+                                                            <th className="border border-gray-300 theme_color text-white px-2 py-2 ">Hotel Name</th>
+                                                            <th className="border border-gray-300  theme_color text-white px-2 py-2 ">Check In Date | Time</th>
+                                                            <th className="border border-gray-300 theme_color text-white px-2 py-2 ">Check Out Date | Time</th>
+                                                            <th className="border border-gray-300 theme_color text-white px-2 py-2 ">Base Fare</th>
+                                                            <th className="border border-gray-300 theme_color text-white px-2 py-2 ">Tax</th>
+                                                            <th className="border border-gray-300 theme_color text-white px-2 py-2 ">Total Fare</th>
+                                                        </tr>
+                                                    </thead>
+                                                    {/* Table Body */}
+                                                    <tbody>
+                                                        {hotelOptions.map((Hotels, index) => (
+                                                            <>
+                                                                <tr key={index} className="hover:bg-gray-50">
+                                                                    <td className="border border-gray-300 text-xs px-2 py-2 align-center">
+                                                                        <input
+                                                                            type="checkbox"
+                                                                            value={Hotels.id}
+                                                                            checked={selectedHotels.includes(Hotels.id)}
+                                                                            onChange={(e) => handleCheckboxChange(e, Hotels.id)}
+                                                                            disabled={Hotels.is_approved === '1' || (selectedHotels.length >= 2 && !selectedHotels.includes(Hotels.id))}
+                                                                            className="form-checkbox h-4 w-4 text-blue-600"
+                                                                        />
+                                                                    </td>
+                                                                    <td className="border border-gray-300 text-xs px-2 py-2 align-justify">
+                                                                        <div className="flex items-center">
+                                                                            <div className="flex flex-col items-start mr-2">
+                                                                                {/* {Array.from(new Set(Hotels.carrier.split(',').map((carrier: string) => carrier.trim()))) // Get unique values
+                                                                                    .map((carrier, index) => (
+                                                                                        <img
+                                                                                            key={index}
+                                                                                            src={`https://devapi.taxivaxi.com/airline_logo_images/${carrier}.png`}
+                                                                                            alt={Hotels.hotel_name}
+                                                                                            className="w-8 h-6 mb-1" // Adds spacing between images
+                                                                                        />
+                                                                                    ))
+                                                                                } */}
+                                                                            </div>
+
+                                                                            <div className="ml-2">
+                                                                                {Hotels.hotel_name}
+                                                                                <br />
+                                                                                Address: {Hotels.hotel_address}
+                                                                            </div>
+                                                                        </div>
+                                                                    </td>
+                                                                    <td className="border border-gray-300 text-xs px-2 py-2 align-justify">{formatDate(Hotels.checkin_date)}</td>
+                                                                    <td className="border border-gray-300 text-xs px-2 py-2 align-justify">{formatDate(Hotels.checkout_date)}</td>
+                                                                    <td className="border border-gray-300 text-xs px-2 py-2 align-justify">
+                                                                        {(() => {
+                                                                            try {
+                                                                                // Remove extra escape characters and parse as JSON
+                                                                                let parsedBaseFares = JSON.parse(Hotels.base_fares.replace(/^"|"$/g, ''));
+
+                                                                                // If it's an array, return it as a string with commas
+                                                                                return Array.isArray(parsedBaseFares) ? parsedBaseFares.join(', ') : parsedBaseFares;
+                                                                            } catch (error) {
+                                                                                console.error('Error parsing base_fares:', error);
+                                                                                return Hotels.base_fares; // Show raw data if parsing fails
+                                                                            }
+                                                                        })()}
+                                                                    </td>
+
+                                                                    <td className="border border-gray-300 text-xs px-2 py-2 align-justify">{Hotels.tax}</td>
+                                                                    <td className="border border-gray-300 text-xs px-2 py-2 align-justify">{Hotels.total_fare}</td>
+                                                                </tr>
+                                                                <tr>
+                                                                    <td colSpan={9} className="p-1 bg-gray-100"></td>
+                                                                </tr>
+                                                            </>
+                                                        ))}
+                                                    </tbody>
+                                                </table>
+                                            </div>
+                                            {/* Close Button */}
+
+                                            <div className="mt-8 flex items-center justify-end">
+                                                <button className="btn btn-success" onClick={() => handleApproveHotelSBT(selectedHotels)}>
+                                                    Approve Hotels
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </Dialog.Panel>
+                                </Transition.Child>
+                            </div>
+                        </div>
+                    </Dialog>
+                </Transition>
+            </div>
             <div className="mb-5">
                 <Transition appear show={modal5} as={Fragment}>
                     <Dialog as="div" open={modal5} onClose={() => setModal5(true)}>
@@ -1974,21 +2284,48 @@ const sortData = (data: any[], column: string, direction: "asc" | "desc") => {
                                                                 }
                                                             },
                                                         },
+                                                        // {
+                                                        //     accessor: 'approve_booking',
+                                                        //     title: 'Approve Booking',
+                                                        //     sortable: false,
+                                                        //     render: (rowData) => {
+                                                        //         const isMobileView = window.innerWidth <= 768;
+                                                        //         if (isMobileView) {
+                                                        //             return (
+                                                        //                 <div className="table-row">
+                                                        //                     <span className="label">Approve Booking</span>
+                                                        //                     <span className="data">{renderAcceptButton(rowData)}</span>
+                                                        //                 </div>
+                                                        //             );
+                                                        //         } else {
+                                                        //             return <span>{renderAcceptButton(rowData)}</span>; // or return an empty string, or a different JSX element
+                                                        //         }
+                                                        //     },
+                                                        // },
                                                         {
-                                                            accessor: 'approve_booking',
+                                                            accessor: 'sbt_details',
                                                             title: 'Approve Booking',
                                                             sortable: false,
                                                             render: (rowData) => {
                                                                 const isMobileView = window.innerWidth <= 768;
-                                                                if (isMobileView) {
-                                                                    return (
+                                                                if (has_auth_level === '1') {
+                                                                    return isMobileView ? (
+                                                                        <div className="table-row">
+                                                                            <span className="label">Approve Booking</span>
+                                                                            <span className="data">{renderActionButton(rowData)}</span>
+                                                                        </div>
+                                                                    ) : (
+                                                                        renderActionButton(rowData)
+                                                                    );
+                                                                } else {
+                                                                    return isMobileView ? (
                                                                         <div className="table-row">
                                                                             <span className="label">Approve Booking</span>
                                                                             <span className="data">{renderAcceptButton(rowData)}</span>
                                                                         </div>
+                                                                    ) : (
+                                                                        renderAcceptButton(rowData)
                                                                     );
-                                                                } else {
-                                                                    return <span>{renderAcceptButton(rowData)}</span>; // or return an empty string, or a different JSX element
                                                                 }
                                                             },
                                                         },
