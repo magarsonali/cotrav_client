@@ -163,7 +163,7 @@ const Detail: React.FC = () => {
     if (storedThemeColor) {
         const themeColor = JSON.parse(storedThemeColor);
         document.documentElement.style.setProperty('--variable--body--maincolor', themeColor.Body["main color"]);
-
+        document.documentElement.style.setProperty('--variable--body--text2', themeColor.Body["textColor2"]);
         document.documentElement.style.setProperty('--variable--body--hovercolor', themeColor.Body["Hover-color"]);
     }
     var paramsId = useParams(); // Destructure 'id' from the params

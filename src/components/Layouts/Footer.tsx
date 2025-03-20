@@ -48,7 +48,7 @@ const Footer = () => {
 
     const user = localStorage.getItem('userRole');
     const access_token = localStorage.getItem(`${user}_access_token`) || '';
-    console.log(access_token);
+    // console.log(access_token);
   const handleOpen = ()=>{
     fetchData();
     setModal1(true);
