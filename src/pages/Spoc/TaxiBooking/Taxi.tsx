@@ -139,6 +139,14 @@ const OrderSorting: React.FC = () => {
     const [employee, setEmployee] = useState<Employee[]>([]);
     const [error, setError] = useState<string>('');
     const [invoiceStatus, setInvoiceStatus] = useState('');
+    const currentRole = localStorage.getItem('currentRole');
+    const storedThemeColor=localStorage.getItem(`${currentRole}_colors`);
+    if (storedThemeColor) {
+        // Parse the string into an object
+        const themeColor = JSON.parse(storedThemeColor);
+         document.documentElement.style.setProperty('--variable--body--maincolor', themeColor.Body["main color"]);
+        document.documentElement.style.setProperty('--variable--body--hovercolor', themeColor.Body["Hover-color"]);
+      }
     const [InputValues, setInputValues] = useState<InputState>({
         fromdate: '',
         todate: '',
@@ -1822,13 +1830,13 @@ const OrderSorting: React.FC = () => {
                                                 <button
                                                     className={`relative font-bold  px-4 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out 
                                                         ${selected
-                                                            ? 'bg-gradient-to-r from-[#6d54f3] via-[#785eff] to-[#8a71ff] text-white shadow-md border-b-2 border-white dark:border-b-black'
-                                                            : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] hover:border-[#785eff]'
+                                                            ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
+                                                            : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] tabs-border'
                                                         }`}
                                         onClick={() => { handleDownload('1') }}
                                 >
                                     Taxi Bookings
-                                    {selected && <span className="absolute bottom-0 left-0 w-full h-[3px] bg-[#785eff] transition-all duration-300"></span>}
+                                    {selected && <span className="absolute bottom-0 left-0 w-full h-[3px] theme_color transition-all duration-300"></span>}
                                     </button>
                                 )}
                             </Tab>
@@ -1837,13 +1845,13 @@ const OrderSorting: React.FC = () => {
                                                 <button
                                                     className={`relative font-bold   px-4 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out 
                                                         ${selected
-                                                            ? 'bg-gradient-to-r from-[#6d54f3] via-[#785eff] to-[#8a71ff] text-white shadow-md border-b-2 border-white dark:border-b-black'
-                                                            : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] hover:border-[#785eff]'
+                                                            ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
+                                                            : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] tabs-border'
                                                         }`}
                                     onClick={() => { handleDownload('2') }}
                                >
                                     Taxi Invoices
-                                    {selected && <span className="absolute bottom-0 left-0 w-full h-[3px] bg-[#785eff] transition-all duration-300"></span>}
+                                    {selected && <span className="absolute bottom-0 left-0 w-full h-[3px] theme_color transition-all duration-300"></span>}
                                     </button>
                                 )}
                             </Tab>
@@ -1857,12 +1865,12 @@ const OrderSorting: React.FC = () => {
                                                 <button
                                                     className={`relative font-bold text-xs  px-4 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out 
                                                         ${selected
-                                                            ? 'bg-gradient-to-r from-[#6d54f3] via-[#785eff] to-[#8a71ff] text-white shadow-md border-b-2 border-white dark:border-b-black'
-                                                            : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] hover:border-[#785eff]'
+                                                            ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
+                                                            : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] tabs-border'
                                                         }`}
                                             >
                                               Active Bookings: Unassigned
-                                              {selected && <span className="absolute bottom-0 left-0 w-full h-[3px] bg-[#785eff] transition-all duration-300"></span>}
+                                              {selected && <span className="absolute bottom-0 left-0 w-full h-[3px] theme_color transition-all duration-300"></span>}
                                     </button>
                                 )}
                             </Tab>
@@ -1871,12 +1879,12 @@ const OrderSorting: React.FC = () => {
                                                 <button
                                                     className={`relative font-bold text-xs  px-4 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out 
                                                         ${selected
-                                                            ? 'bg-gradient-to-r from-[#6d54f3] via-[#785eff] to-[#8a71ff] text-white shadow-md border-b-2 border-white dark:border-b-black'
-                                                            : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] hover:border-[#785eff]'
+                                                            ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
+                                                            : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] tabs-border'
                                                         }`}
                                             >
                                                 Active Bookings: Assigned
-                                                {selected && <span className="absolute bottom-0 left-0 w-full h-[3px] bg-[#785eff] transition-all duration-300"></span>}
+                                                {selected && <span className="absolute bottom-0 left-0 w-full h-[3px] theme_color transition-all duration-300"></span>}
                                     </button>
                                 )}
                             </Tab>
@@ -1885,12 +1893,12 @@ const OrderSorting: React.FC = () => {
                                                 <button
                                                     className={`relative font-bold text-xs  px-4 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out 
                                                         ${selected
-                                                            ? 'bg-gradient-to-r from-[#6d54f3] via-[#785eff] to-[#8a71ff] text-white shadow-md border-b-2 border-white dark:border-b-black'
-                                                            : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] hover:border-[#785eff]'
+                                                            ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
+                                                            : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] tabs-border'
                                                         }`}
                                             >
                                                 Archived Bookings
-                                                {selected && <span className="absolute bottom-0 left-0 w-full h-[3px] bg-[#785eff] transition-all duration-300"></span>}
+                                                {selected && <span className="absolute bottom-0 left-0 w-full h-[3px] theme_color transition-all duration-300"></span>}
                                     </button>
                                 )}
                             </Tab>
@@ -1899,12 +1907,12 @@ const OrderSorting: React.FC = () => {
                                                 <button
                                                     className={`relative font-bold text-xs  px-4 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out 
                                                         ${selected
-                                                            ? 'bg-gradient-to-r from-[#6d54f3] via-[#785eff] to-[#8a71ff] text-white shadow-md border-b-2 border-white dark:border-b-black'
-                                                            : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] hover:border-[#785eff]'
+                                                            ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
+                                                            : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] tabs-border'
                                                         }`}
                                             >
                                                 Cancelled / Rejected Bookings
-                                                {selected && <span className="absolute bottom-0 left-0 w-full h-[3px] bg-[#785eff] transition-all duration-300"></span>}
+                                                {selected && <span className="absolute bottom-0 left-0 w-full h-[3px] theme_color transition-all duration-300"></span>}
                                     </button>
                                 )}
                             </Tab>
@@ -1947,14 +1955,14 @@ const OrderSorting: React.FC = () => {
                                                                         <div className="table-row">
                                                                             <span className="label">Booking ID</span>
                                                                             <span className="data "> {' '}
-                                                                    <a className=" cursor-pointer hover:underline text-[#785eff]" onClick={() => handleClick(rowData)}>
+                                                                    <a className=" cursor-pointer hover:underline color-text" onClick={() => handleClick(rowData)}>
                                                                       {rowData.reference_no}
                                                                     </a></span>
                                                                         </div>
                                                                     );
                                                                 } else {
                                                                     return   <span className="data "> {' '}
-                                                                    <a className=" cursor-pointer hover:underline text-[#785eff]" onClick={() => handleClick(rowData)}>
+                                                                    <a className=" cursor-pointer hover:underline color-text" onClick={() => handleClick(rowData)}>
                                                                       {rowData.reference_no}
                                                                     </a></span>; // or return an empty string, or a different JSX element
                                                                 }
@@ -2291,14 +2299,14 @@ const OrderSorting: React.FC = () => {
                                                                         <div className="table-row">
                                                                             <span className="label">Booking ID</span>
                                                                             <span className="data BookingId"> {' '}
-                                                                                <a className="hover:underline text-[#785eff] cursor-pointer" onClick={() => handleClick(rowData)}>
+                                                                                <a className="hover:underline color-text cursor-pointer" onClick={() => handleClick(rowData)}>
                                                                                   {rowData.reference_no}
                                                                                 </a></span>
                                                                         </div>
                                                                     );
                                                                 } else {
                                                                     return  <span className="data "> {' '}
-                                                                    <a className=" cursor-pointer hover:underline text-[#785eff]" onClick={() => handleClick(rowData)}>
+                                                                    <a className=" cursor-pointer hover:underline color-text" onClick={() => handleClick(rowData)}>
                                                                       {rowData.reference_no}
                                                                     </a></span>; // or return an empty string, or a different JSX element
                                                                 }
@@ -2565,14 +2573,14 @@ const OrderSorting: React.FC = () => {
                                                                         <div className="table-row">
                                                                             <span className="label">Booking ID</span>
                                                                             <span className="data "> {' '}
-                                                                    <a className=" cursor-pointer hover:underline text-[#785eff]" onClick={() => handleClick(rowData)}>
+                                                                    <a className=" cursor-pointer hover:underline color-text" onClick={() => handleClick(rowData)}>
                                                                       {rowData.reference_no}
                                                                     </a></span>
                                                                         </div>
                                                                     );
                                                                 } else {
                                                                     return <span className="data "> {' '}
-                                                                    <a className=" cursor-pointer hover:underline text-[#785eff]" onClick={() => handleClick(rowData)}>
+                                                                    <a className=" cursor-pointer hover:underline color-text" onClick={() => handleClick(rowData)}>
                                                                       {rowData.reference_no}
                                                                     </a></span>; // or return an empty string, or a different JSX element
                                                                 }
@@ -2925,14 +2933,14 @@ const OrderSorting: React.FC = () => {
                                                                         <div className="table-row">
                                                                             <span className="label">Booking ID</span>
                                                                             <span className="data "> {' '}
-                                                                    <a className=" cursor-pointer hover:underline text-[#785eff]" onClick={() => handleClick(rowData)}>
+                                                                    <a className=" cursor-pointer hover:underline color-text" onClick={() => handleClick(rowData)}>
                                                                       {rowData.reference_no}
                                                                     </a></span>
                                                                         </div>
                                                                     );
                                                                 } else {
                                                                     return <span className="data "> {' '}
-                                                                    <a className=" cursor-pointer hover:underline text-[#785eff]" onClick={() => handleClick(rowData)}>
+                                                                    <a className=" cursor-pointer hover:underline color-text" onClick={() => handleClick(rowData)}>
                                                                       {rowData.reference_no}
                                                                     </a></span>; // or return an empty string, or a different JSX element
                                                                 }
@@ -3205,13 +3213,13 @@ const OrderSorting: React.FC = () => {
                                                 <button
                                                     className={`relative font-bold text-xs  px-2 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out 
                                                         ${selected
-                                                            ? 'bg-gradient-to-r from-[#6d54f3] via-[#785eff] to-[#8a71ff] text-white shadow-md border-b-2 border-white dark:border-b-black'
-                                                            : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] hover:border-[#785eff]'
+                                                            ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
+                                                            : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] tabs-border'
                                                         }`}
                                                 onClick={() => handleTabClick('1')}
                                             >
                                                 Unbilled | Pending SPOC Approval
-                                                {selected && <span className="absolute bottom-0 left-0 w-full h-[3px] bg-[#785eff] transition-all duration-300"></span>}
+                                                {selected && <span className="absolute bottom-0 left-0 w-full h-[3px] theme_color transition-all duration-300"></span>}
                                     </button>
                                 )}
                             </Tab>
@@ -3220,13 +3228,13 @@ const OrderSorting: React.FC = () => {
                                                 <button
                                                     className={`relative font-bold text-xs  px-2 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out 
                                                         ${selected
-                                                            ? 'bg-gradient-to-r from-[#6d54f3] via-[#785eff] to-[#8a71ff] text-white shadow-md border-b-2 border-white dark:border-b-black'
-                                                            : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] hover:border-[#785eff]'
+                                                            ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
+                                                            : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] tabs-border'
                                                         }`}
                                                 onClick={() => handleTabClick('2')}
                                             >
                                                 Unbilled | Pending Admin Approval
-                                                {selected && <span className="absolute bottom-0 left-0 w-full h-[3px] bg-[#785eff] transition-all duration-300"></span>}
+                                                {selected && <span className="absolute bottom-0 left-0 w-full h-[3px] theme_color transition-all duration-300"></span>}
                                     </button>
                                 )}
                             </Tab>
@@ -3235,13 +3243,13 @@ const OrderSorting: React.FC = () => {
                                                 <button
                                                     className={`relative font-bold text-xs  px-2 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out 
                                                         ${selected
-                                                            ? 'bg-gradient-to-r from-[#6d54f3] via-[#785eff] to-[#8a71ff] text-white shadow-md border-b-2 border-white dark:border-b-black'
-                                                            : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] hover:border-[#785eff]'
+                                                            ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
+                                                            : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] tabs-border'
                                                         }`}
                                                 onClick={() => handleTabClick('6')}
                                             >
                                                 Unbilled | Cleared For Billing
-                                                {selected && <span className="absolute bottom-0 left-0 w-full h-[3px] bg-[#785eff] transition-all duration-300"></span>}
+                                                {selected && <span className="absolute bottom-0 left-0 w-full h-[3px] theme_color transition-all duration-300"></span>}
                                     </button>
                                 )}
                             </Tab>
@@ -3250,13 +3258,13 @@ const OrderSorting: React.FC = () => {
                                                 <button
                                                     className={`relative font-bold text-xs  px-2 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out 
                                                         ${selected
-                                                            ? 'bg-gradient-to-r from-[#6d54f3] via-[#785eff] to-[#8a71ff] text-white shadow-md border-b-2 border-white dark:border-b-black'
-                                                            : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] hover:border-[#785eff]'
+                                                            ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
+                                                            : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] tabs-border'
                                                         }`}
                                                 onClick={() => handleTabClick('3')}
                                             >
                                                 Pending | Under Correction / Comments
-                                                {selected && <span className="absolute bottom-0 left-0 w-full h-[3px] bg-[#785eff] transition-all duration-300"></span>}
+                                                {selected && <span className="absolute bottom-0 left-0 w-full h-[3px] theme_color transition-all duration-300"></span>}
                                     </button>
                                 )}
                             </Tab>
@@ -3265,13 +3273,13 @@ const OrderSorting: React.FC = () => {
                                                 <button
                                                     className={`relative font-bold text-xs  px-2 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out 
                                                         ${selected
-                                                            ? 'bg-gradient-to-r from-[#6d54f3] via-[#785eff] to-[#8a71ff] text-white shadow-md border-b-2 border-white dark:border-b-black'
-                                                            : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] hover:border-[#785eff]'
+                                                            ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
+                                                            : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] tabs-border'
                                                         }`}
                                                 onClick={() => handleTabClick('4')}
                                             >
                                                 Billed | Unpaid
-                                                {selected && <span className="absolute bottom-0 left-0 w-full h-[3px] bg-[#785eff] transition-all duration-300"></span>}
+                                                {selected && <span className="absolute bottom-0 left-0 w-full h-[3px] theme_color transition-all duration-300"></span>}
                                     </button>
                                 )}
                             </Tab>
@@ -3280,13 +3288,13 @@ const OrderSorting: React.FC = () => {
                                                 <button
                                                     className={`relative font-bold text-xs  px-2 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out 
                                                         ${selected
-                                                            ? 'bg-gradient-to-r from-[#6d54f3] via-[#785eff] to-[#8a71ff] text-white shadow-md border-b-2 border-white dark:border-b-black'
-                                                            : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] hover:border-[#785eff]'
+                                                            ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
+                                                            : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] tabs-border'
                                                         }`}
                                                 onClick={() => handleTabClick('5')}
                                             >
                                                 Billed | Paid
-                                                {selected && <span className="absolute bottom-0 left-0 w-full h-[3px] bg-[#785eff] transition-all duration-300"></span>}
+                                                {selected && <span className="absolute bottom-0 left-0 w-full h-[3px] theme_color transition-all duration-300"></span>}
                                     </button>
                                 )}
                             </Tab>
@@ -3331,14 +3339,14 @@ const OrderSorting: React.FC = () => {
                                                                         <div className="table-row">
                                                                             <span className="label">Booking ID</span>
                                                                             <span className="data "> {' '}
-                                                                    <a className=" cursor-pointer hover:underline  text-[#785eff]" onClick={() => handleClick(rowData)}>
+                                                                    <a className=" cursor-pointer hover:underline  color-text" onClick={() => handleClick(rowData)}>
                                                                       {rowData.reference_no}
                                                                     </a></span>
                                                                         </div>
                                                                     );
                                                                 } else {
                                                                     return <span className="data "> {' '}
-                                                                    <a className=" cursor-pointer hover:underline  text-[#785eff]" onClick={() => handleClick(rowData)}>
+                                                                    <a className=" cursor-pointer hover:underline  color-text" onClick={() => handleClick(rowData)}>
                                                                       {rowData.reference_no}
                                                                     </a></span>; // or return an empty string, or a different JSX element
                                                                 }
@@ -3691,14 +3699,14 @@ const OrderSorting: React.FC = () => {
                                                                         <div className="table-row">
                                                                             <span className="label">Booking ID</span>
                                                                             <span className="data "> {' '}
-                                                                    <a className=" cursor-pointer hover:underline text-[#785eff]" onClick={() => handleClick(rowData)}>
+                                                                    <a className=" cursor-pointer hover:underline color-text" onClick={() => handleClick(rowData)}>
                                                                       {rowData.reference_no}
                                                                     </a></span>
                                                                         </div>
                                                                     );
                                                                 } else {
                                                                     return <span className="data "> {' '}
-                                                                    <a className=" cursor-pointer hover:underline  text-[#785eff]" onClick={() => handleClick(rowData)}>
+                                                                    <a className=" cursor-pointer hover:underline  color-text" onClick={() => handleClick(rowData)}>
                                                                       {rowData.reference_no}
                                                                     </a></span>; // or return an empty string, or a different JSX element
                                                                 }
@@ -4005,14 +4013,14 @@ const OrderSorting: React.FC = () => {
                                                                         <div className="table-row">
                                                                             <span className="label">Booking ID</span>
                                                                             <span className="data "> {' '}
-                                                                    <a className=" cursor-pointer hover:underline text-[#785eff]" onClick={() => handleClick(rowData)}>
+                                                                    <a className=" cursor-pointer hover:underline color-text" onClick={() => handleClick(rowData)}>
                                                                       {rowData.reference_no}
                                                                     </a></span>
                                                                         </div>
                                                                     );
                                                                 } else {
                                                                     return <span className="data "> {' '}
-                                                                    <a className=" cursor-pointer hover:underline  text-[#785eff]" onClick={() => handleClick(rowData)}>
+                                                                    <a className=" cursor-pointer hover:underline  color-text" onClick={() => handleClick(rowData)}>
                                                                       {rowData.reference_no}
                                                                     </a></span>; // or return an empty string, or a different JSX element
                                                                 }
@@ -4315,14 +4323,14 @@ const OrderSorting: React.FC = () => {
                                                                         <div className="table-row">
                                                                             <span className="label">Booking ID</span>
                                                                             <span className="data "> {' '}
-                                                                    <a className=" cursor-pointer hover:underline text-[#785eff]" onClick={() => handleClick(rowData)}>
+                                                                    <a className=" cursor-pointer hover:underline color-text" onClick={() => handleClick(rowData)}>
                                                                       {rowData.reference_no}
                                                                     </a></span>
                                                                         </div>
                                                                     );
                                                                 } else {
                                                                     return <span className="data "> {' '}
-                                                                    <a className=" cursor-pointer hover:underline  text-[#785eff]" onClick={() => handleClick(rowData)}>
+                                                                    <a className=" cursor-pointer hover:underline  color-text" onClick={() => handleClick(rowData)}>
                                                                       {rowData.reference_no}
                                                                     </a></span>; // or return an empty string, or a different JSX element
                                                                 }
@@ -4644,14 +4652,14 @@ const OrderSorting: React.FC = () => {
                                                                         <div className="table-row">
                                                                             <span className="label">Booking ID</span>
                                                                             <span className="data "> {' '}
-                                                                    <a className=" cursor-pointer hover:underline  text-[#785eff]" onClick={() => handleClick(rowData)}>
+                                                                    <a className=" cursor-pointer hover:underline  color-text" onClick={() => handleClick(rowData)}>
                                                                       {rowData.reference_no}
                                                                     </a></span>
                                                                         </div>
                                                                     );
                                                                 } else {
                                                                     return <span className="data "> {' '}
-                                                                    <a className=" cursor-pointer hover:underline  text-[#785eff]" onClick={() => handleClick(rowData)}>
+                                                                    <a className=" cursor-pointer hover:underline  color-text" onClick={() => handleClick(rowData)}>
                                                                       {rowData.reference_no}
                                                                     </a></span>; // or return an empty string, or a different JSX element
                                                                 }
@@ -4929,14 +4937,14 @@ const OrderSorting: React.FC = () => {
                                                                         <div className="table-row">
                                                                             <span className="label">Booking ID</span>
                                                                             <span className="data "> {' '}
-                                                                    <a className=" cursor-pointer hover:underline  text-[#785eff]" onClick={() => handleClick(rowData)}>
+                                                                    <a className=" cursor-pointer hover:underline  color-text" onClick={() => handleClick(rowData)}>
                                                                       {rowData.reference_no}
                                                                     </a></span>
                                                                         </div>
                                                                     );
                                                                 } else {
                                                                     return <span className="data "> {' '}
-                                                                    <a className=" cursor-pointer hover:underline  text-[#785eff]" onClick={() => handleClick(rowData)}>
+                                                                    <a className=" cursor-pointer hover:underline  color-text" onClick={() => handleClick(rowData)}>
                                                                       {rowData.reference_no}
                                                                     </a></span>; // or return an empty string, or a different JSX element
                                                                 }

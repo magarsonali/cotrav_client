@@ -116,6 +116,14 @@ const TaxiEmployee: React.FC = () => {
     const [activeTab2, setActiveTab2] = useState<any>(1);
 
     const access_token = localStorage.getItem('admin_access_token');
+    const currentRole = localStorage.getItem('currentRole');
+    const storedThemeColor=localStorage.getItem(`${currentRole}_colors`);
+    if (storedThemeColor) {
+        const themeColor = JSON.parse(storedThemeColor);
+        document.documentElement.style.setProperty('--variable--body--maincolor', themeColor.Body["main color"]);
+    
+        document.documentElement.style.setProperty('--variable--body--hovercolor', themeColor.Body["Hover-color"]);
+      }
     const navigate = useNavigate();
     const [sortStatus, setSortStatus] = useState<DataTableSortStatus>({ columnAccessor: 'reference_no', direction: 'asc' });
     const [loading, setLoading] = useState(true); // State to track loading

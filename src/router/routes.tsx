@@ -5,7 +5,7 @@ const Index = lazy(() => import('../pages/Index'));
 const Signup = lazy(() => import('../pages/signup'));
 const NotFound = lazy(() => import('../pages/Pages/NotFound'));
 const Esclation = lazy (() => import('../pages/EscalationMatrix'));
-// const Innovativelogin =lazy(() => import('../pages/Innovativelogin'));
+const Innovativelogin =lazy(() => import('../pages/Innovativelogin'));
 //ADMIN
 const Admindashboard = lazy (() => import('../pages/Admin/AdminDashboard'));
 const AdminTaxi = lazy(() => import('../pages/Admin/TaxiBooking/Taxi'));
@@ -90,16 +90,8 @@ const Approver1_BusDetail = lazy(() => import('../pages/Approver1/BusBooking/Bus
 const Approver1_BusInvoiceDetail = lazy(() => import('../pages/Approver1/BusBooking/BusInvoiceDetail'));
 
 const Approver1_Hotel = lazy(() => import('../pages/Approver1/HotelBooking/Hotel'));
-const Approver1_AssignedHotel = lazy(() => import('../pages/Approver1/HotelBooking/ActiveAssignedHotelDetails'));
 const Approver1_HotelDetail = lazy(() => import('../pages/Approver1/HotelBooking/HotelDetail'));
-const Approver1_ArchivedHotel = lazy(() => import('../pages/Approver1/HotelBooking/ArchivedHotelDetails'));
-const Approver1_CancelHotel = lazy(() => import('../pages/Approver1/HotelBooking/CancelHotelDetails'));
-const Approver1_adminApproverHotel = lazy(() => import('../pages/Approver1/HotelBooking/AdminApprovalHotelDetails'));
 const Approver1_HotelInvoiceDetail = lazy(() => import('../pages/Approver1/HotelBooking/HotelInvoiceDetail'));
-const Approver1_UndercorrelationHotel = lazy(() => import('../pages/Approver1/HotelBooking/UnderCorreationHotelDetails'));
-const Approver1_ClearedForBillingHotel = lazy(() => import('../pages/Approver1/HotelBooking/ClearedForBillingHotelDetails'));
-const Approver1_UnpaidHotel = lazy(() => import('../pages/Approver1/HotelBooking/UnpaidHotelDetails'));
-const Approver1_PaidHotel = lazy(() => import('../pages/Approver1/HotelBooking/PaidHotelDetails'));
 
 const Approver1_Train = lazy(() => import('../pages/Approver1/TrainBooking/Train'));
 const Approver1_TrainDetail = lazy(() => import('../pages/Approver1/TrainBooking/TrainDetail'));
@@ -260,18 +252,22 @@ const DateRangePicker = lazy(() => import('../pages/Forms/DateRangePicker'));
 const routes = [
     // dashboard
     {
-        path: '/login',
+        path: '/',
         element: <Index />,
         // layout: 'blank',
     },
     {
-        path: '/',
+        path: '/login',
         element: <Index />,
     },
     // {
     //     path:'/login',
     //     element:<Innovativelogin/>
     // },
+    {
+        path:'/Innovativelogin',
+        element:<Innovativelogin/>
+    },
     {
         path: '/Escalation_Matrix',
         element: <Esclation />,
@@ -600,45 +596,16 @@ const routes = [
         path: '/Approver_1/Hotel',
         element: <Approver1_Hotel />,
     },
-    {
-        path: '/Approver_1/Hotel/ActiveAssigned/view/:id',
-        element: <Approver1_AssignedHotel />,
-    },
+   
     {
         path: '/Approver_1/Hotel/view/:id',
         element: <Approver1_HotelDetail />,
     },
-    {
-        path: '/Approver_1/Hotel/Archived/view/:id',
-        element: <Approver1_ArchivedHotel />,
-    },
-    {
-        path: '/Approver_1/Hotel/Cancelled/view/:id',
-        element: <Approver1_CancelHotel />,
-    },
-    {
-        path: '/Approver_1/Hotel/Pending_Admin/view/:id',
-        element: <Approver1_adminApproverHotel />,
-    },
+   
+   
     {
         path: '/Approver_1/Hotel/Invoice/view/:id',
         element: <Approver1_HotelInvoiceDetail />,
-    },
-    {
-        path: '/Approver_1/Hotel/Undercorrelation/view/:id',
-        element: <Approver1_UndercorrelationHotel />,
-    },
-    {
-        path: '/Approver_1/Hotel/ClearedForBilling/view/:id',
-        element: <Approver1_ClearedForBillingHotel />,
-    },
-    {
-        path: '/Approver_1/Hotel/Unpaid/view/:id',
-        element: <Approver1_UnpaidHotel />,
-    },
-    {
-        path: '/Approver_1/Hotel/Paid/view/:id',
-        element: <Approver1_PaidHotel />,
     },
     //Train
     {

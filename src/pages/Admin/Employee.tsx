@@ -112,6 +112,13 @@ const Employee: React.FC = () => {
     const [loading, setLoading] = useState(true); // State to track loading
     const currentRole = localStorage.getItem('currentRole');
     const admin_id =localStorage.getItem(`${currentRole}_admin_id`)|| "";
+    const storedThemeColor=localStorage.getItem(`${currentRole}_colors`);
+    if (storedThemeColor) {
+        const themeColor = JSON.parse(storedThemeColor);
+        document.documentElement.style.setProperty('--variable--body--maincolor', themeColor.Body["main color"]);
+    
+        document.documentElement.style.setProperty('--variable--body--hovercolor', themeColor.Body["Hover-color"]);
+      }
     const [inputValues, setInputValues] = useState<InputState>({
         people_name: '',
         people_email: '',

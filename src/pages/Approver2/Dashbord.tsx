@@ -27,6 +27,27 @@ const dashboard : React.FC = () => {
     const [card5, setCard5] = useState(['']);
     const [card6, setCard6] = useState(['']);
     const access_token = localStorage.getItem('approver2_access_token');
+    const currentRole = localStorage.getItem('currentRole');
+    const storedThemeColor=localStorage.getItem(`${currentRole}_colors`);
+    if (storedThemeColor) {
+        const themeColor = JSON.parse(storedThemeColor);
+        document.documentElement.style.setProperty('--variable--body--maincolor', themeColor.Body["main color"]);
+        document.documentElement.style.setProperty('--variable--body--text2',themeColor.Body["textColor2"]);
+        document.documentElement.style.setProperty('--variable--body--hovercolor', themeColor.Body["Hover-color"]);
+        document.documentElement.style.setProperty('--variable--pie--shade1',themeColor.Pie_chart_color["shadeColor1"]);
+        document.documentElement.style.setProperty('--variable--pie--shade2',themeColor.Pie_chart_color["shadeColor2"]);
+        document.documentElement.style.setProperty('--variable--pie--shade3',themeColor.Pie_chart_color["shadeColor3"]);
+        document.documentElement.style.setProperty('--variable--pie--shade4',themeColor.Pie_chart_color["shadeColor4"]);
+        document.documentElement.style.setProperty('--variable--pie--shade5',themeColor.Pie_chart_color["shadeColor5"]);
+
+      }
+    const themecolor =getComputedStyle(document.documentElement).getPropertyValue('--variable--body--maincolor').trim();
+    const shade1 = getComputedStyle(document.documentElement).getPropertyValue('--variable--pie--shade1').trim();
+    const shade2 = getComputedStyle(document.documentElement).getPropertyValue('--variable--pie--shade2').trim();
+    const shade3 = getComputedStyle(document.documentElement).getPropertyValue('--variable--pie--shade3').trim();
+    const shade4 = getComputedStyle(document.documentElement).getPropertyValue('--variable--pie--shade4').trim();
+    const shade5 = getComputedStyle(document.documentElement).getPropertyValue('--variable--pie--shade5').trim();
+    
     const admin_id = localStorage.getItem('approver2_admin_id')=='1';
     useEffect(() => {
         loderData();
@@ -201,7 +222,7 @@ const dashboard : React.FC = () => {
                     trainbooking: Booking.hotel_bookings_count,
                     taxibooking: Booking.flight_bookings_count,
                 };
-
+                const pieChartColors = [shade1, shade2, shade3, shade4, shade5];
                 // const categories = Object.keys(filteredBooking);
                 const values = Object.values(filteredBooking).map((value: any) => parseInt(value));
 
@@ -212,7 +233,7 @@ const dashboard : React.FC = () => {
                             type: 'pie',
                         },
                         labels: ['taxi', ' Bus', 'Train', 'Hotel', 'Flight'],
-                        colors: ['#bcafff', '#a594ff', '#8f79ff', '#785eff', '#644ed4'],
+                        colors: pieChartColors,
                         responsive: [
                             {
                                 breakpoint: 480,
@@ -310,7 +331,7 @@ const dashboard : React.FC = () => {
 
                 // const categories = Object.keys(filteredBooking);
                 const values = Object.values(filteredBooking).map((value: any) => parseInt(value));
-
+                const pieChartColors = [shade1, shade2, shade3, shade4, shade5];
                 const pieData1 = {
                     options: {
                         chart: {
@@ -318,7 +339,7 @@ const dashboard : React.FC = () => {
                             type: 'pie',
                         },
                         labels: ['taxi', ' Bus', 'Train', 'Hotel', 'Flight'],
-                        colors: ['#bcafff', '#a594ff', '#8f79ff', '#785eff', '#644ed4'],
+                        colors:pieChartColors,
                         responsive: [
                             {
                                 breakpoint: 480,
@@ -416,7 +437,7 @@ const dashboard : React.FC = () => {
 
                 // const categories = Object.keys(filteredBooking);
                 const values = Object.values(filteredBooking).map((value: any) => parseInt(value));
-
+                const pieChartColors = [shade1, shade2, shade3, shade4, shade5];
                 const pieData2 = {
                     options: {
                         chart: {
@@ -424,7 +445,7 @@ const dashboard : React.FC = () => {
                             type: 'pie',
                         },
                         labels:['taxi', ' Bus', 'Train', 'Hotel', 'Flight'],
-                        colors: ['#bcafff', '#a594ff', '#8f79ff', '#785eff', '#644ed4'],
+                        colors: pieChartColors,
                         responsive: [
                             {
                                 breakpoint: 480,
@@ -540,6 +561,7 @@ const dashboard : React.FC = () => {
                 };
                 // console.log(HotelBooking);
                 const valuespie = Object.values(HotelBooking).map((value: any) => parseInt(value));
+                const pieChartColors = [shade1, shade2, shade3, shade4, shade5];
                 const categories = ['Bucket 0', ' Bucket 1', 'Bucket 2', 'Bucket 3', 'Bucket 4'];;
                 const pieData_hotel = {
                     options: {
@@ -548,7 +570,7 @@ const dashboard : React.FC = () => {
                             type: 'pie',
                         },
                         labels: categories,
-                        colors: ['#bcafff', '#a594ff', '#8f79ff', '#785eff', '#644ed4'],
+                        colors: pieChartColors,
                         responsive: [
                             {
                                 breakpoint: 480,

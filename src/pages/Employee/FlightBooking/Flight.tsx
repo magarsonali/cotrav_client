@@ -62,6 +62,13 @@ const Flight: React.FC = () => {
   const { state } = location || {};
   const selectedIndex = state?.selectedIndex ?? 0;
   const [modal3,setmodal3]=useState(false);
+  const storedThemeColor=localStorage.getItem(`${currentRole}_colors`);
+  if (storedThemeColor) {
+      const themeColor = JSON.parse(storedThemeColor);
+      document.documentElement.style.setProperty('--variable--body--maincolor', themeColor.Body["main color"]);
+  
+      document.documentElement.style.setProperty('--variable--body--hovercolor', themeColor.Body["Hover-color"]);
+    }
   // console.log(is_flight)
   useEffect(() => {
     if (location.state && location.state.message) {
@@ -759,12 +766,12 @@ const handleClear=()=>{
                   <button
                     className={`relative font-bold text-xs  px-4 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out 
                                                         ${selected
-                        ? 'bg-gradient-to-r from-[#6d54f3] via-[#785eff] to-[#8a71ff] text-white shadow-md border-b-2 border-white dark:border-b-black'
-                        : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] hover:border-[#785eff]'
+                        ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
+                        : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] tabs-border'
                       }`}
                   >
                     Current
-                    {selected && <span className="absolute bottom-0 left-0 w-full h-[3px] bg-[#785eff] transition-all duration-300"></span>}
+                    {selected && <span className="absolute bottom-0 left-0 w-full h-[3px] theme_color transition-all duration-300"></span>}
                   </button>
                 )}
               </Tab>
@@ -773,12 +780,12 @@ const handleClear=()=>{
                   <button
                     className={`relative font-bold text-xs  px-4 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out 
                                                         ${selected
-                        ? 'bg-gradient-to-r from-[#6d54f3] via-[#785eff] to-[#8a71ff] text-white shadow-md border-b-2 border-white dark:border-b-black'
-                        : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] hover:border-[#785eff]'
+                        ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
+                        : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] tabs-border'
                       }`}
                   >
                     Upcoming
-                    {selected && <span className="absolute bottom-0 left-0 w-full h-[3px] bg-[#785eff] transition-all duration-300"></span>}
+                    {selected && <span className="absolute bottom-0 left-0 w-full h-[3px] theme_color transition-all duration-300"></span>}
                   </button>
                 )}
               </Tab>
@@ -787,12 +794,12 @@ const handleClear=()=>{
                   <button
                     className={`relative font-bold text-xs  px-4 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out 
                                                         ${selected
-                        ? 'bg-gradient-to-r from-[#6d54f3] via-[#785eff] to-[#8a71ff] text-white shadow-md border-b-2 border-white dark:border-b-black'
-                        : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] hover:border-[#785eff]'
+                        ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
+                        : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] tabs-border'
                       }`}
                   >
                     Archived
-                    {selected && <span className="absolute bottom-0 left-0 w-full h-[3px] bg-[#785eff] transition-all duration-300"></span>}
+                    {selected && <span className="absolute bottom-0 left-0 w-full h-[3px] theme_color transition-all duration-300"></span>}
                   </button>
                 )}
               </Tab>
@@ -801,12 +808,12 @@ const handleClear=()=>{
                   <button
                     className={`relative font-bold text-xs  px-4 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out 
                                                         ${selected
-                        ? 'bg-gradient-to-r from-[#6d54f3] via-[#785eff] to-[#8a71ff] text-white shadow-md border-b-2 border-white dark:border-b-black'
-                        : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] hover:border-[#785eff]'
+                        ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
+                        : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] tabs-border'
                       }`}
                   >
                     Cancelled
-                    {selected && <span className="absolute bottom-0 left-0 w-full h-[3px] bg-[#785eff] transition-all duration-300"></span>}
+                    {selected && <span className="absolute bottom-0 left-0 w-full h-[3px] theme_color transition-all duration-300"></span>}
                   </button>
                 )}
               </Tab>
@@ -840,14 +847,14 @@ const handleClear=()=>{
                                     <div className="table-row">
                                       <span className="label">Booking ID </span>
                                       <span className="data "> {' '}
-                                        <a className=" cursor-pointer hover:underline text-[#785eff]" onClick={() => handleActionClick(rowData)}>
+                                        <a className=" cursor-pointer hover:underline color-text" onClick={() => handleActionClick(rowData)}>
                                           {rowData.reference_no}
                                         </a></span>
                                     </div>
                                   );
                                 } else {
                                   return <span className="data "> {' '}
-                                    <a className=" cursor-pointer hover:underline text-[#785eff]" onClick={() => handleActionClick(rowData)}>
+                                    <a className=" cursor-pointer hover:underline color-text" onClick={() => handleActionClick(rowData)}>
                                       {rowData.reference_no}
                                     </a></span>; // or return an empty string, or a different JSX element
                                 }
@@ -1067,14 +1074,14 @@ const handleClear=()=>{
                                     <div className="table-row">
                                       <span className="label">Booking ID </span>
                                       <span className="data "> {' '}
-                                        <a className=" cursor-pointer hover:underline text-[#785eff]" onClick={() => handleActionClick(rowData)}>
+                                        <a className=" cursor-pointer hover:underline color-text" onClick={() => handleActionClick(rowData)}>
                                           {rowData.reference_no}
                                         </a></span>
                                     </div>
                                   );
                                 } else {
                                   return <span className="data "> {' '}
-                                    <a className=" cursor-pointer hover:underline text-[#785eff]" onClick={() => handleActionClick(rowData)}>
+                                    <a className=" cursor-pointer hover:underline color-text" onClick={() => handleActionClick(rowData)}>
                                       {rowData.reference_no}
                                     </a></span>; // or return an empty string, or a different JSX element
                                 }
@@ -1335,14 +1342,14 @@ const handleClear=()=>{
                                     <div className="table-row">
                                       <span className="label">Booking ID </span>
                                       <span className="data "> {' '}
-                                        <a className=" cursor-pointer hover:underline text-[#785eff]" onClick={() => handleActionClick(rowData)}>
+                                        <a className=" cursor-pointer hover:underline color-text" onClick={() => handleActionClick(rowData)}>
                                           {rowData.reference_no}
                                         </a></span>
                                     </div>
                                   );
                                 } else {
                                   return <span className="data "> {' '}
-                                    <a className=" cursor-pointer hover:underline text-[#785eff]" onClick={() => handleActionClick(rowData)}>
+                                    <a className=" cursor-pointer hover:underline color-text" onClick={() => handleActionClick(rowData)}>
                                       {rowData.reference_no}
                                     </a></span>; // or return an empty string, or a different JSX element
                                 }
@@ -1568,14 +1575,14 @@ const handleClear=()=>{
                                     <div className="table-row">
                                       <span className="label">Booking ID </span>
                                       <span className="data "> {' '}
-                                        <a className=" cursor-pointer hover:underline text-[#785eff]" onClick={() => handleActionClick(rowData)}>
+                                        <a className=" cursor-pointer hover:underline color-text" onClick={() => handleActionClick(rowData)}>
                                           {rowData.reference_no}
                                         </a></span>
                                     </div>
                                   );
                                 } else {
                                   return <span className="data "> {' '}
-                                    <a className=" cursor-pointer hover:underline text-[#785eff]" onClick={() => handleActionClick(rowData)}>
+                                    <a className=" cursor-pointer hover:underline color-text" onClick={() => handleActionClick(rowData)}>
                                       {rowData.reference_no}
                                     </a></span>; // or return an empty string, or a different JSX element
                                 }

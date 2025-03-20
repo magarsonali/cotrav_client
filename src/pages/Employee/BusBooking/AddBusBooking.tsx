@@ -81,6 +81,12 @@ interface Employee {
     people_name: string;
 }
 interface budget {
+    hotel_eligibility_meal: string;
+    hotel_eligibility_tier:string;
+    flight_eligibility:string;
+    taxi_eligibility:string;
+    train_eligibility:string;
+    bus_eligibilty:string;
     taxi_budget: string;
     bus_budget: string;
     flight_budget: string;
@@ -130,6 +136,13 @@ const AddBusBookings: React.FC = () => {
     const [modal2, setModal2] = useState(false);
     const isRtl = useSelector((state: IRootState) => state.themeConfig.rtlClass) === 'rtl' ? true : false;
     // console.log(group_id);
+    const storedThemeColor=localStorage.getItem(`${currentRole}_colors`);
+    if (storedThemeColor) {
+        const themeColor = JSON.parse(storedThemeColor);
+        document.documentElement.style.setProperty('--variable--body--maincolor', themeColor.Body["main color"]);
+    
+        document.documentElement.style.setProperty('--variable--body--hovercolor', themeColor.Body["Hover-color"]);
+      }
     useEffect(() => {
         const value = localStorage.getItem('has_single_employee');
         setHasSingleEmployee(value !== null ? Number(value) : null);
@@ -737,57 +750,57 @@ const AddBusBookings: React.FC = () => {
                                                 Here’s a snapshot of your travel policy as defined by <span className="font-bold">{company_name} </span>. These guidelines ensure your travel bookings
                                                 comply with your organization’s policies while leveraging the seamless booking experience powered by <span className="font-bold">CoTrav</span>
                                             </p>
-                                            <br></br>
-                                            <h6 className="font-semibold text-sm">Your Travel Policy Details</h6>
+                                            
+                                            <h6 className="font-semibold text-sm mt-2">Your Travel Policy Details</h6>
                                             {/* <br></br> */}
                                             <table className="table-auto w-full">
                                                 {budget && (
                                                     <tbody className="">
                                                         <tr className="">
-                                                            <th className="border border-gray-300 text-xs px-4 py-2 align-left">Booking Type</th>
-                                                            <th className="border border-gray-300 text-xs px-4 py-2 align-right">Maximum Limit</th>
-                                                            <th className="border border-gray-300 text-xs px-4 py-2 align-left">Eligibility/Details</th>
+                                                            <th className="border border-gray-300 text-xs text-white theme_color px-4 py-2 align-left">Booking Type</th>
+                                                            <th className="border border-gray-300 text-xs text-white theme_color px-4 py-2 align-right">Maximum Limit</th>
+                                                            <th className="border border-gray-300 text-xs text-white theme_color px-2 py-2 align-left">Eligibility/Details</th>
                                                         </tr>
                                                         {employee_is_hotel && (
                                                             <tr>
                                                                 <td className="border border-gray-300 text-xs px-4 py-2">Accommodation</td>
                                                                 <td className="border border-gray-300 text-xs px-4 py-2 align-right">{budget.hotel_budget}</td>
-                                                                <td className="border border-gray-300 text-xs px-4 py-2">NA</td>
+                                                                <td className="border border-gray-300 text-xs px-2 py-2">{budget.hotel_eligibility_tier} : Abu Dhabi,Adoni <br/> 3 star,5 star <br/> Meal : {budget.hotel_eligibility_meal}</td>
                                                             </tr>
                                                         )}
                                                         {employee_is_flight && (
                                                             <tr>
                                                                 <td className="border border-gray-300 text-xs px-4 py-2">Flights</td>
                                                                 <td className="border border-gray-300 text-xs px-4 py-2 align-right">{budget.flight_budget}</td>
-                                                                <td className="border border-gray-300 text-xs px-4 py-2">NA</td>
+                                                                <td className="border border-gray-300 text-xs px-2 py-2">{budget.flight_eligibility}</td>
                                                             </tr>
                                                         )}
                                                         {(employee_is_local || employee_is_outstation || employee_is_radio) && (
                                                             <tr>
                                                                 <td className="border border-gray-300 text-xs px-4 py-2">Cab/Car Rentals</td>
                                                                 <td className="border border-gray-300 text-xs px-4 py-2 align-right">{budget.taxi_budget}</td>
-                                                                <td className="border border-gray-300 text-xs px-4 py-2">NA</td>
+                                                                <td className="border border-gray-300 text-xs px-2 py-2">{budget.taxi_eligibility} (Gurgaon,New Delhi)</td>
                                                             </tr>
                                                         )}
                                                         {employee_is_train && (
                                                             <tr>
                                                                 <td className="border border-gray-300 text-xs px-4 py-2">Train Travel</td>
                                                                 <td className="border border-gray-300 text-xs px-4 py-2 align-right">{budget.train_budget}</td>
-                                                                <td className="border border-gray-300 text-xs px-4 py-2">NA</td>
+                                                                <td className="border border-gray-300 text-xs px-2 py-2">{budget.train_eligibility}</td>
                                                             </tr>
                                                         )}
                                                         {employee_is_bus && (
                                                             <tr>
                                                                 <td className="border border-gray-300 text-xs px-4 py-2">Bus Travel</td>
                                                                 <td className="border border-gray-300 text-xs px-4 py-2 align-right">{budget.bus_budget}</td>
-                                                                <td className="border border-gray-300 text-xs px-4 py-2">NA</td>
+                                                                <td className="border border-gray-300 text-xs px-2 py-2">{budget.bus_eligibilty}</td>
                                                             </tr>
                                                         )}
                                                     </tbody>
                                                 )}
                                             </table>
-                                            <br></br>
-                                            <h6 className="font-semibold">Important Notes</h6>
+                                            
+                                            <h6 className="font-semibold mt-2">Important Notes</h6>
                                             <ul className="text-xs list-disc pl-5">
                                                 <li>
                                                     These policies are set by <span className="font-bold">{company_name}</span> and enforced through <span className="font-bold">CoTrav</span> to ensure
@@ -801,15 +814,12 @@ const AddBusBookings: React.FC = () => {
                                                     approvals and reimbursements.
                                                 </li>
                                             </ul>
-
-                                            <br></br>
-
-                                            <h6 className="font-semibold">Need Help?</h6>
+                                            <h6 className="font-semibold mt-2">Need Help?</h6>
                                             <p className="text-xs">
                                                 For support with booking or understanding your travel policy, feel free to reach out to your{' '}
                                                 <span className="font-bold"> CoTrav Relationship Manage</span> or <span className="font-bold">Support Team at </span>:
-                                            </p><br></br>
-                                            <table className="table-auto w-full">
+                                            </p>
+                                            <table className="table-auto w-full mt-2">
                                                 <tbody className="">
                                                     {employee_is_flight && (
                                                         <tr className="">
@@ -847,9 +857,8 @@ const AddBusBookings: React.FC = () => {
 
                                                 </tbody>
                                             </table>
-                                            <br>
-                                            </br>
-                                            <p className='text-xs'>Travel responsibly and enjoy your journey!</p>
+                                           
+                                            <p className='text-xs text-center mt-2'>Travel responsibly and enjoy your journey!</p>
 
                                             <div className="mt-4 flex items-center justify-end">
                                                 <button

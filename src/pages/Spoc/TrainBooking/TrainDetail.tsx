@@ -12,6 +12,8 @@ import { faArrowLeft, faArrowRight, faCancel, faCheckCircle, faExclamationCircle
 import { FaStar } from 'react-icons/fa';
 import { Rating } from '@mantine/core';
 interface Passenger {
+    train_eligibility: string;
+    train_budget:string;
     people_cid: string;
     people_name: string;
     people_email: string;
@@ -116,7 +118,7 @@ type FeedbackDetails = {
     feedback_detail: string
     user_name: string;
     average_rating: string;
-    user_type:string;
+    user_type: string;
 }
 
 const Detail: React.FC = () => {
@@ -168,6 +170,14 @@ const Detail: React.FC = () => {
     const user_type = localStorage.getItem('userRole');
     const [userFeedback, setUserfeedback] = useState<FeedbackDetails[]>([]);
     const [Apierror, setApierror] = useState('');
+    const currentRole = localStorage.getItem('currentRole') || '';
+    const storedThemeColor = localStorage.getItem(`${currentRole}_colors`);
+    if (storedThemeColor) {
+        const themeColor = JSON.parse(storedThemeColor);
+        document.documentElement.style.setProperty('--variable--body--maincolor', themeColor.Body["main color"]);
+
+        document.documentElement.style.setProperty('--variable--body--hovercolor', themeColor.Body["Hover-color"]);
+    }
     const handleInputChange = (field: string, value: any) => {
         setInputValues((prevValues) => ({ ...prevValues, [field]: value }));
     };
@@ -1347,36 +1357,36 @@ const Detail: React.FC = () => {
                                 </div>
                                 <div className='content-center'>
                                     {Data.pickup_datetime_taxivaxi && Data.booking_status && new Date() > new Date(Data.pickup_datetime_taxivaxi.toString()) && (
-                                        
-                                            <div className="flex md:items-center md:flex-row flex-col">
-                                                <div className="ltr:ml-auto rtl:mr-auto flex gap-2">
-                                                    {userFeedback.every((feedback) => feedback.user_id !== spoc_id) || userFeedback.length === 0 ? (
-                                                        <button className="btn button_color btn-success test2 buttonmargin" onClick={() => setModal3(true)}>
-                                                            Share Your Feedback
-                                                        </button>
-                                                    ) : (
-                                                        <div className="flex buttonmargin" onClick={() => setModal3(true)}>
-                                                            <label htmlFor="horizontalPassword" className="mb-0 sm:w-1/2 sm:ltr:mr-2 rtl:ml-2 mt-1 text-xs">
-                                                                Your Rating
-                                                            </label>
-                                                            <Rating value={Number(userFeedback.filter((feedback: any) => feedback.user_id === spoc_id).map((feedback: any) => feedback.rating)[0])} readOnly size='xs' style={{alignItems:'center'}}/>
-                                                        </div>
-                                                    )}
 
-                                                </div>
-                                                <div className='rtl:mr-auto flex gap-2 ml-1 '>
-                                                    {userFeedback.some((feedback) => feedback.user_type === 'employee') && (
-                                                        <div className="flex buttonmargin " onClick={() => setModal2(true)}>
-                                                            <label htmlFor="horizontalPassword" className="  mb-0 sm:w-1/2 sm:ltr:mr-1 rtl:ml-1 mt-1  text-xs" style={{marginRight:'1.25rem'}}>
-                                                                Passenger Rating
-                                                            </label>
-                                                           <Rating value={Number(userFeedback.filter((feedback: any) => feedback.user_type === 'employee').map((feedback: any) => feedback.average_rating)[0])} readOnly fractions={2} size='xs' style={{alignItems:'center'}}/>
-                                                        </div>
-                                                    )
-                                                    }
-                                                </div>
+                                        <div className="flex md:items-center md:flex-row flex-col">
+                                            <div className="ltr:ml-auto rtl:mr-auto flex gap-2">
+                                                {userFeedback.every((feedback) => feedback.user_id !== spoc_id) || userFeedback.length === 0 ? (
+                                                    <button className="btn button_color btn-success test2 buttonmargin" onClick={() => setModal3(true)}>
+                                                        Share Your Feedback
+                                                    </button>
+                                                ) : (
+                                                    <div className="flex buttonmargin" onClick={() => setModal3(true)}>
+                                                        <label htmlFor="horizontalPassword" className="mb-0 sm:w-1/2 sm:ltr:mr-2 rtl:ml-2 mt-1 text-xs">
+                                                            Your Rating
+                                                        </label>
+                                                        <Rating value={Number(userFeedback.filter((feedback: any) => feedback.user_id === spoc_id).map((feedback: any) => feedback.rating)[0])} readOnly size='xs' style={{ alignItems: 'center' }} />
+                                                    </div>
+                                                )}
+
                                             </div>
-                                        
+                                            <div className='rtl:mr-auto flex gap-2 ml-1 '>
+                                                {userFeedback.some((feedback) => feedback.user_type === 'employee') && (
+                                                    <div className="flex buttonmargin " onClick={() => setModal2(true)}>
+                                                        <label htmlFor="horizontalPassword" className="  mb-0 sm:w-1/2 sm:ltr:mr-1 rtl:ml-1 mt-1  text-xs" style={{ marginRight: '1.25rem' }}>
+                                                            Passenger Rating
+                                                        </label>
+                                                        <Rating value={Number(userFeedback.filter((feedback: any) => feedback.user_type === 'employee').map((feedback: any) => feedback.average_rating)[0])} readOnly fractions={2} size='xs' style={{ alignItems: 'center' }} />
+                                                    </div>
+                                                )
+                                                }
+                                            </div>
+                                        </div>
+
                                     )}
                                 </div>
                             </div>
@@ -1511,7 +1521,14 @@ const Detail: React.FC = () => {
                                                                                 <td className="mb-5 mr-5 table-cell title">Contact Number</td>
                                                                                 <td className="mb-5 mr-5 table-cell">{passenger.people_contact || 'NA'}</td>
                                                                             </tr>
-
+                                                                            <tr>
+                                                                                <td className="mb-5 mr-5 table-cell title">Allocated Budget</td>
+                                                                                <td className="mb-5 mr-5 table-cell">{passenger.train_budget || 'NA'}</td>
+                                                                            </tr>
+                                                                            <tr>
+                                                                                <td className="mb-5 mr-5 table-cell title">Eligibility</td>
+                                                                                <td className="mb-5 mr-5 table-cell">{passenger.train_eligibility || 'NA'} </td>
+                                                                            </tr>
                                                                         </tbody>
                                                                     </React.Fragment>
                                                                 ))}
@@ -1880,7 +1897,14 @@ const Detail: React.FC = () => {
                                                                             <td className="mb-5 mr-5 table-cell title">Contact Number</td>
                                                                             <td className="mb-5 mr-5 table-cell">{passenger.people_contact || 'NA'}</td>
                                                                         </tr>
-
+                                                                        <tr>
+                                                                            <td className="mb-5 mr-5 table-cell title">Allocated Budget</td>
+                                                                            <td className="mb-5 mr-5 table-cell">{passenger.train_budget || 'NA'}</td>
+                                                                        </tr>
+                                                                        <tr>
+                                                                            <td className="mb-5 mr-5 table-cell title">Eligibility</td>
+                                                                            <td className="mb-5 mr-5 table-cell">{passenger.train_eligibility || 'NA'} </td>
+                                                                        </tr>
                                                                     </React.Fragment>
                                                                 ))}
                                                             </tbody>
@@ -2021,7 +2045,14 @@ const Detail: React.FC = () => {
                                                                                 <td className="mb-5 mr-5 table-cell title">Contact Number</td>
                                                                                 <td className="mb-5 mr-5 table-cell">{passenger.people_contact || 'NA'}</td>
                                                                             </tr>
-
+                                                                            <tr>
+                                                                                <td className="mb-5 mr-5 table-cell title">Allocated Budget</td>
+                                                                                <td className="mb-5 mr-5 table-cell">{passenger.train_budget || 'NA'}</td>
+                                                                            </tr>
+                                                                            <tr>
+                                                                                <td className="mb-5 mr-5 table-cell title">Eligibility</td>
+                                                                                <td className="mb-5 mr-5 table-cell">{passenger.train_eligibility || 'NA'} </td>
+                                                                            </tr>
                                                                         </tbody>
                                                                     </React.Fragment>
                                                                 ))}
@@ -2216,7 +2247,14 @@ const Detail: React.FC = () => {
                                                                                 <td className="mb-5 mr-5 table-cell title">Contact Number</td>
                                                                                 <td className="mb-5 mr-5 table-cell">{passenger.people_contact || 'NA'}</td>
                                                                             </tr>
-
+                                                                            <tr>
+                                                                                <td className="mb-5 mr-5 table-cell title">Allocated Budget</td>
+                                                                                <td className="mb-5 mr-5 table-cell">{passenger.train_budget || 'NA'}</td>
+                                                                            </tr>
+                                                                            <tr>
+                                                                                <td className="mb-5 mr-5 table-cell title">Eligibility</td>
+                                                                                <td className="mb-5 mr-5 table-cell">{passenger.train_eligibility || 'NA'} </td>
+                                                                            </tr>
                                                                         </tbody>
                                                                     </React.Fragment>
                                                                 ))}
@@ -2422,7 +2460,14 @@ const Detail: React.FC = () => {
                                                                                 <td className="mb-5 mr-5 table-cell title">Contact Number</td>
                                                                                 <td className="mb-5 mr-5 table-cell">{passenger.people_contact || 'NA'}</td>
                                                                             </tr>
-
+                                                                            <tr>
+                                                                                <td className="mb-5 mr-5 table-cell title">Allocated Budget</td>
+                                                                                <td className="mb-5 mr-5 table-cell">{passenger.train_budget || 'NA'}</td>
+                                                                            </tr>
+                                                                            <tr>
+                                                                                <td className="mb-5 mr-5 table-cell title">Eligibility</td>
+                                                                                <td className="mb-5 mr-5 table-cell">{passenger.train_eligibility || 'NA'} </td>
+                                                                            </tr>
                                                                         </tbody>
                                                                     </React.Fragment>
                                                                 ))}
@@ -2626,7 +2671,14 @@ const Detail: React.FC = () => {
                                                                                 <td className="mb-5 mr-5 table-cell title">Contact Number</td>
                                                                                 <td className="mb-5 mr-5 table-cell">{passenger.people_contact || 'NA'}</td>
                                                                             </tr>
-
+                                                                            <tr>
+                                                                                <td className="mb-5 mr-5 table-cell title">Allocated Budget</td>
+                                                                                <td className="mb-5 mr-5 table-cell">{passenger.train_budget || 'NA'}</td>
+                                                                            </tr>
+                                                                            <tr>
+                                                                                <td className="mb-5 mr-5 table-cell title">Eligibility</td>
+                                                                                <td className="mb-5 mr-5 table-cell">{passenger.train_eligibility || 'NA'} </td>
+                                                                            </tr>
                                                                         </tbody>
                                                                     </React.Fragment>
                                                                 ))}
@@ -2830,7 +2882,14 @@ const Detail: React.FC = () => {
                                                                                 <td className="mb-5 mr-5 table-cell title">Contact Number</td>
                                                                                 <td className="mb-5 mr-5 table-cell">{passenger.people_contact || 'NA'}</td>
                                                                             </tr>
-
+                                                                            <tr>
+                                                                                <td className="mb-5 mr-5 table-cell title">Allocated Budget</td>
+                                                                                <td className="mb-5 mr-5 table-cell">{passenger.train_budget || 'NA'}</td>
+                                                                            </tr>
+                                                                            <tr>
+                                                                                <td className="mb-5 mr-5 table-cell title">Eligibility</td>
+                                                                                <td className="mb-5 mr-5 table-cell">{passenger.train_eligibility || 'NA'} </td>
+                                                                            </tr>
                                                                         </tbody>
                                                                     </React.Fragment>
                                                                 ))}
@@ -3036,7 +3095,14 @@ const Detail: React.FC = () => {
                                                                                 <td className="mb-5 mr-5 table-cell title">Contact Number</td>
                                                                                 <td className="mb-5 mr-5 table-cell">{passenger.people_contact || 'NA'}</td>
                                                                             </tr>
-
+                                                                            <tr>
+                                                                                <td className="mb-5 mr-5 table-cell title">Allocated Budget</td>
+                                                                                <td className="mb-5 mr-5 table-cell">{passenger.train_budget || 'NA'}</td>
+                                                                            </tr>
+                                                                            <tr>
+                                                                                <td className="mb-5 mr-5 table-cell title">Eligibility</td>
+                                                                                <td className="mb-5 mr-5 table-cell">{passenger.train_eligibility || 'NA'} </td>
+                                                                            </tr>
                                                                         </tbody>
                                                                     </React.Fragment>
                                                                 ))}
