@@ -97,7 +97,7 @@ const Admin_id = localStorage.getItem('admin_admin_id')=='1';
     if (storedThemeColor) {
         const themeColor = JSON.parse(storedThemeColor);
         document.documentElement.style.setProperty('--variable--body--maincolor', themeColor.Body["main color"]);
-    
+        document.documentElement.style.setProperty('--variable--body--text2', themeColor.Body["textColor2"]);
         document.documentElement.style.setProperty('--variable--body--hovercolor', themeColor.Body["Hover-color"]);
       }
     const [activeTab, setActiveTab] = useState<any>(1);
