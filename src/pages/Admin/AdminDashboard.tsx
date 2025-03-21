@@ -657,7 +657,7 @@ const dashborad: React.FC = () => {
                         {
                             name: 'Room Night',
                             data: Object.values(monthly).map((value: any) => parseInt(value)),
-                            color: '#785eff',
+                            color: shade1,
                         },
                     ];
 
@@ -692,7 +692,7 @@ const dashborad: React.FC = () => {
                                 type: 'pie',
                             },
                             labels: categories4,
-                            colors: ['#bcafff', '#a594ff', '#8f79ff', '#785eff', '#644ed4', '#503faa', '#3c2f80', '#d2c9ff'],
+                            colors:pieChartColors,
                             responsive: [
                                 {
                                     breakpoint: 480,
@@ -728,7 +728,7 @@ const dashborad: React.FC = () => {
                             type: 'pie',
                         },
                         labels: categories5,
-                        colors: ['#bcafff', '#a594ff', '#8f79ff', '#785eff', '#644ed4', '#503faa', '#3c2f80', '#d2c9ff'],
+                        colors: pieChartColors,
                         responsive: [
                             {
                                 breakpoint: 480,
@@ -763,7 +763,7 @@ const dashborad: React.FC = () => {
                                 type: 'pie',
                             },
                             labels: categories6,
-                            colors: ['#bcafff', '#a594ff', '#8f79ff', '#785eff', '#644ed4', '#503faa', '#3c2f80', '#d2c9ff'],
+                            colors: pieChartColors,
                             responsive: [
                                 {
                                     breakpoint: 480,
@@ -800,7 +800,7 @@ const dashborad: React.FC = () => {
                                 type: 'pie',
                             },
                             labels: categories7,
-                            colors: ['#bcafff', '#a594ff', '#8f79ff', '#785eff', '#644ed4', '#503faa', '#3c2f80', '#d2c9ff'],
+                            colors:pieChartColors,
                             responsive: [
                                 {
                                     breakpoint: 480,
@@ -835,7 +835,7 @@ const dashborad: React.FC = () => {
                                 type: 'pie',
                             },
                             labels: categories8,
-                            colors: ['#bcafff', '#a594ff', '#8f79ff', '#785eff', '#644ed4', '#503faa', '#3c2f80', '#d2c9ff'],
+                            colors: pieChartColors,
                             responsive: [
                                 {
                                     breakpoint: 480,

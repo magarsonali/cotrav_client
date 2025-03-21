@@ -24,35 +24,36 @@ interface Passenger {
     people_contact: string;
     id_proof_type: string;
     id_proof_no: string;
-    hotel_city_names:string;
-    hotel_categories:string;
-    hotel_eligibility_meal:string;
-    hotel_eligibility_tier:string;
-    
+    hotel_city_names: string;
+    hotel_categories: string;
+    hotel_eligibility_meal: string;
+    hotel_eligibility_tier: string;
+    desigantion: string;
+    id:string;
     // Add other properties if needed
 }
 
 interface PackageData {
     nearby_location: string;
-    reference_no:string;
-    room_type_name:string;
-    city:string;
-    preferred_hotel:string;
-    dep_datetime:string;
-    days:string;
-    employee_cancel_date:string;
-    employee_cancel_reason:string;
-    reason_booking:string;
-    user_name:string;
-    user_contact:string;
-    assigned_room_type:string;
-    assigned_hotel:string;
-    assigned_hotel_address:string;
-    hotel_contact:string;
-    voucher_number:string;
-    comment_client:string;
-    taxivaxi_reject_reason:string;
-    created:string;
+    reference_no: string;
+    room_type_name: string;
+    city: string;
+    preferred_hotel: string;
+    dep_datetime: string;
+    days: string;
+    employee_cancel_date: string;
+    employee_cancel_reason: string;
+    reason_booking: string;
+    user_name: string;
+    user_contact: string;
+    assigned_room_type: string;
+    assigned_hotel: string;
+    assigned_hotel_address: string;
+    hotel_contact: string;
+    voucher_number: string;
+    comment_client: string;
+    taxivaxi_reject_reason: string;
+    created: string;
     ass_code: string;
     created_type: null;
     budget: string;
@@ -123,12 +124,19 @@ type FeedbackDetails = {
     user_name: string;
     average_rating: string;
 };
+interface TravelPolicy {
+    hotel_budget: string;
+    hotel_city_names: string;
+    hotel_categories: string;
+    hotel_eligibility_meal: string;
+    hotel_eligibility_tier: string;
+}
 const ActiveUnassignedHotelDetail: React.FC = () => {
     useAuth();
     const location = useLocation();
     const rowData = location.state?.rowData;
-    const paramsId=useParams();
-    const navigate=useNavigate();
+    const paramsId = useParams();
+    const navigate = useNavigate();
     const [passengerData, setPassengerData] = useState<Passenger[]>([]);
     // const [companyData, setCompanyData] = useState<Company[]>([]);
     const [Data, setData] = useState<PackageData>();
@@ -136,7 +144,7 @@ const ActiveUnassignedHotelDetail: React.FC = () => {
     const access_token = localStorage.getItem('employee_access_token');
     const [InvoiceData, setInvoiceData] = useState<Invoice[]>([]);
     const has_assessment_codes = localStorage.getItem('employee_has_assessment_codes') == '1';
-    const has_auth_level = localStorage.getItem('employee_has_auth_level')||'';
+    const has_auth_level = localStorage.getItem('employee_has_auth_level') || '';
     const emp_id = localStorage.getItem('employee_emp_id');
     const Employee_admin_id = localStorage.getItem('employee_admin_id') == '1';
     const [reference, setReference] = useState('');
@@ -149,18 +157,20 @@ const ActiveUnassignedHotelDetail: React.FC = () => {
     const [rating, setRating] = useState(0); // Track selected rating
     const [Comment, setComment] = useState('');
     const [modal1, setModal1] = useState(false);
+    const [modal3, setModal3] = useState(false);
+    const [policydata, setPolicyData] = useState<TravelPolicy[]>([]);
     const [BookingStatus, setBookingStatus] = useState('');
     const user_type = localStorage.getItem('userRole');
     const [userFeedback, setuserfeedback] = useState<FeedbackDetails[]>([]);
-    const [Apierror , setApierror] =useState('');
+    const [Apierror, setApierror] = useState('');
     const currentRole = localStorage.getItem('currentRole');
-    const storedThemeColor=localStorage.getItem(`${currentRole}_colors`);
+    const storedThemeColor = localStorage.getItem(`${currentRole}_colors`);
     if (storedThemeColor) {
         const themeColor = JSON.parse(storedThemeColor);
         document.documentElement.style.setProperty('--variable--body--maincolor', themeColor.Body["main color"]);
         document.documentElement.style.setProperty('--variable--body--text2', themeColor.Body["textColor2"]);
         document.documentElement.style.setProperty('--variable--body--hovercolor', themeColor.Body["Hover-color"]);
-      }
+    }
     //    console.log(emp_id);
     const issues = (e: any) => {
         setIssueType(e);
@@ -173,14 +183,14 @@ const ActiveUnassignedHotelDetail: React.FC = () => {
     const handlecomment = (e: any) => {
         setComment(e);
     };
-
+   
     useEffect(() => {
         const fetchData = async () => {
             try {
                 setLoading(true); // Set loading state to true while fetching data
                 if (access_token && user_type) {
                     // const access_token = '9183df851e2d7d5ee6fe409d287d70d8';
-                    const booking_id : any = paramsId.id;
+                    const booking_id: any = paramsId.id;
                     //console.log(booking_id);
                     const formData = new URLSearchParams();
                     formData.append('access_token', access_token);
@@ -200,7 +210,7 @@ const ActiveUnassignedHotelDetail: React.FC = () => {
                     }
 
                     const responseData = await response.json();
-                    if(responseData.success == '0'){
+                    if (responseData.success == '0') {
                         setApierror(responseData.error);
                         console.log(responseData.error)
                     }
@@ -483,6 +493,7 @@ const ActiveUnassignedHotelDetail: React.FC = () => {
 
     const handleClear = async () => {
         setModal1(false);
+        setModal3(false);
     };
     const JourneyDate = (dateString: string) => {
         const date = new Date(dateString);
@@ -501,7 +512,7 @@ const ActiveUnassignedHotelDetail: React.FC = () => {
         const steps = [];
 
         // Booking Date
-      
+
         steps.push(
             <div className="timeline-step timeline" key="booking">
                 <FontAwesomeIcon icon={faCheckCircle} fill="Green" style={{ height: '30px', color: '#785eff' }} />
@@ -511,7 +522,7 @@ const ActiveUnassignedHotelDetail: React.FC = () => {
                 <div className="timeline-text">{formatDate(Data?.booking_date || 'NA')}</div>
             </div>
         );
-    
+
         // Arrow and Icon for Pending for Approval
         if (BookingStatus === 'Pending for Approval') {
             steps.push(
@@ -520,7 +531,7 @@ const ActiveUnassignedHotelDetail: React.FC = () => {
                     <div className="timeline">
                         <FontAwesomeIcon icon={faExclamationCircle} fill="orange" style={{ height: '30px', color: 'orange' }} />
                         <div className="timeline-circle mt-2 ml-2" style={{ color: 'orange' }}>
-                          Pending for  Approval
+                            Pending for  Approval
                         </div>
                         <div className="timeline-text">Pending</div>
                     </div>
@@ -528,20 +539,20 @@ const ActiveUnassignedHotelDetail: React.FC = () => {
             );
         }
 
-         if ((BookingStatus === 'Approved'|| BookingStatus=='Booking Requested') && has_auth_level ==='0' ) {
-                    steps.push(
-                        <div className="timeline-step " key="pending-approval">
-                            <div className="timeline-arrow" style={{ backgroundColor: 'orange' }}></div>
-                            <div className="timeline">
-                                <FontAwesomeIcon icon={faExclamationCircle} fill="orange" style={{ height: '30px', color: 'orange' }} />
-                                <div className="timeline-circle mt-2 ml-2" style={{ color: 'orange' }}>
-                                    Pending from  Cotrav 
-                                </div>
-                                <div className="timeline-text">Pending</div>
-                            </div>
+        if ((BookingStatus === 'Approved' || BookingStatus == 'Booking Requested') && has_auth_level === '0') {
+            steps.push(
+                <div className="timeline-step " key="pending-approval">
+                    <div className="timeline-arrow" style={{ backgroundColor: 'orange' }}></div>
+                    <div className="timeline">
+                        <FontAwesomeIcon icon={faExclamationCircle} fill="orange" style={{ height: '30px', color: 'orange' }} />
+                        <div className="timeline-circle mt-2 ml-2" style={{ color: 'orange' }}>
+                            Pending from  Vendor
                         </div>
-                    );
-                }
+                        <div className="timeline-text">Pending</div>
+                    </div>
+                </div>
+            );
+        }
         // Approved Date with Icon and Arrow
         if ((
             BookingStatus === 'Approved' ||
@@ -550,7 +561,7 @@ const ActiveUnassignedHotelDetail: React.FC = () => {
             BookingStatus === 'Accepted By Cotrav' ||
             BookingStatus === ' Assigned' ||
             BookingStatus === 'Booking Requested'
-        ) && has_auth_level =='1'
+        ) && has_auth_level == '1'
         ) {
             steps.push(
                 <div className="timeline-step" key="approved">
@@ -559,11 +570,11 @@ const ActiveUnassignedHotelDetail: React.FC = () => {
                     <div className="timeline">
                         <FontAwesomeIcon icon={faCheckCircle} fill="Green" style={{ height: '30px', color: 'orange' }} />
                         <div className="timeline-circle mt-2 ml-2" style={{ color: 'orange' }}>
-                           Booking Approved
+                            Booking Approved
                         </div>
                         <div className="timeline-text">{Data?.auth_accept_time === '0000-00-00 00:00:00' || Data?.auth_accept_time === 'NA' || Data?.auth_accept_time === null
-                                                                                ? 'NA'
-                                                                                : formatDate(Data?.auth_accept_time||'')}</div>
+                            ? 'NA'
+                            : formatDate(Data?.auth_accept_time || '')}</div>
                     </div>
                 </div>
             );
@@ -578,7 +589,7 @@ const ActiveUnassignedHotelDetail: React.FC = () => {
                     <div className="timeline">
                         <FontAwesomeIcon icon={faCancel} fill="red" style={{ height: '25px', color: 'red' }} />
                         <div className="timeline-circle timeline ml-2 mt-2" style={{ color: 'Red' }}>
-                            Rejected By Cotrav
+                            Rejected By Vendor
                         </div>
                         <div className="timeline-text">{formatDate(Data?.taxivaxi_reject_time || '')}</div>
                     </div>
@@ -594,7 +605,7 @@ const ActiveUnassignedHotelDetail: React.FC = () => {
                     <div className="timeline">
                         <FontAwesomeIcon icon={faCheckCircle} fill="Green" style={{ height: '30px', color: 'blue' }} />
                         <div className="timeline-circle timeline mt-2 ml-2" style={{ color: 'Blue' }}>
-                            Accepted By Cotrav
+                            Accepted By Vendor
                         </div>
                         <div className="timeline-text">{formatDate(Data?.taxivaxi_accept_time || 'NA')}</div>
                     </div>
@@ -609,7 +620,7 @@ const ActiveUnassignedHotelDetail: React.FC = () => {
                     <div className="timeline">
                         <FontAwesomeIcon icon={faCheckCircle} fill="Green" style={{ height: '25px', color: 'green' }} />
                         <div className="timeline-circle timeline mt-2 ml-2" style={{ color: 'green' }}>
-                            Assigned By Cotrav
+                            Assigned By Vendor
                         </div>
                         <div className="timeline-text">{formatDate(Data?.taxivaxi_assign_time || 'NA')}</div>
                     </div>
@@ -628,13 +639,13 @@ const ActiveUnassignedHotelDetail: React.FC = () => {
                             Cancelled By Spoc
                         </div>
                         <div className="timeline-text">{Data?.spoc_cancel_date === '0000-00-00 00:00:00' || Data?.spoc_cancel_date === 'NA' || Data?.spoc_cancel_date === null
-                                                                                ? 'NA'
-                                                                                : formatDate(Data?.spoc_cancel_date||'')}</div>
+                            ? 'NA'
+                            : formatDate(Data?.spoc_cancel_date || '')}</div>
                     </div>
                 </div>
             );
         }
-        if (BookingStatus === 'Cancelled By Employee' ) {
+        if (BookingStatus === 'Cancelled By Employee') {
             steps.push(
                 <div className="timeline-step" key="cancelled-by-spoc">
                     <div className="timeline-arrow" style={{ backgroundColor: 'red' }}></div>
@@ -645,8 +656,8 @@ const ActiveUnassignedHotelDetail: React.FC = () => {
                             Cancelled By Employee
                         </div>
                         <div className="timeline-text">{Data?.employee_cancel_date === '0000-00-00 00:00:00' || Data?.employee_cancel_date === 'NA' || Data?.employee_cancel_date === null
-                                                                                ? 'NA'
-                                                                                : formatDate(Data?.employee_cancel_date||'')}</div>
+                            ? 'NA'
+                            : formatDate(Data?.employee_cancel_date || '')}</div>
                     </div>
                 </div>
             );
@@ -664,8 +675,8 @@ const ActiveUnassignedHotelDetail: React.FC = () => {
                             Rejected By Approver
                         </div>
                         <div className="timeline-text">{Data?.auth_reject_time === '0000-00-00 00:00:00' || Data?.auth_reject_time === 'NA' || Data?.auth_reject_time === null
-                                                                                ? 'NA'
-                                                                                : formatDate(Data?.auth_reject_time ||'')}</div>
+                            ? 'NA'
+                            : formatDate(Data?.auth_reject_time || '')}</div>
                     </div>
                 </div>
             );
@@ -674,41 +685,41 @@ const ActiveUnassignedHotelDetail: React.FC = () => {
         return steps;
     };
 
-    const Apierrorpage =()=>{
+    const Apierrorpage = () => {
         navigate(`/Employee/Hotel`);
     }
-    const [copied,setcopied] =useState(false);
+    const [copied, setcopied] = useState(false);
     const copyToClipboard = () => {
-        const employeeNames = passengerData.map(passengerData =>`${passengerData.people_name}(${passengerData.people_cid})`).join(", ");
-    
-        let details=
-        `Booking ID :${Data?.reference_no}
+        const employeeNames = passengerData.map(passengerData => `${passengerData.people_name}(${passengerData.people_cid})`).join(", ");
+
+        let details =
+            `Booking ID :${Data?.reference_no}
         Booking Status : ${Data?.status}
         Visiting City: ${Data?.city}
         NearBy Location City:${Data?.nearby_location}
-        Check-In Date | Time: ${formatDate(Data?.arrival_datetime||'')}
-        Check-Out Date | Time: ${formatDate(Data?.dep_datetime||'')}
+        Check-In Date | Time: ${formatDate(Data?.arrival_datetime || '')}
+        Check-Out Date | Time: ${formatDate(Data?.dep_datetime || '')}
         No. Of Nights: ${Data?.days}
         Employee Details:  ${employeeNames}`;
-        if(Data?.status==='Assigned' || Data?.status ==='Assigned and Invoice Created'){
-        details +=`
+        if (Data?.status === 'Assigned' || Data?.status === 'Assigned and Invoice Created') {
+            details += `
         Hotel Name : ${Data?.assigned_hotel}
         Hotel Address : ${Data?.assigned_hotel_address}
         Room Type: ${Data?.assigned_room_type}
         Hotel Contact : ${Data?.hotel_contact}
         `;
         }
-            
-        
-       
-    
+
+
+
+
         if (navigator.clipboard) {
             navigator.clipboard.writeText(details.trim())
             setcopied(true)
             setTimeout(() => {
                 setcopied(false);
-              }, 2000); 
-               
+            }, 2000);
+
         } else {
             // Fallback method for older browsers
             const textArea = document.createElement("textarea");
@@ -720,25 +731,50 @@ const ActiveUnassignedHotelDetail: React.FC = () => {
             setcopied(true)
             setTimeout(() => {
                 setcopied(false);
-              }, 2000); 
+            }, 2000);
             // alert("📋 Booking details copied!");
         }
     };
+
+    //Travel Policy 
+    const TravelPolicy = async (id: string) => {
+        try {
+            const formData = new URLSearchParams();
+            // // const id ='13573';
+            // console.log(id);
+            formData.append('people_id', id);
+
+            const response = await fetch(`${API_BASE_URL}/hotels/getTravelPolicyByPeople`, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/x-www-form-urlencoded',
+                },
+                body: formData.toString(),
+            });
+
+            const responseData = await response.json();
+            const Data = responseData.result;
+            setPolicyData(Data);
+            // console.log(Data);
+        } catch {
+
+        }
+    }
     return (
         <div>
             <div className="flex flex-wrap justify-center ">
-            {(Apierror == 'You are not authorized to view or manage this booking.' || Apierror =='No Result Found') &&(
-                   <div className='p-2'>
-                   <div>
-                   <img src="/assets/images/Access Denied-05.png" alt="File not available" className="w-full h-full" />
-                   </div>
-                      
+                {(Apierror == 'You are not authorized to view or manage this booking.' || Apierror == 'No Result Found') && (
+                    <div className='p-2'>
+                        <div>
+                            <img src="/assets/images/Access Denied-05.png" alt="File not available" className="w-full h-full" />
+                        </div>
+
                         <div className='flex justify-center'>
-                        <button className='btn btn-success button_color justify-center' onClick={()=>Apierrorpage()} > GO BACK</button>
+                            <button className='btn btn-success button_color justify-center' onClick={() => Apierrorpage()} > GO BACK</button>
                         </div>
                     </div>
                 )}
-                
+
             </div>
             {Data && (
                 <div>
@@ -909,6 +945,83 @@ const ActiveUnassignedHotelDetail: React.FC = () => {
                             </Dialog>
                         </Transition>
                     </div>
+                    <div className="mb-1">
+                        <Transition appear show={modal3} as={Fragment}>
+                            <Dialog as="div" open={modal3} onClose={() => setModal3(true)}>
+                                <Transition.Child
+                                    as={Fragment}
+                                    enter="ease-out duration-300"
+                                    enterFrom="opacity-0"
+                                    enterTo="opacity-100"
+                                    leave="ease-in duration-200"
+                                    leaveFrom="opacity-100"
+                                    leaveTo="opacity-0"
+                                >
+                                    <div className="fixed inset-0" />
+                                </Transition.Child>
+                                <div className="fixed inset-0 z-[999] overflow-y-auto bg-[black]/60">
+                                    <div className="testste flex min-h-screen items-start justify-center px-4" style={{ width: '100%', margin: 'auto' }}>
+                                        <Transition.Child
+                                            as={Fragment}
+                                            enter="ease-out duration-300"
+                                            enterFrom="opacity-0 scale-95"
+                                            enterTo="opacity-100 scale-100"
+                                            leave="ease-in duration-200"
+                                            leaveFrom="opacity-100 scale-100"
+                                            leaveTo="opacity-0 scale-95"
+                                        >
+                                            <Dialog.Panel as="div" className="panel my-8 w-full max-w-2xl overflow-hidden rounded-lg border-0 p-0 text-black dark:text-white-dark">
+                                                <div className="flex items-center justify-between bg-[#fbfbfb] px-5 py-3 dark:bg-[#121c2c]">
+                                                    <div className="text-sm font-bold">Hotel Travel Policy</div>
+                                                    <button type="button" className="text-white-dark hover:text-dark" style={{ color: 'red' }} onClick={() => handleClear()}>
+                                                        <IconX />
+                                                    </button>
+                                                </div>
+                                                <hr />
+                                                <div className="p-5 space-y-5">
+                                                    <div className="overflow-x-auto">
+                                                        <table className="table-auto w-full border-collapse border border-gray-300">
+                                                            {/* Table Header */}
+                                                            <thead>
+                                                                <tr className=" theme_color text-white">
+                                                                    <th className="border border-gray-300 text-xs px-4 py-2">Tier</th>
+                                                                    <th className="border border-gray-300 text-xs px-4 py-2">Cities</th>
+                                                                    <th className="border border-gray-300 text-xs px-4 py-2">Categories</th>
+                                                                    <th className="border border-gray-300 text-xs px-4 py-2">Included Meal</th>
+                                                                    <th className="border border-gray-300 text-xs px-4 py-2">Budget</th>
+                                                                </tr>
+                                                            </thead>
+                                                            {/* Table Body */}
+                                                            <tbody>
+                                                                {policydata.map((Policy, index) => (
+                                                                    <tr key={index} className="hover:bg-gray-50">
+                                                                        <td className="border border-gray-300 text-xs px-4 py-2">{Policy.hotel_eligibility_tier}</td>
+                                                                        <td className="border border-gray-300 text-xs px-4 py-2">{Policy.hotel_city_names}</td>
+                                                                        <td className="border border-gray-300 text-xs px-4 py-2">{Policy.hotel_categories}</td>
+                                                                        <td className="border border-gray-300 text-xs px-4 py-2">{Policy.hotel_eligibility_meal}</td>
+                                                                        <td className="border border-gray-300 text-xs px-4 py-2">{Policy.hotel_budget}</td>
+                                                                    </tr>
+                                                                ))}
+                                                            </tbody>
+                                                        </table>
+                                                    </div>
+                                                    {/* Close Button */}
+
+                                                    <div className="mt-8 flex items-center justify-end">
+                                                        <button type="button" className="btn btn-danger" onClick={handleClear}>
+                                                            Close
+                                                        </button>
+                                                    </div>
+
+                                                </div>
+
+                                            </Dialog.Panel>
+                                        </Transition.Child>
+                                    </div>
+                                </div>
+                            </Dialog>
+                        </Transition>
+                    </div>
                     <div className="">
                         {loading ? ( // Display loader if loading state is true
                             <div className="loader custom-loader item-center justify-center">
@@ -916,47 +1029,47 @@ const ActiveUnassignedHotelDetail: React.FC = () => {
                             </div>
                         ) : (
                             <div>
-                                 <div className='flex flex-wrap justify-center'>
-                                 <div className="timeline-container lg:p-5 sm:p-2 md:p-3 mt-1">{renderTimeline()}</div>
+                                <div className='flex flex-wrap justify-center'>
+                                    <div className="timeline-container lg:p-5 sm:p-2 md:p-3 mt-1">{renderTimeline()}</div>
                                 </div>
                                 <div className="grid grid-cols-2 ">
                                     <div className='ml-6'>
-                                    <button onClick={copyToClipboard} className='btn button_color test2  btn-success'>Copy To Clipboard</button>
-                                    <div className='pl-7'>{copied &&(<span className='text-green-500 text-xs'>Copied !</span>)}</div>
-                                </div>
-                                <div>
-                                {Data.arrival_datetime && Data.status == 'Assigned and Invoice Created' && new Date() > new Date(Data.arrival_datetime.toString()) && (
-                                    <div>
-                                        <div className="flex md:items-center md:flex-row flex-col">
-                                            <div className="ltr:ml-auto rtl:mr-auto flex gap-2">
-                                                {/* Check if rating is null or not, and display feedback button if necessary */}
-                                                {userFeedback.every((feedback) => feedback.user_id !== emp_id) || userFeedback.length === 0 ? (
-                                                    <button className="btn button_color btn-success test2 buttonmargin" onClick={() => setModal1(true)}>
-                                                        Share Your Feedback
-                                                    </button>
-                                                ) : (
-                                                    <div className="flex buttonmargin" onClick={() => setModal1(true)}>
-                                                        <label htmlFor="horizontalPassword" className="mb-0 sm:w-1/2 sm:ltr:mr-2 rtl:ml-2 text-xs">
-                                                            User Rating
-                                                        </label>
-                                                        {[1, 2, 3, 4, 5].map((starValue) => (
-                                                            <FaStar
-                                                                key={starValue}
-                                                                size={15}
-                                                                color={
-                                                                    starValue <= Number(userFeedback.filter((feedback: any) => feedback.user_id === emp_id).map((feedback: any) => feedback.rating)[0])
-                                                                        ? '#FFD700'
-                                                                        : '#C0C0C0'
-                                                                }
-                                                            />
-                                                        ))}
-                                                    </div>
-                                                )}
-                                            </div>
-                                        </div>
+                                        <button onClick={copyToClipboard} className='btn button_color test2  btn-success'>Copy To Clipboard</button>
+                                        <div className='pl-7'>{copied && (<span className='text-green-500 text-xs'>Copied !</span>)}</div>
                                     </div>
-                                )}
-                                </div>
+                                    <div>
+                                        {Data.arrival_datetime && Data.status == 'Assigned and Invoice Created' && new Date() > new Date(Data.arrival_datetime.toString()) && (
+                                            <div>
+                                                <div className="flex md:items-center md:flex-row flex-col">
+                                                    <div className="ltr:ml-auto rtl:mr-auto flex gap-2">
+                                                        {/* Check if rating is null or not, and display feedback button if necessary */}
+                                                        {userFeedback.every((feedback) => feedback.user_id !== emp_id) || userFeedback.length === 0 ? (
+                                                            <button className="btn button_color btn-success test2 buttonmargin" onClick={() => setModal1(true)}>
+                                                                Share Your Feedback
+                                                            </button>
+                                                        ) : (
+                                                            <div className="flex buttonmargin" onClick={() => setModal1(true)}>
+                                                                <label htmlFor="horizontalPassword" className="mb-0 sm:w-1/2 sm:ltr:mr-2 rtl:ml-2 text-xs">
+                                                                    User Rating
+                                                                </label>
+                                                                {[1, 2, 3, 4, 5].map((starValue) => (
+                                                                    <FaStar
+                                                                        key={starValue}
+                                                                        size={15}
+                                                                        color={
+                                                                            starValue <= Number(userFeedback.filter((feedback: any) => feedback.user_id === emp_id).map((feedback: any) => feedback.rating)[0])
+                                                                                ? '#FFD700'
+                                                                                : '#C0C0C0'
+                                                                        }
+                                                                    />
+                                                                ))}
+                                                            </div>
+                                                        )}
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        )}
+                                    </div>
                                 </div>
                                 <div className=" ">
                                     {Data.status == 'Approved' && (
@@ -998,14 +1111,14 @@ const ActiveUnassignedHotelDetail: React.FC = () => {
                                                                                 </td>
                                                                             </tr>
                                                                         )}
-                                                                       <tr>
-                                                                        <td className="mb-5 mr-5 table-cell title">Visiting City</td>
-                                                                        <td className="mb-5 mr-5 table-cell">{Data.city}</td>
-                                                                    </tr>
-                                                                    <tr>
-                                                                        <td className="mb-5 mr-5 table-cell  title">Near By Location</td>
-                                                                        <td className="mb-5 mr-5 table-cell">{Data.nearby_location || 'NA' }</td>
-                                                                    </tr>
+                                                                        <tr>
+                                                                            <td className="mb-5 mr-5 table-cell title">Visiting City</td>
+                                                                            <td className="mb-5 mr-5 table-cell">{Data.city}</td>
+                                                                        </tr>
+                                                                        <tr>
+                                                                            <td className="mb-5 mr-5 table-cell  title">Near By Location</td>
+                                                                            <td className="mb-5 mr-5 table-cell">{Data.nearby_location || 'NA'}</td>
+                                                                        </tr>
 
                                                                         <tr>
                                                                             <td className="mb-5 mr-5 table-cell title">Preferred Hotel </td>
@@ -1023,29 +1136,29 @@ const ActiveUnassignedHotelDetail: React.FC = () => {
                                                                             <td className="mb-5 mr-5 table-cell title">No. of Nights</td>
                                                                             <td className="mb-5 mr-5 table-cell">{Data.days}</td>
                                                                         </tr>
-                                                                         <tr>
-                                                                                    <td className="mb-5 mr-5 table-cell title">Booking Rasied By</td>
-                                                                                    <td className="mb-5 mr-5 table-cell">{Data.created_type === null || Data.created_type === 'NA' || Data.created_type ===''? 'NA' : Data.created_type}</td>
-                                                                                </tr>
-                                                                                {has_assessment_codes ? (
                                                                         <tr>
-                                                                            <td className="mb-5 mr-5 table-cell title">Assessment Code</td>
-                                                                            <td className="mb-5 mr-5 table-cell">
-                                                                                {Data.ass_code === null || Data.ass_code === 'NA' || Data.ass_code === ''
-                                                                                    ? 'NA'
-                                                                                    : Data.ass_code}
-                                                                            </td>
+                                                                            <td className="mb-5 mr-5 table-cell title">Booking Rasied By</td>
+                                                                            <td className="mb-5 mr-5 table-cell">{Data.created_type === null || Data.created_type === 'NA' || Data.created_type === '' ? 'NA' : Data.created_type}</td>
                                                                         </tr>
-                                                                    ):(
-                                                                        <tr>
-                                                                            <td className="mb-5 mr-5 table-cell title">Project Code</td>
-                                                                            <td className="mb-5 mr-5 table-cell">
-                                                                                {Data.ass_code === null || Data.ass_code === 'NA' || Data.ass_code === ''
-                                                                                    ? 'NA'
-                                                                                    : Data.ass_code}
-                                                                            </td>
-                                                                        </tr>
-                                                                    )}
+                                                                        {has_assessment_codes ? (
+                                                                            <tr>
+                                                                                <td className="mb-5 mr-5 table-cell title">Assessment Code</td>
+                                                                                <td className="mb-5 mr-5 table-cell">
+                                                                                    {Data.ass_code === null || Data.ass_code === 'NA' || Data.ass_code === ''
+                                                                                        ? 'NA'
+                                                                                        : Data.ass_code}
+                                                                                </td>
+                                                                            </tr>
+                                                                        ) : (
+                                                                            <tr>
+                                                                                <td className="mb-5 mr-5 table-cell title">Project Code</td>
+                                                                                <td className="mb-5 mr-5 table-cell">
+                                                                                    {Data.ass_code === null || Data.ass_code === 'NA' || Data.ass_code === ''
+                                                                                        ? 'NA'
+                                                                                        : Data.ass_code}
+                                                                                </td>
+                                                                            </tr>
+                                                                        )}
                                                                         <tr>
                                                                             <td className="mb-5 mr-5 table-cell title">Booking Reason</td>
                                                                             <td className="mb-5 mr-5 table-cell">{Data.reason_booking}</td>
@@ -1090,12 +1203,12 @@ const ActiveUnassignedHotelDetail: React.FC = () => {
                                                                                     <td className="mb-5 mr-5 table-cell">{passenger.people_contact || 'NA'}</td>
                                                                                 </tr>
                                                                                 <tr>
-                                                                                    <td className="mb-5 mr-5 table-cell title">Allocated Budget</td>
-                                                                                    <td className="mb-5 mr-5 table-cell">{passenger.hotel_budget || 'NA'}</td>
+                                                                                    <td className="mb-5 mr-5 table-cell title">Designation</td>
+                                                                                    <td className="mb-5 mr-5 table-cell">{passenger.desigantion || 'NA'}</td>
                                                                                 </tr>
                                                                                 <tr>
-                                                                                    <td className="mb-5 mr-5 table-cell title">Eligibility</td>
-                                                                                    <td className="mb-5 mr-5 table-cell">{passenger.hotel_eligibility_tier || 'Tier'} : {passenger.hotel_city_names || 'NA'} ({passenger.hotel_categories||'NA'})<br />Meal : {passenger.hotel_eligibility_meal||"NA"}   </td>
+                                                                                    <td className="mb-5 mr-5 table-cell title">Travel Policy</td>
+                                                                                    <td className="mb-5 mr-5 table-cell"><button className='btn button_color test2  btn-success' onClick={()=>{TravelPolicy(passenger.id);setModal3(true)}}>Travel Policy</button>   </td>
                                                                                 </tr>
                                                                             </tbody>
                                                                         </React.Fragment>
@@ -1134,7 +1247,7 @@ const ActiveUnassignedHotelDetail: React.FC = () => {
                                                         </div>
                                                     </div>
                                                 </div>
-                                                {has_auth_level =='1' && (
+                                                {has_auth_level == '1' && (
                                                     <div className=" py-4 px-6  md:py-6 md:px-5 lg:py-4 lg:px-5  ">
                                                         <div className="w-full bg-white card_shadow  rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
                                                             <div className="py-7 px-6 cards-top-border">
@@ -1198,14 +1311,14 @@ const ActiveUnassignedHotelDetail: React.FC = () => {
                                             <td className="mb-5 mr-5 table-cell">Room Type Requested</td>
                                             <td className="mb-5 mr-5 table-cell">{rowData.room_type_name}<br/>{Data.room_type_2_name}</td>
                                         </tr> */}
-                                                                       <tr>
-                                                                        <td className="mb-5 mr-5 table-cell title">Visiting City</td>
-                                                                        <td className="mb-5 mr-5 table-cell">{Data.city}</td>
-                                                                    </tr>
-                                                                    <tr>
-                                                                        <td className="mb-5 mr-5 table-cell  title">Near By Location</td>
-                                                                        <td className="mb-5 mr-5 table-cell">{Data.nearby_location || 'NA' }</td>
-                                                                    </tr>
+                                                                        <tr>
+                                                                            <td className="mb-5 mr-5 table-cell title">Visiting City</td>
+                                                                            <td className="mb-5 mr-5 table-cell">{Data.city}</td>
+                                                                        </tr>
+                                                                        <tr>
+                                                                            <td className="mb-5 mr-5 table-cell  title">Near By Location</td>
+                                                                            <td className="mb-5 mr-5 table-cell">{Data.nearby_location || 'NA'}</td>
+                                                                        </tr>
 
                                                                         <tr>
                                                                             <td className="mb-5 mr-5 table-cell title">Check In-date | Time</td>
@@ -1219,29 +1332,29 @@ const ActiveUnassignedHotelDetail: React.FC = () => {
                                                                             <td className="mb-5 mr-5 table-cell title">No. of Nights</td>
                                                                             <td className="mb-5 mr-5 table-cell">{Data.days}</td>
                                                                         </tr>
-                                                                         <tr>
-                                                                                    <td className="mb-5 mr-5 table-cell title">Booking Rasied By</td>
-                                                                                    <td className="mb-5 mr-5 table-cell">{Data.created_type === null || Data.created_type === 'NA' || Data.created_type ===''? 'NA' : Data.created_type}</td>
-                                                                                </tr>
-                                                                                {has_assessment_codes ? (
                                                                         <tr>
-                                                                            <td className="mb-5 mr-5 table-cell title">Assessment Code</td>
-                                                                            <td className="mb-5 mr-5 table-cell">
-                                                                                {Data.ass_code === null || Data.ass_code === 'NA' || Data.ass_code === ''
-                                                                                    ? 'NA'
-                                                                                    : Data.ass_code}
-                                                                            </td>
+                                                                            <td className="mb-5 mr-5 table-cell title">Booking Rasied By</td>
+                                                                            <td className="mb-5 mr-5 table-cell">{Data.created_type === null || Data.created_type === 'NA' || Data.created_type === '' ? 'NA' : Data.created_type}</td>
                                                                         </tr>
-                                                                    ):(
-                                                                        <tr>
-                                                                            <td className="mb-5 mr-5 table-cell title">Project Code</td>
-                                                                            <td className="mb-5 mr-5 table-cell">
-                                                                                {Data.ass_code === null || Data.ass_code === 'NA' || Data.ass_code === ''
-                                                                                    ? 'NA'
-                                                                                    : Data.ass_code}
-                                                                            </td>
-                                                                        </tr>
-                                                                    )}
+                                                                        {has_assessment_codes ? (
+                                                                            <tr>
+                                                                                <td className="mb-5 mr-5 table-cell title">Assessment Code</td>
+                                                                                <td className="mb-5 mr-5 table-cell">
+                                                                                    {Data.ass_code === null || Data.ass_code === 'NA' || Data.ass_code === ''
+                                                                                        ? 'NA'
+                                                                                        : Data.ass_code}
+                                                                                </td>
+                                                                            </tr>
+                                                                        ) : (
+                                                                            <tr>
+                                                                                <td className="mb-5 mr-5 table-cell title">Project Code</td>
+                                                                                <td className="mb-5 mr-5 table-cell">
+                                                                                    {Data.ass_code === null || Data.ass_code === 'NA' || Data.ass_code === ''
+                                                                                        ? 'NA'
+                                                                                        : Data.ass_code}
+                                                                                </td>
+                                                                            </tr>
+                                                                        )}
                                                                         <tr>
                                                                             <td className="mb-5 mr-5 table-cell title">Booking Reason</td>
                                                                             <td className="mb-5 mr-5 table-cell">{Data.reason_booking}</td>
@@ -1286,12 +1399,12 @@ const ActiveUnassignedHotelDetail: React.FC = () => {
                                                                                     <td className="mb-5 mr-5 table-cell">{passenger.people_contact || 'NA'}</td>
                                                                                 </tr>
                                                                                 <tr>
-                                                                                    <td className="mb-5 mr-5 table-cell title">Allocated Budget</td>
-                                                                                    <td className="mb-5 mr-5 table-cell">{passenger.hotel_budget || 'NA'}</td>
+                                                                                    <td className="mb-5 mr-5 table-cell title">Designation</td>
+                                                                                    <td className="mb-5 mr-5 table-cell">{passenger.desigantion || 'NA'}</td>
                                                                                 </tr>
                                                                                 <tr>
-                                                                                    <td className="mb-5 mr-5 table-cell title">Eligibility</td>
-                                                                                    <td className="mb-5 mr-5 table-cell">{passenger.hotel_eligibility_tier || 'Tier'} : {passenger.hotel_city_names || 'NA'} ({passenger.hotel_categories||'NA'})<br />Meal : {passenger.hotel_eligibility_meal||"NA"}   </td>
+                                                                                    <td className="mb-5 mr-5 table-cell title">Travel Policy</td>
+                                                                                    <td className="mb-5 mr-5 table-cell"><button className='btn button_color test2  btn-success' onClick={()=>{TravelPolicy(passenger.id);setModal3(true)}}>Travel Policy</button>   </td>
                                                                                 </tr>
                                                                             </tbody>
                                                                         </React.Fragment>
@@ -1330,7 +1443,7 @@ const ActiveUnassignedHotelDetail: React.FC = () => {
                                                         </div>
                                                     </div>
                                                 </div>
-                                                {has_auth_level =='1' && Data && (
+                                                {has_auth_level == '1' && Data && (
                                                     <div className="py-4 px-6  md:py-6 md:px-5 lg:py-4 lg:px-5 ">
                                                         <div className="w-full bg-white card_shadow  rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
                                                             <div className="py-7 px-6 cards-top-border">
@@ -1399,14 +1512,14 @@ const ActiveUnassignedHotelDetail: React.FC = () => {
                                                                                 </td>
                                                                             </tr>
                                                                         )}
-                                                                       <tr>
-                                                                        <td className="mb-5 mr-5 table-cell title">Visiting City</td>
-                                                                        <td className="mb-5 mr-5 table-cell">{Data.city}</td>
-                                                                    </tr>
-                                                                    <tr>
-                                                                        <td className="mb-5 mr-5 table-cell  title">Near By Location</td>
-                                                                        <td className="mb-5 mr-5 table-cell">{Data.nearby_location || 'NA' }</td>
-                                                                    </tr>
+                                                                        <tr>
+                                                                            <td className="mb-5 mr-5 table-cell title">Visiting City</td>
+                                                                            <td className="mb-5 mr-5 table-cell">{Data.city}</td>
+                                                                        </tr>
+                                                                        <tr>
+                                                                            <td className="mb-5 mr-5 table-cell  title">Near By Location</td>
+                                                                            <td className="mb-5 mr-5 table-cell">{Data.nearby_location || 'NA'}</td>
+                                                                        </tr>
 
                                                                         <tr>
                                                                             <td className="mb-5 mr-5 table-cell title">Preferred Hotel </td>
@@ -1424,29 +1537,29 @@ const ActiveUnassignedHotelDetail: React.FC = () => {
                                                                             <td className="mb-5 mr-5 table-cell title">No. of Nights</td>
                                                                             <td className="mb-5 mr-5 table-cell">{Data.days}</td>
                                                                         </tr>
-                                                                         <tr>
-                                                                                    <td className="mb-5 mr-5 table-cell title">Booking Rasied By</td>
-                                                                                    <td className="mb-5 mr-5 table-cell">{Data.created_type === null || Data.created_type === 'NA' || Data.created_type ===''? 'NA' : Data.created_type}</td>
-                                                                                </tr>
-                                                                                {has_assessment_codes ? (
                                                                         <tr>
-                                                                            <td className="mb-5 mr-5 table-cell title">Assessment Code</td>
-                                                                            <td className="mb-5 mr-5 table-cell">
-                                                                                {Data.ass_code === null || Data.ass_code === 'NA' || Data.ass_code === ''
-                                                                                    ? 'NA'
-                                                                                    : Data.ass_code}
-                                                                            </td>
+                                                                            <td className="mb-5 mr-5 table-cell title">Booking Rasied By</td>
+                                                                            <td className="mb-5 mr-5 table-cell">{Data.created_type === null || Data.created_type === 'NA' || Data.created_type === '' ? 'NA' : Data.created_type}</td>
                                                                         </tr>
-                                                                    ):(
-                                                                        <tr>
-                                                                            <td className="mb-5 mr-5 table-cell title">Project Code</td>
-                                                                            <td className="mb-5 mr-5 table-cell">
-                                                                                {Data.ass_code === null || Data.ass_code === 'NA' || Data.ass_code === ''
-                                                                                    ? 'NA'
-                                                                                    : Data.ass_code}
-                                                                            </td>
-                                                                        </tr>
-                                                                    )}
+                                                                        {has_assessment_codes ? (
+                                                                            <tr>
+                                                                                <td className="mb-5 mr-5 table-cell title">Assessment Code</td>
+                                                                                <td className="mb-5 mr-5 table-cell">
+                                                                                    {Data.ass_code === null || Data.ass_code === 'NA' || Data.ass_code === ''
+                                                                                        ? 'NA'
+                                                                                        : Data.ass_code}
+                                                                                </td>
+                                                                            </tr>
+                                                                        ) : (
+                                                                            <tr>
+                                                                                <td className="mb-5 mr-5 table-cell title">Project Code</td>
+                                                                                <td className="mb-5 mr-5 table-cell">
+                                                                                    {Data.ass_code === null || Data.ass_code === 'NA' || Data.ass_code === ''
+                                                                                        ? 'NA'
+                                                                                        : Data.ass_code}
+                                                                                </td>
+                                                                            </tr>
+                                                                        )}
                                                                         <tr>
                                                                             <td className="mb-5 mr-5 table-cell title">Booking Reason</td>
                                                                             <td className="mb-5 mr-5 table-cell">{Data.reason_booking}</td>
@@ -1491,12 +1604,12 @@ const ActiveUnassignedHotelDetail: React.FC = () => {
                                                                                     <td className="mb-5 mr-5 table-cell">{passenger.people_contact || 'NA'}</td>
                                                                                 </tr>
                                                                                 <tr>
-                                                                                    <td className="mb-5 mr-5 table-cell title">Allocated Budget</td>
-                                                                                    <td className="mb-5 mr-5 table-cell">{passenger.hotel_budget || 'NA'}</td>
+                                                                                    <td className="mb-5 mr-5 table-cell title">Designation</td>
+                                                                                    <td className="mb-5 mr-5 table-cell">{passenger.desigantion || 'NA'}</td>
                                                                                 </tr>
                                                                                 <tr>
-                                                                                    <td className="mb-5 mr-5 table-cell title">Eligibility</td>
-                                                                                    <td className="mb-5 mr-5 table-cell">{passenger.hotel_eligibility_tier || 'Tier'} : {passenger.hotel_city_names || 'NA'} ({passenger.hotel_categories||'NA'})<br />Meal : {passenger.hotel_eligibility_meal||"NA"}   </td>
+                                                                                    <td className="mb-5 mr-5 table-cell title">Travel Policy</td>
+                                                                                    <td className="mb-5 mr-5 table-cell"><button className='btn button_color test2  btn-success' onClick={()=>{TravelPolicy(passenger.id);setModal3(true)}}>Travel Policy</button>   </td>
                                                                                 </tr>
                                                                             </tbody>
                                                                         </React.Fragment>
@@ -1535,7 +1648,7 @@ const ActiveUnassignedHotelDetail: React.FC = () => {
                                                         </div>
                                                     </div>
                                                 </div>
-                                                {has_auth_level =='1' && (
+                                                {has_auth_level == '1' && (
                                                     <div className=" py-4 px-6  md:py-6 md:px-5 lg:py-4 lg:px-5  ">
                                                         <div className="w-full bg-white card_shadow  rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
                                                             <div className="py-7 px-6 cards-top-border">
@@ -1606,14 +1719,14 @@ const ActiveUnassignedHotelDetail: React.FC = () => {
                                                                                 </td>
                                                                             </tr>
                                                                         )}
-                                                                       <tr>
-                                                                        <td className="mb-5 mr-5 table-cell title">Visiting City</td>
-                                                                        <td className="mb-5 mr-5 table-cell">{Data.city}</td>
-                                                                    </tr>
-                                                                    <tr>
-                                                                        <td className="mb-5 mr-5 table-cell  title">Near By Location</td>
-                                                                        <td className="mb-5 mr-5 table-cell">{Data.nearby_location || 'NA' }</td>
-                                                                    </tr>
+                                                                        <tr>
+                                                                            <td className="mb-5 mr-5 table-cell title">Visiting City</td>
+                                                                            <td className="mb-5 mr-5 table-cell">{Data.city}</td>
+                                                                        </tr>
+                                                                        <tr>
+                                                                            <td className="mb-5 mr-5 table-cell  title">Near By Location</td>
+                                                                            <td className="mb-5 mr-5 table-cell">{Data.nearby_location || 'NA'}</td>
+                                                                        </tr>
 
                                                                         <tr>
                                                                             <td className="mb-5 mr-5 table-cell title">Preferred Hotel </td>
@@ -1631,29 +1744,29 @@ const ActiveUnassignedHotelDetail: React.FC = () => {
                                                                             <td className="mb-5 mr-5 table-cell title">No. of Nights</td>
                                                                             <td className="mb-5 mr-5 table-cell">{Data.days}</td>
                                                                         </tr>
-                                                                         <tr>
-                                                                                    <td className="mb-5 mr-5 table-cell title">Booking Rasied By</td>
-                                                                                    <td className="mb-5 mr-5 table-cell">{Data.created_type === null || Data.created_type === 'NA' || Data.created_type ===''? 'NA' : Data.created_type}</td>
-                                                                                </tr>
-                                                                                {has_assessment_codes ? (
                                                                         <tr>
-                                                                            <td className="mb-5 mr-5 table-cell title">Assessment Code</td>
-                                                                            <td className="mb-5 mr-5 table-cell">
-                                                                                {Data.ass_code === null || Data.ass_code === 'NA' || Data.ass_code === ''
-                                                                                    ? 'NA'
-                                                                                    : Data.ass_code}
-                                                                            </td>
+                                                                            <td className="mb-5 mr-5 table-cell title">Booking Rasied By</td>
+                                                                            <td className="mb-5 mr-5 table-cell">{Data.created_type === null || Data.created_type === 'NA' || Data.created_type === '' ? 'NA' : Data.created_type}</td>
                                                                         </tr>
-                                                                    ):(
-                                                                        <tr>
-                                                                            <td className="mb-5 mr-5 table-cell title">Project Code</td>
-                                                                            <td className="mb-5 mr-5 table-cell">
-                                                                                {Data.ass_code === null || Data.ass_code === 'NA' || Data.ass_code === ''
-                                                                                    ? 'NA'
-                                                                                    : Data.ass_code}
-                                                                            </td>
-                                                                        </tr>
-                                                                    )}
+                                                                        {has_assessment_codes ? (
+                                                                            <tr>
+                                                                                <td className="mb-5 mr-5 table-cell title">Assessment Code</td>
+                                                                                <td className="mb-5 mr-5 table-cell">
+                                                                                    {Data.ass_code === null || Data.ass_code === 'NA' || Data.ass_code === ''
+                                                                                        ? 'NA'
+                                                                                        : Data.ass_code}
+                                                                                </td>
+                                                                            </tr>
+                                                                        ) : (
+                                                                            <tr>
+                                                                                <td className="mb-5 mr-5 table-cell title">Project Code</td>
+                                                                                <td className="mb-5 mr-5 table-cell">
+                                                                                    {Data.ass_code === null || Data.ass_code === 'NA' || Data.ass_code === ''
+                                                                                        ? 'NA'
+                                                                                        : Data.ass_code}
+                                                                                </td>
+                                                                            </tr>
+                                                                        )}
                                                                         <tr>
                                                                             <td className="mb-5 mr-5 table-cell title">Booking Reason</td>
                                                                             <td className="mb-5 mr-5 table-cell">{Data.reason_booking}</td>
@@ -1698,12 +1811,12 @@ const ActiveUnassignedHotelDetail: React.FC = () => {
                                                                                     <td className="mb-5 mr-5 table-cell">{passenger.people_contact || 'NA'}</td>
                                                                                 </tr>
                                                                                 <tr>
-                                                                                    <td className="mb-5 mr-5 table-cell title">Allocated Budget</td>
-                                                                                    <td className="mb-5 mr-5 table-cell">{passenger.hotel_budget || 'NA'}</td>
+                                                                                    <td className="mb-5 mr-5 table-cell title">Designation</td>
+                                                                                    <td className="mb-5 mr-5 table-cell">{passenger.desigantion || 'NA'}</td>
                                                                                 </tr>
                                                                                 <tr>
-                                                                                    <td className="mb-5 mr-5 table-cell title">Eligibility</td>
-                                                                                    <td className="mb-5 mr-5 table-cell">{passenger.hotel_eligibility_tier || 'Tier'} : {passenger.hotel_city_names || 'NA'} ({passenger.hotel_categories||'NA'})<br />Meal : {passenger.hotel_eligibility_meal||"NA"}   </td>
+                                                                                    <td className="mb-5 mr-5 table-cell title">Travel Policy</td>
+                                                                                    <td className="mb-5 mr-5 table-cell"><button className='btn button_color test2  btn-success' onClick={()=>{TravelPolicy(passenger.id);setModal3(true)}}>Travel Policy</button>   </td>
                                                                                 </tr>
                                                                             </tbody>
                                                                         </React.Fragment>
@@ -1742,7 +1855,7 @@ const ActiveUnassignedHotelDetail: React.FC = () => {
                                                         </div>
                                                     </div>
                                                 </div>
-                                                {has_auth_level =='1' && (
+                                                {has_auth_level == '1' && (
                                                     <div className=" py-4 px-6  md:py-6 md:px-5 lg:py-4 lg:px-5  ">
                                                         <div className="w-full bg-white card_shadow  rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
                                                             <div className="py-7 px-6 cards-top-border">
@@ -1821,14 +1934,14 @@ const ActiveUnassignedHotelDetail: React.FC = () => {
                                                                                 </td>
                                                                             </tr>
                                                                         )}
-                                                                      <tr>
-                                                                        <td className="mb-5 mr-5 table-cell title">Visiting City</td>
-                                                                        <td className="mb-5 mr-5 table-cell">{Data.city}</td>
-                                                                    </tr>
-                                                                    <tr>
-                                                                        <td className="mb-5 mr-5 table-cell  title">Near By Location</td>
-                                                                        <td className="mb-5 mr-5 table-cell">{Data.nearby_location || 'NA' }</td>
-                                                                    </tr>
+                                                                        <tr>
+                                                                            <td className="mb-5 mr-5 table-cell title">Visiting City</td>
+                                                                            <td className="mb-5 mr-5 table-cell">{Data.city}</td>
+                                                                        </tr>
+                                                                        <tr>
+                                                                            <td className="mb-5 mr-5 table-cell  title">Near By Location</td>
+                                                                            <td className="mb-5 mr-5 table-cell">{Data.nearby_location || 'NA'}</td>
+                                                                        </tr>
 
                                                                         <tr>
                                                                             <td className="mb-5 mr-5 table-cell title">Preferred Hotel </td>
@@ -1846,29 +1959,29 @@ const ActiveUnassignedHotelDetail: React.FC = () => {
                                                                             <td className="mb-5 mr-5 table-cell title">No. of Nights</td>
                                                                             <td className="mb-5 mr-5 table-cell">{Data.days}</td>
                                                                         </tr>
-                                                                         <tr>
-                                                                                    <td className="mb-5 mr-5 table-cell title">Booking Rasied By</td>
-                                                                                    <td className="mb-5 mr-5 table-cell">{Data.created_type === null || Data.created_type === 'NA' || Data.created_type ===''? 'NA' : Data.created_type}</td>
-                                                                                </tr>
-                                                                                {has_assessment_codes ? (
                                                                         <tr>
-                                                                            <td className="mb-5 mr-5 table-cell title">Assessment Code</td>
-                                                                            <td className="mb-5 mr-5 table-cell">
-                                                                                {Data.ass_code === null || Data.ass_code === 'NA' || Data.ass_code === ''
-                                                                                    ? 'NA'
-                                                                                    : Data.ass_code}
-                                                                            </td>
+                                                                            <td className="mb-5 mr-5 table-cell title">Booking Rasied By</td>
+                                                                            <td className="mb-5 mr-5 table-cell">{Data.created_type === null || Data.created_type === 'NA' || Data.created_type === '' ? 'NA' : Data.created_type}</td>
                                                                         </tr>
-                                                                    ):(
-                                                                        <tr>
-                                                                            <td className="mb-5 mr-5 table-cell title">Project Code</td>
-                                                                            <td className="mb-5 mr-5 table-cell">
-                                                                                {Data.ass_code === null || Data.ass_code === 'NA' || Data.ass_code === ''
-                                                                                    ? 'NA'
-                                                                                    : Data.ass_code}
-                                                                            </td>
-                                                                        </tr>
-                                                                    )}
+                                                                        {has_assessment_codes ? (
+                                                                            <tr>
+                                                                                <td className="mb-5 mr-5 table-cell title">Assessment Code</td>
+                                                                                <td className="mb-5 mr-5 table-cell">
+                                                                                    {Data.ass_code === null || Data.ass_code === 'NA' || Data.ass_code === ''
+                                                                                        ? 'NA'
+                                                                                        : Data.ass_code}
+                                                                                </td>
+                                                                            </tr>
+                                                                        ) : (
+                                                                            <tr>
+                                                                                <td className="mb-5 mr-5 table-cell title">Project Code</td>
+                                                                                <td className="mb-5 mr-5 table-cell">
+                                                                                    {Data.ass_code === null || Data.ass_code === 'NA' || Data.ass_code === ''
+                                                                                        ? 'NA'
+                                                                                        : Data.ass_code}
+                                                                                </td>
+                                                                            </tr>
+                                                                        )}
                                                                         <tr>
                                                                             <td className="mb-5 mr-5 table-cell title">Booking Reason</td>
                                                                             <td className="mb-5 mr-5 table-cell">{Data.reason_booking}</td>
@@ -1913,14 +2026,14 @@ const ActiveUnassignedHotelDetail: React.FC = () => {
                                                                                     <td className="mb-5 mr-5 table-cell">{passenger.people_contact || 'NA'}</td>
                                                                                 </tr>
                                                                                 <tr>
-                                                                                    <td className="mb-5 mr-5 table-cell title">Allocated Budget</td>
-                                                                                    <td className="mb-5 mr-5 table-cell">{passenger.hotel_budget || 'NA'}</td>
+                                                                                    <td className="mb-5 mr-5 table-cell title">Designation</td>
+                                                                                    <td className="mb-5 mr-5 table-cell">{passenger.desigantion || 'NA'}</td>
                                                                                 </tr>
                                                                                 <tr>
-                                                                                    <td className="mb-5 mr-5 table-cell title">Eligibility</td>
-                                                                                    <td className="mb-5 mr-5 table-cell">{passenger.hotel_eligibility_tier || 'Tier'} : {passenger.hotel_city_names || 'NA'} ({passenger.hotel_categories||'NA'})<br />Meal : {passenger.hotel_eligibility_meal||"NA"}   </td>
+                                                                                    <td className="mb-5 mr-5 table-cell title">Travel Policy</td>
+                                                                                    <td className="mb-5 mr-5 table-cell"><button className='btn button_color test2  btn-success' onClick={()=>{TravelPolicy(passenger.id);setModal3(true)}}>Travel Policy</button>   </td>
                                                                                 </tr>
-                                                                               
+
                                                                             </tbody>
                                                                         </React.Fragment>
                                                                     ))}
@@ -2037,14 +2150,14 @@ const ActiveUnassignedHotelDetail: React.FC = () => {
                                                                                 </td>
                                                                             </tr>
                                                                         )}
-                                                                      <tr>
-                                                                        <td className="mb-5 mr-5 table-cell title">Visiting City</td>
-                                                                        <td className="mb-5 mr-5 table-cell">{Data.city}</td>
-                                                                    </tr>
-                                                                    <tr>
-                                                                        <td className="mb-5 mr-5 table-cell  title">Near By Location</td>
-                                                                        <td className="mb-5 mr-5 table-cell">{Data.nearby_location || 'NA' }</td>
-                                                                    </tr>
+                                                                        <tr>
+                                                                            <td className="mb-5 mr-5 table-cell title">Visiting City</td>
+                                                                            <td className="mb-5 mr-5 table-cell">{Data.city}</td>
+                                                                        </tr>
+                                                                        <tr>
+                                                                            <td className="mb-5 mr-5 table-cell  title">Near By Location</td>
+                                                                            <td className="mb-5 mr-5 table-cell">{Data.nearby_location || 'NA'}</td>
+                                                                        </tr>
 
                                                                         <tr>
                                                                             <td className="mb-5 mr-5 table-cell title">Preferred Hotel </td>
@@ -2062,29 +2175,29 @@ const ActiveUnassignedHotelDetail: React.FC = () => {
                                                                             <td className="mb-5 mr-5 table-cell title">No. of Nights</td>
                                                                             <td className="mb-5 mr-5 table-cell">{Data.days}</td>
                                                                         </tr>
-                                                                         <tr>
-                                                                                    <td className="mb-5 mr-5 table-cell title">Booking Rasied By</td>
-                                                                                    <td className="mb-5 mr-5 table-cell">{Data.created_type === null || Data.created_type === 'NA' || Data.created_type ===''? 'NA' : Data.created_type}</td>
-                                                                                </tr>
-                                                                                {has_assessment_codes ? (
                                                                         <tr>
-                                                                            <td className="mb-5 mr-5 table-cell title">Assessment Code</td>
-                                                                            <td className="mb-5 mr-5 table-cell">
-                                                                                {Data.ass_code === null || Data.ass_code === 'NA' || Data.ass_code === ''
-                                                                                    ? 'NA'
-                                                                                    : Data.ass_code}
-                                                                            </td>
+                                                                            <td className="mb-5 mr-5 table-cell title">Booking Rasied By</td>
+                                                                            <td className="mb-5 mr-5 table-cell">{Data.created_type === null || Data.created_type === 'NA' || Data.created_type === '' ? 'NA' : Data.created_type}</td>
                                                                         </tr>
-                                                                    ):(
-                                                                        <tr>
-                                                                            <td className="mb-5 mr-5 table-cell title">Project Code</td>
-                                                                            <td className="mb-5 mr-5 table-cell">
-                                                                                {Data.ass_code === null || Data.ass_code === 'NA' || Data.ass_code === ''
-                                                                                    ? 'NA'
-                                                                                    : Data.ass_code}
-                                                                            </td>
-                                                                        </tr>
-                                                                    )}
+                                                                        {has_assessment_codes ? (
+                                                                            <tr>
+                                                                                <td className="mb-5 mr-5 table-cell title">Assessment Code</td>
+                                                                                <td className="mb-5 mr-5 table-cell">
+                                                                                    {Data.ass_code === null || Data.ass_code === 'NA' || Data.ass_code === ''
+                                                                                        ? 'NA'
+                                                                                        : Data.ass_code}
+                                                                                </td>
+                                                                            </tr>
+                                                                        ) : (
+                                                                            <tr>
+                                                                                <td className="mb-5 mr-5 table-cell title">Project Code</td>
+                                                                                <td className="mb-5 mr-5 table-cell">
+                                                                                    {Data.ass_code === null || Data.ass_code === 'NA' || Data.ass_code === ''
+                                                                                        ? 'NA'
+                                                                                        : Data.ass_code}
+                                                                                </td>
+                                                                            </tr>
+                                                                        )}
                                                                         <tr>
                                                                             <td className="mb-5 mr-5 table-cell title">Booking Reason</td>
                                                                             <td className="mb-5 mr-5 table-cell">{Data.reason_booking}</td>
@@ -2129,14 +2242,14 @@ const ActiveUnassignedHotelDetail: React.FC = () => {
                                                                                     <td className="mb-5 mr-5 table-cell">{passenger.people_contact || 'NA'}</td>
                                                                                 </tr>
                                                                                 <tr>
-                                                                                    <td className="mb-5 mr-5 table-cell title">Allocated Budget</td>
-                                                                                    <td className="mb-5 mr-5 table-cell">{passenger.hotel_budget || 'NA'}</td>
+                                                                                    <td className="mb-5 mr-5 table-cell title">Designation</td>
+                                                                                    <td className="mb-5 mr-5 table-cell">{passenger.desigantion || 'NA'}</td>
                                                                                 </tr>
                                                                                 <tr>
-                                                                                    <td className="mb-5 mr-5 table-cell title">Eligibility</td>
-                                                                                    <td className="mb-5 mr-5 table-cell">{passenger.hotel_eligibility_tier || 'Tier'} : {passenger.hotel_city_names || 'NA'} ({passenger.hotel_categories||'NA'})<br />Meal : {passenger.hotel_eligibility_meal||"NA"}   </td>
+                                                                                    <td className="mb-5 mr-5 table-cell title">Travel Policy</td>
+                                                                                    <td className="mb-5 mr-5 table-cell"><button className='btn button_color test2  btn-success' onClick={()=>{TravelPolicy(passenger.id);setModal3(true)}}>Travel Policy</button>   </td>
                                                                                 </tr>
-                                                                               
+
                                                                             </tbody>
                                                                         </React.Fragment>
                                                                     ))}
@@ -2250,14 +2363,14 @@ const ActiveUnassignedHotelDetail: React.FC = () => {
                                                                                 </td>
                                                                             </tr>
                                                                         )}
-                                                                     <tr>
-                                                                        <td className="mb-5 mr-5 table-cell title">Visiting City</td>
-                                                                        <td className="mb-5 mr-5 table-cell">{Data.city}</td>
-                                                                    </tr>
-                                                                    <tr>
-                                                                        <td className="mb-5 mr-5 table-cell  title">Near By Location</td>
-                                                                        <td className="mb-5 mr-5 table-cell">{Data.nearby_location || 'NA' }</td>
-                                                                    </tr>
+                                                                        <tr>
+                                                                            <td className="mb-5 mr-5 table-cell title">Visiting City</td>
+                                                                            <td className="mb-5 mr-5 table-cell">{Data.city}</td>
+                                                                        </tr>
+                                                                        <tr>
+                                                                            <td className="mb-5 mr-5 table-cell  title">Near By Location</td>
+                                                                            <td className="mb-5 mr-5 table-cell">{Data.nearby_location || 'NA'}</td>
+                                                                        </tr>
 
                                                                         <tr>
                                                                             <td className="mb-5 mr-5 table-cell title">Preferred Hotel </td>
@@ -2275,29 +2388,29 @@ const ActiveUnassignedHotelDetail: React.FC = () => {
                                                                             <td className="mb-5 mr-5 table-cell title">No. of Nights</td>
                                                                             <td className="mb-5 mr-5 table-cell">{Data.days}</td>
                                                                         </tr>
-                                                                         <tr>
-                                                                                    <td className="mb-5 mr-5 table-cell title">Booking Rasied By</td>
-                                                                                    <td className="mb-5 mr-5 table-cell">{Data.created_type === null || Data.created_type === 'NA' || Data.created_type ===''? 'NA' : Data.created_type}</td>
-                                                                                </tr>
-                                                                                {has_assessment_codes ? (
                                                                         <tr>
-                                                                            <td className="mb-5 mr-5 table-cell title">Assessment Code</td>
-                                                                            <td className="mb-5 mr-5 table-cell">
-                                                                                {Data.ass_code === null || Data.ass_code === 'NA' || Data.ass_code === ''
-                                                                                    ? 'NA'
-                                                                                    : Data.ass_code}
-                                                                            </td>
+                                                                            <td className="mb-5 mr-5 table-cell title">Booking Rasied By</td>
+                                                                            <td className="mb-5 mr-5 table-cell">{Data.created_type === null || Data.created_type === 'NA' || Data.created_type === '' ? 'NA' : Data.created_type}</td>
                                                                         </tr>
-                                                                    ):(
-                                                                        <tr>
-                                                                            <td className="mb-5 mr-5 table-cell title">Project Code</td>
-                                                                            <td className="mb-5 mr-5 table-cell">
-                                                                                {Data.ass_code === null || Data.ass_code === 'NA' || Data.ass_code === ''
-                                                                                    ? 'NA'
-                                                                                    : Data.ass_code}
-                                                                            </td>
-                                                                        </tr>
-                                                                    )}
+                                                                        {has_assessment_codes ? (
+                                                                            <tr>
+                                                                                <td className="mb-5 mr-5 table-cell title">Assessment Code</td>
+                                                                                <td className="mb-5 mr-5 table-cell">
+                                                                                    {Data.ass_code === null || Data.ass_code === 'NA' || Data.ass_code === ''
+                                                                                        ? 'NA'
+                                                                                        : Data.ass_code}
+                                                                                </td>
+                                                                            </tr>
+                                                                        ) : (
+                                                                            <tr>
+                                                                                <td className="mb-5 mr-5 table-cell title">Project Code</td>
+                                                                                <td className="mb-5 mr-5 table-cell">
+                                                                                    {Data.ass_code === null || Data.ass_code === 'NA' || Data.ass_code === ''
+                                                                                        ? 'NA'
+                                                                                        : Data.ass_code}
+                                                                                </td>
+                                                                            </tr>
+                                                                        )}
                                                                         <tr>
                                                                             <td className="mb-5 mr-5 table-cell title">Booking Reason</td>
                                                                             <td className="mb-5 mr-5 table-cell">{Data.reason_booking}</td>
@@ -2342,14 +2455,14 @@ const ActiveUnassignedHotelDetail: React.FC = () => {
                                                                                     <td className="mb-5 mr-5 table-cell">{passenger.people_contact || 'NA'}</td>
                                                                                 </tr>
                                                                                 <tr>
-                                                                                    <td className="mb-5 mr-5 table-cell title">Allocated Budget</td>
-                                                                                    <td className="mb-5 mr-5 table-cell">{passenger.hotel_budget || 'NA'}</td>
+                                                                                    <td className="mb-5 mr-5 table-cell title">Designation</td>
+                                                                                    <td className="mb-5 mr-5 table-cell">{passenger.desigantion || 'NA'}</td>
                                                                                 </tr>
                                                                                 <tr>
-                                                                                    <td className="mb-5 mr-5 table-cell title">Eligibility</td>
-                                                                                    <td className="mb-5 mr-5 table-cell">{passenger.hotel_eligibility_tier || 'Tier'} : {passenger.hotel_city_names || 'NA'} ({passenger.hotel_categories||'NA'})<br />Meal : {passenger.hotel_eligibility_meal||"NA"}   </td>
+                                                                                    <td className="mb-5 mr-5 table-cell title">Travel Policy</td>
+                                                                                    <td className="mb-5 mr-5 table-cell"><button className='btn button_color test2  btn-success' onClick={()=>{TravelPolicy(passenger.id);setModal3(true)}}>Travel Policy</button>   </td>
                                                                                 </tr>
-                                                                               
+
                                                                             </tbody>
                                                                         </React.Fragment>
                                                                     ))}
@@ -2387,7 +2500,7 @@ const ActiveUnassignedHotelDetail: React.FC = () => {
                                                         </div>
                                                     </div>
                                                 </div>
-                                                {has_auth_level =='1' && (
+                                                {has_auth_level == '1' && (
                                                     <div className=" py-4 px-6  md:py-6 md:px-5 lg:py-4 lg:px-5  ">
                                                         <div className="w-full bg-white card_shadow  rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
                                                             <div className="py-7 px-6 cards-top-border">
@@ -2450,23 +2563,23 @@ const ActiveUnassignedHotelDetail: React.FC = () => {
                                                                                 <td className={`mb-5 mr-5 table-cell title ${getStatusClass(Data.status)}`}>{Data.status}</td>
                                                                             </tr>
                                                                             {Employee_admin_id && (
+                                                                                <tr>
+                                                                                    <td className="mb-5 mr-5 table-cell title">Room Type Requested</td>
+                                                                                    <td className="mb-5 mr-5 table-cell">
+                                                                                        {Data.room_type_name}
+                                                                                        <br />
+                                                                                        {Data.room_type_2_name}
+                                                                                    </td>
+                                                                                </tr>
+                                                                            )}
                                                                             <tr>
-                                                                                <td className="mb-5 mr-5 table-cell title">Room Type Requested</td>
-                                                                                <td className="mb-5 mr-5 table-cell">
-                                                                                    {Data.room_type_name}
-                                                                                    <br />
-                                                                                    {Data.room_type_2_name}
-                                                                                </td>
+                                                                                <td className="mb-5 mr-5 table-cell title">Visiting City</td>
+                                                                                <td className="mb-5 mr-5 table-cell">{Data.city}</td>
                                                                             </tr>
-                                                                        )}
-                                                                           <tr>
-                                                                        <td className="mb-5 mr-5 table-cell title">Visiting City</td>
-                                                                        <td className="mb-5 mr-5 table-cell">{Data.city}</td>
-                                                                    </tr>
-                                                                    <tr>
-                                                                        <td className="mb-5 mr-5 table-cell  title">Near By Location</td>
-                                                                        <td className="mb-5 mr-5 table-cell">{Data.nearby_location || 'NA' }</td>
-                                                                    </tr>
+                                                                            <tr>
+                                                                                <td className="mb-5 mr-5 table-cell  title">Near By Location</td>
+                                                                                <td className="mb-5 mr-5 table-cell">{Data.nearby_location || 'NA'}</td>
+                                                                            </tr>
 
                                                                             <tr>
                                                                                 <td className="mb-5 mr-5 table-cell title">Preferred Hotel </td>
@@ -2485,28 +2598,28 @@ const ActiveUnassignedHotelDetail: React.FC = () => {
                                                                                 <td className="mb-5 mr-5 table-cell">{Data.days}</td>
                                                                             </tr>
                                                                             <tr>
-                                                                                    <td className="mb-5 mr-5 table-cell title">Booking Rasied By</td>
-                                                                                    <td className="mb-5 mr-5 table-cell">{Data.created_type === null || Data.created_type === 'NA' || Data.created_type ===''? 'NA' : Data.created_type}</td>
+                                                                                <td className="mb-5 mr-5 table-cell title">Booking Rasied By</td>
+                                                                                <td className="mb-5 mr-5 table-cell">{Data.created_type === null || Data.created_type === 'NA' || Data.created_type === '' ? 'NA' : Data.created_type}</td>
+                                                                            </tr>
+                                                                            {has_assessment_codes ? (
+                                                                                <tr>
+                                                                                    <td className="mb-5 mr-5 table-cell title">Assessment Code</td>
+                                                                                    <td className="mb-5 mr-5 table-cell">
+                                                                                        {Data.ass_code === null || Data.ass_code === 'NA' || Data.ass_code === ''
+                                                                                            ? 'NA'
+                                                                                            : Data.ass_code}
+                                                                                    </td>
                                                                                 </tr>
-                                                                                {has_assessment_codes ? (
-                                                                        <tr>
-                                                                            <td className="mb-5 mr-5 table-cell title">Assessment Code</td>
-                                                                            <td className="mb-5 mr-5 table-cell">
-                                                                                {Data.ass_code === null || Data.ass_code === 'NA' || Data.ass_code === ''
-                                                                                    ? 'NA'
-                                                                                    : Data.ass_code}
-                                                                            </td>
-                                                                        </tr>
-                                                                    ):(
-                                                                        <tr>
-                                                                            <td className="mb-5 mr-5 table-cell title">Project Code</td>
-                                                                            <td className="mb-5 mr-5 table-cell">
-                                                                                {Data.ass_code === null || Data.ass_code === 'NA' || Data.ass_code === ''
-                                                                                    ? 'NA'
-                                                                                    : Data.ass_code}
-                                                                            </td>
-                                                                        </tr>
-                                                                    )}
+                                                                            ) : (
+                                                                                <tr>
+                                                                                    <td className="mb-5 mr-5 table-cell title">Project Code</td>
+                                                                                    <td className="mb-5 mr-5 table-cell">
+                                                                                        {Data.ass_code === null || Data.ass_code === 'NA' || Data.ass_code === ''
+                                                                                            ? 'NA'
+                                                                                            : Data.ass_code}
+                                                                                    </td>
+                                                                                </tr>
+                                                                            )}
                                                                             <tr>
                                                                                 <td className="mb-5 mr-5 table-cell title">Booking Reason</td>
                                                                                 <td className="mb-5 mr-5 table-cell">{Data.reason_booking}</td>
@@ -2584,7 +2697,7 @@ const ActiveUnassignedHotelDetail: React.FC = () => {
                                                         </div>
                                                     </div>
                                                 </div>
-                                                {has_auth_level =='1' && (
+                                                {has_auth_level == '1' && (
                                                     <div className=" py-4 px-6  md:py-6 md:px-5 lg:py-4 lg:px-5  ">
                                                         <div className="w-full bg-white card_shadow  rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
                                                             <div className="py-7 px-6 cards-top-border">
@@ -2646,12 +2759,12 @@ const ActiveUnassignedHotelDetail: React.FC = () => {
                                                                                     <td className="mb-5 mr-5 table-cell">{passenger.people_contact || 'NA'}</td>
                                                                                 </tr>
                                                                                 <tr>
-                                                                                    <td className="mb-5 mr-5 table-cell title">Allocated Budget</td>
-                                                                                    <td className="mb-5 mr-5 table-cell">{passenger.hotel_budget || 'NA'}</td>
+                                                                                    <td className="mb-5 mr-5 table-cell title">Designation</td>
+                                                                                    <td className="mb-5 mr-5 table-cell">{passenger.desigantion || 'NA'}</td>
                                                                                 </tr>
                                                                                 <tr>
-                                                                                    <td className="mb-5 mr-5 table-cell title">Eligibility</td>
-                                                                                    <td className="mb-5 mr-5 table-cell">{passenger.hotel_eligibility_tier || 'Tier'} : {passenger.hotel_city_names || 'NA'} ({passenger.hotel_categories||'NA'})<br />Meal : {passenger.hotel_eligibility_meal||"NA"}   </td>
+                                                                                    <td className="mb-5 mr-5 table-cell title">Travel Policy</td>
+                                                                                    <td className="mb-5 mr-5 table-cell"><button className='btn button_color test2  btn-success' onClick={()=>{TravelPolicy(passenger.id);setModal3(true)}}>Travel Policy</button>   </td>
                                                                                 </tr>
                                                                             </tbody>
                                                                         </React.Fragment>
@@ -2695,23 +2808,23 @@ const ActiveUnassignedHotelDetail: React.FC = () => {
                                                                                 <td className={`mb-5 mr-5 table-cell title ${getStatusClass(Data.status)}`}>{Data.status}</td>
                                                                             </tr>
                                                                             {Employee_admin_id && (
+                                                                                <tr>
+                                                                                    <td className="mb-5 mr-5 table-cell title">Room Type Requested</td>
+                                                                                    <td className="mb-5 mr-5 table-cell">
+                                                                                        {Data.room_type_name}
+                                                                                        <br />
+                                                                                        {Data.room_type_2_name}
+                                                                                    </td>
+                                                                                </tr>
+                                                                            )}
                                                                             <tr>
-                                                                                <td className="mb-5 mr-5 table-cell title">Room Type Requested</td>
-                                                                                <td className="mb-5 mr-5 table-cell">
-                                                                                    {Data.room_type_name}
-                                                                                    <br />
-                                                                                    {Data.room_type_2_name}
-                                                                                </td>
+                                                                                <td className="mb-5 mr-5 table-cell title">Visiting City</td>
+                                                                                <td className="mb-5 mr-5 table-cell">{Data.city}</td>
                                                                             </tr>
-                                                                        )}
                                                                             <tr>
-                                                                        <td className="mb-5 mr-5 table-cell title">Visiting City</td>
-                                                                        <td className="mb-5 mr-5 table-cell">{Data.city}</td>
-                                                                    </tr>
-                                                                    <tr>
-                                                                        <td className="mb-5 mr-5 table-cell  title">Near By Location</td>
-                                                                        <td className="mb-5 mr-5 table-cell">{Data.nearby_location || 'NA' }</td>
-                                                                    </tr>
+                                                                                <td className="mb-5 mr-5 table-cell  title">Near By Location</td>
+                                                                                <td className="mb-5 mr-5 table-cell">{Data.nearby_location || 'NA'}</td>
+                                                                            </tr>
 
                                                                             <tr>
                                                                                 <td className="mb-5 mr-5 table-cell title">Preferred Hotel </td>
@@ -2730,28 +2843,28 @@ const ActiveUnassignedHotelDetail: React.FC = () => {
                                                                                 <td className="mb-5 mr-5 table-cell">{Data.days}</td>
                                                                             </tr>
                                                                             <tr>
-                                                                                    <td className="mb-5 mr-5 table-cell title">Booking Rasied By</td>
-                                                                                    <td className="mb-5 mr-5 table-cell">{Data.created_type === null || Data.created_type === 'NA' || Data.created_type ===''? 'NA' : Data.created_type}</td>
+                                                                                <td className="mb-5 mr-5 table-cell title">Booking Rasied By</td>
+                                                                                <td className="mb-5 mr-5 table-cell">{Data.created_type === null || Data.created_type === 'NA' || Data.created_type === '' ? 'NA' : Data.created_type}</td>
+                                                                            </tr>
+                                                                            {has_assessment_codes ? (
+                                                                                <tr>
+                                                                                    <td className="mb-5 mr-5 table-cell title">Assessment Code</td>
+                                                                                    <td className="mb-5 mr-5 table-cell">
+                                                                                        {Data.ass_code === null || Data.ass_code === 'NA' || Data.ass_code === ''
+                                                                                            ? 'NA'
+                                                                                            : Data.ass_code}
+                                                                                    </td>
                                                                                 </tr>
-                                                                                {has_assessment_codes ? (
-                                                                        <tr>
-                                                                            <td className="mb-5 mr-5 table-cell title">Assessment Code</td>
-                                                                            <td className="mb-5 mr-5 table-cell">
-                                                                                {Data.ass_code === null || Data.ass_code === 'NA' || Data.ass_code === ''
-                                                                                    ? 'NA'
-                                                                                    : Data.ass_code}
-                                                                            </td>
-                                                                        </tr>
-                                                                    ):(
-                                                                        <tr>
-                                                                            <td className="mb-5 mr-5 table-cell title">Project Code</td>
-                                                                            <td className="mb-5 mr-5 table-cell">
-                                                                                {Data.ass_code === null || Data.ass_code === 'NA' || Data.ass_code === ''
-                                                                                    ? 'NA'
-                                                                                    : Data.ass_code}
-                                                                            </td>
-                                                                        </tr>
-                                                                    )}
+                                                                            ) : (
+                                                                                <tr>
+                                                                                    <td className="mb-5 mr-5 table-cell title">Project Code</td>
+                                                                                    <td className="mb-5 mr-5 table-cell">
+                                                                                        {Data.ass_code === null || Data.ass_code === 'NA' || Data.ass_code === ''
+                                                                                            ? 'NA'
+                                                                                            : Data.ass_code}
+                                                                                    </td>
+                                                                                </tr>
+                                                                            )}
                                                                             <tr>
                                                                                 <td className="mb-5 mr-5 table-cell title">Booking Reason</td>
                                                                                 <td className="mb-5 mr-5 table-cell">{Data.reason_booking}</td>
@@ -2790,7 +2903,7 @@ const ActiveUnassignedHotelDetail: React.FC = () => {
                                                         </div>
                                                     </div>
                                                 </div>
-                                                
+
                                             </div>
                                             <div>
                                                 <div className=" py-4 px-6  md:py-6 md:px-5 lg:py-4 lg:px-5  ">
@@ -2860,7 +2973,7 @@ const ActiveUnassignedHotelDetail: React.FC = () => {
                                                                                 <td className="mb-5 mr-5 table-cell title">Invoice Status</td>
                                                                                 <td className="mb-5 mr-5 table-cell">{Data.invoice_status_str}</td>
                                                                             </tr>
-                                                                           
+
                                                                         </tbody>
                                                                     )}
                                                                 </table>
@@ -2881,7 +2994,7 @@ const ActiveUnassignedHotelDetail: React.FC = () => {
                                                                         </tr>
                                                                         {Data && (
                                                                             <tr>
-                                                                                <td className="mb-5 mr-5 table-cell title">Cotrav Reply</td>
+                                                                                <td className="mb-5 mr-5 table-cell title">Vendor Reply</td>
                                                                                 <td className="mb-5 mr-5 table-cell">NA</td>
                                                                             </tr>
                                                                         )}
@@ -2924,12 +3037,12 @@ const ActiveUnassignedHotelDetail: React.FC = () => {
                                                                                     <td className="mb-5 mr-5 table-cell">{passenger.people_contact || 'NA'}</td>
                                                                                 </tr>
                                                                                 <tr>
-                                                                                    <td className="mb-5 mr-5 table-cell title">Allocated Budget</td>
-                                                                                    <td className="mb-5 mr-5 table-cell">{passenger.hotel_budget || 'NA'}</td>
+                                                                                    <td className="mb-5 mr-5 table-cell title">Designation</td>
+                                                                                    <td className="mb-5 mr-5 table-cell">{passenger.desigantion || 'NA'}</td>
                                                                                 </tr>
                                                                                 <tr>
-                                                                                    <td className="mb-5 mr-5 table-cell title">Eligibility</td>
-                                                                                    <td className="mb-5 mr-5 table-cell">{passenger.hotel_eligibility_tier || 'Tier'} : {passenger.hotel_city_names || 'NA'} ({passenger.hotel_categories||'NA'})<br />Meal : {passenger.hotel_eligibility_meal||"NA"}   </td>
+                                                                                    <td className="mb-5 mr-5 table-cell title">Travel Policy</td>
+                                                                                    <td className="mb-5 mr-5 table-cell"><button className='btn button_color test2  btn-success' onClick={()=>{TravelPolicy(passenger.id);setModal3(true)}}>Travel Policy</button>   </td>
                                                                                 </tr>
                                                                                 {/* <tr>
                                                                                     <td className="mb-5 mr-5 table-cell title">Your Budget</td>
@@ -3023,13 +3136,13 @@ const ActiveUnassignedHotelDetail: React.FC = () => {
                                                                             </tr>
                                                                         )}
                                                                         <tr>
-                                                                        <td className="mb-5 mr-5 table-cell title">Visiting City</td>
-                                                                        <td className="mb-5 mr-5 table-cell">{Data.city}</td>
-                                                                    </tr>
-                                                                    <tr>
-                                                                        <td className="mb-5 mr-5 table-cell  title">Near By Location</td>
-                                                                        <td className="mb-5 mr-5 table-cell">{Data.nearby_location || 'NA' }</td>
-                                                                    </tr>
+                                                                            <td className="mb-5 mr-5 table-cell title">Visiting City</td>
+                                                                            <td className="mb-5 mr-5 table-cell">{Data.city}</td>
+                                                                        </tr>
+                                                                        <tr>
+                                                                            <td className="mb-5 mr-5 table-cell  title">Near By Location</td>
+                                                                            <td className="mb-5 mr-5 table-cell">{Data.nearby_location || 'NA'}</td>
+                                                                        </tr>
 
                                                                         <tr>
                                                                             <td className="mb-5 mr-5 table-cell title">Preferred Hotel </td>
@@ -3047,29 +3160,29 @@ const ActiveUnassignedHotelDetail: React.FC = () => {
                                                                             <td className="mb-5 mr-5 table-cell title">No. of Nights</td>
                                                                             <td className="mb-5 mr-5 table-cell">{Data.days}</td>
                                                                         </tr>
-                                                                         <tr>
-                                                                                    <td className="mb-5 mr-5 table-cell title">Booking Rasied By</td>
-                                                                                    <td className="mb-5 mr-5 table-cell">{Data.created_type === null || Data.created_type === 'NA' || Data.created_type ===''? 'NA' : Data.created_type}</td>
-                                                                                </tr>
-                                                                                  {has_assessment_codes ? (
                                                                         <tr>
-                                                                            <td className="mb-5 mr-5 table-cell title">Assessment Code</td>
-                                                                            <td className="mb-5 mr-5 table-cell">
-                                                                                {Data.ass_code === null || Data.ass_code === 'NA' || Data.ass_code === ''
-                                                                                    ? 'NA'
-                                                                                    : Data.ass_code}
-                                                                            </td>
+                                                                            <td className="mb-5 mr-5 table-cell title">Booking Rasied By</td>
+                                                                            <td className="mb-5 mr-5 table-cell">{Data.created_type === null || Data.created_type === 'NA' || Data.created_type === '' ? 'NA' : Data.created_type}</td>
                                                                         </tr>
-                                                                    ):(
-                                                                        <tr>
-                                                                            <td className="mb-5 mr-5 table-cell title">Project Code</td>
-                                                                            <td className="mb-5 mr-5 table-cell">
-                                                                                {Data.ass_code === null || Data.ass_code === 'NA' || Data.ass_code === ''
-                                                                                    ? 'NA'
-                                                                                    : Data.ass_code}
-                                                                            </td>
-                                                                        </tr>
-                                                                    )}
+                                                                        {has_assessment_codes ? (
+                                                                            <tr>
+                                                                                <td className="mb-5 mr-5 table-cell title">Assessment Code</td>
+                                                                                <td className="mb-5 mr-5 table-cell">
+                                                                                    {Data.ass_code === null || Data.ass_code === 'NA' || Data.ass_code === ''
+                                                                                        ? 'NA'
+                                                                                        : Data.ass_code}
+                                                                                </td>
+                                                                            </tr>
+                                                                        ) : (
+                                                                            <tr>
+                                                                                <td className="mb-5 mr-5 table-cell title">Project Code</td>
+                                                                                <td className="mb-5 mr-5 table-cell">
+                                                                                    {Data.ass_code === null || Data.ass_code === 'NA' || Data.ass_code === ''
+                                                                                        ? 'NA'
+                                                                                        : Data.ass_code}
+                                                                                </td>
+                                                                            </tr>
+                                                                        )}
                                                                         <tr>
                                                                             <td className="mb-5 mr-5 table-cell title">Booking Reason</td>
                                                                             <td className="mb-5 mr-5 table-cell">{Data.reason_booking}</td>
@@ -3114,12 +3227,12 @@ const ActiveUnassignedHotelDetail: React.FC = () => {
                                                                                     <td className="mb-5 mr-5 table-cell">{passenger.people_contact || 'NA'}</td>
                                                                                 </tr>
                                                                                 <tr>
-                                                                                    <td className="mb-5 mr-5 table-cell title">Allocated Budget</td>
-                                                                                    <td className="mb-5 mr-5 table-cell">{passenger.hotel_budget || 'NA'}</td>
+                                                                                    <td className="mb-5 mr-5 table-cell title">Designation</td>
+                                                                                    <td className="mb-5 mr-5 table-cell">{passenger.desigantion || 'NA'}</td>
                                                                                 </tr>
                                                                                 <tr>
-                                                                                    <td className="mb-5 mr-5 table-cell title">Eligibility</td>
-                                                                                    <td className="mb-5 mr-5 table-cell">{passenger.hotel_eligibility_tier || 'Tier'} : {passenger.hotel_city_names || 'NA'} ({passenger.hotel_categories||'NA'})<br />Meal : {passenger.hotel_eligibility_meal||"NA"}   </td>
+                                                                                    <td className="mb-5 mr-5 table-cell title">Travel Policy</td>
+                                                                                    <td className="mb-5 mr-5 table-cell"><button className='btn button_color test2  btn-success' onClick={()=>{TravelPolicy(passenger.id);setModal3(true)}}>Travel Policy</button>   </td>
                                                                                 </tr>
                                                                             </tbody>
                                                                         </React.Fragment>
@@ -3158,7 +3271,7 @@ const ActiveUnassignedHotelDetail: React.FC = () => {
                                                         </div>
                                                     </div>
                                                 </div>
-                                                {has_auth_level =='1' && (
+                                                {has_auth_level == '1' && (
                                                     <div className=" py-4 px-6  md:py-6 md:px-5 lg:py-4 lg:px-5  ">
                                                         <div className="w-full bg-white card_shadow  rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
                                                             <div className="py-7 px-6 cards-top-border">
@@ -3233,14 +3346,14 @@ const ActiveUnassignedHotelDetail: React.FC = () => {
                                                                                 </td>
                                                                             </tr>
                                                                         )}
-                                                                       <tr>
-                                                                        <td className="mb-5 mr-5 table-cell title">Visiting City</td>
-                                                                        <td className="mb-5 mr-5 table-cell">{Data.city}</td>
-                                                                    </tr>
-                                                                    <tr>
-                                                                        <td className="mb-5 mr-5 table-cell  title">Near By Location</td>
-                                                                        <td className="mb-5 mr-5 table-cell">{Data.nearby_location || 'NA' }</td>
-                                                                    </tr>
+                                                                        <tr>
+                                                                            <td className="mb-5 mr-5 table-cell title">Visiting City</td>
+                                                                            <td className="mb-5 mr-5 table-cell">{Data.city}</td>
+                                                                        </tr>
+                                                                        <tr>
+                                                                            <td className="mb-5 mr-5 table-cell  title">Near By Location</td>
+                                                                            <td className="mb-5 mr-5 table-cell">{Data.nearby_location || 'NA'}</td>
+                                                                        </tr>
 
                                                                         <tr>
                                                                             <td className="mb-5 mr-5 table-cell title">Preferred Hotel </td>
@@ -3258,29 +3371,29 @@ const ActiveUnassignedHotelDetail: React.FC = () => {
                                                                             <td className="mb-5 mr-5 table-cell title">No. of Nights</td>
                                                                             <td className="mb-5 mr-5 table-cell">{Data.days}</td>
                                                                         </tr>
-                                                                         <tr>
-                                                                                    <td className="mb-5 mr-5 table-cell title">Booking Rasied By</td>
-                                                                                    <td className="mb-5 mr-5 table-cell">{Data.created_type === null || Data.created_type === 'NA' || Data.created_type ===''? 'NA' : Data.created_type}</td>
-                                                                                </tr>
-                                                                                {has_assessment_codes ? (
                                                                         <tr>
-                                                                            <td className="mb-5 mr-5 table-cell title">Assessment Code</td>
-                                                                            <td className="mb-5 mr-5 table-cell">
-                                                                                {Data.ass_code === null || Data.ass_code === 'NA' || Data.ass_code === ''
-                                                                                    ? 'NA'
-                                                                                    : Data.ass_code}
-                                                                            </td>
+                                                                            <td className="mb-5 mr-5 table-cell title">Booking Rasied By</td>
+                                                                            <td className="mb-5 mr-5 table-cell">{Data.created_type === null || Data.created_type === 'NA' || Data.created_type === '' ? 'NA' : Data.created_type}</td>
                                                                         </tr>
-                                                                    ):(
-                                                                        <tr>
-                                                                            <td className="mb-5 mr-5 table-cell title">Project Code</td>
-                                                                            <td className="mb-5 mr-5 table-cell">
-                                                                                {Data.ass_code === null || Data.ass_code === 'NA' || Data.ass_code === ''
-                                                                                    ? 'NA'
-                                                                                    : Data.ass_code}
-                                                                            </td>
-                                                                        </tr>
-                                                                    )}
+                                                                        {has_assessment_codes ? (
+                                                                            <tr>
+                                                                                <td className="mb-5 mr-5 table-cell title">Assessment Code</td>
+                                                                                <td className="mb-5 mr-5 table-cell">
+                                                                                    {Data.ass_code === null || Data.ass_code === 'NA' || Data.ass_code === ''
+                                                                                        ? 'NA'
+                                                                                        : Data.ass_code}
+                                                                                </td>
+                                                                            </tr>
+                                                                        ) : (
+                                                                            <tr>
+                                                                                <td className="mb-5 mr-5 table-cell title">Project Code</td>
+                                                                                <td className="mb-5 mr-5 table-cell">
+                                                                                    {Data.ass_code === null || Data.ass_code === 'NA' || Data.ass_code === ''
+                                                                                        ? 'NA'
+                                                                                        : Data.ass_code}
+                                                                                </td>
+                                                                            </tr>
+                                                                        )}
                                                                         <tr>
                                                                             <td className="mb-5 mr-5 table-cell">Booking Reason</td>
                                                                             <td className="mb-5 mr-5 table-cell">{Data.reason_booking}</td>
@@ -3325,12 +3438,12 @@ const ActiveUnassignedHotelDetail: React.FC = () => {
                                                                                     <td className="mb-5 mr-5 table-cell">{passenger.people_contact || 'NA'}</td>
                                                                                 </tr>
                                                                                 <tr>
-                                                                                    <td className="mb-5 mr-5 table-cell title">Allocated Budget</td>
-                                                                                    <td className="mb-5 mr-5 table-cell">{passenger.hotel_budget || 'NA'}</td>
+                                                                                    <td className="mb-5 mr-5 table-cell title">Designation</td>
+                                                                                    <td className="mb-5 mr-5 table-cell">{passenger.desigantion || 'NA'}</td>
                                                                                 </tr>
                                                                                 <tr>
-                                                                                    <td className="mb-5 mr-5 table-cell title">Eligibility</td>
-                                                                                    <td className="mb-5 mr-5 table-cell">{passenger.hotel_eligibility_tier || 'Tier'} : {passenger.hotel_city_names || 'NA'} ({passenger.hotel_categories||'NA'})<br />Meal : {passenger.hotel_eligibility_meal||"NA"}  </td>
+                                                                                    <td className="mb-5 mr-5 table-cell title">Travel Policy</td>
+                                                                                    <td className="mb-5 mr-5 table-cell"><button className='btn button_color test2  btn-success' onClick={()=>{TravelPolicy(passenger.id);setModal3(true)}}>Travel Policy</button>  </td>
                                                                                 </tr>
                                                                             </tbody>
                                                                         </React.Fragment>
@@ -3369,7 +3482,7 @@ const ActiveUnassignedHotelDetail: React.FC = () => {
                                                         </div>
                                                     </div>
                                                 </div>
-                                                {has_auth_level =='1' && (
+                                                {has_auth_level == '1' && (
                                                     <div className=" py-4 px-6  md:py-6 md:px-5 lg:py-4 lg:px-5  ">
                                                         <div className="w-full bg-white card_shadow  rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
                                                             <div className="py-7 px-6 cards-top-border">

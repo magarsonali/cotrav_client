@@ -847,7 +847,7 @@ const Detail: React.FC = () => {
                     <div className="timeline">
                         <FontAwesomeIcon icon={faExclamationCircle} fill="orange" style={{ height: '30px', color: 'orange' }} />
                         <div className="timeline-circle mt-2 ml-2" style={{ color: 'orange' }}>
-                            Pending from  Cotrav
+                            Pending from  Vendor
                         </div>
                         <div className="timeline-text">Pending</div>
                     </div>
@@ -880,7 +880,7 @@ const Detail: React.FC = () => {
                     <div className="timeline-arrow" style={{ backgroundColor: "red" }}></div>
                     <div className='timeline'>
                         <FontAwesomeIcon icon={faCancel} fill='red' style={{ height: '25px', color: 'red' }} />
-                        <div className="timeline-circle timeline mt-2 ml-2" style={{ color: 'Red' }}>Rejected By Cotrav</div>
+                        <div className="timeline-circle timeline mt-2 ml-2" style={{ color: 'Red' }}>Rejected By Vendor</div>
                         <div className="timeline-text">{Data?.rejected_date === '0000-00-00 00:00:00' || Data?.rejected_date === 'NA' || Data?.rejected_date === null
                             ? 'NA'
                             : formatDate(Data?.rejected_date || '')}</div>
@@ -897,7 +897,7 @@ const Detail: React.FC = () => {
 
                     <div className='timeline'>
                         <FontAwesomeIcon icon={faCheckCircle} fill='Green' style={{ height: '30px', color: 'blue' }} />
-                        <div className="timeline-circle timeline ml-2 mt-2" style={{ color: 'Blue' }}> Accepted By Cotrav</div>
+                        <div className="timeline-circle timeline ml-2 mt-2" style={{ color: 'Blue' }}> Accepted By Vendor</div>
                         <div className="timeline-text">{Data?.tv_accept_reject_date === '0000-00-00 00:00:00' || Data?.tv_accept_reject_date === 'NA' || Data?.tv_accept_reject_date === null
                             ? 'NA'
                             : formatDate(Data?.tv_accept_reject_date || '')}</div>
@@ -913,7 +913,7 @@ const Detail: React.FC = () => {
                     {/* <FaTaxi fill='#785eff' /> */}
                     <div className='timeline'>
                         <FontAwesomeIcon icon={faCheckCircle} fill='Green' style={{ height: '30px', color: 'green' }} />
-                        <div className="timeline-circle timeline mt-2 ml-2" style={{ color: 'green' }}>Assigned By Cotrav</div>
+                        <div className="timeline-circle timeline mt-2 ml-2" style={{ color: 'green' }}>Assigned By Vendor</div>
                         <div className="timeline-text">{Data?.assign_date === '0000-00-00 00:00:00' || Data?.assign_date === 'NA' || Data?.assign_date === null
                             ? 'NA'
                             : formatDate(Data?.assign_date || '')}</div>
@@ -1693,7 +1693,7 @@ const Detail: React.FC = () => {
                                                                                     </tr>
                                                                                     <tr>
                                                                                         <td className="mb-5 mr-5 table-cell title">Eligibility</td>
-                                                                                        <td className="mb-5 mr-5 table-cell">{passenger.quota_name || 'NA'} ({passenger.taxi_city_names})</td>
+                                                                                        <td className="mb-5 mr-5 table-cell">{passenger.quota_name || 'NA'} ({passenger.taxi_city_names|| 'NA'})</td>
                                                                                     </tr>
                                                                                 </React.Fragment>
                                                                             ))}
@@ -1962,7 +1962,7 @@ const Detail: React.FC = () => {
                                                                                     </tr>
                                                                                     <tr>
                                                                                         <td className="mb-5 mr-5 table-cell title">Eligibility</td>
-                                                                                        <td className="mb-5 mr-5 table-cell">{passenger.quota_name || 'NA'} ({passenger.taxi_city_names})</td>
+                                                                                        <td className="mb-5 mr-5 table-cell">{passenger.quota_name || 'NA'} ({passenger.taxi_city_names || 'NA'})</td>
                                                                                     </tr>
                                                                                 </React.Fragment>
                                                                             ))}
@@ -2207,7 +2207,7 @@ const Detail: React.FC = () => {
                                                                                     </tr>
                                                                                     <tr>
                                                                                         <td className="mb-5 mr-5 table-cell title">Eligibility</td>
-                                                                                        <td className="mb-5 mr-5 table-cell">{passenger.quota_name || 'NA'} ({passenger.taxi_city_names})</td>
+                                                                                        <td className="mb-5 mr-5 table-cell">{passenger.quota_name || 'NA'} ({passenger.taxi_city_names || 'NA'})</td>
                                                                                     </tr>
                                                                                 </React.Fragment>
                                                                             ))}
@@ -2909,7 +2909,7 @@ const Detail: React.FC = () => {
                                                                                         </tr>
                                                                                         <tr>
                                                                                             <td className="mb-5 mr-5 table-cell title">Eligibility</td>
-                                                                                            <td className="mb-5 mr-5 table-cell">{passenger.quota_name || 'NA'} ({passenger.taxi_city_names})</td>
+                                                                                            <td className="mb-5 mr-5 table-cell">{passenger.quota_name || 'NA'} ({passenger.taxi_city_names || 'NA'})</td>
                                                                                         </tr>
                                                                                         {/* <tr>
                                                                                                 <td className="mb-5 mr-5 table-cell title">Govt. ID Type | Number</td>
@@ -2938,7 +2938,7 @@ const Detail: React.FC = () => {
                                                                                     <td className="mb-5 mr-5 table-cell">{Data.comment_client || 'NA'}</td>
                                                                                 </tr>
                                                                                 <tr>
-                                                                                    <td className="mb-5 mr-5 table-cell title">Cotrav Reply</td>
+                                                                                    <td className="mb-5 mr-5 table-cell title">Vendor Reply</td>
                                                                                     <td className="mb-5 mr-5 table-cell">{Data.comment_taxivaxi || 'NA'}</td>
                                                                                 </tr>
                                                                             </tbody>
@@ -3094,7 +3094,7 @@ const Detail: React.FC = () => {
                                                                                     <td className="mb-5 mr-5 table-cell">{Data.comment_client || 'NA'}</td>
                                                                                 </tr>
                                                                                 <tr>
-                                                                                    <td className="mb-5 mr-5 table-cell title">Cotrav Reply</td>
+                                                                                    <td className="mb-5 mr-5 table-cell title">Vendor Reply</td>
                                                                                     <td className="mb-5 mr-5 table-cell">{Data.taxivaxi_comment || 'NA'}</td>
                                                                                 </tr>
                                                                             </tbody>
@@ -3238,7 +3238,7 @@ const Detail: React.FC = () => {
                                                                                             </tr>
                                                                                             <tr>
                                                                                                 <td className="mb-5 mr-5 table-cell title">Eligibility</td>
-                                                                                                <td className="mb-5 mr-5 table-cell">{passenger.quota_name || 'NA'} ({passenger.taxi_city_names})</td>
+                                                                                                <td className="mb-5 mr-5 table-cell">{passenger.quota_name || 'NA'} ({passenger.taxi_city_names || 'NA'})</td>
                                                                                             </tr>
                                                                                         </React.Fragment>
                                                                                     ))}

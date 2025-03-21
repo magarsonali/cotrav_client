@@ -1131,7 +1131,7 @@ const Taxi: React.FC = () => {
                                                         },
                                                         {
                                                             accessor: 'status_tv',
-                                                            title: 'Cotrav Status',
+                                                            title: 'Vendor Status',
                                                             sortable: true,
                                                             render: (rowData) => {
                                                                 const isMobileView = window.innerWidth <= 768;
@@ -1145,7 +1145,7 @@ const Taxi: React.FC = () => {
                                                                 if (isMobileView) {
                                                                     return (
                                                                         <div className="table-row">
-                                                                            <span className="label">Cotrav Status </span>
+                                                                            <span className="label">Vendor Status </span>
                                                                             <span className="data">{cotravStatus()}</span>
                                                                         </div>
                                                                     );
@@ -1416,7 +1416,7 @@ const Taxi: React.FC = () => {
                                                         },
                                                         {
                                                             accessor: 'status_tv',
-                                                            title: 'Cotrav Status',
+                                                            title: 'Vendor Status',
                                                             sortable: true,
                                                             render: (rowData) => {
                                                                 const isMobileView = window.innerWidth <= 768;
@@ -1434,7 +1434,7 @@ const Taxi: React.FC = () => {
                                                                 if (isMobileView) {
                                                                     return (
                                                                         <div className="table-row">
-                                                                            <span className="label">Cotrav Status </span>
+                                                                            <span className="label">Vendor Status </span>
                                                                             <span className="data">{cotravStatus()}</span>
                                                                         </div>
                                                                     );
@@ -1747,7 +1747,7 @@ const Taxi: React.FC = () => {
                                                         },
                                                         {
                                                             accessor: 'status_tv',
-                                                            title: 'Cotrav Status',
+                                                            title: 'Vendor Status',
                                                             sortable: true,
                                                             render: (rowData) => {
                                                                 const isMobileView = window.innerWidth <= 768;
@@ -1765,7 +1765,7 @@ const Taxi: React.FC = () => {
                                                                 if (isMobileView) {
                                                                     return (
                                                                         <div className="table-row">
-                                                                            <span className="label">Cotrav Status </span>
+                                                                            <span className="label">Vendor Status </span>
                                                                             <span className="data">{cotravStatus()}</span>
                                                                         </div>
                                                                     );
@@ -2041,7 +2041,7 @@ const Taxi: React.FC = () => {
                                                         },
                                                         {
                                                             accessor: 'status_tv',
-                                                            title: 'Cotrav Status',
+                                                            title: 'Vendor Status',
                                                             sortable: true,
                                                             render: (rowData) => {
                                                                 const isMobileView = window.innerWidth <= 768;
@@ -2057,7 +2057,7 @@ const Taxi: React.FC = () => {
                                                                 if (isMobileView) {
                                                                     return (
                                                                         <div className="table-row">
-                                                                            <span className="label">Cotrav Status </span>
+                                                                            <span className="label">Vendor Status </span>
                                                                             <span className="data">{cotravStatus()}</span>
                                                                         </div>
                                                                     );

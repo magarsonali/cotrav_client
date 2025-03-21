@@ -2151,7 +2151,7 @@ const OrderSorting: React.FC = () => {
                                                         },
                                                         {
                                                             accessor: 'status_taxivaxi',
-                                                            title: 'Cotrav Status',
+                                                            title: 'Vendor Status',
                                                             sortable: true,
                                                             render: (rowData) => {
                                                                 const isMobileView = window.innerWidth <= 768;
@@ -2165,7 +2165,7 @@ const OrderSorting: React.FC = () => {
                                                                 if (isMobileView) {
                                                                     return (
                                                                         <div className="table-row">
-                                                                            <span className="label">Cotrav Status </span>
+                                                                            <span className="label">Vendor Status </span>
                                                                             <span className="data" >
                                                                                 {CotravStatus()}
                                                                             </span>
@@ -2766,7 +2766,7 @@ const OrderSorting: React.FC = () => {
                                                         },
                                                         {
                                                             accessor: 'status_taxivaxi',
-                                                            title: 'Cotrav Status',
+                                                            title: 'Vendor Status',
                                                             sortable: true,
                                                             render: (row) => {
                                                                 const isMobileView = window.innerWidth <= 768; // adjust the breakpoint value as needed
@@ -2782,7 +2782,7 @@ const OrderSorting: React.FC = () => {
                                                                 if (isMobileView) {
                                                                     return (
                                                                         <div className="table-row">
-                                                                            <span className="label">Booking ID</span>
+                                                                            <span className="label">Vendor Status</span>
                                                                             <span className="data">
                                                                                 {CotravStatus()}
                                                                             </span>
@@ -3134,7 +3134,7 @@ const OrderSorting: React.FC = () => {
                                                         },
                                                         {
                                                             accessor: 'status_taxivaxi',
-                                                            title: 'Cotrav Status',
+                                                            title: 'Vendor Status',
                                                             sortable: true,
                                                             render: (row) => {
                                                                 const isMobileView = window.innerWidth <= 768; // adjust the breakpoint value as needed
@@ -3148,7 +3148,7 @@ const OrderSorting: React.FC = () => {
                                                                 if (isMobileView) {
                                                                     return (
                                                                         <div className="table-row">
-                                                                            <span className="label">Booking ID</span>
+                                                                            <span className="label">Vendor Status</span>
                                                                             <span className="data" >
                                                                                 {CotravStatus()}
                                                                             </span>

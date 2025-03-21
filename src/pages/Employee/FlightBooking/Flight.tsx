@@ -983,7 +983,7 @@ const handleClear=()=>{
 
                             },
                             {
-                              accessor: 'status_tv', title: 'Cotrav Status', sortable: true,
+                              accessor: 'status_tv', title: 'Vendor Status', sortable: true,
                               render: (rowData) => {
                                 const isMobileView = window.innerWidth <= 768;
                                 const cotravstatus = () => {
@@ -997,7 +997,7 @@ const handleClear=()=>{
                                 if (isMobileView) {
                                   return (
                                     <div className="table-row">
-                                      <span className="label">Cotrav Status </span>
+                                      <span className="label">Vendor Status </span>
                                       <span className="data">{cotravstatus()}</span>
                                     </div>
                                   );
@@ -1209,7 +1209,7 @@ const handleClear=()=>{
 
                             },
                             {
-                              accessor: 'status_tv', title: 'Cotrav Status', sortable: true,
+                              accessor: 'status_tv', title: 'Vendor Status', sortable: true,
                               render: (rowData) => {
                                 const isMobileView = window.innerWidth <= 768;
                                 const cotravstatus = () => {
@@ -1228,7 +1228,7 @@ const handleClear=()=>{
                                 if (isMobileView) {
                                   return (
                                     <div className="table-row">
-                                      <span className="label">Cotrav Status </span>
+                                      <span className="label">Vendor Status </span>
                                       <span className="data">{cotravstatus()}</span>
                                     </div>
                                   );
@@ -1480,7 +1480,7 @@ const handleClear=()=>{
 
                             },
                             {
-                              accessor: 'status_tv', title: 'Cotrav Status', sortable: true,
+                              accessor: 'status_tv', title: 'Vendor Status', sortable: true,
                               render: (rowData) => {
                                 const isMobileView = window.innerWidth <= 768;
                                 const cotravstatus = () => {
@@ -1498,7 +1498,7 @@ const handleClear=()=>{
                                 if (isMobileView) {
                                   return (
                                     <div className="table-row">
-                                      <span className="label">Cotrav Status </span>
+                                      <span className="label">Vendor Status </span>
                                       <span className="data">{cotravstatus()}</span>
                                     </div>
                                   );
@@ -1714,7 +1714,7 @@ const handleClear=()=>{
                               }
                             },
                             {
-                              accessor: 'status_tv', title: 'Cotrav Status', sortable: true,
+                              accessor: 'status_tv', title: 'Vendor Status', sortable: true,
                               render: (rowData) => {
                                 const isMobileView = window.innerWidth <= 768;
                                 const cotravstatus = () => {
@@ -1736,7 +1736,7 @@ const handleClear=()=>{
                                 if (isMobileView) {
                                   return (
                                     <div className="table-row">
-                                      <span className="label">Cotrav Status </span>
+                                      <span className="label">Vendor Status </span>
                                       <span className="data">{cotravstatus()}</span>
                                     </div>
                                   );

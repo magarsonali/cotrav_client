@@ -523,7 +523,7 @@ const Profile: React.FC = () => {
                             <li>
                                 <button className="flex items-center gap-3 text-gray-700 dark:text-gray-300">
                                     <IconPhone className="w-3 h-3" />
-                                    <span className="truncate font-semibold text-xs">{contact}</span>
+                                    <span className="truncate font-semibold text-xs">{contact|| 'NA'}</span>
                                 </button>
                             </li>
                             <li>

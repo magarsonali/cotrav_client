@@ -529,7 +529,7 @@ const ActiveUnassignedTaxiDetail: React.FC = () => {
                     <div className="timeline">
                         <FontAwesomeIcon icon={faExclamationCircle} fill="orange" style={{ height: '30px', color: 'orange' }} />
                         <div className="timeline-circle mt-2 ml-2" style={{ color: 'orange' }}>
-                            Pending from  Cotrav
+                            Pending from  Vendor
                         </div>
                         <div className="timeline-text">Pending</div>
                     </div>
@@ -564,7 +564,7 @@ const ActiveUnassignedTaxiDetail: React.FC = () => {
                     <div className="timeline">
                         <FontAwesomeIcon icon={faCancel} fill="red" style={{ height: '25px', color: 'red' }} />
                         <div className="timeline-circle timeline mt-2 ml-2" style={{ color: 'Red' }}>
-                            Rejected By Cotrav
+                            Rejected By Vendor
                         </div>
                         <div className="timeline-text">{Data?.rejected_date === '0000-00-00 00:00:00' || Data?.rejected_date === 'NA' || Data?.rejected_date === null
                             ? 'NA'
@@ -583,7 +583,7 @@ const ActiveUnassignedTaxiDetail: React.FC = () => {
                     <div className="timeline">
                         <FontAwesomeIcon icon={faCheckCircle} fill="Green" style={{ height: '30px', color: 'blue' }} />
                         <div className="timeline-circle timeline ml-2 mt-2" style={{ color: 'Blue' }}>
-                            Accepted By Cotrav
+                            Accepted By Vendor
                         </div>
                         <div className="timeline-text">{Data?.tv_accept_reject_date === '0000-00-00 00:00:00' || Data?.tv_accept_reject_date === 'NA' || Data?.tv_accept_reject_date === null
                             ? 'NA'
@@ -601,7 +601,7 @@ const ActiveUnassignedTaxiDetail: React.FC = () => {
                     <div className="timeline">
                         <FontAwesomeIcon icon={faCheckCircle} fill="Green" style={{ height: '25px', color: 'green' }} />
                         <div className="timeline-circle timeline mt-2 ml-2" style={{ color: 'green' }}>
-                            Assigned By Cotrav
+                            Assigned By Vendor
                         </div>
                         <div className="timeline-text">{Data?.assign_date === '0000-00-00 00:00:00' || Data?.assign_date === 'NA' || Data?.assign_date === null
                             ? 'NA'
@@ -1204,7 +1204,7 @@ const ActiveUnassignedTaxiDetail: React.FC = () => {
                                                                                             </tr>
                                                                                             <tr>
                                                                                                 <td className="mb-5 mr-5 table-cell title">Eligibility</td>
-                                                                                                <td className="mb-5 mr-5 table-cell">{passenger.quota_name || 'NA'} ({passenger.taxi_city_names})</td>
+                                                                                                <td className="mb-5 mr-5 table-cell">{passenger.quota_name || 'NA'} ({passenger.taxi_city_names || 'NA'})</td>
                                                                                             </tr>
                                                                                         </React.Fragment>
                                                                                     ))}
@@ -1476,7 +1476,7 @@ const ActiveUnassignedTaxiDetail: React.FC = () => {
                                                                                             </tr>
                                                                                             <tr>
                                                                                                 <td className="mb-5 mr-5 table-cell title">Eligibility</td>
-                                                                                                <td className="mb-5 mr-5 table-cell">{passenger.quota_name || 'NA'} ({passenger.taxi_city_names})</td>
+                                                                                                <td className="mb-5 mr-5 table-cell">{passenger.quota_name || 'NA'} ({passenger.taxi_city_names || 'NA'})</td>
                                                                                             </tr>
                                                                                         </React.Fragment>
                                                                                     ))}
@@ -1704,7 +1704,7 @@ const ActiveUnassignedTaxiDetail: React.FC = () => {
                                                                                             </tr>
                                                                                             <tr>
                                                                                                 <td className="mb-5 mr-5 table-cell title">Eligibility</td>
-                                                                                                <td className="mb-5 mr-5 table-cell">{passenger.quota_name || 'NA'} ({passenger.taxi_city_names})</td>
+                                                                                                <td className="mb-5 mr-5 table-cell">{passenger.quota_name || 'NA'} ({passenger.taxi_city_names|| 'NA'})</td>
                                                                                             </tr>
                                                                                         </React.Fragment>
                                                                                     ))}
@@ -1929,7 +1929,7 @@ const ActiveUnassignedTaxiDetail: React.FC = () => {
                                                                                             </tr>
                                                                                             <tr>
                                                                                                 <td className="mb-5 mr-5 table-cell title">Eligibility</td>
-                                                                                                <td className="mb-5 mr-5 table-cell">{passenger.quota_name || 'NA'} ({passenger.taxi_city_names})</td>
+                                                                                                <td className="mb-5 mr-5 table-cell">{passenger.quota_name || 'NA'} ({passenger.taxi_city_names|| 'NA'})</td>
                                                                                             </tr>
                                                                                         </React.Fragment>
                                                                                     ))}
@@ -2190,7 +2190,7 @@ const ActiveUnassignedTaxiDetail: React.FC = () => {
                                                                                             </tr>
                                                                                             <tr>
                                                                                                 <td className="mb-5 mr-5 table-cell title">Eligibility</td>
-                                                                                                <td className="mb-5 mr-5 table-cell">{passenger.quota_name || 'NA'} ({passenger.taxi_city_names})</td>
+                                                                                                <td className="mb-5 mr-5 table-cell">{passenger.quota_name || 'NA'} ({passenger.taxi_city_names || 'NA'})</td>
                                                                                             </tr>
                                                                                         </React.Fragment>
                                                                                     ))}

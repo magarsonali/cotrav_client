@@ -832,7 +832,7 @@ const handleClear=()=>{
 
         </div>
         <div className="mb-5">
-          { is_bus && (
+          { is_bus == '1' && (
             <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5 mt-6">
               <div className="ltr:ml-auto rtl:mr-auto">
                 <button className="btn btn-success button_color test2 mr-2 w-auto" onClick={handleAdd}>
@@ -1061,7 +1061,7 @@ const handleClear=()=>{
                               },
                             },
                             {
-                              accessor: 'status_tv', title: 'Cotrav Status', sortable: true, render: (rowData) => {
+                              accessor: 'status_tv', title: 'Vendor Status', sortable: true, render: (rowData) => {
                                 const isMobileView = window.innerWidth <= 768;
                                 const cotravstatus = () => {
                                   if (rowData.status_tv === 'Assigned') {
@@ -1080,7 +1080,7 @@ const handleClear=()=>{
                                 if (isMobileView) {
                                   return (
                                     <div className="table-row">
-                                      <span className="label">Cotrav Status </span>
+                                      <span className="label">Vendor Status </span>
                                       <span className="data">{cotravstatus()}</span>
                                     </div>
                                   );
@@ -1289,7 +1289,7 @@ const handleClear=()=>{
                               },
                             },
                             {
-                              accessor: 'status_tv', title: 'Cotrav Status', sortable: true, render: (rowData) => {
+                              accessor: 'status_tv', title: 'Vendor Status', sortable: true, render: (rowData) => {
                                 const isMobileView = window.innerWidth <= 768;
                                 const cotravstatus = () => {
                                   if (rowData.status_tv === 'Assigned') {
@@ -1308,7 +1308,7 @@ const handleClear=()=>{
                                 if (isMobileView) {
                                   return (
                                     <div className="table-row">
-                                      <span className="label">Cotrav Status </span>
+                                      <span className="label">Vendor Status </span>
                                       <span className="data">{cotravstatus()}</span>
                                     </div>
                                   );
@@ -1561,7 +1561,7 @@ const handleClear=()=>{
 
                             },
                             {
-                              accessor: 'status_tv', title: 'Cotrav Status', sortable: true, render: (rowData) => {
+                              accessor: 'status_tv', title: 'Vendor Status', sortable: true, render: (rowData) => {
                                 const isMobileView = window.innerWidth <= 768;
                                 const cotravstatus = () => {
                                   if (rowData.status_tv === 'Assigned') {
@@ -1580,7 +1580,7 @@ const handleClear=()=>{
                                 if (isMobileView) {
                                   return (
                                     <div className="table-row">
-                                      <span className="label">Cotrav Status </span>
+                                      <span className="label">Vendor Status </span>
                                       <span className="data">{cotravstatus()}</span>
                                     </div>
                                   );
@@ -1796,7 +1796,7 @@ const handleClear=()=>{
 
                             },
                             {
-                              accessor: 'status_tv', title: 'Cotrav Status', sortable: true, render: (rowData) => {
+                              accessor: 'status_tv', title: 'Vendor Status', sortable: true, render: (rowData) => {
                                 const isMobileView = window.innerWidth <= 768;
                                 const cotravstatus = () => {
                                   if (rowData.status_tv === 'Assigned') {
@@ -1812,7 +1812,7 @@ const handleClear=()=>{
                                 if (isMobileView) {
                                   return (
                                     <div className="table-row">
-                                      <span className="label">Cotrav Status </span>
+                                      <span className="label">Vendor Status </span>
                                       <span className="data">{cotravstatus()}</span>
                                     </div>
                                   );

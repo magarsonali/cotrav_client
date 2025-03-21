@@ -26,6 +26,8 @@ interface Passenger {
     hotel_eligibility_tier: string;
     hotel_categories: string;
     hotel_eligibility_meal: string;
+    id:string;
+    desigantion:string;
     // Add other properties if needed
 }
 interface InputState {
@@ -90,7 +92,13 @@ interface Invoice {
     ticket: string;
     invoice_status_str: string;
 }
-
+interface TravelPolicy {
+    hotel_budget:string;
+    hotel_city_names:string;
+    hotel_categories:string;
+    hotel_eligibility_meal:string;
+    hotel_eligibility_tier:string;
+}
 const ActiveUnassignedHotelDetail: React.FC = () => {
     useAuth();
     const location = useLocation();
@@ -99,6 +107,8 @@ const ActiveUnassignedHotelDetail: React.FC = () => {
     const rowData = location.state?.rowData;
     const [passengerData, setPassengerData] = useState<Passenger[]>([]);
     // const [companyData, setCompanyData] = useState<Company[]>([]);
+    const [modal3, setModal3] = useState(false);
+    const [policydata , setPolicyData] = useState<TravelPolicy[]>([]);
     const [Data, setData] = useState<PackageData>();
     const [loading, setLoading] = useState(true); // State to track loading
     const access_token = localStorage.getItem('approver1_access_token');
@@ -430,6 +440,7 @@ const ActiveUnassignedHotelDetail: React.FC = () => {
 
     const handleClear = () => {
         setModal1(false);
+        setModal3(false);
         setInputValues({
             Comment: '',
         });
@@ -511,6 +522,31 @@ const ActiveUnassignedHotelDetail: React.FC = () => {
             // alert("📋 Booking details copied!");
         }
     };
+
+    //Travel Policy 
+    const TravelPolicy = async( id :string)=>{
+        try{
+            const formData = new URLSearchParams();
+            // // const id ='13573';
+            // console.log(id);
+            formData.append('people_id', id);
+    
+            const response = await fetch(`${API_BASE_URL}/hotels/getTravelPolicyByPeople`, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/x-www-form-urlencoded',
+                },
+                body: formData.toString(),
+            });
+    
+            const responseData = await response.json();
+            const Data = responseData.result;
+            setPolicyData(Data);
+            // console.log(Data);
+        }catch{
+    
+        }
+       }
     return (
         <div className="panel">
             {renderNavigationButtons()}
@@ -592,7 +628,83 @@ const ActiveUnassignedHotelDetail: React.FC = () => {
                     </Dialog>
                 </Transition>
             </div>
+            <div className="mb-1">
+                        <Transition appear show={modal3} as={Fragment}>
+                            <Dialog as="div" open={modal3} onClose={() => setModal3(true)}>
+                                <Transition.Child
+                                    as={Fragment}
+                                    enter="ease-out duration-300"
+                                    enterFrom="opacity-0"
+                                    enterTo="opacity-100"
+                                    leave="ease-in duration-200"
+                                    leaveFrom="opacity-100"
+                                    leaveTo="opacity-0"
+                                >
+                                    <div className="fixed inset-0" />
+                                </Transition.Child>
+                                <div className="fixed inset-0 z-[999] overflow-y-auto bg-[black]/60">
+                                    <div className="testste flex min-h-screen items-start justify-center px-4" style={{ width: '100%', margin: 'auto' }}>
+                                        <Transition.Child
+                                            as={Fragment}
+                                            enter="ease-out duration-300"
+                                            enterFrom="opacity-0 scale-95"
+                                            enterTo="opacity-100 scale-100"
+                                            leave="ease-in duration-200"
+                                            leaveFrom="opacity-100 scale-100"
+                                            leaveTo="opacity-0 scale-95"
+                                        >
+                                            <Dialog.Panel as="div" className="panel my-8 w-full max-w-2xl overflow-hidden rounded-lg border-0 p-0 text-black dark:text-white-dark">
+                                                <div className="flex items-center justify-between bg-[#fbfbfb] px-5 py-3 dark:bg-[#121c2c]">
+                                                    <div className="text-sm font-bold">Hotel Travel Policy</div>
+                                                    <button type="button" className="text-white-dark hover:text-dark" style={{ color: 'red' }} onClick={() => handleClear()}>
+                                                        <IconX />
+                                                    </button>
+                                                </div>
+                                                <hr/>
+                                                <div className="p-5 space-y-5">
+                                                    <div className="overflow-x-auto">
+                                                        <table className="table-auto w-full border-collapse border border-gray-300">
+                                                            {/* Table Header */}
+                                                            <thead>
+                                                                <tr className=" theme_color text-white">
+                                                                    <th className="border border-gray-300 text-xs px-4 py-2">Tier</th>
+                                                                    <th className="border border-gray-300 text-xs px-4 py-2">Cities</th>
+                                                                    <th className="border border-gray-300 text-xs px-4 py-2">Categories</th>
+                                                                    <th className="border border-gray-300 text-xs px-4 py-2">Included Meal</th>
+                                                                    <th className="border border-gray-300 text-xs px-4 py-2">Budget</th>
+                                                                </tr>
+                                                            </thead>
+                                                            {/* Table Body */}
+                                                            <tbody>
+                                                                {policydata.map((Policy, index) => (
+                                                                    <tr key={index} className="hover:bg-gray-50">
+                                                                        <td className="border border-gray-300 text-xs px-4 py-2">{Policy.hotel_eligibility_tier}</td>
+                                                                        <td className="border border-gray-300 text-xs px-4 py-2">{Policy.hotel_city_names}</td>
+                                                                        <td className="border border-gray-300 text-xs px-4 py-2">{Policy.hotel_categories}</td>
+                                                                        <td className="border border-gray-300 text-xs px-4 py-2">{Policy.hotel_eligibility_meal}</td>
+                                                                        <td className="border border-gray-300 text-xs px-4 py-2">{Policy.hotel_budget}</td>
+                                                                    </tr>
+                                                                ))}
+                                                            </tbody>
+                                                        </table>
+                                                    </div>
+                                                    {/* Close Button */}
 
+                                                    <div className="mt-8 flex items-center justify-end">
+                                                        <button type="button" className="btn btn-danger" onClick={handleClear}>
+                                                            Close
+                                                        </button>
+                                                    </div>
+
+                                                </div>
+
+                                            </Dialog.Panel>
+                                        </Transition.Child>
+                                    </div>
+                                </div>
+                            </Dialog>
+                        </Transition>
+                    </div>
             {loading ? ( // Display loader if loading state is true
                 <div className="loader custom-loader item-center justify-center">
                     <IconLoader className="w-full h-12 animate-[spin_2s_linear_infinite] inline-block align-middle ltr:ml-2 rtl:mr-2 shrink-0" />
@@ -736,12 +848,12 @@ const ActiveUnassignedHotelDetail: React.FC = () => {
                                                                             <td className="mb-5 mr-5 table-cell">{passenger.people_contact || 'NA'}</td>
                                                                         </tr>
                                                                         <tr>
-                                                                            <td className="mb-5 mr-5 table-cell title">Allocated Budget</td>
-                                                                            <td className="mb-5 mr-5 table-cell">{passenger.hotel_budget || 'NA'}</td>
+                                                                            <td className="mb-5 mr-5 table-cell title">Designation</td>
+                                                                            <td className="mb-5 mr-5 table-cell">{passenger.desigantion || 'NA'}</td>
                                                                         </tr>
                                                                         <tr>
-                                                                            <td className="mb-5 mr-5 table-cell title">Eligibility</td>
-                                                                            <td className="mb-5 mr-5 table-cell">{passenger.hotel_eligibility_tier || 'Tier'} : {passenger.hotel_city_names || 'NA'} ({passenger.hotel_categories || 'NA'})<br />Meal : {passenger.hotel_eligibility_meal || "NA"} </td>
+                                                                            <td className="mb-5 mr-5 table-cell title">Travel Policy</td>
+                                                                            <td className="mb-5 mr-5 table-cell"><button className='btn button_color test2  btn-success' onClick={()=>{TravelPolicy(passenger.id);setModal3(true)}}>Travel Policy</button> </td>
                                                                         </tr>
                                                                     </tbody>
                                                                 </React.Fragment>
@@ -911,12 +1023,12 @@ const ActiveUnassignedHotelDetail: React.FC = () => {
                                                                             <td className="mb-5 mr-5 table-cell">{passenger.people_contact || 'NA'}</td>
                                                                         </tr>
                                                                         <tr>
-                                                                            <td className="mb-5 mr-5 table-cell title">Allocated Budget</td>
-                                                                            <td className="mb-5 mr-5 table-cell">{passenger.hotel_budget || 'NA'}</td>
+                                                                            <td className="mb-5 mr-5 table-cell title">Designation</td>
+                                                                            <td className="mb-5 mr-5 table-cell">{passenger.desigantion || 'NA'}</td>
                                                                         </tr>
                                                                         <tr>
-                                                                            <td className="mb-5 mr-5 table-cell title">Eligibility</td>
-                                                                            <td className="mb-5 mr-5 table-cell">{passenger.hotel_eligibility_tier || 'Tier'} : {passenger.hotel_city_names || 'NA'} ({passenger.hotel_categories || 'NA'})<br />Meal : {passenger.hotel_eligibility_meal || "NA"} </td>
+                                                                            <td className="mb-5 mr-5 table-cell title">Travel Policy</td>
+                                                                            <td className="mb-5 mr-5 table-cell"><button className='btn button_color test2  btn-success' onClick={()=>{TravelPolicy(passenger.id);setModal3(true)}}>Travel Policy</button> </td>
                                                                         </tr>
                                                                     </tbody>
                                                                 </React.Fragment>
@@ -1086,12 +1198,12 @@ const ActiveUnassignedHotelDetail: React.FC = () => {
                                                                             <td className="mb-5 mr-5 table-cell">{passenger.people_contact || 'NA'}</td>
                                                                         </tr>
                                                                         <tr>
-                                                                            <td className="mb-5 mr-5 table-cell title">Allocated Budget</td>
-                                                                            <td className="mb-5 mr-5 table-cell">{passenger.hotel_budget || 'NA'}</td>
+                                                                            <td className="mb-5 mr-5 table-cell title">Designation</td>
+                                                                            <td className="mb-5 mr-5 table-cell">{passenger.desigantion || 'NA'}</td>
                                                                         </tr>
                                                                         <tr>
-                                                                            <td className="mb-5 mr-5 table-cell title">Eligibility</td>
-                                                                            <td className="mb-5 mr-5 table-cell">{passenger.hotel_eligibility_tier || 'Tier'} : {passenger.hotel_city_names || 'NA'} ({passenger.hotel_categories || 'NA'})<br />Meal : {passenger.hotel_eligibility_meal || "NA"} </td>
+                                                                            <td className="mb-5 mr-5 table-cell title">Travel Policy</td>
+                                                                            <td className="mb-5 mr-5 table-cell"><button className='btn button_color test2  btn-success' onClick={()=>{TravelPolicy(passenger.id);setModal3(true)}}>Travel Policy</button> </td>
                                                                         </tr>
                                                                     </tbody>
                                                                 </React.Fragment>
@@ -1260,12 +1372,12 @@ const ActiveUnassignedHotelDetail: React.FC = () => {
                                                                             <td className="mb-5 mr-5 table-cell">{passenger.people_contact || 'NA'}</td>
                                                                         </tr>
                                                                         <tr>
-                                                                            <td className="mb-5 mr-5 table-cell title">Allocated Budget</td>
-                                                                            <td className="mb-5 mr-5 table-cell">{passenger.hotel_budget || 'NA'}</td>
+                                                                            <td className="mb-5 mr-5 table-cell title">Designation</td>
+                                                                            <td className="mb-5 mr-5 table-cell">{passenger.desigantion || 'NA'}</td>
                                                                         </tr>
                                                                         <tr>
-                                                                            <td className="mb-5 mr-5 table-cell title">Eligibility</td>
-                                                                            <td className="mb-5 mr-5 table-cell">{passenger.hotel_eligibility_tier || 'Tier'} : {passenger.hotel_city_names || 'NA'} ({passenger.hotel_categories || 'NA'})<br />Meal : {passenger.hotel_eligibility_meal || "NA"} </td>
+                                                                            <td className="mb-5 mr-5 table-cell title">Travel Policy</td>
+                                                                            <td className="mb-5 mr-5 table-cell"><button className='btn button_color test2  btn-success' onClick={()=>{TravelPolicy(passenger.id);setModal3(true)}}>Travel Policy</button> </td>
                                                                         </tr>
                                                                     </tbody>
                                                                 </React.Fragment>
@@ -1443,12 +1555,12 @@ const ActiveUnassignedHotelDetail: React.FC = () => {
                                                                             <td className="mb-5 mr-5 table-cell">{passenger.people_contact || 'NA'}</td>
                                                                         </tr>
                                                                         <tr>
-                                                                            <td className="mb-5 mr-5 table-cell title">Allocated Budget</td>
-                                                                            <td className="mb-5 mr-5 table-cell">{passenger.hotel_budget || 'NA'}</td>
+                                                                            <td className="mb-5 mr-5 table-cell title">Designation</td>
+                                                                            <td className="mb-5 mr-5 table-cell">{passenger.desigantion || 'NA'}</td>
                                                                         </tr>
                                                                         <tr>
-                                                                            <td className="mb-5 mr-5 table-cell title">Eligibility</td>
-                                                                            <td className="mb-5 mr-5 table-cell">{passenger.hotel_eligibility_tier || 'Tier'} : {passenger.hotel_city_names || 'NA'} ({passenger.hotel_categories || 'NA'})<br />Meal : {passenger.hotel_eligibility_meal || "NA"} </td>
+                                                                            <td className="mb-5 mr-5 table-cell title">Travel Policy</td>
+                                                                            <td className="mb-5 mr-5 table-cell"><button className='btn button_color test2  btn-success' onClick={()=>{TravelPolicy(passenger.id);setModal3(true)}}>Travel Policy</button> </td>
                                                                         </tr>
                                                                     </tbody>
                                                                 </React.Fragment>
@@ -1626,12 +1738,12 @@ const ActiveUnassignedHotelDetail: React.FC = () => {
                                                                             <td className="mb-5 mr-5 table-cell">{passenger.people_contact || 'NA'}</td>
                                                                         </tr>
                                                                         <tr>
-                                                                            <td className="mb-5 mr-5 table-cell title">Allocated Budget</td>
-                                                                            <td className="mb-5 mr-5 table-cell">{passenger.hotel_budget || 'NA'}</td>
+                                                                            <td className="mb-5 mr-5 table-cell title">Designation</td>
+                                                                            <td className="mb-5 mr-5 table-cell">{passenger.desigantion || 'NA'}</td>
                                                                         </tr>
                                                                         <tr>
-                                                                            <td className="mb-5 mr-5 table-cell title">Eligibility</td>
-                                                                            <td className="mb-5 mr-5 table-cell">{passenger.hotel_eligibility_tier || 'Tier'} : {passenger.hotel_city_names || 'NA'} ({passenger.hotel_categories || 'NA'})<br />Meal : {passenger.hotel_eligibility_meal || "NA"} </td>
+                                                                            <td className="mb-5 mr-5 table-cell title">Travel Policy</td>
+                                                                            <td className="mb-5 mr-5 table-cell"><button className='btn button_color test2  btn-success' onClick={()=>{TravelPolicy(passenger.id);setModal3(true)}}>Travel Policy</button> </td>
                                                                         </tr>
                                                                     </tbody>
                                                                 </React.Fragment>
@@ -1809,12 +1921,12 @@ const ActiveUnassignedHotelDetail: React.FC = () => {
                                                                             <td className="mb-5 mr-5 table-cell">{passenger.people_contact || 'NA'}</td>
                                                                         </tr>
                                                                         <tr>
-                                                                            <td className="mb-5 mr-5 table-cell title">Allocated Budget</td>
-                                                                            <td className="mb-5 mr-5 table-cell">{passenger.hotel_budget || 'NA'}</td>
+                                                                            <td className="mb-5 mr-5 table-cell title">Designation</td>
+                                                                            <td className="mb-5 mr-5 table-cell">{passenger.desigantion || 'NA'}</td>
                                                                         </tr>
                                                                         <tr>
-                                                                            <td className="mb-5 mr-5 table-cell title">Eligibility</td>
-                                                                            <td className="mb-5 mr-5 table-cell">{passenger.hotel_eligibility_tier || 'Tier'} : {passenger.hotel_city_names || 'NA'} ({passenger.hotel_categories || 'NA'})<br />Meal : {passenger.hotel_eligibility_meal || "NA"} </td>
+                                                                            <td className="mb-5 mr-5 table-cell title">Travel Policy</td>
+                                                                            <td className="mb-5 mr-5 table-cell"><button className='btn button_color test2  btn-success' onClick={()=>{TravelPolicy(passenger.id);setModal3(true)}}>Travel Policy</button> </td>
                                                                         </tr>
                                                                     </tbody>
                                                                 </React.Fragment>
@@ -2053,12 +2165,12 @@ const ActiveUnassignedHotelDetail: React.FC = () => {
                                                                             <td className="mb-5 mr-5 table-cell">{passenger.people_contact || 'NA'}</td>
                                                                         </tr>
                                                                         <tr>
-                                                                            <td className="mb-5 mr-5 table-cell title">Allocated Budget</td>
-                                                                            <td className="mb-5 mr-5 table-cell">{passenger.hotel_budget || 'NA'}</td>
+                                                                            <td className="mb-5 mr-5 table-cell title">Designation</td>
+                                                                            <td className="mb-5 mr-5 table-cell">{passenger.desigantion || 'NA'}</td>
                                                                         </tr>
                                                                         <tr>
-                                                                            <td className="mb-5 mr-5 table-cell title">Eligibility</td>
-                                                                            <td className="mb-5 mr-5 table-cell">{passenger.hotel_eligibility_tier || 'Tier'} : {passenger.hotel_city_names || 'NA'} ({passenger.hotel_categories || 'NA'})<br />Meal : {passenger.hotel_eligibility_meal || "NA"} </td>
+                                                                            <td className="mb-5 mr-5 table-cell title">Travel Policy</td>
+                                                                            <td className="mb-5 mr-5 table-cell"><button className='btn button_color test2  btn-success' onClick={()=>{TravelPolicy(passenger.id);setModal3(true)}}>Travel Policy</button> </td>
                                                                         </tr>
                                                                     </tbody>
                                                                 </React.Fragment>
@@ -2290,7 +2402,7 @@ const ActiveUnassignedHotelDetail: React.FC = () => {
                                                                     <td className="mb-5 mr-5 table-cell">{Data.comment_client || 'NA'}</td>
                                                                 </tr>
                                                                 <tr>
-                                                                    <td className="mb-5 mr-5 table-cell title ">Cotrav Reply  </td>
+                                                                    <td className="mb-5 mr-5 table-cell title ">Vendor Reply  </td>
                                                                     <td className="mb-5 mr-5 table-cell">{Data.comment_taxivaxi || 'NA'}</td>
                                                                 </tr>
                                                             </tbody>
@@ -2332,12 +2444,12 @@ const ActiveUnassignedHotelDetail: React.FC = () => {
                                                                             <td className="mb-5 mr-5 table-cell">{passenger.people_contact || 'NA'}</td>
                                                                         </tr>
                                                                         <tr>
-                                                                            <td className="mb-5 mr-5 table-cell title">Allocated Budget</td>
-                                                                            <td className="mb-5 mr-5 table-cell">{passenger.hotel_budget || 'NA'}</td>
+                                                                            <td className="mb-5 mr-5 table-cell title">Designation</td>
+                                                                            <td className="mb-5 mr-5 table-cell">{passenger.desigantion || 'NA'}</td>
                                                                         </tr>
                                                                         <tr>
-                                                                            <td className="mb-5 mr-5 table-cell title">Eligibility</td>
-                                                                            <td className="mb-5 mr-5 table-cell">{passenger.hotel_eligibility_tier || 'Tier'} : {passenger.hotel_city_names || 'NA'} ({passenger.hotel_categories || 'NA'})<br />Meal : {passenger.hotel_eligibility_meal || "NA"} </td>
+                                                                            <td className="mb-5 mr-5 table-cell title">Travel Policy</td>
+                                                                            <td className="mb-5 mr-5 table-cell"><button className='btn button_color test2  btn-success' onClick={()=>{TravelPolicy(passenger.id);setModal3(true)}}>Travel Policy</button> </td>
                                                                         </tr>
                                                                     </tbody>
                                                                 </React.Fragment>
@@ -2573,7 +2685,7 @@ const ActiveUnassignedHotelDetail: React.FC = () => {
                                                                     <td className="mb-5 mr-5 table-cell">{Data.comment_client || 'NA'}</td>
                                                                 </tr>
                                                                 <tr>
-                                                                    <td className="mb-5 mr-5 table-cell title ">Cotrav Reply  </td>
+                                                                    <td className="mb-5 mr-5 table-cell title ">Vendor Reply  </td>
                                                                     <td className="mb-5 mr-5 table-cell">{Data.comment_taxivaxi || 'NA'}</td>
                                                                 </tr>
                                                             </tbody>
@@ -2615,12 +2727,12 @@ const ActiveUnassignedHotelDetail: React.FC = () => {
                                                                             <td className="mb-5 mr-5 table-cell">{passenger.people_contact || 'NA'}</td>
                                                                         </tr>
                                                                         <tr>
-                                                                            <td className="mb-5 mr-5 table-cell title">Allocated Budget</td>
-                                                                            <td className="mb-5 mr-5 table-cell">{passenger.hotel_budget || 'NA'}</td>
+                                                                            <td className="mb-5 mr-5 table-cell title">Designation</td>
+                                                                            <td className="mb-5 mr-5 table-cell">{passenger.desigantion || 'NA'}</td>
                                                                         </tr>
                                                                         <tr>
-                                                                            <td className="mb-5 mr-5 table-cell title">Eligibility</td>
-                                                                            <td className="mb-5 mr-5 table-cell">{passenger.hotel_eligibility_tier || 'Tier'} : {passenger.hotel_city_names || 'NA'} ({passenger.hotel_categories || 'NA'})<br />Meal : {passenger.hotel_eligibility_meal || "NA"} </td>
+                                                                            <td className="mb-5 mr-5 table-cell title">Travel Policy</td>
+                                                                            <td className="mb-5 mr-5 table-cell"><button className='btn button_color test2  btn-success' onClick={()=>{TravelPolicy(passenger.id);setModal3(true)}}>Travel Policy</button> </td>
                                                                         </tr>
                                                                     </tbody>
                                                                 </React.Fragment>
@@ -2761,12 +2873,12 @@ const ActiveUnassignedHotelDetail: React.FC = () => {
                                                                             <td className="mb-5 mr-5 table-cell">{passenger.people_contact || 'NA'}</td>
                                                                         </tr>
                                                                         <tr>
-                                                                            <td className="mb-5 mr-5 table-cell title">Allocated Budget</td>
-                                                                            <td className="mb-5 mr-5 table-cell">{passenger.hotel_budget || 'NA'}</td>
+                                                                            <td className="mb-5 mr-5 table-cell title">Designation</td>
+                                                                            <td className="mb-5 mr-5 table-cell">{passenger.desigantion || 'NA'}</td>
                                                                         </tr>
                                                                         <tr>
-                                                                            <td className="mb-5 mr-5 table-cell title">Eligibility</td>
-                                                                            <td className="mb-5 mr-5 table-cell">{passenger.hotel_eligibility_tier || 'Tier'} : {passenger.hotel_city_names || 'NA'} ({passenger.hotel_categories || 'NA'})<br />Meal : {passenger.hotel_eligibility_meal || "NA"} </td>
+                                                                            <td className="mb-5 mr-5 table-cell title">Travel Policy</td>
+                                                                            <td className="mb-5 mr-5 table-cell"><button className='btn button_color test2  btn-success' onClick={()=>{TravelPolicy(passenger.id);setModal3(true)}}>Travel Policy</button> </td>
                                                                         </tr>
                                                                     </tbody>
                                                                 </React.Fragment>
@@ -2945,12 +3057,12 @@ const ActiveUnassignedHotelDetail: React.FC = () => {
                                                                             <td className="mb-5 mr-5 table-cell">{passenger.people_contact || 'NA'}</td>
                                                                         </tr>
                                                                         <tr>
-                                                                            <td className="mb-5 mr-5 table-cell title">Allocated Budget</td>
-                                                                            <td className="mb-5 mr-5 table-cell">{passenger.hotel_budget || 'NA'}</td>
+                                                                            <td className="mb-5 mr-5 table-cell title">Designation</td>
+                                                                            <td className="mb-5 mr-5 table-cell">{passenger.desigantion || 'NA'}</td>
                                                                         </tr>
                                                                         <tr>
-                                                                            <td className="mb-5 mr-5 table-cell title">Eligibility</td>
-                                                                            <td className="mb-5 mr-5 table-cell">{passenger.hotel_eligibility_tier || 'Tier'} : {passenger.hotel_city_names || 'NA'} ({passenger.hotel_categories || 'NA'})<br />Meal : {passenger.hotel_eligibility_meal || "NA"} </td>
+                                                                            <td className="mb-5 mr-5 table-cell title">Travel Policy</td>
+                                                                            <td className="mb-5 mr-5 table-cell"><button className='btn button_color test2  btn-success' onClick={()=>{TravelPolicy(passenger.id);setModal3(true)}}>Travel Policy</button></td>
                                                                         </tr>
                                                                     </tbody>
                                                                 </React.Fragment>
@@ -3124,12 +3236,12 @@ const ActiveUnassignedHotelDetail: React.FC = () => {
                                                                             <td className="mb-5 mr-5 table-cell">{passenger.people_contact || 'NA'}</td>
                                                                         </tr>
                                                                         <tr>
-                                                                            <td className="mb-5 mr-5 table-cell title">Allocated Budget</td>
-                                                                            <td className="mb-5 mr-5 table-cell">{passenger.hotel_budget || 'NA'}</td>
+                                                                            <td className="mb-5 mr-5 table-cell title">Designation</td>
+                                                                            <td className="mb-5 mr-5 table-cell">{passenger.desigantion || 'NA'}</td>
                                                                         </tr>
                                                                         <tr>
-                                                                            <td className="mb-5 mr-5 table-cell title">Eligibility</td>
-                                                                            <td className="mb-5 mr-5 table-cell">{passenger.hotel_eligibility_tier || 'Tier'} : {passenger.hotel_city_names || 'NA'} ({passenger.hotel_categories || 'NA'})<br />Meal : {passenger.hotel_eligibility_meal || "NA"} </td>
+                                                                            <td className="mb-5 mr-5 table-cell title">Travel Policy</td>
+                                                                            <td className="mb-5 mr-5 table-cell"><button className='btn button_color test2  btn-success' onClick={()=>{TravelPolicy(passenger.id);setModal3(true)}}>Travel Policy</button> </td>
                                                                         </tr>
                                                                     </tbody>
                                                                 </React.Fragment>

@@ -914,7 +914,7 @@ const Detail: React.FC = () => {
                                                                     <td className="mb-5 mr-5 table-cell">{Data.comment_client || 'NA'}</td>
                                                                 </tr>
                                                                 <tr>
-                                                                    <td className="mb-5 mr-5 table-cell title">Cotrav Reply </td>
+                                                                    <td className="mb-5 mr-5 table-cell title">Vendor Reply </td>
                                                                     <td className="mb-5 mr-5 table-cell">{Data.taxivaxi_comment || 'NA'}</td>
                                                                 </tr>
                                                             </tbody>
@@ -962,7 +962,7 @@ const Detail: React.FC = () => {
                                                                             </tr>
                                                                             <tr>
                                                                                 <td className="mb-5 mr-5 table-cell title">Eligibility</td>
-                                                                                <td className="mb-5 mr-5 table-cell">{passenger.quota_name || 'NA'} ({passenger.taxi_city_names})</td>
+                                                                                <td className="mb-5 mr-5 table-cell">{passenger.quota_name || 'NA'} ({passenger.taxi_city_names|| 'NA'})</td>
                                                                             </tr>
                                                                         </React.Fragment>
                                                                     ))}
@@ -1198,7 +1198,7 @@ const Detail: React.FC = () => {
                                                                             </tr>
                                                                             <tr>
                                                                                 <td className="mb-5 mr-5 table-cell title">Eligibility</td>
-                                                                                <td className="mb-5 mr-5 table-cell">{passenger.quota_name || 'NA'} ({passenger.taxi_city_names})</td>
+                                                                                <td className="mb-5 mr-5 table-cell">{passenger.quota_name || 'NA'} ({passenger.taxi_city_names|| 'NA'})</td>
                                                                             </tr>
                                                                         </React.Fragment>
                                                                     ))}
@@ -1367,7 +1367,7 @@ const Detail: React.FC = () => {
                                                                     <td className="mb-5 mr-5 table-cell">{Data.comment_client || 'NA'}</td>
                                                                 </tr>
                                                                 <tr>
-                                                                    <td className="mb-5 mr-5 table-cell title">Cotrav Reply </td>
+                                                                    <td className="mb-5 mr-5 table-cell title">Vendor Reply </td>
                                                                     <td className="mb-5 mr-5 table-cell">{Data.taxivaxi_comment || 'NA'}</td>
                                                                 </tr>
                                                             </tbody>
@@ -1470,7 +1470,7 @@ const Detail: React.FC = () => {
                                                                             </tr>
                                                                             <tr>
                                                                                 <td className="mb-5 mr-5 table-cell title">Eligibility</td>
-                                                                                <td className="mb-5 mr-5 table-cell">{passenger.quota_name || 'NA'} ({passenger.taxi_city_names})</td>
+                                                                                <td className="mb-5 mr-5 table-cell">{passenger.quota_name || 'NA'} ({passenger.taxi_city_names|| 'NA'})</td>
                                                                             </tr>
                                                                         </React.Fragment>
                                                                     ))}
@@ -1626,7 +1626,7 @@ const Detail: React.FC = () => {
                                                                     <td className="mb-5 mr-5 table-cell">{Data.comment_client || 'NA'}</td>
                                                                 </tr>
                                                                 <tr>
-                                                                    <td className="mb-5 mr-5 table-cell title">Cotrav Reply </td>
+                                                                    <td className="mb-5 mr-5 table-cell title">Vendor Reply </td>
                                                                     <td className="mb-5 mr-5 table-cell">{Data.taxivaxi_comment || 'NA'}</td>
                                                                 </tr>
                                                             </tbody>
@@ -1676,7 +1676,7 @@ const Detail: React.FC = () => {
                                                                             </tr>
                                                                             <tr>
                                                                                 <td className="mb-5 mr-5 table-cell title">Eligibility</td>
-                                                                                <td className="mb-5 mr-5 table-cell">{passenger.quota_name || 'NA'} ({passenger.taxi_city_names})</td>
+                                                                                <td className="mb-5 mr-5 table-cell">{passenger.quota_name || 'NA'} ({passenger.taxi_city_names|| 'NA'})</td>
                                                                             </tr>
                                                                         </React.Fragment>
                                                                     ))}
@@ -2497,7 +2497,7 @@ const Detail: React.FC = () => {
                                                                         <td className="mb-5 mr-5 table-cell">{Data.comment_client || 'NA'}</td>
                                                                     </tr>
                                                                     <tr>
-                                                                        <td className="mb-5 mr-5 table-cell title">Cotrav Reply </td>
+                                                                        <td className="mb-5 mr-5 table-cell title">Vendor Reply </td>
                                                                         <td className="mb-5 mr-5 table-cell">{Data.comment_taxivaxi || 'NA'}</td>
                                                                     </tr>
                                                                 </tbody>
@@ -2545,7 +2545,7 @@ const Detail: React.FC = () => {
                                                                         </tr>
                                                                         <tr>
                                                                             <td className="mb-5 mr-5 table-cell title">Eligibility</td>
-                                                                            <td className="mb-5 mr-5 table-cell">{passenger.quota_name || 'NA'} ({passenger.taxi_city_names})</td>
+                                                                            <td className="mb-5 mr-5 table-cell">{passenger.quota_name || 'NA'} ({passenger.taxi_city_names|| 'NA'})</td>
                                                                         </tr>
                                                                     </React.Fragment>
                                                                 ))}
@@ -2847,7 +2847,7 @@ const Detail: React.FC = () => {
                                                                                 </tr>
                                                                                 <tr>
                                                                                     <td className="mb-5 mr-5 table-cell title">Eligibility</td>
-                                                                                    <td className="mb-5 mr-5 table-cell">{passenger.quota_name || 'NA'} ({passenger.taxi_city_names})</td>
+                                                                                    <td className="mb-5 mr-5 table-cell">{passenger.quota_name || 'NA'} ({passenger.taxi_city_names || 'NA'})</td>
                                                                                 </tr>
                                                                             </React.Fragment>
                                                                         ))}

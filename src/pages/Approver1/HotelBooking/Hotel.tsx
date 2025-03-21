@@ -2040,7 +2040,7 @@ const Hotel: React.FC = () => {
                             },
                             {
                               accessor: 'status_taxivaxi',
-                              title: 'Cotrav Status',
+                              title: 'Vendor Status',
                               sortable: true,
                               render: (rowData) => {
                                 const isMobileView = window.innerWidth <= 768;
@@ -2054,7 +2054,7 @@ const Hotel: React.FC = () => {
                                 if (isMobileView) {
                                   return (
                                     <div className="table-row">
-                                      <span className="label">Cotrav Status</span>
+                                      <span className="label">Vendor Status</span>
                                       <span className="data">{CotravStatus()}</span>
                                     </div>
                                   );
@@ -2595,7 +2595,7 @@ const Hotel: React.FC = () => {
                             },
                             {
                               accessor: 'status_taxivaxi',
-                              title: 'Cotrav Status',
+                              title: 'Vendor Status',
                               sortable: true,
                               render: (rowData) => {
                                 const isMobileView = window.innerWidth <= 768;
@@ -2611,7 +2611,7 @@ const Hotel: React.FC = () => {
                                 if (isMobileView) {
                                   return (
                                     <div className="table-row">
-                                      <span className="label">Cotrav Status</span>
+                                      <span className="label">Vendor Status</span>
                                       <span className="data">{CotravStatus()}</span>
                                     </div>
                                   );
@@ -2878,7 +2878,7 @@ const Hotel: React.FC = () => {
                             },
                             {
                               accessor: 'status_taxivaxi',
-                              title: 'Cotrav Status',
+                              title: 'Vendor Status',
                               sortable: true,
                               render: (rowData) => {
                                 const isMobileView = window.innerWidth <= 768;
@@ -2892,7 +2892,7 @@ const Hotel: React.FC = () => {
                                 if (isMobileView) {
                                   return (
                                     <div className="table-row">
-                                      <span className="label">Cotrav Status</span>
+                                      <span className="label">Vendor Status</span>
                                       <span className="data" >{CotravStatus()}</span>
                                     </div>
                                   );

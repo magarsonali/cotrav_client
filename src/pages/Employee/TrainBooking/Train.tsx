@@ -1091,7 +1091,7 @@ const Train: React.FC = () => {
 
                           },
                           {
-                            accessor: 'status_tv', title: 'Cotrav Status', sortable: true,
+                            accessor: 'status_tv', title: 'Vendor Status', sortable: true,
                             render: (rowData) => {
                               const isMobileView = window.innerWidth <= 768;
                               const cotravstatus = () => {
@@ -1105,7 +1105,7 @@ const Train: React.FC = () => {
                               if (isMobileView) {
                                 return (
                                   <div className="table-row">
-                                    <span className="label">Client Approval Status </span>
+                                    <span className="label">Vendor Status </span>
                                     <span className="data">{cotravstatus()}</span>
                                   </div>
                                 );
@@ -1312,7 +1312,7 @@ const Train: React.FC = () => {
                             },
                           },
                           {
-                            accessor: 'status_tv', title: 'Cotrav Status', sortable: true,
+                            accessor: 'status_tv', title: 'Vendor Status', sortable: true,
                             render: (rowData) => {
                               const isMobileView = window.innerWidth <= 768;
                               const cotravstatus = () => {
@@ -1332,7 +1332,7 @@ const Train: React.FC = () => {
                               if (isMobileView) {
                                 return (
                                   <div className="table-row">
-                                    <span className="label">Client Approval Status </span>
+                                    <span className="label">Vendor Status </span>
                                     <span className="data">{cotravstatus()}</span>
                                   </div>
                                 );
@@ -1587,7 +1587,7 @@ const Train: React.FC = () => {
 
                           },
                           {
-                            accessor: 'status_tv', title: 'Cotrav Status', sortable: true,
+                            accessor: 'status_tv', title: 'Vendor Status', sortable: true,
                             render: (rowData) => {
                               const isMobileView = window.innerWidth <= 768;
                               const cotravstatus = () => {
@@ -1609,7 +1609,7 @@ const Train: React.FC = () => {
                               if (isMobileView) {
                                 return (
                                   <div className="table-row">
-                                    <span className="label">Client Approval Status </span>
+                                    <span className="label">Vendor Status </span>
                                     <span className="data">{cotravstatus()}</span>
                                   </div>
                                 );
@@ -1825,7 +1825,7 @@ const Train: React.FC = () => {
 
                           },
                           {
-                            accessor: 'status_tv', title: 'Cotrav Status', sortable: true,
+                            accessor: 'status_tv', title: 'Vendor Status', sortable: true,
                             render: (rowData) => {
                               const isMobileView = window.innerWidth <= 768;
                               const cotravstatus = () => {
@@ -1848,7 +1848,7 @@ const Train: React.FC = () => {
                               if (isMobileView) {
                                 return (
                                   <div className="table-row">
-                                    <span className="label">Client Approval Status </span>
+                                    <span className="label">Vendor Status </span>
                                     <span className="data">{cotravstatus()}</span>
                                   </div>
                                 );

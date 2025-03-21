@@ -2006,7 +2006,7 @@ const RatingWithFeedback: React.FC<RatingWithFeedbackProps> = ({ value, feedback
                             },
                             {
                               accessor: 'status_taxivaxi',
-                              title: 'Cotrav Status',
+                              title: 'Vendor Status',
                               sortable: true,
                               render: (rowData) => {
                                 const isMobileView = window.innerWidth <= 768;
@@ -2020,7 +2020,7 @@ const RatingWithFeedback: React.FC<RatingWithFeedbackProps> = ({ value, feedback
                                 if (isMobileView) {
                                   return (
                                     <div className="table-row">
-                                      <span className="label">Cotrav Status</span>
+                                      <span className="label">Vendor Status</span>
                                       <span className="data">{CotravStatus()}</span>
                                     </div>
                                   );
@@ -2450,7 +2450,7 @@ const RatingWithFeedback: React.FC<RatingWithFeedbackProps> = ({ value, feedback
                             },
                             {
                               accessor: 'status_taxivaxi',
-                              title: 'Cotrav Status',
+                              title: 'Vendor Status',
                               sortable: true,
                               render: (rowData) => {
                                 const isMobileView = window.innerWidth <= 768;
@@ -2466,7 +2466,7 @@ const RatingWithFeedback: React.FC<RatingWithFeedbackProps> = ({ value, feedback
                                 if (isMobileView) {
                                   return (
                                     <div className="table-row">
-                                      <span className="label">Cotrav Status</span>
+                                      <span className="label">Vendor Status</span>
                                       <span className="data" >{CotravStatus()}</span>
                                     </div>
                                   );
@@ -2732,13 +2732,15 @@ const RatingWithFeedback: React.FC<RatingWithFeedbackProps> = ({ value, feedback
                             },
                             {
                               accessor: 'status_taxivaxi',
-                              title: 'Cotrav Status',
+                              title: 'Vendor Status',
                               sortable: true,
                               render: (rowData) => {
                                 const isMobileView = window.innerWidth <= 768;
                                 const CotravStatus = () => {
                                   if (rowData.status_taxivaxi == 'Rejected') {
                                     return <><span style={{ color: 'red' }}>{rowData.status_taxivaxi} </span><p>({formatDate(rowData.taxivaxi_reject_time)})</p></>;
+                                  }else if(rowData.status_taxivaxi == 'Assigned'){
+                                    return <><span style={{ color: 'green' }}>{rowData.status_taxivaxi} </span></>;
                                   } else {
                                     return <><span style={{ color: 'orange' }}>{rowData.status_taxivaxi} </span></>;
                                   }
@@ -2746,7 +2748,7 @@ const RatingWithFeedback: React.FC<RatingWithFeedbackProps> = ({ value, feedback
                                 if (isMobileView) {
                                   return (
                                     <div className="table-row">
-                                      <span className="label">Cotrav Status</span>
+                                      <span className="label">Vendor Status</span>
                                       <span className="data" >{CotravStatus()}</span>
                                     </div>
                                   );

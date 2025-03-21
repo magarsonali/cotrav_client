@@ -20,6 +20,7 @@ interface Passenger {
     id_proof_no: string;
     bus_budget: string;
     bus_eligibilty: string;
+    desigantion:string;
     // Add other properties if needed
 }
 interface PackageData {
@@ -608,7 +609,7 @@ const ActiveUnassignBusDetail: React.FC = () => {
                 <div className="timeline">
                     <FontAwesomeIcon icon={faExclamationCircle} fill="orange" style={{ height: '30px', color: 'orange' }} />
                     <div className="timeline-circle mt-2 ml-2" style={{ color: 'orange' }}>
-                        Pending from  Cotrav 
+                        Pending from  Vendor 
                     </div>
                     <div className="timeline-text">Pending</div>
                 </div>
@@ -641,7 +642,7 @@ const ActiveUnassignBusDetail: React.FC = () => {
                     <div className="timeline-arrow" style={{ backgroundColor: "red" }}></div>
                     <div className='timeline'>
                         <FontAwesomeIcon icon={faCancel} fill='red' style={{ height: '25px', color: 'red' }} />
-                        <div className="timeline-circle timeline mt-2 ml-2" style={{ color: 'Red' }}>Rejected By Cotrav</div>
+                        <div className="timeline-circle timeline mt-2 ml-2" style={{ color: 'Red' }}>Rejected By Vendor</div>
                         <div className="timeline-text">{Data?.taxivaxi_reject_time === '0000-00-00 00:00:00' || Data?.taxivaxi_reject_time === 'NA' || Data?.taxivaxi_reject_time === null
                                                                                 ? 'NA'
                                                                                 : formatDate(Data?.taxivaxi_reject_time||'')}</div>
@@ -657,7 +658,7 @@ const ActiveUnassignBusDetail: React.FC = () => {
                     <div className="timeline-arrow" style={{ backgroundColor: "green" }}></div>
                     <div className='timeline'>
                         <FontAwesomeIcon icon={faCheckCircle} fill='Green' style={{ height: '30px', color: 'blue' }} />
-                        <div className="timeline-circle timeline mt-2 ml-2" style={{ color: 'Blue' }}>Accepted By Cotrav</div>
+                        <div className="timeline-circle timeline mt-2 ml-2" style={{ color: 'Blue' }}>Accepted By Vendor</div>
                         <div className="timeline-text">{Data?.taxivaxi_accept_time === '0000-00-00 00:00:00' || Data?.taxivaxi_accept_time === 'NA' || Data?.taxivaxi_accept_time === null
                                                                                 ? 'NA'
                                                                                 : formatDate(Data?.taxivaxi_accept_time||'')}</div>
@@ -672,7 +673,7 @@ const ActiveUnassignBusDetail: React.FC = () => {
                     {/* <FaTaxi fill='#785eff' /> */}
                     <div className='timeline'>
                         <FontAwesomeIcon icon={faCheckCircle} fill='Green' style={{ height: '30px', color: 'green' }} />
-                        <div className="timeline-circle timeline mt-2 ml-2" style={{ color: 'green' }}>Assigned By Cotrav</div>
+                        <div className="timeline-circle timeline mt-2 ml-2" style={{ color: 'green' }}>Assigned By Vendor</div>
                         <div className="timeline-text">{formatDate(Data?.taxivaxi_assign_time || 'NA')}</div>
                     </div>
                 </div>
@@ -849,12 +850,13 @@ const ActiveUnassignBusDetail: React.FC = () => {
                                                         <IconX />
                                                     </button>
                                                 </div>
+                                                <hr/>
                                                 <div className="p-5 space-y-5">
                                                     <div className="overflow-x-auto">
                                                         <table className="table-auto w-full border-collapse border border-gray-300">
                                                             {/* Table Header */}
                                                             <thead>
-                                                                <tr className="bg-gray-100">
+                                                                <tr className="theme_color text-white">
                                                                     <th className="border border-gray-300 text-xs px-4 py-2">User Type</th>
                                                                     <th className="border border-gray-300 text-xs px-4 py-2">User Name</th>
                                                                     <th className="border border-gray-300 text-xs px-4 py-2">User ID</th>
@@ -1082,7 +1084,7 @@ const ActiveUnassignBusDetail: React.FC = () => {
                                                                 </tr>
                                                                 <tr>
                                                                     <td className="mb-5 mr-5 table-cell title">Preferred Boarding Point</td>
-                                                                    <td className="mb-5 mr-5 table-cell">{Data.boarding_point}</td>
+                                                                    <td className="mb-5 mr-5 table-cell">{Data.boarding_point || 'NA'}</td>
                                                                 </tr>
                                                                 <tr>
                                                                     <td className="mb-5 mr-5 table-cell title">Pickup Date | Time</td>
@@ -1162,7 +1164,7 @@ const ActiveUnassignBusDetail: React.FC = () => {
                                                                         <td className="mb-5 mr-5  table-cell">{Data.comment_client || 'NA'}</td>
                                                                     </tr>
                                                                     <tr>
-                                                                        <td className="mb-5 mr-5 table-cell title">Cotrav Reply</td>
+                                                                        <td className="mb-5 mr-5 table-cell title">Vendor Reply</td>
                                                                         <td className="mb-5 mr-5 table-cell">{Data.taxi_model_name || 'NA'}</td>
                                                                     </tr>
                                                                 </tbody>
@@ -1204,12 +1206,12 @@ const ActiveUnassignBusDetail: React.FC = () => {
                                                                                 <td className="mb-5 mr-5 table-cell">{passenger.people_contact || 'NA'}</td>
                                                                             </tr>
                                                                             <tr>
-                                                                                    <td className="mb-5 mr-5 table-cell title">Allocated Budget</td>
-                                                                                    <td className="mb-5 mr-5 table-cell">{passenger.bus_budget || 'NA'}</td>
+                                                                                    <td className="mb-5 mr-5 table-cell title">Designation</td>
+                                                                                    <td className="mb-5 mr-5 table-cell">{passenger.desigantion || 'NA'}</td>
                                                                                 </tr>
                                                                                 <tr>
-                                                                                    <td className="mb-5 mr-5 table-cell title">Eligibility</td>
-                                                                                    <td className="mb-5 mr-5 table-cell">{passenger.bus_eligibilty || 'NA'}</td>
+                                                                                    <td className="mb-5 mr-5 table-cell title">Travel Policy</td>
+                                                                                    <td className="mb-5 mr-5 table-cell"></td>
                                                                                 </tr>
                                                                         </React.Fragment>
                                                                     ))}
@@ -1282,7 +1284,7 @@ const ActiveUnassignBusDetail: React.FC = () => {
                                                                 </tr>
                                                                 <tr>
                                                                     <td className="mb-5 mr-5 table-cell title">Preferred Boarding Point</td>
-                                                                    <td className="mb-5 mr-5 table-cell">{Data.boarding_point}</td>
+                                                                    <td className="mb-5 mr-5 table-cell">{Data.boarding_point || 'NA'}</td>
                                                                 </tr>
                                                                 <tr>
                                                                     <td className="mb-5 mr-5 table-cell title">Pickup Date | Time</td>
@@ -1363,7 +1365,7 @@ const ActiveUnassignBusDetail: React.FC = () => {
                                                                         <td className="mb-5 mr-5  table-cell">{Data.comment_client || 'NA'}</td>
                                                                     </tr>
                                                                     <tr>
-                                                                        <td className="mb-5 mr-5 table-cell title">Cotrav Reply</td>
+                                                                        <td className="mb-5 mr-5 table-cell title">Vendor Reply</td>
                                                                         <td className="mb-5 mr-5 table-cell">{Data.taxi_model_name || 'NA'}</td>
                                                                     </tr>
                                                                 </tbody>
@@ -1405,12 +1407,12 @@ const ActiveUnassignBusDetail: React.FC = () => {
                                                                                 <td className="mb-5 mr-5 table-cell">{passenger.people_contact || 'NA'}</td>
                                                                             </tr>
                                                                             <tr>
-                                                                                    <td className="mb-5 mr-5 table-cell title">Allocated Budget</td>
-                                                                                    <td className="mb-5 mr-5 table-cell">{passenger.bus_budget || 'NA'}</td>
+                                                                                    <td className="mb-5 mr-5 table-cell title">Designation</td>
+                                                                                    <td className="mb-5 mr-5 table-cell">{passenger.desigantion || 'NA'}</td>
                                                                                 </tr>
                                                                                 <tr>
-                                                                                    <td className="mb-5 mr-5 table-cell title">Eligibility</td>
-                                                                                    <td className="mb-5 mr-5 table-cell">{passenger.bus_eligibilty || 'NA'}</td>
+                                                                                    <td className="mb-5 mr-5 table-cell title">Travel Policy</td>
+                                                                                    <td className="mb-5 mr-5 table-cell"></td>
                                                                                 </tr>
                                                                         </React.Fragment>
                                                                     ))}
@@ -1483,7 +1485,7 @@ const ActiveUnassignBusDetail: React.FC = () => {
                                                                 </tr>
                                                                 <tr>
                                                                     <td className="mb-5 mr-5 table-cell title">Preferred Boarding Point</td>
-                                                                    <td className="mb-5 mr-5 table-cell">{Data.boarding_point}</td>
+                                                                    <td className="mb-5 mr-5 table-cell">{Data.boarding_point || 'NA'}</td>
                                                                 </tr>
                                                                 <tr>
                                                                     <td className="mb-5 mr-5 table-cell title">Pickup Date | Time</td>
@@ -1563,7 +1565,7 @@ const ActiveUnassignBusDetail: React.FC = () => {
                                                                         <td className="mb-5 mr-5  table-cell">{Data.comment_client || 'NA'}</td>
                                                                     </tr>
                                                                     <tr>
-                                                                        <td className="mb-5 mr-5 table-cell title">Cotrav Reply</td>
+                                                                        <td className="mb-5 mr-5 table-cell title">Vendor Reply</td>
                                                                         <td className="mb-5 mr-5 table-cell">{Data.taxi_model_name || 'NA'}</td>
                                                                     </tr>
                                                                 </tbody>
@@ -1605,12 +1607,12 @@ const ActiveUnassignBusDetail: React.FC = () => {
                                                                                 <td className="mb-5 mr-5 table-cell">{passenger.people_contact || 'NA'}</td>
                                                                             </tr>
                                                                             <tr>
-                                                                                    <td className="mb-5 mr-5 table-cell title">Allocated Budget</td>
-                                                                                    <td className="mb-5 mr-5 table-cell">{passenger.bus_budget || 'NA'}</td>
+                                                                                    <td className="mb-5 mr-5 table-cell title">Designation</td>
+                                                                                    <td className="mb-5 mr-5 table-cell">{passenger.desigantion || 'NA'}</td>
                                                                                 </tr>
                                                                                 <tr>
-                                                                                    <td className="mb-5 mr-5 table-cell title">Eligibility</td>
-                                                                                    <td className="mb-5 mr-5 table-cell">{passenger.bus_eligibilty || 'NA'}</td>
+                                                                                    <td className="mb-5 mr-5 table-cell title">Travel Policy</td>
+                                                                                    <td className="mb-5 mr-5 table-cell"></td>
                                                                                 </tr>
                                                                         </React.Fragment>
                                                                     ))}
@@ -1691,7 +1693,7 @@ const ActiveUnassignBusDetail: React.FC = () => {
                                                                 </tr>
                                                                 <tr>
                                                                     <td className="mb-5 mr-5 table-cell title">Preferred Boarding Point</td>
-                                                                    <td className="mb-5 mr-5 table-cell">{Data.boarding_point}</td>
+                                                                    <td className="mb-5 mr-5 table-cell">{Data.boarding_point || 'NA'}</td>
                                                                 </tr>
                                                                 <tr>
                                                                     <td className="mb-5 mr-5 table-cell title">Pickup Date | Time</td>
@@ -1771,7 +1773,7 @@ const ActiveUnassignBusDetail: React.FC = () => {
                                                                         <td className="mb-5 mr-5  table-cell">{Data.comment_client || 'NA'}</td>
                                                                     </tr>
                                                                     <tr>
-                                                                        <td className="mb-5 mr-5 table-cell title">Cotrav Reply</td>
+                                                                        <td className="mb-5 mr-5 table-cell title">Vendor Reply</td>
                                                                         <td className="mb-5 mr-5 table-cell">{Data.taxi_model_name || 'NA'}</td>
                                                                     </tr>
                                                                 </tbody>
@@ -1813,12 +1815,12 @@ const ActiveUnassignBusDetail: React.FC = () => {
                                                                                 <td className="mb-5 mr-5 table-cell">{passenger.people_contact || 'NA'}</td>
                                                                             </tr>
                                                                             <tr>
-                                                                                    <td className="mb-5 mr-5 table-cell title">Allocated Budget</td>
-                                                                                    <td className="mb-5 mr-5 table-cell">{passenger.bus_budget || 'NA'}</td>
+                                                                                    <td className="mb-5 mr-5 table-cell title">Designation</td>
+                                                                                    <td className="mb-5 mr-5 table-cell">{passenger.desigantion || 'NA'}</td>
                                                                                 </tr>
                                                                                 <tr>
-                                                                                    <td className="mb-5 mr-5 table-cell title">Eligibility</td>
-                                                                                    <td className="mb-5 mr-5 table-cell">{passenger.bus_eligibilty || 'NA'}</td>
+                                                                                    <td className="mb-5 mr-5 table-cell title">Travel Policy</td>
+                                                                                    <td className="mb-5 mr-5 table-cell"></td>
                                                                                 </tr>
                                                                         </React.Fragment>
                                                                     ))}
@@ -1899,7 +1901,7 @@ const ActiveUnassignBusDetail: React.FC = () => {
                                                                 </tr>
                                                                 <tr>
                                                                     <td className="mb-5 mr-5 table-cell title">Preferred Boarding Point</td>
-                                                                    <td className="mb-5 mr-5 table-cell">{Data.boarding_point}</td>
+                                                                    <td className="mb-5 mr-5 table-cell">{Data.boarding_point || 'NA'}</td>
                                                                 </tr>
                                                                 <tr>
                                                                     <td className="mb-5 mr-5 table-cell title">Pickup Date | Time</td>
@@ -1979,7 +1981,7 @@ const ActiveUnassignBusDetail: React.FC = () => {
                                                                         <td className="mb-5 mr-5  table-cell">{Data.comment_client || 'NA'}</td>
                                                                     </tr>
                                                                     <tr>
-                                                                        <td className="mb-5 mr-5 table-cell title">Cotrav Reply</td>
+                                                                        <td className="mb-5 mr-5 table-cell title">Vendor Reply</td>
                                                                         <td className="mb-5 mr-5 table-cell">{Data.taxi_model_name || 'NA'}</td>
                                                                     </tr>
                                                                 </tbody>
@@ -2021,12 +2023,12 @@ const ActiveUnassignBusDetail: React.FC = () => {
                                                                                 <td className="mb-5 mr-5 table-cell">{passenger.people_contact || 'NA'}</td>
                                                                             </tr>
                                                                             <tr>
-                                                                                    <td className="mb-5 mr-5 table-cell title">Allocated Budget</td>
-                                                                                    <td className="mb-5 mr-5 table-cell">{passenger.bus_budget || 'NA'}</td>
+                                                                                    <td className="mb-5 mr-5 table-cell title">Designation</td>
+                                                                                    <td className="mb-5 mr-5 table-cell">{passenger.desigantion || 'NA'}</td>
                                                                                 </tr>
                                                                                 <tr>
-                                                                                    <td className="mb-5 mr-5 table-cell title">Eligibility</td>
-                                                                                    <td className="mb-5 mr-5 table-cell">{passenger.bus_eligibilty || 'NA'}</td>
+                                                                                    <td className="mb-5 mr-5 table-cell title">Travel Policy</td>
+                                                                                    <td className="mb-5 mr-5 table-cell"></td>
                                                                                 </tr>
                                                                         </React.Fragment>
                                                                     ))}
@@ -2107,7 +2109,7 @@ const ActiveUnassignBusDetail: React.FC = () => {
                                                                 </tr>
                                                                 <tr>
                                                                     <td className="mb-5 mr-5 table-cell title">Preferred Boarding Point</td>
-                                                                    <td className="mb-5 mr-5 table-cell">{Data.boarding_point}</td>
+                                                                    <td className="mb-5 mr-5 table-cell">{Data.boarding_point || 'NA'}</td>
                                                                 </tr>
                                                                 <tr>
                                                                     <td className="mb-5 mr-5 table-cell title">Pickup Date | Time</td>
@@ -2187,7 +2189,7 @@ const ActiveUnassignBusDetail: React.FC = () => {
                                                                         <td className="mb-5 mr-5  table-cell">{Data.comment_client || 'NA'}</td>
                                                                     </tr>
                                                                     <tr>
-                                                                        <td className="mb-5 mr-5 table-cell title">Cotrav Reply</td>
+                                                                        <td className="mb-5 mr-5 table-cell title">Vendor Reply</td>
                                                                         <td className="mb-5 mr-5 table-cell">{Data.taxi_model_name || 'NA'}</td>
                                                                     </tr>
                                                                 </tbody>
@@ -2229,12 +2231,12 @@ const ActiveUnassignBusDetail: React.FC = () => {
                                                                                 <td className="mb-5 mr-5 table-cell">{passenger.people_contact || 'NA'}</td>
                                                                             </tr>
                                                                             <tr>
-                                                                                    <td className="mb-5 mr-5 table-cell title">Allocated Budget</td>
-                                                                                    <td className="mb-5 mr-5 table-cell">{passenger.bus_budget || 'NA'}</td>
+                                                                                    <td className="mb-5 mr-5 table-cell title">Designation</td>
+                                                                                    <td className="mb-5 mr-5 table-cell">{passenger.desigantion || 'NA'}</td>
                                                                                 </tr>
                                                                                 <tr>
-                                                                                    <td className="mb-5 mr-5 table-cell title">Eligibility</td>
-                                                                                    <td className="mb-5 mr-5 table-cell">{passenger.bus_eligibilty || 'NA'}</td>
+                                                                                    <td className="mb-5 mr-5 table-cell title">Travel Policy</td>
+                                                                                    <td className="mb-5 mr-5 table-cell"></td>
                                                                                 </tr>
                                                                         </React.Fragment>
                                                                     ))}
@@ -2315,7 +2317,7 @@ const ActiveUnassignBusDetail: React.FC = () => {
                                                                 </tr>
                                                                 <tr>
                                                                     <td className="mb-5 mr-5 table-cell title">Preferred Boarding Point</td>
-                                                                    <td className="mb-5 mr-5 table-cell">{Data.boarding_point}</td>
+                                                                    <td className="mb-5 mr-5 table-cell">{Data.boarding_point || 'NA'}</td>
                                                                 </tr>
                                                                 <tr>
                                                                     <td className="mb-5 mr-5 table-cell title">Pickup Date | Time</td>
@@ -2395,7 +2397,7 @@ const ActiveUnassignBusDetail: React.FC = () => {
                                                                         <td className="mb-5 mr-5  table-cell">{Data.comment_client || 'NA'}</td>
                                                                     </tr>
                                                                     <tr>
-                                                                        <td className="mb-5 mr-5 table-cell title">Cotrav Reply</td>
+                                                                        <td className="mb-5 mr-5 table-cell title">Vendor Reply</td>
                                                                         <td className="mb-5 mr-5 table-cell">{Data.taxi_model_name || 'NA'}</td>
                                                                     </tr>
                                                                 </tbody>
@@ -2437,12 +2439,12 @@ const ActiveUnassignBusDetail: React.FC = () => {
                                                                                 <td className="mb-5 mr-5 table-cell">{passenger.people_contact || 'NA'}</td>
                                                                             </tr>
                                                                             <tr>
-                                                                                    <td className="mb-5 mr-5 table-cell title">Allocated Budget</td>
-                                                                                    <td className="mb-5 mr-5 table-cell">{passenger.bus_budget || 'NA'}</td>
+                                                                                    <td className="mb-5 mr-5 table-cell title">Designation</td>
+                                                                                    <td className="mb-5 mr-5 table-cell">{passenger.desigantion || 'NA'}</td>
                                                                                 </tr>
                                                                                 <tr>
-                                                                                    <td className="mb-5 mr-5 table-cell title">Eligibility</td>
-                                                                                    <td className="mb-5 mr-5 table-cell">{passenger.bus_eligibilty || 'NA'}</td>
+                                                                                    <td className="mb-5 mr-5 table-cell title">Travel Policy</td>
+                                                                                    <td className="mb-5 mr-5 table-cell"></td>
                                                                                 </tr>
                                                                         </React.Fragment>
                                                                     ))}
@@ -2523,7 +2525,7 @@ const ActiveUnassignBusDetail: React.FC = () => {
                                                                 </tr>
                                                                 <tr>
                                                                     <td className="mb-5 mr-5 table-cell title">Preferred Boarding Point</td>
-                                                                    <td className="mb-5 mr-5 table-cell">{Data.boarding_point}</td>
+                                                                    <td className="mb-5 mr-5 table-cell">{Data.boarding_point || 'NA'}</td>
                                                                 </tr>
                                                                 <tr>
                                                                     <td className="mb-5 mr-5 table-cell title">Pickup Date | Time</td>
@@ -2603,7 +2605,7 @@ const ActiveUnassignBusDetail: React.FC = () => {
                                                                         <td className="mb-5 mr-5  table-cell">{Data.comment_client || 'NA'}</td>
                                                                     </tr>
                                                                     <tr>
-                                                                        <td className="mb-5 mr-5 table-cell title">Cotrav Reply</td>
+                                                                        <td className="mb-5 mr-5 table-cell title">Vendor Reply</td>
                                                                         <td className="mb-5 mr-5 table-cell">{Data.taxi_model_name || 'NA'}</td>
                                                                     </tr>
                                                                 </tbody>
@@ -2645,12 +2647,12 @@ const ActiveUnassignBusDetail: React.FC = () => {
                                                                                 <td className="mb-5 mr-5 table-cell">{passenger.people_contact || 'NA'}</td>
                                                                             </tr>
                                                                             <tr>
-                                                                                    <td className="mb-5 mr-5 table-cell title">Allocated Budget</td>
-                                                                                    <td className="mb-5 mr-5 table-cell">{passenger.bus_budget || 'NA'}</td>
+                                                                                    <td className="mb-5 mr-5 table-cell title">Designation</td>
+                                                                                    <td className="mb-5 mr-5 table-cell">{passenger.desigantion || 'NA'}</td>
                                                                                 </tr>
                                                                                 <tr>
-                                                                                    <td className="mb-5 mr-5 table-cell title">Eligibility</td>
-                                                                                    <td className="mb-5 mr-5 table-cell">{passenger.bus_eligibilty || 'NA'}</td>
+                                                                                    <td className="mb-5 mr-5 table-cell title">Travel Policy</td>
+                                                                                    <td className="mb-5 mr-5 table-cell"></td>
                                                                                 </tr>
                                                                         </React.Fragment>
                                                                     ))}
@@ -2916,12 +2918,12 @@ const ActiveUnassignBusDetail: React.FC = () => {
                                                                                 <td className="mb-5 mr-5 table-cell">{passenger.people_contact || 'NA'}</td>
                                                                             </tr>
                                                                             <tr>
-                                                                                    <td className="mb-5 mr-5 table-cell title">Allocated Budget</td>
-                                                                                    <td className="mb-5 mr-5 table-cell">{passenger.bus_budget || 'NA'}</td>
+                                                                                    <td className="mb-5 mr-5 table-cell title">Designation</td>
+                                                                                    <td className="mb-5 mr-5 table-cell">{passenger.desigantion || 'NA'}</td>
                                                                                 </tr>
                                                                                 <tr>
-                                                                                    <td className="mb-5 mr-5 table-cell title">Eligibility</td>
-                                                                                    <td className="mb-5 mr-5 table-cell">{passenger.bus_eligibilty || 'NA'}</td>
+                                                                                    <td className="mb-5 mr-5 table-cell title">Travel Policy</td>
+                                                                                    <td className="mb-5 mr-5 table-cell"></td>
                                                                                 </tr>
                                                                             <tr>
                                                                                 <td className="mb-5 mr-5 table-cell title">Seat Number</td>
@@ -2978,7 +2980,7 @@ const ActiveUnassignBusDetail: React.FC = () => {
                                                                         <td className="mb-5 mr-5 table-cell">{Data.comment_client || 'NA'}</td>
                                                                     </tr>
                                                                     <tr>
-                                                                        <td className="mb-5 mr-5 table-cell title">Cotrav Reply</td>
+                                                                        <td className="mb-5 mr-5 table-cell title">Vendor Reply</td>
                                                                         <td className="mb-5 mr-5 table-cell">{Data.taxivaxi_comment || 'NA'}</td>
                                                                     </tr>
                                                                 </tbody>

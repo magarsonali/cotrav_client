@@ -24,6 +24,7 @@ interface Passenger {
     id: string;
     budget:string;
     flight_eligibility:string;
+    desigantion:string;
     // Add other properties if needed
 }
 interface PackageData {
@@ -738,11 +739,11 @@ const ActiveUnassignedFlightDetail: React.FC = () => {
                                                                             <td className="mb-5 mr-5 table-cell">{passenger.people_contact || 'NA'}</td>
                                                                         </tr>
                                                                         <tr>
-                                                                            <td className="mb-5 mr-5 table-cell title">Allocated Budget</td>
-                                                                            <td className="mb-5 mr-5 table-cell">{passenger.budget || 'NA'}</td>
+                                                                            <td className="mb-5 mr-5 table-cell title">Designation</td>
+                                                                            <td className="mb-5 mr-5 table-cell">{passenger.desigantion || 'NA'}</td>
                                                                         </tr>
                                                                         <tr>
-                                                                            <td className="mb-5 mr-5 table-cell title">Eligibility</td>
+                                                                            <td className="mb-5 mr-5 table-cell title">Travel Policy</td>
                                                                             <td className="mb-5 mr-5 table-cell">{passenger.flight_eligibility || 'NA'}</td>
                                                                         </tr>
                                                                     </React.Fragment>
@@ -927,11 +928,11 @@ const ActiveUnassignedFlightDetail: React.FC = () => {
                                                                             <td className="mb-5 mr-5 table-cell">{passenger.people_contact || 'NA'}</td>
                                                                         </tr>
                                                                         <tr>
-                                                                            <td className="mb-5 mr-5 table-cell title">Allocated Budget</td>
-                                                                            <td className="mb-5 mr-5 table-cell">{passenger.budget || 'NA'}</td>
+                                                                            <td className="mb-5 mr-5 table-cell title">Designation</td>
+                                                                            <td className="mb-5 mr-5 table-cell">{passenger.desigantion || 'NA'}</td>
                                                                         </tr>
                                                                         <tr>
-                                                                            <td className="mb-5 mr-5 table-cell title">Eligibility</td>
+                                                                            <td className="mb-5 mr-5 table-cell title">Travel Policy</td>
                                                                             <td className="mb-5 mr-5 table-cell">{passenger.flight_eligibility || 'NA'}</td>
                                                                         </tr>
                                                                     </React.Fragment>
@@ -1116,11 +1117,11 @@ const ActiveUnassignedFlightDetail: React.FC = () => {
                                                                             <td className="mb-5 mr-5 table-cell">{passenger.people_contact || 'NA'}</td>
                                                                         </tr>
                                                                         <tr>
-                                                                            <td className="mb-5 mr-5 table-cell title">Allocated Budget</td>
-                                                                            <td className="mb-5 mr-5 table-cell">{passenger.budget || 'NA'}</td>
+                                                                            <td className="mb-5 mr-5 table-cell title">Designation</td>
+                                                                            <td className="mb-5 mr-5 table-cell">{passenger.desigantion || 'NA'}</td>
                                                                         </tr>
                                                                         <tr>
-                                                                            <td className="mb-5 mr-5 table-cell title">Eligibility</td>
+                                                                            <td className="mb-5 mr-5 table-cell title">Travel Policy</td>
                                                                             <td className="mb-5 mr-5 table-cell">{passenger.flight_eligibility || 'NA'}</td>
                                                                         </tr>
                                                                     </React.Fragment>
@@ -1297,11 +1298,11 @@ const ActiveUnassignedFlightDetail: React.FC = () => {
                                                                             <td className="mb-5 mr-5 table-cell">{passenger.people_contact || 'NA'}</td>
                                                                         </tr>
                                                                         <tr>
-                                                                            <td className="mb-5 mr-5 table-cell title">Allocated Budget</td>
-                                                                            <td className="mb-5 mr-5 table-cell">{passenger.budget || 'NA'}</td>
+                                                                            <td className="mb-5 mr-5 table-cell title">Designation</td>
+                                                                            <td className="mb-5 mr-5 table-cell">{passenger.desigantion || 'NA'}</td>
                                                                         </tr>
                                                                         <tr>
-                                                                            <td className="mb-5 mr-5 table-cell title">Eligibility</td>
+                                                                            <td className="mb-5 mr-5 table-cell title">Travel Policy</td>
                                                                             <td className="mb-5 mr-5 table-cell">{passenger.flight_eligibility || 'NA'}</td>
                                                                         </tr>
 
@@ -1478,7 +1479,7 @@ const ActiveUnassignedFlightDetail: React.FC = () => {
                                                                     <td className="mb-5 mr-5 table-cell">{Data.comment_client || 'NA'}</td>
                                                                 </tr>
                                                                 <tr>
-                                                                    <td className="mb-5 mr-5 table-cell title">Cotrav Reply</td>
+                                                                    <td className="mb-5 mr-5 table-cell title">Vendor Reply</td>
                                                                     <td className="mb-5 mr-5 table-cell">{Data.taxivaxi_comment || 'NA'}</td>
                                                                 </tr>
                                                             </tbody>
@@ -1688,11 +1689,11 @@ const ActiveUnassignedFlightDetail: React.FC = () => {
                                                                             <td className="mb-5 mr-5 table-cell">{passenger.people_contact || 'NA'}</td>
                                                                         </tr>
                                                                         <tr>
-                                                                            <td className="mb-5 mr-5 table-cell title">Allocated Budget</td>
-                                                                            <td className="mb-5 mr-5 table-cell">{passenger.budget || 'NA'}</td>
+                                                                            <td className="mb-5 mr-5 table-cell title">Designation</td>
+                                                                            <td className="mb-5 mr-5 table-cell">{passenger.desigantion || 'NA'}</td>
                                                                         </tr>
                                                                         <tr>
-                                                                            <td className="mb-5 mr-5 table-cell title">Eligibility</td>
+                                                                            <td className="mb-5 mr-5 table-cell title">Travel Policy</td>
                                                                             <td className="mb-5 mr-5 table-cell">{passenger.flight_eligibility || 'NA'}</td>
                                                                         </tr>
 
@@ -1971,7 +1972,7 @@ const ActiveUnassignedFlightDetail: React.FC = () => {
                                                                     <td className="mb-5 mr-5 table-cell">{Data.comment_client || 'NA'}</td>
                                                                 </tr>
                                                                 <tr>
-                                                                    <td className="mb-5 mr-5 table-cell title ">Cotrav Reply</td>
+                                                                    <td className="mb-5 mr-5 table-cell title ">Vendor Reply</td>
                                                                     <td className="mb-5 mr-5 table-cell">{Data.comment_taxivaxi || 'NA'}</td>
                                                                 </tr>
                                                             </tbody>
@@ -2014,11 +2015,11 @@ const ActiveUnassignedFlightDetail: React.FC = () => {
                                                                             <td className="mb-5 mr-5 table-cell">{passenger.people_contact || 'NA'}</td>
                                                                         </tr>
                                                                         <tr>
-                                                                            <td className="mb-5 mr-5 table-cell title">Allocated Budget</td>
-                                                                            <td className="mb-5 mr-5 table-cell">{passenger.budget || 'NA'}</td>
+                                                                            <td className="mb-5 mr-5 table-cell title">Designation</td>
+                                                                            <td className="mb-5 mr-5 table-cell">{passenger.desigantion || 'NA'}</td>
                                                                         </tr>
                                                                         <tr>
-                                                                            <td className="mb-5 mr-5 table-cell title">Eligibility</td>
+                                                                            <td className="mb-5 mr-5 table-cell title">Travel Policy</td>
                                                                             <td className="mb-5 mr-5 table-cell">{passenger.flight_eligibility || 'NA'}</td>
                                                                         </tr>
 
@@ -2172,11 +2173,11 @@ const ActiveUnassignedFlightDetail: React.FC = () => {
                                                                             <td className="mb-5 mr-5 table-cell">{passenger.people_contact || 'NA'}</td>
                                                                         </tr>
                                                                         <tr>
-                                                                            <td className="mb-5 mr-5 table-cell title">Allocated Budget</td>
-                                                                            <td className="mb-5 mr-5 table-cell">{passenger.budget || 'NA'}</td>
+                                                                            <td className="mb-5 mr-5 table-cell title">Designation</td>
+                                                                            <td className="mb-5 mr-5 table-cell">{passenger.desigantion || 'NA'}</td>
                                                                         </tr>
                                                                         <tr>
-                                                                            <td className="mb-5 mr-5 table-cell title">Eligibility</td>
+                                                                            <td className="mb-5 mr-5 table-cell title">Travel Policy</td>
                                                                             <td className="mb-5 mr-5 table-cell">{passenger.flight_eligibility || 'NA'}</td>
                                                                         </tr>
                                                                     </React.Fragment>

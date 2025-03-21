@@ -2202,7 +2202,7 @@ const RatingWithFeedback: React.FC<RatingWithFeedbackProps> = ({ value, feedback
                             },
                             {
                               accessor: 'status_taxivaxi',
-                              title: 'Cotrav Status',
+                              title: 'Vendor Status',
                               sortable: true, render: (rowData) => {
                                 const isMobileView = window.innerWidth <= 768; // adjust the breakpoint value as needed
                                 const CotravStatus = () => {
@@ -2215,7 +2215,7 @@ const RatingWithFeedback: React.FC<RatingWithFeedbackProps> = ({ value, feedback
                                 if (isMobileView) {
                                   return (
                                     <div className="table-row">
-                                      <span className="label">Cotrav Status</span>
+                                      <span className="label">Vendor Status</span>
                                       <span className="data" >{CotravStatus()}</span>
                                     </div>
                                   );
@@ -2702,7 +2702,7 @@ const RatingWithFeedback: React.FC<RatingWithFeedbackProps> = ({ value, feedback
                             },
                             {
                               accessor: 'status_taxivaxi',
-                              title: 'Cotrav Status',
+                              title: 'Vendor Status',
                               sortable: true, render: (rowData) => {
                                 const isMobileView = window.innerWidth <= 768; // adjust the breakpoint value as needed
                                 const CotravStatus = () => {
@@ -2717,7 +2717,7 @@ const RatingWithFeedback: React.FC<RatingWithFeedbackProps> = ({ value, feedback
                                 if (isMobileView) {
                                   return (
                                     <div className="table-row">
-                                      <span className="label">Cotrav Status</span>
+                                      <span className="label">Vendor Status</span>
                                       <span className="data" >{CotravStatus()}</span>
                                     </div>
                                   );
@@ -2984,7 +2984,7 @@ const RatingWithFeedback: React.FC<RatingWithFeedbackProps> = ({ value, feedback
                             },
                             {
                               accessor: 'status_taxivaxi',
-                              title: 'Cotrav Status',
+                              title: 'Vendor Status',
                               sortable: true, render: (rowData) => {
                                 const isMobileView = window.innerWidth <= 768; // adjust the breakpoint value as needed
                                 const CotravStatus = () => {
@@ -2997,7 +2997,7 @@ const RatingWithFeedback: React.FC<RatingWithFeedbackProps> = ({ value, feedback
                                 if (isMobileView) {
                                   return (
                                     <div className="table-row">
-                                      <span className="label">Cotrav Status</span>
+                                      <span className="label">Vendor Status</span>
                                       <span className="data" >{CotravStatus()}</span>
                                     </div>
                                   );

@@ -1901,7 +1901,7 @@ const Flight: React.FC = () => {
                                                         },
                                                         {
                                                             accessor: 'status_taxivaxi',
-                                                            title: 'Cotrav Status',
+                                                            title: 'Vendor Status',
                                                             sortable: true,
                                                             render: (rowData) => {
                                                                 const isMobileView = window.innerWidth <= 768;
@@ -1915,7 +1915,7 @@ const Flight: React.FC = () => {
                                                                 if (isMobileView) {
                                                                     return (
                                                                         <div className="table-row">
-                                                                            <span className="label">Cotrav Status</span>
+                                                                            <span className="label">Vendor Status</span>
                                                                             <span className="data" >
                                                                                 {CotravStatus()}
                                                                             </span>
@@ -2468,7 +2468,7 @@ const Flight: React.FC = () => {
                                                         },
                                                         {
                                                             accessor: 'status_taxivaxi',
-                                                            title: 'Cotrav Status',
+                                                            title: 'Vendor Status',
                                                             sortable: true,
                                                             render: (rowData) => {
                                                                 const isMobileView = window.innerWidth <= 768;
@@ -2484,7 +2484,7 @@ const Flight: React.FC = () => {
                                                                 if (isMobileView) {
                                                                     return (
                                                                         <div className="table-row">
-                                                                            <span className="label">Cotrav Status</span>
+                                                                            <span className="label">Vendor Status</span>
                                                                             <span className="data" >
                                                                                 {CotravStatus()}
                                                                             </span>
@@ -2746,7 +2746,7 @@ const Flight: React.FC = () => {
                                                         },
                                                         {
                                                             accessor: 'status_taxivaxi',
-                                                            title: 'Cotrav Status',
+                                                            title: 'Vendor Status',
                                                             sortable: true,
                                                             render: (rowData) => {
                                                                 const isMobileView = window.innerWidth <= 768;
@@ -2760,7 +2760,7 @@ const Flight: React.FC = () => {
                                                                 if (isMobileView) {
                                                                     return (
                                                                         <div className="table-row">
-                                                                            <span className="label">Cotrav Status</span>
+                                                                            <span className="label">Vendor Status</span>
                                                                             <span className="data" >
                                                                                 {CotravStatus()}
                                                                             </span>
