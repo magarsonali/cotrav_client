@@ -1667,8 +1667,8 @@ const Hotel: React.FC = () => {
                                                         <tr className="theme_color-200" style={{ fontSize: '12px' }}>
                                                             <th className="border border-gray-300  theme_color text-white px-1 py-1 ">Select</th>
                                                             <th className="border border-gray-300 theme_color text-white px-2 py-2 ">Hotel Name</th>
-                                                            <th className="border border-gray-300  theme_color text-white px-2 py-2 ">Check In Date | Time</th>
-                                                            <th className="border border-gray-300 theme_color text-white px-2 py-2 ">Check Out Date | Time</th>
+                                                            <th className="border border-gray-300  theme_color text-white px-2 py-2 ">Address</th>
+                                                            {/* <th className="border border-gray-300 theme_color text-white px-2 py-2 ">Check Out Date | Time</th> */}
                                                             <th className="border border-gray-300 theme_color text-white px-2 py-2 ">Base Fare</th>
                                                             <th className="border border-gray-300 theme_color text-white px-2 py-2 ">Tax</th>
                                                             <th className="border border-gray-300 theme_color text-white px-2 py-2 ">Total Fare</th>
@@ -1706,13 +1706,12 @@ const Hotel: React.FC = () => {
 
                                                                             <div className="ml-2">
                                                                                 {Hotels.hotel_name}
-                                                                                <br />
-                                                                                Address: {Hotels.hotel_address}
+                                                                               
                                                                             </div>
                                                                         </div>
                                                                     </td>
-                                                                    <td className="border border-gray-300 text-xs px-2 py-2 align-justify">{formatDate(Hotels.checkin_date)}</td>
-                                                                    <td className="border border-gray-300 text-xs px-2 py-2 align-justify">{formatDate(Hotels.checkout_date)}</td>
+                                                                    <td className="border border-gray-300 text-xs px-2 py-2 align-justify">{Hotels.hotel_address}</td>
+                                                                    {/* <td className="border border-gray-300 text-xs px-2 py-2 align-justify">{formatDate(Hotels.checkout_date)}</td> */}
                                                                     <td className="border border-gray-300 text-xs px-2 py-2 align-justify">
                                                                         {(() => {
                                                                             try {
