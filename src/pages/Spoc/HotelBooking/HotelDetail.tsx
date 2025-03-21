@@ -1340,11 +1340,11 @@ const ActveUnassignHotelDetail: React.FC = () => {
                                                             <tbody>
                                                                 {policydata.map((Policy, index) => (
                                                                     <tr key={index} className="hover:bg-gray-50">
-                                                                        <td className="border border-gray-300 text-xs px-4 py-2">{Policy.hotel_eligibility_tier}</td>
-                                                                        <td className="border border-gray-300 text-xs px-4 py-2">{Policy.hotel_city_names}</td>
-                                                                        <td className="border border-gray-300 text-xs px-4 py-2">{Policy.hotel_categories}</td>
-                                                                        <td className="border border-gray-300 text-xs px-4 py-2">{Policy.hotel_eligibility_meal}</td>
-                                                                        <td className="border border-gray-300 text-xs px-4 py-2">{Policy.hotel_budget}</td>
+                                                                        <td className="border border-gray-300 text-xs px-4 py-2">{Policy.hotel_eligibility_tier||'NA'}</td>
+                                                                        <td className="border border-gray-300 text-xs px-4 py-2">{Policy.hotel_city_names||'NA'}</td>
+                                                                        <td className="border border-gray-300 text-xs px-4 py-2">{Policy.hotel_categories||'NA'}</td>
+                                                                        <td className="border border-gray-300 text-xs px-4 py-2">{Policy.hotel_eligibility_meal||'NA'}</td>
+                                                                        <td className="border border-gray-300 text-xs px-4 py-2">{Policy.hotel_budget||'NA'}</td>
                                                                     </tr>
                                                                 ))}
                                                             </tbody>
