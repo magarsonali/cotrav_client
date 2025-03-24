@@ -600,8 +600,8 @@ const ActiveUnassignHotelDetail: React.FC = () => {
 
         steps.push(
             <div className="timeline-step timeline" key="booking">
-                <FontAwesomeIcon icon={faCheckCircle} fill='Green' style={{ height: '30px', color: '#785eff' }} />
-                <div className="timeline-circle mt-2" style={{ color: '#785eff' }}>Booking Initiated</div>
+                <FontAwesomeIcon icon={faCheckCircle} fill='Green' className='color-text' style={{ height: '30px'}} />
+                <div className="timeline-circle color-text mt-2" >Booking Initiated</div>
                 <div className="timeline-text">{formatDate(Data?.booking_date || 'NA')}</div>
             </div>
         );

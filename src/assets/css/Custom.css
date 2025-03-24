@@ -241,7 +241,10 @@ tr {
     font-size: 12px !important;
     /* border: 1px solid  !important; */
 }
-
+.select-input{
+    width:80%  !important;
+    height:35px !important;
+}
 .border {
     border-left: 1px solid #E5E7E9 !important;
     /* Left border */
@@ -1209,4 +1212,7 @@ label {
 }
 .flatpickr-months, .flatpickr-weekdays{
     background-color: var(--variable--body--maincolor) !important ;
+}
+.css-1dimb5e-singleValue{
+    font-size: 10px !important;
 }

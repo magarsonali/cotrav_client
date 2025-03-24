@@ -21,6 +21,7 @@ import Select, { ActionMeta, MultiValue, StylesConfig } from 'react-select';
 import * as XLSX from 'xlsx';
 import IconUser from '../../components/Icon/IconUser';
 import useAuth from '../UseAuth';
+import CreatableSelect from "react-select/creatable";
 
 interface RowData {
     [key: string]: string;
@@ -258,7 +259,7 @@ const Employee: React.FC = () => {
     }));
     
     const [designation, setdesignation] = useState<DesignationOptions[]>([]);
-    const [selectedDesignationId, setSelectedDesignationId] = useState<string|null>(null);
+    const [selectedDesignationId, setSelectedDesignationId] = useState<any|null>(null);
     useEffect(() => {
         fetchdesignationData();
     }, []);
@@ -293,10 +294,15 @@ const Employee: React.FC = () => {
             console.error('Error fetching Spocs:', error);
         }
     };
-    const handledesignation = (selectedOption: DesignationOptions | null) => {
-        setSelectedDesignationId(selectedOption ? selectedOption.value : null);// Update the selected designation ID
-        console.log('Selected Designation ID:', selectedOption ? selectedOption.value : null); // Log the selected ID
+    const handledesignation = (selectedOption:any | null) => {
+        setSelectedDesignationId(selectedOption);// Update the selected designation ID
+        console.log(selectedOption ? selectedOption.value : selectedOption); // Log the selected ID
     };
+    const handleCreateDesignation = (inputValue: string) => {
+        const newOption = { value: inputValue, label: inputValue };
+        setdesignation((prev) => [...prev, newOption]); // Add new option to state
+        handledesignation(newOption); // Select newly created option
+      };
     // Function to fetch cities
     const [PickupOptions, setPickupOptions] = useState<PickupOption[]>([]);
     const fetchCities = async () => {
@@ -437,7 +443,12 @@ const Employee: React.FC = () => {
                 formData.append('home_city', inputValues.Location);
                 formData.append('aadhar_card_number', inputValues.aadhar_card_number);
                 formData.append('is_active', inputValues.is_active);
-                formData.append('designation_id',selectedDesignationId||inputValues.designation[0] );
+                if(selectedDesignationId?.value){
+                    formData.append('designation_id',selectedDesignationId||inputValues.designation[0] );
+                }
+                else{
+                    formData.append('designation_name',selectedDesignationId ||'')
+                }
                 const hasBookingAccess =
                 selectedIds.length > 0
                     ? selectedIds // Use updated values if selected
@@ -565,6 +576,20 @@ const Employee: React.FC = () => {
         if (!validateForm()) return;
 
         try {
+            const confirmation = await Swal.fire({
+                title: 'Add New Employee',
+                html: '<span style="color:green">Are you sure you want to add new employee ?</span>',
+                // text: 'Are you sure you want to add New Employee ?',
+                // icon: 'warning',
+                showCancelButton: true,
+                confirmButtonColor: '#008000',
+                cancelButtonColor: '#3085d6',
+                confirmButtonText: 'Add',
+                customClass: 'sweet-alerts',
+            });
+            if (!confirmation.isConfirmed) {
+                return;
+            }
             if (access_token) {
                 const formData = new URLSearchParams();
                 formData.append('access_token', access_token);
@@ -578,7 +603,12 @@ const Employee: React.FC = () => {
                 formData.append('gender', inputValues.gender);
                 formData.append('home_city', inputValues.Location);
                 formData.append('aadhar_card_number', inputValues.aadhar_card_number);
-                formData.append('designation_id',selectedDesignationId || '');
+                console.log(!selectedDesignationId?.__isNew__)
+                if(!selectedDesignationId?.__isNew__)
+                    formData.append('designation_id',selectedDesignationId.value ||'' );
+                else
+                    formData.append('designation_name',selectedDesignationId.value ||'')
+                
                 // const servviceid={selectedIds}
                 // console.log(servviceid)
                 formData.append('has_booking_access', JSON.stringify(selectedIds));
@@ -586,7 +616,7 @@ const Employee: React.FC = () => {
                 // formData.append('designation',inputValues.designation);
                 // formData.append('department',inputValues.department);
                 // formData.append('band',inputValues.band);
-                // console.log(formData.toString());
+                console.log(formData.toString());
                 const response = await fetch(`${API_BASE_URL}/addPeople`, {
                     method: 'POST',
                     headers: {
@@ -595,17 +625,7 @@ const Employee: React.FC = () => {
                     body: formData.toString(),
                 });
                 const data = await response.json();
-                const confirmation = await Swal.fire({
-                    title: 'Add New Employee',
-                    html: '<span style="color:green">Are you sure you want to add new employee ?</span>',
-                    // text: 'Are you sure you want to add New Employee ?',
-                    // icon: 'warning',
-                    showCancelButton: true,
-                    confirmButtonColor: '#008000',
-                    cancelButtonColor: '#3085d6',
-                    confirmButtonText: 'Add',
-                    customClass: 'sweet-alerts',
-                });
+              
 
                 if (confirmation.isConfirmed) {
                     if (response.ok && data.success === '1') {
@@ -1060,14 +1080,15 @@ const Employee: React.FC = () => {
                                                     <label htmlFor="horizontalvalidtill" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                                         Designation
                                                     </label>
-                                                    <Select
+                                                    <CreatableSelect
                                                         id="horizontalvalidtill"
-                                                        className="Select input"
+                                                        className="select-input input"
                                                         options={designation} // Dropdown options
                                                         onChange={handledesignation}
-                                                        defaultValue={ designation.filter(option =>
-                                                            inputValues.designation.includes(option.value))}
-                                                       
+                                                        placeholder="Select or Type"
+                                                        isClearable
+                                                        // onCreateOption={handleCreateDesignation}
+                                                     
                                                     />
                                                 </div>
 
@@ -1115,7 +1136,7 @@ const Employee: React.FC = () => {
                                                         id="horizontalSpocid"
                                                         className="Select input"
                                                         options={spocOptions}
-                                                        onChange={(selectedOption) => handleInputChange('spoc_id', selectedOption?.value || inputValues.spoc_id)}
+                                                        onChange={(selectedOption :any) => handleInputChange('spoc_id', selectedOption?.value || inputValues.spoc_id)}
                                                         defaultInputValue={`${inputValues.spoc_name} (${inputValues.subgroup_name})`}
                                                         isClearable
 
@@ -1296,14 +1317,19 @@ const Employee: React.FC = () => {
                                                     <label htmlFor="horizontalvalidtill" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                                         Designation
                                                     </label>
-                                                    <Select
+                                                    <CreatableSelect
                                                         id="horizontaldesihnation"
-                                                        className="Select input"
+                                                        className=" select-input input"
                                                         options={designation} // Dropdown options
                                                         onChange={handledesignation}
-                                                        // onChange={(selectedOption) => handleInputChange('designation_id', selectedOption?.value || inputValues.designation_id)}
-                                                        
-                                                    // onChange={(e) => handleInputChange('designation', e.target.value)}
+                                                        placeholder="Select or Type"
+                                                        isClearable
+                                                        // onCreateOption={(inputValue :any) => {
+                                                        //     // Custom function to handle user input and create a new option
+                                                        //     const newOption = { value: inputValue, label: inputValue };
+                                                        //     handledesignation(newOption); // Call your existing function with new option
+                                                        // }}
+                                                     
                                                     />
                                                 </div>
 
@@ -1318,7 +1344,7 @@ const Employee: React.FC = () => {
                                                         id="horizontalSpocid"
                                                         className="Select input"
                                                         options={spocOptions}
-                                                        onChange={(selectedOption) => handleInputChange('spoc_id', selectedOption?.value || inputValues.spoc_id)}
+                                                        onChange={(selectedOption :any) => handleInputChange('spoc_id', selectedOption?.value || inputValues.spoc_id)}
                                                         // defaultInputValue={`${inputValues.spoc_name} (${inputValues.subgroup_name})`}
 
                                                         value={spocOptions.find((option) => option.value.toString() === inputValues.spoc_name)}

@@ -21,7 +21,8 @@ interface Passenger {
     seat_no: string;
     bus_budget:string;
     bus_eligibilty:string;
-    desigantion:string;
+    designation_name:string;
+    id:string;
     // Add other properties if needed
 }
 
@@ -122,6 +123,10 @@ type FeedbackDetails = {
     user_name: string;
     average_rating: string;
 }
+interface TravelPolicy {
+    bus_budget:string;
+    bus_eligibilty:string;
+}
 const ActveUnassignBustDetail: React.FC = () => {
     useAuth();
     const location = useLocation();
@@ -150,6 +155,8 @@ const ActveUnassignBustDetail: React.FC = () => {
     });
 
     const spoc_id = localStorage.getItem('spoc_id');
+    const [policydata, setPolicyData] = useState<TravelPolicy[]>([]);
+    const [modal4, setModal4] = useState(false);
     const [modal3, setModal3] = useState(false);
     const [modal2, setModal2] = useState(false);
     const [booking_ids, setBooking_id] = useState('');
@@ -797,6 +804,7 @@ const ActveUnassignBustDetail: React.FC = () => {
         setModal1(false);
         setModal2(false);
         setModal3(false);
+        setModal4(false);
         setInputValues({
             Comment: '',
         });
@@ -1037,6 +1045,30 @@ const ActveUnassignBustDetail: React.FC = () => {
             // alert("📋 Booking details copied!");
         }
     };
+       //Travel Policy
+       const TravelPolicy = async (id: string) => {
+        try {
+            const formData = new URLSearchParams();
+            // // const id ='13573';
+            // console.log(id);
+            formData.append('people_id', id);
+
+            const response = await fetch(`${API_BASE_URL}/bus/getBusTravelPolicyByPeople`, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/x-www-form-urlencoded',
+                },
+                body: formData.toString(),
+            });
+
+            const responseData = await response.json();
+            const Data = responseData.result;
+            setPolicyData(Data);
+            // console.log(Data);
+        } catch {
+
+        }
+    }
     return (
         <div className="panel">
 
@@ -1295,6 +1327,79 @@ const ActveUnassignBustDetail: React.FC = () => {
                             </Dialog>
                         </Transition>
                     </div>
+                    <div className="mb-1">
+                <Transition appear show={modal4} as={Fragment}>
+                    <Dialog as="div" open={modal4} onClose={() => setModal4(true)}>
+                        <Transition.Child
+                            as={Fragment}
+                            enter="ease-out duration-300"
+                            enterFrom="opacity-0"
+                            enterTo="opacity-100"
+                            leave="ease-in duration-200"
+                            leaveFrom="opacity-100"
+                            leaveTo="opacity-0"
+                        >
+                            <div className="fixed inset-0" />
+                        </Transition.Child>
+                        <div className="fixed inset-0 z-[999] overflow-y-auto bg-[black]/60">
+                            <div className="testste flex min-h-screen items-start justify-center px-4" style={{ width: '100%', margin: 'auto' }}>
+                                <Transition.Child
+                                    as={Fragment}
+                                    enter="ease-out duration-300"
+                                    enterFrom="opacity-0 scale-95"
+                                    enterTo="opacity-100 scale-100"
+                                    leave="ease-in duration-200"
+                                    leaveFrom="opacity-100 scale-100"
+                                    leaveTo="opacity-0 scale-95"
+                                >
+                                    <Dialog.Panel as="div" className="panel my-8 w-full max-w-md overflow-hidden rounded-lg border-0 p-0 text-black dark:text-white-dark">
+                                        <div className="flex items-center justify-between bg-[#fbfbfb] px-5 py-3 dark:bg-[#121c2c]">
+                                            <div className="text-sm font-bold">Bus Travel Policy</div>
+                                            <button type="button" className="text-white-dark hover:text-dark" style={{ color: 'red' }} onClick={() => handleClear()}>
+                                                <IconX />
+                                            </button>
+                                        </div>
+                                        <hr />
+                                        <div className="p-5 space-y-5">
+                                            <div className="overflow-x-auto">
+                                                <table className="table-auto w-full border-collapse border border-gray-300">
+                                                    {/* Table Header */}
+                                                    <thead>
+                                                        <tr className=" theme_color text-white">
+                                                            <th className="border border-gray-300 text-xs px-4 py-2">Sr No.</th>
+                                                            <th className="border border-gray-300 text-xs px-4 py-2">Allowed Class</th>
+                                                            <th className="border border-gray-300 text-xs px-4 py-2">Budget</th>
+                                                        </tr>
+                                                    </thead>
+                                                    {/* Table Body */}
+                                                    <tbody>
+                                                        {policydata.map((Policy, index) => (
+                                                            <tr key={index} className="hover:bg-gray-50">
+                                                                <td className="border border-gray-300 text-xs px-4 py-2">{index + 1}</td>
+                                                                <td className="border border-gray-300 text-xs px-4 py-2">{Policy.bus_eligibilty ||"NA"}</td>
+                                                                <td className="border border-gray-300 text-xs px-4 py-2">{Policy.bus_budget||"NA"}</td>
+                                                            </tr>
+                                                        ))}
+                                                    </tbody>
+                                                </table>
+                                            </div>
+                                            {/* Close Button */}
+
+                                            <div className="mt-8 flex items-center justify-end">
+                                                <button type="button" className="btn btn-danger" onClick={handleClear}>
+                                                    Close
+                                                </button>
+                                            </div>
+
+                                        </div>
+
+                                    </Dialog.Panel>
+                                </Transition.Child>
+                            </div>
+                        </div>
+                    </Dialog>
+                </Transition>
+            </div>
                 </>
             )}
             {Company.length > 0 && Company[0].status === '1' && renderNavigationButtons()}
@@ -1679,11 +1784,11 @@ const ActveUnassignBustDetail: React.FC = () => {
                                                                             </tr>
                                                                             <tr>
                                                                                     <td className="mb-5 mr-5 table-cell title">Designation</td>
-                                                                                    <td className="mb-5 mr-5 table-cell">{passenger.desigantion || 'NA'}</td>
+                                                                                    <td className="mb-5 mr-5 table-cell">{passenger.designation_name || 'NA'}</td>
                                                                                 </tr>
                                                                                 <tr>
                                                                                     <td className="mb-5 mr-5 table-cell title">Travel Policy</td>
-                                                                                    <td className="mb-5 mr-5 table-cell">{passenger.bus_eligibilty || 'NA'}</td>
+                                                                                    <td className="mb-5 mr-5 table-cell"><button className='btn button_color test2  btn-success' onClick={() => { TravelPolicy(passenger.id); setModal4(true) }}>Travel Policy</button></td>
                                                                                 </tr>
                                                                         </React.Fragment>
                                                                     ))}
@@ -2052,11 +2157,11 @@ const ActveUnassignBustDetail: React.FC = () => {
                                                                                 </tr>
                                                                                 <tr>
                                                                                     <td className="mb-5 mr-5 table-cell title">Designation</td>
-                                                                                    <td className="mb-5 mr-5 table-cell">{passenger.desigantion || 'NA'}</td>
+                                                                                    <td className="mb-5 mr-5 table-cell">{passenger.designation_name || 'NA'}</td>
                                                                                 </tr>
                                                                                 <tr>
                                                                                     <td className="mb-5 mr-5 table-cell title">Travel Policy</td>
-                                                                                    <td className="mb-5 mr-5 table-cell">{passenger.bus_eligibilty || 'NA'}</td>
+                                                                                    <td className="mb-5 mr-5 table-cell"><button className='btn button_color test2  btn-success' onClick={() => { TravelPolicy(passenger.id); setModal4(true) }}>Travel Policy</button></td>
                                                                                 </tr>
 
                                                                             </React.Fragment>
@@ -2262,11 +2367,11 @@ const ActveUnassignBustDetail: React.FC = () => {
                                                                             </tr>
                                                                             <tr>
                                                                                     <td className="mb-5 mr-5 table-cell title">Designation</td>
-                                                                                    <td className="mb-5 mr-5 table-cell">{passenger.desigantion || 'NA'}</td>
+                                                                                    <td className="mb-5 mr-5 table-cell">{passenger.designation_name || 'NA'}</td>
                                                                                 </tr>
                                                                                 <tr>
                                                                                     <td className="mb-5 mr-5 table-cell title">Travel Policy</td>
-                                                                                    <td className="mb-5 mr-5 table-cell">{passenger.bus_eligibilty || 'NA'}</td>
+                                                                                    <td className="mb-5 mr-5 table-cell"><button className='btn button_color test2  btn-success' onClick={() => { TravelPolicy(passenger.id); setModal4(true) }}>Travel Policy</button></td>
                                                                                 </tr>
                                                                         </React.Fragment>
                                                                     ))}
@@ -2490,11 +2595,11 @@ const ActveUnassignBustDetail: React.FC = () => {
                                                                             </tr>
                                                                             <tr>
                                                                                     <td className="mb-5 mr-5 table-cell title">Designation</td>
-                                                                                    <td className="mb-5 mr-5 table-cell">{passenger.desigantion || 'NA'}</td>
+                                                                                    <td className="mb-5 mr-5 table-cell">{passenger.designation_name || 'NA'}</td>
                                                                                 </tr>
                                                                                 <tr>
                                                                                     <td className="mb-5 mr-5 table-cell title">Travel Policy</td>
-                                                                                    <td className="mb-5 mr-5 table-cell">{passenger.bus_eligibilty || 'NA'}</td>
+                                                                                    <td className="mb-5 mr-5 table-cell"><button className='btn button_color test2  btn-success' onClick={() => { TravelPolicy(passenger.id); setModal4(true) }}>Travel Policy</button></td>
                                                                                 </tr>
                                                                         </React.Fragment>
                                                                     ))}
@@ -2718,11 +2823,11 @@ const ActveUnassignBustDetail: React.FC = () => {
                                                                             </tr>
                                                                             <tr>
                                                                                     <td className="mb-5 mr-5 table-cell title">Designation</td>
-                                                                                    <td className="mb-5 mr-5 table-cell">{passenger.desigantion || 'NA'}</td>
+                                                                                    <td className="mb-5 mr-5 table-cell">{passenger.designation_name || 'NA'}</td>
                                                                                 </tr>
                                                                                 <tr>
                                                                                     <td className="mb-5 mr-5 table-cell title">Travel Policy</td>
-                                                                                    <td className="mb-5 mr-5 table-cell">{passenger.bus_eligibilty || 'NA'}</td>
+                                                                                    <td className="mb-5 mr-5 table-cell"><button className='btn button_color test2  btn-success' onClick={() => { TravelPolicy(passenger.id); setModal4(true) }}>Travel Policy</button></td>
                                                                                 </tr>
                                                                         </React.Fragment>
                                                                     ))}
@@ -2933,11 +3038,11 @@ const ActveUnassignBustDetail: React.FC = () => {
                                                                             </tr>
                                                                             <tr>
                                                                                     <td className="mb-5 mr-5 table-cell title">Designation</td>
-                                                                                    <td className="mb-5 mr-5 table-cell">{passenger.desigantion || 'NA'}</td>
+                                                                                    <td className="mb-5 mr-5 table-cell">{passenger.designation_name || 'NA'}</td>
                                                                                 </tr>
                                                                                 <tr>
                                                                                     <td className="mb-5 mr-5 table-cell title">Travel Policy</td>
-                                                                                    <td className="mb-5 mr-5 table-cell">{passenger.bus_eligibilty || 'NA'}</td>
+                                                                                    <td className="mb-5 mr-5 table-cell"><button className='btn button_color test2  btn-success' onClick={() => { TravelPolicy(passenger.id); setModal4(true) }}>Travel Policy</button></td>
                                                                                 </tr>
                                                                         </React.Fragment>
                                                                     ))}
@@ -3147,11 +3252,11 @@ const ActveUnassignBustDetail: React.FC = () => {
                                                                             </tr>
                                                                             <tr>
                                                                                     <td className="mb-5 mr-5 table-cell title">Designation</td>
-                                                                                    <td className="mb-5 mr-5 table-cell">{passenger.desigantion || 'NA'}</td>
+                                                                                    <td className="mb-5 mr-5 table-cell">{passenger.designation_name || 'NA'}</td>
                                                                                 </tr>
                                                                                 <tr>
                                                                                     <td className="mb-5 mr-5 table-cell title">Travel Policy</td>
-                                                                                    <td className="mb-5 mr-5 table-cell">{passenger.bus_eligibilty || 'NA'}</td>
+                                                                                    <td className="mb-5 mr-5 table-cell"><button className='btn button_color test2  btn-success' onClick={() => { TravelPolicy(passenger.id); setModal4(true) }}>Travel Policy</button></td>
                                                                                 </tr>
                                                                         </React.Fragment>
                                                                     ))}
@@ -3384,11 +3489,11 @@ const ActveUnassignBustDetail: React.FC = () => {
                                                                             </tr>
                                                                             <tr>
                                                                                     <td className="mb-5 mr-5 table-cell title">Designation</td>
-                                                                                    <td className="mb-5 mr-5 table-cell">{passenger.desigantion || 'NA'}</td>
+                                                                                    <td className="mb-5 mr-5 table-cell">{passenger.designation_name || 'NA'}</td>
                                                                                 </tr>
                                                                                 <tr>
                                                                                     <td className="mb-5 mr-5 table-cell title">Travel Policy</td>
-                                                                                    <td className="mb-5 mr-5 table-cell">{passenger.bus_eligibilty || 'NA'}</td>
+                                                                                    <td className="mb-5 mr-5 table-cell"><button className='btn button_color test2  btn-success' onClick={() => { TravelPolicy(passenger.id); setModal4(true) }}>Travel Policy</button></td>
                                                                                 </tr>
                                                                         </React.Fragment>
                                                                     ))}
@@ -3615,11 +3720,11 @@ const ActveUnassignBustDetail: React.FC = () => {
                                                                             </tr>
                                                                             <tr>
                                                                                     <td className="mb-5 mr-5 table-cell title">Designation</td>
-                                                                                    <td className="mb-5 mr-5 table-cell">{passenger.desigantion || 'NA'}</td>
+                                                                                    <td className="mb-5 mr-5 table-cell">{passenger.designation_name || 'NA'}</td>
                                                                                 </tr>
                                                                                 <tr>
                                                                                     <td className="mb-5 mr-5 table-cell title">Travel Policy</td>
-                                                                                    <td className="mb-5 mr-5 table-cell">{passenger.bus_eligibilty || 'NA'}</td>
+                                                                                    <td className="mb-5 mr-5 table-cell"><button className='btn button_color test2  btn-success' onClick={() => { TravelPolicy(passenger.id); setModal4(true) }}>Travel Policy</button></td>
                                                                                 </tr>
                                                                         </React.Fragment>
                                                                     ))}
@@ -3850,11 +3955,11 @@ const ActveUnassignBustDetail: React.FC = () => {
                                                                             </tr>
                                                                             <tr>
                                                                                     <td className="mb-5 mr-5 table-cell title">Designation</td>
-                                                                                    <td className="mb-5 mr-5 table-cell">{passenger.desigantion || 'NA'}</td>
+                                                                                    <td className="mb-5 mr-5 table-cell">{passenger.designation_name || 'NA'}</td>
                                                                                 </tr>
                                                                                 <tr>
                                                                                     <td className="mb-5 mr-5 table-cell title">Travel Policy</td>
-                                                                                    <td className="mb-5 mr-5 table-cell">{passenger.bus_eligibilty || 'NA'}</td>
+                                                                                    <td className="mb-5 mr-5 table-cell"><button className='btn button_color test2  btn-success' onClick={() => { TravelPolicy(passenger.id); setModal4(true) }}>Travel Policy</button></td>
                                                                                 </tr>
                                                                         </React.Fragment>
                                                                     ))}

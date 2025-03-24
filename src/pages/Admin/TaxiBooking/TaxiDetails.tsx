@@ -23,6 +23,7 @@ interface Passenger {
     taxi_budget:string;
     quota_name:string;
     taxi_city_names:string;
+    desigantion:string;
     // Add other properties if needed
 }
 interface PackageData {
@@ -630,8 +631,8 @@ const Detail: React.FC = () => {
         // Booking Date
        steps.push(
             <div className="timeline-step timeline" key="booking">
-                <FontAwesomeIcon icon={faCheckCircle} fill='Green' style={{ height: '30px', color: '#785eff' }} />
-                <div className="timeline-circle mt-2" style={{ color: '#785eff' }}>Booking Initiated</div>
+                <FontAwesomeIcon icon={faCheckCircle} fill='Green' className='color-text' style={{ height: '30px' }} />
+                <div className="timeline-circle color-text mt-2">Booking Initiated</div>
                 <div className="timeline-text">{formatDate(Data?.booking_date || 'NA')}</div>
             </div>
         );
@@ -1362,8 +1363,8 @@ const Detail: React.FC = () => {
                                                                                             <td className="mb-5 mr-5 table-cell">{passenger.people_contact}</td>
                                                                                         </tr>
                                                                                         <tr>
-                                                                                            <td className="mb-5 mr-5 table-cell title">Allocated Budget</td>
-                                                                                            <td className="mb-5 mr-5 table-cell">{passenger.taxi_budget || 'NA'}</td>
+                                                                                            <td className="mb-5 mr-5 table-cell title">Designation</td>
+                                                                                            <td className="mb-5 mr-5 table-cell">{passenger.desigantion || 'NA'}</td>
                                                                                         </tr>
                                                                                         <tr>
                                                                                             <td className="mb-5 mr-5 table-cell title">Eligibility</td>
@@ -1668,8 +1669,8 @@ const Detail: React.FC = () => {
                                                                                             <td className="mb-5 mr-5 table-cell">{passenger.people_contact}</td>
                                                                                         </tr>
                                                                                         <tr>
-                                                                                            <td className="mb-5 mr-5 table-cell title">Allocated Budget</td>
-                                                                                            <td className="mb-5 mr-5 table-cell">{passenger.taxi_budget || 'NA'}</td>
+                                                                                            <td className="mb-5 mr-5 table-cell title">Designation</td>
+                                                                                            <td className="mb-5 mr-5 table-cell">{passenger.desigantion || 'NA'}</td>
                                                                                         </tr>
                                                                                         <tr>
                                                                                             <td className="mb-5 mr-5 table-cell title">Eligibility</td>
@@ -1934,8 +1935,8 @@ const Detail: React.FC = () => {
                                                                                             <td className="mb-5 mr-5 table-cell">{passenger.people_contact}</td>
                                                                                         </tr>
                                                                                         <tr>
-                                                                                            <td className="mb-5 mr-5 table-cell title">Allocated Budget</td>
-                                                                                            <td className="mb-5 mr-5 table-cell">{passenger.taxi_budget || 'NA'}</td>
+                                                                                            <td className="mb-5 mr-5 table-cell title">Designation</td>
+                                                                                            <td className="mb-5 mr-5 table-cell">{passenger.desigantion || 'NA'}</td>
                                                                                         </tr>
                                                                                         <tr>
                                                                                             <td className="mb-5 mr-5 table-cell title">Eligibility</td>
@@ -2200,8 +2201,8 @@ const Detail: React.FC = () => {
                                                                                             <td className="mb-5 mr-5 table-cell">{passenger.people_contact}</td>
                                                                                         </tr>
                                                                                         <tr>
-                                                                                            <td className="mb-5 mr-5 table-cell title">Allocated Budget</td>
-                                                                                            <td className="mb-5 mr-5 table-cell">{passenger.taxi_budget || 'NA'}</td>
+                                                                                            <td className="mb-5 mr-5 table-cell title">Designation</td>
+                                                                                            <td className="mb-5 mr-5 table-cell">{passenger.desigantion || 'NA'}</td>
                                                                                         </tr>
                                                                                         <tr>
                                                                                             <td className="mb-5 mr-5 table-cell title">Eligibility</td>

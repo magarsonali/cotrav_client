@@ -12,6 +12,7 @@ import IconClock from '../../components/Icon/IconClock';
 import { API_BASE_URL } from '../API';
 import IconUsers from '../../components/Icon/IconUsers';
 import useAuth from '../UseAuth';
+import { colors } from 'react-select/dist/declarations/src/theme';
 
 interface RowData {
     [key: string]: string;
@@ -717,7 +718,7 @@ const dashborad: React.FC = () => {
                 }
 
                 const stateTaxiRoutes: { state_name: string; taxi_booking_count: string }[] = data.response.stateTaxiRoutes;
-
+                const pieChartColors2 = [shade1, shade2, shade3, shade4, shade5];
                 const categories5 = stateTaxiRoutes.map((item) => item.state_name);
                 const values5 = stateTaxiRoutes.map((item) => parseInt(item.taxi_booking_count));
 
@@ -728,7 +729,7 @@ const dashborad: React.FC = () => {
                             type: 'pie',
                         },
                         labels: categories5,
-                        colors: pieChartColors,
+                        colors: pieChartColors2,
                         responsive: [
                             {
                                 breakpoint: 480,
@@ -867,6 +868,7 @@ const dashborad: React.FC = () => {
                 // console.log(data.response.MonthlyBookingDetails);
                
                     const categories9 = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+                    
 
                     const seriesData3 = [
                         {
@@ -1344,8 +1346,10 @@ const dashborad: React.FC = () => {
                                             dataLabels: {
                                                 enabled: false,
                                             },
+                                            colors : barChartColors,
                                         }}
                                         series={chartData3.series}
+                                        
                                         type="bar"
                                         // width="auto"
                                         height="250"

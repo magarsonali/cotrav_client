@@ -111,6 +111,11 @@ type FeedbackDetails = {
     user_name: string;
     average_rating: string;
 };
+interface TravelPolicy {
+    flight_trip_type: string;
+    flight_eligibility: string;
+    flight_budget: string;
+}
 
 const ActiveUnassignedFlightDetail: React.FC = () => {
     useAuth();
@@ -138,6 +143,8 @@ const ActiveUnassignedFlightDetail: React.FC = () => {
     const [rating, setRating] = useState(0); // Track selected rating
     const [Comment, setComment] = useState('');
     const [modal1, setModal1] = useState(false);
+    const [modal3, setModal3] = useState(false);
+    const [policydata, setPolicyData] = useState<TravelPolicy[]>([]);
     const [BookingStatus, setBookingStatus] = useState('');
     const [userFeedback, setuserfeedback] = useState<FeedbackDetails[]>([]);
     const user_type = localStorage.getItem('userRole');
@@ -471,6 +478,7 @@ const ActiveUnassignedFlightDetail: React.FC = () => {
     };
     const handleClear = async () => {
         setModal1(false);
+        setModal3(false);
     };
     const JourneyDate = (dateString: string) => {
         const date = new Date(dateString);
@@ -496,8 +504,8 @@ const ActiveUnassignedFlightDetail: React.FC = () => {
 
         steps.push(
             <div className="timeline-step timeline" key="booking">
-                <FontAwesomeIcon icon={faCheckCircle} fill="Green" style={{ height: '30px', color: '#785eff' }} />
-                <div className="timeline-circle mt-2" style={{ color: '#785eff' }}>
+                <FontAwesomeIcon icon={faCheckCircle} fill="Green" className='color-text' style={{ height: '30px' }} />
+                <div className="timeline-circle mt-2 color-text" >
                     Booking Initiated
                 </div>
                 <div className="timeline-text">{formatDate(Data?.booking_datetime || 'NA')}</div>
@@ -709,6 +717,31 @@ const ActiveUnassignedFlightDetail: React.FC = () => {
             // alert("📋 Booking details copied!");
         }
     };
+
+    //Travel Policy
+    const TravelPolicy = async (id: string) => {
+        try {
+            const formData = new URLSearchParams();
+            // // const id ='13573';
+            // console.log(id);
+            formData.append('people_id', id);
+
+            const response = await fetch(`${API_BASE_URL}/flights/getFlightTravelPolicyByPeople`, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/x-www-form-urlencoded',
+                },
+                body: formData.toString(),
+            });
+
+            const responseData = await response.json();
+            const Data = responseData.result;
+            setPolicyData(Data);
+            // console.log(Data);
+        } catch {
+
+        }
+    }
     return (
         <div>
             <div className="flex flex-wrap justify-center ">
@@ -894,6 +927,81 @@ const ActiveUnassignedFlightDetail: React.FC = () => {
                             </Dialog>
                         </Transition>
                     </div>
+                    <div className="mb-1">
+                <Transition appear show={modal3} as={Fragment}>
+                    <Dialog as="div" open={modal3} onClose={() => setModal3(true)}>
+                        <Transition.Child
+                            as={Fragment}
+                            enter="ease-out duration-300"
+                            enterFrom="opacity-0"
+                            enterTo="opacity-100"
+                            leave="ease-in duration-200"
+                            leaveFrom="opacity-100"
+                            leaveTo="opacity-0"
+                        >
+                            <div className="fixed inset-0" />
+                        </Transition.Child>
+                        <div className="fixed inset-0 z-[999] overflow-y-auto bg-[black]/60">
+                            <div className="testste flex min-h-screen items-start justify-center px-4" style={{ width: '100%', margin: 'auto' }}>
+                                <Transition.Child
+                                    as={Fragment}
+                                    enter="ease-out duration-300"
+                                    enterFrom="opacity-0 scale-95"
+                                    enterTo="opacity-100 scale-100"
+                                    leave="ease-in duration-200"
+                                    leaveFrom="opacity-100 scale-100"
+                                    leaveTo="opacity-0 scale-95"
+                                >
+                                    <Dialog.Panel as="div" className="panel my-8 w-full max-w-2xl overflow-hidden rounded-lg border-0 p-0 text-black dark:text-white-dark">
+                                        <div className="flex items-center justify-between bg-[#fbfbfb] px-5 py-3 dark:bg-[#121c2c]">
+                                            <div className="text-sm font-bold">Flight Travel Policy</div>
+                                            <button type="button" className="text-white-dark hover:text-dark" style={{ color: 'red' }} onClick={() => handleClear()}>
+                                                <IconX />
+                                            </button>
+                                        </div>
+                                        <hr />
+                                        <div className="p-5 space-y-5">
+                                            <div className="overflow-x-auto">
+                                                <table className="table-auto w-full border-collapse border border-gray-300">
+                                                    {/* Table Header */}
+                                                    <thead>
+                                                        <tr className=" theme_color text-white">
+                                                            <th className="border border-gray-300 text-xs px-4 py-2">Sr No.</th>
+                                                            <th className="border border-gray-300 text-xs px-4 py-2">Trip Type</th>
+                                                            <th className="border border-gray-300 text-xs px-4 py-2">Allowed Class</th>
+                                                            <th className="border border-gray-300 text-xs px-4 py-2">Budget</th>
+                                                        </tr>
+                                                    </thead>
+                                                    {/* Table Body */}
+                                                    <tbody>
+                                                        {policydata.map((Policy, index) => (
+                                                            <tr key={index} className="hover:bg-gray-50">
+                                                                <td className="border border-gray-300 text-xs px-4 py-2">{index + 1}</td>
+                                                                <td className="border border-gray-300 text-xs px-4 py-2">{Policy.flight_trip_type ||"NA"}</td>
+                                                                <td className="border border-gray-300 text-xs px-4 py-2">{Policy.flight_eligibility||"NA"}</td>
+                                                                <td className="border border-gray-300 text-xs px-4 py-2">{Policy.flight_budget||"NA"}</td>
+                                                            </tr>
+                                                        ))}
+                                                    </tbody>
+                                                </table>
+                                            </div>
+                                            {/* Close Button */}
+
+                                            <div className="mt-8 flex items-center justify-end">
+                                                <button type="button" className="btn btn-danger" onClick={handleClear}>
+                                                    Close
+                                                </button>
+                                            </div>
+
+                                        </div>
+
+                                    </Dialog.Panel>
+                                </Transition.Child>
+                            </div>
+                        </div>
+                    </Dialog>
+                </Transition>
+            </div>
                     <div className="pl-5 pr-5">
                         {loading ? ( // Display loader if loading state is true
                             <div className="loader custom-loader item-center justify-center">
@@ -1083,7 +1191,7 @@ const ActiveUnassignedFlightDetail: React.FC = () => {
                                                                                 </tr>
                                                                                 <tr>
                                                                                     <td className="mb-5 mr-5 table-cell title">Travel Policy</td>
-                                                                                    <td className="mb-5 mr-5 table-cell">{passenger.flight_eligibility || 'NA'}</td>
+                                                                                    <td className="mb-5 mr-5 table-cell"><button className='btn button_color test2  btn-success' onClick={() => { TravelPolicy(passenger.id); setModal3(true) }}>Travel Policy</button></td>
                                                                                 </tr>
                                                                             </React.Fragment>
                                                                         ))}
@@ -1308,7 +1416,7 @@ const ActiveUnassignedFlightDetail: React.FC = () => {
                                                                                 </tr>
                                                                                 <tr>
                                                                                     <td className="mb-5 mr-5 table-cell title">Travel Policy</td>
-                                                                                    <td className="mb-5 mr-5 table-cell">{passenger.flight_eligibility || 'NA'}</td>
+                                                                                    <td className="mb-5 mr-5 table-cell"><button className='btn button_color test2  btn-success' onClick={() => { TravelPolicy(passenger.id); setModal3(true) }}>Travel Policy</button></td>
                                                                                 </tr>
                                                                             </React.Fragment>
                                                                         ))}
@@ -1502,7 +1610,7 @@ const ActiveUnassignedFlightDetail: React.FC = () => {
                                                                                 </tr>
                                                                                 <tr>
                                                                                     <td className="mb-5 mr-5 table-cell title">Travel Policy</td>
-                                                                                    <td className="mb-5 mr-5 table-cell">{passenger.flight_eligibility || 'NA'}</td>
+                                                                                    <td className="mb-5 mr-5 table-cell"><button className='btn button_color test2  btn-success' onClick={() => { TravelPolicy(passenger.id); setModal3(true) }}>Travel Policy</button></td>
                                                                                 </tr>
                                                                             </React.Fragment>
                                                                         ))}
@@ -1687,7 +1795,7 @@ const ActiveUnassignedFlightDetail: React.FC = () => {
                                                                                 </tr>
                                                                                 <tr>
                                                                                     <td className="mb-5 mr-5 table-cell title">Travel Policy</td>
-                                                                                    <td className="mb-5 mr-5 table-cell">{passenger.flight_eligibility || 'NA'}</td>
+                                                                                    <td className="mb-5 mr-5 table-cell"><button className='btn button_color test2  btn-success' onClick={() => { TravelPolicy(passenger.id); setModal3(true) }}>Travel Policy</button></td>
                                                                                 </tr>
                                                                             </React.Fragment>
                                                                         ))}
@@ -2093,7 +2201,7 @@ const ActiveUnassignedFlightDetail: React.FC = () => {
                                                                                 </tr>
                                                                                 <tr>
                                                                                     <td className="mb-5 mr-5 table-cell title">Travel Policy</td>
-                                                                                    <td className="mb-5 mr-5 table-cell">{passenger.flight_eligibility || 'NA'}</td>
+                                                                                    <td className="mb-5 mr-5 table-cell"><button className='btn button_color test2  btn-success' onClick={() => { TravelPolicy(passenger.id); setModal3(true) }}>Travel Policy</button></td>
                                                                                 </tr>
                                                                             </React.Fragment>
                                                                         ))}
@@ -2544,7 +2652,7 @@ const ActiveUnassignedFlightDetail: React.FC = () => {
                                                                                 </tr>
                                                                                 <tr>
                                                                                     <td className="mb-5 mr-5 table-cell title">Travel Policy</td>
-                                                                                    <td className="mb-5 mr-5 table-cell">{passenger.flight_eligibility || 'NA'}</td>
+                                                                                    <td className="mb-5 mr-5 table-cell"><button className='btn button_color test2  btn-success' onClick={() => { TravelPolicy(passenger.id); setModal3(true) }}>Travel Policy</button></td>
                                                                                 </tr>
                                                                             </React.Fragment>
                                                                         ))}
@@ -2700,7 +2808,7 @@ const ActiveUnassignedFlightDetail: React.FC = () => {
                                                                                 </tr>
                                                                                 <tr>
                                                                                     <td className="mb-5 mr-5 table-cell title">Travel Policy</td>
-                                                                                    <td className="mb-5 mr-5 table-cell">{passenger.flight_eligibility || 'NA'}</td>
+                                                                                    <td className="mb-5 mr-5 table-cell"><button className='btn button_color test2  btn-success' onClick={() => { TravelPolicy(passenger.id); setModal3(true) }}>Travel Policy</button></td>
                                                                                 </tr>
 
                                                                             </React.Fragment>
@@ -2907,7 +3015,7 @@ const ActiveUnassignedFlightDetail: React.FC = () => {
                                                                                 </tr>
                                                                                 <tr>
                                                                                     <td className="mb-5 mr-5 table-cell title">Travel Policy</td>
-                                                                                    <td className="mb-5 mr-5 table-cell">{passenger.flight_eligibility || 'NA'}</td>
+                                                                                    <td className="mb-5 mr-5 table-cell"><button className='btn button_color test2  btn-success' onClick={() => { TravelPolicy(passenger.id); setModal3(true) }}>Travel Policy</button></td>
                                                                                 </tr>
                                                                             </React.Fragment>
                                                                         ))}
@@ -3112,7 +3220,7 @@ const ActiveUnassignedFlightDetail: React.FC = () => {
                                                                                 </tr>
                                                                                 <tr>
                                                                                     <td className="mb-5 mr-5 table-cell title">Travel Policy</td>
-                                                                                    <td className="mb-5 mr-5 table-cell">{passenger.flight_eligibility || 'NA'}</td>
+                                                                                    <td className="mb-5 mr-5 table-cell"><button className='btn button_color test2  btn-success' onClick={() => { TravelPolicy(passenger.id); setModal3(true) }}>Travel Policy</button></td>
                                                                                 </tr>
                                                                             </React.Fragment>
                                                                         ))}

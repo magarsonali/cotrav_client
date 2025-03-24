@@ -43,7 +43,7 @@ interface Passenger {
     id_proof_no: string;
     quota_name: string;
     taxi_city_names: string;
-    taxi_budget: string;
+    desigantion: string;
     // Add other properties if needed
 }
 
@@ -1199,8 +1199,8 @@ const ActiveUnassignedTaxiDetail: React.FC = () => {
                                                                                                 <td className="mb-5 mr-5 table-cell">{passenger.people_contact || 'NA'}</td>
                                                                                             </tr>
                                                                                             <tr>
-                                                                                                <td className="mb-5 mr-5 table-cell title">Allocated Budget</td>
-                                                                                                <td className="mb-5 mr-5 table-cell">{passenger.taxi_budget || 'NA'}</td>
+                                                                                                <td className="mb-5 mr-5 table-cell title">Designation</td>
+                                                                                                <td className="mb-5 mr-5 table-cell">{passenger.desigantion || 'NA'}</td>
                                                                                             </tr>
                                                                                             <tr>
                                                                                                 <td className="mb-5 mr-5 table-cell title">Eligibility</td>
@@ -1471,8 +1471,8 @@ const ActiveUnassignedTaxiDetail: React.FC = () => {
                                                                                                 <td className="mb-5 mr-5 table-cell">{passenger.people_contact || 'NA'}</td>
                                                                                             </tr>
                                                                                             <tr>
-                                                                                                <td className="mb-5 mr-5 table-cell title">Allocated Budget</td>
-                                                                                                <td className="mb-5 mr-5 table-cell">{passenger.taxi_budget || 'NA'}</td>
+                                                                                                <td className="mb-5 mr-5 table-cell title">Designation</td>
+                                                                                                <td className="mb-5 mr-5 table-cell">{passenger.desigantion || 'NA'}</td>
                                                                                             </tr>
                                                                                             <tr>
                                                                                                 <td className="mb-5 mr-5 table-cell title">Eligibility</td>
@@ -1699,8 +1699,8 @@ const ActiveUnassignedTaxiDetail: React.FC = () => {
                                                                                                 <td className="mb-5 mr-5 table-cell">{passenger.people_contact || 'NA'}</td>
                                                                                             </tr>
                                                                                             <tr>
-                                                                                                <td className="mb-5 mr-5 table-cell title">Allocated Budget</td>
-                                                                                                <td className="mb-5 mr-5 table-cell">{passenger.taxi_budget || 'NA'}</td>
+                                                                                                <td className="mb-5 mr-5 table-cell title">Designation</td>
+                                                                                                <td className="mb-5 mr-5 table-cell">{passenger.desigantion || 'NA'}</td>
                                                                                             </tr>
                                                                                             <tr>
                                                                                                 <td className="mb-5 mr-5 table-cell title">Eligibility</td>
@@ -1924,8 +1924,8 @@ const ActiveUnassignedTaxiDetail: React.FC = () => {
                                                                                                 <td className="mb-5 mr-5 table-cell">{passenger.people_contact || 'NA'}</td>
                                                                                             </tr>
                                                                                             <tr>
-                                                                                                <td className="mb-5 mr-5 table-cell title">Allocated Budget</td>
-                                                                                                <td className="mb-5 mr-5 table-cell">{passenger.taxi_budget || 'NA'}</td>
+                                                                                                <td className="mb-5 mr-5 table-cell title">Designation</td>
+                                                                                                <td className="mb-5 mr-5 table-cell">{passenger.desigantion || 'NA'}</td>
                                                                                             </tr>
                                                                                             <tr>
                                                                                                 <td className="mb-5 mr-5 table-cell title">Eligibility</td>
@@ -2185,8 +2185,8 @@ const ActiveUnassignedTaxiDetail: React.FC = () => {
                                                                                                 <td className="mb-5 mr-5 table-cell">{passenger.people_contact || 'NA'}</td>
                                                                                             </tr>
                                                                                             <tr>
-                                                                                                <td className="mb-5 mr-5 table-cell title">Allocated Budget</td>
-                                                                                                <td className="mb-5 mr-5 table-cell">{passenger.taxi_budget || 'NA'}</td>
+                                                                                                <td className="mb-5 mr-5 table-cell title">Designation</td>
+                                                                                                <td className="mb-5 mr-5 table-cell">{passenger.desigantion || 'NA'}</td>
                                                                                             </tr>
                                                                                             <tr>
                                                                                                 <td className="mb-5 mr-5 table-cell title">Eligibility</td>
