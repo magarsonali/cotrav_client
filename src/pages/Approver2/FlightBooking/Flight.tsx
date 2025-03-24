@@ -1329,14 +1329,28 @@ useEffect(() => {
                                                                     <td className="border border-gray-300 text-xs px-2 py-2 align-justify">{formatDate(Flights.arrival_time)}<br /><p className='text-gray-600'>{Flights.to_city}</p></td>
                                                                     <td className="border border-gray-300 text-xs px-2 py-2 align-justify">{Flights.via}</td>
                                                                     <td className="border border-gray-300 text-xs px-2 py-2 align-justify">{Flights.duration}</td>
-                                                                    {Flights.fare_details && JSON.parse(Flights.fare_details).map((fare: any, fareIndex: number) => (
-                                                                        <>
+                                                                    <td key={index} className="border border-gray-300 text-xs px-2 py-2 align-justify">
+    {Flights.fare_details &&
+        (() => {
+            try {
+                const fareDetails = JSON.parse(Flights.fare_details);
+                return fareDetails.map((fare: { price: number; fare_type: string }, fareIndex: number) => (
+                    <div key={fareIndex} className="mb-1">
+                        {fare.price} <br />
+                        <p className="text-gray-600">
+                            {fare.fare_type} <br />
+                            {Flights.is_refundable === "0" ? "Not Refundable" : "Refundable"}
+                        </p>
+                    </div>
+                ));
+            } catch (error) {
+                console.error("Invalid JSON in fare_details:", error);
+                return <p className="text-red-500">Error loading fare details</p>;
+            }
+        })()
+    }
+</td>
 
-                                                                            <td key={`${index}-${fareIndex}`} className="border border-gray-300 text-xs px-2 py-2 align-justify">
-                                                                                {fare.price} <br /><p className='text-gray-600'>{fare.fare_type}<br />{Flights.is_refundable === '0' ? 'Not Refundable' : 'Refundable'}</p>
-                                                                            </td>
-                                                                        </>
-                                                                    ))}
                                                                 </tr>
                                                                 <tr>
                                                                     <td colSpan={9} className='p-1 bg-gray-100'></td>
