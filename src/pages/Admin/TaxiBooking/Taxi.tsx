@@ -1505,7 +1505,7 @@ const Taxi: React.FC = () => {
                                                         id="horizontalSpocid"
                                                         className="Select input"
                                                         options={spocOptions} // Use `options` for react-select
-                                                        onChange={(selectedOption) => handleInputChange('id', selectedOption ? selectedOption.value : InputValues.id)}
+                                                        onChange={(selectedOption :any) => handleInputChange('id', selectedOption ? selectedOption.value : InputValues.id)}
                                                         isClearable // For react-select, use `isClearable`
                                                         required
                                                     />
@@ -1533,7 +1533,7 @@ const Taxi: React.FC = () => {
                                                             id="horizontalSpocid"
                                                             className="Select input"
                                                             options={assessments} // Use `options` for react-select
-                                                            onChange={(selectedassessment) => handleInputChange('id', selectedassessment ? selectedassessment.value : InputValues.id)}
+                                                            onChange={(selectedassessment :any) => handleInputChange('id', selectedassessment ? selectedassessment.value : InputValues.id)}
                                                             isClearable // For react-select, use `isClearable`
                                                             required
                                                         />

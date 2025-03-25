@@ -2848,7 +2848,7 @@ const AddTaxiBookings: React.FC = () => {
                                                                 className="Select input "
                                                                 // {...register('assessment_code', { required: 'Select the Assessment Code' })}
                                                                 value={Pickupoptions.find((option) => option.value === inputValues.pickupCity)}
-                                                                onChange={(selectedOption) => {
+                                                                onChange={(selectedOption:any) => {
                                                                     handlePickupChange(selectedOption, 'pickupCity');
                                                                     clearErrors('pickupCity');
                                                                     field.onChange(selectedOption);
@@ -2992,7 +2992,7 @@ const AddTaxiBookings: React.FC = () => {
                                                                     className="Select input ml-0.5 sm:ml-0"
                                                                     // {...register('assessment_code', { required: 'Select the Assessment Code' })}
                                                                     value={codeoptions.find((option) => option.value === inputValues.assessment_code)}
-                                                                    onChange={(selectedOption) => {
+                                                                    onChange={(selectedOption:any) => {
                                                                         handleCodeChange(selectedOption, 'assessment_code');
                                                                         field.onChange(selectedOption);
                                                                         clearErrors('assessment_code');
@@ -3049,7 +3049,7 @@ const AddTaxiBookings: React.FC = () => {
                                                                     className="Select input ml-0.5 sm:ml-0 "
                                                                     {...register('assessment_city', { required: 'Select the Assessment City' })}
                                                                     value={options.find((option) => option.value === inputValues.assessment_city)}
-                                                                    onChange={(selectedOption) => {
+                                                                    onChange={(selectedOption:any) => {
                                                                         handleCityChange(selectedOption, 'assessment_city');
                                                                         clearErrors('assessment_city');
                                                                         field.onChange(selectedOption);
@@ -3230,7 +3230,7 @@ const AddTaxiBookings: React.FC = () => {
                                                                                 }
                                                                                 : null
                                                                         }
-                                                                        onChange={(selectedOption) => {
+                                                                        onChange={(selectedOption:any) => {
                                                                             handleEvent(index, selectedOption?.value || null);
                                                                             clearAllErrors(index);
                                                                         }}
@@ -3378,7 +3378,7 @@ const AddTaxiBookings: React.FC = () => {
                                                                 className="Select input ml-0.5 sm:ml-0"
                                                                 // {...register('assessment_code', { required: 'Select the Assessment Code' })}
                                                                 value={Pickupoptions.find((option) => option.value === inputValues.pickupCity2)}
-                                                                onChange={(selectedOption) => {
+                                                                onChange={(selectedOption:any) => {
                                                                     handlePickupChange1(selectedOption, 'pickupCity2');
                                                                     field.onChange(selectedOption);
                                                                     clearErrors('pickupCity2');
@@ -3575,7 +3575,7 @@ const AddTaxiBookings: React.FC = () => {
                                                                     className="Select input text-white-dark"
                                                                     // {...register('assessment_code', { required: 'Select the Assessment Code' })}
                                                                     value={codeoptions.find((option) => option.value === inputValues.assessment_code2)}
-                                                                    onChange={(selectedOption) => {
+                                                                    onChange={(selectedOption:any) => {
                                                                         handleCodeChange2(selectedOption, 'assessment_code2');
                                                                         field.onChange(selectedOption);
                                                                         clearErrors('assessment_code2');
@@ -3632,7 +3632,7 @@ const AddTaxiBookings: React.FC = () => {
                                                                     className="Select input text-white-dark"
                                                                     {...register('assessment_city2', { required: 'Select the Assessment City' })}
                                                                     value={options.find((option) => option.value === inputValues.assessment_city2)}
-                                                                    onChange={(selectedOption) => {
+                                                                    onChange={(selectedOption:any) => {
                                                                         handleCityChange2(selectedOption, 'assessment_city2');
                                                                         clearErrors('assessment_city2');
                                                                         field.onChange(selectedOption);
@@ -3714,7 +3714,7 @@ const AddTaxiBookings: React.FC = () => {
                                                                                 }
                                                                                 : null
                                                                         }
-                                                                        onChange={(selectedOption) => {
+                                                                        onChange={(selectedOption:any) => {
                                                                             handleEvent2(index, selectedOption?.value || null);
                                                                             clearAllErrors(index);
                                                                         }}
@@ -3855,7 +3855,7 @@ const AddTaxiBookings: React.FC = () => {
                                                                 className="Select input ml-2.5 sm:ml-0"
                                                                 // {...register('assessment_code', { required: 'Select the Assessment Code' })}
                                                                 value={Pickupoptions.find((option) => option.value === inputValues.pickupCity3)}
-                                                                onChange={(selectedOption) => {
+                                                                onChange={(selectedOption:any) => {
                                                                     handlePickupChange3(selectedOption, 'pickupCity3');
                                                                     field.onChange(selectedOption);
                                                                     clearErrors('pickupCity3');
@@ -3907,7 +3907,7 @@ const AddTaxiBookings: React.FC = () => {
                                                                     className="Select input text-white-dark"
                                                                     // {...register('assessment_code', { required: 'Select the Assessment Code' })}
                                                                     value={codeoptions.find((option) => option.value === inputValues.assessment_code3)}
-                                                                    onChange={(selectedOption) => {
+                                                                    onChange={(selectedOption:any) => {
                                                                         handleCodeChange3(selectedOption, 'assessment_code3');
                                                                         field.onChange(selectedOption);
                                                                         clearErrors('assessment_code3');
@@ -4049,7 +4049,7 @@ const AddTaxiBookings: React.FC = () => {
                                                                     className="Select input text-white-dark"
                                                                     {...register('assessment_city3', { required: 'Select the Assessment City' })}
                                                                     value={options.find((option) => option.value === inputValues.assessment_city3)}
-                                                                    onChange={(selectedOption) => {
+                                                                    onChange={(selectedOption:any) => {
                                                                         handleCityChange3(selectedOption, 'assessment_city3');
                                                                         clearErrors('assessment_city3');
                                                                         field.onChange(selectedOption);
@@ -4125,7 +4125,7 @@ const AddTaxiBookings: React.FC = () => {
                                                                                 }
                                                                                 : null
                                                                         }
-                                                                        onChange={(selectedOption) => {
+                                                                        onChange={(selectedOption:any) => {
                                                                             handleEvent3(index, selectedOption?.value || null);
                                                                             clearAllErrors(index);
                                                                         }}

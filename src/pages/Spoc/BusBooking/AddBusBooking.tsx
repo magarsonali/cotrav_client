@@ -299,7 +299,7 @@ const AddBusBookings: React.FC = () => {
                 setcodeOptions(formatted); // Set the fetched cities to state
             }
         } catch (error) {
-            console.error('Error fetching :', error);
+            // console.error('Error fetching :', error);
         }
     };
     const handleCodeChange = (selectedOption: SingleValue<codeOption>, fieldName: string) => {
@@ -424,7 +424,7 @@ const AddBusBookings: React.FC = () => {
                     const DropLocationElement = document.getElementById('dropLocation') as HTMLInputElement;
                     const drop = DropLocationElement.value;
                     setdrop(drop);
-                    console.log(drop);
+                    // console.log(drop);
                     const BoardingLocationElement = document.getElementById('boarding') as HTMLInputElement;
                     const Boarding = BoardingLocationElement.value;
                     setboarding(Boarding);
@@ -1246,7 +1246,7 @@ const AddBusBookings: React.FC = () => {
                                                         id="assessment_code"
                                                         className="Select input text-white-dark"
                                                         value={codeoptions.find((option) => option.value === inputValues.assessment_code)}
-                                                        onChange={(selectedOption) => {
+                                                        onChange={(selectedOption :any) => {
                                                             handleCodeChange(selectedOption, 'assessment_code');
                                                             clearErrors('assessment_code');
                                                             field.onChange(selectedOption);
@@ -1462,7 +1462,7 @@ const AddBusBookings: React.FC = () => {
                                                     className="Select input text-white-dark"
                                                     {...register('assessment_city', { required: 'Select the Assessment City' })}
                                                     value={options.find((option) => option.value === inputValues.assessment_city)}
-                                                    onChange={(selectedOption) => {
+                                                    onChange={(selectedOption :any) => {
                                                         handleCityChange(selectedOption, 'assessment_city');
                                                         clearErrors('assessment_city');
                                                         field.onChange(selectedOption);
@@ -1550,7 +1550,7 @@ const AddBusBookings: React.FC = () => {
                                                                     }
                                                                     : null // Ensure `null` is used to clear the value
                                                             }
-                                                            onChange={(selectedOption) => {
+                                                            onChange={(selectedOption :any) => {
                                                                 const value = selectedOption?.value || null; // Get the selected value or null when cleared
                                                                 handleEvent(index, value); // Pass `null` to the handler when cleared
                                                                 clearAllErrors(index); // Clear any errors

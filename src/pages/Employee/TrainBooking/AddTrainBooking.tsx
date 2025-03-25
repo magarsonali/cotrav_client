@@ -1307,7 +1307,7 @@ const AddTrainBookings: React.FC = () => {
                                                     id="assessment_code"
                                                     className="Select input text-white-dark"
                                                     value={codeoptions.find(option => option.value === inputValues.assessment_code)}
-                                                    onChange={(selectedOption) => { handleCodeChange(selectedOption, 'assessment_code'), field.onChange(selectedOption); clearErrors('assessment_code') }}
+                                                    onChange={(selectedOption:any) => { handleCodeChange(selectedOption, 'assessment_code'), field.onChange(selectedOption); clearErrors('assessment_code') }}
                                                     options={codeoptions}
                                                     isClearable
                                                     placeholder="--Select--"
@@ -1362,7 +1362,7 @@ const AddTrainBookings: React.FC = () => {
                                                     className="Select input text-white-dark"
                                                     value={options.find(option => option.value === inputValues.assessment_city)}
                                                     // {...register('assessment_city', { required: 'Enter the Assessmen' })}
-                                                    onChange={(selectedOption) => { handleCityChange(selectedOption, 'assessment_city'), clearErrors('assessment_city'), field.onChange(selectedOption) }}
+                                                    onChange={(selectedOption :any) => { handleCityChange(selectedOption, 'assessment_city'), clearErrors('assessment_city'), field.onChange(selectedOption) }}
                                                     options={options}
                                                     isClearable
                                                     placeholder="--Select--"

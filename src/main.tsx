@@ -1,6 +1,5 @@
 import React, { Suspense, useEffect, useState } from 'react';
 import ReactDOM from 'react-dom/client'
-
 // Perfect Scrollbar
 import 'react-perfect-scrollbar/dist/css/styles.css';
 
@@ -18,7 +17,7 @@ import router from './router/index';
 import { Provider } from 'react-redux';
 import store from './store/index';
 import ErrorBoundary from './ErrorBoundary';
-
+// import Subdomainpage from './Subdomainpage';
 // const navigate=useNavigate();
 // window.onerror = function (message, source, lineno, colno, error) {
 //     navigate('*')
@@ -28,6 +27,7 @@ ReactDOM.createRoot(document.getElementById('root') as HTMLElement).render(
     <React.StrictMode>
         <Suspense>
             <Provider store={store}>
+                {/* <Subdomainpage/> */}
                 <RouterProvider router={router} />
             </Provider>
         </Suspense>

@@ -247,27 +247,58 @@ const FileUploadPreview = lazy(() => import('../pages/Forms/FileUploadPreview'))
 const QuillEditor = lazy(() => import('../pages/Forms/QuillEditor'));
 const MarkDownEditor = lazy(() => import('../pages/Forms/MarkDownEditor'));
 const DateRangePicker = lazy(() => import('../pages/Forms/DateRangePicker'));
-// const Clipboard = lazy(() => import('../pages/Forms/Clipboard'));
 
+const getHomeComponent = () => {
+    const hostname = window.location.hostname;
+    const parts = hostname.split(".");
+  
+    if (parts.length > 2) {
+      const subdomain = parts[0];
+  
+      switch (subdomain) {
+        case "innovatiview":
+          return <Innovativelogin />;
+        default:
+          return <Index />;
+      }
+    }
+  
+    return <Index />; // Default for the main domain
+  };
+  
+const getLoginComponent = () => {
+    const hostname = window.location.hostname;
+    const parts = hostname.split(".");
+  
+    if (parts.length > 2) {
+      const subdomain = parts[0];
+  
+      switch (subdomain) {
+        case "innovatiview":
+          return <Innovativelogin />;
+        default:
+          return <Index />;
+      }
+    }
+  
+    return <Index />; // Default for the main domain
+  };
 const routes = [
+    {
+        path:'/',
+        element :getHomeComponent(),
+    },
     // dashboard
-    {
-        path: '/',
-        element: <Index />,
-        // layout: 'blank',
-    },
-    {
-        path: '/login',
-        element: <Index />,
-    },
     // {
-    //     path:'/login',
-    //     element:<Innovativelogin/>
+    //     path: '/',
+    //     element: <Index />,
+    //     // layout: 'blank',
     // },
     {
-        path:'/Innovativelogin',
-        element:<Innovativelogin/>
+        path: '/login',
+        element: getLoginComponent(),
     },
+  
     {
         path: '/Escalation_Matrix',
         element: <Esclation />,

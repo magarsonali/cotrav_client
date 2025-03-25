@@ -98,9 +98,16 @@ const Footer = () => {
         }
     };
 
+
+     //Subdomain condition
+
+     const Hostname = window.location.hostname;
+     const parts = Hostname.split('.');
+     const Host_Name = parts[0];
+
     return (
         <>
-            <div className="mb-5">
+            <div className="">
                 <Transition appear show={modal1} as={Fragment}>
                     <Dialog as="div" open={modal1} onClose={() => setModal1(false)}>
                         <Transition.Child
@@ -173,7 +180,7 @@ const Footer = () => {
                 </Transition>
             </div>
             <div className=" p-1  custom-footer">
-                {(defaultRoute === '/login' || defaultRoute == '/sign_up' || defaultRoute === '/' || defaultRoute === '/Escalation_Matrix') && (
+                {(defaultRoute === '/login' || defaultRoute == '/sign_up' || defaultRoute === '/' || defaultRoute === '/Escalation_Matrix') && Host_Name == 'demo' && (
                     <div>
                         <div className=" p-2 table-background footer test w-full">
                             <div className="grid grid-cols-1 md:grid-cols-12 lg:grid-cols-12  ">
@@ -322,6 +329,7 @@ const Footer = () => {
                         </div>
                     </div>
                 )}
+                {Host_Name == 'demo' && (
                 <div className="text-center test pt-1">
                     {(UserRole1 || UserRole2 || UserRole3 || UserRole4 || UserRole5) && defaultRoute !== '/' && defaultRoute !== '/Escalation_Matrix' && (
                         <div className="justify-center flex">
@@ -378,8 +386,15 @@ const Footer = () => {
                         FAQ
                     </a>
                 </div>
+                )}
+                {Host_Name == 'innovatiview' ?(
+                <div className="dark:text-white-dark text-center ">© {new Date().getFullYear()}. Innovatiview India Limited All rights reserved.</div>
+            ):(
                 <div className="dark:text-white-dark text-center ">© {new Date().getFullYear()}. BAI Infosolution Private Limited All rights reserved.</div>
+            )}
             </div>
+            
+            
         </>
     );
 };

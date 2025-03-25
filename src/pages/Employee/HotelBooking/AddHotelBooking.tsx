@@ -1267,7 +1267,7 @@ const AddHotelBookings: React.FC = () => {
                                                 id="Location"
                                                 className="Select input text-white-dark"
                                                 value={cityoptions.find((option) => option.value === inputValues.Location)}
-                                                onChange={(selectedOption) => {
+                                                onChange={(selectedOption :any) => {
                                                     handleCityChange(selectedOption, 'Location');
                                                     clearErrors('Location');
                                                     field.onChange(selectedOption);
@@ -1415,7 +1415,7 @@ const AddHotelBookings: React.FC = () => {
                                                     className="Select input text-white-dark"
                                                     value={options.find((option) => option.value === inputValues.assessment_city)}
                                                     // {...register('assessment_city', { required: 'Select the Assessment City' })}
-                                                    onChange={(selectedOption) => {
+                                                    onChange={(selectedOption :any) => {
                                                         handleAssCityChange(selectedOption, 'assessment_city');
                                                         clearErrors('assessment_city');
                                                         field.onChange(selectedOption);
@@ -1448,7 +1448,7 @@ const AddHotelBookings: React.FC = () => {
                                                     id="From_city"
                                                     className="Select input text-white-dark"
                                                     value={cityoptions.find((option) => option.value === inputValues.From_city)}
-                                                    onChange={(selectedOption) => {
+                                                    onChange={(selectedOption :any) => {
                                                         handleCityChange2(selectedOption, 'From_city');
                                                         clearErrors('From_city');
                                                         field.onChange(selectedOption);
@@ -1601,7 +1601,7 @@ const AddHotelBookings: React.FC = () => {
                                                     className="Select input text-white-dark"
                                                     value={options.find((option) => option.value === inputValues.assessment_code)}
                                                     // {...register('code', { required: 'Select the Assessment Code / Project Code' })}
-                                                    onChange={(selectedOption) => {
+                                                    onChange={(selectedOption :any) => {
                                                         handleCodeChange(selectedOption, 'assessment_code');
                                                         field.onChange(selectedOption);
                                                         clearErrors('assessment_code');

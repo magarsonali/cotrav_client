@@ -895,7 +895,7 @@ people_id:rowData.id,
                                                                             id="horizontalSpocid"
                                                                             className="Select input"
                                                                             options={spocOptions}
-                                                                            onChange={(selectedOption) => handleInputChange('spoc_name', selectedOption?.value || '')}
+                                                                            onChange={(selectedOption :any) => handleInputChange('spoc_name', selectedOption?.value || '')}
                                                                             // defaultInputValue={`${inputValues.spoc_name} (${inputValues.subgroup_name})`}
 
                                                                             value={spocOptions.find((option) => option.value.toString() === inputValues.spoc_name)}
@@ -1204,7 +1204,7 @@ people_id:rowData.id,
                                                                             id="horizontalSpocid"
                                                                             className="Select input"
                                                                             options={spocOptions}
-                                                                            onChange={(selectedOption) => handleInputChange('spoc_name', selectedOption?.value || '')}
+                                                                            onChange={(selectedOption :any) => handleInputChange('spoc_name', selectedOption?.value || '')}
                                                                             // defaultInputValue={`${inputValues.spoc_name} (${inputValues.subgroup_name})`}
 
                                                                             value={spocOptions.find((option) => option.value.toString() === inputValues.spoc_name)}

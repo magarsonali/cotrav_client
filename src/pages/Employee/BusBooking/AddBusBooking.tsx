@@ -1187,7 +1187,7 @@ const AddBusBookings: React.FC = () => {
                                                     id="assessment_code"
                                                     className="Select "
                                                     value={codeoptions.find((option) => option.value === inputValues.assessment_code)}
-                                                    onChange={(selectedOption) => {
+                                                    onChange={(selectedOption:any) => {
                                                         handleCodeChange(selectedOption, 'assessment_code'), field.onChange(selectedOption);
                                                         clearErrors('assessment_code');
                                                     }}
@@ -1378,7 +1378,7 @@ const AddBusBookings: React.FC = () => {
                                                     className="Select_assessment "
                                                     {...register('assessment_city', { required: 'Select the Assessment City' })}
                                                     value={options.find((option) => option.value === inputValues.assessment_city)}
-                                                    onChange={(selectedOption) => {
+                                                    onChange={(selectedOption :any ) => {
                                                         handleCityChange(selectedOption, 'assessment_city');
                                                         clearErrors('assessment_city');
                                                         field.onChange(selectedOption);

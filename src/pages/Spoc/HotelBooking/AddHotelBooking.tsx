@@ -1243,7 +1243,7 @@ const AddHotelBookings: React.FC = () => {
                                                 id="From_city"
                                                 className="Select input text-white-dark"
                                                 value={cityoptions.find((option) => option.value === inputValues.From_city)}
-                                                onChange={(selectedOption) => {
+                                                onChange={(selectedOption:any) => {
                                                     handleCityChange2(selectedOption, 'From_city');
                                                     clearErrors('From_city');
                                                     field.onChange(selectedOption);
@@ -1291,7 +1291,7 @@ const AddHotelBookings: React.FC = () => {
                                             id="Location"
                                             className="Select input text-white-dark"
                                             value={cityoptions.find((option) => option.value === inputValues.Location)}
-                                            onChange={(selectedOption) => {
+                                            onChange={(selectedOption:any) => {
                                                 handleCityChange(selectedOption, 'Location');
                                                 clearErrors('Location');
                                                 field.onChange(selectedOption);
@@ -1411,7 +1411,7 @@ const AddHotelBookings: React.FC = () => {
                                                 className="Select input text-white-dark"
                                                 value={options.find((option) => option.value === inputValues.assessment_city)}
                                                 // {...register('assessment_city', { required: 'Select the Assessment City' })}
-                                                onChange={(selectedOption) => {
+                                                onChange={(selectedOption:any) => {
                                                     handleAssCityChange(selectedOption, 'assessment_city');
                                                     clearErrors('assessment_city');
                                                     field.onChange(selectedOption);
@@ -1572,7 +1572,7 @@ const AddHotelBookings: React.FC = () => {
                                                         id="assessment_code"
                                                         className="Select input text-white-dark"
                                                         value={codeoptions.find((option) => option.value === inputValues.assessment_code)}
-                                                        onChange={(selectedOption) => {
+                                                        onChange={(selectedOption:any) => {
                                                             handleCodeChange(selectedOption, 'assessment_code');
                                                             clearErrors('assessment_code');
                                                             field.onChange(selectedOption);
@@ -1707,7 +1707,7 @@ const AddHotelBookings: React.FC = () => {
                                                                   }
                                                                 : null // Ensure `null` is used to clear the value
                                                         }
-                                                        onChange={(selectedOption) => {
+                                                        onChange={(selectedOption:any) => {
                                                             const value = selectedOption?.value || null; // Get the selected value or null when cleared
                                                             handleEvent(index, value); // Pass `null` to the handler when cleared
                                                             clearAllErrors(index); // Clear any errors

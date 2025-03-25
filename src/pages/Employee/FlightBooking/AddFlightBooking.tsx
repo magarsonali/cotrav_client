@@ -1370,7 +1370,7 @@ const AddTaxiBookings: React.FC = () => {
                                                                 id="assessment_city"
                                                                 className="Select input text-white-dark"
                                                                 value={options.find((option) => option.value === inputValues.assessment_city)}
-                                                                onChange={(selectedOption) => {
+                                                                onChange={(selectedOption :any) => {
                                                                     handleCityChange(selectedOption, 'assessment_city');
                                                                     field.onChange(selectedOption);
                                                                     clearErrors('assessment_city');
@@ -1545,7 +1545,7 @@ const AddTaxiBookings: React.FC = () => {
                                                                 id="assessment_code"
                                                                 className="Select input text-white-dark"
                                                                 value={codeoptions.find((option) => option.value === inputValues.assessment_code)}
-                                                                onChange={(selectedOption) => {
+                                                                onChange={(selectedOption :any) => {
                                                                     handleCodeChange(selectedOption, 'assessment_code');
                                                                     clearErrors('assessment_code');
                                                                     field.onChange(selectedOption);

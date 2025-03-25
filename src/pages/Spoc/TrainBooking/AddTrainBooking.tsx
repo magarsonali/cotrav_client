@@ -1419,7 +1419,7 @@ const AddTrainBookings: React.FC = () => {
                                                 id="assessment_code"
                                                 className="Select input text-white-dark"
                                                 value={codeoptions.find((option) => option.value === inputValues.assessment_code)}
-                                                onChange={(selectedOption) => {
+                                                onChange={(selectedOption:any) => {
                                                     handleCodeChange(selectedOption, 'assessment_code'), field.onChange(selectedOption);
                                                     clearErrors('assessment_code');
                                                 }}
@@ -1660,7 +1660,7 @@ const AddTrainBookings: React.FC = () => {
                                                 className="Select input text-white-dark"
                                                 value={options.find((option) => option.value === inputValues.assessment_city)}
                                                 // {...register('assessment_city', { required: 'Enter the Assessmen' })}
-                                                onChange={(selectedOption) => {
+                                                onChange={(selectedOption:any) => {
                                                     handleCityChange(selectedOption, 'assessment_city'), clearErrors('assessment_city'), field.onChange(selectedOption);
                                                 }}
                                                 options={options}
@@ -1718,7 +1718,7 @@ const AddTrainBookings: React.FC = () => {
                                                                 }
                                                                 : null // Ensure `null` is used to clear the value
                                                         }
-                                                        onChange={(selectedOption) => {
+                                                        onChange={(selectedOption:any) => {
                                                             const value = selectedOption?.value || null; // Get the selected value or null when cleared
                                                             handleEvent(index, value); // Pass `null` to the handler when cleared
                                                             clearAllErrors(index); // Clear any errors

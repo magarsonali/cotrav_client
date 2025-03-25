@@ -307,9 +307,23 @@ if (userAgent.includes('Edg/')) {
                 localStorage.setItem('band', roleData.band_name);
                 localStorage.setItem('employee_web_logo',roleData.website_logo);
                 localStorage.setItem('employee_colors',JSON.stringify(roleData.colors));
-                // console.log(JSON.stringify(roleData.colors.header["Background-color"]))
-                document.documentElement.style.setProperty('--variable-header-bgcolor',JSON.stringify(roleData.colors.header["Background-color"]) || defaultHeaderBgColor);
-                document.documentElement.style.setProperty('--variable--header--hovercolor', JSON.stringify(roleData.colors.header["hover-color"]) || "#765eef");
+               
+                document.documentElement.style.setProperty('--variable-header-bgcolor',JSON.stringify(roleData.colors.header["Background-color"]));
+                document.documentElement.style.setProperty('--variable--header--hovercolor', JSON.stringify(roleData.colors.header["hover-color"]));
+                document.documentElement.style.setProperty('--variable--body--maincolor', JSON.stringify(roleData.colors.Body["main color"]));
+                document.documentElement.style.setProperty('--variable--body--hovercolor', JSON.stringify(roleData.colors.Body["Hover-color"]));
+                document.documentElement.style.setProperty('--variable--body--text1', JSON.stringify(roleData.colors.Body["textColor"]));
+                document.documentElement.style.setProperty('--variable--header--text2', JSON.stringify(roleData.colors.Body["textColor2"]));
+                document.documentElement.style.setProperty('--variable--header--hovercolor', JSON.stringify(roleData.colors.header["hover-color"]));
+                document.documentElement.style.setProperty('--variable--footer-maincolor',JSON.stringify(roleData.colors.footerContent["mainColor"]));
+                document.documentElement.style.setProperty('--variable--footer-text',JSON.stringify(roleData.colors.footerContent["textColor"]));
+                document.documentElement.style.setProperty('--variable--footer-text2',JSON.stringify(roleData.colors.footerContent["textColor2"]));
+                document.documentElement.style.setProperty('--variable--pie-shade1',JSON.stringify(roleData.colors.Pie_chart_color["shadeColor1"]));
+                document.documentElement.style.setProperty('--variable--pie-shade2',JSON.stringify(roleData.colors.Pie_chart_color["shadeColor2"]));
+                document.documentElement.style.setProperty('--variable--pie-shade3',JSON.stringify(roleData.colors.Pie_chart_color["shadeColor3"]));
+                document.documentElement.style.setProperty('--variable--pie-shade4',JSON.stringify(roleData.colors.Pie_chart_color["shadeColor4"]));
+                document.documentElement.style.setProperty('--variable--pie-shade5',JSON.stringify(roleData.colors.Pie_chart_color["shadeColor5"]));
+               
                 navigate('/Employee/Dashboard', { replace: true });
                 break;
             case 'SPOC':
@@ -341,9 +355,24 @@ if (userAgent.includes('Edg/')) {
                 localStorage.setItem('spoc_company_name', roleData.corporate_name);
                 localStorage.setItem('spoc_web_logo',roleData.website_logo);
                 localStorage.setItem('contact', roleData.user_contact);
-                // console.log(roleData.website_logo)
+                localStorage.setItem('spoc_colors',JSON.stringify(roleData.colors));
                
-    // console.log(roleData.id);
+                document.documentElement.style.setProperty('--variable-header-bgcolor',JSON.stringify(roleData.colors.header["Background-color"]));
+                document.documentElement.style.setProperty('--variable--header--hovercolor', JSON.stringify(roleData.colors.header["hover-color"]));
+                document.documentElement.style.setProperty('--variable--body--maincolor', JSON.stringify(roleData.colors.Body["main color"]));
+                document.documentElement.style.setProperty('--variable--body--hovercolor', JSON.stringify(roleData.colors.Body["Hover-color"]));
+                document.documentElement.style.setProperty('--variable--body--text1', JSON.stringify(roleData.colors.Body["textColor"]));
+                document.documentElement.style.setProperty('--variable--header--text2', JSON.stringify(roleData.colors.Body["textColor2"]));
+                document.documentElement.style.setProperty('--variable--header--hovercolor', JSON.stringify(roleData.colors.header["hover-color"]));
+                document.documentElement.style.setProperty('--variable--footer-maincolor',JSON.stringify(roleData.colors.footerContent["mainColor"]));
+                document.documentElement.style.setProperty('--variable--footer-text',JSON.stringify(roleData.colors.footerContent["textColor"]));
+                document.documentElement.style.setProperty('--variable--footer-text2',JSON.stringify(roleData.colors.footerContent["textColor2"]));
+                document.documentElement.style.setProperty('--variable--pie-shade1',JSON.stringify(roleData.colors.Pie_chart_color["shadeColor1"]));
+                document.documentElement.style.setProperty('--variable--pie-shade2',JSON.stringify(roleData.colors.Pie_chart_color["shadeColor2"]));
+                document.documentElement.style.setProperty('--variable--pie-shade3',JSON.stringify(roleData.colors.Pie_chart_color["shadeColor3"]));
+                document.documentElement.style.setProperty('--variable--pie-shade4',JSON.stringify(roleData.colors.Pie_chart_color["shadeColor4"]));
+                document.documentElement.style.setProperty('--variable--pie-shade5',JSON.stringify(roleData.colors.Pie_chart_color["shadeColor5"]));
+            
                 navigate('/Spoc/Dashboard', { replace: true });
                 break;
             case 'Approver1':
@@ -360,8 +389,24 @@ if (userAgent.includes('Edg/')) {
                 localStorage.setItem('has_auth_level_after_options',roleData.has_auth_level_after_options)
                 localStorage.setItem('currentRole', 'approver1');
                 localStorage.setItem('approver1_web_logo',roleData.website_logo);
-                // console.log(roleData.website_logo)
-// 
+                localStorage.setItem('approver1_colors',JSON.stringify(roleData.colors));
+               
+                document.documentElement.style.setProperty('--variable-header-bgcolor',JSON.stringify(roleData.colors.header["Background-color"]));
+                document.documentElement.style.setProperty('--variable--header--hovercolor', JSON.stringify(roleData.colors.header["hover-color"]));
+                document.documentElement.style.setProperty('--variable--body--maincolor', JSON.stringify(roleData.colors.Body["main color"]));
+                document.documentElement.style.setProperty('--variable--body--hovercolor', JSON.stringify(roleData.colors.Body["Hover-color"]));
+                document.documentElement.style.setProperty('--variable--body--text1', JSON.stringify(roleData.colors.Body["textColor"]));
+                document.documentElement.style.setProperty('--variable--header--text2', JSON.stringify(roleData.colors.Body["textColor2"]));
+                document.documentElement.style.setProperty('--variable--header--hovercolor', JSON.stringify(roleData.colors.header["hover-color"]));
+                document.documentElement.style.setProperty('--variable--footer-maincolor',JSON.stringify(roleData.colors.footerContent["mainColor"]));
+                document.documentElement.style.setProperty('--variable--footer-text',JSON.stringify(roleData.colors.footerContent["textColor"]));
+                document.documentElement.style.setProperty('--variable--footer-text2',JSON.stringify(roleData.colors.footerContent["textColor2"]));
+                document.documentElement.style.setProperty('--variable--pie-shade1',JSON.stringify(roleData.colors.Pie_chart_color["shadeColor1"]));
+                document.documentElement.style.setProperty('--variable--pie-shade2',JSON.stringify(roleData.colors.Pie_chart_color["shadeColor2"]));
+                document.documentElement.style.setProperty('--variable--pie-shade3',JSON.stringify(roleData.colors.Pie_chart_color["shadeColor3"]));
+                document.documentElement.style.setProperty('--variable--pie-shade4',JSON.stringify(roleData.colors.Pie_chart_color["shadeColor4"]));
+                document.documentElement.style.setProperty('--variable--pie-shade5',JSON.stringify(roleData.colors.Pie_chart_color["shadeColor5"]));
+               
                 navigate('/Approver1/Dashboard', { replace: true });
                 break;
             case 'Approver2':
@@ -378,7 +423,24 @@ if (userAgent.includes('Edg/')) {
                 localStorage.setItem('currentRole', 'approver2');
                 localStorage.setItem('has_auth_level_after_options',roleData.has_auth_level_after_options)
                 localStorage.setItem('approver2_web_logo',roleData.website_logo);
-
+                localStorage.setItem('approver2_colors',JSON.stringify(roleData.colors));
+               
+                document.documentElement.style.setProperty('--variable-header-bgcolor',JSON.stringify(roleData.colors.header["Background-color"]));
+                document.documentElement.style.setProperty('--variable--header--hovercolor', JSON.stringify(roleData.colors.header["hover-color"]));
+                document.documentElement.style.setProperty('--variable--body--maincolor', JSON.stringify(roleData.colors.Body["main color"]));
+                document.documentElement.style.setProperty('--variable--body--hovercolor', JSON.stringify(roleData.colors.Body["Hover-color"]));
+                document.documentElement.style.setProperty('--variable--body--text1', JSON.stringify(roleData.colors.Body["textColor"]));
+                document.documentElement.style.setProperty('--variable--header--text2', JSON.stringify(roleData.colors.Body["textColor2"]));
+                document.documentElement.style.setProperty('--variable--header--hovercolor', JSON.stringify(roleData.colors.header["hover-color"]));
+                document.documentElement.style.setProperty('--variable--footer-maincolor',JSON.stringify(roleData.colors.footerContent["mainColor"]));
+                document.documentElement.style.setProperty('--variable--footer-text',JSON.stringify(roleData.colors.footerContent["textColor"]));
+                document.documentElement.style.setProperty('--variable--footer-text2',JSON.stringify(roleData.colors.footerContent["textColor2"]));
+                document.documentElement.style.setProperty('--variable--pie-shade1',JSON.stringify(roleData.colors.Pie_chart_color["shadeColor1"]));
+                document.documentElement.style.setProperty('--variable--pie-shade2',JSON.stringify(roleData.colors.Pie_chart_color["shadeColor2"]));
+                document.documentElement.style.setProperty('--variable--pie-shade3',JSON.stringify(roleData.colors.Pie_chart_color["shadeColor3"]));
+                document.documentElement.style.setProperty('--variable--pie-shade4',JSON.stringify(roleData.colors.Pie_chart_color["shadeColor4"]));
+                document.documentElement.style.setProperty('--variable--pie-shade5',JSON.stringify(roleData.colors.Pie_chart_color["shadeColor5"]));
+               
                 navigate('/Approver2/Dashboard', { replace: true });
                 // console.log(roleData.website_logo)
                 break;
@@ -397,7 +459,7 @@ if (userAgent.includes('Edg/')) {
                 localStorage.setItem('currentRole', 'admin');
                 localStorage.setItem('admin_web_logo',roleData.website_logo);
                 localStorage.setItem('admin_colors',JSON.stringify(roleData.colors));
-                // console.log(JSON.stringify(roleData.colors.header["Background-color"]))
+               
                 document.documentElement.style.setProperty('--variable-header-bgcolor',JSON.stringify(roleData.colors.header["Background-color"]));
                 document.documentElement.style.setProperty('--variable--header--hovercolor', JSON.stringify(roleData.colors.header["hover-color"]));
                 document.documentElement.style.setProperty('--variable--body--maincolor', JSON.stringify(roleData.colors.Body["main color"]));
@@ -405,6 +467,15 @@ if (userAgent.includes('Edg/')) {
                 document.documentElement.style.setProperty('--variable--body--text1', JSON.stringify(roleData.colors.Body["textColor"]));
                 document.documentElement.style.setProperty('--variable--header--text2', JSON.stringify(roleData.colors.Body["textColor2"]));
                 document.documentElement.style.setProperty('--variable--header--hovercolor', JSON.stringify(roleData.colors.header["hover-color"]));
+                document.documentElement.style.setProperty('--variable--footer-maincolor',JSON.stringify(roleData.colors.footerContent["mainColor"]));
+                document.documentElement.style.setProperty('--variable--footer-text',JSON.stringify(roleData.colors.footerContent["textColor"]));
+                document.documentElement.style.setProperty('--variable--footer-text2',JSON.stringify(roleData.colors.footerContent["textColor2"]));
+                document.documentElement.style.setProperty('--variable--pie-shade1',JSON.stringify(roleData.colors.Pie_chart_color["shadeColor1"]));
+                document.documentElement.style.setProperty('--variable--pie-shade2',JSON.stringify(roleData.colors.Pie_chart_color["shadeColor2"]));
+                document.documentElement.style.setProperty('--variable--pie-shade3',JSON.stringify(roleData.colors.Pie_chart_color["shadeColor3"]));
+                document.documentElement.style.setProperty('--variable--pie-shade4',JSON.stringify(roleData.colors.Pie_chart_color["shadeColor4"]));
+                document.documentElement.style.setProperty('--variable--pie-shade5',JSON.stringify(roleData.colors.Pie_chart_color["shadeColor5"]));
+               
 
                 
                 
@@ -501,9 +572,9 @@ if (userAgent.includes('Edg/')) {
     };
    
     return (
-        <div>
-            <div className="relative flex  items-center justify-center  bg-cover bg-center bg-no-repeat dark:bg-[#060818] sm:px-16">
-                <div className="relative flex w-full max-w-[1502px] flex-col justify-between overflow-hidden rounded-md bg-white/60 backdrop-blur-lg dark:bg-black/50 lg:min-h-[2px] lg:flex-row lg:gap-10 xl:gap-0">
+        <div className='p-7 px-0'>
+            <div className="relative flex  items-center justify-center  bg-cover bg-center bg-no-repeat dark:bg-[#060818] sm:px-16 lg:px-2 ">
+                <div className="relative flex w-full max-w-[1502px] shadow-sm flex-col justify-between overflow-hidden rounded-md bg-white/60 backdrop-blur-lg dark:bg-black/50 lg:min-h-[2px] lg:flex-row lg:gap-10 xl:gap-0">
                     <div
                         className="relative hidden w-full items-center justify-center  p-5 lg:inline-flex lg:max-w-[835px] xl:-ms-28 ltr:xl:skew-x-[14deg] rtl:xl:skew-x-[-14deg] "
                         style={{ backgroundColor: '#e3ebfa' }}
@@ -628,7 +699,7 @@ if (userAgent.includes('Edg/')) {
                                 )}
 
                                 {!showOtp && !showRoleDropdown && (
-                                    <button type="submit" className="btn  !mt-6 w-full border-0 uppercase shadow-[0_10px_20px_-10px_rgba(199, 94, 255,1)]" style={{ background: "linear-gradient(to right, #11284c,rgb(82, 29, 51))", color:'white' }}onClick={handleLogin}>
+                                    <button type="submit" className="btn  !mt-6 w-full border-0 uppercase shadow-[0_10px_20px_-10px_rgba(199, 94, 255,1)]" style={{ background: "linear-gradient(to right, #11284c,rgb(122, 28, 66))", color:'white' }}onClick={handleLogin}>
                                         Verify Email
                                     </button>
                                 )}
@@ -715,7 +786,7 @@ if (userAgent.includes('Edg/')) {
                                     </button>
                                 )} */}
                                 {showOtp && !showRoleDropdown && (
-                                    <button type="submit" className="btn btn-gradient !mt-6 w-full border-0 uppercase shadow-[0_10px_20px_-10px_rgba(199, 94, 255,1)]" onClick={handleLogin} >
+                                    <button type="submit" className="btn btn-gradient !mt-6 w-full border-0 uppercase shadow-[0_10px_20px_-10px_rgba(199, 94, 255,1)]" style={{ background: "linear-gradient(to right, #11284c,rgb(122, 28, 66))", color:'white' }} onClick={handleLogin} >
                                         Verify OTP
                                     </button>
                                 )}

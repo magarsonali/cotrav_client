@@ -50,7 +50,7 @@ interface DesignationOptions {
 }
 interface InputState {
     designation: any;
-
+    reporting_manager_id: any;
     people_name: string;
     people_email: string;
     people_cid: string;
@@ -67,8 +67,9 @@ interface InputState {
     department: string;
     designation_id: string;
     id: string;
-    has_booking_access: string[]; 
+    has_booking_access: string[];
     subgroup_name: string;
+    designation_name:string;
 }
 interface City {
     id: number;
@@ -112,14 +113,15 @@ const Employee: React.FC = () => {
     const [sortStatus, setSortStatus] = useState<DataTableSortStatus>({ columnAccessor: 'reference_no', direction: 'asc' });
     const [loading, setLoading] = useState(true); // State to track loading
     const currentRole = localStorage.getItem('currentRole');
-    const admin_id =localStorage.getItem(`${currentRole}_admin_id`)|| "";
-    const storedThemeColor=localStorage.getItem(`${currentRole}_colors`);
+    const admin_id = localStorage.getItem(`${currentRole}_admin_id`) || "";
+    const storedThemeColor = localStorage.getItem(`${currentRole}_colors`);
+    
     if (storedThemeColor) {
         const themeColor = JSON.parse(storedThemeColor);
         document.documentElement.style.setProperty('--variable--body--maincolor', themeColor.Body["main color"]);
         document.documentElement.style.setProperty('--variable--body--text2', themeColor.Body["textColor2"]);
         document.documentElement.style.setProperty('--variable--body--hovercolor', themeColor.Body["Hover-color"]);
-      }
+    }
     const [inputValues, setInputValues] = useState<InputState>({
         people_name: '',
         people_email: '',
@@ -139,7 +141,9 @@ const Employee: React.FC = () => {
         spoc_id: '',
         subgroup_name: '',
         has_booking_access: [],
-        designation:'',
+        designation: '',
+        reporting_manager_id: '',
+        designation_name:'',
     });
 
     useEffect(() => {
@@ -257,19 +261,19 @@ const Employee: React.FC = () => {
         value: spoc.id,
         label: `${spoc.user_name} (${spoc.subgroup_name})`,
     }));
-    
+
     const [designation, setdesignation] = useState<DesignationOptions[]>([]);
-    const [selectedDesignationId, setSelectedDesignationId] = useState<any|null>(null);
+    const [selectedDesignationId, setSelectedDesignationId] = useState<any | null>(null);
     useEffect(() => {
         fetchdesignationData();
     }, []);
 
-    const fetchdesignationData  = async () => {
+    const fetchdesignationData = async () => {
         try {
             if (access_token) {
                 const formData = new URLSearchParams();
                 // formData.append('access_token', access_token);
-                formData.append('admin_id',admin_id);
+                formData.append('admin_id', admin_id);
                 const response = await fetch(`${API_BASE_URL}/allDesignations`, {
                     method: 'POST',
                     headers: {
@@ -294,7 +298,7 @@ const Employee: React.FC = () => {
             console.error('Error fetching Spocs:', error);
         }
     };
-    const handledesignation = (selectedOption:any | null) => {
+    const handledesignation = (selectedOption: any | null) => {
         setSelectedDesignationId(selectedOption);// Update the selected designation ID
         console.log(selectedOption ? selectedOption.value : selectedOption); // Log the selected ID
     };
@@ -302,7 +306,7 @@ const Employee: React.FC = () => {
         const newOption = { value: inputValue, label: inputValue };
         setdesignation((prev) => [...prev, newOption]); // Add new option to state
         handledesignation(newOption); // Select newly created option
-      };
+    };
     // Function to fetch cities
     const [PickupOptions, setPickupOptions] = useState<PickupOption[]>([]);
     const fetchCities = async () => {
@@ -380,7 +384,7 @@ const Employee: React.FC = () => {
     //     const ids = selectedOptions.map((option) => option.value);
     //     setSelectedIds(ids);
     // };
-    const handleSelectChange =  (
+    const handleSelectChange = (
         selectedOptions: MultiValue<serviceoption>, // Correctly type the options
         actionMeta: ActionMeta<serviceoption> // Add the action meta parameter if needed
     ) => {
@@ -390,7 +394,7 @@ const Employee: React.FC = () => {
             ...prevValues,
             has_booking_access: ids, // Correct: `has_booking_access` is a string[]
         }));
-    
+
         setErrors((prevErrors) => ({
             ...prevErrors,
             has_booking_access: [], // Clear the error by setting it to an empty array
@@ -414,11 +418,11 @@ const Employee: React.FC = () => {
             color: state.isSelected ? "white" : "black", // Adjust text color based on selection
             backgroundColor: state.isSelected ? "#007BFF" : "white", // Adjust background color for selected option
             "&:hover": {
-              backgroundColor: "#f0f0f0", // Background color on hover
+                backgroundColor: "#f0f0f0", // Background color on hover
             },
-          }),
+        }),
     };
-    
+
     // console.log(selectedIds);
 
     useEffect(() => {
@@ -443,18 +447,17 @@ const Employee: React.FC = () => {
                 formData.append('home_city', inputValues.Location);
                 formData.append('aadhar_card_number', inputValues.aadhar_card_number);
                 formData.append('is_active', inputValues.is_active);
-                if(selectedDesignationId?.value){
-                    formData.append('designation_id',selectedDesignationId||inputValues.designation[0] );
-                }
-                else{
-                    formData.append('designation_name',selectedDesignationId ||'')
-                }
+                if (!selectedDesignationId?.__isNew__)
+                    formData.append('designation_id', selectedDesignationId.value || '');
+                else
+                    formData.append('designation_name', selectedDesignationId.value || '')
                 const hasBookingAccess =
-                selectedIds.length > 0
-                    ? selectedIds // Use updated values if selected
-                    : inputValues.has_booking_access; // Use default values if unchanged
-    
-                formData.append('has_booking_access',JSON.stringify(hasBookingAccess) );
+                    selectedIds.length > 0
+                        ? selectedIds // Use updated values if selected
+                        : inputValues.has_booking_access; // Use default values if unchanged
+
+                formData.append('has_booking_access', JSON.stringify(hasBookingAccess));
+                formData.append('reporting_manager_id',inputValues.reporting_manager_id);
                 // formData.append('designation',inputValues.designation);
                 // formData.append('department',inputValues.department);
                 // formData.append('band',inputValues.band);
@@ -486,23 +489,23 @@ const Employee: React.FC = () => {
                         confirmButtonText: 'ok',
                         customClass: 'sweet-alerts',
                     });
-                    if(confirmation.isConfirmed){
-                    if (response.ok && data.success === '1') {
-                        const message = data.response.message; // Corrected access to the success message
-                        // console.log('Success Message:', message);
-                        setModal1(false);
-                        window.location.reload();
-                        navigate('/Admin/Employee', { state: { message } });
-                    } else {
-                        const message2 = data.error;
-                        Swal.fire({
-                            // icon: 'error',
-                            title: 'Something Went Wrong',
-                            customClass: 'sweet-alerts',
-                            text: message2, // Your error message
-                        });
+                    if (confirmation.isConfirmed) {
+                        if (response.ok && data.success === '1') {
+                            const message = data.response.message; // Corrected access to the success message
+                            // console.log('Success Message:', message);
+                            setModal1(false);
+                            window.location.reload();
+                            navigate('/Admin/Employee', { state: { message } });
+                        } else {
+                            const message2 = data.error;
+                            Swal.fire({
+                                // icon: 'error',
+                                title: 'Something Went Wrong',
+                                customClass: 'sweet-alerts',
+                                text: message2, // Your error message
+                            });
+                        }
                     }
-                }
                     // console.log(data);
                 }
             }
@@ -512,7 +515,7 @@ const Employee: React.FC = () => {
     };
     const validateForm = () => {
         const newErrors: Partial<InputState> = {};
-    
+
         // Check required fields
         if (!inputValues.people_cid) newErrors.people_cid = 'Employee ID is required';
         if (!inputValues.people_name) newErrors.people_name = 'Employee Name is required';
@@ -521,7 +524,7 @@ const Employee: React.FC = () => {
         } else if (inputValues.people_contact.length !== 10) {
             newErrors.people_contact = 'Contact number must be 10 digits long';
         }
-    
+
         if (!inputValues.people_email) {
             newErrors.people_email = 'Email is required';
         } else if (!/\S+@\S+\.\S+/.test(inputValues.people_email)) {
@@ -536,7 +539,7 @@ const Employee: React.FC = () => {
         // } else if (inputValues.aadhar_card_number.length !== 12) {
         //     newErrors.aadhar_card_number = 'Aadhar card number must be 12 digits long';
         // }
-    
+
         // Ensure `has_booking_access` is always an array of strings
         let hasBookingAccess: string[] = [];
         if (typeof inputValues.has_booking_access === 'string') {
@@ -544,21 +547,21 @@ const Employee: React.FC = () => {
         } else if (Array.isArray(inputValues.has_booking_access)) {
             hasBookingAccess = inputValues.has_booking_access; // If it's already an array, use it
         }
-    
+
         // Assign the converted value back to inputValues (although this step may not be necessary in your case)
         inputValues.has_booking_access = hasBookingAccess;
-    
+
         // Check if `has_booking_access` array is empty
         if (hasBookingAccess.length === 0) {
             newErrors.has_booking_access = ['Please select at least one service type']; // Assign an array as the error
         }
-    
+
         setErrors(newErrors);
         return Object.keys(newErrors).length === 0;
     };
-    
-    
-    
+
+
+
 
     const validateForm2 = () => {
         const newErrors: Partial<InputState> = {};
@@ -603,16 +606,12 @@ const Employee: React.FC = () => {
                 formData.append('gender', inputValues.gender);
                 formData.append('home_city', inputValues.Location);
                 formData.append('aadhar_card_number', inputValues.aadhar_card_number);
-                console.log(!selectedDesignationId?.__isNew__)
-                if(!selectedDesignationId?.__isNew__)
-                    formData.append('designation_id',selectedDesignationId.value ||'' );
+                if (!selectedDesignationId?.__isNew__)
+                    formData.append('designation_id', selectedDesignationId.value || '');
                 else
-                    formData.append('designation_name',selectedDesignationId.value ||'')
-                
-                // const servviceid={selectedIds}
-                // console.log(servviceid)
+                    formData.append('designation_name', selectedDesignationId.value || '')
                 formData.append('has_booking_access', JSON.stringify(selectedIds));
-                // formData.append('is_active',inputValues.is_active);
+                formData.append('reporting_manager_id',inputValues.reporting_manager_id);
                 // formData.append('designation',inputValues.designation);
                 // formData.append('department',inputValues.department);
                 // formData.append('band',inputValues.band);
@@ -625,14 +624,14 @@ const Employee: React.FC = () => {
                     body: formData.toString(),
                 });
                 const data = await response.json();
-              
+
 
                 if (confirmation.isConfirmed) {
                     if (response.ok && data.success === '1') {
                         const message = data.response.message; // Corrected access to the success message
                         // console.log('Success Message:', message);
                         setModal2(false);
-                        window.location.reload();
+                        // window.location.reload();
                         setInputValues({
                             people_name: '',
                             people_email: '',
@@ -652,9 +651,11 @@ const Employee: React.FC = () => {
                             spoc_id: '',
                             subgroup_name: '',
                             has_booking_access: [],
-                            designation:selectedDesignationId,
+                            designation: selectedDesignationId,
+                            reporting_manager_id: '',
+                            designation_name:'',
                         });
-                        navigate('/Admin/Employee', { state: { message } });
+                        // navigate('/Admin/Employee', { state: { message } });
                     } else {
                         const message2 = data.error;
                         Swal.fire({
@@ -689,12 +690,13 @@ const Employee: React.FC = () => {
             Age: rowData.age || '',
             band: rowData.band || '',
             department: rowData.department || '',
-            designation_id: rowData.designation_id|| '',
+            designation_id: rowData.designation_id || '',
             id: rowData.id || '',
             subgroup_name: rowData.subgroup_name || '',
             has_booking_access: rowData.booking_access || '',
-            designation: rowData.designation|| '',
-
+            designation:rowData.designation||'',
+            designation_name: rowData.designation_name || '',
+            reporting_manager_id: rowData.reporting_manager_id || '',
             //   console.log(has_booking_access);
         };
         console.log('Updated Values:', updatedValues); // Check if spoc_id is correct
@@ -708,8 +710,7 @@ const Employee: React.FC = () => {
     const defaultDesignationOptions = designation.filter(option =>
         inputValues.id.includes(option.label)
     );
-    // console.log('Selected Spoc Name:', inputValues.spoc_name,);
-    // console.log("Available Spocs:", spoc);
+    const [people ,setpeople] = useState <any[]>([]);
 
     const fetchData = async () => {
         try {
@@ -735,8 +736,8 @@ const Employee: React.FC = () => {
                 const responseData = await response.json();
                 const data = responseData.response.People;
                 setLoading(false);
-                // console.log(data);
                 const bookings = data;
+               setpeople(bookings)
 
                 if (Array.isArray(bookings)) {
                     setInitialRecords(bookings);
@@ -749,7 +750,11 @@ const Employee: React.FC = () => {
             // console.error('Error fetching data');
         }
     };
-
+    const peopleoption = people.map((people) => ({
+        value: people.id,
+        label: `${people.people_name}`,
+    }))
+    // console.log(peopleoption)
     useEffect(() => {
         setPage(1);
     }, [pageSize]);
@@ -921,7 +926,9 @@ const Employee: React.FC = () => {
             spoc_id: '',
             subgroup_name: '',
             has_booking_access: [],
-            designation:'',
+            designation: '',
+            reporting_manager_id: '',
+            designation_name:'',
         });
     };
     const customStyles: StylesConfig = {
@@ -931,6 +938,7 @@ const Employee: React.FC = () => {
             overflowY: 'auto',     // Ensure scroll appears when content overflows
         }),
     };
+ 
     return (
         <div>
             <div className="mb-5">
@@ -1034,6 +1042,7 @@ const Employee: React.FC = () => {
                                                         onChange={handleChange}
                                                         value={PickupOptions.find((option) => option.value === inputValues.Location)}
                                                         options={PickupOptions}
+                                                        defaultInputValue={`${inputValues.Location}`}
                                                         isSearchable={true} // Makes the dropdown searchable
                                                         placeholder="Select Base Location City"
                                                     />
@@ -1085,13 +1094,45 @@ const Employee: React.FC = () => {
                                                         className="select-input input"
                                                         options={designation} // Dropdown options
                                                         onChange={handledesignation}
+                                                        defaultInputValue={`${inputValues.designation_name}`}
                                                         placeholder="Select or Type"
                                                         isClearable
-                                                        // onCreateOption={handleCreateDesignation}
-                                                     
+                                                        menuPlacement='auto'
                                                     />
                                                 </div>
+                                                <div className="flex flex-row items-center w-full gap-1 sm:gap-4">
+                                                    <label htmlFor="horizontalSpocid" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                                        Select Spoc
+                                                    </label>
 
+                                                    {/* React Select component */}
+                                                    <Select
+                                                        id="horizontalSpocid"
+                                                        className="Select input"
+                                                        options={spocOptions}
+                                                        onChange={(selectedOption: any) => handleInputChange('spoc_id', selectedOption?.value || inputValues.spoc_id)}
+                                                        defaultInputValue={`${inputValues.spoc_name} (${inputValues.subgroup_name})`}
+                                                        isClearable
+                                                        menuPlacement='auto'
+                                                        required
+                                                    />
+                                                </div>
+                                                <div className="flex flex-row items-center w-full gap-4 ">
+                                                    <label htmlFor="horizontalSpocid" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                                        Reporting Manager
+                                                    </label>
+                                                    <Select
+                                                        id="horizontalSpocid"
+                                                        className="Select input"
+                                                        options={peopleoption}
+                                                        onChange={(selectedOption: any) => handleInputChange('reporting_manager_id', selectedOption?.value || inputValues.reporting_manager_id)}
+                                                        value={peopleoption.find((option) => option.value.toString() === inputValues.reporting_manager_id)}
+                                                        defaultInputValue={`${inputValues.reporting_manager_id}`}
+                                                        menuPlacement='auto'
+                                                        isClearable
+                                                        required
+                                                    />
+                                                </div>
                                                 <div className="flex flex-row items-center w-full gap-1 sm:gap-4">
                                                     <label htmlFor="horizontalSpocid" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                                         Gender
@@ -1126,31 +1167,11 @@ const Employee: React.FC = () => {
                                                         }}
                                                     />
                                                 </div> */}
-                                                <div className="flex flex-row items-center w-full gap-1 sm:gap-4">
-                                                    <label htmlFor="horizontalSpocid" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                                        Select Spoc
-                                                    </label>
-
-                                                    {/* React Select component */}
-                                                    <Select
-                                                        id="horizontalSpocid"
-                                                        className="Select input"
-                                                        options={spocOptions}
-                                                        onChange={(selectedOption :any) => handleInputChange('spoc_id', selectedOption?.value || inputValues.spoc_id)}
-                                                        defaultInputValue={`${inputValues.spoc_name} (${inputValues.subgroup_name})`}
-                                                        isClearable
-
-                                                        // menuPortalTarget={document.body}
-                                                        menuPlacement='auto'
-                                                        // value={spocOptions.find((option) => option.value.toString() === inputValues.spoc_name)}
-                                                        // placeholder="Select Spoc"
-                                                        required
-                                                    />
-                                                </div>
+                                                
                                                 <div className="flex flex-row items-center w-full gap-4"
-                                                  style={{
-                                                    marginBottom: selectedIds.length > 4 ? "16px" : "0", // Dynamically adjust margin
-                                                }}>
+                                                    style={{
+                                                        marginBottom: selectedIds.length > 4 ? "16px" : "0", // Dynamically adjust margin
+                                                    }}>
                                                     <label htmlFor="serviceTypeSelect" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                                         Select Service Types
                                                     </label>
@@ -1165,7 +1186,7 @@ const Employee: React.FC = () => {
                                                         isMulti={true} // Enable multiple selection
                                                         styles={stylecustom}
                                                         onChange={handleSelectChange}
-                                                        defaultValue={ serviceTypeOptions.filter(option =>
+                                                        defaultValue={serviceTypeOptions.filter(option =>
                                                             inputValues.has_booking_access.includes(option.value))}
 
 
@@ -1324,12 +1345,8 @@ const Employee: React.FC = () => {
                                                         onChange={handledesignation}
                                                         placeholder="Select or Type"
                                                         isClearable
-                                                        // onCreateOption={(inputValue :any) => {
-                                                        //     // Custom function to handle user input and create a new option
-                                                        //     const newOption = { value: inputValue, label: inputValue };
-                                                        //     handledesignation(newOption); // Call your existing function with new option
-                                                        // }}
-                                                     
+
+
                                                     />
                                                 </div>
 
@@ -1337,27 +1354,35 @@ const Employee: React.FC = () => {
                                                     <label htmlFor="horizontalSpocid" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                                         Select Spoc
                                                     </label>
-
-                                                    {/* React Select component */}
-
                                                     <Select
                                                         id="horizontalSpocid"
                                                         className="Select input"
                                                         options={spocOptions}
-                                                        onChange={(selectedOption :any) => handleInputChange('spoc_id', selectedOption?.value || inputValues.spoc_id)}
-                                                        // defaultInputValue={`${inputValues.spoc_name} (${inputValues.subgroup_name})`}
-
+                                                        onChange={(selectedOption: any) => handleInputChange('spoc_id', selectedOption?.value || inputValues.spoc_id)}
                                                         value={spocOptions.find((option) => option.value.toString() === inputValues.spoc_name)}
-                                                        // placeholder="Select Spoc"
-                                                        // menuPortalTarget={document.body}
                                                         menuPlacement='auto'
                                                         isClearable
                                                         required
                                                     />
-
-
                                                 </div>
                                                 {errors.spoc_id && <div className="error sm:pl-[calc(27%+0.5rem)]  sm:text-sm mt-1">{errors.spoc_id}</div>}
+                                                <div className="flex flex-row items-center w-full gap-4 ">
+                                                    <label htmlFor="horizontalSpocid" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                                        Reporting Manager
+                                                    </label>
+                                                    <Select
+                                                        id="horizontalSpocid"
+                                                        className="Select input"
+                                                        options={peopleoption}
+                                                        onChange={(selectedOption: any) => handleInputChange('reporting_manager_id', selectedOption?.value || inputValues.reporting_manager_id)}
+                                                        value={peopleoption.find((option) => option.value.toString() === inputValues.reporting_manager_id)}
+                                                        menuPlacement='auto'
+                                                        isClearable
+                                                        required
+                                                    />
+                                                </div>
+                                                {/* {errors.spoc_id && <div className="error sm:pl-[calc(27%+0.5rem)]  sm:text-sm mt-1">{errors.spoc_id}</div>} */}
+
                                                 <div className="flex flex-row items-center w-full gap-4">
                                                     <label htmlFor="horizontalSpocid" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                                         Select Base Location City
@@ -1520,9 +1545,9 @@ const Employee: React.FC = () => {
                     </div>
                 ) : (
                     <div className="datatables pt-0 bg-white dark:bg-[#191e3a]">
-                    <DataTable
-                        highlightOnHover
-                        className="responsive-table whitespace-nowrap shadow-md table-striped table-hover table-bordered table-compact
+                        <DataTable
+                            highlightOnHover
+                            className="responsive-table whitespace-nowrap shadow-md table-striped table-hover table-bordered table-compact
                                    border border-gray-300 dark:border-[#2c365d] rounded-sm overflow-hidden"
                             records={recordsData}
                             columns={[

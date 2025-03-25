@@ -98,7 +98,6 @@ const Header: React.FC = () => {
         const themeColor = JSON.parse(storedThemeColor);
 
         document.documentElement.style.setProperty('--variable--header--bgcolor', themeColor.header["Background-color"]);
-    
         document.documentElement.style.setProperty('--variable--header--hovercolor', themeColor.header["hover-color"]);
       }
     
@@ -303,7 +302,7 @@ const Header: React.FC = () => {
                 const formData = new URLSearchParams();
                 formData.append('access_token', approver_access_token);
                 formData.append('user_type', userRole);
-                console.log(formData.toString())
+                // console.log(formData.toString())
                 const response = await fetch(`${API_BASE_URL}/notification/getAllApproverBookings`, {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
@@ -344,7 +343,19 @@ const Header: React.FC = () => {
     const handleButtonClick = (button: SetStateAction<string>) => {
         setSelectedButton(button);
     };
+    //Subdomain condition
 
+    const Hostname = window.location.hostname;
+    const parts = Hostname.split('.');
+    const Host_Name = parts[0];
+    const[Logo ,setLogo] = useState('');
+    useEffect(()=>{
+        if(Host_Name === 'innovatiview'){
+          setLogo("/assets/images/Innovative_logo.svg")
+        }else{
+            setLogo("/assets/images/taxivaxi_logo.svg");
+        }
+    })
     return (
         <header className={`z-40 ${themeConfig.semidark && themeConfig.menu === 'horizontal' ? 'dark' : ''}`}>
             <div className="shadow-sm">
@@ -357,7 +368,7 @@ const Header: React.FC = () => {
                                     className="w-8 ltr:-ml-1 rtl:-mr-1 inline"
                                     onClick={() => handleSelect('/login')}
                                     style={{ width: '150px', height: '30px' }}
-                                    src="/assets/images/taxivaxi_logo.svg"
+                                    src={`${Logo}`}
                                     alt="logo"
                                 />
                             </Link>
@@ -449,8 +460,9 @@ const Header: React.FC = () => {
 
                     <div className=" sm:flex-1  ltr:sm:ml-0 ltr:ml-auto sm:rtl:mr-0 rtl:mr-auto flex  sm:flex-row items-center space-y-2 sm:space-y-0 space-x-0 sm:space-x-1.5 lg:space-x-2  rtl:space-x-reverse dark:text-[#d0d2d6]">
                         <div className=" sm:ltr:mr-auto sm:rtl:ml-auto"></div>
-
-                        {defaultRoute == '/login' || defaultRoute == '/sign_up' || defaultRoute == '/' ? (
+                       
+                        <>
+                        {(defaultRoute == '/login' || defaultRoute == '/sign_up' || defaultRoute == '/') && Host_Name != 'innovatiview' ? (
                             <div className="hideheader testMenu justify-end flex">
 
                                 <ul className=" font-bold   bg-white  border-[#ebedf2] dark:border-[#191e3a] dark:bg-black text-black dark:text-white-dark nav-h">
@@ -508,7 +520,7 @@ const Header: React.FC = () => {
                                     </li>
                                 </ul>
                             </div>
-                        ) : (
+                        ) : !(defaultRoute == '/login' || defaultRoute == '/sign_up' || defaultRoute == '/') ?(
                             <div className="  dropdown shrink-0 flex gap-2">
                                 <div className="grid grid-rows-1">
                                     <div className="flex h-full truncate flex-col sm:flex-row sm:items-center">
@@ -633,7 +645,9 @@ const Header: React.FC = () => {
                                     </ul>
                                 </Dropdown>
                             </div>
-                        )}
+                        ):null}
+                        </>
+                    
                     </div>
                 </div>
 
@@ -838,9 +852,9 @@ const Header: React.FC = () => {
                         </div>
                     )}
                     {UserRole2 && defaultRoute !== '/login' && (
-                        <div className="hideheader testMenu header-theme" >
+                        <div className="hideheader testMenu header-theme themeColor" >
                             <ul
-                                className=" header-theme font-bold px-6 lg:space-x-1.5 xl:space-x-8 rtl:space-x-reverse bg-white border-[#ebedf2] dark:border-[#191e3a] dark:bg-black text-black dark:text-white-dark nav-h"
+                                className="themeColor header-theme font-bold px-6 lg:space-x-1.5 xl:space-x-8 rtl:space-x-reverse bg-white border-[#ebedf2] dark:border-[#191e3a] dark:bg-black text-black dark:text-white-dark nav-h"
                              >
                                 <li className={`menu nav-item relative ${selected === '/Spoc/Dashboard' ? 'active-nav-item' : ''}`} onClick={() => handleSelect('/Spoc/Dashboard')}>
                                     <NavLink to="/Spoc/Dashboard" className="nav-link  ">

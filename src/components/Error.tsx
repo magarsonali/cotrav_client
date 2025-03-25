@@ -10,13 +10,21 @@
 
 
 
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { Link, useRouteError } from 'react-router-dom';
 import { useNavigate } from 'react-router-dom'; // React Router's hook for navigation
 
 const Error = () => {
     const navigate = useNavigate();
     const userRole = localStorage.getItem('userRole');
+    const currentRole = localStorage.getItem('currentRole');
+    const storedThemeColor=localStorage.getItem(`${currentRole}_colors`);
+  if (storedThemeColor) {
+      const themeColor = JSON.parse(storedThemeColor);
+      document.documentElement.style.setProperty('--variable--body--maincolor', themeColor.Body["main color"]);
+  
+      document.documentElement.style.setProperty('--variable--body--hovercolor', themeColor.Body["Hover-color"]);
+    }
     // Dummy check for logged-in status (replace with actual login check logic)
    
     const handleRedirect = () => {
@@ -31,7 +39,18 @@ const Error = () => {
   const errorMessage = error?.message?.includes('formatted_address')
     ? 'The address could not be retrieved. Please check your input.'
     : error?.statusText || error?.message;
-
+    //Subdomain
+ const Hostname = window.location.hostname;
+    const parts = Hostname.split('.');
+    const Host_Name = parts[0];
+    const[Logo ,setLogo] = useState('');
+    useEffect(()=>{
+        if(Host_Name === 'innovatiview'){
+          setLogo("/assets/images/Innovative_logo.svg")
+        }else{
+            setLogo("/assets/images/taxivaxi_logo.svg");
+        }
+    })
     return (
         <div>
             <header style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '10px 20px', backgroundColor: '#fff', boxShadow: '0 2px 4px rgba(0, 0, 0, 0.1)' }}>
@@ -42,7 +61,7 @@ const Error = () => {
                                     className="w-8 ltr:-ml-1 rtl:-mr-1 inline"
                                     onClick= {handleRedirect}
                                     style={{ width: '200px', height: '50px' }}
-                                    src="/assets/images/taxivaxi_logo.svg"
+                                    src={`${Logo}`}
                                     alt="logo"
                                 />
                             {/* </Link> */}
