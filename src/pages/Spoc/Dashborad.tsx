@@ -18,7 +18,7 @@ interface ChartData {
     options: ApexCharts.ApexOptions;
 }
 
-const Dashboard : React.FC = () => {
+const Dashboard: React.FC = () => {
     useAuth();
     const dispatch = useDispatch();
     const [Card1, setCard1] = useState([]);
@@ -29,26 +29,26 @@ const Dashboard : React.FC = () => {
     const [Card6, setCard6] = useState([]);
     const [loading, setLoading] = useState(true);
     const currentRole = localStorage.getItem('currentRole');
-    const storedThemeColor=localStorage.getItem(`${currentRole}_colors`);
+    const storedThemeColor = localStorage.getItem(`${currentRole}_colors`);
     if (storedThemeColor) {
         const themeColor = JSON.parse(storedThemeColor);
         document.documentElement.style.setProperty('--variable--body--maincolor', themeColor.Body["main color"]);
-        document.documentElement.style.setProperty('--variable--body--text2',themeColor.Body["textColor2"]);
+        document.documentElement.style.setProperty('--variable--body--text2', themeColor.Body["textColor2"]);
         document.documentElement.style.setProperty('--variable--body--hovercolor', themeColor.Body["Hover-color"]);
-        document.documentElement.style.setProperty('--variable--pie--shade1',themeColor.Pie_chart_color["shadeColor1"]);
-        document.documentElement.style.setProperty('--variable--pie--shade2',themeColor.Pie_chart_color["shadeColor2"]);
-        document.documentElement.style.setProperty('--variable--pie--shade3',themeColor.Pie_chart_color["shadeColor3"]);
-        document.documentElement.style.setProperty('--variable--pie--shade4',themeColor.Pie_chart_color["shadeColor4"]);
-        document.documentElement.style.setProperty('--variable--pie--shade5',themeColor.Pie_chart_color["shadeColor5"]);
+        document.documentElement.style.setProperty('--variable--pie--shade1', themeColor.Pie_chart_color["shadeColor1"]);
+        document.documentElement.style.setProperty('--variable--pie--shade2', themeColor.Pie_chart_color["shadeColor2"]);
+        document.documentElement.style.setProperty('--variable--pie--shade3', themeColor.Pie_chart_color["shadeColor3"]);
+        document.documentElement.style.setProperty('--variable--pie--shade4', themeColor.Pie_chart_color["shadeColor4"]);
+        document.documentElement.style.setProperty('--variable--pie--shade5', themeColor.Pie_chart_color["shadeColor5"]);
 
-      }
-    const themecolor =getComputedStyle(document.documentElement).getPropertyValue('--variable--body--maincolor').trim();
+    }
+    const themecolor = getComputedStyle(document.documentElement).getPropertyValue('--variable--body--maincolor').trim();
     const shade1 = getComputedStyle(document.documentElement).getPropertyValue('--variable--pie--shade1').trim();
     const shade2 = getComputedStyle(document.documentElement).getPropertyValue('--variable--pie--shade2').trim();
     const shade3 = getComputedStyle(document.documentElement).getPropertyValue('--variable--pie--shade3').trim();
     const shade4 = getComputedStyle(document.documentElement).getPropertyValue('--variable--pie--shade4').trim();
     const shade5 = getComputedStyle(document.documentElement).getPropertyValue('--variable--pie--shade5').trim();
-    
+
 
     const [chartData, setChartData] = useState<{
         options: {
@@ -158,7 +158,7 @@ const Dashboard : React.FC = () => {
     useEffect(() => {
         fetchData();
     }, []);
-    
+
 
     const fetchData = async () => {
         try {
@@ -233,7 +233,7 @@ const Dashboard : React.FC = () => {
                         },
                         dataLabels: {
                             enabled: true,
-                            formatter: function (val:any, opts:any) {
+                            formatter: function (val: any, opts: any) {
                                 return opts.w.config.series[opts.seriesIndex]; // Show raw values
                             },
                             style: {
@@ -281,7 +281,7 @@ const Dashboard : React.FC = () => {
                         },
                         dataLabels: {
                             enabled: true,
-                            formatter: function (val:any, opts:any) {
+                            formatter: function (val: any, opts: any) {
                                 return opts.w.config.series[opts.seriesIndex]; // Show raw values
                             },
                             style: {
@@ -329,7 +329,7 @@ const Dashboard : React.FC = () => {
                         },
                         dataLabels: {
                             enabled: true,
-                            formatter: function (val:any, opts:any) {
+                            formatter: function (val: any, opts: any) {
                                 return opts.w.config.series[opts.seriesIndex]; // Show raw values
                             },
                             style: {
@@ -358,7 +358,7 @@ const Dashboard : React.FC = () => {
                             type: 'pie',
                         },
                         labels: categories,
-                        colors:pieChartColors,
+                        colors: pieChartColors,
                         responsive: [
                             {
                                 breakpoint: 480,
@@ -377,7 +377,7 @@ const Dashboard : React.FC = () => {
                         },
                         dataLabels: {
                             enabled: true,
-                            formatter: function (val:any, opts:any) {
+                            formatter: function (val: any, opts: any) {
                                 return opts.w.config.series[opts.seriesIndex]; // Show raw values
                             },
                             style: {
@@ -418,7 +418,7 @@ const Dashboard : React.FC = () => {
             // console.error('Error fetching data:', error);
         }
     };
-// console.log(access_token);
+    // console.log(chartData2.series);
     return (
         <div>
             {/* {loading ? ( // Display loader if loading state is true
@@ -429,99 +429,99 @@ const Dashboard : React.FC = () => {
             <div className="panel">
                 <div className="grid  lg:grid-cols-6 justify-center">
                     <div className="mb-5 flex items-center justify-center width-adjustment cards-1 ">
-                            <div className="h-full w-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none  cards ">
-                                <div className="flex justify-between mb-5 ">
-                                    <div className="cards cards-1 line-height ">
-                                        <span className="text-lg justify-center flex line-height font-bold color-text">{Card1}</span>
-                                        <h6 className="text-black font-semibold text-sm text-base dark:text-white-light flex justify-center line-height ">Total Active Users </h6>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                        <div className="mb-5 flex items-center justify-center width-adjustment cards-1 ">
-                            <div className="h-full w-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none  cards ">
-                                <div className="flex justify-between mb-5 ">
-                                    <div className="cards cards-1 line-height ">
-                                        <span className="text-lg justify-center flex line-height font-bold color-text">{Card2}</span>
-                                        <h6 className="text-black font-semibold text-sm text-base dark:text-white-light flex justify-center line-height ">Total Booking Done </h6>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                        <div className="mb-5 flex items-center justify-center width-adjustment cards-1 ">
-                            <div className="h-full w-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none  cards ">
-                                <div className="flex justify-between mb-5 ">
-                                    <div className="cards cards-1 line-height ">
-                                        <span className="text-lg justify-center flex line-height font-bold color-text">{Card3}</span>
-                                        <h6 className="text-black font-semibold text-sm text-base dark:text-white-light flex justify-center line-height ">Upcoming Trips</h6>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                        <div className="mb-5 flex items-center justify-center width-adjustment cards-1 ">
-                            <div className="h-full w-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none  cards ">
-                                <div className="flex justify-between mb-5 ">
-                                    <div className="cards cards-1 line-height ">
-                                        <span className="text-lg justify-center flex line-height font-bold color-text">{Card4}</span>
-                                        <h6 className="text-black font-semibold text-sm text-base dark:text-white-light flex justify-center line-height ">Pending Bookings </h6>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                        <div className="mb-5 flex items-center justify-center width-adjustment cards-1 ">
-                            <div className="h-full w-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none  cards ">
-                                <div className="flex justify-between mb-5 ">
-                                    <div className="cards cards-1 line-height ">
-                                        <span className="text-lg justify-center flex line-height font-bold color-text">{Card5}</span>
-                                        <h6 className="text-black font-semibold text-sm text-base dark:text-white-light flex justify-center line-height ">Pending Invoice </h6>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                        <div className="mb-5 flex items-center justify-center width-adjustment cards-1 ">
-                            <div className="h-full w-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none  cards ">
-                                <div className="flex justify-between mb-5 ">
-                                    <div className="cards cards-1 line-height ">
-                                        <span className="text-lg justify-center flex line-height font-bold color-text">{Card6}</span>
-                                        <h6 className="text-black font-semibold text-sm text-base dark:text-white-light flex justify-center line-height ">Trips: Today/Tomorrow </h6>
-                                    </div>
+                        <div className="h-full w-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none  cards ">
+                            <div className="flex justify-between mb-5 ">
+                                <div className="cards cards-1 line-height ">
+                                    <span className="text-lg justify-center flex line-height font-bold color-text">{Card1}</span>
+                                    <h6 className="text-black font-semibold text-sm text-base dark:text-white-light flex justify-center line-height ">Total Active Users </h6>
                                 </div>
                             </div>
                         </div>
                     </div>
-                    
-                    <div className="grid grid lg:grid-cols-3 justify-center">
-                        <div className="mb-5 flex items-center justify-center width-adjustment">
-                            <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none">
-                                <h6 className="font-bold mt-2 text-sm text-center">Upcoming Bookings</h6>
-                                {loading ? ( // Display loader if loading state is true
-            <div className="loader custom-loader item-center justify-center">
-                <IconLoader className="w-full h-12 animate-[spin_2s_linear_infinite] inline-block align-middle ltr:ml-2 rtl:mr-2 shrink-0" />
-            </div>
-        ) : (
+                    <div className="mb-5 flex items-center justify-center width-adjustment cards-1 ">
+                        <div className="h-full w-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none  cards ">
+                            <div className="flex justify-between mb-5 ">
+                                <div className="cards cards-1 line-height ">
+                                    <span className="text-lg justify-center flex line-height font-bold color-text">{Card2}</span>
+                                    <h6 className="text-black font-semibold text-sm text-base dark:text-white-light flex justify-center line-height ">Total Booking Done </h6>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div className="mb-5 flex items-center justify-center width-adjustment cards-1 ">
+                        <div className="h-full w-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none  cards ">
+                            <div className="flex justify-between mb-5 ">
+                                <div className="cards cards-1 line-height ">
+                                    <span className="text-lg justify-center flex line-height font-bold color-text">{Card3}</span>
+                                    <h6 className="text-black font-semibold text-sm text-base dark:text-white-light flex justify-center line-height ">Upcoming Trips</h6>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div className="mb-5 flex items-center justify-center width-adjustment cards-1 ">
+                        <div className="h-full w-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none  cards ">
+                            <div className="flex justify-between mb-5 ">
+                                <div className="cards cards-1 line-height ">
+                                    <span className="text-lg justify-center flex line-height font-bold color-text">{Card4}</span>
+                                    <h6 className="text-black font-semibold text-sm text-base dark:text-white-light flex justify-center line-height ">Pending Bookings </h6>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div className="mb-5 flex items-center justify-center width-adjustment cards-1 ">
+                        <div className="h-full w-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none  cards ">
+                            <div className="flex justify-between mb-5 ">
+                                <div className="cards cards-1 line-height ">
+                                    <span className="text-lg justify-center flex line-height font-bold color-text">{Card5}</span>
+                                    <h6 className="text-black font-semibold text-sm text-base dark:text-white-light flex justify-center line-height ">Pending Invoice </h6>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div className="mb-5 flex items-center justify-center width-adjustment cards-1 ">
+                        <div className="h-full w-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none  cards ">
+                            <div className="flex justify-between mb-5 ">
+                                <div className="cards cards-1 line-height ">
+                                    <span className="text-lg justify-center flex line-height font-bold color-text">{Card6}</span>
+                                    <h6 className="text-black font-semibold text-sm text-base dark:text-white-light flex justify-center line-height ">Trips: Today/Tomorrow </h6>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div className="grid grid lg:grid-cols-3 justify-center">
+                    <div className="mb-5 flex items-center justify-center width-adjustment">
+                        <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none">
+                            <h6 className="font-bold mt-2 text-sm text-center">Upcoming Bookings</h6>
+                            {loading ? ( // Display loader if loading state is true
+                                <div className="loader custom-loader item-center justify-center">
+                                    <IconLoader className="w-full h-12 animate-[spin_2s_linear_infinite] inline-block align-middle ltr:ml-2 rtl:mr-2 shrink-0" />
+                                </div>
+                            ) : (
                                 <div className="mb-5">
-                                    {chartData1 && chartData1.series.length > 0 ? (
+                                    {chartData1 && chartData1.series.length > 0 && chartData1.series.some(value => value >0) ? (
                                         <ReactApexChart options={{ ...chartData1.options, chart: { ...chartData1.options.chart, type: 'pie' } }} series={chartData1.series} type="pie" height="250" />
                                     ) : (
                                         <p className="text-center get-text-middle" style={{ height: '250px' }}>
-                                            No data found
+                                            No data available
                                         </p>
                                     )}
-                                </div>  )}
-                            </div>
+                                </div>)}
                         </div>
-                        <div className="mb-5 flex items-center justify-center width-adjustment">
-                            <div className="w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none">
-                                <h6 className="font-bold mt-2 text-sm text-center">Trips Today/Tomorrow</h6>
-                                  
-                        {loading ? ( // Display loader if loading state is true
-            <div className="loader custom-loader item-center justify-center">
-                <IconLoader className="w-full h-12 animate-[spin_2s_linear_infinite] inline-block align-middle ltr:ml-2 rtl:mr-2 shrink-0" />
-            </div>
-        ) : (
+                    </div>
+                    <div className="mb-5 flex items-center justify-center width-adjustment">
+                        <div className="w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none">
+                            <h6 className="font-bold mt-2 text-sm text-center">Trips Today/Tomorrow</h6>
+
+                            {loading ? ( // Display loader if loading state is true
+                                <div className="loader custom-loader item-center justify-center">
+                                    <IconLoader className="w-full h-12 animate-[spin_2s_linear_infinite] inline-block align-middle ltr:ml-2 rtl:mr-2 shrink-0" />
+                                </div>
+                            ) : (
                                 <div className="mb-5">
                                     <div className="mb-5">
-                                        {chartData2 && chartData2.series.length > 0 ? (
+                                        {chartData2 && chartData2.series.length > 0 && chartData2.series.some(value => value > 0) ? (
                                             <ReactApexChart
                                                 options={{ ...chartData2.options, chart: { ...chartData2.options.chart, type: 'pie' } }}
                                                 series={chartData2.series}
@@ -530,37 +530,37 @@ const Dashboard : React.FC = () => {
                                             />
                                         ) : (
                                             <p className="text-center get-text-middle" style={{ height: '250px' }}>
-                                                No data found
+                                                No data available
                                             </p>
                                         )}
                                     </div>
                                 </div>
-        )}
-                            </div>
+                            )}
                         </div>
-                        <div className="mb-5 flex items-center justify-center width-adjustment">
-                            <div className="w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none">
-                                <h6 className="font-bold mt-2 text-sm text-center">Invoice - Pending Approval</h6>
-                                  
-                        {loading ? ( // Display loader if loading state is true
-            <div className="loader custom-loader item-center justify-center">
-                <IconLoader className="w-full h-12 animate-[spin_2s_linear_infinite] inline-block align-middle ltr:ml-2 rtl:mr-2 shrink-0" />
-            </div>
-        ) : (
+                    </div>
+                    <div className="mb-5 flex items-center justify-center width-adjustment">
+                        <div className="w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none">
+                            <h6 className="font-bold mt-2 text-sm text-center">Invoice - Pending Approval</h6>
+
+                            {loading ? ( // Display loader if loading state is true
+                                <div className="loader custom-loader item-center justify-center">
+                                    <IconLoader className="w-full h-12 animate-[spin_2s_linear_infinite] inline-block align-middle ltr:ml-2 rtl:mr-2 shrink-0" />
+                                </div>
+                            ) : (
                                 <div className="mb-5">
-                                {pieData && pieData.series.length > 0 ? (
+                                    {pieData && pieData.series.length > 0 && pieData.series.some(value => value > 0) ? (
                                         <ReactApexChart options={{ ...pieData.options, chart: { ...pieData.options.chart, type: 'pie' } }} series={pieData.series} type="pie" height="250" />
                                     ) : (
                                         <p className="text-center get-text-middle" style={{ height: '250px' }}>
-                                            No data found
+                                            No data available
                                         </p>
                                     )}
                                 </div>
-        )}
-                            </div>
+                            )}
                         </div>
                     </div>
-                    {/* <div className="grid lg:grid-cols-2">
+                </div>
+                {/* <div className="grid lg:grid-cols-2">
                         <div className="mb-5 flex items-center justify-center width-adjustment">
                             <div className="w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none">
                                 <h6 className="font-bold mt-2 text-sm text-center">Hotel Bookings</h6>
@@ -599,7 +599,7 @@ const Dashboard : React.FC = () => {
                             </div>
                         </div>
                     </div> */}
-                </div>
+            </div>
             {/* )} */}
         </div>
     );

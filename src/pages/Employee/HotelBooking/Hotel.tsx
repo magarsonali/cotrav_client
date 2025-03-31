@@ -1109,7 +1109,7 @@ const Hotel: React.FC = () => {
                                                                             <span className="data">
                                                                                 <button
                                                                                     className="btn btn-primary datatable-icon details-button"
-                                                                                    style={{ backgroundColor: '#785eff' }}
+                                                                                    
                                                                                     onClick={() => handleActionClick(rowData)}
                                                                                 >
                                                                                     Details
@@ -1121,7 +1121,7 @@ const Hotel: React.FC = () => {
                                                                     return (
                                                                         <button
                                                                             className="btn btn-primary details-button"
-                                                                            style={{ backgroundColor: '#785eff' }}
+                                                                            
                                                                             onClick={() => handleActionClick(rowData)}
                                                                         >
                                                                             Details
@@ -1442,7 +1442,7 @@ const Hotel: React.FC = () => {
                                                                                 {' '}
                                                                                 <button
                                                                                     className="btn btn-primary datatable-icon details-button"
-                                                                                    style={{ backgroundColor: '#785eff' }}
+                                                                                    
                                                                                     onClick={() => handleActionClick1(rowData)}
                                                                                 >
                                                                                     Details
@@ -1454,7 +1454,7 @@ const Hotel: React.FC = () => {
                                                                     return (
                                                                         <button
                                                                             className="btn btn-primary details-button"
-                                                                            style={{ backgroundColor: '#785eff' }}
+                                                                            
                                                                             onClick={() => handleActionClick1(rowData)}
                                                                         >
                                                                             Details
@@ -1742,7 +1742,7 @@ const Hotel: React.FC = () => {
                                                                                 {' '}
                                                                                 <button
                                                                                     className="btn btn-primary datatable-icon details-button"
-                                                                                    style={{ backgroundColor: '#785eff' }}
+                                                                                    
                                                                                     onClick={() => handleActionClick2(rowData)}
                                                                                 >
                                                                                     Details
@@ -1754,7 +1754,7 @@ const Hotel: React.FC = () => {
                                                                     return (
                                                                         <button
                                                                             className="btn btn-primary details-button"
-                                                                            style={{ backgroundColor: '#785eff' }}
+                                                                            
                                                                             onClick={() => handleActionClick2(rowData)}
                                                                         >
                                                                             Details
@@ -2045,7 +2045,7 @@ const Hotel: React.FC = () => {
                                                                             <span className="data">
                                                                                 <button
                                                                                     className="btn btn-primary datatable-icon details-button"
-                                                                                    style={{ backgroundColor: '#785eff' }}
+                                                                                    
                                                                                     onClick={() => handleActionClick3(rowData)}
                                                                                 >
                                                                                     Details
@@ -2057,7 +2057,7 @@ const Hotel: React.FC = () => {
                                                                     return (
                                                                         <button
                                                                             className="btn btn-primary details-button"
-                                                                            style={{ backgroundColor: '#785eff' }}
+                                                                            
                                                                             onClick={() => handleActionClick3(rowData)}
                                                                         >
                                                                             Details

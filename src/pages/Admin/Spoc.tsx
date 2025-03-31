@@ -75,7 +75,8 @@ const OrderSorting: React.FC = () => {
     const isRtl = useSelector((state: IRootState) => state.themeConfig.rtlClass === 'rtl');
 
     const [showPopup, setShowPopup] = useState<boolean>(false);
-const Admin_id = localStorage.getItem('admin_admin_id')=='1';
+    
+
     const [modal1, setModal1] = useState(false);
     const [modal2, setModal2] = useState(false);
     // const [modal3, setModal3] = useState(false);
@@ -93,6 +94,7 @@ const Admin_id = localStorage.getItem('admin_admin_id')=='1';
     const access_token = localStorage.getItem('admin_access_token');
     const [errors, setErrors] = useState<Partial<InputState>>({});
     const currentRole = localStorage.getItem('currentRole');
+    const Admin_id = localStorage.getItem(`${currentRole}_admin_id`) ||'';
     const storedThemeColor=localStorage.getItem(`${currentRole}_colors`);
     if (storedThemeColor) {
         const themeColor = JSON.parse(storedThemeColor);
@@ -724,7 +726,7 @@ const Admin_id = localStorage.getItem('admin_admin_id')=='1';
                                                             <form className="space-y-3">
                                                                 <div className="flex flex-row items-center w-full gap-4">
                                                                     <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                                                        Empolyee ID<span>*</span>
+                                                                        Empolyee ID<span className='text-red-500'>*</span>
                                                                     </label>
                                                                     <div className="w-full sm:w-3/4">
                                                                         <input
@@ -741,7 +743,7 @@ const Admin_id = localStorage.getItem('admin_admin_id')=='1';
 
                                                                 <div className="flex flex-row items-center w-full gap-8 sm:gap-4">
                                                                     <label htmlFor="horizontalEmail" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                                                        Name<span>*</span>
+                                                                        Name<span className='text-red-500'>*</span>
                                                                     </label>
                                                                     <div className="w-full sm:w-3/4">
                                                                         <input
@@ -758,7 +760,7 @@ const Admin_id = localStorage.getItem('admin_admin_id')=='1';
 
                                                                 <div className="flex flex-row items-center w-full gap-8 sm:gap-4">
                                                                     <label htmlFor="horizontalEmail" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                                                        Email<span>*</span>
+                                                                        Email<span className='text-red-500'>*</span>
                                                                     </label>
                                                                     <div className="w-full sm:w-3/4">
                                                                         <input
@@ -776,7 +778,7 @@ const Admin_id = localStorage.getItem('admin_admin_id')=='1';
 
                                                                 <div className="flex flex-row items-center w-full gap-1 sm:gap-4">
                                                                     <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                                                        UserName<span>*</span>
+                                                                        UserName<span className='text-red-500'>*</span>
                                                                     </label>
                                                                     <div className="w-full sm:w-3/4">
                                                                         <input
@@ -794,7 +796,7 @@ const Admin_id = localStorage.getItem('admin_admin_id')=='1';
 
                                                                 <div className="flex flex-row items-center w-full gap-4">
                                                                     <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                                                        Contact Number<span>*</span>
+                                                                        Contact Number<span className='text-red-500'>*</span>
                                                                     </label>
                                                                     <div className="w-full sm:w-3/4">
                                                                         <input
@@ -821,7 +823,7 @@ const Admin_id = localStorage.getItem('admin_admin_id')=='1';
                                                             <form className="space-y-3">
                                                                 <div className="flex flex-row items-center w-full gap-4">
                                                                     <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                                                        Gender<span>*</span>
+                                                                        Gender<span className='text-red-500'>*</span>
                                                                     </label>
                                                                     <div className="w-full sm:w-3/4">
                                                                         <select
@@ -842,7 +844,7 @@ const Admin_id = localStorage.getItem('admin_admin_id')=='1';
 
                                                                 <div className="flex flex-row items-center w-full gap-4">
                                                                     <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                                                        Sub Group<span>*</span>
+                                                                        Sub Group<span className='text-red-500'>*</span>
                                                                     </label>
                                                                     <div className="w-full sm:w-3/4">
                                                                         <select
@@ -866,7 +868,7 @@ const Admin_id = localStorage.getItem('admin_admin_id')=='1';
 
                                                                 <div className="flex flex-row items-center w-full gap-4">
                                                                     <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                                                        Acquire SPOC<span>*</span>
+                                                                        Acquire SPOC<span className='text-red-500'>*</span>
                                                                     </label>
                                                                     <div className="w-full sm:w-3/4">
                                                                         <select
@@ -890,7 +892,7 @@ const Admin_id = localStorage.getItem('admin_admin_id')=='1';
 
                                                                 <div className="flex flex-row items-center w-full gap-4">
                                                                     <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                                                        Status<span>*</span>
+                                                                        Status<span className='text-red-500'>*</span>
                                                                     </label>
                                                                     <div className="w-full sm:w-3/4">
                                                                         <select
@@ -911,7 +913,7 @@ const Admin_id = localStorage.getItem('admin_admin_id')=='1';
                                                                 <div className="Row">
                                                                     <div className="flex flex-row items-center w-full gap-1 sm:gap-4 ">
                                                                         <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                                                            Service Type<span>*</span>
+                                                                            Service Type<span className='text-red-500'>*</span>
                                                                         </label>
                                                                         <div className="row">
                                                                             <div className="grid grid-cols-4">
@@ -1418,11 +1420,13 @@ const Admin_id = localStorage.getItem('admin_admin_id')=='1';
                                         }
                                     },
                                 },
+                                ...(Admin_id !== '13'
+                                    ? [
                                 {
                                     accessor: 'subgroup_name',
                                     title: 'Sub Group name',
                                     sortable: true,
-                                    render: (row) => {
+                                    render: (row :any) => {
                                         const isMobileView = window.innerWidth <= 768;
                                         if (isMobileView) {
                                             return (
@@ -1440,7 +1444,7 @@ const Admin_id = localStorage.getItem('admin_admin_id')=='1';
                                     accessor: 'group_name',
                                     title: 'Group name',
                                     sortable: true,
-                                    render: (row) => {
+                                    render: (row :any) => {
                                         const isMobileView = window.innerWidth <= 768;
                                         if (isMobileView) {
                                             return (
@@ -1454,6 +1458,8 @@ const Admin_id = localStorage.getItem('admin_admin_id')=='1';
                                         }
                                     },
                                 },
+                            ]
+                            : []),
                                 {
                                     accessor: 'status',
                                     title: 'Status',

@@ -576,13 +576,13 @@ const ActiveUnassignTrainDetail: React.FC = () => {
             case 'Assigned':
                 return 'text-green-500'; // green color class
             case 'Active':
-            case 'Accepted By Cotrav':
+            case 'Accepted By Vendor':
                 return 'text-blue-500'; // blue color class
             case 'Pending for Approval':
             case 'Approved':
                 return 'text-orange-500'; // orange color class
             case 'Rejected By Approver':
-            case 'Rejected By Cotrav':
+            case 'Rejected By Vendor':
             case 'Cancelled':
             case 'Cancelled By Employee':
             case 'Cancelled By SPOC':
@@ -695,7 +695,7 @@ const ActiveUnassignTrainDetail: React.FC = () => {
             );
         }
         // Approved Date with Icon and Arrow
-        if ((BookingStatus === 'Approved' || BookingStatus === 'Assigned' || BookingStatus === 'Rejected By Cotrav' || BookingStatus === 'Accepted By Cotrav') && has_auth_level == '1') {
+        if ((BookingStatus === 'Approved' || BookingStatus === 'Assigned' || BookingStatus === 'Rejected By Vendor' || BookingStatus === 'Accepted By Vendor') && has_auth_level == '1') {
             steps.push(
 
                 <div className="timeline-step" key="approved">
@@ -711,7 +711,7 @@ const ActiveUnassignTrainDetail: React.FC = () => {
         }
 
         // Rejected Date with Icon and Arrow
-        if (BookingStatus === 'Rejected By Cotrav') {
+        if (BookingStatus === 'Rejected By Vendor') {
             steps.push(
                 <div className="timeline-step" key="rejected">
                     {/* <FaStopCircle fill='#785eff' /> */}
@@ -726,7 +726,7 @@ const ActiveUnassignTrainDetail: React.FC = () => {
         }
 
         // Accepted by Cotrav Date with Icon and Arrow
-        if (BookingStatus === 'Accepted By Cotrav' || BookingStatus === 'Assigned') {
+        if (BookingStatus === 'Accepted By Vendor' || BookingStatus === 'Assigned') {
             steps.push(
                 <div className="timeline-step" key="accepted-by-cotrav">
                     <div className="timeline-arrow" style={{ backgroundColor: "green" }}></div>
@@ -1919,7 +1919,7 @@ const ActiveUnassignTrainDetail: React.FC = () => {
                                                 </div>
                                             </div>
                                         )}
-                                        {Data.booking_status == 'Accepted By Cotrav' && (
+                                        {Data.booking_status == 'Accepted By Vendor' && (
                                             <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-3">
                                                 <div className="py-4 px-6  md:py-6 md:px-5 lg:py-4 lg:px-5">
                                                     <div className=" w-full bg-white card_shadow  rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none">
@@ -2679,7 +2679,7 @@ const ActiveUnassignTrainDetail: React.FC = () => {
                                                 </div>
                                             </div>
                                         )}
-                                        {Data.booking_status == 'Rejected By Cotrav' && (
+                                        {Data.booking_status == 'Rejected By Vendor' && (
                                             <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-3">
                                                 <div className="py-4 px-6  md:py-6 md:px-5 lg:py-4 lg:px-5">
                                                     <div className=" w-full bg-white card_shadow  rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none">

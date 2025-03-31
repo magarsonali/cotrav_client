@@ -92,6 +92,12 @@ interface budget{
     taxi_city_names:string;
     hotel_categories:string;
     hotel_city_names:string;
+    train_support_email:string;
+    bus_support_email:string;
+    cab_support_email:string;
+    flight_support_email:string;
+    hotel_support_email:string;
+    band_remark:string;
 }
 const AddHotelBookings: React.FC = () => {
     useAuth();
@@ -275,39 +281,93 @@ const AddHotelBookings: React.FC = () => {
 
         setInputValues(newInputValues);
     };
-
-
-    useEffect(() => {
-        // Only proceed if both check-in and check-out are set
-        if (inputValues.check_in && inputValues.check_out) {
-            const checkIn = moment(inputValues.check_in, 'DD-MM-YYYY hh:mm A');
-            const checkOut = moment(inputValues.check_out, 'DD-MM-YYYY hh:mm A');
-
-            // Calculate the difference in days initially
-            let numberOfDays = checkOut.diff(checkIn, 'days');
-
-            // If the check-out time is after 12 PM, add 1 day
-            if (checkOut.hour() >= 12) {
-                numberOfDays += 1;
-            }
-
-            // If the check-out time is on the same day but after 12:00 PM, it should count as 1 day
-            if (numberOfDays === 0 && checkOut.isAfter(checkIn)) {
-                numberOfDays = 1;
-            }
-
-            // If check-out time is before noon, check if it's the next day and add 1 to the days if necessary
-            if (checkOut.hour() < 12 && checkOut.isAfter(checkIn, 'day')) {
-                numberOfDays += 1;
-            }
-
-            // Update the number_of_days in the input state
-            setInputValues((prevValues) => ({
-                ...prevValues,
-                number_of_days: numberOfDays.toString(),
-            }));
+    function calculateHotelDays(checkIn :any, checkOut:any, checkoutHour:any) {
+        const CHECKOUT_HOUR = checkoutHour; // Dynamic Checkout Time
+    
+        // Convert input format "DD-MM-YYYY HH:MM AM/PM" to Date object
+        function parseDate(dateStr:any) {
+            let [datePart, timePart, period] = dateStr.split(" ");
+            let [day, month, year] = datePart.split("-").map(Number);
+            let [hours, minutes] = timePart.split(":").map(Number);
+    
+            if (period.toUpperCase() === "PM" && hours !== 12) hours += 12;
+            if (period.toUpperCase() === "AM" && hours === 12) hours = 0;
+    
+            return new Date(year, month - 1, day, hours, minutes);
         }
-    }, [inputValues.check_in, inputValues.check_out]);
+    
+        let checkInDate = parseDate(checkIn);
+        let checkOutDate = parseDate(checkOut);
+    
+        // Always count the first day
+        let daysCount = 1;
+    
+        // Move check-in date to next day's checkout time
+        let nextCheckout = new Date(checkInDate);
+        nextCheckout.setHours(CHECKOUT_HOUR, 0, 0, 0);
+        if (checkInDate >= nextCheckout) {
+            nextCheckout.setDate(nextCheckout.getDate() + 1);
+        }
+    
+        // Count days while check-out is after the next checkout time
+        while (nextCheckout < checkOutDate) {
+            daysCount++;
+            nextCheckout.setDate(nextCheckout.getDate() + 1);
+        }
+    
+        return daysCount;
+    }
+    
+    
+        useEffect(() => {
+            if (inputValues.check_in && inputValues.check_out) {
+                // const checkIn = moment(inputValues.check_in, 'DD-MM-YYYY hh:mm A').toISOString();
+                // const checkOut = moment(inputValues.check_out, 'DD-MM-YYYY hh:mm A').toISOString();
+                const checkIn = inputValues.check_in;
+                const checkOut =inputValues.check_out;
+                const checkoutHour = 12;
+    
+                const numberOfDays = calculateHotelDays(checkIn, checkOut,checkoutHour);
+    
+                setInputValues((prevValues) => ({
+                    ...prevValues,
+                    number_of_days: numberOfDays.toString(),
+                }));
+            }
+        }, [inputValues.check_in, inputValues.check_out, setInputValues]);
+   
+
+    // useEffect(() => {
+    //     // Only proceed if both check-in and check-out are set
+    //     if (inputValues.check_in && inputValues.check_out) {
+    //         const checkIn = moment(inputValues.check_in, 'DD-MM-YYYY hh:mm A');
+    //         const checkOut = moment(inputValues.check_out, 'DD-MM-YYYY hh:mm A');
+
+    //         // Calculate the difference in days initially
+    //         let numberOfDays = checkOut.diff(checkIn, 'days');
+
+    //         // If the check-out time is after 12 PM, add 1 day
+    //         if (checkOut.hour() >= 12) {
+    //             numberOfDays += 1;
+    //         }
+
+    //         // If the check-out time is on the same day but after 12:00 PM, it should count as 1 day
+    //         if (numberOfDays === 0 && checkOut.isAfter(checkIn)) {
+    //             numberOfDays = 1;
+    //         }
+
+    //         // If check-out time is before noon, check if it's the next day and add 1 to the days if necessary
+    //         if (checkOut.hour() < 12 && checkOut.isAfter(checkIn, 'day')) {
+    //             numberOfDays += 1;
+    //         }
+
+    //         // Update the number_of_days in the input state
+    //         setInputValues((prevValues) => ({
+    //             ...prevValues,
+    //             number_of_days: numberOfDays.toString(),
+    //         }));
+    //     }
+    // }, [inputValues.check_in, inputValues.check_out]);
 
     const handleSelect = (field: string, place: google.maps.places.PlaceResult) => {
         // console.log('Selected place:', place);
@@ -345,7 +405,7 @@ const AddHotelBookings: React.FC = () => {
                 formData.append('admin_id',admin_id)
                 
                 //console.log(JSON.stringify({ access_token, status }));
-                const response = await fetch(`${API_BASE_URL}/allTravelPolicy`, {
+                const response = await fetch(`${API_BASE_URL}/policies/allTravelPolicy`, {
                     method: 'POST',
                     headers: {
                         'Content-Type': 'application/x-www-form-urlencoded',
@@ -358,7 +418,7 @@ const AddHotelBookings: React.FC = () => {
                 }
 
                 const responseData = await response.json();
-                const data = responseData.result[0];
+                const data = responseData.result;
                 //  console.log(data)
                  setbudget(data);
                 // console.log(responseData);
@@ -913,6 +973,9 @@ const AddHotelBookings: React.FC = () => {
             return 'Invalid Date';
         }
     }
+    const Apierrorpage =()=>{
+        navigate('/Employee/Hotel')
+    }
     return (
         <div>
              <div className="mb-5">
@@ -961,9 +1024,14 @@ const AddHotelBookings: React.FC = () => {
                                                 Band: <span className="font-bold">{Employee_Band}</span> |
                                                 Designation: <span className="font-bold">{Employee_designation}</span>
                                             </p>
+                                            {budget &&(
+                                            < p className='text-xs'>
+                                               Remark :  <span className='text-xs'>{budget.band_remark}</span>
+                                               </p>
+                                            )}
                                             <p className="text-xs">
-                                                Here’s a snapshot of your travel policy as defined by <span className="font-bold">{company_name} </span>. These guidelines ensure your travel bookings
-                                                comply with your organization’s policies while leveraging the seamless booking experience powered by <span className="font-bold">CoTrav</span>
+                                                Here’s a snapshot of your travel policy as defined by <span className="font-bold">{company_name}</span>. These guidelines ensure your travel bookings
+                                                comply with your organization’s policies while leveraging the seamless booking experience.
                                             </p>
                                             
                                             <h6 className="font-semibold text-sm mt-2">Your Travel Policy Details</h6>
@@ -1018,59 +1086,59 @@ const AddHotelBookings: React.FC = () => {
                                             <h6 className="font-semibold mt-2">Important Notes</h6>
                                             <ul className="text-xs list-disc pl-5">
                                                 <li>
-                                                    These policies are set by <span className="font-bold">{company_name}</span> and enforced through <span className="font-bold">CoTrav</span> to ensure
+                                                    These policies are set by <span className="font-bold">{company_name}</span> and enforced through <span className="font-bold">{company_name}</span> to ensure
                                                     compliance and convenience.
                                                 </li>
                                                 <li>
                                                     For exceptions or special approvals, kindly contact your Travel Manager or the Approvals Team at <span className="font-bold">{company_name}</span>.
                                                 </li>
                                                 <li>
-                                                    All bookings made through the <span className="font-bold">CoTrav</span> portal are monitored for alignment with your company policy to enable smooth
+                                                    All bookings made through the portal are monitored for alignment with your company policy to enable smooth
                                                     approvals and reimbursements.
                                                 </li>
                                             </ul>
                                             <h6 className="font-semibold mt-2">Need Help?</h6>
                                             <p className="text-xs">
                                                 For support with booking or understanding your travel policy, feel free to reach out to your{' '}
-                                                <span className="font-bold"> CoTrav Relationship Manage</span> or <span className="font-bold">Support Team at </span>:
+                                                <span className="font-bold"> {company_name} Relationship Manage</span> or <span className="font-bold">Support Team at </span>:
                                             </p>
                                             <table className="table-auto w-full mt-2">
-                                                <tbody className="">
-                                                    {employee_is_flight && (
-                                                        <tr className="">
-                                                            <th className="border border-gray-300 text-xs px-4 py-2">Flight</th>
-                                                            <td className="border border-gray-300 text-xs px-4 py-2">flight@cotrav.co</td>
+                                            {budget &&(
+                                                    <>
+                                                        {employee_is_flight && (
+                                                            <tr className="">
+                                                                <th className="border border-gray-300 text-xs px-4 py-2">Flight</th>
+                                                                <td className="border border-gray-300 text-xs px-4 py-2">{budget.flight_support_email}</td>
 
-                                                        </tr>
+                                                            </tr>
+                                                        )}
+                                                        {employee_is_hotel && (
+                                                            <tr className="">
+                                                                <th className="border border-gray-300 text-xs px-4 py-2">Hotel</th>
+                                                                <td className="border border-gray-300 text-xs px-4 py-2">{budget.hotel_support_email}</td>
+
+                                                            </tr>
+                                                        )}
+                                                        {(employee_is_local || employee_is_outstation || employee_is_radio) && (
+                                                            <tr className="">
+                                                                <th className="border border-gray-300 text-xs px-4 py-2">Cab</th>
+                                                                <td className="border border-gray-300 text-xs px-4 py-2">{budget.cab_support_email}</td>
+
+                                                            </tr>
+                                                        )}
+                                                        {(employee_is_bus || employee_is_train) && (
+                                                            <tr className="">
+                                                                <th className="border border-gray-300 text-xs px-4 py-2">Bus/Train</th>
+                                                                {budget.bus_support_email === budget.train_support_email ? (
+                                                                    <td className="border border-gray-300 text-xs px-4 py-2">{budget.bus_support_email}</td>
+                                                                ):( 
+                                                                <td className="border border-gray-300 text-xs px-4 py-2">{budget.bus_support_email}<br/>{budget.train_support_email}</td>
+                                                                )}
+
+                                                            </tr>
+                                                        )}
+                                                    </>
                                                     )}
-                                                    {employee_is_hotel && (
-                                                        <tr className="">
-                                                            <th className="border border-gray-300 text-xs px-4 py-2">Hotel</th>
-                                                            <td className="border border-gray-300 text-xs px-4 py-2">hotel@cotrav.co</td>
-
-                                                        </tr>
-                                                    )}
-                                                    {(employee_is_local || employee_is_outstation || employee_is_radio) && (
-                                                        <tr className="">
-                                                            <th className="border border-gray-300 text-xs px-4 py-2">Cab</th>
-                                                            <td className="border border-gray-300 text-xs px-4 py-2">cab@cotrav.co</td>
-
-                                                        </tr>
-                                                    )}
-                                                    {(employee_is_bus || employee_is_train) && (
-                                                        <tr className="">
-                                                            <th className="border border-gray-300 text-xs px-4 py-2">Bus/Train</th>
-                                                            <td className="border border-gray-300 text-xs px-4 py-2">bus-train@cotrav.co</td>
-
-                                                        </tr>
-                                                    )}
-
-
-
-
-
-
-                                                </tbody>
                                             </table>
                                            
                                             <p className='text-xs text-center mt-2'>Travel responsibly and enjoy your journey!</p>
@@ -1083,7 +1151,7 @@ const AddHotelBookings: React.FC = () => {
                                                         handleClear();
                                                     }}
                                                 >
-                                                    Back
+                                                    Close
                                                 </button>
                                                 {/* <button type="button" className="btn btn-success success test2" onClick={OnSubmit} disabled={buttonDisabled}>
                                                     Confirm
@@ -1247,6 +1315,7 @@ const AddHotelBookings: React.FC = () => {
                     </Dialog>
                 </Transition>
             </div>
+            {employee_is_hotel ?(
             <div className="panel" id="justify_pills">
                 <h5 className="heading_text font-bold dark:text-white-light ml-2 text-center">Add Hotel Booking</h5>
 
@@ -1255,7 +1324,7 @@ const AddHotelBookings: React.FC = () => {
                         <div className="lg:grid-rows-6">
                             <div className="flex flex-row items-center w-full gap-4 mt-5">
                                 <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                    Visiting City<span>*</span>
+                                    Visiting City<span className='text-red-500'>*</span>
                                 </label>
                                 <div className="sm:flex-row flex-col center w-full">
                                     <Controller
@@ -1302,7 +1371,7 @@ const AddHotelBookings: React.FC = () => {
                             </div>
                             <div className="flex flex-row items-center w-full gap-4 mt-5">
                                 <label htmlFor="check_in" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                    Check-in Date|Time<span>*</span>
+                                    Check-in Date|Time<span className='text-red-500'>*</span>
                                 </label>
                                 <div className="sm:flex-row flex-col center w-full">
                                     <Controller
@@ -1335,7 +1404,7 @@ const AddHotelBookings: React.FC = () => {
 
                             <div className="flex flex-row items-center w-full gap-4 mt-5">
                                 <label htmlFor="check_out" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                    Check-out Date|Time<span>*</span>
+                                    Check-out Date|Time<span className='text-red-500'>*</span>
                                 </label>
                                 <div className="flex flex-col w-full">
                                     <Controller
@@ -1376,14 +1445,14 @@ const AddHotelBookings: React.FC = () => {
 
                             <div className="flex flex-row items-center w-full gap-4 mt-5">
                                 <label htmlFor="room_occupancy" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                    Number of Nights<span>*</span>
+                                    Number of Nights<span className='text-red-500'>*</span>
                                 </label>
                                 <div className="sm:flex-row flex-col center w-full">
                                     <input
                                         id="number_of_days"
                                         className="form-input text-white-dark"
                                         value={inputValues.number_of_days || 1} // Default to 1 day if not calculated yet
-                                        {...register('number_of_days', { required: 'Select the Room Occupancy' })}
+                                        // {...register('number_of_days', { required: 'Select the Room Occupancy' })}
                                         onChange={(e) => {
                                             handleInputChange('number_of_days', e.target.value);
                                             clearErrors('number_of_days');
@@ -1402,7 +1471,7 @@ const AddHotelBookings: React.FC = () => {
                             {has_assessment_codes && (
                                 <div className="flex flex-row items-center w-full gap-4 mt-5">
                                     <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                        Assessment City<span>*</span>
+                                        Assessment City<span className='text-red-500'>*</span>
                                     </label>
                                     <div className="sm:flex-row flex-col center w-full">
                                         <Controller
@@ -1436,7 +1505,7 @@ const AddHotelBookings: React.FC = () => {
                             {Employee_admin_id && (
                                 <div className="flex flex-row items-center w-full gap-4 mt-5">
                                     <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                        From City<span>*</span>
+                                        From City<span className='text-red-500'>*</span>
                                     </label>
                                     <div className="sm:flex-row flex-col center w-full">
                                         <Controller
@@ -1485,7 +1554,7 @@ const AddHotelBookings: React.FC = () => {
                             {Employee_admin_id && (
                                 <div className="flex flex-row items-center w-full gap-4 mt-5">
                                     <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                        Room Type 2<span>*</span>
+                                        Room Type 2<span className='text-red-500'>*</span>
                                     </label>
                                     <div className="sm:flex-row flex-col center w-full">
                                         <select
@@ -1512,7 +1581,7 @@ const AddHotelBookings: React.FC = () => {
                         <div className="lg:grid-rows-6">
                             <div className="flex flex-row items-center w-full gap-4 mt-5">
                                 <label htmlFor="room_occupancy" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                    Room Occupancy<span>*</span>
+                                    Room Occupancy<span className='text-red-500'>*</span>
                                 </label>
                                 <div className="sm:flex-row flex-col center w-full">
                                     <input
@@ -1528,7 +1597,7 @@ const AddHotelBookings: React.FC = () => {
                             </div>
                             <div className="flex flex-row items-center w-full gap-4 mt-5">
                                 <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                    Nearby Location<span>*</span>
+                                    Nearby Location<span className='text-red-500'>*</span>
                                 </label>
                                 <div className="sm:flex-row flex-col center w-full">
                                     <Controller
@@ -1563,7 +1632,7 @@ const AddHotelBookings: React.FC = () => {
                             </div>
                             <div className="flex flex-row items-center w-full gap-4 mt-5">
                                 <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                    Preferred Hotel<span>*</span>
+                                    Preferred Hotel<span className='text-red-500'>*</span>
                                 </label>
                                 <div className="sm:flex-row flex-col center w-full">
                                     <textarea
@@ -1588,7 +1657,7 @@ const AddHotelBookings: React.FC = () => {
                             {has_assessment_codes ? (
                                 <div className="flex flex-row items-center w-full gap-4 mt-5">
                                     <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                        Assessment Code <span>*</span>
+                                        Assessment Code <span className='text-red-500'>*</span>
                                     </label>
                                     <div className="sm:flex-row flex-col center w-full">
                                         <Controller
@@ -1621,7 +1690,7 @@ const AddHotelBookings: React.FC = () => {
                             ):(
                                 <div className="flex flex-row items-center w-full gap-4 mt-5">
                                                 <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                                    Project Code<span>*</span>
+                                                    Project Code<span className='text-red-500'>*</span>
                                                 </label>
                                                 <div className="sm:flex-row flex-col center w-full">
                                                             <input
@@ -1637,7 +1706,9 @@ const AddHotelBookings: React.FC = () => {
                                                         handleInputChange('assessment_code', e.target.value);
                                                         // handleInputChange('bookingReason', e.target.value);
                                                         clearErrors('assessment_code');
-                                                    }}/>
+                                                    }}
+                                                    autoComplete='off'
+                                                    />
                                                        
                                                     {errors.assessment_code && <p style={{ color: 'red', fontSize: '10px' }}>{String(errors.assessment_code.message)}</p>}
                                                 </div>
@@ -1646,7 +1717,7 @@ const AddHotelBookings: React.FC = () => {
                             {Employee_admin_id && (
                                 <div className="flex flex-row items-center w-full gap-4 mt-5">
                                     <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                        Room Type 1<span>*</span>
+                                        Room Type 1<span className='text-red-500'>*</span>
                                     </label>
                                     <div className="sm:flex-row flex-col center w-full">
                                         <select
@@ -1670,7 +1741,7 @@ const AddHotelBookings: React.FC = () => {
                             )}
                             <div className="flex flex-row items-center w-full gap-4 mt-5">
                                 <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                    Booking Reason/ Comment<span>*</span>
+                                    Booking Reason/ Comment<span className='text-red-500'>*</span>
                                 </label>
                                 <div className="sm:flex-row flex-col center w-full">
                                     <textarea
@@ -1768,6 +1839,20 @@ const AddHotelBookings: React.FC = () => {
                 )} */}
                 </form>
             </div>
+             ):(
+                <div className="p-2">
+                    <div>
+                        <img src="/assets/images/bookingaccesspage.png" alt="File not available" className="w-full h-full" />
+                    </div>
+
+                    <div className="flex justify-center">
+                        <button className="btn btn-success button_color justify-center" onClick={() => Apierrorpage()}>
+                            {' '}
+                            GO BACK
+                        </button>
+                    </div>
+                </div>
+            )}
         </div>
     );
 };

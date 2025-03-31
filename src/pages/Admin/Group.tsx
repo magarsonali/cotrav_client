@@ -572,7 +572,7 @@ group_name2: '',
                                             <form className="space-y-3">
                                                 <div className="flex sm:flex-row flex-col md:items-center md:get-text-middle">
                                                     <label htmlFor="horizontalEmail" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                                        Group Name<span>*</span>
+                                                        Group Name<span className='text-red-500'>*</span>
                                                     </label>
                                                     <input
                                                         id="horizontalName"
@@ -585,7 +585,7 @@ group_name2: '',
                                                 </div>
                                                 <div className="flex sm:flex-row flex-col md:items-center md:get-text-middle">
                                                     <label htmlFor="horizontalEmail" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                                        Authenticator Name<span>*</span>
+                                                        Authenticator Name<span className='text-red-500'>*</span>
                                                     </label>
                                                     <input
                                                         id="horizontalEmail"
@@ -598,7 +598,7 @@ group_name2: '',
                                                 </div>
                                                 <div className="flex sm:flex-row flex-col md:items-center md:get-text-middle">
                                                     <label htmlFor="horizontalEmail" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                                        Authenticator Email<span>*</span>
+                                                        Authenticator Email<span className='text-red-500'>*</span>
                                                     </label>
                                                     <input
                                                         id="horizontalUserName"
@@ -611,7 +611,7 @@ group_name2: '',
                                                 </div>
                                                 <div className="flex sm:flex-row flex-col md:items-center md:get-text-middle">
                                                     <label htmlFor="horizontalEmail" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                                        Tour Type<span>*</span>
+                                                        Tour Type<span className='text-red-500'>*</span>
                                                     </label>
                                                     <label className="inline-flex ml-2 ">
                                                         <input
@@ -704,7 +704,7 @@ group_name2: '',
                                             <form className="space-y-3">
                                                 <div className="flex flex-row items-center w-full gap-4">
                                                     <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2 ">
-                                                        Group Name<span>*</span>
+                                                        Group Name<span className='text-red-500'>*</span>
                                                     </label>
                                                    
                                                     <input
@@ -725,7 +725,7 @@ group_name2: '',
                                             )}
                                                 <div className="flex flex-row items-center w-full gap-4">
                                                     <label htmlFor="horizontalEmail" className="w-1/4  sm:ltr:mr-2 rtl:ml-2">
-                                                        Group Approver Name<span>*</span>
+                                                        Group Approver Name<span className='text-red-500'>*</span>
                                                     </label>
                                                    
                                                     <input
@@ -747,7 +747,7 @@ group_name2: '',
                                                
                                                 <div className="flex flex-row items-center w-full gap-4">
                                                     <label htmlFor="horizontalEmail" className=" w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                                        Group Approver Email<span>*</span>
+                                                        Group Approver Email<span className='text-red-500'>*</span>
                                                     </label>
                                                    
                                                     <input
@@ -769,7 +769,7 @@ group_name2: '',
                                                 
                                                 <div className="flex flex-row items-center w-full gap-4">
                                                     <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                                        Group Approver Employee ID<span>*</span>
+                                                        Group Approver Employee ID<span className='text-red-500'>*</span>
                                                     </label>
                                                    
                                                     <input
@@ -790,7 +790,7 @@ group_name2: '',
                                             )}
                                                 <div className="flex flex-row items-center w-full gap-4">
                                                     <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                                        Group Approver Contact No<span>*</span>
+                                                        Group Approver Contact No<span className='text-red-500'>*</span>
                                                     </label>
                                                    
                                                     <input
@@ -811,7 +811,7 @@ group_name2: '',
                                             )}
                                                 <div className="flex flex-row items-center w-full gap-2 sm:gap-4">
                                                     <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                                        Approver Password<span>*</span>
+                                                        Approver Password<span className='text-red-500'>*</span>
                                                     </label>
                                                    
                                                     <input
@@ -833,7 +833,7 @@ group_name2: '',
                                                
                                                <div className="flex flex-row items-center w-full gap-2 sm:gap-4">
                                                     <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                                    Tour Type<span>*</span>
+                                                    Tour Type<span className='text-red-500'>*</span>
                                                     </label>
                                                     <div className="Row ml-4">
                                                         <div className="grid  grid-cols-4 ">

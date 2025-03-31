@@ -458,14 +458,14 @@ const ActiveUnassignedTaxiDetail: React.FC = () => {
             case 'Invoice Created':
                 return 'text-green-500'; // green color class
             case 'Active':
-            case 'Accepted By Cotrav':
+            case 'Accepted By Vendor':
                 return 'text-blue-500'; // blue color class
             case 'Pending Approval':
 
             case 'Pending for Approval':
                 return 'text-orange-500'; // orange color class
             case 'Rejected By Approver':
-            case 'Rejected By Cotrav':
+            case 'Rejected By Vendor':
             case 'Cancelled':
             case 'Cancelled By SPOC':
             case 'Rejected | Approver':
@@ -499,8 +499,8 @@ const ActiveUnassignedTaxiDetail: React.FC = () => {
 
         steps.push(
             <div className="timeline-step timeline" key="booking">
-                <FontAwesomeIcon icon={faCheckCircle} fill="Green" style={{ height: '30px', color: '#785eff' }} />
-                <div className="timeline-circle mt-2" style={{ color: '#785eff' }}>
+                <FontAwesomeIcon icon={faCheckCircle} fill="Green" className="color-text" style={{ height: '30px' }} />
+                <div className="timeline-circle mt-2 color-text">
                     Booking Initiated
                 </div>
                 <div className="timeline-text">{formatDate(Data?.booking_date || 'NA')}</div>
@@ -537,7 +537,7 @@ const ActiveUnassignedTaxiDetail: React.FC = () => {
             );
         }
         // Approved Date with Icon and Arrow
-        if ((BookingStatus === 'Approved' || BookingStatus === 'Assigned' || BookingStatus === 'Rejected By Cotrav' || BookingStatus === 'Accepted By Cotrav') && has_auth_level == '1') {
+        if ((BookingStatus === 'Approved' || BookingStatus === 'Assigned' || BookingStatus === 'Rejected By Vendor' || BookingStatus === 'Accepted By Vendor') && has_auth_level == '1') {
             steps.push(
                 <div className="timeline-step" key="approved">
                     {/* <FaStopCircle fill='#785eff' /> */}
@@ -556,7 +556,7 @@ const ActiveUnassignedTaxiDetail: React.FC = () => {
         }
 
         // Rejected Date with Icon and Arrow
-        if (BookingStatus === 'Rejected By Cotrav') {
+        if (BookingStatus === 'Rejected By Vendor') {
             steps.push(
                 <div className="timeline-step" key="rejected">
                     {/* <FaStopCircle fill='#785eff' /> */}
@@ -575,7 +575,7 @@ const ActiveUnassignedTaxiDetail: React.FC = () => {
         }
 
         // Accepted by Cotrav Date with Icon and Arrow
-        if (BookingStatus === 'Accepted By Cotrav' || BookingStatus === 'Assigned') {
+        if (BookingStatus === 'Accepted By Vendor' || BookingStatus === 'Assigned') {
             steps.push(
                 <div className="timeline-step" key="accepted-by-cotrav">
                     <div className="timeline-arrow" style={{ backgroundColor: 'green' }}></div>
@@ -1146,6 +1146,15 @@ const ActiveUnassignedTaxiDetail: React.FC = () => {
                                                                         <div className="overflow-x-auto whitespace-nowrap table-bordered table-striped">
                                                                             <table className="w-full table-auto table-striped">
                                                                                 <tbody>
+                                                                                {Data.approver1_name === Data.approver2_name ? (
+                                                                                        <tr>
+                                                                                            <td className="mb-5 mr-5 table-cell title">Approver </td>
+                                                                                            <td className="mb-5 mr-5 table-cell">
+                                                                                                {Data.approver1_name}( {Data.approver1_contact})
+                                                                                            </td>
+                                                                                        </tr>
+                                                                                    ) : (
+                                                                                        <>
                                                                                     <tr>
                                                                                         <td className="mb-5 mr-5 table-cell title">Approver 1 </td>
                                                                                         <td className="mb-5 mr-5 table-cell">
@@ -1158,6 +1167,8 @@ const ActiveUnassignedTaxiDetail: React.FC = () => {
                                                                                             {Data.approver2_name}( {Data.approver2_contact})
                                                                                         </td>
                                                                                     </tr>
+                                                                                    </>
+                                                                                    )}
                                                                                 </tbody>
                                                                             </table>
                                                                         </div>
@@ -1279,7 +1290,7 @@ const ActiveUnassignedTaxiDetail: React.FC = () => {
                                                                                         </tr>
                                                                                     </>
                                                                                 )}
-                                                                                {Data.booking_status == 'Rejected By Cotrav' && (
+                                                                                {Data.booking_status == 'Rejected By Vendor' && (
                                                                                     <>
                                                                                         <tr>
                                                                                             <td className="mb-5 mr-5 table-cell title">Rejection Reason</td>
@@ -1418,6 +1429,15 @@ const ActiveUnassignedTaxiDetail: React.FC = () => {
                                                                         <div className="overflow-x-auto whitespace-nowrap table-bordered table-striped">
                                                                             <table className="w-full table-auto table-striped">
                                                                                 <tbody>
+                                                                                    {Data.approver1_name === Data.approver2_name ? (
+                                                                                        <tr>
+                                                                                            <td className="mb-5 mr-5 table-cell title">Approver </td>
+                                                                                            <td className="mb-5 mr-5 table-cell">
+                                                                                                {Data.approver1_name}( {Data.approver1_contact})
+                                                                                            </td>
+                                                                                        </tr>
+                                                                                    ) : (
+                                                                                        <>
                                                                                     <tr>
                                                                                         <td className="mb-5 mr-5 table-cell title">Approver 1 </td>
                                                                                         <td className="mb-5 mr-5 table-cell">
@@ -1430,6 +1450,8 @@ const ActiveUnassignedTaxiDetail: React.FC = () => {
                                                                                             {Data.approver2_name}( {Data.approver2_contact})
                                                                                         </td>
                                                                                     </tr>
+                                                                                    </>
+                                                                                    )}
                                                                                 </tbody>
                                                                             </table>
                                                                         </div>
@@ -1646,6 +1668,15 @@ const ActiveUnassignedTaxiDetail: React.FC = () => {
                                                                         <div className="overflow-x-auto whitespace-nowrap table-bordered table-striped">
                                                                             <table className="w-full table-auto table-striped">
                                                                                 <tbody>
+                                                                                {Data.approver1_name === Data.approver2_name ? (
+                                                                                        <tr>
+                                                                                            <td className="mb-5 mr-5 table-cell title">Approver </td>
+                                                                                            <td className="mb-5 mr-5 table-cell">
+                                                                                                {Data.approver1_name}( {Data.approver1_contact})
+                                                                                            </td>
+                                                                                        </tr>
+                                                                                    ) : (
+                                                                                        <>
                                                                                     <tr>
                                                                                         <td className="mb-5 mr-5 table-cell title">Approver 1 </td>
                                                                                         <td className="mb-5 mr-5 table-cell">
@@ -1658,6 +1689,8 @@ const ActiveUnassignedTaxiDetail: React.FC = () => {
                                                                                             {Data.approver2_name}( {Data.approver2_contact})
                                                                                         </td>
                                                                                     </tr>
+                                                                                    </>
+                                                                                    )}
                                                                                 </tbody>
                                                                             </table>
                                                                         </div>
@@ -1704,7 +1737,7 @@ const ActiveUnassignedTaxiDetail: React.FC = () => {
                                                                                             </tr>
                                                                                             <tr>
                                                                                                 <td className="mb-5 mr-5 table-cell title">Eligibility</td>
-                                                                                                <td className="mb-5 mr-5 table-cell">{passenger.quota_name || 'NA'} ({passenger.taxi_city_names|| 'NA'})</td>
+                                                                                                <td className="mb-5 mr-5 table-cell">{passenger.quota_name || 'NA'} ({passenger.taxi_city_names || 'NA'})</td>
                                                                                             </tr>
                                                                                         </React.Fragment>
                                                                                     ))}
@@ -1871,6 +1904,15 @@ const ActiveUnassignedTaxiDetail: React.FC = () => {
                                                                         <div className="overflow-x-auto whitespace-nowrap table-bordered table-striped">
                                                                             <table className="w-full table-auto table-striped">
                                                                                 <tbody>
+                                                                                {Data.approver1_name === Data.approver2_name ? (
+                                                                                        <tr>
+                                                                                            <td className="mb-5 mr-5 table-cell title">Approver </td>
+                                                                                            <td className="mb-5 mr-5 table-cell">
+                                                                                                {Data.approver1_name}( {Data.approver1_contact})
+                                                                                            </td>
+                                                                                        </tr>
+                                                                                    ) : (
+                                                                                        <>
                                                                                     <tr>
                                                                                         <td className="mb-5 mr-5 table-cell title">Approver 1 </td>
                                                                                         <td className="mb-5 mr-5 table-cell">
@@ -1883,6 +1925,8 @@ const ActiveUnassignedTaxiDetail: React.FC = () => {
                                                                                             {Data.approver2_name}( {Data.approver2_contact})
                                                                                         </td>
                                                                                     </tr>
+                                                                                    </>
+                                                                                    )}
                                                                                 </tbody>
                                                                             </table>
                                                                         </div>
@@ -1929,7 +1973,7 @@ const ActiveUnassignedTaxiDetail: React.FC = () => {
                                                                                             </tr>
                                                                                             <tr>
                                                                                                 <td className="mb-5 mr-5 table-cell title">Eligibility</td>
-                                                                                                <td className="mb-5 mr-5 table-cell">{passenger.quota_name || 'NA'} ({passenger.taxi_city_names|| 'NA'})</td>
+                                                                                                <td className="mb-5 mr-5 table-cell">{passenger.quota_name || 'NA'} ({passenger.taxi_city_names || 'NA'})</td>
                                                                                             </tr>
                                                                                         </React.Fragment>
                                                                                     ))}
@@ -2132,6 +2176,15 @@ const ActiveUnassignedTaxiDetail: React.FC = () => {
                                                                         <div className="overflow-x-auto whitespace-nowrap table-bordered table-striped">
                                                                             <table className="w-full table-auto table-striped">
                                                                                 <tbody>
+                                                                                {Data.approver1_name === Data.approver2_name ? (
+                                                                                        <tr>
+                                                                                            <td className="mb-5 mr-5 table-cell title">Approver</td>
+                                                                                            <td className="mb-5 mr-5 table-cell">
+                                                                                                {Data.approver1_name}( {Data.approver1_contact})
+                                                                                            </td>
+                                                                                        </tr>
+                                                                                    ) : (
+                                                                                        <>
                                                                                     <tr>
                                                                                         <td className="mb-5 mr-5 table-cell title">Approver 1 </td>
                                                                                         <td className="mb-5 mr-5 table-cell">
@@ -2144,6 +2197,8 @@ const ActiveUnassignedTaxiDetail: React.FC = () => {
                                                                                             {Data.approver2_name}( {Data.approver2_contact})
                                                                                         </td>
                                                                                     </tr>
+                                                                                    </>
+                                                                                    )}
                                                                                 </tbody>
                                                                             </table>
                                                                         </div>

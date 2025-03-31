@@ -1193,7 +1193,7 @@ const Hotel: React.FC = () => {
                     showCancelButton: true,
                     confirmButtonColor: '#d33',
                     cancelButtonColor: '#3085d6',
-                    confirmButtonText: 'Yes, Rejecr it!',
+                    confirmButtonText: 'Yes, Reject it!',
                     customClass: 'sweet-alerts',
                 });
 
@@ -1236,8 +1236,10 @@ const Hotel: React.FC = () => {
                                     iconElement.style.borderColor = 'red'; // Set the border color of the icon
                                 }
                             },
+                        }).then(() => {
+                            location.reload(); // Reload the page after clicking OK
                         });
-
+                        
                         // Update UI to reflect cancellation
                         setCancelledIds((prevIds) => [...prevIds, id]);
                     } else {

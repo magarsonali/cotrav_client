@@ -70,6 +70,7 @@ interface InputState {
     has_booking_access: string[];
     subgroup_name: string;
     designation_name:string;
+    reporting_manager_name:string;
 }
 interface City {
     id: number;
@@ -142,7 +143,8 @@ const Employee: React.FC = () => {
         subgroup_name: '',
         has_booking_access: [],
         designation: '',
-        reporting_manager_id: '',
+        reporting_manager_id:'',
+        reporting_manager_name: '',
         designation_name:'',
     });
 
@@ -423,17 +425,31 @@ const Employee: React.FC = () => {
         }),
     };
 
-    // console.log(selectedIds);
+    console.log(selectedIds);
 
     useEffect(() => {
         fetchCities();
     }, []);
     const handleSumbit = async () => {
         try {
-            // console.log('hello');
+            if (!validateForm2()) return;
+            const confirmation = await Swal.fire({
+                title: 'Edit Employee Details',
+                html: '<span style="color: green;">Are you sure you want to edit employee details ?</span>',
+                // icon: 'warning',
+                showCancelButton: true,
+                confirmButtonColor: '#008000',
+                cancelButtonColor: '#d33',
+                confirmButtonText: 'Edit',
+                customClass: 'sweet-alerts',
+            });
+                // if(!confirmation.isConfirmed){
+                //     return null;
+                // }
             if (access_token) {
-                if (!validateForm2()) return;
-                // console.log('hello');
+                
+              
+              
                 const formData = new URLSearchParams();
                 formData.append('access_token', access_token);
                 formData.append('people_id', inputValues.id);
@@ -447,20 +463,22 @@ const Employee: React.FC = () => {
                 formData.append('home_city', inputValues.Location);
                 formData.append('aadhar_card_number', inputValues.aadhar_card_number);
                 formData.append('is_active', inputValues.is_active);
-                if (!selectedDesignationId?.__isNew__)
-                    formData.append('designation_id', selectedDesignationId.value || '');
+                if(selectedDesignationId){
+                if (!selectedDesignationId?.__isNew__ )
+                    formData.append('designation_id', selectedDesignationId.value || '');      
                 else
-                    formData.append('designation_name', selectedDesignationId.value || '')
+                    formData.append('designation_name', selectedDesignationId.value || '');
+                }else{
+                    formData.append('designation_id',inputValues.designation || '');
+                }               
+                    // console.log('end');
                 const hasBookingAccess =
                     selectedIds.length > 0
                         ? selectedIds // Use updated values if selected
                         : inputValues.has_booking_access; // Use default values if unchanged
-
+                        // console.log('hello');
                 formData.append('has_booking_access', JSON.stringify(hasBookingAccess));
                 formData.append('reporting_manager_id',inputValues.reporting_manager_id);
-                // formData.append('designation',inputValues.designation);
-                // formData.append('department',inputValues.department);
-                // formData.append('band',inputValues.band);
                 console.log(formData.toString());
                 const response = await fetch(`${API_BASE_URL}/editPeople`, {
                     method: 'POST',
@@ -470,17 +488,7 @@ const Employee: React.FC = () => {
                     body: formData.toString(),
                 });
                 const data = await response.json();
-                const confirmation = await Swal.fire({
-                    title: 'Edit Employee Details',
-                    html: '<span style="color: green;">Are you sure you want to edit employee details ?</span>',
-                    // icon: 'warning',
-                    showCancelButton: true,
-                    confirmButtonColor: '#008000',
-                    cancelButtonColor: '#d33',
-                    confirmButtonText: 'Edit',
-                    customClass: 'sweet-alerts',
-                });
-
+               console.log(data)
 
                 if (confirmation.isConfirmed) {
                     const confirmation = await Swal.fire({
@@ -582,8 +590,6 @@ const Employee: React.FC = () => {
             const confirmation = await Swal.fire({
                 title: 'Add New Employee',
                 html: '<span style="color:green">Are you sure you want to add new employee ?</span>',
-                // text: 'Are you sure you want to add New Employee ?',
-                // icon: 'warning',
                 showCancelButton: true,
                 confirmButtonColor: '#008000',
                 cancelButtonColor: '#3085d6',
@@ -596,7 +602,6 @@ const Employee: React.FC = () => {
             if (access_token) {
                 const formData = new URLSearchParams();
                 formData.append('access_token', access_token);
-                // formData.append('user_id', inputValues.id);
                 formData.append('people_name', inputValues.people_name);
                 formData.append('people_cid', inputValues.people_cid);
                 formData.append('user_id', inputValues.spoc_id);
@@ -612,9 +617,6 @@ const Employee: React.FC = () => {
                     formData.append('designation_name', selectedDesignationId.value || '')
                 formData.append('has_booking_access', JSON.stringify(selectedIds));
                 formData.append('reporting_manager_id',inputValues.reporting_manager_id);
-                // formData.append('designation',inputValues.designation);
-                // formData.append('department',inputValues.department);
-                // formData.append('band',inputValues.band);
                 console.log(formData.toString());
                 const response = await fetch(`${API_BASE_URL}/addPeople`, {
                     method: 'POST',
@@ -628,10 +630,16 @@ const Employee: React.FC = () => {
 
                 if (confirmation.isConfirmed) {
                     if (response.ok && data.success === '1') {
-                        const message = data.response.message; // Corrected access to the success message
-                        // console.log('Success Message:', message);
+                        // Swal.fire({
+                        //     title: 'Success!',
+                        //     text: 'New employee has been added successfully!',
+                        //     icon: 'success',
+                        //     confirmButtonColor: '#008000',
+                        //     customClass: 'sweet-alerts',
+                        // });
+        
                         setModal2(false);
-                        // window.location.reload();
+                        window.location.reload();
                         setInputValues({
                             people_name: '',
                             people_email: '',
@@ -652,10 +660,11 @@ const Employee: React.FC = () => {
                             subgroup_name: '',
                             has_booking_access: [],
                             designation: selectedDesignationId,
-                            reporting_manager_id: '',
+                            reporting_manager_name: '',
                             designation_name:'',
+                            reporting_manager_id:'',
                         });
-                        // navigate('/Admin/Employee', { state: { message } });
+                        navigate('/Admin/Employee', { state: { message } });
                     } else {
                         const message2 = data.error;
                         Swal.fire({
@@ -674,7 +683,7 @@ const Employee: React.FC = () => {
     };
     // console.log(rowData.has_booking_access);
     const handleEditClick = (rowData: any) => {
-        console.log(rowData);
+        // console.log(rowData);
         const updatedValues = {
             people_name: rowData.people_name || '',
             people_cid: rowData.people_cid || '',
@@ -686,7 +695,7 @@ const Employee: React.FC = () => {
             is_active: rowData.is_active || '',
             spoc_id: rowData.user_id || '', // Ensure the spoc_id is passed
             spoc_name: rowData.spoc_name || '', // Ensure the spoc_name is passed (just for display if needed)
-            Location: rowData.home_city || '',
+            Location: rowData.city_name || '',
             Age: rowData.age || '',
             band: rowData.band || '',
             department: rowData.department || '',
@@ -696,10 +705,12 @@ const Employee: React.FC = () => {
             has_booking_access: rowData.booking_access || '',
             designation:rowData.designation||'',
             designation_name: rowData.designation_name || '',
-            reporting_manager_id: rowData.reporting_manager_id || '',
+            reporting_manager_name: rowData.reporting_manager_name|| '',
+            reporting_manager_id:rowData.reporting_manager_id ||'',
+            
             //   console.log(has_booking_access);
         };
-        console.log('Updated Values:', updatedValues); // Check if spoc_id is correct
+        // console.log('Updated Values:', updatedValues); // Check if spoc_id is correct
 
         setInputValues(updatedValues);
         setModal1(true);
@@ -752,7 +763,7 @@ const Employee: React.FC = () => {
     };
     const peopleoption = people.map((people) => ({
         value: people.id,
-        label: `${people.people_name}`,
+        label: `${people.people_name} [${people.people_cid} , ${people.designation_name}]`,
     }))
     // console.log(peopleoption)
     useEffect(() => {
@@ -929,6 +940,7 @@ const Employee: React.FC = () => {
             designation: '',
             reporting_manager_id: '',
             designation_name:'',
+            reporting_manager_name:'',
         });
     };
     const customStyles: StylesConfig = {
@@ -1127,7 +1139,7 @@ const Employee: React.FC = () => {
                                                         options={peopleoption}
                                                         onChange={(selectedOption: any) => handleInputChange('reporting_manager_id', selectedOption?.value || inputValues.reporting_manager_id)}
                                                         value={peopleoption.find((option) => option.value.toString() === inputValues.reporting_manager_id)}
-                                                        defaultInputValue={`${inputValues.reporting_manager_id}`}
+                                                        defaultInputValue={`${inputValues.reporting_manager_name} [${inputValues.people_cid} , ${inputValues.designation_name}]`}
                                                         menuPlacement='auto'
                                                         isClearable
                                                         required
@@ -1262,7 +1274,7 @@ const Employee: React.FC = () => {
                                             <form className="space-y-3">
                                                 <div className="flex flex-row items-center w-full gap-4">
                                                     <label htmlFor="horizontalCode_desc" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                                        Employee Name<span>*</span>
+                                                        Employee Name<span className='text-red-500'>*</span>
                                                     </label>
 
                                                     <input
@@ -1280,7 +1292,7 @@ const Employee: React.FC = () => {
 
                                                 <div className="flex flex-row items-center w-full gap-4">
                                                     <label htmlFor="horizontalCode_desc" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                                        Employee ID<span>*</span>
+                                                        Employee ID<span className='text-red-500'>*</span>
                                                     </label>
 
                                                     <input
@@ -1297,7 +1309,7 @@ const Employee: React.FC = () => {
                                                 {errors.people_cid && <div className="error sm:pl-[calc(27%+0.5rem)]   sm:text-sm mt-1">{errors.people_cid}</div>}
                                                 <div className="flex flex-row items-center w-full gap-4">
                                                     <label htmlFor="people_contact" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                                        Contact Number
+                                                        Contact Number<span className='text-red-500'>*</span>
                                                     </label>
 
                                                     <input
@@ -1319,7 +1331,7 @@ const Employee: React.FC = () => {
                                                 {errors.people_contact && <div className="error sm:pl-[calc(27%+0.5rem)]   sm:text-sm mt-1">{errors.people_contact}</div>}
                                                 <div className="flex flex-row items-center w-full gap-4">
                                                     <label htmlFor="horizontalCode_desc" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                                        Employee Email<span>*</span>
+                                                        Employee Email<span className='text-red-500'>*</span>
                                                     </label>
 
                                                     <input
@@ -1352,7 +1364,7 @@ const Employee: React.FC = () => {
 
                                                 <div className="flex flex-row items-center w-full gap-4 ">
                                                     <label htmlFor="horizontalSpocid" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                                        Select Spoc
+                                                        Select Spoc<span className='text-red-500'>*</span>
                                                     </label>
                                                     <Select
                                                         id="horizontalSpocid"
@@ -1385,7 +1397,7 @@ const Employee: React.FC = () => {
 
                                                 <div className="flex flex-row items-center w-full gap-4">
                                                     <label htmlFor="horizontalSpocid" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                                        Select Base Location City
+                                                        Select Base Location City<span className='text-red-500'>*</span>
                                                     </label>
 
                                                     <Select
@@ -1406,7 +1418,7 @@ const Employee: React.FC = () => {
 
                                                 <div className="flex flex-row items-center w-full gap-4">
                                                     <label htmlFor="horizontalCode_desc" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                                        Date Of Birth<span>*</span>
+                                                        Date Of Birth<span className='text-red-500'>*</span>
                                                     </label>
 
                                                     <input
@@ -1422,7 +1434,7 @@ const Employee: React.FC = () => {
                                                 {errors.date_of_birth && <div className="error sm:pl-[calc(27%+0.5rem)]   sm:text-sm mt-1">{errors.date_of_birth}</div>}
                                                 <div className="flex flex-row items-center w-full gap-4">
                                                     <label htmlFor="horizontalSpocid" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                                        Gender
+                                                        Gender <span className='text-red-500'>*</span>
                                                     </label>
 
                                                     <select
@@ -1464,7 +1476,7 @@ const Employee: React.FC = () => {
                                                 {errors.aadhar_card_number && <div className="error sm:pl-[calc(27%+0.5rem)]   sm:text-sm mt-1 ">{errors.aadhar_card_number}</div>} */}
                                                 <div className="flex flex-row items-center w-full gap-4">
                                                     <label htmlFor="serviceTypeSelect" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                                        Select Service Types
+                                                        Select Service Types<span className='text-red-500'>*</span>
                                                     </label>
                                                     <Select
                                                         id="serviceTypeSelect"
@@ -1550,12 +1562,13 @@ const Employee: React.FC = () => {
                             className="responsive-table whitespace-nowrap shadow-md table-striped table-hover table-bordered table-compact
                                    border border-gray-300 dark:border-[#2c365d] rounded-sm overflow-hidden"
                             records={recordsData}
+                    
                             columns={[
                                 {
                                     accessor: 'people_name',
                                     title: 'Employee Name',
                                     sortable: true,
-                                    render: (row) => {
+                                    render: (row :any) => {
                                         const isMobileView = window.innerWidth <= 768;
                                         if (isMobileView) {
                                             return (
@@ -1573,7 +1586,7 @@ const Employee: React.FC = () => {
                                     accessor: 'people_cid',
                                     title: 'Employee ID',
                                     sortable: true,
-                                    render: (row) => {
+                                    render: (row :any) => {
                                         const isMobileView = window.innerWidth <= 768;
                                         if (isMobileView) {
                                             return (
@@ -1591,7 +1604,7 @@ const Employee: React.FC = () => {
                                     accessor: 'people_email',
                                     title: 'Employee Email',
                                     sortable: true,
-                                    render: (row) => {
+                                    render: (row :any) => {
                                         const isMobileView = window.innerWidth <= 768;
                                         if (isMobileView) {
                                             return (
@@ -1609,7 +1622,7 @@ const Employee: React.FC = () => {
                                     accessor: 'people_contact',
                                     title: 'Employee Mobile',
                                     sortable: true,
-                                    render: (row) => {
+                                    render: (row :any) => {
                                         const isMobileView = window.innerWidth <= 768;
                                         if (isMobileView) {
                                             return (
@@ -1627,7 +1640,7 @@ const Employee: React.FC = () => {
                                     accessor: 'age',
                                     title: 'Age',
                                     sortable: true,
-                                    render: (row) => {
+                                    render: (row :any) => {
                                         const isMobileView = window.innerWidth <= 768;
                                         if (isMobileView) {
                                             return (
@@ -1645,7 +1658,7 @@ const Employee: React.FC = () => {
                                     accessor: 'designation',
                                     title: 'Designation',
                                     sortable: true,
-                                    render: (row) => {
+                                    render: (row :any) => {
                                         const isMobileView = window.innerWidth <= 768;
                                         if (isMobileView) {
                                             return (
@@ -1660,10 +1673,28 @@ const Employee: React.FC = () => {
                                     },
                                 },
                                 {
+                                    accessor: 'reporting_manager_name',
+                                    title: 'Reporting Manager',
+                                    sortable: true,
+                                    render: (row :any) => {
+                                        const isMobileView = window.innerWidth <= 768;
+                                        if (isMobileView) {
+                                            return (
+                                                <div className="table-row">
+                                                    <span className="label">Reporting Manager </span>
+                                                    <span className="data">{row.reporting_manager_name ? row.reporting_manager_name : 'NA'}</span>
+                                                </div>
+                                            );
+                                        } else {
+                                            return row.reporting_manager_name ? row.reporting_manager_name : 'NA'; // or return an empty string, or a different JSX element
+                                        }
+                                    },
+                                },
+                                {
                                     accessor: 'band',
                                     title: 'Band',
                                     sortable: true,
-                                    render: (row) => {
+                                    render: (row :any) => {
                                         const isMobileView = window.innerWidth <= 768;
                                         if (isMobileView) {
                                             return (
@@ -1677,29 +1708,13 @@ const Employee: React.FC = () => {
                                         }
                                     },
                                 },
-                                {
-                                    accessor: 'department',
-                                    title: 'Department',
-                                    sortable: true,
-                                    render: (row) => {
-                                        const isMobileView = window.innerWidth <= 768;
-                                        if (isMobileView) {
-                                            return (
-                                                <div className="table-row">
-                                                    <span className="label">Department </span>
-                                                    <span className="data">{row.department ? row.department : 'NA'}</span>
-                                                </div>
-                                            );
-                                        } else {
-                                            return row.department ? row.department : 'NA'; // or return an empty string, or a different JSX element
-                                        }
-                                    },
-                                },
+                                ...(admin_id !== "13"
+                                    ? [
                                 {
                                     accessor: 'group_name',
                                     title: 'Group Name',
                                     sortable: true,
-                                    render: (row) => {
+                                    render: (row :any) => {
                                         const isMobileView = window.innerWidth <= 768;
                                         if (isMobileView) {
                                             return (
@@ -1717,7 +1732,7 @@ const Employee: React.FC = () => {
                                     accessor: 'subgroup_name',
                                     title: 'Sub Group Name',
                                     sortable: true,
-                                    render: (row) => {
+                                    render: (row :any) => {
                                         const isMobileView = window.innerWidth <= 768;
                                         if (isMobileView) {
                                             return (
@@ -1731,11 +1746,13 @@ const Employee: React.FC = () => {
                                         }
                                     },
                                 },
+                            ]
+                            : []),
                                 {
                                     accessor: 'spoc_name',
                                     title: 'Spoc Name',
                                     sortable: true,
-                                    render: (row) => {
+                                    render: (row :any) => {
                                         const isMobileView = window.innerWidth <= 768;
                                         if (isMobileView) {
                                             return (
@@ -1753,7 +1770,7 @@ const Employee: React.FC = () => {
                                     accessor: 'cost_centre_code',
                                     title: 'Cost Center Code',
                                     sortable: true,
-                                    render: (row) => {
+                                    render: (row:any) => {
                                         const isMobileView = window.innerWidth <= 768;
                                         if (isMobileView) {
                                             return (
@@ -1771,7 +1788,7 @@ const Employee: React.FC = () => {
                                     accessor: 'is_active',
                                     title: 'Is Active',
                                     sortable: true,
-                                    render: (rowData) => {
+                                    render: (rowData:any) => {
                                         const isMobileView = window.innerWidth <= 768;
                                         const IsActive = () => {
                                             if (rowData.is_active === '1') {
@@ -1797,7 +1814,7 @@ const Employee: React.FC = () => {
                                     accessor: 'edit',
                                     title: 'Edit',
                                     sortable: false,
-                                    render: (rowData) => {
+                                    render: (rowData:any) => {
                                         const isMobileView = window.innerWidth <= 768;
                                         if (isMobileView) {
                                             return (

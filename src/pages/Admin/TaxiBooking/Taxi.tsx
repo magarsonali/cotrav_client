@@ -1611,7 +1611,7 @@ const Taxi: React.FC = () => {
                                                 <IconX />
                                             </button>
                                         </div>
-                                        <div className="p-5">
+                                        <div className="p-5 pt-0">
                                             <div className='mb-2 space-y-5 ml-2 item-center '>
                                                 <h1 style={{ fontSize: '11px', color: 'blue' }}>Please search using one parameter</h1>
                                             </div>
@@ -1663,27 +1663,7 @@ const Taxi: React.FC = () => {
                                                         className="form-input text-white-dark"
                                                     />
                                                 </div>
-                                                {/* <div className="flex sm:flex-row flex-col">
-                                                    <label htmlFor="horizontalPassword" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                                        Pickup Date
-                                                    </label>
-                                                    <Flatpickr
-                                                        data-enable-time
-                                                        options={{
-                                                            enableTime: false, // Since you are using the 'YYYY-MM-DD' format, you probably want to disable time selection
-                                                            dateFormat: 'Y-m-d',
-                                                            position: isRtl ? 'auto right' : 'auto left',
-                                                        }}
-                                                        value={InputValues.date}
-                                                        onChange={(date: Date[]) => {
-                                                            // Format the date before updating the state
-                                                            const formattedDate = format(date[0], 'yyyy-MM-dd'); // format using 'yyyy-MM-dd'
-                                                            handleInputChange('date', formattedDate); // Pass the formatted date to your handler
-                                                        }}
-                                                        placeholder="yyyy-mm-dd"
-                                                        className="form-input text-white-dark"
-                                                    />
-                                                </div> */}
+                                                
 
                                                 <div className="flex sm:flex-row flex-col">
                                                     <label htmlFor="horizontalPassword" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
@@ -1697,35 +1677,8 @@ const Taxi: React.FC = () => {
                                                         value={InputValues.spoc_name}
                                                         onChange={(e) => handleInputChange('spoc_name', e.target.value)}
                                                     />
-                                                    {/* <select
-                                            id="ctnSelect1"
-                                            className="form-select text-white-dark"
-                                            value={inputValues.spoc_name}
-                                            onChange={(e) => handleInputChange('spoc_name', e.target.value)}
-                                            required
-                                        >
-                                            <option value="">Select</option>
-                                            {spoc.length > 0 &&
-                                                spoc.map((Spoc) => (
-                                                    <option key={Spoc.id} value={Spoc.id}>
-                                                        {Spoc.user_name}
-                                                    </option>
-                                                ))}
-                                        </select> */}
                                                 </div>
-                                                {/* <div className="flex sm:flex-row flex-col">
-                          <label htmlFor="horizontalPassword" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                            Operator Name
-                          </label>
-                          <input
-                            id="horizontalPassword"
-                            type="text"
-                            placeholder="Operation Name"
-                            className="form-input text-white-dark"
-                          // value={inputValues.operation_name}
-                          // onChange={(e) => handleInputChange('operation_name', e.target.value)}
-                          />
-                        </div> */}
+                                               
                                                 <div className="button-center mt-5">
                                                     <button type="button" className="btn btn-primary mb-2 ml-2 mt-2 details-button" onClick={handleSearch}>
                                                         Search

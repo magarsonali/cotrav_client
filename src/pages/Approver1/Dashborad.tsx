@@ -6,12 +6,15 @@ import { useNavigate } from 'react-router-dom';
 import { API_BASE_URL } from '../API';
 import IconLoader from '../../components/Icon/IconLoader';
 import useAuth from '../UseAuth';
+import { setPageTitle } from '../../store/themeConfigSlice';
 
 const dashboard : React.FC = () => {
     useAuth();
     const dispatch = useDispatch();
     const navigate = useNavigate();
-
+ useEffect(() => {
+        dispatch(setPageTitle('Dashboard'));
+    }, [dispatch]);
     const [loading, setLoading] = useState(true);
     const [card1, setCard1] = useState(['']);
     const [card2, setCard2] = useState(['']);
@@ -423,11 +426,11 @@ setPieData2(pieData2);
             </div>
         ) : (
                                 <div className="mb-5">
-                                    {pieData && pieData.series.length > 0 ? (
+                                    {pieData && pieData.series.length > 0 && pieData.series.some(value => value>0) ? (
                                         <ReactApexChart options={{ ...pieData.options, chart: { ...pieData.options.chart, type: 'pie' } }} series={pieData.series} type="pie" height="250" />
                                     ) : (
                                         <p className="text-center get-text-middle" style={{ height: '250px' }}>
-                                            No data found
+                                            No data available
                                         </p>
                                     )}
                                     {/* <ReactApexChart series={pieData.series} options={pieData.options} className="rounded-lg bg-white dark:bg-black overflow-hidden" type="donut" height={300} /> */}
@@ -445,11 +448,11 @@ setPieData2(pieData2);
             </div>
         ) : (
                                 <div className="mb-5">
-                                    {pieData1 && pieData1.series.length > 0 ? (
+                                    {pieData1 && pieData1.series.length > 0 && pieData1.series.some(value => value>0) ? (
                                         <ReactApexChart options={{ ...pieData1.options, chart: { ...pieData1.options.chart, type: 'pie' } }} series={pieData1.series} type="pie" height="250" />
                                     ) : (
                                         <p className="text-center get-text-middle" style={{ height: '250px' }}>
-                                            No data found
+                                            No data available
                                         </p>
                                     )}
                                     {/* <ReactApexChart series={pieData.series} options={pieData.options} className="rounded-lg bg-white dark:bg-black overflow-hidden" type="donut" height={300} /> */}
@@ -469,11 +472,11 @@ setPieData2(pieData2);
             </div>
         ) : (
                                 <div className="mb-4">
-                                    {pieData2 && pieData2.series.length > 0 ? (
+                                    {pieData2 && pieData2.series.length > 0 && pieData2.series.some(value => value>0) ? (
                                         <ReactApexChart options={{ ...pieData2.options, chart: { ...pieData2.options.chart, type: 'pie' } }} series={pieData2.series} type="pie" height="250" />
                                     ) : (
                                         <p className="text-center get-text-middle" style={{ height: '250px' }}>
-                                            No data found
+                                            No data available
                                         </p>
                                     )}
                                     {/* <ReactApexChart series={pieData.series} options={pieData.options} className="rounded-lg bg-white dark:bg-black overflow-hidden" type="donut" height={300} /> */}

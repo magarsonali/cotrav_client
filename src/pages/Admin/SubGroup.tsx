@@ -544,7 +544,7 @@ setModal1(false);
                                             <form className="space-y-3 ">
                                                 <div className="flex flex-row items-center w-full gap-4">
                                                     <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                                        Sub Group Name<span>*</span>
+                                                        Sub Group Name<span className='text-red-500'>*</span>
                                                     </label>
                                                     
                                                     <input
@@ -561,7 +561,7 @@ setModal1(false);
                                                 
                                                 <div className="flex flex-row items-center w-full gap-4">
                                                     <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                                        Approver Name<span>*</span>
+                                                        Approver Name<span className='text-red-500'>*</span>
                                                     </label>
                                                   
                                                     <input
@@ -577,7 +577,7 @@ setModal1(false);
                                                 {errors.auth_name && <div className="error sm:pl-[calc(27%+0.5rem)]  sm:text-sm mt-1 ">{errors.auth_name}</div>}
                                                 <div className="flex flex-row items-center w-full gap-4">
                                                     <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                                        Approver Email<span>*</span>
+                                                        Approver Email<span className='text-red-500'>*</span>
                                                     </label>
                                                 
                                                     <input
@@ -593,7 +593,7 @@ setModal1(false);
                                                     {errors.subgroup_auth_email && <div className="error sm:pl-[calc(27%+0.5rem)]  sm:text-sm mt-1 ">{errors.subgroup_auth_email}</div>}
                                              <div className="flex flex-row items-center w-full gap-4">
                                                     <label htmlFor="horizontalSpocid" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                                        Group<span>*</span>
+                                                        Group<span className='text-red-500'>*</span>
                                                     </label>
                                                     
                                                   
@@ -617,7 +617,7 @@ setModal1(false);
                                                 {errors.group_id && <div className="error sm:pl-[calc(27%+0.5rem)]  sm:text-sm mt-1">{errors.group_id}</div>}
                                                 <div className="flex flex-row items-center w-full gap-4">
                                                     <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                                        Group Approver Contact No<span>*</span>
+                                                        Group Approver Contact No<span className='text-red-500'>*</span>
                                                     </label>
                                                    
                                                     <input
@@ -638,7 +638,7 @@ setModal1(false);
                                                 
                                                 <div className="flex flex-row items-center w-full gap-2 sm:gap-4">
                                                     <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                                        Approver Password<span>*</span>
+                                                        Approver Password<span className='text-red-500'>*</span>
                                                     </label>
                                                    
                                                     <input
@@ -655,7 +655,7 @@ setModal1(false);
                                                 
                                                 <div className="flex flex-row items-center w-full gap-4">
                                                     <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                                        Approver Empolyee ID<span>*</span>
+                                                        Approver Empolyee ID<span className='text-red-500'>*</span>
                                                     </label>
                                                    
                                                     <input
@@ -672,7 +672,7 @@ setModal1(false);
                                                
                                                     <div className="flex flex-row items-center w-full gap-4">
                                                     <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                                        Tour Type<span>*</span>
+                                                        Tour Type<span className='text-red-500'>*</span>
                                                     </label>
                                                     <div className="Row ml-4">
                                                         <div className="grid  grid-cols-4 ">

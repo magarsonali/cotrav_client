@@ -1124,13 +1124,13 @@ const Train: React.FC = () => {
                                 return (
                                   <div className="table-row">
                                     <span className="label">Detail </span>
-                                    <span className="data"><button className="btn btn-primary datatable-icon" style={{ backgroundColor: '#785eff' }} onClick={() => handleActionClick(rowData)}>
+                                    <span className="data"><button className="btn btn-primary datatable-icon button_color"  onClick={() => handleActionClick(rowData)}>
                                       Details
                                     </button></span>
                                   </div>
                                 );
                               } else {
-                                return <button className="btn btn-primary" style={{ backgroundColor: '#785eff' }} onClick={() => handleActionClick(rowData)}>
+                                return <button className="btn btn-primary button_color"  onClick={() => handleActionClick(rowData)}>
                                   Details
                                 </button>; // or return an empty string, or a different JSX element
                               }
@@ -1388,13 +1388,13 @@ const Train: React.FC = () => {
                                 return (
                                   <div className="table-row">
                                     <span className="label">Detail </span>
-                                    <span className="data">   <button className="btn btn-primary datatable-icon" style={{ backgroundColor: '#785eff' }} onClick={() => handleActionClick1(rowData)}>
+                                    <span className="data">   <button className="btn btn-primary datatable-icon button_color"  onClick={() => handleActionClick1(rowData)}>
                                       Details
                                     </button></span>
                                   </div>
                                 );
                               } else {
-                                return <button className="btn btn-primary" style={{ backgroundColor: '#11284c' }} onClick={() => handleActionClick1(rowData)}>
+                                return <button className="btn btn-primary button_color"  onClick={() => handleActionClick1(rowData)}>
                                   Details
                                 </button>; // or return an empty string, or a different JSX element
                               }
@@ -1629,13 +1629,13 @@ const Train: React.FC = () => {
                                 return (
                                   <div className="table-row">
                                     <span className="label">Detail </span>
-                                    <span className="data"><button className="btn btn-primary datatable-icon" style={{ backgroundColor: '#785eff' }} onClick={() => handleActionClick2(rowData)} key={`${rowData.reference_no}-details`}>
+                                    <span className="data"><button className="btn btn-primary datatable-icon button_color"  onClick={() => handleActionClick2(rowData)} key={`${rowData.reference_no}-details`}>
                                       Details
                                     </button></span>
                                   </div>
                                 );
                               } else {
-                                return <button className="btn btn-primary" style={{ backgroundColor: '#785eff' }} onClick={() => handleActionClick2(rowData)} key={`${rowData.reference_no}-details`}>
+                                return <button className="btn btn-primary button_color"  onClick={() => handleActionClick2(rowData)} key={`${rowData.reference_no}-details`}>
                                   Details
                                 </button>; // or return an empty string, or a different JSX element
                               }
@@ -1869,13 +1869,13 @@ const Train: React.FC = () => {
                                 return (
                                   <div className="table-row">
                                     <span className="label">Detail </span>
-                                    <span className="data"> <button className="btn btn-primary datatable-icon" style={{ backgroundColor: '#785eff' }} onClick={() => handleActionClick3(rowData)}>
+                                    <span className="data"> <button className="btn btn-primary datatable-icon button_color"  onClick={() => handleActionClick3(rowData)}>
                                       Details
                                     </button></span>
                                   </div>
                                 );
                               } else {
-                                return <button className="btn btn-primary" style={{ backgroundColor: '#785eff' }} onClick={() => handleActionClick3(rowData)}>
+                                return <button className="btn btn-primary button_color"  onClick={() => handleActionClick3(rowData)}>
                                   Details
                                 </button>; // or return an empty string, or a different JSX element
                               }

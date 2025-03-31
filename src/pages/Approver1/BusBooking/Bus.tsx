@@ -36,6 +36,10 @@ interface RowData {
   status_company: string;
   status_taxivaxi: string;
 }
+interface TravelPolicy {
+  bus_budget:string;
+  bus_eligibilty:string;
+}
 const Bus: React.FC = () => {
   useAuth(); {
     const dispatch = useDispatch();
@@ -49,7 +53,7 @@ const Bus: React.FC = () => {
     const [page, setPage] = useState(1);
     const PAGE_SIZES = [10, 20, 30, 50, 100];
     const [pageSize, setPageSize] = useState(PAGE_SIZES[0]);
-
+    const [policydata, setPolicyData] = useState<TravelPolicy[]>([]);
     const [assignedRecords, setassignedRecords] = useState<RowData[]>([]);
     const [unassignedRecords, setUnassignedRecords] = useState<RowData[]>([]);
     const [modal1, setModal1] = useState(false);
@@ -1110,6 +1114,30 @@ const Bus: React.FC = () => {
         });
       }
     };
+   //Travel Policy
+   const TravelPolicy = async (rowData: RowData) => {
+    try {
+        const formData = new URLSearchParams();
+        const id =rowData.id;
+        console.log(id);
+        formData.append('people_id', id);
+
+        const response = await fetch(`${API_BASE_URL}/bus/getBusTravelPolicyByPeople`, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/x-www-form-urlencoded',
+            },
+            body: formData.toString(),
+        });
+
+        const responseData = await response.json();
+        const Data = responseData.result;
+        setPolicyData(Data);
+        // console.log(Data);
+    } catch {
+
+    }
+}
 
     //Accept Bookings
     const [acceptIds, setAcceptIds] = useState<string[]>([]);
@@ -1134,6 +1162,7 @@ const Bus: React.FC = () => {
             title: 'Approve Booking',
             // text: 'Are you sure you want to approve this taxi booking?',
             html: `<span style="color: green;">Are you sure you want to approve this bus booking?</span><br/><span style="color:blue;">Booking ID: ${reference_no}</span>`,
+
             showCancelButton: true,
             confirmButtonColor: '#008000',
             cancelButtonColor: '#3085d6',
@@ -1213,7 +1242,7 @@ const Bus: React.FC = () => {
         isAccepted ? (
           <p style={{ color: 'green' }}>Approved</p>
         ) : (
-          <button className="btn btn-success datatable-icon success" onClick={() => handleAccept(rowData)}>
+          <button className="btn btn-success datatable-icon success" onClick={() => {handleAccept(rowData),TravelPolicy(rowData)}}>
             Approve
           </button>
         )

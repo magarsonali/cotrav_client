@@ -19,10 +19,10 @@ interface Passenger {
     id_proof_type: string;
     id_proof_no: string;
     seat_no: string;
-    bus_budget:string;
-    bus_eligibilty:string;
-    designation_name:string;
-    id:string;
+    bus_budget: string;
+    bus_eligibilty: string;
+    designation_name: string;
+    id: string;
     // Add other properties if needed
 }
 
@@ -124,8 +124,8 @@ type FeedbackDetails = {
     average_rating: string;
 }
 interface TravelPolicy {
-    bus_budget:string;
-    bus_eligibilty:string;
+    bus_budget: string;
+    bus_eligibilty: string;
 }
 const ActveUnassignBustDetail: React.FC = () => {
     useAuth();
@@ -172,13 +172,13 @@ const ActveUnassignBustDetail: React.FC = () => {
     const user_type = localStorage.getItem('userRole');
     const [Apierror, setApierror] = useState('');
     const currentRole = localStorage.getItem('currentRole');
-    const storedThemeColor=localStorage.getItem(`${currentRole}_colors`);
+    const storedThemeColor = localStorage.getItem(`${currentRole}_colors`);
     if (storedThemeColor) {
         const themeColor = JSON.parse(storedThemeColor);
         document.documentElement.style.setProperty('--variable--body--maincolor', themeColor.Body["main color"]);
         document.documentElement.style.setProperty('--variable--body--text2', themeColor.Body["textColor2"]);
         document.documentElement.style.setProperty('--variable--body--hovercolor', themeColor.Body["Hover-color"]);
-      }
+    }
     const handleInputChange = (field: string, value: any) => {
         setInputValues((prevValues) => ({ ...prevValues, [field]: value }));
     };
@@ -411,7 +411,7 @@ const ActveUnassignBustDetail: React.FC = () => {
                         setInvoice(invoice_id);
                         setStatus(status);
                     }
-                    
+
                     setCompany(Company);
                     setData(data);
                     setPassengerData(bookings);
@@ -782,14 +782,14 @@ const ActveUnassignBustDetail: React.FC = () => {
             case 'Invoice Created':
                 return 'text-green-500'; // green color class
             case 'Active':
-            case 'Accepted By Cotrav':
+            case 'Accepted By Vendor':
                 return 'text-blue-500'; // blue color class
             case 'Pending Approval':
             case 'Approved':
             case 'Pending for Approval':
                 return 'text-orange-500'; // orange color class
             case 'Rejected By Approver':
-            case 'Rejected By Cotrav':
+            case 'Rejected By Vendor':
             case 'Cancelled':
             case 'Cancelled By SPOC':
             case 'Invoice Cancelled':
@@ -830,8 +830,8 @@ const ActveUnassignBustDetail: React.FC = () => {
 
         steps.push(
             <div className="timeline-step timeline" key="booking">
-                <FontAwesomeIcon icon={faCheckCircle} fill='Green' style={{ height: '30px', color: '#785eff' }} />
-                <div className="timeline-circle mt-2" style={{ color: '#785eff' }}>Booking Initiated</div>
+                <FontAwesomeIcon icon={faCheckCircle} fill='Green' className="color-text" style={{ height: '30px' }} />
+                <div className="timeline-circle mt-2 color-text" >Booking Initiated</div>
                 <div className="timeline-text">{formatDate(Data?.booking_datetime || 'NA')}</div>
             </div>
         );
@@ -863,8 +863,8 @@ const ActveUnassignBustDetail: React.FC = () => {
                 </div>
             );
         }
-        // Approved Date with Icon and Arrow
-        if ((BookingStatus === 'Approved' || BookingStatus === 'Assigned' || BookingStatus === 'Rejected By Cotrav' || BookingStatus === 'Accepted By Cotrav' || BookingStatus === 'Invoice Cancelled') && has_auth_level == '1') {
+        // Approved Date with Icon and Vendor
+        if ((BookingStatus === 'Approved' || BookingStatus === 'Assigned' || BookingStatus === 'Rejected By Vendor' || BookingStatus === 'Accepted By Vendor' || BookingStatus === 'Invoice Cancelled') && has_auth_level == '1') {
             steps.push(
 
                 <div className="timeline-step" key="approved">
@@ -882,7 +882,7 @@ const ActveUnassignBustDetail: React.FC = () => {
         }
 
         // Rejected Date with Icon and Arrow
-        if (BookingStatus === 'Rejected By Cotrav') {
+        if (BookingStatus === 'Rejected By Vendor') {
             steps.push(
                 <div className="timeline-step" key="rejected">
                     {/* <FaStopCircle fill='#785eff' /> */}
@@ -915,7 +915,7 @@ const ActveUnassignBustDetail: React.FC = () => {
             );
         }
         // Accepted by Cotrav Date with Icon and Arrow
-        if (BookingStatus === 'Accepted By Cotrav' || BookingStatus === 'Assigned' || BookingStatus === 'Invoice Cancelled') {
+        if (BookingStatus === 'Accepted By Vendor' || BookingStatus === 'Assigned' || BookingStatus === 'Invoice Cancelled') {
             steps.push(
                 <div className="timeline-step" key="accepted-by-cotrav">
                     <div className="timeline-arrow" style={{ backgroundColor: "green" }}></div>
@@ -1045,8 +1045,8 @@ const ActveUnassignBustDetail: React.FC = () => {
             // alert("📋 Booking details copied!");
         }
     };
-       //Travel Policy
-       const TravelPolicy = async (id: string) => {
+    //Travel Policy
+    const TravelPolicy = async (id: string) => {
         try {
             const formData = new URLSearchParams();
             // // const id ='13573';
@@ -1280,8 +1280,8 @@ const ActveUnassignBustDetail: React.FC = () => {
                                                             </thead>
                                                             {/* Table Body */}
                                                             <tbody>
-                                                            {userFeedback.filter((feedback: any) => feedback.user_type === 'employee')
-                                                            .map((feedback: any) => (
+                                                                {userFeedback.filter((feedback: any) => feedback.user_type === 'employee')
+                                                                    .map((feedback: any) => (
                                                                         <tr key={index} className="hover:bg-gray-50">
                                                                             <td className="border border-gray-300 text-xs px-4 py-2">{feedback.user_type}</td>
                                                                             <td className="border border-gray-300 text-xs px-4 py-2">{feedback.user_name}</td>
@@ -1328,78 +1328,78 @@ const ActveUnassignBustDetail: React.FC = () => {
                         </Transition>
                     </div>
                     <div className="mb-1">
-                <Transition appear show={modal4} as={Fragment}>
-                    <Dialog as="div" open={modal4} onClose={() => setModal4(true)}>
-                        <Transition.Child
-                            as={Fragment}
-                            enter="ease-out duration-300"
-                            enterFrom="opacity-0"
-                            enterTo="opacity-100"
-                            leave="ease-in duration-200"
-                            leaveFrom="opacity-100"
-                            leaveTo="opacity-0"
-                        >
-                            <div className="fixed inset-0" />
-                        </Transition.Child>
-                        <div className="fixed inset-0 z-[999] overflow-y-auto bg-[black]/60">
-                            <div className="testste flex min-h-screen items-start justify-center px-4" style={{ width: '100%', margin: 'auto' }}>
+                        <Transition appear show={modal4} as={Fragment}>
+                            <Dialog as="div" open={modal4} onClose={() => setModal4(true)}>
                                 <Transition.Child
                                     as={Fragment}
                                     enter="ease-out duration-300"
-                                    enterFrom="opacity-0 scale-95"
-                                    enterTo="opacity-100 scale-100"
+                                    enterFrom="opacity-0"
+                                    enterTo="opacity-100"
                                     leave="ease-in duration-200"
-                                    leaveFrom="opacity-100 scale-100"
-                                    leaveTo="opacity-0 scale-95"
+                                    leaveFrom="opacity-100"
+                                    leaveTo="opacity-0"
                                 >
-                                    <Dialog.Panel as="div" className="panel my-8 w-full max-w-md overflow-hidden rounded-lg border-0 p-0 text-black dark:text-white-dark">
-                                        <div className="flex items-center justify-between bg-[#fbfbfb] px-5 py-3 dark:bg-[#121c2c]">
-                                            <div className="text-sm font-bold">Bus Travel Policy</div>
-                                            <button type="button" className="text-white-dark hover:text-dark" style={{ color: 'red' }} onClick={() => handleClear()}>
-                                                <IconX />
-                                            </button>
-                                        </div>
-                                        <hr />
-                                        <div className="p-5 space-y-5">
-                                            <div className="overflow-x-auto">
-                                                <table className="table-auto w-full border-collapse border border-gray-300">
-                                                    {/* Table Header */}
-                                                    <thead>
-                                                        <tr className=" theme_color text-white">
-                                                            <th className="border border-gray-300 text-xs px-4 py-2">Sr No.</th>
-                                                            <th className="border border-gray-300 text-xs px-4 py-2">Allowed Class</th>
-                                                            <th className="border border-gray-300 text-xs px-4 py-2">Budget</th>
-                                                        </tr>
-                                                    </thead>
-                                                    {/* Table Body */}
-                                                    <tbody>
-                                                        {policydata.map((Policy, index) => (
-                                                            <tr key={index} className="hover:bg-gray-50">
-                                                                <td className="border border-gray-300 text-xs px-4 py-2">{index + 1}</td>
-                                                                <td className="border border-gray-300 text-xs px-4 py-2">{Policy.bus_eligibilty ||"NA"}</td>
-                                                                <td className="border border-gray-300 text-xs px-4 py-2">{Policy.bus_budget||"NA"}</td>
-                                                            </tr>
-                                                        ))}
-                                                    </tbody>
-                                                </table>
-                                            </div>
-                                            {/* Close Button */}
-
-                                            <div className="mt-8 flex items-center justify-end">
-                                                <button type="button" className="btn btn-danger" onClick={handleClear}>
-                                                    Close
-                                                </button>
-                                            </div>
-
-                                        </div>
-
-                                    </Dialog.Panel>
+                                    <div className="fixed inset-0" />
                                 </Transition.Child>
-                            </div>
-                        </div>
-                    </Dialog>
-                </Transition>
-            </div>
+                                <div className="fixed inset-0 z-[999] overflow-y-auto bg-[black]/60">
+                                    <div className="testste flex min-h-screen items-start justify-center px-4" style={{ width: '100%', margin: 'auto' }}>
+                                        <Transition.Child
+                                            as={Fragment}
+                                            enter="ease-out duration-300"
+                                            enterFrom="opacity-0 scale-95"
+                                            enterTo="opacity-100 scale-100"
+                                            leave="ease-in duration-200"
+                                            leaveFrom="opacity-100 scale-100"
+                                            leaveTo="opacity-0 scale-95"
+                                        >
+                                            <Dialog.Panel as="div" className="panel my-8 w-full max-w-md overflow-hidden rounded-lg border-0 p-0 text-black dark:text-white-dark">
+                                                <div className="flex items-center justify-between bg-[#fbfbfb] px-5 py-3 dark:bg-[#121c2c]">
+                                                    <div className="text-sm font-bold">Bus Travel Policy</div>
+                                                    <button type="button" className="text-white-dark hover:text-dark" style={{ color: 'red' }} onClick={() => handleClear()}>
+                                                        <IconX />
+                                                    </button>
+                                                </div>
+                                                <hr />
+                                                <div className="p-5 space-y-5">
+                                                    <div className="overflow-x-auto">
+                                                        <table className="table-auto w-full border-collapse border border-gray-300">
+                                                            {/* Table Header */}
+                                                            <thead>
+                                                                <tr className=" theme_color text-white">
+                                                                    <th className="border border-gray-300 text-xs px-4 py-2">Sr No.</th>
+                                                                    <th className="border border-gray-300 text-xs px-4 py-2">Allowed Class</th>
+                                                                    <th className="border border-gray-300 text-xs px-4 py-2">Budget</th>
+                                                                </tr>
+                                                            </thead>
+                                                            {/* Table Body */}
+                                                            <tbody>
+                                                                {policydata.map((Policy, index) => (
+                                                                    <tr key={index} className="hover:bg-gray-50">
+                                                                        <td className="border border-gray-300 text-xs px-4 py-2">{index + 1}</td>
+                                                                        <td className="border border-gray-300 text-xs px-4 py-2">{Policy.bus_eligibilty || "NA"}</td>
+                                                                        <td className="border border-gray-300 text-xs px-4 py-2">{Policy.bus_budget || "NA"}</td>
+                                                                    </tr>
+                                                                ))}
+                                                            </tbody>
+                                                        </table>
+                                                    </div>
+                                                    {/* Close Button */}
+
+                                                    <div className="mt-8 flex items-center justify-end">
+                                                        <button type="button" className="btn btn-danger" onClick={handleClear}>
+                                                            Close
+                                                        </button>
+                                                    </div>
+
+                                                </div>
+
+                                            </Dialog.Panel>
+                                        </Transition.Child>
+                                    </div>
+                                </div>
+                            </Dialog>
+                        </Transition>
+                    </div>
                 </>
             )}
             {Company.length > 0 && Company[0].status === '1' && renderNavigationButtons()}
@@ -1509,8 +1509,8 @@ const ActveUnassignBustDetail: React.FC = () => {
                                                         <div className="flex buttonmargin  " onClick={() => setModal3(true)}  >
                                                             <label htmlFor="horizontalPassword" className="mb-0 sm:w-1/2 sm:ltr:mr-2 rtl:ml-2 mt-1  text-xs">
                                                                 Your Rating
-                                                            </label> 
-                                                            <Rating value={Number(userFeedback.filter((feedback: any) => feedback.user_id === spoc_id).map((feedback: any) => feedback.rating)[0])} fractions={2} readOnly size='xs' style={{alignItems:'center'}}/>
+                                                            </label>
+                                                            <Rating value={Number(userFeedback.filter((feedback: any) => feedback.user_id === spoc_id).map((feedback: any) => feedback.rating)[0])} fractions={2} readOnly size='xs' style={{ alignItems: 'center' }} />
                                                         </div>
                                                     )}
 
@@ -1518,16 +1518,16 @@ const ActveUnassignBustDetail: React.FC = () => {
                                                 <div className='rtl:mr-auto flex gap-2 ml-1 '>
                                                     {userFeedback.some((feedback) => feedback.user_type === 'employee') && (
                                                         <div className="flex buttonmargin " onClick={() => setModal2(true)}>
-                                                            <label htmlFor="horizontalPassword" className="  mb-0 sm:w-1/2 sm:ltr:mr-1 rtl:ml-1 mt-1  text-xs" style={{marginRight:'1.25rem'}}>
+                                                            <label htmlFor="horizontalPassword" className="  mb-0 sm:w-1/2 sm:ltr:mr-1 rtl:ml-1 mt-1  text-xs" style={{ marginRight: '1.25rem' }}>
                                                                 Passenger Rating
                                                             </label>
-                                                           <Rating value={Number(userFeedback.filter((feedback: any) => feedback.user_type === 'employee').map((feedback: any) => feedback.average_rating)[0])} readOnly fractions={2} size='xs' style={{alignItems:'center'}}/>
+                                                            <Rating value={Number(userFeedback.filter((feedback: any) => feedback.user_type === 'employee').map((feedback: any) => feedback.average_rating)[0])} readOnly fractions={2} size='xs' style={{ alignItems: 'center' }} />
                                                         </div>
                                                     )
                                                     }
                                                 </div>
                                             </div>
-                                       
+
 
                                         </>
                                     )}
@@ -1783,13 +1783,13 @@ const ActveUnassignBustDetail: React.FC = () => {
                                                                                 <td className="mb-5 mr-5 table-cell">{passenger.seat_no}</td>
                                                                             </tr>
                                                                             <tr>
-                                                                                    <td className="mb-5 mr-5 table-cell title">Designation</td>
-                                                                                    <td className="mb-5 mr-5 table-cell">{passenger.designation_name || 'NA'}</td>
-                                                                                </tr>
-                                                                                <tr>
-                                                                                    <td className="mb-5 mr-5 table-cell title">Travel Policy</td>
-                                                                                    <td className="mb-5 mr-5 table-cell"><button className='btn button_color test2  btn-success' onClick={() => { TravelPolicy(passenger.id); setModal4(true) }}>Travel Policy</button></td>
-                                                                                </tr>
+                                                                                <td className="mb-5 mr-5 table-cell title">Designation</td>
+                                                                                <td className="mb-5 mr-5 table-cell">{passenger.designation_name || 'NA'}</td>
+                                                                            </tr>
+                                                                            <tr>
+                                                                                <td className="mb-5 mr-5 table-cell title">Travel Policy</td>
+                                                                                <td className="mb-5 mr-5 table-cell"><button className='btn button_color test2  btn-success' onClick={() => { TravelPolicy(passenger.id); setModal4(true) }}>Travel Policy</button></td>
+                                                                            </tr>
                                                                         </React.Fragment>
                                                                     ))}
                                                                 </tbody>
@@ -2082,18 +2082,29 @@ const ActveUnassignBustDetail: React.FC = () => {
                                                                 <div className="overflow-x-auto whitespace-nowrap table-bordered table-striped">
                                                                     <table className="w-full table-auto table-striped">
                                                                         <tbody>
-                                                                            <tr>
-                                                                                <td className="mb-5 mr-5 table-cell title">Approver 1 </td>
-                                                                                <td className="mb-5 mr-5 table-cell">
-                                                                                    {Data.approver1_name}( {Data.approver1_contact})
-                                                                                </td>
-                                                                            </tr>
-                                                                            <tr>
-                                                                                <td className="mb-5 mr-5 table-cell title">Approver 2 </td>
-                                                                                <td className="mb-5 mr-5 table-cell">
-                                                                                    {Data.approver2_name}( {Data.approver2_contact})
-                                                                                </td>
-                                                                            </tr>
+                                                                            {Data.approver1_name === Data.approver2_name ? (
+                                                                                <tr>
+                                                                                    <td className="mb-5 mr-5 table-cell title">Approver </td>
+                                                                                    <td className="mb-5 mr-5 table-cell">
+                                                                                        {Data.approver1_name}( {Data.approver1_contact})
+                                                                                    </td>
+                                                                                </tr>
+                                                                            ) : (
+                                                                                <>
+                                                                                    <tr>
+                                                                                        <td className="mb-5 mr-5 table-cell title">Approver 1 </td>
+                                                                                        <td className="mb-5 mr-5 table-cell">
+                                                                                            {Data.approver1_name}( {Data.approver1_contact})
+                                                                                        </td>
+                                                                                    </tr>
+                                                                                    <tr>
+                                                                                        <td className="mb-5 mr-5 table-cell title">Approver 2 </td>
+                                                                                        <td className="mb-5 mr-5 table-cell">
+                                                                                            {Data.approver2_name}( {Data.approver2_contact})
+                                                                                        </td>
+                                                                                    </tr>
+                                                                                </>
+                                                                            )}
                                                                         </tbody>
                                                                     </table>
                                                                 </div>
@@ -2312,18 +2323,29 @@ const ActveUnassignBustDetail: React.FC = () => {
                                                             <div className="overflow-x-auto whitespace-nowrap table-bordered table-striped">
                                                                 <table className="w-full table-auto table-striped">
                                                                     <tbody>
-                                                                        <tr>
-                                                                            <td className="mb-5 mr-5 table-cell title">Approver 1 </td>
-                                                                            <td className="mb-5 mr-5 table-cell">
-                                                                                {Data.approver1_name}( {Data.approver1_contact})
-                                                                            </td>
-                                                                        </tr>
-                                                                        <tr>
-                                                                            <td className="mb-5 mr-5 table-cell title">Approver 2 </td>
-                                                                            <td className="mb-5 mr-5 table-cell">
-                                                                                {Data.approver2_name}( {Data.approver2_contact})
-                                                                            </td>
-                                                                        </tr>
+                                                                        {Data.approver1_name === Data.approver2_name ? (
+                                                                            <tr>
+                                                                                <td className="mb-5 mr-5 table-cell title">Approver</td>
+                                                                                <td className="mb-5 mr-5 table-cell">
+                                                                                    {Data.approver1_name}( {Data.approver1_contact})
+                                                                                </td>
+                                                                            </tr>
+                                                                        ) : (
+                                                                            <>
+                                                                                <tr>
+                                                                                    <td className="mb-5 mr-5 table-cell title">Approver 1 </td>
+                                                                                    <td className="mb-5 mr-5 table-cell">
+                                                                                        {Data.approver1_name}( {Data.approver1_contact})
+                                                                                    </td>
+                                                                                </tr>
+                                                                                <tr>
+                                                                                    <td className="mb-5 mr-5 table-cell title">Approver 2 </td>
+                                                                                    <td className="mb-5 mr-5 table-cell">
+                                                                                        {Data.approver2_name}( {Data.approver2_contact})
+                                                                                    </td>
+                                                                                </tr>
+                                                                            </>
+                                                                        )}
                                                                     </tbody>
                                                                 </table>
                                                             </div>
@@ -2366,13 +2388,13 @@ const ActveUnassignBustDetail: React.FC = () => {
                                                                                 <td className="mb-5 mr-5 table-cell">{passenger.people_contact || 'NA'}</td>
                                                                             </tr>
                                                                             <tr>
-                                                                                    <td className="mb-5 mr-5 table-cell title">Designation</td>
-                                                                                    <td className="mb-5 mr-5 table-cell">{passenger.designation_name || 'NA'}</td>
-                                                                                </tr>
-                                                                                <tr>
-                                                                                    <td className="mb-5 mr-5 table-cell title">Travel Policy</td>
-                                                                                    <td className="mb-5 mr-5 table-cell"><button className='btn button_color test2  btn-success' onClick={() => { TravelPolicy(passenger.id); setModal4(true) }}>Travel Policy</button></td>
-                                                                                </tr>
+                                                                                <td className="mb-5 mr-5 table-cell title">Designation</td>
+                                                                                <td className="mb-5 mr-5 table-cell">{passenger.designation_name || 'NA'}</td>
+                                                                            </tr>
+                                                                            <tr>
+                                                                                <td className="mb-5 mr-5 table-cell title">Travel Policy</td>
+                                                                                <td className="mb-5 mr-5 table-cell"><button className='btn button_color test2  btn-success' onClick={() => { TravelPolicy(passenger.id); setModal4(true) }}>Travel Policy</button></td>
+                                                                            </tr>
                                                                         </React.Fragment>
                                                                     ))}
                                                                 </tbody>
@@ -2520,18 +2542,29 @@ const ActveUnassignBustDetail: React.FC = () => {
                                                             <div className="overflow-x-auto whitespace-nowrap table-bordered table-striped">
                                                                 <table className="w-full table-auto table-striped">
                                                                     <tbody>
-                                                                        <tr>
-                                                                            <td className="mb-5 mr-5 table-cell title">Approver 1 </td>
-                                                                            <td className="mb-5 mr-5 table-cell">
-                                                                                {Data.approver1_name}( {Data.approver1_contact})
-                                                                            </td>
-                                                                        </tr>
-                                                                        <tr>
-                                                                            <td className="mb-5 mr-5 table-cell title">Approver 2 </td>
-                                                                            <td className="mb-5 mr-5 table-cell">
-                                                                                {Data.approver2_name}( {Data.approver2_contact})
-                                                                            </td>
-                                                                        </tr>
+                                                                        {Data.approver1_name === Data.approver2_name ? (
+                                                                            <tr>
+                                                                                <td className="mb-5 mr-5 table-cell title">Approver </td>
+                                                                                <td className="mb-5 mr-5 table-cell">
+                                                                                    {Data.approver1_name}( {Data.approver1_contact})
+                                                                                </td>
+                                                                            </tr>
+                                                                        ) : (
+                                                                            <>
+                                                                                <tr>
+                                                                                    <td className="mb-5 mr-5 table-cell title">Approver 1 </td>
+                                                                                    <td className="mb-5 mr-5 table-cell">
+                                                                                        {Data.approver1_name}( {Data.approver1_contact})
+                                                                                    </td>
+                                                                                </tr>
+                                                                                <tr>
+                                                                                    <td className="mb-5 mr-5 table-cell title">Approver 2 </td>
+                                                                                    <td className="mb-5 mr-5 table-cell">
+                                                                                        {Data.approver2_name}( {Data.approver2_contact})
+                                                                                    </td>
+                                                                                </tr>
+                                                                            </>
+                                                                        )}
                                                                     </tbody>
                                                                 </table>
                                                             </div>
@@ -2594,13 +2627,13 @@ const ActveUnassignBustDetail: React.FC = () => {
                                                                                 <td className="mb-5 mr-5 table-cell">{passenger.people_contact || 'NA'}</td>
                                                                             </tr>
                                                                             <tr>
-                                                                                    <td className="mb-5 mr-5 table-cell title">Designation</td>
-                                                                                    <td className="mb-5 mr-5 table-cell">{passenger.designation_name || 'NA'}</td>
-                                                                                </tr>
-                                                                                <tr>
-                                                                                    <td className="mb-5 mr-5 table-cell title">Travel Policy</td>
-                                                                                    <td className="mb-5 mr-5 table-cell"><button className='btn button_color test2  btn-success' onClick={() => { TravelPolicy(passenger.id); setModal4(true) }}>Travel Policy</button></td>
-                                                                                </tr>
+                                                                                <td className="mb-5 mr-5 table-cell title">Designation</td>
+                                                                                <td className="mb-5 mr-5 table-cell">{passenger.designation_name || 'NA'}</td>
+                                                                            </tr>
+                                                                            <tr>
+                                                                                <td className="mb-5 mr-5 table-cell title">Travel Policy</td>
+                                                                                <td className="mb-5 mr-5 table-cell"><button className='btn button_color test2  btn-success' onClick={() => { TravelPolicy(passenger.id); setModal4(true) }}>Travel Policy</button></td>
+                                                                            </tr>
                                                                         </React.Fragment>
                                                                     ))}
                                                                 </tbody>
@@ -2612,7 +2645,7 @@ const ActveUnassignBustDetail: React.FC = () => {
                                         </div>
                                     </div>
                                 )}
-                                {Data.booking_status == 'Accepted By Cotrav' && (
+                                {Data.booking_status == 'Accepted By Vendor' && (
                                     <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-3">
                                         <div className="py-4 px-6  md:py-6 md:px-5 lg:py-4 lg:px-5">
                                             <div className=" w-full bg-white card_shadow  rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none">
@@ -2749,18 +2782,29 @@ const ActveUnassignBustDetail: React.FC = () => {
                                                             <div className="overflow-x-auto whitespace-nowrap table-bordered table-striped">
                                                                 <table className="w-full table-auto table-striped">
                                                                     <tbody>
-                                                                        <tr>
-                                                                            <td className="mb-5 mr-5 table-cell title">Approver 1 </td>
-                                                                            <td className="mb-5 mr-5 table-cell">
-                                                                                {Data.approver1_name}( {Data.approver1_contact})
-                                                                            </td>
-                                                                        </tr>
-                                                                        <tr>
-                                                                            <td className="mb-5 mr-5 table-cell title">Approver 2 </td>
-                                                                            <td className="mb-5 mr-5 table-cell">
-                                                                                {Data.approver2_name}( {Data.approver2_contact})
-                                                                            </td>
-                                                                        </tr>
+                                                                        {Data.approver1_name === Data.approver2_name ? (
+                                                                            <tr>
+                                                                                <td className="mb-5 mr-5 table-cell title">Approver </td>
+                                                                                <td className="mb-5 mr-5 table-cell">
+                                                                                    {Data.approver1_name}( {Data.approver1_contact})
+                                                                                </td>
+                                                                            </tr>
+                                                                        ) : (
+                                                                            <>
+                                                                                <tr>
+                                                                                    <td className="mb-5 mr-5 table-cell title">Approver 1 </td>
+                                                                                    <td className="mb-5 mr-5 table-cell">
+                                                                                        {Data.approver1_name}( {Data.approver1_contact})
+                                                                                    </td>
+                                                                                </tr>
+                                                                                <tr>
+                                                                                    <td className="mb-5 mr-5 table-cell title">Approver 2 </td>
+                                                                                    <td className="mb-5 mr-5 table-cell">
+                                                                                        {Data.approver2_name}( {Data.approver2_contact})
+                                                                                    </td>
+                                                                                </tr>
+                                                                            </>
+                                                                        )}
                                                                     </tbody>
                                                                 </table>
                                                             </div>
@@ -2822,13 +2866,13 @@ const ActveUnassignBustDetail: React.FC = () => {
                                                                                 <td className="mb-5 mr-5 table-cell">{passenger.people_contact || 'NA'}</td>
                                                                             </tr>
                                                                             <tr>
-                                                                                    <td className="mb-5 mr-5 table-cell title">Designation</td>
-                                                                                    <td className="mb-5 mr-5 table-cell">{passenger.designation_name || 'NA'}</td>
-                                                                                </tr>
-                                                                                <tr>
-                                                                                    <td className="mb-5 mr-5 table-cell title">Travel Policy</td>
-                                                                                    <td className="mb-5 mr-5 table-cell"><button className='btn button_color test2  btn-success' onClick={() => { TravelPolicy(passenger.id); setModal4(true) }}>Travel Policy</button></td>
-                                                                                </tr>
+                                                                                <td className="mb-5 mr-5 table-cell title">Designation</td>
+                                                                                <td className="mb-5 mr-5 table-cell">{passenger.designation_name || 'NA'}</td>
+                                                                            </tr>
+                                                                            <tr>
+                                                                                <td className="mb-5 mr-5 table-cell title">Travel Policy</td>
+                                                                                <td className="mb-5 mr-5 table-cell"><button className='btn button_color test2  btn-success' onClick={() => { TravelPolicy(passenger.id); setModal4(true) }}>Travel Policy</button></td>
+                                                                            </tr>
                                                                         </React.Fragment>
                                                                     ))}
                                                                 </tbody>
@@ -2983,18 +3027,29 @@ const ActveUnassignBustDetail: React.FC = () => {
                                                             <div className="overflow-x-auto whitespace-nowrap table-bordered table-striped">
                                                                 <table className="w-full table-auto table-striped">
                                                                     <tbody>
-                                                                        <tr>
-                                                                            <td className="mb-5 mr-5 table-cell title">Approver 1 </td>
-                                                                            <td className="mb-5 mr-5 table-cell">
-                                                                                {Data.approver1_name}( {Data.approver1_contact})
-                                                                            </td>
-                                                                        </tr>
-                                                                        <tr>
-                                                                            <td className="mb-5 mr-5 table-cell title">Approver 2 </td>
-                                                                            <td className="mb-5 mr-5 table-cell">
-                                                                                {Data.approver2_name}( {Data.approver2_contact})
-                                                                            </td>
-                                                                        </tr>
+                                                                        {Data.approver1_name === Data.approver2_name ? (
+                                                                            <tr>
+                                                                                <td className="mb-5 mr-5 table-cell title">Approver </td>
+                                                                                <td className="mb-5 mr-5 table-cell">
+                                                                                    {Data.approver1_name}( {Data.approver1_contact})
+                                                                                </td>
+                                                                            </tr>
+                                                                        ) : (
+                                                                            <>
+                                                                                <tr>
+                                                                                    <td className="mb-5 mr-5 table-cell title">Approver 1 </td>
+                                                                                    <td className="mb-5 mr-5 table-cell">
+                                                                                        {Data.approver1_name}( {Data.approver1_contact})
+                                                                                    </td>
+                                                                                </tr>
+                                                                                <tr>
+                                                                                    <td className="mb-5 mr-5 table-cell title">Approver 2 </td>
+                                                                                    <td className="mb-5 mr-5 table-cell">
+                                                                                        {Data.approver2_name}( {Data.approver2_contact})
+                                                                                    </td>
+                                                                                </tr>
+                                                                            </>
+                                                                        )}
                                                                     </tbody>
                                                                 </table>
                                                             </div>
@@ -3037,13 +3092,13 @@ const ActveUnassignBustDetail: React.FC = () => {
                                                                                 <td className="mb-5 mr-5 table-cell">{passenger.people_contact || 'NA'}</td>
                                                                             </tr>
                                                                             <tr>
-                                                                                    <td className="mb-5 mr-5 table-cell title">Designation</td>
-                                                                                    <td className="mb-5 mr-5 table-cell">{passenger.designation_name || 'NA'}</td>
-                                                                                </tr>
-                                                                                <tr>
-                                                                                    <td className="mb-5 mr-5 table-cell title">Travel Policy</td>
-                                                                                    <td className="mb-5 mr-5 table-cell"><button className='btn button_color test2  btn-success' onClick={() => { TravelPolicy(passenger.id); setModal4(true) }}>Travel Policy</button></td>
-                                                                                </tr>
+                                                                                <td className="mb-5 mr-5 table-cell title">Designation</td>
+                                                                                <td className="mb-5 mr-5 table-cell">{passenger.designation_name || 'NA'}</td>
+                                                                            </tr>
+                                                                            <tr>
+                                                                                <td className="mb-5 mr-5 table-cell title">Travel Policy</td>
+                                                                                <td className="mb-5 mr-5 table-cell"><button className='btn button_color test2  btn-success' onClick={() => { TravelPolicy(passenger.id); setModal4(true) }}>Travel Policy</button></td>
+                                                                            </tr>
                                                                         </React.Fragment>
                                                                     ))}
                                                                 </tbody>
@@ -3198,18 +3253,29 @@ const ActveUnassignBustDetail: React.FC = () => {
                                                             <div className="overflow-x-auto whitespace-nowrap table-bordered table-striped">
                                                                 <table className="w-full table-auto table-striped">
                                                                     <tbody>
-                                                                        <tr>
-                                                                            <td className="mb-5 mr-5 table-cell title">Approver 1 </td>
-                                                                            <td className="mb-5 mr-5 table-cell">
-                                                                                {Data.approver1_name}( {Data.approver1_contact})
-                                                                            </td>
-                                                                        </tr>
-                                                                        <tr>
-                                                                            <td className="mb-5 mr-5 table-cell title">Approver 2 </td>
-                                                                            <td className="mb-5 mr-5 table-cell">
-                                                                                {Data.approver2_name}( {Data.approver2_contact})
-                                                                            </td>
-                                                                        </tr>
+                                                                        {Data.approver1_name === Data.approver2_name ? (
+                                                                            <tr>
+                                                                                <td className="mb-5 mr-5 table-cell title">Approver </td>
+                                                                                <td className="mb-5 mr-5 table-cell">
+                                                                                    {Data.approver1_name}( {Data.approver1_contact})
+                                                                                </td>
+                                                                            </tr>
+                                                                        ) : (
+                                                                            <>
+                                                                                <tr>
+                                                                                    <td className="mb-5 mr-5 table-cell title">Approver 1 </td>
+                                                                                    <td className="mb-5 mr-5 table-cell">
+                                                                                        {Data.approver1_name}( {Data.approver1_contact})
+                                                                                    </td>
+                                                                                </tr>
+                                                                                <tr>
+                                                                                    <td className="mb-5 mr-5 table-cell title">Approver 2 </td>
+                                                                                    <td className="mb-5 mr-5 table-cell">
+                                                                                        {Data.approver2_name}( {Data.approver2_contact})
+                                                                                    </td>
+                                                                                </tr>
+                                                                            </>
+                                                                        )}
                                                                     </tbody>
                                                                 </table>
                                                             </div>
@@ -3251,13 +3317,13 @@ const ActveUnassignBustDetail: React.FC = () => {
                                                                                 <td className="mb-5 mr-5 table-cell">{passenger.people_contact || 'NA'}</td>
                                                                             </tr>
                                                                             <tr>
-                                                                                    <td className="mb-5 mr-5 table-cell title">Designation</td>
-                                                                                    <td className="mb-5 mr-5 table-cell">{passenger.designation_name || 'NA'}</td>
-                                                                                </tr>
-                                                                                <tr>
-                                                                                    <td className="mb-5 mr-5 table-cell title">Travel Policy</td>
-                                                                                    <td className="mb-5 mr-5 table-cell"><button className='btn button_color test2  btn-success' onClick={() => { TravelPolicy(passenger.id); setModal4(true) }}>Travel Policy</button></td>
-                                                                                </tr>
+                                                                                <td className="mb-5 mr-5 table-cell title">Designation</td>
+                                                                                <td className="mb-5 mr-5 table-cell">{passenger.designation_name || 'NA'}</td>
+                                                                            </tr>
+                                                                            <tr>
+                                                                                <td className="mb-5 mr-5 table-cell title">Travel Policy</td>
+                                                                                <td className="mb-5 mr-5 table-cell"><button className='btn button_color test2  btn-success' onClick={() => { TravelPolicy(passenger.id); setModal4(true) }}>Travel Policy</button></td>
+                                                                            </tr>
                                                                         </React.Fragment>
                                                                     ))}
                                                                 </tbody>
@@ -3269,7 +3335,7 @@ const ActveUnassignBustDetail: React.FC = () => {
                                         </div>
                                     </div>
                                 )}
-                                {Data.booking_status == 'Rejected By Cotrav' && (
+                                {Data.booking_status == 'Rejected By Vendor' && (
                                     <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-3">
                                         <div className="py-4 px-6  md:py-6 md:px-5 lg:py-4 lg:px-5">
                                             <div className=" w-full bg-white card_shadow  rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none">
@@ -3331,7 +3397,7 @@ const ActveUnassignBustDetail: React.FC = () => {
                                                                 </tr>
                                                                 <tr>
                                                                     <td className="mb-5 mr-5 table-cell title">Preferred Bus</td>
-                                                                    <td className="mb-5 mr-5 table-cell">{Data.preferred_bus|| 'NA'}</td>
+                                                                    <td className="mb-5 mr-5 table-cell">{Data.preferred_bus || 'NA'}</td>
                                                                 </tr>
                                                                 <tr>
                                                                     <td className="mb-5 mr-5 table-cell title">Preferred Boarding Point</td>
@@ -3414,18 +3480,29 @@ const ActveUnassignBustDetail: React.FC = () => {
                                                             <div className="overflow-x-auto whitespace-nowrap table-bordered table-striped">
                                                                 <table className="w-full table-auto table-striped">
                                                                     <tbody>
-                                                                        <tr>
-                                                                            <td className="mb-5 mr-5 table-cell title">Approver 1 </td>
-                                                                            <td className="mb-5 mr-5 table-cell">
-                                                                                {Data.approver1_name}( {Data.approver1_contact})
-                                                                            </td>
-                                                                        </tr>
-                                                                        <tr>
-                                                                            <td className="mb-5 mr-5 table-cell title">Approver 2 </td>
-                                                                            <td className="mb-5 mr-5 table-cell">
-                                                                                {Data.approver2_name}( {Data.approver2_contact})
-                                                                            </td>
-                                                                        </tr>
+                                                                        {Data.approver1_name === Data.approver2_name ? (
+                                                                            <tr>
+                                                                                <td className="mb-5 mr-5 table-cell title">Approver</td>
+                                                                                <td className="mb-5 mr-5 table-cell">
+                                                                                    {Data.approver1_name}( {Data.approver1_contact})
+                                                                                </td>
+                                                                            </tr>
+                                                                        ) : (
+                                                                            <>
+                                                                                <tr>
+                                                                                    <td className="mb-5 mr-5 table-cell title">Approver 1 </td>
+                                                                                    <td className="mb-5 mr-5 table-cell">
+                                                                                        {Data.approver1_name}( {Data.approver1_contact})
+                                                                                    </td>
+                                                                                </tr>
+                                                                                <tr>
+                                                                                    <td className="mb-5 mr-5 table-cell title">Approver 2 </td>
+                                                                                    <td className="mb-5 mr-5 table-cell">
+                                                                                        {Data.approver2_name}( {Data.approver2_contact})
+                                                                                    </td>
+                                                                                </tr>
+                                                                            </>
+                                                                        )}
                                                                     </tbody>
                                                                 </table>
                                                             </div>
@@ -3488,13 +3565,13 @@ const ActveUnassignBustDetail: React.FC = () => {
                                                                                 <td className="mb-5 mr-5 table-cell">{passenger.people_contact || 'NA'}</td>
                                                                             </tr>
                                                                             <tr>
-                                                                                    <td className="mb-5 mr-5 table-cell title">Designation</td>
-                                                                                    <td className="mb-5 mr-5 table-cell">{passenger.designation_name || 'NA'}</td>
-                                                                                </tr>
-                                                                                <tr>
-                                                                                    <td className="mb-5 mr-5 table-cell title">Travel Policy</td>
-                                                                                    <td className="mb-5 mr-5 table-cell"><button className='btn button_color test2  btn-success' onClick={() => { TravelPolicy(passenger.id); setModal4(true) }}>Travel Policy</button></td>
-                                                                                </tr>
+                                                                                <td className="mb-5 mr-5 table-cell title">Designation</td>
+                                                                                <td className="mb-5 mr-5 table-cell">{passenger.designation_name || 'NA'}</td>
+                                                                            </tr>
+                                                                            <tr>
+                                                                                <td className="mb-5 mr-5 table-cell title">Travel Policy</td>
+                                                                                <td className="mb-5 mr-5 table-cell"><button className='btn button_color test2  btn-success' onClick={() => { TravelPolicy(passenger.id); setModal4(true) }}>Travel Policy</button></td>
+                                                                            </tr>
                                                                         </React.Fragment>
                                                                     ))}
                                                                 </tbody>
@@ -3645,18 +3722,29 @@ const ActveUnassignBustDetail: React.FC = () => {
                                                             <div className="overflow-x-auto whitespace-nowrap table-bordered table-striped">
                                                                 <table className="w-full table-auto table-striped">
                                                                     <tbody>
-                                                                        <tr>
-                                                                            <td className="mb-5 mr-5 table-cell title">Approver 1 </td>
-                                                                            <td className="mb-5 mr-5 table-cell">
-                                                                                {Data.approver1_name}( {Data.approver1_contact})
-                                                                            </td>
-                                                                        </tr>
-                                                                        <tr>
-                                                                            <td className="mb-5 mr-5 table-cell title">Approver 2 </td>
-                                                                            <td className="mb-5 mr-5 table-cell">
-                                                                                {Data.approver2_name}( {Data.approver2_contact})
-                                                                            </td>
-                                                                        </tr>
+                                                                        {Data.approver1_name === Data.approver2_name ? (
+                                                                            <tr>
+                                                                                <td className="mb-5 mr-5 table-cell title">Approver</td>
+                                                                                <td className="mb-5 mr-5 table-cell">
+                                                                                    {Data.approver1_name}( {Data.approver1_contact})
+                                                                                </td>
+                                                                            </tr>
+                                                                        ) : (
+                                                                            <>
+                                                                                <tr>
+                                                                                    <td className="mb-5 mr-5 table-cell title">Approver 1 </td>
+                                                                                    <td className="mb-5 mr-5 table-cell">
+                                                                                        {Data.approver1_name}( {Data.approver1_contact})
+                                                                                    </td>
+                                                                                </tr>
+                                                                                <tr>
+                                                                                    <td className="mb-5 mr-5 table-cell title">Approver 2 </td>
+                                                                                    <td className="mb-5 mr-5 table-cell">
+                                                                                        {Data.approver2_name}( {Data.approver2_contact})
+                                                                                    </td>
+                                                                                </tr>
+                                                                            </>
+                                                                        )}
                                                                     </tbody>
                                                                 </table>
                                                             </div>
@@ -3719,13 +3807,13 @@ const ActveUnassignBustDetail: React.FC = () => {
                                                                                 <td className="mb-5 mr-5 table-cell">{passenger.people_contact || 'NA'}</td>
                                                                             </tr>
                                                                             <tr>
-                                                                                    <td className="mb-5 mr-5 table-cell title">Designation</td>
-                                                                                    <td className="mb-5 mr-5 table-cell">{passenger.designation_name || 'NA'}</td>
-                                                                                </tr>
-                                                                                <tr>
-                                                                                    <td className="mb-5 mr-5 table-cell title">Travel Policy</td>
-                                                                                    <td className="mb-5 mr-5 table-cell"><button className='btn button_color test2  btn-success' onClick={() => { TravelPolicy(passenger.id); setModal4(true) }}>Travel Policy</button></td>
-                                                                                </tr>
+                                                                                <td className="mb-5 mr-5 table-cell title">Designation</td>
+                                                                                <td className="mb-5 mr-5 table-cell">{passenger.designation_name || 'NA'}</td>
+                                                                            </tr>
+                                                                            <tr>
+                                                                                <td className="mb-5 mr-5 table-cell title">Travel Policy</td>
+                                                                                <td className="mb-5 mr-5 table-cell"><button className='btn button_color test2  btn-success' onClick={() => { TravelPolicy(passenger.id); setModal4(true) }}>Travel Policy</button></td>
+                                                                            </tr>
                                                                         </React.Fragment>
                                                                     ))}
                                                                 </tbody>
@@ -3880,18 +3968,29 @@ const ActveUnassignBustDetail: React.FC = () => {
                                                             <div className="overflow-x-auto whitespace-nowrap table-bordered table-striped">
                                                                 <table className="w-full table-auto table-striped">
                                                                     <tbody>
-                                                                        <tr>
-                                                                            <td className="mb-5 mr-5 table-cell title">Approver 1 </td>
-                                                                            <td className="mb-5 mr-5 table-cell">
-                                                                                {Data.approver1_name}( {Data.approver1_contact})
-                                                                            </td>
-                                                                        </tr>
-                                                                        <tr>
-                                                                            <td className="mb-5 mr-5 table-cell title">Approver 2 </td>
-                                                                            <td className="mb-5 mr-5 table-cell">
-                                                                                {Data.approver2_name}( {Data.approver2_contact})
-                                                                            </td>
-                                                                        </tr>
+                                                                        {Data.approver1_name === Data.approver2_name ? (
+                                                                            <tr>
+                                                                                <td className="mb-5 mr-5 table-cell title">Approver</td>
+                                                                                <td className="mb-5 mr-5 table-cell">
+                                                                                    {Data.approver1_name}( {Data.approver1_contact})
+                                                                                </td>
+                                                                            </tr>
+                                                                        ) : (
+                                                                            <>
+                                                                                <tr>
+                                                                                    <td className="mb-5 mr-5 table-cell title">Approver 1 </td>
+                                                                                    <td className="mb-5 mr-5 table-cell">
+                                                                                        {Data.approver1_name}( {Data.approver1_contact})
+                                                                                    </td>
+                                                                                </tr>
+                                                                                <tr>
+                                                                                    <td className="mb-5 mr-5 table-cell title">Approver 2 </td>
+                                                                                    <td className="mb-5 mr-5 table-cell">
+                                                                                        {Data.approver2_name}( {Data.approver2_contact})
+                                                                                    </td>
+                                                                                </tr>
+                                                                            </>
+                                                                        )}
                                                                     </tbody>
                                                                 </table>
                                                             </div>
@@ -3954,13 +4053,13 @@ const ActveUnassignBustDetail: React.FC = () => {
                                                                                 <td className="mb-5 mr-5 table-cell">{passenger.people_contact || 'NA'}</td>
                                                                             </tr>
                                                                             <tr>
-                                                                                    <td className="mb-5 mr-5 table-cell title">Designation</td>
-                                                                                    <td className="mb-5 mr-5 table-cell">{passenger.designation_name || 'NA'}</td>
-                                                                                </tr>
-                                                                                <tr>
-                                                                                    <td className="mb-5 mr-5 table-cell title">Travel Policy</td>
-                                                                                    <td className="mb-5 mr-5 table-cell"><button className='btn button_color test2  btn-success' onClick={() => { TravelPolicy(passenger.id); setModal4(true) }}>Travel Policy</button></td>
-                                                                                </tr>
+                                                                                <td className="mb-5 mr-5 table-cell title">Designation</td>
+                                                                                <td className="mb-5 mr-5 table-cell">{passenger.designation_name || 'NA'}</td>
+                                                                            </tr>
+                                                                            <tr>
+                                                                                <td className="mb-5 mr-5 table-cell title">Travel Policy</td>
+                                                                                <td className="mb-5 mr-5 table-cell"><button className='btn button_color test2  btn-success' onClick={() => { TravelPolicy(passenger.id); setModal4(true) }}>Travel Policy</button></td>
+                                                                            </tr>
                                                                         </React.Fragment>
                                                                     ))}
                                                                 </tbody>

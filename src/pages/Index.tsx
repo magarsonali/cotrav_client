@@ -304,6 +304,12 @@ if (userAgent.includes('Edg/')) {
                 localStorage.setItem('currentRole', 'employee');
                 localStorage.setItem('designation', roleData.designation);
                 localStorage.setItem('band', roleData.band_name);
+                localStorage.setItem('privacy_policy',roleData.privacy_policy);
+                localStorage.setItem('faq',roleData.faq);
+                localStorage.setItem('relationalship_manager',roleData.relationalship_manager);
+                localStorage.setItem('terms_conditions',roleData.terms_conditions);
+                localStorage.setItem('disclaimer',roleData.disclaimer);
+                localStorage.setItem('customer_care',roleData.customer_care);
                 localStorage.setItem('employee_web_logo',roleData.website_logo);
                 localStorage.setItem('employee_colors',JSON.stringify(roleData.colors));
                 document.documentElement.style.setProperty('--variable-header-bgcolor',JSON.stringify(roleData.colors.header["Background-color"]));
@@ -354,6 +360,12 @@ if (userAgent.includes('Edg/')) {
                 localStorage.setItem('spoc_company_name', roleData.corporate_name);
                 localStorage.setItem('spoc_web_logo',roleData.website_logo);
                 localStorage.setItem('contact', roleData.user_contact);
+                localStorage.setItem('privacy_policy',roleData.privacy_policy);
+                localStorage.setItem('faq',roleData.faq);
+                localStorage.setItem('relationalship_manager',roleData.relationalship_manager);
+                localStorage.setItem('terms_conditions',roleData.terms_conditions);
+                localStorage.setItem('disclaimer',roleData.disclaimer);
+                localStorage.setItem('customer_care',roleData.customer_care);
                 localStorage.setItem('spoc_colors',JSON.stringify(roleData.colors));
                
                 document.documentElement.style.setProperty('--variable-header-bgcolor',JSON.stringify(roleData.colors.header["Background-color"]));
@@ -385,9 +397,15 @@ if (userAgent.includes('Edg/')) {
                 localStorage.setItem('userRole', 'approver1');
                 localStorage.setItem('approver1_company_name', roleData.corporate_name);
                 localStorage.setItem('approver1_admin_id', roleData.admin_id);
-                localStorage.setItem('has_auth_level_after_options',roleData.has_auth_level_after_options)
+                localStorage.setItem('has_auth_level_after_options',roleData.has_auth_level_after_options);
                 localStorage.setItem('currentRole', 'approver1');
                 localStorage.setItem('approver1_web_logo',roleData.website_logo);
+                localStorage.setItem('privacy_policy',roleData.privacy_policy);
+                localStorage.setItem('faq',roleData.faq);
+                localStorage.setItem('relationalship_manager',roleData.relationalship_manager);
+                localStorage.setItem('terms_conditions',roleData.terms_conditions);
+                localStorage.setItem('disclaimer',roleData.disclaimer);
+                localStorage.setItem('customer_care',roleData.customer_care);
                 localStorage.setItem('approver1_colors',JSON.stringify(roleData.colors));
                
                 document.documentElement.style.setProperty('--variable-header-bgcolor',JSON.stringify(roleData.colors.header["Background-color"]));
@@ -420,8 +438,14 @@ if (userAgent.includes('Edg/')) {
                 localStorage.setItem('userRole', 'approver2');
                 localStorage.setItem('approver2_admin_id', roleData.admin_id);
                 localStorage.setItem('currentRole', 'approver2');
-                localStorage.setItem('has_auth_level_after_options',roleData.has_auth_level_after_options)
+                localStorage.setItem('has_auth_level_after_options',roleData.has_auth_level_after_options);
                 localStorage.setItem('approver2_web_logo',roleData.website_logo);
+                localStorage.setItem('privacy_policy',roleData.privacy_policy);
+                localStorage.setItem('faq',roleData.faq);
+                localStorage.setItem('relationalship_manager',roleData.relationalship_manager);
+                localStorage.setItem('terms_conditions',roleData.terms_conditions);
+                localStorage.setItem('disclaimer',roleData.disclaimer);
+                localStorage.setItem('customer_care',roleData.customer_care);
                 localStorage.setItem('approver2_colors',JSON.stringify(roleData.colors));
                
                 document.documentElement.style.setProperty('--variable-header-bgcolor',JSON.stringify(roleData.colors.header["Background-color"]));
@@ -456,6 +480,12 @@ if (userAgent.includes('Edg/')) {
                 localStorage.setItem('has_assessment_codes', roleData.has_assessment_codes);
                 localStorage.setItem('admin_has_auth_level',roleData.has_auth_level);
                 localStorage.setItem('currentRole', 'admin');
+                localStorage.setItem('privacy_policy',roleData.privacy_policy);
+                localStorage.setItem('faq',roleData.faq);
+                localStorage.setItem('relationalship_manager',roleData.relationalship_manager);
+                localStorage.setItem('terms_conditions',roleData.terms_conditions);
+                localStorage.setItem('disclaimer',roleData.disclaimer);
+                localStorage.setItem('customer_care',roleData.customer_care);
                 localStorage.setItem('admin_web_logo',roleData.website_logo);
                 localStorage.setItem('admin_colors',JSON.stringify(roleData.colors));
                

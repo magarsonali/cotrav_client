@@ -1231,7 +1231,7 @@ const AddHotelBookings: React.FC = () => {
                         {admin_id_1 && (
                             <div className="flex flex-row items-center w-full gap-4 mt-5">
                                 <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                    From City<span>*</span>
+                                    From City<span className='text-red-500'>*</span>
                                 </label>
                                 <div className="sm:flex-row flex-col center w-full">
                                     <Controller
@@ -1279,7 +1279,7 @@ const AddHotelBookings: React.FC = () => {
                         )}
                         <div className="flex flex-row items-center w-full gap-4 mt-5">
                             <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                Visiting City<span>*</span>
+                                Visiting City<span className='text-red-500'>*</span>
                             </label>
                             <div className="sm:flex-row flex-col center w-full">
                                 <Controller
@@ -1326,7 +1326,7 @@ const AddHotelBookings: React.FC = () => {
                         </div>
                         <div className="flex flex-row items-center w-full gap-4 mt-5">
                             <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                Check-in Date-Time<span>*</span>
+                                Check-in Date-Time<span className='text-red-500'>*</span>
                             </label>
                             <div className="sm:flex-row flex-col center w-full">
                                 <Controller
@@ -1358,7 +1358,7 @@ const AddHotelBookings: React.FC = () => {
                         </div>
                         <div className="flex flex-row items-center w-full gap-4 mt-5">
                             <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                Check-Out Date-Time<span>*</span>
+                                Check-Out Date-Time<span className='text-red-500'>*</span>
                             </label>
                             <div className="sm:flex-row flex-col center w-full">
                                 <Controller
@@ -1398,7 +1398,7 @@ const AddHotelBookings: React.FC = () => {
                         {has_assessment_codes && (
                             <div className="flex flex-row items-center w-full gap-4 mt-5">
                                 <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                    Assessment City<span>*</span>
+                                    Assessment City<span className='text-red-500'>*</span>
                                 </label>
                                 <div className="sm:flex-row flex-col center w-full">
                                     <Controller
@@ -1433,7 +1433,7 @@ const AddHotelBookings: React.FC = () => {
                         {admin_id_1 && (
                             <div className="flex flex-row items-center w-full gap-4 mt-5">
                                 <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                    Room Type 2<span>*</span>
+                                    Room Type 2<span className='text-red-500'>*</span>
                                 </label>
                                 <div className="sm:flex-row flex-col center w-full">
                                     <select
@@ -1457,7 +1457,7 @@ const AddHotelBookings: React.FC = () => {
                         )}
                         <div className="flex flex-row items-center w-full gap-4 mt-5">
                             <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                Booking Reason/ Comment<span>*</span>
+                                Booking Reason/ Comment<span className='text-red-500'>*</span>
                             </label>
                             <div className="sm:flex-row flex-col center w-full">
                                 <textarea
@@ -1481,7 +1481,7 @@ const AddHotelBookings: React.FC = () => {
                     <div className="lg:grid-rows-6">
                         <div className="flex flex-row items-center w-full gap-4 mt-5">
                             <label htmlFor="room_occupancy" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                Room Occupancy<span>*</span>
+                                Room Occupancy<span className='text-red-500'>*</span>
                             </label>
                             <div className="sm:flex-row flex-col center w-full">
                                 <select
@@ -1503,7 +1503,7 @@ const AddHotelBookings: React.FC = () => {
                         </div>
                         <div className="flex flex-row items-center w-full gap-4 mt-5">
                             <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                Nearby Location<span>*</span>
+                                Nearby Location<span className='text-red-500'>*</span>
                             </label>
                             <div className="sm:flex-row flex-col center w-full">
                                 <Controller
@@ -1538,7 +1538,7 @@ const AddHotelBookings: React.FC = () => {
                         </div>
                         <div className="flex flex-row items-center w-full gap-4 mt-5">
                             <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                Preferred Hotel<span>*</span>
+                                Preferred Hotel<span className='text-red-500'>*</span>
                             </label>
                             <div className="sm:flex-row flex-col center w-full">
                                 <textarea
@@ -1560,7 +1560,7 @@ const AddHotelBookings: React.FC = () => {
                         {has_assessment_codes ?(
                                     <div className="flex flex-row items-center w-full gap-4 mt-5">
                                         <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                            Assessment Code  <span>*</span>
+                                            Assessment Code  <span className='text-red-500'>*</span>
                                         </label>
                                         <div className="sm:flex-row flex-col center w-full">
                                             <Controller
@@ -1591,7 +1591,7 @@ const AddHotelBookings: React.FC = () => {
                                 ):(
                                     <div className="flex flex-row items-center w-full gap-4 mt-5">
                                                 <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                                    Project Code<span>*</span>
+                                                    Project Code<span className='text-red-500'>*</span>
                                                 </label>
                                                 <div className="sm:flex-row flex-col center w-full">
                                                             <input
@@ -1607,7 +1607,9 @@ const AddHotelBookings: React.FC = () => {
                                                         handleInputChange('assessment_code', e.target.value);
                                                         // handleInputChange('bookingReason', e.target.value);
                                                         clearErrors('assessment_code');
-                                                    }}/>
+                                                    }}
+                                                    autoComplete='off'
+                                                    />
                                                        
                                                     {errors.assessment_code && <p style={{ color: 'red', fontSize: '10px' }}>{String(errors.assessment_code.message)}</p>}
                                                 </div>
@@ -1616,7 +1618,7 @@ const AddHotelBookings: React.FC = () => {
                         {admin_id_1 && (
                             <div className="flex flex-row items-center w-full gap-4 mt-5">
                                 <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                    Room Type 1<span>*</span>
+                                    Room Type 1<span className='text-red-500'>*</span>
                                 </label>
                                 <div className="sm:flex-row flex-col center w-full">
                                     <select
@@ -1641,7 +1643,7 @@ const AddHotelBookings: React.FC = () => {
                         {/* {hasSingleEmployee === 0 && (
                         <div className="flex flex-row items-center w-full gap-4 mt-5">
                             <label htmlFor="numberOfEmployees" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                Number Of Employee<span>*</span>
+                                Number Of Employee<span className='text-red-500'>*</span>
                             </label>
                             <div className="sm:flex-row flex-col center w-full">
                                 <select
@@ -1691,7 +1693,7 @@ const AddHotelBookings: React.FC = () => {
                                     return (
                                         <div key={index} className="flex flex-row w-full gap-4">
                                             <label htmlFor={`employee${index + 1}`} className="mb-0 mt-3 label_width_employee sm:ltr:mr-2 rtl:ml-2">
-                                                Employee {index + 1} <span>*</span>
+                                                Employee {index + 1} <span className='text-red-500'>*</span>
                                             </label>
                                             <div className="grid lg:grid-cols-4 mt-3 w-full">
                                                 <div className="mb-3">

@@ -529,14 +529,14 @@ const ActiveUnassignedBusDetails: React.FC = () => {
             case 'Invoice Created':
                 return 'text-green-500'; // green color class
             case 'Active':
-            case 'Accepted By Cotrav':
+            case 'Accepted By Vendor':
                 return 'text-blue-500'; // blue color class
             case 'Pending for Approval':
             case 'Approved':
             case 'Pending for Approval':
                 return 'text-orange-500'; // orange color class
             case 'Rejected By Approver':
-            case 'Rejected By Cotrav':
+            case 'Rejected By Vendor':
             case 'Cancelled':
             case 'Cancelled By SPOC':
             case 'Invoice Cancelled':
@@ -1255,7 +1255,7 @@ const ActiveUnassignedBusDetails: React.FC = () => {
                                         </div>
                                     </div>
                                 )}
-                                {Data.booking_status == 'Accepted By Cotrav' && (
+                                {Data.booking_status == 'Accepted By Vendor' && (
                                     <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-3">
                                         <div className="py-4 px-6  md:py-6 md:px-5 lg:py-4 lg:px-5 ">
                                             <div className=" w-full bg-white card_shadow  rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
@@ -1425,7 +1425,7 @@ const ActiveUnassignedBusDetails: React.FC = () => {
                                         </div>
                                     </div>
                                 )}
-                                {Data.booking_status == 'Rejected By Cotrav' && (
+                                {Data.booking_status == 'Rejected By Vendor' && (
                                     <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-3">
                                         <div className="py-4 px-6  md:py-6 md:px-5 lg:py-4 lg:px-5 ">
                                             <div className=" w-full bg-white card_shadow  rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
@@ -2644,7 +2644,7 @@ const ActiveUnassignedBusDetails: React.FC = () => {
                                                                             <td className="mb-5 mr-5 table-cell title">Booking Status</td>
                                                                             <td className={`mb-5 mr-5 table-cell title ${getStatusClass(Data.booking_status)}`}>{Data.booking_status}</td>
                                                                         </tr>
-                                                                        {Data.booking_status == 'Rejected By Cotrav' && (
+                                                                        {Data.booking_status == 'Rejected By Vendor' && (
                                                                             <tr>
                                                                                 <td className="mb-5 mr-5 table-cell title">Rejection Reason</td>
                                                                                 <td className="mb-5 mr-5 table-cell title text-red-500">{Data.taxivaxi_comment}</td>

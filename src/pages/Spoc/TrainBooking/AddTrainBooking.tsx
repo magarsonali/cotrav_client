@@ -1200,7 +1200,7 @@ const AddTrainBookings: React.FC = () => {
                     <div className="lg:grid-rows-6 ">
                         <div className="flex flex-row items-center w-full gap-4 mt-5">
                             <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                From Station<span>*</span>
+                                From Station<span className='text-red-500'>*</span>
                             </label>
                             <div className="sm:flex-row flex-col center w-full">
                                 {/* <input
@@ -1264,7 +1264,7 @@ const AddTrainBookings: React.FC = () => {
                         </div>
                         <div className="flex flex-row items-center w-full gap-4 mt-5">
                             <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                To Station<span>*</span>
+                                To Station<span className='text-red-500'>*</span>
                             </label>
                             <div className="sm:flex-row flex-col center w-full">
                                 {/* <input
@@ -1306,7 +1306,7 @@ const AddTrainBookings: React.FC = () => {
                         </div>
                         <div className="flex flex-row items-center w-full gap-4 mt-5">
                             <label htmlFor="pickup_time_from" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                Departure Time From<span>*</span>
+                                Departure Time From<span className='text-red-500'>*</span>
                             </label>
                             <div className="sm:flex-row flex-col center w-full">
                                 <Controller
@@ -1345,7 +1345,7 @@ const AddTrainBookings: React.FC = () => {
                         </div>
                         <div className="flex flex-row items-center w-full gap-4 mt-5">
                             <label htmlFor="pickup_time_to" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                Departure Time To<span>*</span>
+                                Departure Time To<span className='text-red-500'>*</span>
                             </label>
                             <div className="sm:flex-row flex-col center w-full">
                                 <Controller
@@ -1381,7 +1381,7 @@ const AddTrainBookings: React.FC = () => {
                         </div>
                         <div className="flex flex-row items-center w-full gap-4 mt-5">
                             <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                Boarding Stations<span>*</span>
+                                Boarding Stations<span className='text-red-500'>*</span>
                             </label>
                             <div className="sm:flex-row flex-col center w-full">
                                 <input
@@ -1398,6 +1398,7 @@ const AddTrainBookings: React.FC = () => {
                                         handleInputChange('boarding', alphanumericValue);
                                         clearErrors('Boarding');
                                     }}
+                                    autoComplete='off'
                                 // onBlur={() => handleInputBlur('boarding')}
                                 />
                                 {errors.Boarding && <p style={{ color: 'red', fontSize: '10px' }}>{String(errors.Boarding.message)}</p>}
@@ -1407,7 +1408,7 @@ const AddTrainBookings: React.FC = () => {
                         {has_assessment_codes ? (
                             <div className="flex flex-row items-center w-full gap-4 mt-5">
                                 <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                    Assessment Code <span>*</span>
+                                    Assessment Code <span className='text-red-500'>*</span>
                                 </label>
                                 <div className="sm:flex-row flex-col center w-full">
                                     <Controller
@@ -1437,7 +1438,7 @@ const AddTrainBookings: React.FC = () => {
                         ):(
                             <div className="flex flex-row items-center w-full gap-4 mt-5">
                                                 <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                                    Project Code<span>*</span>
+                                                    Project Code<span className='text-red-500'>*</span>
                                                 </label>
                                                 <div className="sm:flex-row flex-col center w-full">
                                                             <input
@@ -1453,7 +1454,9 @@ const AddTrainBookings: React.FC = () => {
                                                         handleInputChange('assessment_code', e.target.value);
                                                         // handleInputChange('bookingReason', e.target.value);
                                                         clearErrors('assessment_code');
-                                                    }}/>
+                                                    }}
+                                                    autoComplete='off'
+                                                    />
                                                        
                                                     {errors.assessment_code && <p style={{ color: 'red', fontSize: '10px' }}>{String(errors.assessment_code.message)}</p>}
                                                 </div>
@@ -1462,7 +1465,7 @@ const AddTrainBookings: React.FC = () => {
                         {hasSingleEmployee === 0 && (
                             <div className="flex flex-row items-center w-full gap-4 mt-5">
                                 <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                    Number Of Employee<span>*</span>
+                                    Number Of Employee<span className='text-red-500'>*</span>
                                 </label>
                                 <div className="sm:flex-row flex-col  w-full">
                                     <select id="ctnSelect1" className="form-select text-white-dark" onChange={(e) => handleNumberOfEmployeesChange(e.target.value)}>
@@ -1506,7 +1509,7 @@ const AddTrainBookings: React.FC = () => {
                     <div className="lg:grid-rows-6 ">
                         <div className="flex flex-row items-center w-full gap-4 mt-5">
                             <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                Coach Type Priority 1<span>*</span>
+                                Coach Type Priority 1<span className='text-red-500'>*</span>
                             </label>
                             <div className="sm:flex-row flex-col center w-full">
                                 <select
@@ -1536,7 +1539,7 @@ const AddTrainBookings: React.FC = () => {
                         </div>
                         <div className="flex flex-row items-center w-full gap-4 mt-5">
                             <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                Coach Type Priority 2<span>*</span>
+                                Coach Type Priority 2<span className='text-red-500'>*</span>
                             </label>
                             <div className="sm:flex-row flex-col center w-full">
                                 <select
@@ -1566,7 +1569,7 @@ const AddTrainBookings: React.FC = () => {
                         </div>
                         <div className="flex flex-row items-center w-full gap-4 mt-5">
                             <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                Coach Type Priority 3<span>*</span>
+                                Coach Type Priority 3<span className='text-red-500'>*</span>
                             </label>
                             <div className="sm:flex-row flex-col center w-full">
                                 <select
@@ -1596,7 +1599,7 @@ const AddTrainBookings: React.FC = () => {
                         </div>
                         <div className="flex flex-row items-center w-full gap-4 mt-5">
                             <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                Preferred Trains Name/Number <span>*</span>
+                                Preferred Trains Name/Number <span className='text-red-500'>*</span>
                             </label>
                             <div className="sm:flex-row flex-col center w-full">
                                 <input
@@ -1613,6 +1616,7 @@ const AddTrainBookings: React.FC = () => {
                                         handleInputChange('Preferred', e.target.value);
                                         clearErrors('Preferred');
                                     }}
+                                    autoComplete='off'
                                 // onBlur={() => handleInputBlur('Preferred')}
                                 />
                                 {errors.Preferred && <p style={{ color: 'red', fontSize: '10px' }}>{String(errors.Preferred.message)}</p>}
@@ -1621,7 +1625,7 @@ const AddTrainBookings: React.FC = () => {
                         </div>
                         <div className="flex flex-row items-center w-full gap-4 mt-5">
                             <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                Booking Reason/ Comment<span>*</span>
+                                Booking Reason/ Comment<span className='text-red-500'>*</span>
                             </label>
                             <div className="sm:flex-row flex-col center w-full">
                                 <textarea
@@ -1647,7 +1651,7 @@ const AddTrainBookings: React.FC = () => {
                         {has_assessment_codes && (
                             <div className="flex flex-row items-center w-full gap-4 mt-5">
                                 <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                    Assessment City<span>*</span>
+                                    Assessment City<span className='text-red-500'>*</span>
                                 </label>
                                 <div className="sm:flex-row flex-col center w-full">
                                     <Controller
@@ -1702,7 +1706,7 @@ const AddTrainBookings: React.FC = () => {
                                     return (
                                         <div key={index} className="flex flex-row w-full gap-4">
                                             <label htmlFor={`employee${index + 1}`} className="mb-0 mt-3 label_width_employee sm:ltr:mr-2 rtl:ml-2">
-                                                Employee {index + 1} <span>*</span>
+                                                Employee {index + 1} <span className='text-red-500'>*</span>
                                             </label>
                                             <div className="grid lg:grid-cols-4 mt-3 w-full">
                                                 <div className="mb-3">

@@ -563,12 +563,14 @@ const ActiveUnassignFlightDetail: React.FC = () => {
             case 'Invoice Created':
                 return 'text-green-500'; // green color class
             case 'Active':
+            case 'Accepted By Vendor':
             case 'Accepted By Cotrav':
                 return 'text-blue-500'; // blue color class
             case 'Pending for Approval':
             case 'Approved':
                 return 'text-orange-500'; // orange color class
             case 'Rejected By Approver':
+            case 'Rejected By Vendor':
             case 'Rejected By Cotrav':
             case 'Cancelled':
             case 'Cancelled By Employee':
@@ -651,7 +653,7 @@ const ActiveUnassignFlightDetail: React.FC = () => {
             );
         }
         // Approved Date with Icon and Arrow
-        if ((BookingStatus === 'Approved' || BookingStatus === 'Assigned' || BookingStatus === 'Rejected By Cotrav' || BookingStatus === 'Accepted By Cotrav' || BookingStatus === 'Invoice Created') && has_auth_level == '1') {
+        if ((BookingStatus === 'Approved' || BookingStatus === 'Assigned' || BookingStatus === 'Rejected By Vendor' || BookingStatus === 'Accepted By Vendor' || BookingStatus === 'Rejected By Cotrav' || BookingStatus === 'Accepted By Cotrav' || BookingStatus === 'Invoice Created') && has_auth_level == '1') {
             steps.push(
 
                 <div className="timeline-step" key="approved">
@@ -669,7 +671,7 @@ const ActiveUnassignFlightDetail: React.FC = () => {
         }
 
         // Rejected Date with Icon and Arrow
-        if (BookingStatus === 'Rejected By Cotrav') {
+        if (BookingStatus === 'Rejected By Vendor' || BookingStatus === 'Rejected By Cotrav') {
             steps.push(
                 <div className="timeline-step" key="rejected">
                     {/* <FaStopCircle fill='#785eff' /> */}
@@ -686,14 +688,16 @@ const ActiveUnassignFlightDetail: React.FC = () => {
         }
 
         // Accepted by Cotrav Date with Icon and Arrow
-        if (BookingStatus === 'Accepted By Cotrav' || BookingStatus === 'Assigned' || BookingStatus === 'Invoice Created') {
+        if (BookingStatus === 'Accepted By Vendor' || BookingStatus === 'Accepted By Cotrav' || BookingStatus === 'Assigned' || BookingStatus === 'Invoice Created') {
             steps.push(
                 <div className="timeline-step" key="accepted-by-cotrav">
                     <div className="timeline-arrow" style={{ backgroundColor: "green" }}></div>
                     <div className='timeline'>
                         <FontAwesomeIcon icon={faCheckCircle} fill='Green' style={{ height: '30px', color: 'blue' }} />
                         <div className="timeline-circle timeline mt-2 ml-2" style={{ color: 'Blue' }}>Accepted By Vendor</div>
-                        <div className="timeline-text">{formatDate(Data?.taxivaxi_accept_time || 'NA')}</div>
+                        <div className="timeline-text">{Data?.taxivaxi_accept_time === '0000-00-00 00:00:00' || Data?.taxivaxi_accept_time === 'NA' || Data?.taxivaxi_accept_time === null
+                            ? 'NA'
+                            : formatDate(Data?.taxivaxi_accept_time || 'NA')}</div>
                     </div>
                 </div>
             );
@@ -970,9 +974,9 @@ const ActiveUnassignFlightDetail: React.FC = () => {
                                                         {policydata.map((Policy, index) => (
                                                             <tr key={index} className="hover:bg-gray-50">
                                                                 <td className="border border-gray-300 text-xs px-4 py-2">{index + 1}</td>
-                                                                <td className="border border-gray-300 text-xs px-4 py-2">{Policy.flight_trip_type ||"NA"}</td>
-                                                                <td className="border border-gray-300 text-xs px-4 py-2">{Policy.flight_eligibility||"NA"}</td>
-                                                                <td className="border border-gray-300 text-xs px-4 py-2">{Policy.flight_budget||"NA"}</td>
+                                                                <td className="border border-gray-300 text-xs px-4 py-2">{Policy.flight_trip_type || "NA"}</td>
+                                                                <td className="border border-gray-300 text-xs px-4 py-2">{Policy.flight_eligibility || "NA"}</td>
+                                                                <td className="border border-gray-300 text-xs px-4 py-2">{Policy.flight_budget || "NA"}</td>
                                                             </tr>
                                                         ))}
                                                     </tbody>
@@ -2051,16 +2055,17 @@ const ActiveUnassignFlightDetail: React.FC = () => {
 
                                                                                     <tr>
                                                                                         <td className="mb-5 mr-5 table-cell title">Arrives Date | Time</td>
-                                                                                        <td className="mb-5 mr-5 table-cell">{flight.arrival_datetime ? formatDate(flight.arrival_datetime) : 'N/A'}</td>
+                                                                                        <td className="mb-5 mr-5 table-cell">{flight.arrival_datetime === '0000-00-00 00:00:00' || flight.arrival_datetime === 'NA' || flight.arrival_datetime === null
+                                                                                            ? 'NA'
+                                                                                            : formatDate(flight.arrival_datetime)}</td>
                                                                                     </tr>
                                                                                     <tr>
                                                                                         <td className="mb-5 mr-5 table-cell title">Departure Date | Time</td>
-                                                                                        <td className="mb-5 mr-5 table-cell">{flight.departure_datetime ? formatDate(flight.departure_datetime) : 'N/A'}</td>
+                                                                                        <td className="mb-5 mr-5 table-cell">{flight.departure_datetime === '0000-00-00 00:00:00' || flight.departure_datetime === 'NA' || flight.departure_datetime === null
+                                                                                            ? 'NA'
+                                                                                            : formatDate(flight.departure_datetime)}</td>
                                                                                     </tr>
-                                                                                    <tr>
-                                                                                        <td className="mb-5 mr-5 table-cell title">Comment</td>
-                                                                                        <td className="mb-5 mr-5 table-cell">{Data.spoc_comment}</td>
-                                                                                    </tr>
+
                                                                                     <tr>
                                                                                         <td className="mb-5 mr-5 table-cell title">Flight Name</td>
                                                                                         <td className="mb-5 mr-5 table-cell">{flight.flight_name || 'NA'}</td>
@@ -2102,15 +2107,15 @@ const ActiveUnassignFlightDetail: React.FC = () => {
                                                                                             </tr>
                                                                                             <tr>
                                                                                                 <td className="mb-5 mr-5 table-cell title">Arrives Date | Time</td>
-                                                                                                <td className="mb-5 mr-5 table-cell">{flight.arrival_datetime ? formatDate(flight.arrival_datetime) : 'N/A'}</td>
+                                                                                                <td className="mb-5 mr-5 table-cell">{flight.arrival_datetime === '0000-00-00 00:00:00' || flight.arrival_datetime === 'NA' || flight.arrival_datetime === null
+                                                                                                    ? 'NA'
+                                                                                                    : formatDate(flight.arrival_datetime)}</td>
                                                                                             </tr>
                                                                                             <tr>
                                                                                                 <td className="mb-5 mr-5 table-cell title">Departure Date | Time</td>
-                                                                                                <td className="mb-5 mr-5 table-cell">{flight.departure_datetime ? formatDate(flight.departure_datetime) : 'N/A'}</td>
-                                                                                            </tr>
-                                                                                            <tr>
-                                                                                                <td className="mb-5 mr-5 table-cell title">Comment</td>
-                                                                                                <td className="mb-5 mr-5 table-cell">{Data.spoc_comment}</td>
+                                                                                                <td className="mb-5 mr-5 table-cell">{flight.departure_datetime === '0000-00-00 00:00:00' || flight.departure_datetime === 'NA' || flight.departure_datetime === null
+                                                                                                    ? 'NA'
+                                                                                                    : formatDate(flight.departure_datetime)}</td>
                                                                                             </tr>
                                                                                             <tr>
                                                                                                 <td className="mb-5 mr-5 table-cell title">Flight Name</td>
@@ -2229,7 +2234,7 @@ const ActiveUnassignFlightDetail: React.FC = () => {
                                         </div>
                                     </div>
                                 )}
-                                {Data.status == 'Rejected By Cotrav' && (
+                                {(Data.status == 'Rejected By Vendor' || Data.status == "Rejected By Cotrav") && (
                                     <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-3">
                                         <div className="py-4 px-6  md:py-6 md:px-5 lg:py-4 lg:px-5">
                                             <div className=" w-full bg-white card_shadow  rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none">
@@ -2410,7 +2415,7 @@ const ActiveUnassignFlightDetail: React.FC = () => {
                                         </div>
                                     </div>
                                 )}
-                                {Data.status == 'Accepted By Cotrav' && (
+                                {(Data.status == 'Accepted By Vendor' || Data.status == "Accepted By Cotrav") && (
                                     <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-3">
                                         <div className="py-4 px-6  md:py-6 md:px-5 lg:py-4 lg:px-5">
                                             <div className=" w-full bg-white card_shadow  rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none">
@@ -2971,15 +2976,15 @@ const ActiveUnassignFlightDetail: React.FC = () => {
 
                                                                                     <tr>
                                                                                         <td className="mb-5 mr-5 table-cell title">Arrives Date | Time</td>
-                                                                                        <td className="mb-5 mr-5 table-cell">{flight.arrival_datetime ? formatDate(flight.arrival_datetime) : 'N/A'}</td>
+                                                                                        <td className="mb-5 mr-5 table-cell">{flight.arrival_datetime === '0000-00-00 00:00:00' || flight.arrival_datetime === 'NA' || flight.arrival_datetime === null
+                                                                                            ? 'NA'
+                                                                                            : formatDate(flight.arrival_datetime)}</td>
                                                                                     </tr>
                                                                                     <tr>
                                                                                         <td className="mb-5 mr-5 table-cell title">Departure Date | Time</td>
-                                                                                        <td className="mb-5 mr-5 table-cell">{flight.departure_datetime ? formatDate(flight.departure_datetime) : 'N/A'}</td>
-                                                                                    </tr>
-                                                                                    <tr>
-                                                                                        <td className="mb-5 mr-5 table-cell title">Comment</td>
-                                                                                        <td className="mb-5 mr-5 table-cell">{Data.spoc_comment}</td>
+                                                                                        <td className="mb-5 mr-5 table-cell">{flight.departure_datetime === '0000-00-00 00:00:00' || flight.departure_datetime === 'NA' || flight.departure_datetime === null
+                                                                                            ? 'NA'
+                                                                                            : formatDate(flight.departure_datetime)}</td>
                                                                                     </tr>
                                                                                     <tr>
                                                                                         <td className="mb-5 mr-5 table-cell title">Flight Name</td>
@@ -3022,15 +3027,15 @@ const ActiveUnassignFlightDetail: React.FC = () => {
                                                                                             </tr>
                                                                                             <tr>
                                                                                                 <td className="mb-5 mr-5 table-cell title">Arrives Date | Time</td>
-                                                                                                <td className="mb-5 mr-5 table-cell">{flight.arrival_datetime ? formatDate(flight.arrival_datetime) : 'N/A'}</td>
+                                                                                                <td className="mb-5 mr-5 table-cell">{flight.arrival_datetime === '0000-00-00 00:00:00' || flight.arrival_datetime === 'NA' || flight.arrival_datetime === null
+                                                                                                    ? 'NA'
+                                                                                                    : formatDate(flight.arrival_datetime)}</td>
                                                                                             </tr>
                                                                                             <tr>
                                                                                                 <td className="mb-5 mr-5 table-cell title">Departure Date | Time</td>
-                                                                                                <td className="mb-5 mr-5 table-cell">{flight.departure_datetime ? formatDate(flight.departure_datetime) : 'N/A'}</td>
-                                                                                            </tr>
-                                                                                            <tr>
-                                                                                                <td className="mb-5 mr-5 table-cell title">Comment</td>
-                                                                                                <td className="mb-5 mr-5 table-cell">{Data.spoc_comment}</td>
+                                                                                                <td className="mb-5 mr-5 table-cell">{flight.departure_datetime === '0000-00-00 00:00:00' || flight.departure_datetime === 'NA' || flight.departure_datetime === null
+                                                                                                    ? 'NA'
+                                                                                                    : formatDate(flight.departure_datetime)}</td>
                                                                                             </tr>
                                                                                             <tr>
                                                                                                 <td className="mb-5 mr-5 table-cell title">Flight Name</td>
@@ -3362,15 +3367,15 @@ const ActiveUnassignFlightDetail: React.FC = () => {
 
                                                                                                 <tr>
                                                                                                     <td className="mb-5 mr-5 table-cell title">Arrives Date | Time</td>
-                                                                                                    <td className="mb-5 mr-5 table-cell">{flight.arrival_datetime ? formatDate(flight.arrival_datetime) : 'N/A'}</td>
+                                                                                                    <td className="mb-5 mr-5 table-cell">{flight.arrival_datetime === '0000-00-00 00:00:00' || flight.arrival_datetime === 'NA' || flight.arrival_datetime === null
+                                                                                                        ? 'NA'
+                                                                                                        : formatDate(flight.arrival_datetime)}</td>
                                                                                                 </tr>
                                                                                                 <tr>
                                                                                                     <td className="mb-5 mr-5 table-cell title">Departure Date | Time</td>
-                                                                                                    <td className="mb-5 mr-5 table-cell">{flight.departure_datetime ? formatDate(flight.departure_datetime) : 'N/A'}</td>
-                                                                                                </tr>
-                                                                                                <tr>
-                                                                                                    <td className="mb-5 mr-5 table-cell title">Comment</td>
-                                                                                                    <td className="mb-5 mr-5 table-cell">{Data.spoc_comment}</td>
+                                                                                                    <td className="mb-5 mr-5 table-cell">{flight.departure_datetime === '0000-00-00 00:00:00' || flight.departure_datetime === 'NA' || flight.departure_datetime === null
+                                                                                                        ? 'NA'
+                                                                                                        : formatDate(flight.departure_datetime)}</td>
                                                                                                 </tr>
                                                                                                 <tr>
                                                                                                     <td className="mb-5 mr-5 table-cell title">Flight Name</td>
@@ -3413,15 +3418,15 @@ const ActiveUnassignFlightDetail: React.FC = () => {
                                                                                                         </tr>
                                                                                                         <tr>
                                                                                                             <td className="mb-5 mr-5 table-cell title">Arrives Date | Time</td>
-                                                                                                            <td className="mb-5 mr-5 table-cell">{flight.arrival_datetime ? formatDate(flight.arrival_datetime) : 'N/A'}</td>
+                                                                                                            <td className="mb-5 mr-5 table-cell">{flight.arrival_datetime === '0000-00-00 00:00:00' || flight.arrival_datetime === 'NA' || flight.arrival_datetime === null
+                                                                                                                ? 'NA'
+                                                                                                                : formatDate(flight.arrival_datetime)}</td>
                                                                                                         </tr>
                                                                                                         <tr>
                                                                                                             <td className="mb-5 mr-5 table-cell title">Departure Date | Time</td>
-                                                                                                            <td className="mb-5 mr-5 table-cell">{flight.departure_datetime ? formatDate(flight.departure_datetime) : 'N/A'}</td>
-                                                                                                        </tr>
-                                                                                                        <tr>
-                                                                                                            <td className="mb-5 mr-5 table-cell title">Comment</td>
-                                                                                                            <td className="mb-5 mr-5 table-cell">{Data.spoc_comment}</td>
+                                                                                                            <td className="mb-5 mr-5 table-cell">{flight.departure_datetime === '0000-00-00 00:00:00' || flight.departure_datetime === 'NA' || flight.departure_datetime === null
+                                                                                                                ? 'NA'
+                                                                                                                : formatDate(flight.departure_datetime)}</td>
                                                                                                         </tr>
                                                                                                         <tr>
                                                                                                             <td className="mb-5 mr-5 table-cell title">Flight Name</td>

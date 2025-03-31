@@ -1690,7 +1690,7 @@ const RatingWithFeedback: React.FC<RatingWithFeedbackProps> = ({ value, feedback
                         <IconX />
                       </button>
                     </div>
-                    <div className="p-5">
+                    <div className="p-5 pt-0" >
                       <div className='mb-2 space-y-5 ml-2 item-center '>
                         <h1 style={{ fontSize: '11px', color: 'blue' }}>Please search using one parameter</h1>
                       </div>

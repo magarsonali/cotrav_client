@@ -181,7 +181,7 @@
 }
 
 .testMenu ul li {
-    @apply py-2.5 px-2 rounded-lg hover:bg-[#000]/[0.08] hover:text-black dark:hover:bg-[#181f32] dark:hover:text-white-dark xl:px-4;
+    @apply py-2.5 px-2 hover:bg-[#000]/[0.08] hover:text-black dark:hover:bg-[#181f32] dark:hover:text-white-dark xl:px-4;
 }
 
 .button_adjustment {
@@ -547,7 +547,7 @@ label {
 
 .select__indicators,
 .css-4xgw5l-IndicatorsContainer2 {
-    margin-top: -6px !important;
+    margin-top: 0px !important;
 }
 
 .select__value-container,

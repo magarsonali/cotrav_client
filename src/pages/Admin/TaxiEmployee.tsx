@@ -61,7 +61,7 @@ interface InputState {
     designation: string;
     id: string;
     tagging_start_date: string;
-    subgroup_name:string;
+    subgroup_name: string;
     tagging_end_date: string;
 }
 interface PickupOption {
@@ -117,13 +117,13 @@ const TaxiEmployee: React.FC = () => {
 
     const access_token = localStorage.getItem('admin_access_token');
     const currentRole = localStorage.getItem('currentRole');
-    const storedThemeColor=localStorage.getItem(`${currentRole}_colors`);
+    const storedThemeColor = localStorage.getItem(`${currentRole}_colors`);
     if (storedThemeColor) {
         const themeColor = JSON.parse(storedThemeColor);
         document.documentElement.style.setProperty('--variable--body--maincolor', themeColor.Body["main color"]);
         document.documentElement.style.setProperty('--variable--body--text2', themeColor.Body["textColor2"]);
         document.documentElement.style.setProperty('--variable--body--hovercolor', themeColor.Body["Hover-color"]);
-      }
+    }
     const navigate = useNavigate();
     const [sortStatus, setSortStatus] = useState<DataTableSortStatus>({ columnAccessor: 'reference_no', direction: 'asc' });
     const [loading, setLoading] = useState(true); // State to track loading
@@ -140,11 +140,11 @@ const TaxiEmployee: React.FC = () => {
         Location: '',
         Age: '',
         band: '',
-        subgroup_name:'',
+        subgroup_name: '',
         department: '',
         designation: '',
         id: '',
-        people_id:'',
+        people_id: '',
         tagging_start_date: '',
         tagging_end_date: '',
     });
@@ -256,7 +256,7 @@ const TaxiEmployee: React.FC = () => {
         }
 
         if (!inputValues.people_email) newErrors.people_email = 'Email is required';
-      
+
         if (!inputValues.Location) newErrors.Location = 'Location is required';
         if (!inputValues.date_of_birth) newErrors.date_of_birth = 'Date Of Birth is required';
         if (!inputValues.gender) newErrors.gender = 'Gender is required';
@@ -350,11 +350,11 @@ const TaxiEmployee: React.FC = () => {
                             id: '',
                             tagging_start_date: '',
                             tagging_end_date: '',
-                            people_id:'',
-                            subgroup_name:'',
+                            people_id: '',
+                            subgroup_name: '',
                         });
                         navigate('/Admin/TaxiEmployee', { state: { message } });
-                    }else {
+                    } else {
                         const message2 = data.error;
                         Swal.fire({
                             // icon: 'error',
@@ -370,7 +370,7 @@ const TaxiEmployee: React.FC = () => {
             // console.error('Error fetching data');
         }
     };
-    const[people_id,setPeopleId]=useState('');
+    const [people_id, setPeopleId] = useState('');
     const handleEditClick = (rowData: any) => {
         // console.log(rowData);
         setInputValues({
@@ -384,7 +384,7 @@ const TaxiEmployee: React.FC = () => {
             is_active: rowData.is_active,
             spoc_name: rowData.spoc_name,
             subgroup_name: rowData.subgroup_name,
-people_id:rowData.id,
+            people_id: rowData.id,
             Age: rowData.Age,
             band: rowData.band,
             department: rowData.department,
@@ -394,9 +394,9 @@ people_id:rowData.id,
             tagging_start_date: rowData.tagging_start_date,
             tagging_end_date: rowData.tagging_end_date,
         });
-        const id= rowData.id;
+        const id = rowData.id;
         setPeopleId(id);
-      
+
         setModal1(true);
     };
     // console.log(people_id);
@@ -469,7 +469,7 @@ people_id:rowData.id,
             }));
         }
     };
-    
+
     const handleEditTaxiEmployee = async (e: any) => {
         e.preventDefault();
 
@@ -518,27 +518,27 @@ people_id:rowData.id,
                     confirmButtonText: 'Add',
                     customClass: 'sweet-alerts',
                 });
-                
+
 
                 if (confirmation.isConfirmed) {
                     if (response.ok && data.success === '1') {
 
-               
-                    const message = data.response.message; // Corrected access to the success message
-                    // console.log('Success Message:', message);
-                    setModal1(false);
-                    // window.location.reload();
-                    navigate('/Admin/TaxiEmployee', { state: { message } });
-                } else {
-                    const message2 = data.error;
-                    alert(message2);
-                    // console.log('Error Message:', message2);
-                    // setModal1(false);
-                    // // window.location.reload();
-                    // navigate('/Admin/TaxiEmployee', { state: { message2 } });
+
+                        const message = data.response.message; // Corrected access to the success message
+                        // console.log('Success Message:', message);
+                        setModal1(false);
+                        // window.location.reload();
+                        navigate('/Admin/TaxiEmployee', { state: { message } });
+                    } else {
+                        const message2 = data.error;
+                        alert(message2);
+                        // console.log('Error Message:', message2);
+                        // setModal1(false);
+                        // // window.location.reload();
+                        // navigate('/Admin/TaxiEmployee', { state: { message2 } });
+                    }
                 }
             }
-        }
         } catch (error) {
             // console.error('Error fetching data');
         }
@@ -705,7 +705,7 @@ people_id:rowData.id,
             if (data && Array.isArray(data)) {
                 downloadExcel(data);
             } else {
-               
+
                 Swal.fire({
                     title: 'No Data Found',
                     // text: 'Please fill in at least one field to proceed.',
@@ -765,17 +765,17 @@ people_id:rowData.id,
 
     const handleCheckboxChange = (event: React.ChangeEvent<HTMLInputElement>, id: string) => {
         const isChecked = event.target.checked;
-      
+
         // Update the 'is_deleted' status immediately
         const updatedServiceDates = serviceDates.map((date) =>
-          date.id === id ? { ...date, is_deleted: isChecked ? '0' : '1' } : date
+            date.id === id ? { ...date, is_deleted: isChecked ? '0' : '1' } : date
         );
         // console.log(updatedServiceDates);
-      
+
         // Update the service dates state
         setServiceDates(updatedServiceDates);
-      };
-      
+    };
+
     return (
         <div>
             <div className="mb-5">
@@ -884,32 +884,32 @@ people_id:rowData.id,
                                                         <option value="Others">Others</option>
                                                     </select>
                                                 </div>
-                                               
-                                                <div className="flex flex-row items-center w-full gap-1 sm:gap-4">
-                                                <label htmlFor="horizontalSpocid" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                                                        Select Spoc
-                                                                    </label>
-                                                                   
-                                                                        {/* React Select component */}
-                                                                        <Select
-                                                                            id="horizontalSpocid"
-                                                                            className="Select input"
-                                                                            options={spocOptions}
-                                                                            onChange={(selectedOption :any) => handleInputChange('spoc_name', selectedOption?.value || '')}
-                                                                            // defaultInputValue={`${inputValues.spoc_name} (${inputValues.subgroup_name})`}
 
-                                                                            value={spocOptions.find((option) => option.value.toString() === inputValues.spoc_name)}
-                                                                            defaultInputValue={`${inputValues.spoc_name} (${inputValues.subgroup_name})`}
-                                                                            // placeholder="Select Spoc"
-                                                                            required
-                                                                        />
-                                                                       
-                                                                   
-                                                                </div>
-                                                                {errors.spoc_name && <div className="error sm:pl-[calc(%+0.5rem)]  sm:text-sm mt-1">{errors.spoc_name}</div>}
+                                                <div className="flex flex-row items-center w-full gap-1 sm:gap-4">
+                                                    <label htmlFor="horizontalSpocid" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                                        Select Spoc
+                                                    </label>
+
+                                                    {/* React Select component */}
+                                                    <Select
+                                                        id="horizontalSpocid"
+                                                        className="Select input"
+                                                        options={spocOptions}
+                                                        onChange={(selectedOption: any) => handleInputChange('spoc_name', selectedOption?.value || '')}
+                                                        // defaultInputValue={`${inputValues.spoc_name} (${inputValues.subgroup_name})`}
+
+                                                        value={spocOptions.find((option) => option.value.toString() === inputValues.spoc_name)}
+                                                        defaultInputValue={`${inputValues.spoc_name} (${inputValues.subgroup_name})`}
+                                                        // placeholder="Select Spoc"
+                                                        required
+                                                    />
+
+
+                                                </div>
+                                                {errors.spoc_name && <div className="error sm:pl-[calc(%+0.5rem)]  sm:text-sm mt-1">{errors.spoc_name}</div>}
                                                 <div className="flex flex-row items-center w-full gap-4">
                                                     <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                                        Tagging Start Date<span>*</span>
+                                                        Tagging Start Date<span className='text-red-500'>*</span>
                                                     </label>
                                                     <input
                                                         id="horizontalEmail"
@@ -921,7 +921,7 @@ people_id:rowData.id,
                                                 </div>
                                                 <div className="flex flex-row items-center w-full gap-4">
                                                     <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                                        Tagging End Date<span>*</span>
+                                                        Tagging End Date<span className='text-red-500'>*</span>
                                                     </label>
                                                     <input
                                                         id="horizontalEmail"
@@ -1000,7 +1000,7 @@ people_id:rowData.id,
                                                     Close
                                                 </button>
                                                 <button type="submit" className="btn btn-primary test2 ltr:ml-4 rtl:mr-4" onClick={handleEditTaxiEmployee}>
-                                                   Submit
+                                                    Submit
                                                 </button>
                                             </div>
                                         </div>
@@ -1044,7 +1044,7 @@ people_id:rowData.id,
                                             </button>
                                         </div>
                                         <div className="mb-5">
-                                            <div className="inline-block w-full">
+                                            <div className=" w-full">
                                                 <ul className="mb-5 grid grid-cols-2 text-center">
                                                     <li>
                                                         <div
@@ -1204,7 +1204,7 @@ people_id:rowData.id,
                                                                             id="horizontalSpocid"
                                                                             className="Select input"
                                                                             options={spocOptions}
-                                                                            onChange={(selectedOption :any) => handleInputChange('spoc_name', selectedOption?.value || '')}
+                                                                            onChange={(selectedOption: any) => handleInputChange('spoc_name', selectedOption?.value || '')}
                                                                             // defaultInputValue={`${inputValues.spoc_name} (${inputValues.subgroup_name})`}
 
                                                                             value={spocOptions.find((option) => option.value.toString() === inputValues.spoc_name)}
@@ -1217,7 +1217,7 @@ people_id:rowData.id,
 
                                                                 <div className="flex flex-row items-center w-full gap-4">
                                                                     <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                                                        Tagging Start Date<span>*</span>
+                                                                        Tagging Start Date<span className='text-red-500'>*</span>
                                                                     </label>
                                                                     <div className="w-full sm:w-3/4">
                                                                         <input
@@ -1234,7 +1234,7 @@ people_id:rowData.id,
                                                                 </div>
                                                                 <div className="flex flex-row items-center w-full gap-4">
                                                                     <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                                                        Tagging End Date<span>*</span>
+                                                                        Tagging End Date<span className='text-red-500'>*</span>
                                                                     </label>
                                                                     <div className="w-full sm:w-3/4">
                                                                         <input
@@ -1434,9 +1434,9 @@ people_id:rowData.id,
                                     leaveFrom="opacity-100 scale-100"
                                     leaveTo="opacity-0 scale-95"
                                 >
-                                    <Dialog.Panel as="div" className="panel my-8 w-full max-w-lg overflow-hidden rounded-lg border-0 p-0 text-black dark:text-white-dark">
+                                    <Dialog.Panel as="div" className="panel my-4 max-w-lg overflow-hidden rounded-lg border-0 p-0 text-black dark:text-white-dark">
                                         <div className="flex items-center justify-between bg-[#fbfbfb] px-5 py-3 dark:bg-[#121c2c]">
-                                           
+
                                             <div className="text-sm font-bold">All Service Dates</div>
                                             <button type="button" className="text-white-dark hover:text-dark" style={{ color: 'red' }} onClick={() => setModal4(false)}>
                                                 <IconX />
@@ -1445,43 +1445,43 @@ people_id:rowData.id,
                                         <div className="p-5">
                                             <table className="w-full">
                                                 <thead>
-                                                    <tr>
-                                                        <th className="mb-5 mr-5 text-xs">Sr No.</th>
-                                                        <th className="mb-5 mr-5  text-xs">Region Name</th>
-                                                        <th className="mb-5 mr-5 text-xs">Spoc Name</th>
-                                                        <th className="mb-5 mr-5 text-xs">Tagging Start Date</th>
-                                                        <th className="mb-5 mr-5 text-xs">Tagging End Date</th>
-                                                        <th className="mb-5 mr-5 text-xs">Status</th>
+                                                    <tr className='theme_color text-white'>
+                                                        <th className="mb-3 mr-2 text-xs">Sr No.</th>
+                                                        <th className="mb-3 mr-2  text-xs">Region Name</th>
+                                                        <th className="mb-3 mr-2 text-xs">Spoc Name</th>
+                                                        <th className="mb-3 mr-2 text-xs">Tagging Start Date</th>
+                                                        <th className="mb-3 mr-2 text-xs">Tagging End Date</th>
+                                                        <th className="mb-3 mr-2 text-xs">Status</th>
                                                     </tr>
                                                 </thead>
                                                 <tbody className="table_border">
                                                     {serviceDates.map((date, index) => (
                                                         <tr key={date.id}>
-                                                            <td className="mb-5 mr-5 text-xs">{index + 1}</td>
-                                                            <td className="mb-5 mr-5 text-xs">{date.region_name}</td>
-                                                            <td className="mb-5 mr-5 text-xs">{date.spoc_name}</td>
-                                                            <td className="mb-5 mr-5 text-xs">{date.tagging_start_date}</td>
-                                                            <td className="mb-5 mr-5 text-xs">{date.tagging_end_date}</td>
-                                                            <td className="mb-5 mr-5 text-xs">
-          <label className="flex items-center">
-            <input
-              type="checkbox"
-              checked={date.is_deleted === '0'} // '0' is Active, checked when Active
-              onChange={(e) => handleCheckboxChange(e, date.id)} // Immediately update when checkbox is toggled
-              className="mr-2"
-            />
-            <span
-              style={{
-                color: date.is_deleted === '0' ? 'green' : 'red', // Green for Active, Red for Inactive
-                fontWeight: 'bold',
-              }}
-            >
-              {date.is_deleted === '0' ? 'Active' : 'Inactive'}
-            </span>
-          </label>
-        </td>
-             {/* <td className="mb-5 mr-5"> */}
-                                                                {/* <div onClick={(event) => handleDelete(event, date.id)} style={{ cursor: 'pointer' }}>
+                                                            <td className="mb-3 mr-2 text-xs">{index + 1}</td>
+                                                            <td className="mb-3 mr-2 text-xs">{date.region_name}</td>
+                                                            <td className="mb-3 mr-2 text-xs">{date.spoc_name}</td>
+                                                            <td className="mb-3 mr-2 text-xs">{date.tagging_start_date}</td>
+                                                            <td className="mb-3 mr-2 text-xs">{date.tagging_end_date}</td>
+                                                            <td className="mb-3 mr-2 text-xs">
+                                                                <label className="flex items-center">
+                                                                    <input
+                                                                        type="checkbox"
+                                                                        checked={date.is_deleted === '0'} // '0' is Active, checked when Active
+                                                                        onChange={(e) => handleCheckboxChange(e, date.id)} // Immediately update when checkbox is toggled
+                                                                        className="mr-2"
+                                                                    />
+                                                                    <span
+                                                                        style={{
+                                                                            color: date.is_deleted === '0' ? 'green' : 'red', // Green for Active, Red for Inactive
+                                                                            fontWeight: 'bold',
+                                                                        }}
+                                                                    >
+                                                                        {date.is_deleted === '0' ? 'Active' : 'Inactive'}
+                                                                    </span>
+                                                                </label>
+                                                            </td>
+                                                            {/* <td className="mb-5 mr-5"> */}
+                                                            {/* <div onClick={(event) => handleDelete(event, date.id)} style={{ cursor: 'pointer' }}>
                                                                     <IconTrash />
                                                                 </div> */}
                                                             {/* </td> */}
@@ -1538,9 +1538,9 @@ people_id:rowData.id,
                         </div>
                     </div>
                     <div className="datatables pt-0 bg-white dark:bg-[#191e3a]">
-                                            <DataTable
-                                                highlightOnHover
-                                                className="responsive-table whitespace-nowrap shadow-md table-striped table-hover table-bordered table-compact
+                        <DataTable
+                            highlightOnHover
+                            className="responsive-table whitespace-nowrap shadow-md table-striped table-hover table-bordered table-compact
                                                            border border-gray-300 dark:border-[#2c365d] rounded-sm overflow-hidden"
                             records={recordsData}
                             columns={[
@@ -1626,11 +1626,11 @@ people_id:rowData.id,
                                             return (
                                                 <div className="table-row">
                                                     <span className="label">Age </span>
-                                                    <span className="data">{row.age}</span>
+                                                    <span className="data">{row.age ||'NA'}</span>
                                                 </div>
                                             );
                                         } else {
-                                            return row.age; // or return an empty string, or a different JSX element
+                                            return row.age||"NA"; // or return an empty string, or a different JSX element
                                         }
                                     },
                                 },

@@ -93,30 +93,14 @@ interface budget {
     taxi_city_names:string;
     hotel_categories:string;
     hotel_city_names:string;
+    train_support_email:string;
+    bus_support_email:string;
+    cab_support_email:string;
+    flight_support_email:string;
+    hotel_support_email:string;
+    band_remark:string;
 }
-// function autocomplete(searchQuery) {
-//     const autocompleteList = document.getElementById("autocomplete-list");
-//     autocompleteList.innerHTML = ""; // Clear any previous results
 
-//     if (!searchQuery) return; // Don't display if no input
-
-//     // Filter the airport data based on the search query
-//     const filteredData = airportData.filter(airport =>
-//         airport.airport_municipality.toLowerCase().includes(searchQuery.toLowerCase()) ||
-//         airport.airport_iata_code.toLowerCase().includes(searchQuery.toLowerCase())
-//     );
-
-//     // Populate the dropdown with filtered data
-//     filteredData.forEach(airport => {
-//         const optionDiv = document.createElement("div");
-//         optionDiv.textContent = `${airport.airport_municipality} / ${airport.airport_name} (${airport.airport_iata_code})`;
-//         optionDiv.addEventListener("click", function() {
-//             document.getElementById("searchInput").value = optionDiv.textContent;
-//             autocompleteList.innerHTML = ""; // Clear the list after selection
-//         });
-//         autocompleteList.appendChild(optionDiv);
-//     });
-// }
 
 const AddTaxiBookings: React.FC = () => {
     useAuth();
@@ -270,7 +254,7 @@ const AddTaxiBookings: React.FC = () => {
                 formData.append('admin_id', admin_id)
 
                 //console.log(JSON.stringify({ access_token, status }));
-                const response = await fetch(`${API_BASE_URL}/allTravelPolicy`, {
+                const response = await fetch(`${API_BASE_URL}/policies/allTravelPolicy`, {
                     method: 'POST',
                     headers: {
                         'Content-Type': 'application/x-www-form-urlencoded',
@@ -283,7 +267,7 @@ const AddTaxiBookings: React.FC = () => {
                 }
 
                 const responseData = await response.json();
-                const data = responseData.result[0];
+                const data = responseData.result;
                 //  console.log(data)
                 setbudget(data);
                 // console.log(responseData);
@@ -855,8 +839,12 @@ const AddTaxiBookings: React.FC = () => {
     const handleTrvaelPolicy = () => {
         setModal2(true);
     };
+    const Apierrorpage =()=>{
+        navigate('/Employee/Flight')
+    }
     return (
-        <><div className="mb-5">
+        <>
+        <div className="mb-5">
             <Transition appear show={modal2} as={Fragment}>
                 <Dialog as="div" open={modal2} onClose={() => { }}>
                     <Transition.Child
@@ -902,6 +890,11 @@ const AddTaxiBookings: React.FC = () => {
                                                 Band: <span className="font-bold">{Employee_Band}</span> |
                                                 Designation: <span className="font-bold">{Employee_designation}</span>
                                             </p>
+                                            {budget &&(
+                                            < p className='text-xs'>
+                                               Remark :  <span className='text-xs'>{budget.band_remark}</span>
+                                               </p>
+                                            )}
                                             <p className="text-xs">
                                                 Here’s a snapshot of your travel policy as defined by <span className="font-bold">{company_name} </span>. These guidelines ensure your travel bookings
                                                 comply with your organization’s policies while leveraging the seamless booking experience powered by <span className="font-bold">CoTrav</span>
@@ -973,45 +966,45 @@ const AddTaxiBookings: React.FC = () => {
                                             <h6 className="font-semibold mt-2">Need Help?</h6>
                                             <p className="text-xs">
                                                 For support with booking or understanding your travel policy, feel free to reach out to your{' '}
-                                                <span className="font-bold"> CoTrav Relationship Manage</span> or <span className="font-bold">Support Team at </span>:
+                                                <span className="font-bold"> {company_name} Relationship Manage</span> or <span className="font-bold">Support Team at </span>:
                                             </p>
                                             <table className="table-auto w-full mt-2">
-                                                <tbody className="">
-                                                    {employee_is_flight && (
-                                                        <tr className="">
-                                                            <th className="border border-gray-300 text-xs px-4 py-2">Flight</th>
-                                                            <td className="border border-gray-300 text-xs px-4 py-2">flight@cotrav.co</td>
+                                            {budget &&(
+                                                    <>
+                                                        {employee_is_flight && (
+                                                            <tr className="">
+                                                                <th className="border border-gray-300 text-xs px-4 py-2">Flight</th>
+                                                                <td className="border border-gray-300 text-xs px-4 py-2">{budget.flight_support_email}</td>
 
-                                                        </tr>
+                                                            </tr>
+                                                        )}
+                                                        {employee_is_hotel && (
+                                                            <tr className="">
+                                                                <th className="border border-gray-300 text-xs px-4 py-2">Hotel</th>
+                                                                <td className="border border-gray-300 text-xs px-4 py-2">{budget.hotel_support_email}</td>
+
+                                                            </tr>
+                                                        )}
+                                                        {(employee_is_local || employee_is_outstation || employee_is_radio) && (
+                                                            <tr className="">
+                                                                <th className="border border-gray-300 text-xs px-4 py-2">Cab</th>
+                                                                <td className="border border-gray-300 text-xs px-4 py-2">{budget.cab_support_email}</td>
+
+                                                            </tr>
+                                                        )}
+                                                        {(employee_is_bus || employee_is_train) && (
+                                                            <tr className="">
+                                                                <th className="border border-gray-300 text-xs px-4 py-2">Bus/Train</th>
+                                                                {budget.bus_support_email === budget.train_support_email ? (
+                                                                    <td className="border border-gray-300 text-xs px-4 py-2">{budget.bus_support_email}</td>
+                                                                ):( 
+                                                                <td className="border border-gray-300 text-xs px-4 py-2">{budget.bus_support_email}<br/>{budget.train_support_email}</td>
+                                                                )}
+
+                                                            </tr>
+                                                        )}
+                                                    </>
                                                     )}
-                                                    {employee_is_hotel && (
-                                                        <tr className="">
-                                                            <th className="border border-gray-300 text-xs px-4 py-2">Hotel</th>
-                                                            <td className="border border-gray-300 text-xs px-4 py-2">hotel@cotrav.co</td>
-
-                                                        </tr>
-                                                    )}
-                                                    {(employee_is_local || employee_is_outstation || employee_is_radio) && (
-                                                        <tr className="">
-                                                            <th className="border border-gray-300 text-xs px-4 py-2">Cab</th>
-                                                            <td className="border border-gray-300 text-xs px-4 py-2">cab@cotrav.co</td>
-
-                                                        </tr>
-                                                    )}
-                                                    {(employee_is_bus || employee_is_train) && (
-                                                        <tr className="">
-                                                            <th className="border border-gray-300 text-xs px-4 py-2">Bus/Train</th>
-                                                            <td className="border border-gray-300 text-xs px-4 py-2">bus-train@cotrav.co</td>
-
-                                                        </tr>
-                                                    )}
-
-
-
-
-
-
-                                                </tbody>
                                             </table>
                                            
                                             <p className='text-xs text-center mt-2'>Travel responsibly and enjoy your journey!</p>
@@ -1024,7 +1017,7 @@ const AddTaxiBookings: React.FC = () => {
                                                         handleClear();
                                                     }}
                                                 >
-                                                    Back
+                                                    Close
                                                 </button>
                                                 {/* <button type="button" className="btn btn-success success test2" onClick={OnSubmit} disabled={buttonDisabled}>
                                                     Confirm
@@ -1037,7 +1030,8 @@ const AddTaxiBookings: React.FC = () => {
                     </div>
                 </Dialog>
             </Transition>
-        </div><div>
+        </div>
+        <div>
                 <div className="mb-5">
                     <Transition appear show={modal1} as={Fragment}>
                         <Dialog as="div" open={modal1} onClose={() => { }}>
@@ -1182,6 +1176,7 @@ const AddTaxiBookings: React.FC = () => {
                         </Dialog>
                     </Transition>
                 </div>
+                {employee_is_flight ? (
                 <div className="panel" id="justify_pills">
                     {loading ? ( // Display loader if loading state is true
                         <div className="loader custom-loader item-center justify-center">
@@ -1195,7 +1190,7 @@ const AddTaxiBookings: React.FC = () => {
                                     <div className="lg:grid-rows-6">
                                         <div className="flex flex-row items-center w-full gap-4 mt-5 ">
                                             <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                                Trip Type<span>*</span>
+                                                Trip Type<span className='text-red-500'>*</span>
                                             </label>
                                             <div className="sm:flex-row flex-col center w-full">
                                                 <select
@@ -1216,7 +1211,7 @@ const AddTaxiBookings: React.FC = () => {
                                         </div>
                                         <div className="flex flex-row items-center w-full gap-4 mt-5">
                                             <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                                Select Class<span>*</span>
+                                                Select Class<span className='text-red-500'>*</span>
                                             </label>
                                             <div className="sm:flex-row flex-col center w-full">
                                                 <select
@@ -1238,7 +1233,7 @@ const AddTaxiBookings: React.FC = () => {
                                         </div>
                                         <div className="flex flex-row items-center w-full gap-4 mt-5">
                                             <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                                From City<span>*</span>
+                                                From City<span className='text-red-500'>*</span>
                                             </label>
                                             <div className="sm:flex-row flex-col  w-full">
                                                 <div className="autocomplete-container" style={{ position: 'relative' }}>
@@ -1287,7 +1282,7 @@ const AddTaxiBookings: React.FC = () => {
 
                                         <div className="flex flex-row items-center w-full gap-4 mt-5">
                                             <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                                To City<span>*</span>
+                                                To City<span className='text-red-500'>*</span>
                                             </label>
                                             <div className="sm:flex-row flex-col  w-full">
                                                 <div className="autocomplete-container" style={{ position: 'relative' }}>
@@ -1358,7 +1353,7 @@ const AddTaxiBookings: React.FC = () => {
                                         {has_assessment_codes && (
                                             <div className="flex flex-row items-center w-full gap-4 mt-5">
                                                 <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                                    Assessment City<span>*</span>
+                                                    Assessment City<span className='text-red-500'>*</span>
                                                 </label>
                                                 <div className="sm:flex-row flex-col center w-full">
                                                     <Controller
@@ -1390,7 +1385,7 @@ const AddTaxiBookings: React.FC = () => {
                                     <div className="lg:grid-rows-6">
                                         <div className="flex flex-row items-center w-full gap-4 mt-5">
                                             <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                                Departure Date<span>*</span>
+                                                Departure Date<span className='text-red-500'>*</span>
                                             </label>
                                             <div className="sm:flex-row flex-col center w-full">
                                                 <Controller
@@ -1429,7 +1424,7 @@ const AddTaxiBookings: React.FC = () => {
                                         {Return && (
                                             <div className="flex flex-row items-center w-full gap-4 mt-5">
                                                 <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-22">
-                                                    Return Date<span>*</span>
+                                                    Return Date<span className='text-red-500'>*</span>
                                                 </label>
                                                 <div className="sm:flex-row flex-col center w-full">
                                                     <Controller
@@ -1466,7 +1461,7 @@ const AddTaxiBookings: React.FC = () => {
                                         )}
                                         {/* <div className="flex flex-row items-center w-full gap-4 mt-5">
                                             <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                                Comment<span>*</span>
+                                                Comment<span className='text-red-500'>*</span>
                                             </label>
                                             <div className="sm:flex-row flex-col center w-full">
                                                 <textarea
@@ -1485,7 +1480,7 @@ const AddTaxiBookings: React.FC = () => {
                                         </div> */}
                                         <div className="flex flex-row items-center w-full gap-4 mt-5">
                                             <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                                Preferred Flight / Time<span>*</span>
+                                                Preferred Flight / Time<span className='text-red-500'>*</span>
                                             </label>
                                             <div className="sm:flex-row flex-col center w-full">
                                                 <input
@@ -1501,14 +1496,16 @@ const AddTaxiBookings: React.FC = () => {
                                                         handleInputChange('Preferred', e.target.value);
                                                         // handleInputChange('Preferred', e.target.value);
                                                         clearErrors('Preferred');
-                                                    }} />
+                                                    }}
+                                                    autoComplete='off' 
+                                                    />
                                                 {errors.Preferred && <p style={{ color: 'red', fontSize: '10px' }}>{String(errors.Preferred.message)}</p>}
-                                                {/* <div className="error test2 text-danger">{errors.Preferred}</div> */}
+                                              
                                             </div>
                                         </div>
                                         <div className="flex flex-row items-center w-full gap-4 mt-5">
                                             <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                                Booking Reason/ Comment<span>*</span>
+                                                Booking Reason/ Comment<span className='text-red-500'>*</span>
                                             </label>
                                             <div className="sm:flex-row flex-col center w-full">
                                                 <textarea
@@ -1533,7 +1530,7 @@ const AddTaxiBookings: React.FC = () => {
                                         {has_assessment_codes ? (
                                             <div className="flex flex-row items-center w-full gap-4 mt-5">
                                                 <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                                    Assessment Code <span>*</span>
+                                                    Assessment Code <span className='text-red-500'>*</span>
                                                 </label>
                                                 <div className="sm:flex-row flex-col center w-full">
                                                     <Controller
@@ -1562,7 +1559,7 @@ const AddTaxiBookings: React.FC = () => {
                                         ):(
                                             <div className="flex flex-row items-center w-full gap-4 mt-5">
                                                 <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                                    Project Code<span>*</span>
+                                                    Project Code<span className='text-red-500'>*</span>
                                                 </label>
                                                 <div className="sm:flex-row flex-col center w-full">
                                                             <input
@@ -1578,7 +1575,9 @@ const AddTaxiBookings: React.FC = () => {
                                                         handleInputChange('assessment_code', e.target.value);
                                                         // handleInputChange('bookingReason', e.target.value);
                                                         clearErrors('assessment_code');
-                                                    }}/>
+                                                    }}
+                                                    autoComplete='off'
+                                                    />
                                                        
                                                     {errors.assessment_code && <p style={{ color: 'red', fontSize: '10px' }}>{String(errors.assessment_code.message)}</p>}
                                                 </div>
@@ -1662,6 +1661,20 @@ const AddTaxiBookings: React.FC = () => {
                         </>
                     )}
                 </div>
+                 ):(
+                    <div className="p-2">
+                        <div>
+                            <img src="/assets/images/bookingaccesspage.png" alt="File not available" className="w-full h-full" />
+                        </div>
+    
+                        <div className="flex justify-center">
+                            <button className="btn btn-success button_color justify-center" onClick={() => Apierrorpage()}>
+                                {' '}
+                                GO BACK
+                            </button>
+                        </div>
+                    </div>
+                )}
             </div></>
     );
 };

@@ -1168,7 +1168,7 @@ const Taxi: React.FC = () => {
                                                                                 <button
                                                                                     key={rowData.booking_id}
                                                                                     className="btn btn-primary button_color datatable-icon"
-                                                                                    style={{ backgroundColor: '#785eff' }}
+                                                                                    
                                                                                     onClick={() => handleActionClick(rowData)}
                                                                                 >
                                                                                     Details
@@ -1181,7 +1181,7 @@ const Taxi: React.FC = () => {
                                                                         <button
                                                                             key={rowData.booking_id}
                                                                             className="btn btn-primary button_color"
-                                                                            style={{ backgroundColor: '#785eff' }}
+                                                                          
                                                                             onClick={() => handleActionClick(rowData)}
                                                                         >
                                                                             Details
@@ -1495,7 +1495,7 @@ const Taxi: React.FC = () => {
                                                                                 <button
                                                                                     key={rowData.booking_id}
                                                                                     className="btn btn-primary button_color datatable-icon"
-                                                                                    style={{ backgroundColor: '#785eff' }}
+                                                                                    
                                                                                     onClick={() => handleActionClick1(rowData)}
                                                                                 >
                                                                                     Details
@@ -1508,7 +1508,7 @@ const Taxi: React.FC = () => {
                                                                         <button
                                                                             key={rowData.booking_id}
                                                                             className="btn btn-primary button_color"
-                                                                            style={{ backgroundColor: '#785eff' }}
+                                                                            
                                                                             onClick={() => handleActionClick1(rowData)}
                                                                         >
                                                                             Details
@@ -1790,7 +1790,7 @@ const Taxi: React.FC = () => {
                                                                                 <button
                                                                                     key={rowData.booking_id}
                                                                                     className="btn btn-primary button_color datatable-icon"
-                                                                                    style={{ backgroundColor: '#785eff' }}
+                                                                                    
                                                                                     onClick={() => handleActionClick2(rowData)}
                                                                                 >
                                                                                     Details
@@ -1803,7 +1803,7 @@ const Taxi: React.FC = () => {
                                                                         <button
                                                                             key={rowData.booking_id}
                                                                             className="btn btn-primary button_color"
-                                                                            style={{ backgroundColor: '#785eff' }}
+                                                                            
                                                                             onClick={() => handleActionClick2(rowData)}
                                                                         >
                                                                             Details
@@ -2080,7 +2080,7 @@ const Taxi: React.FC = () => {
                                                                                 <button
                                                                                     key={rowData.booking_id}
                                                                                     className="btn btn-primary button_color datatable-icon"
-                                                                                    style={{ backgroundColor: '#785eff' }}
+                                                                                    
                                                                                     onClick={() => handleActionClick3(rowData)}
                                                                                 >
                                                                                     Details
@@ -2093,7 +2093,7 @@ const Taxi: React.FC = () => {
                                                                         <button
                                                                             key={rowData.booking_id}
                                                                             className="btn btn-primary button_color"
-                                                                            style={{ backgroundColor: '#785eff' }}
+                                                                            
                                                                             onClick={() => handleActionClick3(rowData)}
                                                                         >
                                                                             Details

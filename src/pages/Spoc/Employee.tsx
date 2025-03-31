@@ -72,7 +72,7 @@ const Employee: React.FC = () => {
     // const navigate = useNavigate();
 
     useEffect(() => {
-        dispatch(setPageTitle('Employee'));
+        dispatch(setPageTitle('Dashboard'));
     }, [dispatch]);
 
     const isRtl = useSelector((state: IRootState) => state.themeConfig.rtlClass === 'rtl');

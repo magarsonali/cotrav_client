@@ -62,7 +62,7 @@ const dashborad: React.FC = () => {
     const navigate = useNavigate();
 
     useEffect(() => {
-        dispatch(setPageTitle('Dashborad'));
+        dispatch(setPageTitle('Dashboard'));
     }, [dispatch]);
 
     const [loading, setLoading] = useState(true); // State to track loading\
@@ -1373,7 +1373,7 @@ const dashborad: React.FC = () => {
                             />
                             ) : (
                             <p className="text-center get-text-middle" style={{ height: '250px' }}>
-                                No data found
+                                No data available
                             </p>
                             )}
                         </div>
@@ -1398,7 +1398,7 @@ const dashborad: React.FC = () => {
                                     <ReactApexChart key="pieData8" options={{ ...pieData8.options, chart: { ...pieData8.options.chart, type: 'pie' } }} series={pieData8.series} type="pie" height="250" />
                                 ) : (
                                     <p className="text-center get-text-middle" style={{ height: '250px' }}>
-                                        No data found
+                                        No data available
                                     </p>
                                 )}
                             </div>
@@ -1420,7 +1420,7 @@ const dashborad: React.FC = () => {
                                     />
                                 ) : (
                                     <p className="text-center get-text-middle" style={{ height: '250px' }}>
-                                        No data found
+                                        No data available
                                     </p>
                                 )}
                             </div>
@@ -1442,7 +1442,7 @@ const dashborad: React.FC = () => {
                                     />
                                 ) : (
                                     <p className="text-center get-text-middle" style={{ height: '250px' }}>
-                                        No data found
+                                        No data available
                                     </p>
                                 )}
                             </div>

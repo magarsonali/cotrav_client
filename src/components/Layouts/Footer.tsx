@@ -45,7 +45,12 @@ const Footer = () => {
     const UserRole4 = localStorage.getItem('userRole') == 'approver2';
     const UserRole5 = localStorage.getItem('userRole') == 'employee';
     const [escalationData, setEscalationData] = useState<any[]>([]);
-
+    const privacy_policy =localStorage.getItem('privacy_policy');
+    const faq =localStorage.getItem('faq');
+    const relationalship_manager =localStorage.getItem('relationalship_manager');
+    const terms_conditions =localStorage.getItem('terms_conditions');
+    const disclaimer =localStorage.getItem('disclaimer');
+    const customer_care =localStorage.getItem('customer_care');
     const user = localStorage.getItem('userRole');
     const access_token = localStorage.getItem(`${user}_access_token`) || '';
     // console.log(access_token);
@@ -329,19 +334,22 @@ const Footer = () => {
                         </div>
                     </div>
                 )}
-                {Host_Name == 'demo' && (
+                
                 <div className="text-center test pt-1">
                     {(UserRole1 || UserRole2 || UserRole3 || UserRole4 || UserRole5) && defaultRoute !== '/' && defaultRoute !== '/Escalation_Matrix' && (
-                        <div className="justify-center flex">
-                            <a href="https://cotrav.co/relationship-manager/" target="_blank" className="p-2 custom-hover">
+                       <>
+                       <div className="justify-center flex">
+                            <a href={`${customer_care}`} target={`${customer_care!='#' ? '_blank':'_self'}`} className="p-2 custom-hover">
                                 Customer Care
                             </a>
                             <p className="p-2 pl-2 custom-hover cursor-pointer" onClick={handleOpen}>
                                 Escalation Matrix
                             </p>
-                            <a href="	https://cotrav.co/relationship-manager/" target="blank" className="p-2 pl-2 custom-hover">
+                            <a href={`${relationalship_manager}`} target={`${relationalship_manager!='#' ? '_blank':'_self'}`} className="p-2 pl-2 custom-hover">
                                 Relationship Manager
                             </a>
+                            {Host_Name == 'demo' && (
+                                <>
                             {UserRole1 && (
                                 <a href="/assets/Manuals/Admin.pdf" title="ACCIDENTAL" target="_blank" className="p-2 pl-2 custom-hover ">
                                     User Manual
@@ -367,26 +375,30 @@ const Footer = () => {
                                     User Manual
                                 </a>
                             )}
+                            </>
+                            )}
                             {/* <a href="#" target="blank" className="p-2 pl-2 custom-hover"> Refer & Feedback</a> */}
                         </div>
-                    )}
-                    <a href="https://cotrav.co/disclaimer" target="_blank" className="p-2 link custom-hover-test">
+                   
+                    <a href={`${disclaimer}`} target={`${disclaimer!='#'? '_blank':'_self'}`} className="p-2 link custom-hover-test">
                         Disclaimer
                     </a>
                     |
-                    <a href="https://cotrav.co/terms-and-conditions" target="_blank" className="p-2 pl-2 link custom-hover-test">
+                    <a href={`${terms_conditions}`} target={`${terms_conditions!="#" ? '_blank':'_self'}`} className="p-2 pl-2 link custom-hover-test">
                         Terms And Conditions
                     </a>
                     |
-                    <a href="https://cotrav.co/privacy-policy" target="_blank" className="p-2 pl-2 link custom-hover-test">
+                    <a href={`${privacy_policy}`} target={`${privacy_policy!='#' ? '_blank':'_self'}`} className="p-2 pl-2 link custom-hover-test">
                         Privacy Policy
                     </a>
                     |
-                    <a href="https://cotrav.co/faqs" target="_blank" className="p-2 pl-2 link custom-hover-test">
+                    <a href={`${faq}`} target={`${faq!="#" ? '_blank':'_self'}`} className="p-2 pl-2 link custom-hover-test">
                         FAQ
                     </a>
+                    </>
+                    )}
                 </div>
-                )}
+                
                 {Host_Name == 'innovatiview' ?(
                 <div className="dark:text-white-dark text-center ">© {new Date().getFullYear()}. Innovatiview India Limited All rights reserved.</div>
             ):(
