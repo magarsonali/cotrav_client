@@ -871,7 +871,7 @@ const AddTrainBookings: React.FC = () => {
                                                     <tbody className="">
                                                         <tr className="">
                                                             <th className="border border-gray-300 text-xs text-white theme_color px-4 py-2 align-left">Booking Type</th>
-                                                            <th className="border border-gray-300 text-xs text-white theme_color px-4 py-2 align-right">Maximum Limit</th>
+                                                            <th className="border border-gray-300 text-xs text-white theme_color px-4 py-2 align-right">Maximum Budget Allowed</th>
                                                             <th className="border border-gray-300 text-xs text-white theme_color px-2 py-2 align-left">Eligibility/Details</th>
                                                         </tr>
                                                         {employee_is_hotel && (

@@ -60,7 +60,7 @@ import Swal from 'sweetalert2';
 import { event } from 'jquery';
 
 const Header: React.FC = () => {
-    const location = useLocation();
+    // const location = useLocation();
 
     const userRole = localStorage.getItem('userRole');
     const [modal1, setModal1] = useState(false);
@@ -82,7 +82,7 @@ const Header: React.FC = () => {
     const Bus = localStorage.getItem('is_bus') == '1';
     const Hotel = localStorage.getItem('is_hotel') == '1';
     const Flight = localStorage.getItem('is_flight') == '1';
-    const Admin_id = localStorage.getItem('admin_admin_id') ||'';
+    const Admin_id = localStorage.getItem('admin_admin_id') == '1';
     const Spoc_Admin_id = localStorage.getItem('spoc_admin_id') == '1';
     // const Employee = localStorage.getItem('is_employee_self_spoc') == '0';
     const UserRole1 = localStorage.getItem('userRole') == 'admin';
@@ -98,6 +98,7 @@ const Header: React.FC = () => {
         const themeColor = JSON.parse(storedThemeColor);
 
         document.documentElement.style.setProperty('--variable--header--bgcolor', themeColor.header["Background-color"]);
+    
         document.documentElement.style.setProperty('--variable--header--hovercolor', themeColor.header["hover-color"]);
       }
     
@@ -212,7 +213,7 @@ const Header: React.FC = () => {
                     [`${lowerCaseRole}_userID`]: roleData.data.employee_id,
                     [`${lowerCaseRole}_company_name`]: roleData.data.corporate_name,
                     [`${lowerCaseRole}_web_logo`]:roleData.data.website_logo,
-                    // [`${lowerCaseRole}_colors`]:JSON.stringify(roleData.data.colors),
+                    [`${lowerCaseRole}_colors`]:JSON.stringify(roleData.data.colors),
                 };
 
                 // Set localStorage values and log them
@@ -302,7 +303,7 @@ const Header: React.FC = () => {
                 const formData = new URLSearchParams();
                 formData.append('access_token', approver_access_token);
                 formData.append('user_type', userRole);
-                // console.log(formData.toString())
+                console.log(formData.toString())
                 const response = await fetch(`${API_BASE_URL}/notification/getAllApproverBookings`, {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
@@ -343,19 +344,7 @@ const Header: React.FC = () => {
     const handleButtonClick = (button: SetStateAction<string>) => {
         setSelectedButton(button);
     };
-    //Subdomain condition
 
-    const Hostname = window.location.hostname;
-    const parts = Hostname.split('.');
-    const Host_Name = parts[0];
-    const[Logo ,setLogo] = useState('');
-    useEffect(()=>{
-        if(Host_Name === 'innovatiview'){
-          setLogo("/assets/images/Innovative_logo.svg")
-        }else{
-            setLogo("/assets/images/taxivaxi_logo.svg");
-        }
-    })
     return (
         <header className={`z-40 ${themeConfig.semidark && themeConfig.menu === 'horizontal' ? 'dark' : ''}`}>
             <div className="shadow-sm">
@@ -368,7 +357,7 @@ const Header: React.FC = () => {
                                     className="w-8 ltr:-ml-1 rtl:-mr-1 inline"
                                     onClick={() => handleSelect('/login')}
                                     style={{ width: '150px', height: '30px' }}
-                                    src={`${Logo}`}
+                                    src="/assets/images/taxivaxi_logo.svg"
                                     alt="logo"
                                 />
                             </Link>
@@ -460,9 +449,8 @@ const Header: React.FC = () => {
 
                     <div className=" sm:flex-1  ltr:sm:ml-0 ltr:ml-auto sm:rtl:mr-0 rtl:mr-auto flex  sm:flex-row items-center space-y-2 sm:space-y-0 space-x-0 sm:space-x-1.5 lg:space-x-2  rtl:space-x-reverse dark:text-[#d0d2d6]">
                         <div className=" sm:ltr:mr-auto sm:rtl:ml-auto"></div>
-                       
-                        <>
-                        {(defaultRoute == '/login' || defaultRoute == '/sign_up' || defaultRoute == '/') && Host_Name != 'innovatiview' ? (
+
+                        {defaultRoute == '/login' || defaultRoute == '/sign_up' || defaultRoute == '/' ? (
                             <div className="hideheader testMenu justify-end flex">
 
                                 <ul className=" font-bold   bg-white  border-[#ebedf2] dark:border-[#191e3a] dark:bg-black text-black dark:text-white-dark nav-h">
@@ -520,7 +508,7 @@ const Header: React.FC = () => {
                                     </li>
                                 </ul>
                             </div>
-                        ) : !(defaultRoute == '/login' || defaultRoute == '/sign_up' || defaultRoute == '/') ?(
+                        ) : (
                             <div className="  dropdown shrink-0 flex gap-2">
                                 <div className="grid grid-rows-1">
                                     <div className="flex h-full truncate flex-col sm:flex-row sm:items-center">
@@ -620,7 +608,7 @@ const Header: React.FC = () => {
                                                 <img className="rounded-md w-10 h-10 object-cover" src="/assets/images/user-profile.jpeg" alt="userProfile" />
 
                                                 <div className="ltr:pl-4 rtl:pr-4 truncate">
-                                                    <h4 className="text-base color-text">{userName}</h4>
+                                                    <h4 className="text-base">{userName}</h4>
                                                     <h2 className="text-xs userRole">Role : {userRole}</h2>
                                                     <button type="button" className="text-black/60 hover:text-primary dark:text-dark-light/60 dark:hover:text-white mail_text">
                                                         {userEmail}
@@ -645,9 +633,7 @@ const Header: React.FC = () => {
                                     </ul>
                                 </Dropdown>
                             </div>
-                        ):null}
-                        </>
-                    
+                        )}
                     </div>
                 </div>
 
@@ -695,9 +681,8 @@ const Header: React.FC = () => {
                                         </NavLink>
                                     </li>
                                 )}
-                                {has_auth_level && Admin_id !== '13' && (
+                                {has_auth_level && (
                                     <>
-
                                         <li className={`menu nav-item relative ${selected === '/Admin/Group' ? 'active-nav-item' : ''}`} onClick={() => handleSelect('/Admin/Group')}>
                                             <NavLink to="/Admin/Group" className="nav-link">
                                                 <div className="flex items-center">
@@ -746,7 +731,7 @@ const Header: React.FC = () => {
                                     </NavLink>
                                 </li>
 
-                                {Admin_id == '1' && (
+                                {Admin_id && (
                                     <li className={`menu nav-item relative ${selected === '/Admin/TaxiEmployee' ? 'active-nav-item' : ''}`} onClick={() => handleSelect('/Admin/TaxiEmployee')}>
                                         <NavLink to="/Admin/TaxiEmployee" className="nav-link">
                                             <div className="flex items-center">
@@ -760,7 +745,7 @@ const Header: React.FC = () => {
                                         </NavLink>
                                     </li>
                                 )}
-                                <li className={`menu nav-item relative ${location.pathname.startsWith('/Admin/Taxi') ? 'active-nav-item' : ''}`} onClick={() => handleSelect('/Admin/Taxi')}>
+                                <li className={`menu nav-item relative ${selected === '/Admin/Taxi' ? 'active-nav-item' : ''}`} onClick={() => handleSelect('/Admin/Taxi')}>
                                     <NavLink to="/Admin/Taxi" className="nav-link">
                                         <div className="flex items-center">
                                             <FontAwesomeIcon icon={faCab} style={{ width: '13px' }} className={`nav-icon-color shrink-0 ${selected === '/Admin/Taxi' ? 'active-icon-color' : ''}`} />
@@ -769,7 +754,7 @@ const Header: React.FC = () => {
                                     </NavLink>
                                 </li>
 
-                                <li className={`menu nav-item relative ${location.pathname.startsWith('/Admin/Bus') ? 'active-nav-item' : ''}`} onClick={() => handleSelect('/Admin/Bus')}>
+                                <li className={`menu nav-item relative ${selected === '/Admin/Bus' ? 'active-nav-item' : ''}`} onClick={() => handleSelect('/Admin/Bus')}>
                                     <NavLink to="/Admin/Bus" className="nav-link">
                                         <div className="flex items-center">
                                             <FontAwesomeIcon
@@ -782,7 +767,7 @@ const Header: React.FC = () => {
                                     </NavLink>
                                 </li>
 
-                                <li className={`menu nav-item relative ${location.pathname.startsWith('/Admin/Train') ? 'active-nav-item' : ''}`} onClick={() => handleSelect('/Admin/Train')}>
+                                <li className={`menu nav-item relative ${selected === '/Admin/Train' ? 'active-nav-item' : ''}`} onClick={() => handleSelect('/Admin/Train')}>
                                     <NavLink to="/Admin/Train" className="nav-link">
                                         <div className="flex items-center">
                                             <FontAwesomeIcon
@@ -795,7 +780,7 @@ const Header: React.FC = () => {
                                     </NavLink>
                                 </li>
 
-                                <li className={`menu nav-item relative ${location.pathname.startsWith('/Admin/Hotel') ? 'active-nav-item' : ''}`} onClick={() => handleSelect('/Admin/Hotel')}>
+                                <li className={`menu nav-item relative ${selected === '/Admin/Hotel' ? 'active-nav-item' : ''}`} onClick={() => handleSelect('/Admin/Hotel')}>
                                     <NavLink to="/Admin/Hotel" className="nav-link">
                                         <div className="flex items-center">
                                             <FontAwesomeIcon icon={faHotel} style={{ width: '13px' }} className={`nav-icon-color shrink-0 ${selected === '/Admin/Hotel' ? 'active-icon-color' : ''}`} />
@@ -804,7 +789,7 @@ const Header: React.FC = () => {
                                     </NavLink>
                                 </li>
 
-                                <li className={`menu nav-item relative ${location.pathname.startsWith('/Admin/Flight') ? 'active-nav-item' : ''}`} onClick={() => handleSelect('/Admin/Flight')}>
+                                <li className={`menu nav-item relative ${selected === '/Admin/Flight' ? 'active-nav-item' : ''}`} onClick={() => handleSelect('/Admin/Flight')}>
                                     <NavLink to="/Admin/Flight" className="nav-link">
                                         <div className="flex items-center">
                                             <FontAwesomeIcon
@@ -853,11 +838,11 @@ const Header: React.FC = () => {
                         </div>
                     )}
                     {UserRole2 && defaultRoute !== '/login' && (
-                        <div className="hideheader testMenu header-theme themeColor" >
+                        <div className="hideheader testMenu header-theme" >
                             <ul
-                                className="themeColor header-theme font-bold px-6 lg:space-x-1.5 xl:space-x-8 rtl:space-x-reverse bg-white border-[#ebedf2] dark:border-[#191e3a] dark:bg-black text-black dark:text-white-dark nav-h"
+                                className=" header-theme font-bold px-6 lg:space-x-1.5 xl:space-x-8 rtl:space-x-reverse bg-white border-[#ebedf2] dark:border-[#191e3a] dark:bg-black text-black dark:text-white-dark nav-h"
                              >
-                                <li className={`menu nav-item relative ${location.pathname.startsWith('/Spoc/Dashboard') ? 'active-nav-item' : ''}`} onClick={() => handleSelect('/Spoc/Dashboard')}>
+                                <li className={`menu nav-item relative ${selected === '/Spoc/Dashboard' ? 'active-nav-item' : ''}`} onClick={() => handleSelect('/Spoc/Dashboard')}>
                                     <NavLink to="/Spoc/Dashboard" className="nav-link  ">
                                         <div className="flex items-center nav-item">
                                             <FontAwesomeIcon
@@ -881,7 +866,7 @@ const Header: React.FC = () => {
                                     </li>
                                 )}
 
-                                <li className={`menu nav-item relative ${location.pathname.startsWith('/Spoc/Taxi') ? 'active-nav-item' : ''}`} onClick={() => handleSelect('/Spoc/Taxi')}>
+                                <li className={`menu nav-item relative ${selected === '/Spoc/Taxi' ? 'active-nav-item' : ''}`} onClick={() => handleSelect('/Spoc/Taxi')}>
                                     <NavLink to="/Spoc/Taxi" className="nav-link ">
                                         <div className="flex items-center">
                                             <FontAwesomeIcon icon={faTaxi} style={{ width: '13px' }} className={`nav-icon-color shrink-0 ${selected === '/Spoc/Taxi' ? 'active-icon-color' : ''}`} />
@@ -891,7 +876,7 @@ const Header: React.FC = () => {
                                 </li>
 
                                 {/* {Bus && ( */}
-                                <li className={`menu nav-item relative ${location.pathname.startsWith('/Spoc/Bus') ? 'active-nav-item' : ''}`} onClick={() => handleSelect('/Spoc/Bus')}>
+                                <li className={`menu nav-item relative ${selected === '/Spoc/Bus' ? 'active-nav-item' : ''}`} onClick={() => handleSelect('/Spoc/Bus')}>
                                     <NavLink to="/Spoc/Bus" className="nav-link ">
                                         <div className="flex items-center">
                                             <FontAwesomeIcon icon={faBus} style={{ width: '15px' }} className={`nav-icon-color shrink-0 ${selected === '/Spoc/Bus' ? 'active-icon-color' : ''}`} />
@@ -902,7 +887,7 @@ const Header: React.FC = () => {
                                 {/* )} */}
 
                                 {/* {Train && ( */}
-                                <li className={`menu nav-item relative ${location.pathname.startsWith('/Spoc/Train') ? 'active-nav-item' : ''}`} onClick={() => handleSelect('/Spoc/Train')}>
+                                <li className={`menu nav-item relative ${selected === '/Spoc/Train' ? 'active-nav-item' : ''}`} onClick={() => handleSelect('/Spoc/Train')}>
                                     <NavLink to="/Spoc/Train" className="nav-link ">
                                         <div className="flex items-center">
                                             <FontAwesomeIcon icon={faTrain} style={{ width: '12px' }} className={`nav-icon-color shrink-0 ${selected === '/Spoc/Train' ? 'active-icon-color' : ''}`} />
@@ -912,7 +897,7 @@ const Header: React.FC = () => {
                                 </li>
                                 {/* )} */}
                                 {/* {Hotel && ( */}
-                                <li className={`menu nav-item relative ${location.pathname.startsWith('/Spoc/Hotel') ? 'active-nav-item' : ''}`} onClick={() => handleSelect('/Spoc/Hotel')}>
+                                <li className={`menu nav-item relative ${selected === '/Spoc/Hotel' ? 'active-nav-item' : ''}`} onClick={() => handleSelect('/Spoc/Hotel')}>
                                     <NavLink to="/Spoc/Hotel" className="nav-link">
                                         <div className="flex items-center">
                                             <FontAwesomeIcon icon={faHotel} style={{ width: '12px' }} className={`nav-icon-color shrink-0 ${selected === '/Spoc/Hotel' ? 'active-icon-color' : ''}`} />
@@ -923,7 +908,7 @@ const Header: React.FC = () => {
                                 {/* )} */}
 
                                 {/* {Flight && ( */}
-                                <li className={`menu nav-item relative ${location.pathname.startsWith('/Spoc/Flight') ? 'active-nav-item' : ''}`} onClick={() => handleSelect('/Spoc/Flight')}>
+                                <li className={`menu nav-item relative ${selected === '/Spoc/Flight' ? 'active-nav-item' : ''}`} onClick={() => handleSelect('/Spoc/Flight')}>
                                     <NavLink to="/Spoc/Flight" className="nav-link ">
                                         <div className="flex items-center">
                                             <FontAwesomeIcon
@@ -945,7 +930,7 @@ const Header: React.FC = () => {
                             <ul
                                 className="header-theme font-bold px-6 lg:space-x-1.5 xl:space-x-8 rtl:space-x-reverse bg-white  border-[#ebedf2] dark:border-[#191e3a] dark:bg-black text-black dark:text-white-dark nav-h"
                             >
-                                <li className={`menu nav-item relative ${location.pathname.startsWith('/Approver1/Dashboard') ? 'active-nav-item' : ''}`} onClick={() => handleSelect('/Approver1/Dashboard')}>
+                                <li className={`menu nav-item relative ${selected === '/Approver1/Dashboard' ? 'active-nav-item' : ''}`} onClick={() => handleSelect('/Approver1/Dashboard')}>
                                     <NavLink to="/Approver1/Dashboard" className="nav-link">
                                         <div className="flex items-center">
                                             <FontAwesomeIcon
@@ -958,7 +943,7 @@ const Header: React.FC = () => {
                                     </NavLink>
                                 </li>
 
-                                <li className={`menu nav-item relative ${location.pathname.startsWith('/Approver_1/Taxi') ? 'active-nav-item' : ''}`} onClick={() => handleSelect('/Approver_1/Taxi')}>
+                                <li className={`menu nav-item relative ${selected === '/Approver_1/Taxi' ? 'active-nav-item' : ''}`} onClick={() => handleSelect('/Approver_1/Taxi')}>
                                     <NavLink to="/Approver_1/Taxi" className="nav-link">
                                         <div className="flex items-center">
                                             <FontAwesomeIcon
@@ -970,7 +955,7 @@ const Header: React.FC = () => {
                                         </div>
                                     </NavLink>
                                 </li>
-                                <li className={`menu nav-item relative ${location.pathname.startsWith('/Approver_1/Bus') ? 'active-nav-item' : ''}`} onClick={() => handleSelect('/Approver_1/Bus')}>
+                                <li className={`menu nav-item relative ${selected === '/Approver_1/Bus' ? 'active-nav-item' : ''}`} onClick={() => handleSelect('/Approver_1/Bus')}>
                                     <NavLink to="/Approver_1/Bus" className="nav-link">
                                         <div className="flex items-center">
                                             <FontAwesomeIcon
@@ -982,7 +967,7 @@ const Header: React.FC = () => {
                                         </div>
                                     </NavLink>
                                 </li>
-                                <li className={`menu nav-item relative ${location.pathname.startsWith('/Approver_1/Train') ? 'active-nav-item' : ''}`} onClick={() => handleSelect('/Approver_1/Train')}>
+                                <li className={`menu nav-item relative ${selected === '/Approver_1/Train' ? 'active-nav-item' : ''}`} onClick={() => handleSelect('/Approver_1/Train')}>
                                     <NavLink to="/Approver_1/Train" className="nav-link">
                                         <div className="flex items-center">
                                             <FontAwesomeIcon
@@ -995,7 +980,7 @@ const Header: React.FC = () => {
                                     </NavLink>
                                 </li>
 
-                                <li className={`menu nav-item relative ${location.pathname.startsWith('/Approver_1/Hotel') ? 'active-nav-item' : ''}`} onClick={() => handleSelect('/Approver_1/Hotel')}>
+                                <li className={`menu nav-item relative ${selected === '/Approver_1/Hotel' ? 'active-nav-item' : ''}`} onClick={() => handleSelect('/Approver_1/Hotel')}>
                                     <NavLink to="/Approver_1/Hotel" className="nav-link">
                                         <div className="flex items-center">
                                             <FontAwesomeIcon
@@ -1007,7 +992,7 @@ const Header: React.FC = () => {
                                         </div>
                                     </NavLink>
                                 </li>
-                                <li className={`menu nav-item relative ${location.pathname.startsWith('/Approver_1/Flight') ? 'active-nav-item' : ''}`} onClick={() => handleSelect('/Approver_1/Flight')}>
+                                <li className={`menu nav-item relative ${selected === '/Approver_1/Flight' ? 'active-nav-item' : ''}`} onClick={() => handleSelect('/Approver_1/Flight')}>
                                     <NavLink to="/Approver_1/Flight" className="nav-link">
                                         <div className="flex items-center">
                                             <FontAwesomeIcon
@@ -1027,7 +1012,7 @@ const Header: React.FC = () => {
                             <ul
                                 className="header-theme font-bold px-6 lg:space-x-1.5 xl:space-x-8 rtl:space-x-reverse bg-white border-[#ebedf2] dark:border-[#191e3a] dark:bg-black text-black dark:text-white-dark nav-h"
                              >
-                                <li className={`menu nav-item relative ${location.pathname.startsWith('/Approver2/Dashboard') ? 'active-nav-item' : ''}`} onClick={() => handleSelect('/Approver2/Dashboard')}>
+                                <li className={`menu nav-item relative ${selected === '/Approver2/Dashboard' ? 'active-nav-item' : ''}`} onClick={() => handleSelect('/Approver2/Dashboard')}>
                                     <NavLink to="/Approver2/Dashboard" className="nav-link">
                                         <div className="flex items-center">
                                             <FontAwesomeIcon
@@ -1039,7 +1024,7 @@ const Header: React.FC = () => {
                                         </div>
                                     </NavLink>
                                 </li>
-                                <li className={`menu nav-item relative ${location.pathname.startsWith('/Approver_2/Taxi') ? 'active-nav-item' : ''}`} onClick={() => handleSelect('/Approver_2/Taxi')}>
+                                <li className={`menu nav-item relative ${selected === '/Approver_2/Taxi' ? 'active-nav-item' : ''}`} onClick={() => handleSelect('/Approver_2/Taxi')}>
                                     <NavLink to="/Approver_2/Taxi" className="nav-link">
                                         <div className="flex items-center">
                                             <FontAwesomeIcon
@@ -1051,7 +1036,7 @@ const Header: React.FC = () => {
                                         </div>
                                     </NavLink>
                                 </li>
-                                <li className={`menu nav-item relative ${location.pathname.startsWith('/Approver_2/Bus') ? 'active-nav-item' : ''}`} onClick={() => handleSelect('/Approver_2/Bus')}>
+                                <li className={`menu nav-item relative ${selected === '/Approver_2/Bus' ? 'active-nav-item' : ''}`} onClick={() => handleSelect('/Approver_2/Bus')}>
                                     <NavLink to="/Approver_2/Bus" className="nav-link">
                                         <div className="flex items-center">
                                             <FontAwesomeIcon
@@ -1063,7 +1048,7 @@ const Header: React.FC = () => {
                                         </div>
                                     </NavLink>
                                 </li>
-                                <li className={`menu nav-item relative ${location.pathname.startsWith('/Approver_2/Train') ? 'active-nav-item' : ''}`} onClick={() => handleSelect('/Approver_2/Train')}>
+                                <li className={`menu nav-item relative ${selected === '/Approver_2/Train' ? 'active-nav-item' : ''}`} onClick={() => handleSelect('/Approver_2/Train')}>
                                     <NavLink to="/Approver_2/Train" className="nav-link">
                                         <div className="flex items-center">
                                             <FontAwesomeIcon
@@ -1075,7 +1060,7 @@ const Header: React.FC = () => {
                                         </div>
                                     </NavLink>
                                 </li>
-                                <li className={`menu nav-item relative ${location.pathname.startsWith('/Approver_2/Hotel') ? 'active-nav-item' : ''}`} onClick={() => handleSelect('/Approver_2/Hotel')}>
+                                <li className={`menu nav-item relative ${selected === '/Approver_2/Hotel' ? 'active-nav-item' : ''}`} onClick={() => handleSelect('/Approver_2/Hotel')}>
                                     <NavLink to="/Approver_2/Hotel" className="nav-link">
                                         <div className="flex items-center">
                                             <FontAwesomeIcon
@@ -1087,7 +1072,7 @@ const Header: React.FC = () => {
                                         </div>
                                     </NavLink>
                                 </li>
-                                <li className={`menu nav-item relative ${location.pathname.startsWith('/Approver_2/Flight') ? 'active-nav-item' : ''}`} onClick={() => handleSelect('/Approver_2/Flight')}>
+                                <li className={`menu nav-item relative ${selected === '/Approver_2/Flight' ? 'active-nav-item' : ''}`} onClick={() => handleSelect('/Approver_2/Flight')}>
                                     <NavLink to="/Approver_2/Flight" className="nav-link">
                                         <div className="flex items-center">
                                             <FontAwesomeIcon
@@ -1107,7 +1092,7 @@ const Header: React.FC = () => {
                             <ul
                                 className="header-theme font-bold px-6 lg:space-x-1.5 xl:space-x-8 rtl:space-x-reverse bg-white  border-[#ebedf2] dark:border-[#191e3a] dark:bg-black text-black dark:text-white-dark nav-h"
                             >
-                                <li className={`menu nav-item relative ${location.pathname.startsWith('/Employee/Dashboard') ? 'active-nav-item' : ''}`} onClick={() => handleSelect('/Employee/Dashboard')}>
+                                <li className={`menu nav-item relative ${selected === '/Employee/Dashboard' ? 'active-nav-item' : ''}`} onClick={() => handleSelect('/Employee/Dashboard')}>
                                     <NavLink to="/Employee/Dashboard" className="nav-link">
                                         <div className="flex items-center">
                                             <FontAwesomeIcon
@@ -1120,7 +1105,7 @@ const Header: React.FC = () => {
                                     </NavLink>
                                 </li>
 
-                                <li className={`menu nav-item relative ${location.pathname.startsWith('/Employee/Taxi') ? 'active-nav-item' : ''}`} onClick={() => handleSelect('/Employee/Taxi')}>
+                                <li className={`menu nav-item relative ${selected === '/Employee/Taxi' ? 'active-nav-item' : ''}`} onClick={() => handleSelect('/Employee/Taxi')}>
                                     <NavLink to="/Employee/Taxi" className="nav-link">
                                         <div className="flex items-center">
                                             <FontAwesomeIcon icon={faCab} style={{ width: '13px' }} className={`nav-icon-color shrink-0 ${selected === '/Employee/Taxi' ? 'active-icon-color' : ''}`} />
@@ -1129,7 +1114,7 @@ const Header: React.FC = () => {
                                     </NavLink>
                                 </li>
 
-                                <li className={`menu nav-item relative ${location.pathname.startsWith('/Employee/Bus')? 'active-nav-item' : ''}`} onClick={() => handleSelect('/Employee/Bus')}>
+                                <li className={`menu nav-item relative ${selected === '/Employee/Bus' ? 'active-nav-item' : ''}`} onClick={() => handleSelect('/Employee/Bus')}>
                                     <NavLink to="/Employee/Bus" className="nav-link">
                                         <div className="flex items-center">
                                             <FontAwesomeIcon
@@ -1142,7 +1127,7 @@ const Header: React.FC = () => {
                                     </NavLink>
                                 </li>
 
-                                <li className={`menu nav-item relative ${location.pathname.startsWith('/Employee/Train') ? 'active-nav-item' : ''}`} onClick={() => handleSelect('/Employee/Train')}>
+                                <li className={`menu nav-item relative ${selected === '/Employee/Train' ? 'active-nav-item' : ''}`} onClick={() => handleSelect('/Employee/Train')}>
                                     <NavLink to="/Employee/Train" className="nav-link">
                                         <div className="flex items-center">
                                             <FontAwesomeIcon
@@ -1155,7 +1140,7 @@ const Header: React.FC = () => {
                                     </NavLink>
                                 </li>
 
-                                <li className={`menu nav-item relative ${location.pathname.startsWith('/Employee/Hotel') ? 'active-nav-item' : ''}`} onClick={() => handleSelect('/Employee/Hotel')}>
+                                <li className={`menu nav-item relative ${selected === '/Employee/Hotel' ? 'active-nav-item' : ''}`} onClick={() => handleSelect('/Employee/Hotel')}>
                                     <NavLink to="/Employee/Hotel" className="nav-link">
                                         <div className="flex items-center">
                                             <FontAwesomeIcon
@@ -1167,7 +1152,7 @@ const Header: React.FC = () => {
                                         </div>
                                     </NavLink>
                                 </li>
-                                <li className={`menu nav-item relative ${location.pathname.startsWith('/Employee/Flight') ? 'active-nav-item' : ''}`} onClick={() => handleSelect('/Employee/Flight')}>
+                                <li className={`menu nav-item relative ${selected === '/Employee/Flight' ? 'active-nav-item' : ''}`} onClick={() => handleSelect('/Employee/Flight')}>
                                     <NavLink to="/Employee/Flight" className="nav-link">
                                         <div className="flex items-center">
                                             <FontAwesomeIcon

@@ -435,7 +435,7 @@ const Employee: React.FC = () => {
             if (!validateForm2()) return;
             const confirmation = await Swal.fire({
                 title: 'Edit Employee Details',
-                html: '<span style="color: green;">Are you sure you want to edit employee details ?</span>',
+                html: '<span style="color: green;">Are you sure you want to edit employee details ?</span><br/> <span>(Please ask the employee to re-login to reflect the changes)</span>',
                 // icon: 'warning',
                 showCancelButton: true,
                 confirmButtonColor: '#008000',
@@ -479,7 +479,7 @@ const Employee: React.FC = () => {
                         // console.log('hello');
                 formData.append('has_booking_access', JSON.stringify(hasBookingAccess));
                 formData.append('reporting_manager_id',inputValues.reporting_manager_id);
-                console.log(formData.toString());
+                // console.log(formData.toString());
                 const response = await fetch(`${API_BASE_URL}/editPeople`, {
                     method: 'POST',
                     headers: {
@@ -488,15 +488,9 @@ const Employee: React.FC = () => {
                     body: formData.toString(),
                 });
                 const data = await response.json();
-               console.log(data)
+            //    console.log(data)
 
-                if (confirmation.isConfirmed) {
-                    const confirmation = await Swal.fire({
-                        title: ' Please re-login to the portal',
-                        confirmButtonColor: '#008000',
-                        confirmButtonText: 'ok',
-                        customClass: 'sweet-alerts',
-                    });
+               
                     if (confirmation.isConfirmed) {
                         if (response.ok && data.success === '1') {
                             const message = data.response.message; // Corrected access to the success message
@@ -515,7 +509,7 @@ const Employee: React.FC = () => {
                         }
                     }
                     // console.log(data);
-                }
+                
             }
         } catch (error) {
             // console.error('Error fetching data');
@@ -1628,11 +1622,11 @@ const Employee: React.FC = () => {
                                             return (
                                                 <div className="table-row">
                                                     <span className="label">Employee Mobile </span>
-                                                    <span className="data">{row.people_contact}</span>
+                                                    <span className="data">{row.people_contact || 'NA'}</span>
                                                 </div>
                                             );
                                         } else {
-                                            return row.people_contact; // or return an empty string, or a different JSX element
+                                            return row.people_contact || 'NA'; // or return an empty string, or a different JSX element
                                         }
                                     },
                                 },
