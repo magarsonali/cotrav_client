@@ -287,6 +287,7 @@ if (userAgent.includes('Edg/')) {
                 localStorage.setItem('userRole', 'employee');
                 localStorage.setItem('employee_emp_id', roleData.emp_id);
                 localStorage.setItem('employee_has_assessment_codes', roleData.has_assessment_codes);
+                localStorage.setItem('employee_has_project_code',roleData.has_project_code);
                 localStorage.setItem('employee_has_auth_level', roleData.has_auth_level);
                 localStorage.setItem('employee_has_employee_booking_access', roleData.has_employee_booking_access);
                 localStorage.setItem('employee_is_local',roleData.is_local);
@@ -337,6 +338,7 @@ if (userAgent.includes('Edg/')) {
                 localStorage.setItem('spoc_access_token', roleData.access_token);
                 localStorage.setItem('token_timestamp', Date.now().toString());
                 localStorage.setItem('spoc_has_assessment_codes', roleData.has_assessment_codes);
+                localStorage.setItem('spoc_has_project_code',roleData.has_project_code);
                 localStorage.setItem('spoc_has_auth_level', roleData.has_auth_level);
                 localStorage.setItem('spoc_group_id', roleData.group_id);
                 localStorage.setItem('spoc_subgroup_id', roleData.subgroup_id);
@@ -477,7 +479,8 @@ if (userAgent.includes('Edg/')) {
                 localStorage.setItem('admin_admin_id', roleData.admin_id);
                 localStorage.setItem('userRole', 'admin');
                 localStorage.setItem('admin_company_name', roleData.corporate_name);
-                localStorage.setItem('has_assessment_codes', roleData.has_assessment_codes);
+                localStorage.setItem('admin_has_assessment_codes', roleData.has_assessment_codes);
+                localStorage.setItem('admin_has_project_code',roleData.has_project_code);
                 localStorage.setItem('admin_has_auth_level',roleData.has_auth_level);
                 localStorage.setItem('currentRole', 'admin');
                 localStorage.setItem('privacy_policy',roleData.privacy_policy);

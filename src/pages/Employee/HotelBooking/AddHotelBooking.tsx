@@ -115,6 +115,7 @@ const AddHotelBookings: React.FC = () => {
     const [cities, setCities] = useState<City[]>([]);
     const [modal1, setModal1] = useState(false);
     const has_assessment_codes = localStorage.getItem('employee_has_assessment_codes') == '1';
+    const has_project_code =localStorage.getItem('employee_has_project_code')||'';
     const [budget,setbudget] = useState<budget>();
     const [reqerrors, setReqErrors] = useState<Partial<InputState>>({});
     const isRtl = useSelector((state: IRootState) => state.themeConfig.rtlClass) === 'rtl' ? true : false;
@@ -461,7 +462,7 @@ const AddHotelBookings: React.FC = () => {
                 // setCode(data2); // Set the fetched cities to state
             }
         } catch (error) {
-            console.error('Error fetching :', error);
+            // console.error('Error fetching :', error);
         }
     };
     const handleCodeChange = (selectedOption: SingleValue<codeOption>, fieldName: string) => {
@@ -562,7 +563,7 @@ const AddHotelBookings: React.FC = () => {
                 // setAsseCity(data2); // Set the fetched cities to state
             }
         } catch (error) {
-            console.error('Error fetching :', error);
+            // console.error('Error fetching :', error);
         }
     };
     const handleAssCityChange = (selectedOption: SingleValue<AssessmentOption>, fieldName: string) => {
@@ -740,7 +741,7 @@ const AddHotelBookings: React.FC = () => {
                 formData.append('is_cotrav_taxivaxi', is_cotrav_taxivaxi);
                 formData.append('city_id', selectedCityId || '');
 
-                console.log('Form Data:', formData.toString());
+                // console.log('Form Data:', formData.toString());
                 // console.log('Form Data:', formData.toString());
                 // console.log(inputValues.pickupDateTime);
                 const confirmation = await Swal.fire({
@@ -877,21 +878,23 @@ const AddHotelBookings: React.FC = () => {
         const fieldError = (errors.employeeDetails as FieldErrors<Employee>[] | undefined)?.[index]?.[field];
         return fieldError ? (fieldError.message as string) : null;
     };
-    const requiredFields = ["Location", "number_of_days", "nearby_location", "Preferred", "bookingReason"];
+    const requiredFields = ["Location", "nearby_location", "Preferred", "bookingReason"];
 
     // Check if all required fields are filled
     const checkAllFieldsFilled = () => {
         const values = watch();
-        
+     
         if (has_assessment_codes && !values.assessment_code && !values.assessment_city) return false;
         if(Employee_admin_id && !values.Room_type1 && !values.Room_type2 && !values.From_city) return false;
+    //    console.log(requiredFields.every((field) => values[field])))
         return requiredFields.every((field) => values[field]);
+       
     };
 
     // Watch changes to field values and update modal1 state
 
     const preview = () => {
-
+      
         if (checkAllFieldsFilled()) {
             setModal1(true);
         } else {
@@ -1041,7 +1044,7 @@ const AddHotelBookings: React.FC = () => {
                                                     <tbody className="">
                                                         <tr className="">
                                                             <th className="border border-gray-300 text-xs text-white theme_color px-4 py-2 align-left">Booking Type</th>
-                                                            <th className="border border-gray-300 text-xs text-white theme_color px-4 py-2 align-right">Maximum Limit</th>
+                                                            <th className="border border-gray-300 text-xs text-white theme_color px-4 py-2 align-right">Maximum Budget Allowed</th>
                                                             <th className="border border-gray-300 text-xs text-white theme_color px-2 py-2 align-left">Eligibility/Details</th>
                                                         </tr>
                                                         {employee_is_hotel && (
@@ -1271,10 +1274,17 @@ const AddHotelBookings: React.FC = () => {
                                                             <td className='mb-2 mr-2 preview text-xs title'>Preferred Hotel</td>
                                                             <td className='mb-2 mr-2 preview text-xs'>{inputValues.Preferred}</td>
                                                         </tr>
+                                                        {admin_id =='13'?(
+                                                             <tr>
+                                                             <td className='mb-2 mr-2 preview text-xs title'>Remark</td>
+                                                             <td className='mb-2 mr-2 preview text-xs'>{inputValues.bookingReason}</td>
+                                                         </tr>
+                                                        ):(
                                                         <tr>
                                                             <td className='mb-2 mr-2 preview text-xs title'>Booking Reason</td>
                                                             <td className='mb-2 mr-2 preview text-xs'>{inputValues.bookingReason}</td>
                                                         </tr>
+                                                        )}
                                                         <tr>
                                                             <td className='mb-2 mr-2 preview text-xs title'>Employee Details</td>
                                                             <td className='mb-2 mr-2 preview text-xs'>
@@ -1663,7 +1673,7 @@ const AddHotelBookings: React.FC = () => {
                                         <Controller
                                             name="assessment_code"
                                             control={control}
-                                            rules={{ required: 'Select the Assessment code' }}
+                                            rules={{ required: 'Select the Assessment Code' }}
                                             render={({ field }) => (
                                                 <Select
                                                     id="code"
@@ -1687,6 +1697,39 @@ const AddHotelBookings: React.FC = () => {
                                         {errors.assessment_code && <p style={{ color: 'red', fontSize: '10px' }}>{String(errors.assessment_code.message)}</p>}
                                     </div>
                                 </div>
+                            ):has_project_code == '1'?(
+                                <div className="flex flex-row items-center w-full gap-4 mt-5">
+                                <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                    Project Code <span className='text-red-500'>*</span>
+                                </label>
+                                <div className="sm:flex-row flex-col center w-full">
+                                    <Controller
+                                        name="assessment_code"
+                                        control={control}
+                                        rules={{ required: 'Select the Project Code' }}
+                                        render={({ field }) => (
+                                            <Select
+                                                id="code"
+                                                className="Select input text-white-dark"
+                                                value={options.find((option) => option.value === inputValues.assessment_code)}
+                                                // {...register('code', { required: 'Select the Assessment Code / Project Code' })}
+                                                onChange={(selectedOption :any) => {
+                                                    handleCodeChange(selectedOption, 'assessment_code');
+                                                    field.onChange(selectedOption);
+                                                    clearErrors('assessment_code');
+                                                }}
+                                                options={codeoptions}
+                                                isClearable
+                                                placeholder="--Select--"
+                                                classNamePrefix="select"
+                                                styles={selectStyles}
+                                            // styles={customStyles}
+                                            />
+                                        )}
+                                    />
+                                    {errors.assessment_code && <p style={{ color: 'red', fontSize: '10px' }}>{String(errors.assessment_code.message)}</p>}
+                                </div>
+                            </div>  
                             ):(
                                 <div className="flex flex-row items-center w-full gap-4 mt-5">
                                                 <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
@@ -1696,7 +1739,7 @@ const AddHotelBookings: React.FC = () => {
                                                             <input
                                                                 id="assessment_code"
                                                                 type='text'
-                                                                placeholder='Enter the project code'
+                                                                placeholder='Enter the project Code'
                                                                 className=" form-input text-white-dark"
                                                                 value={inputValues.assessment_code}
                                                     {...register('assessment_code', { required: 'Enter the Project Code' })}
@@ -1739,6 +1782,32 @@ const AddHotelBookings: React.FC = () => {
                                     </div>
                                 </div>
                             )}
+                            {admin_id =='13'?(
+                                <div className="flex flex-row items-center w-full gap-4 mt-5">
+                                <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                    Remark<span className='text-red-500'>*</span>
+                                </label>
+                                <div className="sm:flex-row flex-col center w-full">
+                                    <textarea
+                                        id="bookingReason"
+                                        // type="text"
+                                        placeholder="Remark"
+                                        className="textarea"
+                                        value={inputValues.bookingReason}
+                                        {...register('bookingReason', { required: 'Enter the Remark' })}
+                                        onChange={(e) => {
+                                            const value = e.target.value;
+                                            const alphanumericValue = value.replace(/[^a-zA-Z0-9 ]/g, '');
+                                            handleInputChange('bookingReason', alphanumericValue);
+                                            // handleInputChange('bookingReason', e.target.value);
+                                            clearErrors('bookingReason');
+                                        }}
+                                    // onBlur={() => handleInputBlur('bookingReason')}
+                                    />
+                                    {errors.bookingReason && <p style={{ color: 'red', fontSize: '10px' }}>{String(errors.bookingReason.message)}</p>}
+                                </div>
+                            </div>
+                            ):(
                             <div className="flex flex-row items-center w-full gap-4 mt-5">
                                 <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                     Booking Reason/ Comment<span className='text-red-500'>*</span>
@@ -1763,6 +1832,7 @@ const AddHotelBookings: React.FC = () => {
                                     {errors.bookingReason && <p style={{ color: 'red', fontSize: '10px' }}>{String(errors.bookingReason.message)}</p>}
                                 </div>
                             </div>
+                            )}
                         </div>
                     </div>
                     <div>

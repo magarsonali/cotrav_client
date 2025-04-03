@@ -164,6 +164,7 @@ const ActiveUnassignedHotelDetail: React.FC = () => {
     const [userFeedback, setuserfeedback] = useState<FeedbackDetails[]>([]);
     const [Apierror, setApierror] = useState('');
     const currentRole = localStorage.getItem('currentRole');
+    const Admin_id = localStorage.getItem(`${currentRole}_admin_id`);
     const storedThemeColor = localStorage.getItem(`${currentRole}_colors`);
     if (storedThemeColor) {
         const themeColor = JSON.parse(storedThemeColor);
@@ -473,7 +474,7 @@ const ActiveUnassignedHotelDetail: React.FC = () => {
                 return 'text-green-500'; // green color class
             case 'Active':
             case 'Accepted By Vendor':
-                case 'Accepted By Cotrav':
+            case 'Accepted By Cotrav':
                 return 'text-blue-500'; // blue color class
             case 'Pending Approval':
             case 'Pending for Bucket Approval':
@@ -482,7 +483,7 @@ const ActiveUnassignedHotelDetail: React.FC = () => {
                 return 'text-orange-500'; // orange color class
             case 'Rejected By Approver':
             case 'Rejected By Vendor':
-                case 'Rejected By Cotrav':
+            case 'Rejected By Cotrav':
             case 'Booking Cancelled':
             case 'Cancelled By SPOC':
             case 'Rejected | Approver':
@@ -602,7 +603,7 @@ const ActiveUnassignedHotelDetail: React.FC = () => {
         }
 
         // Accepted by Cotrav Date with Icon and Arrow
-        if (BookingStatus === 'Accepted By Vendor' ||BookingStatus === 'Accepted By Cotrav' || BookingStatus === 'Assigned' || BookingStatus === 'Assigned and Invoice Created') {
+        if (BookingStatus === 'Accepted By Vendor' || BookingStatus === 'Accepted By Cotrav' || BookingStatus === 'Assigned' || BookingStatus === 'Assigned and Invoice Created') {
             steps.push(
                 <div className="timeline-step" key="accepted-by-cotrav">
                     <div className="timeline-arrow" style={{ backgroundColor: 'green' }}></div>
@@ -1141,7 +1142,7 @@ const ActiveUnassignedHotelDetail: React.FC = () => {
                                                                             <td className="mb-5 mr-5 table-cell">{Data.days}</td>
                                                                         </tr>
                                                                         <tr>
-                                                                            <td className="mb-5 mr-5 table-cell title">Booking Rasied By</td>
+                                                                            <td className="mb-5 mr-5 table-cell title">Booking Raised By</td>
                                                                             <td className="mb-5 mr-5 table-cell">{Data.created_type === null || Data.created_type === 'NA' || Data.created_type === '' ? 'NA' : Data.created_type}</td>
                                                                         </tr>
                                                                         {has_assessment_codes ? (
@@ -1163,10 +1164,17 @@ const ActiveUnassignedHotelDetail: React.FC = () => {
                                                                                 </td>
                                                                             </tr>
                                                                         )}
-                                                                        <tr>
-                                                                            <td className="mb-5 mr-5 table-cell title">Booking Reason</td>
-                                                                            <td className="mb-5 mr-5 table-cell">{Data.reason_booking}</td>
-                                                                        </tr>
+                                                                        {Admin_id == '13' ? (
+                                                                            <tr>
+                                                                                <td className="mb-5 mr-5 table-cell title">Remark</td>
+                                                                                <td className="mb-5 mr-5 table-cell">{Data.reason_booking}</td>
+                                                                            </tr>
+                                                                        ) : (
+                                                                            <tr>
+                                                                                <td className="mb-5 mr-5 table-cell title">Booking Reason</td>
+                                                                                <td className="mb-5 mr-5 table-cell">{Data.reason_booking}</td>
+                                                                            </tr>
+                                                                        )}
                                                                     </tbody>
                                                                 )}
                                                             </table>
@@ -1348,7 +1356,7 @@ const ActiveUnassignedHotelDetail: React.FC = () => {
                                                                             <td className="mb-5 mr-5 table-cell">{Data.days}</td>
                                                                         </tr>
                                                                         <tr>
-                                                                            <td className="mb-5 mr-5 table-cell title">Booking Rasied By</td>
+                                                                            <td className="mb-5 mr-5 table-cell title">Booking Raised By</td>
                                                                             <td className="mb-5 mr-5 table-cell">{Data.created_type === null || Data.created_type === 'NA' || Data.created_type === '' ? 'NA' : Data.created_type}</td>
                                                                         </tr>
                                                                         {has_assessment_codes ? (
@@ -1370,10 +1378,17 @@ const ActiveUnassignedHotelDetail: React.FC = () => {
                                                                                 </td>
                                                                             </tr>
                                                                         )}
-                                                                        <tr>
-                                                                            <td className="mb-5 mr-5 table-cell title">Booking Reason</td>
-                                                                            <td className="mb-5 mr-5 table-cell">{Data.reason_booking}</td>
-                                                                        </tr>
+                                                                        {Admin_id == '13' ? (
+                                                                            <tr>
+                                                                                <td className="mb-5 mr-5 table-cell title">Remark</td>
+                                                                                <td className="mb-5 mr-5 table-cell">{Data.reason_booking}</td>
+                                                                            </tr>
+                                                                        ) : (
+                                                                            <tr>
+                                                                                <td className="mb-5 mr-5 table-cell title">Booking Reason</td>
+                                                                                <td className="mb-5 mr-5 table-cell">{Data.reason_booking}</td>
+                                                                            </tr>
+                                                                        )}
                                                                     </tbody>
                                                                 )}
                                                             </table>
@@ -1564,7 +1579,7 @@ const ActiveUnassignedHotelDetail: React.FC = () => {
                                                                             <td className="mb-5 mr-5 table-cell">{Data.days}</td>
                                                                         </tr>
                                                                         <tr>
-                                                                            <td className="mb-5 mr-5 table-cell title">Booking Rasied By</td>
+                                                                            <td className="mb-5 mr-5 table-cell title">Booking Raised By</td>
                                                                             <td className="mb-5 mr-5 table-cell">{Data.created_type === null || Data.created_type === 'NA' || Data.created_type === '' ? 'NA' : Data.created_type}</td>
                                                                         </tr>
                                                                         {has_assessment_codes ? (
@@ -1586,10 +1601,17 @@ const ActiveUnassignedHotelDetail: React.FC = () => {
                                                                                 </td>
                                                                             </tr>
                                                                         )}
-                                                                        <tr>
-                                                                            <td className="mb-5 mr-5 table-cell title">Booking Reason</td>
-                                                                            <td className="mb-5 mr-5 table-cell">{Data.reason_booking}</td>
-                                                                        </tr>
+                                                                        {Admin_id == '13' ? (
+                                                                            <tr>
+                                                                                <td className="mb-5 mr-5 table-cell title">Remark</td>
+                                                                                <td className="mb-5 mr-5 table-cell">{Data.reason_booking}</td>
+                                                                            </tr>
+                                                                        ) : (
+                                                                            <tr>
+                                                                                <td className="mb-5 mr-5 table-cell title">Booking Reason</td>
+                                                                                <td className="mb-5 mr-5 table-cell">{Data.reason_booking}</td>
+                                                                            </tr>
+                                                                        )}
                                                                     </tbody>
                                                                 )}
                                                             </table>
@@ -1782,7 +1804,7 @@ const ActiveUnassignedHotelDetail: React.FC = () => {
                                                                             <td className="mb-5 mr-5 table-cell">{Data.days}</td>
                                                                         </tr>
                                                                         <tr>
-                                                                            <td className="mb-5 mr-5 table-cell title">Booking Rasied By</td>
+                                                                            <td className="mb-5 mr-5 table-cell title">Booking Raised By</td>
                                                                             <td className="mb-5 mr-5 table-cell">{Data.created_type === null || Data.created_type === 'NA' || Data.created_type === '' ? 'NA' : Data.created_type}</td>
                                                                         </tr>
                                                                         {has_assessment_codes ? (
@@ -1804,10 +1826,17 @@ const ActiveUnassignedHotelDetail: React.FC = () => {
                                                                                 </td>
                                                                             </tr>
                                                                         )}
-                                                                        <tr>
-                                                                            <td className="mb-5 mr-5 table-cell title">Booking Reason</td>
-                                                                            <td className="mb-5 mr-5 table-cell">{Data.reason_booking}</td>
-                                                                        </tr>
+                                                                        {Admin_id == '13' ? (
+                                                                            <tr>
+                                                                                <td className="mb-5 mr-5 table-cell title">Remark</td>
+                                                                                <td className="mb-5 mr-5 table-cell">{Data.reason_booking}</td>
+                                                                            </tr>
+                                                                        ) : (
+                                                                            <tr>
+                                                                                <td className="mb-5 mr-5 table-cell title">Booking Reason</td>
+                                                                                <td className="mb-5 mr-5 table-cell">{Data.reason_booking}</td>
+                                                                            </tr>
+                                                                        )}
                                                                     </tbody>
                                                                 )}
                                                             </table>
@@ -2008,7 +2037,7 @@ const ActiveUnassignedHotelDetail: React.FC = () => {
                                                                             <td className="mb-5 mr-5 table-cell">{Data.days}</td>
                                                                         </tr>
                                                                         <tr>
-                                                                            <td className="mb-5 mr-5 table-cell title">Booking Rasied By</td>
+                                                                            <td className="mb-5 mr-5 table-cell title">Booking Raised By</td>
                                                                             <td className="mb-5 mr-5 table-cell">{Data.created_type === null || Data.created_type === 'NA' || Data.created_type === '' ? 'NA' : Data.created_type}</td>
                                                                         </tr>
                                                                         {has_assessment_codes ? (
@@ -2030,10 +2059,17 @@ const ActiveUnassignedHotelDetail: React.FC = () => {
                                                                                 </td>
                                                                             </tr>
                                                                         )}
-                                                                        <tr>
-                                                                            <td className="mb-5 mr-5 table-cell title">Booking Reason</td>
-                                                                            <td className="mb-5 mr-5 table-cell">{Data.reason_booking}</td>
-                                                                        </tr>
+                                                                        {Admin_id == '13' ? (
+                                                                            <tr>
+                                                                                <td className="mb-5 mr-5 table-cell title">Remark</td>
+                                                                                <td className="mb-5 mr-5 table-cell">{Data.reason_booking}</td>
+                                                                            </tr>
+                                                                        ) : (
+                                                                            <tr>
+                                                                                <td className="mb-5 mr-5 table-cell title">Booking Reason</td>
+                                                                                <td className="mb-5 mr-5 table-cell">{Data.reason_booking}</td>
+                                                                            </tr>
+                                                                        )}
                                                                     </tbody>
                                                                 )}
                                                             </table>
@@ -2235,7 +2271,7 @@ const ActiveUnassignedHotelDetail: React.FC = () => {
                                                                             <td className="mb-5 mr-5 table-cell">{Data.days}</td>
                                                                         </tr>
                                                                         <tr>
-                                                                            <td className="mb-5 mr-5 table-cell title">Booking Rasied By</td>
+                                                                            <td className="mb-5 mr-5 table-cell title">Booking Raised By</td>
                                                                             <td className="mb-5 mr-5 table-cell">{Data.created_type === null || Data.created_type === 'NA' || Data.created_type === '' ? 'NA' : Data.created_type}</td>
                                                                         </tr>
                                                                         {has_assessment_codes ? (
@@ -2257,10 +2293,17 @@ const ActiveUnassignedHotelDetail: React.FC = () => {
                                                                                 </td>
                                                                             </tr>
                                                                         )}
-                                                                        <tr>
-                                                                            <td className="mb-5 mr-5 table-cell title">Booking Reason</td>
-                                                                            <td className="mb-5 mr-5 table-cell">{Data.reason_booking}</td>
-                                                                        </tr>
+                                                                        {Admin_id == '13' ? (
+                                                                            <tr>
+                                                                                <td className="mb-5 mr-5 table-cell title">Remark</td>
+                                                                                <td className="mb-5 mr-5 table-cell">{Data.reason_booking}</td>
+                                                                            </tr>
+                                                                        ) : (
+                                                                            <tr>
+                                                                                <td className="mb-5 mr-5 table-cell title">Booking Reason</td>
+                                                                                <td className="mb-5 mr-5 table-cell">{Data.reason_booking}</td>
+                                                                            </tr>
+                                                                        )}
                                                                     </tbody>
                                                                 )}
                                                             </table>
@@ -2459,7 +2502,7 @@ const ActiveUnassignedHotelDetail: React.FC = () => {
                                                                             <td className="mb-5 mr-5 table-cell">{Data.days}</td>
                                                                         </tr>
                                                                         <tr>
-                                                                            <td className="mb-5 mr-5 table-cell title">Booking Rasied By</td>
+                                                                            <td className="mb-5 mr-5 table-cell title">Booking Raised By</td>
                                                                             <td className="mb-5 mr-5 table-cell">{Data.created_type === null || Data.created_type === 'NA' || Data.created_type === '' ? 'NA' : Data.created_type}</td>
                                                                         </tr>
                                                                         {has_assessment_codes ? (
@@ -2481,10 +2524,17 @@ const ActiveUnassignedHotelDetail: React.FC = () => {
                                                                                 </td>
                                                                             </tr>
                                                                         )}
-                                                                        <tr>
-                                                                            <td className="mb-5 mr-5 table-cell title">Booking Reason</td>
-                                                                            <td className="mb-5 mr-5 table-cell">{Data.reason_booking}</td>
-                                                                        </tr>
+                                                                        {Admin_id == '13' ? (
+                                                                            <tr>
+                                                                                <td className="mb-5 mr-5 table-cell title">Remark</td>
+                                                                                <td className="mb-5 mr-5 table-cell">{Data.reason_booking}</td>
+                                                                            </tr>
+                                                                        ) : (
+                                                                            <tr>
+                                                                                <td className="mb-5 mr-5 table-cell title">Booking Reason</td>
+                                                                                <td className="mb-5 mr-5 table-cell">{Data.reason_booking}</td>
+                                                                            </tr>
+                                                                        )}
                                                                     </tbody>
                                                                 )}
                                                             </table>
@@ -2679,7 +2729,7 @@ const ActiveUnassignedHotelDetail: React.FC = () => {
                                                                                 <td className="mb-5 mr-5 table-cell">{Data.days}</td>
                                                                             </tr>
                                                                             <tr>
-                                                                                <td className="mb-5 mr-5 table-cell title">Booking Rasied By</td>
+                                                                                <td className="mb-5 mr-5 table-cell title">Booking Raised By</td>
                                                                                 <td className="mb-5 mr-5 table-cell">{Data.created_type === null || Data.created_type === 'NA' || Data.created_type === '' ? 'NA' : Data.created_type}</td>
                                                                             </tr>
                                                                             {has_assessment_codes ? (
@@ -2701,10 +2751,17 @@ const ActiveUnassignedHotelDetail: React.FC = () => {
                                                                                     </td>
                                                                                 </tr>
                                                                             )}
-                                                                            <tr>
-                                                                                <td className="mb-5 mr-5 table-cell title">Booking Reason</td>
-                                                                                <td className="mb-5 mr-5 table-cell">{Data.reason_booking}</td>
-                                                                            </tr>
+                                                                            {Admin_id == '13' ? (
+                                                                                <tr>
+                                                                                    <td className="mb-5 mr-5 table-cell title">Remark</td>
+                                                                                    <td className="mb-5 mr-5 table-cell">{Data.reason_booking}</td>
+                                                                                </tr>
+                                                                            ) : (
+                                                                                <tr>
+                                                                                    <td className="mb-5 mr-5 table-cell title">Booking Reason</td>
+                                                                                    <td className="mb-5 mr-5 table-cell">{Data.reason_booking}</td>
+                                                                                </tr>
+                                                                            )}
                                                                         </tbody>
                                                                     )}
                                                                 </table>
@@ -2935,7 +2992,7 @@ const ActiveUnassignedHotelDetail: React.FC = () => {
                                                                                 <td className="mb-5 mr-5 table-cell">{Data.days}</td>
                                                                             </tr>
                                                                             <tr>
-                                                                                <td className="mb-5 mr-5 table-cell title">Booking Rasied By</td>
+                                                                                <td className="mb-5 mr-5 table-cell title">Booking Raised By</td>
                                                                                 <td className="mb-5 mr-5 table-cell">{Data.created_type === null || Data.created_type === 'NA' || Data.created_type === '' ? 'NA' : Data.created_type}</td>
                                                                             </tr>
                                                                             {has_assessment_codes ? (
@@ -2957,10 +3014,17 @@ const ActiveUnassignedHotelDetail: React.FC = () => {
                                                                                     </td>
                                                                                 </tr>
                                                                             )}
-                                                                            <tr>
-                                                                                <td className="mb-5 mr-5 table-cell title">Booking Reason</td>
-                                                                                <td className="mb-5 mr-5 table-cell">{Data.reason_booking}</td>
-                                                                            </tr>
+                                                                            {Admin_id == '13' ? (
+                                                                                <tr>
+                                                                                    <td className="mb-5 mr-5 table-cell title">Remark</td>
+                                                                                    <td className="mb-5 mr-5 table-cell">{Data.reason_booking}</td>
+                                                                                </tr>
+                                                                            ) : (
+                                                                                <tr>
+                                                                                    <td className="mb-5 mr-5 table-cell title">Booking Reason</td>
+                                                                                    <td className="mb-5 mr-5 table-cell">{Data.reason_booking}</td>
+                                                                                </tr>
+                                                                            )}
                                                                         </tbody>
                                                                     )}
                                                                 </table>
@@ -3191,7 +3255,7 @@ const ActiveUnassignedHotelDetail: React.FC = () => {
                                             </div>
                                         </div>
                                     )}
-                                    {(Data.status == 'Rejected By Vendor'|| Data.status== 'Rejected By Cotrav') && (
+                                    {(Data.status == 'Rejected By Vendor' || Data.status == 'Rejected By Cotrav') && (
                                         <div className="grid md:grid-cols-3 lg:grid-cols-3">
                                             <div className=" py-4 px-6  md:py-6 md:px-5 lg:py-4 lg:px-5  ">
                                                 <div className="w-full bg-white card_shadow  rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
@@ -3264,7 +3328,7 @@ const ActiveUnassignedHotelDetail: React.FC = () => {
                                                                             <td className="mb-5 mr-5 table-cell">{Data.days}</td>
                                                                         </tr>
                                                                         <tr>
-                                                                            <td className="mb-5 mr-5 table-cell title">Booking Rasied By</td>
+                                                                            <td className="mb-5 mr-5 table-cell title">Booking Raised By</td>
                                                                             <td className="mb-5 mr-5 table-cell">{Data.created_type === null || Data.created_type === 'NA' || Data.created_type === '' ? 'NA' : Data.created_type}</td>
                                                                         </tr>
                                                                         {has_assessment_codes ? (
@@ -3286,10 +3350,17 @@ const ActiveUnassignedHotelDetail: React.FC = () => {
                                                                                 </td>
                                                                             </tr>
                                                                         )}
-                                                                        <tr>
-                                                                            <td className="mb-5 mr-5 table-cell title">Booking Reason</td>
-                                                                            <td className="mb-5 mr-5 table-cell">{Data.reason_booking}</td>
-                                                                        </tr>
+                                                                        {Admin_id == '13' ? (
+                                                                            <tr>
+                                                                                <td className="mb-5 mr-5 table-cell title">Remark</td>
+                                                                                <td className="mb-5 mr-5 table-cell">{Data.reason_booking}</td>
+                                                                            </tr>
+                                                                        ) : (
+                                                                            <tr>
+                                                                                <td className="mb-5 mr-5 table-cell title">Booking Reason</td>
+                                                                                <td className="mb-5 mr-5 table-cell">{Data.reason_booking}</td>
+                                                                            </tr>
+                                                                        )}
                                                                     </tbody>
                                                                 )}
                                                             </table>
@@ -3486,7 +3557,7 @@ const ActiveUnassignedHotelDetail: React.FC = () => {
                                                                             <td className="mb-5 mr-5 table-cell">{Data.days}</td>
                                                                         </tr>
                                                                         <tr>
-                                                                            <td className="mb-5 mr-5 table-cell title">Booking Rasied By</td>
+                                                                            <td className="mb-5 mr-5 table-cell title">Booking Raised By</td>
                                                                             <td className="mb-5 mr-5 table-cell">{Data.created_type === null || Data.created_type === 'NA' || Data.created_type === '' ? 'NA' : Data.created_type}</td>
                                                                         </tr>
                                                                         {has_assessment_codes ? (
@@ -3508,10 +3579,17 @@ const ActiveUnassignedHotelDetail: React.FC = () => {
                                                                                 </td>
                                                                             </tr>
                                                                         )}
-                                                                        <tr>
-                                                                            <td className="mb-5 mr-5 table-cell">Booking Reason</td>
-                                                                            <td className="mb-5 mr-5 table-cell">{Data.reason_booking}</td>
-                                                                        </tr>
+                                                                        {Admin_id == '13' ? (
+                                                                            <tr>
+                                                                                <td className="mb-5 mr-5 table-cell title">Remark</td>
+                                                                                <td className="mb-5 mr-5 table-cell">{Data.reason_booking}</td>
+                                                                            </tr>
+                                                                        ) : (
+                                                                            <tr>
+                                                                                <td className="mb-5 mr-5 table-cell title">Booking Reason</td>
+                                                                                <td className="mb-5 mr-5 table-cell">{Data.reason_booking}</td>
+                                                                            </tr>
+                                                                        )}
                                                                     </tbody>
                                                                 )}
                                                             </table>

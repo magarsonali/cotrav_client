@@ -83,7 +83,7 @@ const Taxi: React.FC = () => {
     const [message2, setMessage2] = useState('');
     const [fadeOut, setFadeOut] = useState(false);
     const [sortStatus, setSortStatus] = useState<DataTableSortStatus>({ columnAccessor: 'booking_date', direction: 'desc' });
-    const [JourneysortStatus, setJourneySortStatus] = useState<DataTableSortStatus>({ columnAccessor: 'pickup_datetime', direction: 'desc' });
+    const [JourneysortStatus, setJourneySortStatus] = useState<DataTableSortStatus>({ columnAccessor: 'pickup_datetime', direction: 'asc' });
     const access_token = localStorage.getItem('employee_access_token');
     const employee_has_employee_booking_access = localStorage.getItem('employee_has_employee_booking_access');
     const employee_admin_id = localStorage.getItem('employee_admin_id');

@@ -120,20 +120,20 @@ interface budget {
     hotel_budget: string;
     train_budget: string;
     hotel_eligibility_meal: string;
-    hotel_eligibility_tier:string;
-    flight_eligibility:string;
-    taxi_eligibility:string;
-    train_eligibility:string;
-    bus_eligibilty:string;
-    taxi_city_names:string;
-    hotel_categories:string;
-    hotel_city_names:string;
-    train_support_email:string;
-    bus_support_email:string;
-    cab_support_email:string;
-    flight_support_email:string;
-    hotel_support_email:string;
-    band_remark:string;
+    hotel_eligibility_tier: string;
+    flight_eligibility: string;
+    taxi_eligibility: string;
+    train_eligibility: string;
+    bus_eligibilty: string;
+    taxi_city_names: string;
+    hotel_categories: string;
+    hotel_city_names: string;
+    train_support_email: string;
+    bus_support_email: string;
+    cab_support_email: string;
+    flight_support_email: string;
+    hotel_support_email: string;
+    band_remark: string;
 }
 const AddTaxiBookings: React.FC = () => {
     useAuth();
@@ -148,6 +148,7 @@ const AddTaxiBookings: React.FC = () => {
     const subgroup_id = localStorage.getItem('employee_subgroup_id');
     const group_id = localStorage.getItem('employee_group_id');
     const has_assessment_codes = localStorage.getItem('employee_has_assessment_codes') == '1';
+    const has_project_code = localStorage.getItem('employee_has_project_code') || '';
     const user_type = localStorage.getItem('userRole');
     const [reqerrors, setReqErrors] = useState<Partial<InputState>>({});
     const [budget, setbudget] = useState<budget>();
@@ -157,7 +158,7 @@ const AddTaxiBookings: React.FC = () => {
     const [is_local_0, setIsLocal_0] = useState<boolean | null>(null);
     const [is_outstation, setOutstation] = useState<boolean | null>(null);
     const [is_outstation_0, setOutstation_0] = useState<boolean | null>(null);
-    
+
     const [is_radio, setIsRadio] = useState<boolean | null>(null);
     const [is_radio_0, setIsRadio_0] = useState<boolean | null>(null);
     const emp_is_local = localStorage.getItem(`${currentRole}_is_local`);
@@ -180,15 +181,15 @@ const AddTaxiBookings: React.FC = () => {
     const employee_is_radio = localStorage.getItem('employee_is_radio') == '1';
     const employee_is_train = localStorage.getItem('employee_is_train') == '1';
     const company_name = localStorage.getItem(`${currentRole}_company_name`) || '';
-    const has_auth_level =localStorage.getItem('employee_has_auth_level');
+    const has_auth_level = localStorage.getItem('employee_has_auth_level');
     const [modal4, setModal4] = useState(false);
-    const storedThemeColor=localStorage.getItem(`${currentRole}_colors`);
+    const storedThemeColor = localStorage.getItem(`${currentRole}_colors`);
     if (storedThemeColor) {
         const themeColor = JSON.parse(storedThemeColor);
         document.documentElement.style.setProperty('--variable--body--maincolor', themeColor.Body["main color"]);
-    
+
         document.documentElement.style.setProperty('--variable--body--hovercolor', themeColor.Body["Hover-color"]);
-      }
+    }
     const {
         register,
         setValue,
@@ -526,7 +527,7 @@ const AddTaxiBookings: React.FC = () => {
             valid = false;
         }
         if (!inputValues.pickupLocation) {
-            newErrors.pickupLocation = 'Pickup Location is required';
+            newErrors.pickupLocation = 'Enter Pickup Location';
             valid = false;
         }
         if (!inputValues.pickupDateTime) {
@@ -542,10 +543,14 @@ const AddTaxiBookings: React.FC = () => {
                 newErrors.assessment_code = 'Select Assessment Code';
                 valid = false;
             }
-        }
-        if (!has_assessment_codes) {
+        }else if(has_project_code == '1'){
             if (!inputValues.assessment_code) {
-                newErrors.assessment_code = 'Enter the Project Code'; valid = false;
+                newErrors.assessment_code = 'Select Project Code';
+                valid = false;
+            }
+        }else{
+            if (!inputValues.assessment_code) {
+                newErrors.assessment_code = 'Enter  Project Code'; valid = false;
             }
         }
         if (Employee_admin_id) {
@@ -558,9 +563,16 @@ const AddTaxiBookings: React.FC = () => {
             newErrors.selectedPackage = 'Select Package';
             valid = false;
         }
-        if (!inputValues.bookingReason) {
-            newErrors.bookingReason = 'Enter Booking Reason';
-            valid = false;
+        if (admin_id == '13') {
+            if (!inputValues.bookingReason) {
+                newErrors.bookingReason = 'Enter Remark';
+                valid = false;
+            }
+        } else {
+            if (!inputValues.bookingReason) {
+                newErrors.bookingReason = 'Enter Booking Reason';
+                valid = false;
+            }
         }
         // if (!inputValues.dropLocation2) {
         //     newErrors.dropLocation2 = 'Select Drop City';
@@ -607,7 +619,7 @@ const AddTaxiBookings: React.FC = () => {
             valid = false;
         }
         if (!inputValues.dropLocation) {
-            newErrors.dropLocation = 'Select Drop City';
+            newErrors.dropLocation = 'Enter Drop Location';
             valid = false;
         }
         if (!inputValues.numberOfDays2) {
@@ -615,7 +627,7 @@ const AddTaxiBookings: React.FC = () => {
             valid = false;
         }
         if (!inputValues.pickupLocation2) {
-            newErrors.pickupLocation2 = 'Pickup Location is required';
+            newErrors.pickupLocation2 = 'Enter Pickup Location';
             valid = false;
         }
         if (!inputValues.pickupDateTime2) {
@@ -631,21 +643,30 @@ const AddTaxiBookings: React.FC = () => {
                 newErrors.assessment_code2 = 'Select Assessment Code';
                 valid = false;
             }
-        }
-        if (!has_assessment_codes) {
+        }else if (has_project_code == '1') {
             if (!inputValues.assessment_code2) {
-                newErrors.assessment_code2 = 'Enter the Project Code'; valid = false;
+                newErrors.assessment_code2 = 'Select  Project Code'; valid = false;
+            }
+        }else{
+            if (!inputValues.assessment_code2) {
+                newErrors.assessment_code2 = 'Enter  Project Code'; valid = false;
             }
         }
         if (!inputValues.selectedPackage2) {
             newErrors.selectedPackage2 = 'Select Package';
             valid = false;
         }
-        if (!inputValues.bookingReason2) {
-            newErrors.bookingReason2 = 'Enter Booking Reason';
-            valid = false;
+        if (admin_id == '13') {
+            if (!inputValues.bookingReason2) {
+                newErrors.bookingReason2 = 'Enter Remark';
+                valid = false;
+            }
+        } else {
+            if (!inputValues.bookingReason2) {
+                newErrors.bookingReason2 = 'Enter Booking Reason';
+                valid = false;
+            }
         }
-
         // Dynamic employee validation
         if (Employee_admin_id) {
             if (!inputValues.selectReason2) {
@@ -689,17 +710,24 @@ const AddTaxiBookings: React.FC = () => {
         }
 
         if (!inputValues.dropLocation3) {
-            newErrors.dropLocation3 = 'Select Drop City';
+            newErrors.dropLocation3 = 'Enter Drop Location';
             valid = false;
         }
         if (!inputValues.pickupLocation3) {
-            newErrors.pickupLocation3 = 'Pickup Location is required';
+            newErrors.pickupLocation3 = 'Enter Pickup Location';
             valid = false;
         }
+        if(admin_id =='13'){
+            if (!inputValues.bookingReason3) {
+                newErrors.bookingReason3 = 'Enter Remark';
+                valid = false;
+            }
+        }else{
         if (!inputValues.bookingReason3) {
             newErrors.bookingReason3 = 'Enter Booking Reason';
             valid = false;
         }
+    }
         if (!inputValues.pickupDateTime3) {
             newErrors.pickupDateTime3 = 'Enter Pickup Date';
             valid = false;
@@ -716,7 +744,7 @@ const AddTaxiBookings: React.FC = () => {
         }
         if (!has_assessment_codes) {
             if (!inputValues.assessment_code3) {
-                newErrors.assessment_code3 = 'Enter the Project Code'; valid = false;
+                newErrors.assessment_code3 = 'Enter  Project Code'; valid = false;
             }
         }
         if (Employee_admin_id) {
@@ -1137,8 +1165,8 @@ const AddTaxiBookings: React.FC = () => {
                 const data2 = data.response.AssCodes;
                 const formatted: codeOption[] = data.response.AssCodes.map((Assessment: any) => ({
                     key: Assessment.id,
-                    value: `${Assessment.assessment_code}`,
-                    label: `${Assessment.code_desc} (${Assessment.assessment_code})`,
+                    value: `${Assessment.assessment_code}  ${Assessment.code_desc}`,
+                    label: `${Assessment.assessment_code}  ${Assessment.code_desc}`,
                 }));
                 setcodeOptions(formatted);
                 // setCode(data2); // Set the fetched cities to state
@@ -1689,7 +1717,7 @@ const AddTaxiBookings: React.FC = () => {
     const handleTrvaelPolicy = () => {
         setModal4(true);
     };
-    const Apierrorpage =()=>{
+    const Apierrorpage = () => {
         navigate('/Employee/Taxi')
     }
     return (
@@ -1740,16 +1768,16 @@ const AddTaxiBookings: React.FC = () => {
                                                 Band: <span className="font-bold">{Employee_Band}</span> |
                                                 Designation: <span className="font-bold">{Employee_designation}</span>
                                             </p>
-                                            {budget &&(
-                                            < p className='text-xs'>
-                                               Remark :  <span className='text-xs'>{budget.band_remark}</span>
-                                               </p>
+                                            {budget && (
+                                                < p className='text-xs'>
+                                                    Remark :  <span className='text-xs'>{budget.band_remark}</span>
+                                                </p>
                                             )}
                                             <p className="text-xs">
                                                 Here’s a snapshot of your travel policy as defined by <span className="font-bold">{company_name}</span>. These guidelines ensure your travel bookings
                                                 comply with your organization’s policies while leveraging the seamless booking experience.
                                             </p>
-                                            
+
                                             <h6 className="font-semibold text-sm mt-2">Your Travel Policy Details</h6>
                                             {/* <br></br> */}
                                             <table className="table-auto w-full">
@@ -1757,48 +1785,48 @@ const AddTaxiBookings: React.FC = () => {
                                                     <tbody className="">
                                                         <tr className="">
                                                             <th className="border border-gray-300 text-xs text-white theme_color px-4 py-2 align-left">Booking Type</th>
-                                                            <th className="border border-gray-300 text-xs text-white theme_color px-4 py-2 align-right">Maximum Limit</th>
+                                                            <th className="border border-gray-300 text-xs text-white theme_color px-4 py-2 align-right">Maximum Budget Allowed</th>
                                                             <th className="border border-gray-300 text-xs text-white theme_color px-2 py-2 align-left">Eligibility/Details</th>
                                                         </tr>
                                                         {employee_is_hotel && (
                                                             <tr>
                                                                 <td className="border border-gray-300 text-xs px-4 py-2">Accommodation</td>
-                                                                <td className="border border-gray-300 text-xs px-4 py-2 align-right">{budget.hotel_budget|| "NA"}</td>
-                                                                <td className="border border-gray-300 text-xs px-2 py-2">{budget.hotel_eligibility_tier|| "NA"} : {budget.hotel_city_names|| "NA"} <br/> {budget.hotel_categories|| "NA"} <br/> Meal : {budget.hotel_eligibility_meal|| "NA"}</td>
+                                                                <td className="border border-gray-300 text-xs px-4 py-2 align-right">{budget.hotel_budget || "NA"}</td>
+                                                                <td className="border border-gray-300 text-xs px-2 py-2">{budget.hotel_eligibility_tier || "NA"} : {budget.hotel_city_names || "NA"} <br /> {budget.hotel_categories || "NA"} <br /> Meal : {budget.hotel_eligibility_meal || "NA"}</td>
                                                             </tr>
                                                         )}
                                                         {employee_is_flight && (
                                                             <tr>
                                                                 <td className="border border-gray-300 text-xs px-4 py-2">Flights</td>
-                                                                <td className="border border-gray-300 text-xs px-4 py-2 align-right">{budget.flight_budget|| "NA"}</td>
-                                                                <td className="border border-gray-300 text-xs px-2 py-2">{budget.flight_eligibility|| "NA"}</td>
+                                                                <td className="border border-gray-300 text-xs px-4 py-2 align-right">{budget.flight_budget || "NA"}</td>
+                                                                <td className="border border-gray-300 text-xs px-2 py-2">{budget.flight_eligibility || "NA"}</td>
                                                             </tr>
                                                         )}
                                                         {(employee_is_local || employee_is_outstation || employee_is_radio) && (
                                                             <tr>
                                                                 <td className="border border-gray-300 text-xs px-4 py-2">Cab/Car Rentals</td>
-                                                                <td className="border border-gray-300 text-xs px-4 py-2 align-right">{budget.taxi_budget|| "NA"}</td>
-                                                                <td className="border border-gray-300 text-xs px-2 py-2">{budget.taxi_eligibility|| "NA"} ({budget.taxi_city_names|| "NA"})</td>
+                                                                <td className="border border-gray-300 text-xs px-4 py-2 align-right">{budget.taxi_budget || "NA"}</td>
+                                                                <td className="border border-gray-300 text-xs px-2 py-2">{budget.taxi_eligibility || "NA"} ({budget.taxi_city_names || "NA"})</td>
                                                             </tr>
                                                         )}
                                                         {employee_is_train && (
                                                             <tr>
                                                                 <td className="border border-gray-300 text-xs px-4 py-2">Train Travel</td>
-                                                                <td className="border border-gray-300 text-xs px-4 py-2 align-right">{budget.train_budget|| "NA"}</td>
-                                                                <td className="border border-gray-300 text-xs px-2 py-2">{budget.train_eligibility|| "NA"}</td>
+                                                                <td className="border border-gray-300 text-xs px-4 py-2 align-right">{budget.train_budget || "NA"}</td>
+                                                                <td className="border border-gray-300 text-xs px-2 py-2">{budget.train_eligibility || "NA"}</td>
                                                             </tr>
                                                         )}
                                                         {employee_is_bus && (
                                                             <tr>
                                                                 <td className="border border-gray-300 text-xs px-4 py-2">Bus Travel</td>
-                                                                <td className="border border-gray-300 text-xs px-4 py-2 align-right">{budget.bus_budget|| "NA"}</td>
-                                                                <td className="border border-gray-300 text-xs px-2 py-2">{budget.bus_eligibilty|| "NA"}</td>
+                                                                <td className="border border-gray-300 text-xs px-4 py-2 align-right">{budget.bus_budget || "NA"}</td>
+                                                                <td className="border border-gray-300 text-xs px-2 py-2">{budget.bus_eligibilty || "NA"}</td>
                                                             </tr>
                                                         )}
                                                     </tbody>
                                                 )}
                                             </table>
-                                            
+
                                             <h6 className="font-semibold mt-2">Important Notes</h6>
                                             <ul className="text-xs list-disc pl-5">
                                                 <li>
@@ -1819,7 +1847,7 @@ const AddTaxiBookings: React.FC = () => {
                                                 <span className="font-bold"> {company_name} Relationship Manage</span> or <span className="font-bold">Support Team at </span>:
                                             </p>
                                             <table className="table-auto w-full mt-2">
-                                            {budget &&(
+                                                {budget && (
                                                     <>
                                                         {employee_is_flight && (
                                                             <tr className="">
@@ -1847,16 +1875,16 @@ const AddTaxiBookings: React.FC = () => {
                                                                 <th className="border border-gray-300 text-xs px-4 py-2">Bus/Train</th>
                                                                 {budget.bus_support_email === budget.train_support_email ? (
                                                                     <td className="border border-gray-300 text-xs px-4 py-2">{budget.bus_support_email}</td>
-                                                                ):( 
-                                                                <td className="border border-gray-300 text-xs px-4 py-2">{budget.bus_support_email}<br/>{budget.train_support_email}</td>
+                                                                ) : (
+                                                                    <td className="border border-gray-300 text-xs px-4 py-2">{budget.bus_support_email}<br />{budget.train_support_email}</td>
                                                                 )}
 
                                                             </tr>
                                                         )}
                                                     </>
-                                                    )}
+                                                )}
                                             </table>
-                                           
+
                                             <p className='text-xs text-center mt-2'>Travel responsibly and enjoy your journey!</p>
 
                                             <div className="mt-4 flex items-center justify-end">
@@ -1949,7 +1977,7 @@ const AddTaxiBookings: React.FC = () => {
                                                         </tr>
                                                         <tr>
                                                             <td className='mb-2 mr-2 preview text-xs title'>Drop Location</td>
-                                                            <td className='mb-2 mr-2 preview text-xs'>{inputValues.dropLocation2}</td>
+                                                            <td className='mb-2 mr-2 preview text-xs'>{inputValues.dropLocation2||'NA'}</td>
                                                         </tr>
                                                         <tr>
                                                             <td className='mb-2 mr-2 preview text-xs title'>Pickup Date | Time</td>
@@ -1989,10 +2017,17 @@ const AddTaxiBookings: React.FC = () => {
                                                             <td className='mb-2 mr-2 preview text-xs title'>Selected Package</td>
                                                             <td className='mb-2 mr-2 preview text-xs'>{selectedpackagename1}</td>
                                                         </tr>
-                                                        <tr>
-                                                            <td className='mb-2 mr-2 preview text-xs title'>Booking Reason</td>
-                                                            <td className='mb-2 mr-2 preview text-xs'>{inputValues.bookingReason}</td>
-                                                        </tr>
+                                                        {admin_id == '13' ? (
+                                                            <tr>
+                                                                <td className='mb-2 mr-2 preview text-xs title'>Remark</td>
+                                                                <td className='mb-2 mr-2 preview text-xs'>{inputValues.bookingReason}</td>
+                                                            </tr>
+                                                        ) : (
+                                                            <tr>
+                                                                <td className='mb-2 mr-2 preview text-xs title'>Booking Reason</td>
+                                                                <td className='mb-2 mr-2 preview text-xs'>{inputValues.bookingReason}</td>
+                                                            </tr>
+                                                        )}
                                                         <tr>
                                                             <td className='mb-2 mr-2 preview text-xs title'>Employee Detail</td>
                                                             <td className='mb-2 mr-2 preview text-xs'>{userName}({employee_contact})</td>
@@ -2133,10 +2168,16 @@ const AddTaxiBookings: React.FC = () => {
                                                             <td className='mb-2 mr-2 preview text-xs title'>Selected Package</td>
                                                             <td className='mb-2 mr-2 preview text-xs'>{selectedpackagename2}</td>
                                                         </tr>
-                                                        <tr>
-                                                            <td className='mb-2 mr-2 preview text-xs title'>Booking Reason</td>
+                                                        {admin_id == '13' ? (<tr>
+                                                            <td className='mb-2 mr-2 preview text-xs title'>Remark</td>
                                                             <td className='mb-2 mr-2 preview text-xs'>{inputValues.bookingReason2}</td>
                                                         </tr>
+                                                        ) : (
+                                                            <tr>
+                                                                <td className='mb-2 mr-2 preview text-xs title'>Booking Reason</td>
+                                                                <td className='mb-2 mr-2 preview text-xs'>{inputValues.bookingReason2}</td>
+                                                            </tr>
+                                                        )}
                                                         <tr>
                                                             <td className='mb-2 mr-2 preview text-xs title'>Employee Detail</td>
                                                             <td className='mb-2 mr-2 preview text-xs'>{userName}({employee_contact})</td>
@@ -2276,10 +2317,17 @@ const AddTaxiBookings: React.FC = () => {
                                                             <td className='mb-2 mr-2 preview text-xs title'>Selected Package</td>
                                                             <td className='mb-2 mr-2 preview text-xs'>{selectedpackagename2}</td>
                                                         </tr> */}
-                                                        <tr>
-                                                            <td className='mb-2 mr-2 preview text-xs title'>Booking Reason</td>
-                                                            <td className='mb-2 mr-2 preview text-xs'>{inputValues.bookingReason3}</td>
-                                                        </tr>
+                                                        {admin_id == '13' ? (
+                                                            <tr>
+                                                                <td className='mb-2 mr-2 preview text-xs title'>Remark</td>
+                                                                <td className='mb-2 mr-2 preview text-xs'>{inputValues.bookingReason3}</td>
+                                                            </tr>
+                                                        ) : (
+                                                            <tr>
+                                                                <td className='mb-2 mr-2 preview text-xs title'>Booking Reason</td>
+                                                                <td className='mb-2 mr-2 preview text-xs'>{inputValues.bookingReason3}</td>
+                                                            </tr>
+                                                        )}
                                                         <tr>
                                                             <td className='mb-2 mr-2 preview text-xs title'>Employee Detail</td>
                                                             <td className='mb-2 mr-2 preview text-xs'>{userName}({employee_contact})</td>
@@ -2328,16 +2376,16 @@ const AddTaxiBookings: React.FC = () => {
                 </Transition>
             </div>
             <div className="panel" id="justify_pills">
-                {emp_is_local =='1' || emp_is_outstation =='1'|| emp_is_radio=='1' ?(
-                <div className="text-center">
-                    <h5 className="heading_text font-bold dark:text-white-light ml-2">Add Taxi Booking</h5>
-                </div>
-                 ):(
+                {emp_is_local == '1' || emp_is_outstation == '1' || emp_is_radio == '1' ? (
+                    <div className="text-center">
+                        <h5 className="heading_text font-bold dark:text-white-light ml-2">Add Taxi Booking</h5>
+                    </div>
+                ) : (
                     <div className="p-2">
                         <div>
                             <img src="/assets/images/bookingaccesspage.png" alt="File not available" className="w-full h-full" />
                         </div>
-    
+
                         <div className="flex justify-center">
                             <button className="btn btn-success button_color justify-center" onClick={() => Apierrorpage()}>
                                 {' '}
@@ -2433,7 +2481,7 @@ const AddTaxiBookings: React.FC = () => {
                                                                     className="Select input "
                                                                     // {...register('assessment_code', { required: 'Select the Assessment Code' })}
                                                                     value={Pickupoptions.find((option) => option.value === inputValues.pickupCity)}
-                                                                    onChange={(selectedOption :any) => {
+                                                                    onChange={(selectedOption: any) => {
                                                                         handlePickupChange(selectedOption, 'pickupCity');
                                                                         field.onChange(selectedOption);
                                                                         clearErrors('pickupCity');
@@ -2462,7 +2510,7 @@ const AddTaxiBookings: React.FC = () => {
                                                             onChange={(e) => handleInputChange('taxiType', e.target.value)}
                                                             // onBlur={() => handleInputBlur('taxiType')}
                                                             onInput={(e) => handle}
-                                                            
+
                                                         >
                                                             <option value="">--Select--</option>
                                                             {taxiType.length > 0 &&
@@ -2534,7 +2582,7 @@ const AddTaxiBookings: React.FC = () => {
                                                                         className="Select input text-white-dark"
                                                                         // {...register('assessment_code', { required: 'Select the Assessment Code' })}
                                                                         value={codeoptions.find((option) => option.value === inputValues.assessment_code)}
-                                                                        onChange={(selectedOption :any) => {
+                                                                        onChange={(selectedOption: any) => {
                                                                             handleCodeChange(selectedOption, 'assessment_code');
                                                                             field.onChange(selectedOption);
                                                                             clearErrors('assessment_code');
@@ -2550,7 +2598,39 @@ const AddTaxiBookings: React.FC = () => {
                                                             {reqerrors.assessment_code && <div className="error sm:pl-[calc(-1%+0.5rem)] pl-0 ">{reqerrors.assessment_code}</div>}
                                                         </div>
                                                     </div>
-                                                ) : (
+                                                ) : has_project_code == '1' ?(
+                                                    <div className="flex flex-row items-center w-full gap-4 mt-5">
+                                                        <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                                            Project Code<span className='text-red-500'>*</span>
+                                                        </label>
+                                                        <div className="sm:flex-row flex-col center w-full">
+                                                            <Controller
+                                                                name="assessment_code"
+                                                                control={control}
+                                                                rules={{ required: 'Select the Project Code' }}
+                                                                render={({ field }) => (
+                                                                    <Select
+                                                                        id="assessment_code"
+                                                                        className="Select input text-white-dark"
+                                                                        // {...register('assessment_code', { required: 'Select the Assessment Code' })}
+                                                                        value={codeoptions.find((option) => option.value === inputValues.assessment_code)}
+                                                                        onChange={(selectedOption: any) => {
+                                                                            handleCodeChange(selectedOption, 'assessment_code');
+                                                                            field.onChange(selectedOption);
+                                                                            clearErrors('assessment_code');
+                                                                        }}
+                                                                        options={codeoptions}
+                                                                        isClearable
+                                                                        placeholder="--Select--"
+                                                                        classNamePrefix="select"
+                                                                        styles={selectStyles}
+                                                                    />
+                                                                )}
+                                                            />
+                                                            {reqerrors.assessment_code && <div className="error sm:pl-[calc(-1%+0.5rem)] pl-0 ">{reqerrors.assessment_code}</div>}
+                                                        </div>
+                                                    </div>
+                                                ):(
                                                     <div className="flex flex-row items-center w-full gap-4 mt-5">
                                                         <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                                             Project Code<span className='text-red-500'>*</span>
@@ -2569,9 +2649,9 @@ const AddTaxiBookings: React.FC = () => {
                                                                     handleInputChange('assessment_code', e.target.value);
                                                                     // handleInputChange('bookingReason', e.target.value);
                                                                     clearErrors('assessment_code');
-                                                                }} 
+                                                                }}
                                                                 autoComplete='off'
-                                                                />
+                                                            />
 
                                                             {reqerrors.assessment_code && <div className="error sm:pl-[calc(-1%+0.5rem)] pl-0 ">{reqerrors.assessment_code}</div>}
                                                         </div>
@@ -2593,7 +2673,7 @@ const AddTaxiBookings: React.FC = () => {
                                                                         className="Select input text-white-dark"
                                                                         {...register('assessment_city', { required: 'Select the Assessment City' })}
                                                                         value={options.find((option) => option.value === inputValues.assessment_city)}
-                                                                        onChange={(selectedOption :any) => {
+                                                                        onChange={(selectedOption: any) => {
                                                                             handleCityChange(selectedOption, 'assessment_city');
                                                                             clearErrors('assessment_city');
                                                                             field.onChange(selectedOption);
@@ -2727,28 +2807,53 @@ const AddTaxiBookings: React.FC = () => {
                                                         {/* <div className="error test2 text-danger">{errors.pickupDateTime}</div> */}
                                                     </div>
                                                 </div>
-                                                <div className="flex flex-row items-center w-full gap-4 mt-5">
-                                                    <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                                        Booking Reason/ Comment<span className='text-red-500'>*</span>
-                                                    </label>
-                                                    <div className="sm:flex-row flex-col center w-full">
-                                                        <textarea
-                                                            id="bookingReason"
-                                                            // type="text"
-                                                            placeholder="Reason/Comment For Booking"
-                                                            className="textarea"
-                                                            value={inputValues.bookingReason}
-                                                            onChange={(e) => {
-                                                                const value = e.target.value;
-                                                                // Only allow alphabets and numbers (alphanumeric characters)
-                                                                const alphanumericValue = value.replace(/[^a-zA-Z0-9 ]/g, '');
-                                                                handleInputChange('bookingReason', alphanumericValue);
-                                                            }}
-                                                        // onBlur={() => handleInputBlur('bookingReason')}
-                                                        />
-                                                        {reqerrors.bookingReason && <div className="error sm:pl-[calc(-1%+0.5rem)] pl-0 ">{reqerrors.bookingReason}</div>}
+                                                {admin_id == '13' ? (
+                                                    <div className="flex flex-row items-center w-full gap-4 mt-5">
+                                                        <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                                            Remark<span className='text-red-500'>*</span>
+                                                        </label>
+                                                        <div className="sm:flex-row flex-col center w-full">
+                                                            <textarea
+                                                                id="bookingReason"
+                                                                // type="text"
+                                                                placeholder="Remark"
+                                                                className="textarea"
+                                                                value={inputValues.bookingReason}
+                                                                onChange={(e) => {
+                                                                    const value = e.target.value;
+                                                                    // Only allow alphabets and numbers (alphanumeric characters)
+                                                                    const alphanumericValue = value.replace(/[^a-zA-Z0-9 ]/g, '');
+                                                                    handleInputChange('bookingReason', alphanumericValue);
+                                                                }}
+                                                            // onBlur={() => handleInputBlur('bookingReason')}
+                                                            />
+                                                            {reqerrors.bookingReason && <div className="error sm:pl-[calc(-1%+0.5rem)] pl-0 ">{reqerrors.bookingReason}</div>}
+                                                        </div>
                                                     </div>
-                                                </div>
+                                                ) : (
+                                                    <div className="flex flex-row items-center w-full gap-4 mt-5">
+                                                        <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                                            Booking Reason/ Comment<span className='text-red-500'>*</span>
+                                                        </label>
+                                                        <div className="sm:flex-row flex-col center w-full">
+                                                            <textarea
+                                                                id="bookingReason"
+                                                                // type="text"
+                                                                placeholder="Reason/Comment For Booking"
+                                                                className="textarea"
+                                                                value={inputValues.bookingReason}
+                                                                onChange={(e) => {
+                                                                    const value = e.target.value;
+                                                                    // Only allow alphabets and numbers (alphanumeric characters)
+                                                                    const alphanumericValue = value.replace(/[^a-zA-Z0-9 ]/g, '');
+                                                                    handleInputChange('bookingReason', alphanumericValue);
+                                                                }}
+                                                            // onBlur={() => handleInputBlur('bookingReason')}
+                                                            />
+                                                            {reqerrors.bookingReason && <div className="error sm:pl-[calc(-1%+0.5rem)] pl-0 ">{reqerrors.bookingReason}</div>}
+                                                        </div>
+                                                    </div>
+                                                )}
                                             </div>
                                         </div>
                                         <div>
@@ -2870,7 +2975,7 @@ const AddTaxiBookings: React.FC = () => {
                                                                     className="Select input text-white-dark"
                                                                     // {...register('assessment_code', { required: 'Select the Assessment Code' })}
                                                                     value={Pickupoptions.find((option) => option.value === inputValues.pickupCity2)}
-                                                                    onChange={(selectedOption :any) => {
+                                                                    onChange={(selectedOption: any) => {
                                                                         handlePickupChange1(selectedOption, 'pickupCity2');
                                                                         field.onChange(selectedOption);
                                                                         clearErrors('pickupCity2');
@@ -2934,7 +3039,7 @@ const AddTaxiBookings: React.FC = () => {
                                                         {/* <div className="error test2 text-danger">{errors.pickupLocation2}</div> */}
                                                     </div>
                                                 </div>
-                                               
+
                                                 <div className="flex flex-row items-center w-full gap-4 mt-5">
                                                     <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                                         Drop Location<span className='text-red-500'>*</span>
@@ -2971,7 +3076,7 @@ const AddTaxiBookings: React.FC = () => {
                                                                         className="Select input text-white-dark"
                                                                         // {...register('assessment_code', { required: 'Select the Assessment Code' })}
                                                                         value={codeoptions.find((option) => option.value === inputValues.assessment_code2)}
-                                                                        onChange={(selectedOption :any) => {
+                                                                        onChange={(selectedOption: any) => {
                                                                             handleCodeChange2(selectedOption, 'assessment_code2');
                                                                             field.onChange(selectedOption);
                                                                             clearErrors('assessment_code2');
@@ -2987,7 +3092,40 @@ const AddTaxiBookings: React.FC = () => {
                                                             {reqerrors.assessment_code2 && <div className="error sm:pl-[calc(-1%+0.5rem)] pl-0 ">{reqerrors.assessment_code2}</div>}
                                                         </div>
                                                     </div>
-                                                ) : (
+                                                ) : has_project_code == '1' ?(
+                                                    <div className="flex flex-row items-center w-full gap-4 mt-5">
+                                                    <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                                        Project Code <span className='text-red-500'>*</span>
+                                                    </label>
+                                                    <div className="sm:flex-row flex-col center w-full">
+                                                        <Controller
+                                                            name="assessment_code2"
+                                                            control={control}
+                                                            rules={{ required: 'Select Project Code' }}
+                                                            render={({ field }) => (
+                                                                <Select
+                                                                    id="assessment_code2"
+                                                                    className="Select input text-white-dark"
+                                                                    // {...register('assessment_code', { required: 'Select the Assessment Code' })}
+                                                                    value={codeoptions.find((option) => option.value === inputValues.assessment_code2)}
+                                                                    onChange={(selectedOption: any) => {
+                                                                        handleCodeChange2(selectedOption, 'assessment_code2');
+                                                                        field.onChange(selectedOption);
+                                                                        clearErrors('assessment_code2');
+                                                                    }}
+                                                                    options={codeoptions}
+                                                                    isClearable
+                                                                    placeholder="--Select--"
+                                                                    classNamePrefix="select"
+                                                                    styles={selectStyles}
+                                                                />
+                                                            )}
+                                                        />
+                                                        {reqerrors.assessment_code2 && <div className="error sm:pl-[calc(-1%+0.5rem)] pl-0 ">{reqerrors.assessment_code2}</div>}
+                                                    </div>
+                                                </div>
+                                                ):
+                                                (
                                                     <div className="flex flex-row items-center w-full gap-4 mt-5">
                                                         <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                                             Project Code<span className='text-red-500'>*</span>
@@ -3006,9 +3144,9 @@ const AddTaxiBookings: React.FC = () => {
                                                                     handleInputChange('assessment_code2', e.target.value);
                                                                     // handleInputChange('bookingReason', e.target.value);
                                                                     clearErrors('assessment_code2');
-                                                                }} 
+                                                                }}
                                                                 autoComplete='off'
-                                                                />
+                                                            />
 
                                                             {reqerrors.assessment_code2 && <div className="error sm:pl-[calc(-1%+0.5rem)] pl-0 ">{reqerrors.assessment_code2}</div>}
                                                         </div>
@@ -3106,7 +3244,7 @@ const AddTaxiBookings: React.FC = () => {
                                                                         className="Select input text-white-dark"
                                                                         {...register('assessment_city2', { required: 'Select the Assessment City' })}
                                                                         value={options.find((option) => option.value === inputValues.assessment_city2)}
-                                                                        onChange={(selectedOption:any) => {
+                                                                        onChange={(selectedOption: any) => {
                                                                             handleCityChange2(selectedOption, 'assessment_city2');
                                                                             clearErrors('assessment_city2');
                                                                             field.onChange(selectedOption);
@@ -3124,28 +3262,53 @@ const AddTaxiBookings: React.FC = () => {
                                                         </div>
                                                     </div>
                                                 )}
-                                                <div className="flex flex-row items-center w-full gap-4 mt-5">
-                                                    <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                                        Booking Reason/ Comment<span className='text-red-500'>*</span>
-                                                    </label>
-                                                    <div className="sm:flex-row flex-col center w-full">
-                                                        <textarea
-                                                            id="bookingReason"
-                                                            // type="text"
-                                                            placeholder="Reason/Comment For Booking"
-                                                            className="textarea"
-                                                            value={inputValues.bookingReason2}
-                                                            onChange={(e) => {
-                                                                const value = e.target.value;
-                                                                // Only allow alphabets and numbers (alphanumeric characters)
-                                                                const alphanumericValue = value.replace(/[^a-zA-Z0-9 ]/g, '');
-                                                                handleInputChange('bookingReason2', alphanumericValue);
-                                                            }}
-                                                        // onBlur={() => handleInputBlur('bookingReason2')}
-                                                        />
-                                                        {reqerrors.bookingReason2 && <div className="error sm:pl-[calc(-1%+0.5rem)] pl-0 ">{reqerrors.bookingReason2}</div>}
+                                                {admin_id == '13' ? (
+                                                    <div className="flex flex-row items-center w-full gap-4 mt-5">
+                                                        <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                                            Remark<span className='text-red-500'>*</span>
+                                                        </label>
+                                                        <div className="sm:flex-row flex-col center w-full">
+                                                            <textarea
+                                                                id="bookingReason"
+                                                                // type="text"
+                                                                placeholder="Remark"
+                                                                className="textarea"
+                                                                value={inputValues.bookingReason2}
+                                                                onChange={(e) => {
+                                                                    const value = e.target.value;
+                                                                    // Only allow alphabets and numbers (alphanumeric characters)
+                                                                    const alphanumericValue = value.replace(/[^a-zA-Z0-9 ]/g, '');
+                                                                    handleInputChange('bookingReason2', alphanumericValue);
+                                                                }}
+                                                            // onBlur={() => handleInputBlur('bookingReason2')}
+                                                            />
+                                                            {reqerrors.bookingReason2 && <div className="error sm:pl-[calc(-1%+0.5rem)] pl-0 ">{reqerrors.bookingReason2}</div>}
+                                                        </div>
                                                     </div>
-                                                </div>
+                                                ) : (
+                                                    <div className="flex flex-row items-center w-full gap-4 mt-5">
+                                                        <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                                            Booking Reason/ Comment<span className='text-red-500'>*</span>
+                                                        </label>
+                                                        <div className="sm:flex-row flex-col center w-full">
+                                                            <textarea
+                                                                id="bookingReason"
+                                                                // type="text"
+                                                                placeholder="Reason/Comment For Booking"
+                                                                className="textarea"
+                                                                value={inputValues.bookingReason2}
+                                                                onChange={(e) => {
+                                                                    const value = e.target.value;
+                                                                    // Only allow alphabets and numbers (alphanumeric characters)
+                                                                    const alphanumericValue = value.replace(/[^a-zA-Z0-9 ]/g, '');
+                                                                    handleInputChange('bookingReason2', alphanumericValue);
+                                                                }}
+                                                            // onBlur={() => handleInputBlur('bookingReason2')}
+                                                            />
+                                                            {reqerrors.bookingReason2 && <div className="error sm:pl-[calc(-1%+0.5rem)] pl-0 ">{reqerrors.bookingReason2}</div>}
+                                                        </div>
+                                                    </div>
+                                                )}
                                             </div>
                                         </div>
                                         <div>
@@ -3267,7 +3430,7 @@ const AddTaxiBookings: React.FC = () => {
                                                                     className="Select input text-white-dark"
                                                                     // {...register('assessment_code', { required: 'Select the Assessment Code' })}
                                                                     value={Pickupoptions.find((option) => option.value === inputValues.pickupCity3)}
-                                                                    onChange={(selectedOption:any) => {
+                                                                    onChange={(selectedOption: any) => {
                                                                         handlePickupChange3(selectedOption, 'pickupCity3');
                                                                         field.onChange(selectedOption);
                                                                         clearErrors('pickupCity3');
@@ -3319,7 +3482,7 @@ const AddTaxiBookings: React.FC = () => {
                                                                         className="Select input text-white-dark"
                                                                         // {...register('assessment_code', { required: 'Select the Assessment Code' })}
                                                                         value={codeoptions.find((option) => option.value === inputValues.assessment_code3)}
-                                                                        onChange={(selectedOption:any) => {
+                                                                        onChange={(selectedOption: any) => {
                                                                             handleCodeChange3(selectedOption, 'assessment_code3');
                                                                             field.onChange(selectedOption);
                                                                             clearErrors('assessment_code3');
@@ -3354,9 +3517,9 @@ const AddTaxiBookings: React.FC = () => {
                                                                     handleInputChange('assessment_code3', e.target.value);
                                                                     // handleInputChange('bookingReason', e.target.value);
                                                                     clearErrors('assessment_code3');
-                                                                }} 
+                                                                }}
                                                                 autoComplete='off'
-                                                                />
+                                                            />
 
                                                             {reqerrors.assessment_code3 && <div className="error sm:pl-[calc(-1%+0.5rem)] pl-0 ">{reqerrors.assessment_code3}</div>}
                                                         </div>
@@ -3424,28 +3587,53 @@ const AddTaxiBookings: React.FC = () => {
                                                         {reqerrors.pickupDateTime3 && <div className="error sm:pl-[calc(-1%+0.5rem)] pl-0 ">{reqerrors.pickupDateTime3}</div>}
                                                     </div>
                                                 </div>
-                                                <div className="flex flex-row items-center w-full gap-4 mt-5">
-                                                    <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                                        Booking Reason/ Comment<span className='text-red-500'>*</span>
-                                                    </label>
-                                                    <div className="sm:flex-row flex-col center w-full">
-                                                        <textarea
-                                                            id="bookingReason"
-                                                            // type="text"
-                                                            placeholder="Reason/Comment For Booking"
-                                                            className="textarea"
-                                                            value={inputValues.bookingReason3}
-                                                            onChange={(e) => {
-                                                                const value = e.target.value;
-                                                                // Only allow alphabets and numbers (alphanumeric characters)
-                                                                const alphanumericValue = value.replace(/[^a-zA-Z0-9 ]/g, '');
-                                                                handleInputChange('bookingReason3', alphanumericValue);
-                                                            }}
-                                                        // onBlur={() => handleInputBlur('bookingReason2')}
-                                                        />
-                                                        {reqerrors.bookingReason3 && <div className="error sm:pl-[calc(-1%+0.5rem)] pl-0 ">{reqerrors.bookingReason3}</div>}
+                                                {admin_id == "13" ? (
+                                                    <div className="flex flex-row items-center w-full gap-4 mt-5">
+                                                        <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                                            Remark<span className='text-red-500'>*</span>
+                                                        </label>
+                                                        <div className="sm:flex-row flex-col center w-full">
+                                                            <textarea
+                                                                id="bookingReason"
+                                                                // type="text"
+                                                                placeholder="Remark"
+                                                                className="textarea"
+                                                                value={inputValues.bookingReason3}
+                                                                onChange={(e) => {
+                                                                    const value = e.target.value;
+                                                                    // Only allow alphabets and numbers (alphanumeric characters)
+                                                                    const alphanumericValue = value.replace(/[^a-zA-Z0-9 ]/g, '');
+                                                                    handleInputChange('bookingReason3', alphanumericValue);
+                                                                }}
+                                                            // onBlur={() => handleInputBlur('bookingReason2')}
+                                                            />
+                                                            {reqerrors.bookingReason3 && <div className="error sm:pl-[calc(-1%+0.5rem)] pl-0 ">{reqerrors.bookingReason3}</div>}
+                                                        </div>
                                                     </div>
-                                                </div>
+                                                ) : (
+                                                    <div className="flex flex-row items-center w-full gap-4 mt-5">
+                                                        <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                                            Booking Reason/ Comment<span className='text-red-500'>*</span>
+                                                        </label>
+                                                        <div className="sm:flex-row flex-col center w-full">
+                                                            <textarea
+                                                                id="bookingReason"
+                                                                // type="text"
+                                                                placeholder="Reason/Comment For Booking"
+                                                                className="textarea"
+                                                                value={inputValues.bookingReason3}
+                                                                onChange={(e) => {
+                                                                    const value = e.target.value;
+                                                                    // Only allow alphabets and numbers (alphanumeric characters)
+                                                                    const alphanumericValue = value.replace(/[^a-zA-Z0-9 ]/g, '');
+                                                                    handleInputChange('bookingReason3', alphanumericValue);
+                                                                }}
+                                                            // onBlur={() => handleInputBlur('bookingReason2')}
+                                                            />
+                                                            {reqerrors.bookingReason3 && <div className="error sm:pl-[calc(-1%+0.5rem)] pl-0 ">{reqerrors.bookingReason3}</div>}
+                                                        </div>
+                                                    </div>
+                                                )}
                                                 {has_assessment_codes && (
                                                     <div className="flex flex-row items-center w-full gap-4 mt-5">
                                                         <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
@@ -3462,7 +3650,7 @@ const AddTaxiBookings: React.FC = () => {
                                                                         className="Select input text-white-dark"
                                                                         {...register('assessment_city3', { required: 'Select the Assessment City' })}
                                                                         value={options.find((option) => option.value === inputValues.assessment_city3)}
-                                                                        onChange={(selectedOption:any) => {
+                                                                        onChange={(selectedOption: any) => {
                                                                             handleCityChange3(selectedOption, 'assessment_city3');
                                                                             clearErrors('assessment_city3');
                                                                             field.onChange(selectedOption);

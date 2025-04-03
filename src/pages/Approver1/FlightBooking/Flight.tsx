@@ -1,7 +1,7 @@
 import { Tab } from '@headlessui/react';
 import React, { Fragment, useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
-import { useNavigate } from 'react-router-dom';
+import { Await, useNavigate } from 'react-router-dom';
 import { setPageTitle } from '../../../store/themeConfigSlice';
 import { DataTable, DataTableSortStatus } from 'mantine-datatable';
 import { formatDate } from '@fullcalendar/core';
@@ -16,6 +16,7 @@ import * as XLSX from 'xlsx';
 import IconX from '../../../components/Icon/IconX';
 import useAuth from '../../UseAuth';
 import { BackgroundImage } from '@mantine/core';
+import Employee from '../../Admin/Employee';
 interface InputState {
     fromdate: string;
     todate: string;
@@ -106,7 +107,7 @@ const Flight: React.FC = () => {
     const [pendingRecords, setPendingRecords] = useState<RowData[]>([]);
     const [billunpaidRecords, setBillunpaidRecords] = useState<RowData[]>([]);
     const [billpaidRecords, setBillpaidRecords] = useState<RowData[]>([]);
-    const [policydata, setPolicyData] = useState<TravelPolicy[]>([]);
+    const [EmployeePolicy, setEmployeePolicy] = useState<any[]>([]);
 
     const [assignedrecordsData, setAssignedRecordsData] = useState<RowData[]>([]);
     const [unassignedrecordsData, setUnassignedRecordsData] = useState<RowData[]>([]);
@@ -124,7 +125,7 @@ const Flight: React.FC = () => {
     const [search, setSearch] = useState('');
     const [sortStatus, setSortStatus] = useState<DataTableSortStatus>({ columnAccessor: 'booking_datetime', direction: 'desc' });
     const [JourneysortStatus, setJourneySortStatus] = useState<DataTableSortStatus>({ columnAccessor: 'departure_date', direction: 'asc' });
-    const access_token = localStorage.getItem('approver1_access_token');
+    const access_token = localStorage.getItem('approver1_access_token')||"";
     const [modal1, setModal1] = useState(false);
     const currentRole = localStorage.getItem('currentRole');
     const storedThemeColor = localStorage.getItem(`${currentRole}_colors`);
@@ -913,9 +914,9 @@ const Flight: React.FC = () => {
     try {
         const formData = new URLSearchParams();
         const id =rowData.id;
-        console.log(id);
+        // console.log(id);
         formData.append('booking_id', id);
-
+        // console.log(formData.toString())
         const response = await fetch(`${API_BASE_URL}/policies/getFlightAllBudgetPolicyByBooking`, {
             method: 'POST',
             headers: {
@@ -926,48 +927,30 @@ const Flight: React.FC = () => {
 
         const responseData = await response.json();
         const Data = responseData.response.Policies;
-        setPolicyData(Data);
-        console.log(Data);
+        // console.log(Data);
+        setEmployeePolicy(Data);
+        handleAccept(rowData, Data)
+        
     } catch {
 
     }
 }
 
-// const Travelpolicy =`
-// <span style="color: green;">Are you sure you want to approve this flight booking?</span><br/><span style="color:blue;">Booking ID: ${reference_no}</span>
-// <table style="width:100%; border-collapse: collapse; border: 1px solid #ccc;">
-//         <thead>
-//           <tr style="background-color: #f2f2f2;">
-//             <th style="border: 1px solid #ddd; padding: 8px;">Sr NO</th>
-//             <th style="border: 1px solid #ddd; padding: 8px;">Name</th>
-//             <th style="border: 1px solid #ddd; padding: 8px;">Budget</th>
-//             <th style="border: 1px solid #ddd; padding: 8px;">Budget</th>
-//           </tr>
-//         </thead>
-//         <tbody>
-//           ${policydata
-//             .map(
-//               (item) => `
-//             <tr>
-//             //   <td style="border: 1px solid #ddd; padding: 8px;"></td>
-//             //   <td style="border: 1px solid #ddd; padding: 8px;">${item.people_name}</td>
-//             //   <td style="border: 1px solid #ddd; padding: 8px;">${item.flight_budget}</td>
-//             </tr>
-//           `
-//             )
-//             .join("")}
-//         </tbody>
-//       </table>`;
+
+
     //Accept Bookings
     const [acceptIds, setAcceptIds] = useState<string[]>([]);
     const [hiddenIds, setHiddenIds] = useState<string[]>([]);
 
     // Function to handle acceptance request
-    const handleAccept = async (rowData: RowData) => {
+    const handleAccept = async (rowData: RowData, Data :any) => {
         try {
+         
+            // console.log(Data)
             if (access_token) {
                 const reference_no = rowData.reference_no;
                 const id = rowData.id;
+                
                 const formData = new URLSearchParams();
                 const send_sms = '1';
                 const send_email = '1';
@@ -977,16 +960,48 @@ const Flight: React.FC = () => {
                 formData.append('send_email', send_email);
                 // console.log(formData.toString());
                 // Show confirmation dialog
+               const rasied_by = rowData.created_type;
+                const Travelpolicy = rasied_by == "Employee" ?
+                `
+                <span style="color: green;">Are you sure you want to approve this flight booking?</span><br/><span style="color:blue;">Booking ID: ${reference_no}</span>
                 
+                <table style="width:100%; border-collapse: collapse; border: 1px solid #ccc;margin-top:2px;">
+                        <thead>
+                        <tr style="background-color: #f2f2f2;">
+                            <th style="border: 1px solid #ddd; padding: 2px;">Sr No.</th>
+                            <th style="border: 1px solid #ddd; padding: 2px;">Name</th>
+                            <th style="border: 1px solid #ddd; padding: 2px;">Budget</th>
+                            <th style="border: 1px solid #ddd; padding: 2px;">Class Allowed</th>
+                            <th style="border: 1px solid #ddd; padding: 2px;">Flight Type</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        ${Data
+                            .map(
+                            (item:any ,index :any) => `
+                            <tr style="color:black;">
+                            <td style="border: 1px solid #ddd; padding: 2px;font-size :10px;">${index+1}</td>
+                            <td style="border: 1px solid #ddd; padding: 2px;font-size :10px;">${item.people_name}</td>
+                            <td style="border: 1px solid #ddd; padding: 2px;font-size :10px;">${item.flight_budget}</td>
+                            <td style="border: 1px solid #ddd; padding: 2px;font-size :10px;">${item.class_name}</td>
+                            <td style="border: 1px solid #ddd; padding: 2px;font-size :10px;">${item.flight_trip_type}</td>
+                            </tr>
+                        `
+                            )
+                            .join("")}
+                        </tbody>
+                </table>
+                `:` <span style="color: green;">Are you sure you want to approve this flight booking?</span><br/><span style="color:blue;">Booking ID: ${reference_no}</span>`;
                 const confirmation = await Swal.fire({
                     title: 'Approve Booking',
                     // text: 'Are you sure you want to approve this taxi booking?',
-                    html: `<span style="color: green;">Are you sure you want to approve this flight booking?</span><br/><span style="color:blue;">Booking ID: ${reference_no}</span>`,
+                    html: Travelpolicy,
                     showCancelButton: true,
                     confirmButtonColor: '#008000',
                     cancelButtonColor: '#3085d6',
                     confirmButtonText: 'Yes!',
                     customClass: 'sweet-alerts',
+                    width: "450px", 
                 });
 
                 if (confirmation.isConfirmed) {
@@ -1046,13 +1061,20 @@ const Flight: React.FC = () => {
         }
     };
 
+    // const Approve = (rowData:RowData)=>{
+    //     setPolicyData([]);
+    //     TravelPolicy(rowData);
+    //     if(policydata.length>0){
+    //         handleAccept(rowData);
+    //     }
+    // }
     // Function to render accept button with proper status
     const renderAcceptButton = (rowData: RowData) => {
         const id = rowData.id;
         const isAccepted = acceptIds.includes(id);
         const isHidden = hiddenIds.includes(id);
         const isApproved = rowData.status_company === 'Approved';
-
+        
         if (isHidden || isApproved) {
             return null; // Render nothing if ID is in hiddenIds or status_company is 'approved'
         }
@@ -1060,7 +1082,7 @@ const Flight: React.FC = () => {
         return isAccepted ? (
             <p style={{ color: 'blue' }}>Approved</p>
         ) : (
-            <button className="btn btn-success datatable-icon success" onClick={() =>{handleAccept(rowData),TravelPolicy(rowData)}}>
+            <button className="btn btn-success datatable-icon success" onClick={() =>{TravelPolicy(rowData)}}>
                 Approve
             </button>
         );
@@ -1996,6 +2018,7 @@ const Flight: React.FC = () => {
                                                             sortable: false,
                                                             render: (rowData) => {
                                                                 const isMobileView = window.innerWidth <= 768;
+                                                            
                                                                 if (has_auth_level === '1') {
                                                                     return isMobileView ? (
                                                                         <div className="table-row">

@@ -20,37 +20,37 @@ interface Passenger {
     id_proof_no: string;
     bus_budget: string;
     bus_eligibilty: string;
-    designation_name:string;
-    id:string;
+    designation_name: string;
+    id: string;
     // Add other properties if needed
 }
 interface PackageData {
     last_reject_reason: string;
-    reference_no:string;
-    bus_type_priority_1:string;
-    bus_type_priority_2:string;
-    bus_type_priority_3:string;
-    pickup_city:string;
-    drop_city:string;
-    boarding_point:string;
-    created_type:string;
-    assessment_code:string;
-    reason_of_booking:string;
-    user_name:string;
-    user_contact:string;
-    comment_client:string;
-    taxi_model_name:string;
-    taxivaxi_comment:string;
-    spoc_cancel_reason:string;
-    bus_type_allocated:string;
-    operator_name:string;
-    ticket_number:string;
-    pnr_number:string;
-    boarding_point_taxivaxi:string;
-    operator_contact:string;
-    pickup_datetime_taxivaxi:string;
-    invoice_created:string;
-    employee_cancel_date:string;
+    reference_no: string;
+    bus_type_priority_1: string;
+    bus_type_priority_2: string;
+    bus_type_priority_3: string;
+    pickup_city: string;
+    drop_city: string;
+    boarding_point: string;
+    created_type: string;
+    assessment_code: string;
+    reason_of_booking: string;
+    user_name: string;
+    user_contact: string;
+    comment_client: string;
+    taxi_model_name: string;
+    taxivaxi_comment: string;
+    spoc_cancel_reason: string;
+    bus_type_allocated: string;
+    operator_name: string;
+    ticket_number: string;
+    pnr_number: string;
+    boarding_point_taxivaxi: string;
+    operator_contact: string;
+    pickup_datetime_taxivaxi: string;
+    invoice_created: string;
+    employee_cancel_date: string;
     taxivaxi_reject_time: string;
     last_reject_date: string;
     auth_reject_time: string;
@@ -58,7 +58,7 @@ interface PackageData {
     pickup_datetime: string;
     is_assign: number;
     is_invoice: number;
-    employee_cancel_reason:string;
+    employee_cancel_reason: string;
     invoice_status_str: string;
     bus_mgmt_fee: string;
     booking_status: string;
@@ -108,8 +108,8 @@ interface InputState {
     Comment: string;
 }
 interface TravelPolicy {
-    bus_budget:string;
-    bus_eligibilty:string;
+    bus_budget: string;
+    bus_eligibilty: string;
 }
 const ActiveUnassignBusDetail: React.FC = () => {
     useAuth();
@@ -132,14 +132,14 @@ const ActiveUnassignBusDetail: React.FC = () => {
     const [reference, setReference] = useState('');
     const [invoice, setInvoice] = useState('');
     const navigate = useNavigate();
-    const has_auth_level =localStorage.getItem('admin_has_auth_level')||'';
+    const has_auth_level = localStorage.getItem('admin_has_auth_level') || '';
     const [userFeedback, setuserfeedback] = useState<FeedbackDetails[]>([])
     const [loading, setLoading] = useState(true); // State to track loading
     const [InputValues, setInputValues] = useState<InputState>({
         Comment: '',
     });
     const handleInputChange = (field: string, value: any) => {
-        
+
         setInputValues((prevValues) => ({ ...prevValues, [field]: value }));
     };
     const [currentBookingIndex, setCurrentBookingIndex] = useState(index);
@@ -148,15 +148,16 @@ const ActiveUnassignBusDetail: React.FC = () => {
     const [Ticket, setTicket] = useState('');
     const [BookingStatus, setBookingStatus] = useState('');
     const user_type = localStorage.getItem('userRole');
-    const [Apierror , setApierror] =useState('');
+    const [Apierror, setApierror] = useState('');
     const currentRole = localStorage.getItem('currentRole');
-    const storedThemeColor=localStorage.getItem(`${currentRole}_colors`);
+    const Admin_id = localStorage.getItem(`${currentRole}_admin_id`);
+    const storedThemeColor = localStorage.getItem(`${currentRole}_colors`);
     if (storedThemeColor) {
         const themeColor = JSON.parse(storedThemeColor);
         document.documentElement.style.setProperty('--variable--body--maincolor', themeColor.Body["main color"]);
         document.documentElement.style.setProperty('--variable--body--text2', themeColor.Body["textColor2"]);
         document.documentElement.style.setProperty('--variable--body--hovercolor', themeColor.Body["Hover-color"]);
-      }
+    }
     // const bookingIds = id;
     // console.log(bookingIds);
     useEffect(() => {
@@ -256,7 +257,7 @@ const ActiveUnassignBusDetail: React.FC = () => {
         const fetchData = async () => {
             try {
                 setLoading(true);
-                if (access_token && user_type ) {
+                if (access_token && user_type) {
                     const booking_id: any = paramsId.id;
 
                     const formData = new URLSearchParams();
@@ -277,7 +278,7 @@ const ActiveUnassignBusDetail: React.FC = () => {
                     }
 
                     const responseData = await response.json();
-                    if(responseData.success == '0'){
+                    if (responseData.success == '0') {
                         setApierror(responseData.error);
                         console.log(responseData.error)
                     }
@@ -587,15 +588,15 @@ const ActiveUnassignBusDetail: React.FC = () => {
 
 
         // Booking Date
-       
+
         steps.push(
             <div className="timeline-step timeline" key="booking">
-                <FontAwesomeIcon icon={faCheckCircle} fill='Green' className='color-text'style={{ height: '30px' }} />
+                <FontAwesomeIcon icon={faCheckCircle} fill='Green' className='color-text' style={{ height: '30px' }} />
                 <div className="timeline-circle color-text mt-2">Booking Initiated</div>
                 <div className="timeline-text">{formatDate(Data?.booking_datetime || 'NA')}</div>
             </div>
         );
-    
+
         // Arrow and Icon for Pending for Approval
         if (BookingStatus === 'Pending for Approval') {
             steps.push(
@@ -609,22 +610,22 @@ const ActiveUnassignBusDetail: React.FC = () => {
                 </div>
             );
         }
-  if ((BookingStatus === 'Approved' || BookingStatus =='Booking Requested' )&& has_auth_level ==='0' ) {
-        steps.push(
-            <div className="timeline-step " key="pending-approval">
-                <div className="timeline-arrow" style={{ backgroundColor: 'orange' }}></div>
-                <div className="timeline">
-                    <FontAwesomeIcon icon={faExclamationCircle} fill="orange" style={{ height: '30px', color: 'orange' }} />
-                    <div className="timeline-circle mt-2 ml-2" style={{ color: 'orange' }}>
-                        Pending from  Vendor 
+        if ((BookingStatus === 'Approved' || BookingStatus == 'Booking Requested') && has_auth_level === '0') {
+            steps.push(
+                <div className="timeline-step " key="pending-approval">
+                    <div className="timeline-arrow" style={{ backgroundColor: 'orange' }}></div>
+                    <div className="timeline">
+                        <FontAwesomeIcon icon={faExclamationCircle} fill="orange" style={{ height: '30px', color: 'orange' }} />
+                        <div className="timeline-circle mt-2 ml-2" style={{ color: 'orange' }}>
+                            Pending from  Vendor
+                        </div>
+                        <div className="timeline-text">Pending</div>
                     </div>
-                    <div className="timeline-text">Pending</div>
                 </div>
-            </div>
-        );
-    }
+            );
+        }
         // Approved Date with Icon and Arrow
-        if ((BookingStatus === 'Approved' || BookingStatus === 'Assigned' || BookingStatus === 'Invoice Cancelled'|| BookingStatus === 'Rejected By Vendor' || BookingStatus === 'Accepted By Vendor')&& has_auth_level=='1') {
+        if ((BookingStatus === 'Approved' || BookingStatus === 'Assigned' || BookingStatus === 'Invoice Cancelled' || BookingStatus === 'Rejected By Vendor' || BookingStatus === 'Accepted By Vendor') && has_auth_level == '1') {
             steps.push(
 
                 <div className="timeline-step" key="approved">
@@ -634,8 +635,8 @@ const ActiveUnassignBusDetail: React.FC = () => {
                         <FontAwesomeIcon icon={faCheckCircle} fill='Green' style={{ height: '30px', color: 'orange' }} />
                         <div className="timeline-circle mt-2 ml-2" style={{ color: 'orange' }}>Booking Approved</div>
                         <div className="timeline-text">{Data?.auth_accept_time === '0000-00-00 00:00:00' || Data?.auth_accept_time === 'NA' || Data?.auth_accept_time === null
-                                                                                ? 'NA'
-                                                                                : formatDate(Data?.auth_accept_time||'')}</div>
+                            ? 'NA'
+                            : formatDate(Data?.auth_accept_time || '')}</div>
                     </div>
                 </div>
             );
@@ -651,15 +652,15 @@ const ActiveUnassignBusDetail: React.FC = () => {
                         <FontAwesomeIcon icon={faCancel} fill='red' style={{ height: '25px', color: 'red' }} />
                         <div className="timeline-circle timeline mt-2 ml-2" style={{ color: 'Red' }}>Rejected By Vendor</div>
                         <div className="timeline-text">{Data?.taxivaxi_reject_time === '0000-00-00 00:00:00' || Data?.taxivaxi_reject_time === 'NA' || Data?.taxivaxi_reject_time === null
-                                                                                ? 'NA'
-                                                                                : formatDate(Data?.taxivaxi_reject_time||'')}</div>
+                            ? 'NA'
+                            : formatDate(Data?.taxivaxi_reject_time || '')}</div>
                     </div>
                 </div>
             );
         }
 
         // Accepted by Cotrav Date with Icon and Arrow
-        if (BookingStatus === 'Accepted By Vendor' || BookingStatus === 'Assigned'|| BookingStatus === 'Invoice Cancelled') {
+        if (BookingStatus === 'Accepted By Vendor' || BookingStatus === 'Assigned' || BookingStatus === 'Invoice Cancelled') {
             steps.push(
                 <div className="timeline-step" key="accepted-by-cotrav">
                     <div className="timeline-arrow" style={{ backgroundColor: "green" }}></div>
@@ -667,8 +668,8 @@ const ActiveUnassignBusDetail: React.FC = () => {
                         <FontAwesomeIcon icon={faCheckCircle} fill='Green' style={{ height: '30px', color: 'blue' }} />
                         <div className="timeline-circle timeline mt-2 ml-2" style={{ color: 'Blue' }}>Accepted By Vendor</div>
                         <div className="timeline-text">{Data?.taxivaxi_accept_time === '0000-00-00 00:00:00' || Data?.taxivaxi_accept_time === 'NA' || Data?.taxivaxi_accept_time === null
-                                                                                ? 'NA'
-                                                                                : formatDate(Data?.taxivaxi_accept_time||'')}</div>
+                            ? 'NA'
+                            : formatDate(Data?.taxivaxi_accept_time || '')}</div>
                     </div>
                 </div>
             );
@@ -687,7 +688,7 @@ const ActiveUnassignBusDetail: React.FC = () => {
             );
         }
         // Cancelled by SPOC Date with Icon and Arrow
-        if (BookingStatus === 'Cancelled By SPOC' ) {
+        if (BookingStatus === 'Cancelled By SPOC') {
             steps.push(
                 <div className="timeline-step" key="cancelled-by-spoc">
                     <div className="timeline-arrow" style={{ backgroundColor: "red" }}></div>
@@ -696,8 +697,8 @@ const ActiveUnassignBusDetail: React.FC = () => {
                         <FontAwesomeIcon icon={faCancel} fill='red' style={{ height: '25px', color: 'red' }} />
                         <div className="timeline-circle timeline mt-2 ml-2" style={{ color: 'Red' }}>Cancelled By Spoc</div>
                         <div className="timeline-text">{Data?.spoc_cancel_date === '0000-00-00 00:00:00' || Data?.spoc_cancel_date === 'NA' || Data?.spoc_cancel_date === null
-                                                                                ? 'NA'
-                                                                                : formatDate(Data?.spoc_cancel_date||'')}</div>
+                            ? 'NA'
+                            : formatDate(Data?.spoc_cancel_date || '')}</div>
                     </div>
                 </div>
             );
@@ -714,8 +715,8 @@ const ActiveUnassignBusDetail: React.FC = () => {
                         <FontAwesomeIcon icon={faCancel} fill='red' style={{ height: '25px', color: 'red' }} />
                         <div className="timeline-circle timeline mt-2 ml-2" style={{ color: 'red' }}>Rejected By Approver</div>
                         <div className="timeline-text">{Data?.auth_reject_time === '0000-00-00 00:00:00' || Data?.auth_reject_time === 'NA' || Data?.auth_reject_time === null
-                                                                                ? 'NA'
-                                                                                : formatDate(Data?.auth_reject_time||'')}</div>
+                            ? 'NA'
+                            : formatDate(Data?.auth_reject_time || '')}</div>
                     </div>
                 </div>
             );
@@ -734,7 +735,7 @@ const ActiveUnassignBusDetail: React.FC = () => {
                 </div>
             );
         }
- if (BookingStatus === 'Cancelled By Employee' ) {
+        if (BookingStatus === 'Cancelled By Employee') {
             steps.push(
                 <div className="timeline-step" key="cancelled-by-spoc">
                     <div className="timeline-arrow" style={{ backgroundColor: 'red' }}></div>
@@ -745,31 +746,31 @@ const ActiveUnassignBusDetail: React.FC = () => {
                             Cancelled By Employee
                         </div>
                         <div className="timeline-text">{Data?.employee_cancel_date === '0000-00-00 00:00:00' || Data?.employee_cancel_date === 'NA' || Data?.employee_cancel_date === null
-                                                                                ? 'NA'
-                                                                                : formatDate(Data?.employee_cancel_date||'')}</div>
+                            ? 'NA'
+                            : formatDate(Data?.employee_cancel_date || '')}</div>
                     </div>
                 </div>
             );
         }
         return steps;
     };
-    const Apierrorpage =()=>{
+    const Apierrorpage = () => {
         navigate(`/Admin/Bus`);
     }
-    const [copied,setcopied] =useState(false);
+    const [copied, setcopied] = useState(false);
     const copyToClipboard = () => {
-        const employeeNames = passengerData.map(passengerData =>`${passengerData.people_name}(${passengerData.people_cid})`).join(", ");
+        const employeeNames = passengerData.map(passengerData => `${passengerData.people_name}(${passengerData.people_cid})`).join(", ");
 
-        let details=
-        `Booking ID :${Data?.reference_no}
+        let details =
+            `Booking ID :${Data?.reference_no}
         Booking Status : ${Data?.booking_status}
         Pickup City: ${Data?.pickup_city}
         Drop City:${Data?.drop_city}
         Boarding Point: ${Data?.boarding_point}
-        Pickup Date | Time: ${formatDate(Data?.date_of_journey||'')}
+        Pickup Date | Time: ${formatDate(Data?.date_of_journey || '')}
         Employee Details:  ${employeeNames}`;
-        if(Data?.booking_status==='Assigned'){
-        details +=`
+        if (Data?.booking_status === 'Assigned') {
+            details += `
         Bus Type: ${Data?.bus_type_allocated}
         Ticket Number : ${Data?.ticket_number}
         PNR Number: ${Data?.pnr_number}
@@ -777,17 +778,17 @@ const ActiveUnassignBusDetail: React.FC = () => {
 
         `;
         }
-            
-        
-       
-    
+
+
+
+
         if (navigator.clipboard) {
             navigator.clipboard.writeText(details.trim())
             setcopied(true)
             setTimeout(() => {
                 setcopied(false);
-              }, 2000); 
-               
+            }, 2000);
+
         } else {
             // Fallback method for older browsers
             const textArea = document.createElement("textarea");
@@ -799,12 +800,12 @@ const ActiveUnassignBusDetail: React.FC = () => {
             setcopied(true)
             setTimeout(() => {
                 setcopied(false);
-              }, 2000); 
+            }, 2000);
             // alert("📋 Booking details copied!");
         }
     };
-     //Travel Policy
-     const TravelPolicy = async (id: string) => {
+    //Travel Policy
+    const TravelPolicy = async (id: string) => {
         try {
             const formData = new URLSearchParams();
             // // const id ='13573';
@@ -831,21 +832,21 @@ const ActiveUnassignBusDetail: React.FC = () => {
         <div className="panel">
             {Company.length > 0 && Company[0].status === '2' && renderNavigationButtons()}
             <div className='flex flex-wrap justify-center '>
-            {(Apierror == 'You are not authorized to view or manage this booking.' || Apierror =='No Result Found') &&(
-                     <div className='p-2'>
-                     <div>
-                     <img src="/assets/images/Access Denied-05.png" alt="File not available" className="w-full h-full" />
-                     </div>
+                {(Apierror == 'You are not authorized to view or manage this booking.' || Apierror == 'No Result Found') && (
+                    <div className='p-2'>
+                        <div>
+                            <img src="/assets/images/Access Denied-05.png" alt="File not available" className="w-full h-full" />
+                        </div>
                         {/* <div className='flex justify-center pt-10'>
                         <h6 style={{color:'red',fontSize:'20px'}}>Access Denied</h6>
                         </div>
                         <p style={{fontSize:'16px'}}>{Apierror}</p>  */}
                         <div className='flex justify-center'>
-                        <button className='btn btn-success button_color justify-center' onClick={()=>Apierrorpage()} > GO BACK</button>
+                            <button className='btn btn-success button_color justify-center' onClick={() => Apierrorpage()} > GO BACK</button>
                         </div>
                     </div>
                 )}
-              
+
             </div>
             <div>
                 {Data && (
@@ -881,7 +882,7 @@ const ActiveUnassignBusDetail: React.FC = () => {
                                                         <IconX />
                                                     </button>
                                                 </div>
-                                                <hr/>
+                                                <hr />
                                                 <div className="p-5 space-y-5">
                                                     <div className="overflow-x-auto">
                                                         <table className="table-auto w-full border-collapse border border-gray-300">
@@ -1058,8 +1059,8 @@ const ActiveUnassignBusDetail: React.FC = () => {
                                                         {policydata.map((Policy, index) => (
                                                             <tr key={index} className="hover:bg-gray-50">
                                                                 <td className="border border-gray-300 text-xs px-4 py-2">{index + 1}</td>
-                                                                <td className="border border-gray-300 text-xs px-4 py-2">{Policy.bus_eligibilty ||"NA"}</td>
-                                                                <td className="border border-gray-300 text-xs px-4 py-2">{Policy.bus_budget||"NA"}</td>
+                                                                <td className="border border-gray-300 text-xs px-4 py-2">{Policy.bus_eligibilty || "NA"}</td>
+                                                                <td className="border border-gray-300 text-xs px-4 py-2">{Policy.bus_budget || "NA"}</td>
                                                             </tr>
                                                         ))}
                                                     </tbody>
@@ -1090,42 +1091,42 @@ const ActiveUnassignBusDetail: React.FC = () => {
                         </div>
                     ) : (
                         <div>
-                             <div className='flex flex-wrap justify-center'>
-                                 <div className="timeline-container lg:p-5 sm:p-2 md:p-3 mt-1">{renderTimeline()}</div>
-                                </div>
-                                <div className="grid grid-cols-2 ">
-                                    <div className='ml-6'>
+                            <div className='flex flex-wrap justify-center'>
+                                <div className="timeline-container lg:p-5 sm:p-2 md:p-3 mt-1">{renderTimeline()}</div>
+                            </div>
+                            <div className="grid grid-cols-2 ">
+                                <div className='ml-6'>
                                     <button onClick={copyToClipboard} className='btn button_color test2  btn-success'>Copy To Clipboard</button>
-                                    <div className='pl-7'>{copied &&(<span className='text-green-500 text-xs'>Copied !</span>)}</div>
+                                    <div className='pl-7'>{copied && (<span className='text-green-500 text-xs'>Copied !</span>)}</div>
                                 </div>
                                 <div className='content-center'>
-                            {Data.date_of_journey && Data.booking_status && new Date() > new Date(Data.date_of_journey.toString()) && (
-                               
-                                    <div className="flex md:items-center md:flex-row flex-col">
-                                        <div className="ltr:ml-auto rtl:mr-auto flex gap-2">
+                                    {Data.date_of_journey && Data.booking_status && new Date() > new Date(Data.date_of_journey.toString()) && (
 
-                                            {userFeedback.length === 0 ? (
-                                                <div className="flex buttonmargin" onClick={handleNoFeedback}>
-                                                    <label htmlFor="horizontalPassword" className="mb-0 sm:w-1/2 sm:ltr:mr-2 rtl:ml-2 mt-1  text-xs">
-                                                        User Rating
-                                                    </label>
-                                                   <Rating value={Number(userFeedback.filter((feedback: any) => feedback.user_id[0]).map((feedback: any) => feedback.average_rating)[0])} readOnly size='xs' style={{alignItems:'center'}}/>
-                                                </div>
+                                        <div className="flex md:items-center md:flex-row flex-col">
+                                            <div className="ltr:ml-auto rtl:mr-auto flex gap-2">
+
+                                                {userFeedback.length === 0 ? (
+                                                    <div className="flex buttonmargin" onClick={handleNoFeedback}>
+                                                        <label htmlFor="horizontalPassword" className="mb-0 sm:w-1/2 sm:ltr:mr-2 rtl:ml-2 mt-1  text-xs">
+                                                            User Rating
+                                                        </label>
+                                                        <Rating value={Number(userFeedback.filter((feedback: any) => feedback.user_id[0]).map((feedback: any) => feedback.average_rating)[0])} readOnly size='xs' style={{ alignItems: 'center' }} />
+                                                    </div>
 
 
-                                            ) : (
-                                                <div className="flex buttonmargin" onClick={() => setModal2(true)}>
-                                                    <label htmlFor="horizontalPassword" className="mb-0 sm:w-1/2 sm:ltr:mr-2 rtl:ml-2 mt-1  text-xs">
-                                                        User Rating
-                                                    </label>
-                                                    <Rating value={userFeedback.filter((feedback: any) => feedback.user_id[0]).map((feedback: any) => feedback.average_rating)[0]} fractions={2} readOnly size='xs' style={{alignItems:'center'}} />
-                                                </div>
-                                            )}
+                                                ) : (
+                                                    <div className="flex buttonmargin" onClick={() => setModal2(true)}>
+                                                        <label htmlFor="horizontalPassword" className="mb-0 sm:w-1/2 sm:ltr:mr-2 rtl:ml-2 mt-1  text-xs">
+                                                            User Rating
+                                                        </label>
+                                                        <Rating value={userFeedback.filter((feedback: any) => feedback.user_id[0]).map((feedback: any) => feedback.average_rating)[0]} fractions={2} readOnly size='xs' style={{ alignItems: 'center' }} />
+                                                    </div>
+                                                )}
+                                            </div>
                                         </div>
-                                    </div>
-                                
-                            )}
-                            </div>
+
+                                    )}
+                                </div>
                             </div>
                             <div className=" ">
                                 {Data.is_invoice == 0 && Data.booking_status == 'Pending for Approval' && (
@@ -1148,7 +1149,7 @@ const ActiveUnassignBusDetail: React.FC = () => {
                                                                 <tr>
                                                                     <td className="mb-5 mr-5 table-cell title">Approval Date | Time </td>
                                                                     <td className="mb-5 mr-5 table-cell">
-                                                                    {Data.auth_accept_time === '0000-00-00 00:00:00' || Data.auth_accept_time === 'NA' || Data.auth_accept_time === null ? 'NA' : formatDate(Data.auth_accept_time)}
+                                                                        {Data.auth_accept_time === '0000-00-00 00:00:00' || Data.auth_accept_time === 'NA' || Data.auth_accept_time === null ? 'NA' : formatDate(Data.auth_accept_time)}
                                                                     </td>
                                                                 </tr>
                                                                 <tr>
@@ -1158,14 +1159,14 @@ const ActiveUnassignBusDetail: React.FC = () => {
                                                                 <tr>
                                                                     <td className="mb-5 mr-5 table-cell title">Booking Email</td>
                                                                     <td className="mb-5 mr-5 table-cell title">
-                                                                    {Data.booking_email ? (
-                                                                                <a href={Data.booking_email} target="_blank" rel="noopener noreferrer" style={{ textDecoration: 'underline', color: 'blue' }}>
+                                                                        {Data.booking_email ? (
+                                                                            <a href={Data.booking_email} target="_blank" rel="noopener noreferrer" style={{ textDecoration: 'underline', color: 'blue' }}>
 
-                                                                                    Click To Open
-                                                                                </a>
-                                                                            ) : (
-                                                                                <p style={{ color: 'red' }}>Email Not Attached</p>
-                                                                            )}
+                                                                                Click To Open
+                                                                            </a>
+                                                                        ) : (
+                                                                            <p style={{ color: 'red' }}>Email Not Attached</p>
+                                                                        )}
                                                                     </td>
                                                                 </tr>
                                                                 <tr>
@@ -1195,32 +1196,39 @@ const ActiveUnassignBusDetail: React.FC = () => {
                                                                     <td className="mb-5 mr-5 table-cell">{formatDate(Data.date_of_journey)}</td>
                                                                 </tr>
                                                                 <tr>
-                                                                    <td className="mb-5 mr-5 table-cell title">Booking Rasied By</td>
+                                                                    <td className="mb-5 mr-5 table-cell title">Booking Raised By</td>
                                                                     <td className="mb-5 mr-5 table-cell">{Data.created_type || 'NA'}</td>
                                                                 </tr>
                                                                 {has_assessmebt_codes ? (
-                                                                        <tr>
-                                                                            <td className="mb-5 mr-5 table-cell title">Assessment Code</td>
-                                                                            <td className="mb-5 mr-5 table-cell">
-                                                                                {Data.assessment_code === null || Data.assessment_code === 'NA' || Data.assessment_code === ''
-                                                                                    ? 'NA'
-                                                                                    : Data.assessment_code}
-                                                                            </td>
-                                                                        </tr>
-                                                                    ):(
-                                                                        <tr>
-                                                                            <td className="mb-5 mr-5 table-cell title">Project Code</td>
-                                                                            <td className="mb-5 mr-5 table-cell">
-                                                                                {Data.assessment_code === null || Data.assessment_code === 'NA' || Data.assessment_code === ''
-                                                                                    ? 'NA'
-                                                                                    : Data.assessment_code}
-                                                                            </td>
-                                                                        </tr>
-                                                                    )}
-                                                                <tr>
-                                                                    <td className="mb-5 mr-5 table-cell title">Booking Reason</td>
-                                                                    <td className="mb-5 mr-5 table-cell">{Data.reason_of_booking}</td>
-                                                                </tr>
+                                                                    <tr>
+                                                                        <td className="mb-5 mr-5 table-cell title">Assessment Code</td>
+                                                                        <td className="mb-5 mr-5 table-cell">
+                                                                            {Data.assessment_code === null || Data.assessment_code === 'NA' || Data.assessment_code === ''
+                                                                                ? 'NA'
+                                                                                : Data.assessment_code}
+                                                                        </td>
+                                                                    </tr>
+                                                                ) : (
+                                                                    <tr>
+                                                                        <td className="mb-5 mr-5 table-cell title">Project Code</td>
+                                                                        <td className="mb-5 mr-5 table-cell">
+                                                                            {Data.assessment_code === null || Data.assessment_code === 'NA' || Data.assessment_code === ''
+                                                                                ? 'NA'
+                                                                                : Data.assessment_code}
+                                                                        </td>
+                                                                    </tr>
+                                                                )}
+                                                                {Admin_id == '13' ? (
+                                                                    <tr>
+                                                                        <td className="mb-5 mr-5 table-cell title">Remark</td>
+                                                                        <td className="mb-5 mr-5 table-cell">{Data.reason_of_booking}</td>
+                                                                    </tr>
+                                                                ) : (
+                                                                    <tr>
+                                                                        <td className="mb-5 mr-5 table-cell title">Booking Reason</td>
+                                                                        <td className="mb-5 mr-5 table-cell">{Data.reason_of_booking}</td>
+                                                                    </tr>
+                                                                )}
                                                             </tbody>
                                                         </table>
                                                     </div>
@@ -1310,13 +1318,13 @@ const ActiveUnassignBusDetail: React.FC = () => {
                                                                                 <td className="mb-5 mr-5 table-cell">{passenger.people_contact || 'NA'}</td>
                                                                             </tr>
                                                                             <tr>
-                                                                                    <td className="mb-5 mr-5 table-cell title">Designation</td>
-                                                                                    <td className="mb-5 mr-5 table-cell">{passenger.designation_name || 'NA'}</td>
-                                                                                </tr>
-                                                                                <tr>
-                                                                                    <td className="mb-5 mr-5 table-cell title">Travel Policy</td>
-                                                                                    <td className="mb-5 mr-5 table-cell"><button className='btn button_color test2  btn-success' onClick={() => { TravelPolicy(passenger.id); setModal3(true) }}>Travel Policy</button> </td>
-                                                                                </tr>
+                                                                                <td className="mb-5 mr-5 table-cell title">Designation</td>
+                                                                                <td className="mb-5 mr-5 table-cell">{passenger.designation_name || 'NA'}</td>
+                                                                            </tr>
+                                                                            <tr>
+                                                                                <td className="mb-5 mr-5 table-cell title">Travel Policy</td>
+                                                                                <td className="mb-5 mr-5 table-cell"><button className='btn button_color test2  btn-success' onClick={() => { TravelPolicy(passenger.id); setModal3(true) }}>Travel Policy</button> </td>
+                                                                            </tr>
                                                                         </React.Fragment>
                                                                     ))}
                                                                 </tbody>
@@ -1348,7 +1356,7 @@ const ActiveUnassignBusDetail: React.FC = () => {
                                                                 <tr>
                                                                     <td className="mb-5 mr-5 table-cell title">Approval Date | Time </td>
                                                                     <td className="mb-5 mr-5 table-cell">
-                                                                    {Data.auth_accept_time === '0000-00-00 00:00:00' || Data.auth_accept_time === 'NA' || Data.auth_accept_time === null ? 'NA' : formatDate(Data.auth_accept_time)}
+                                                                        {Data.auth_accept_time === '0000-00-00 00:00:00' || Data.auth_accept_time === 'NA' || Data.auth_accept_time === null ? 'NA' : formatDate(Data.auth_accept_time)}
                                                                     </td>
                                                                 </tr>
                                                                 <tr>
@@ -1358,14 +1366,14 @@ const ActiveUnassignBusDetail: React.FC = () => {
                                                                 <tr>
                                                                     <td className="mb-5 mr-5 table-cell title">Booking Email</td>
                                                                     <td className="mb-5 mr-5 table-cell title" >
-                                                                    {Data.booking_email ? (
-                                                                                <a href={Data.booking_email} target="_blank" rel="noopener noreferrer" style={{ textDecoration: 'underline', color: 'blue' }}>
+                                                                        {Data.booking_email ? (
+                                                                            <a href={Data.booking_email} target="_blank" rel="noopener noreferrer" style={{ textDecoration: 'underline', color: 'blue' }}>
 
-                                                                                    Click To Open
-                                                                                </a>
-                                                                            ) : (
-                                                                                <p style={{ color: 'red' }}>Email Not Attached</p>
-                                                                            )}
+                                                                                Click To Open
+                                                                            </a>
+                                                                        ) : (
+                                                                            <p style={{ color: 'red' }}>Email Not Attached</p>
+                                                                        )}
                                                                     </td>
                                                                 </tr>
                                                                 <tr>
@@ -1395,32 +1403,40 @@ const ActiveUnassignBusDetail: React.FC = () => {
                                                                     <td className="mb-5 mr-5 table-cell">{formatDate(Data.date_of_journey)}</td>
                                                                 </tr>
                                                                 <tr>
-                                                                    <td className="mb-5 mr-5 table-cell title">Booking Rasied By</td>
+                                                                    <td className="mb-5 mr-5 table-cell title">Booking Raised By</td>
                                                                     <td className="mb-5 mr-5 table-cell">{Data.created_type || 'NA'}</td>
                                                                 </tr>
                                                                 {has_assessmebt_codes ? (
-                                                                        <tr>
-                                                                            <td className="mb-5 mr-5 table-cell title">Assessment Code</td>
-                                                                            <td className="mb-5 mr-5 table-cell">
-                                                                                {Data.assessment_code === null || Data.assessment_code === 'NA' || Data.assessment_code === ''
-                                                                                    ? 'NA'
-                                                                                    : Data.assessment_code}
-                                                                            </td>
-                                                                        </tr>
-                                                                    ):(
-                                                                        <tr>
-                                                                            <td className="mb-5 mr-5 table-cell title">Project Code</td>
-                                                                            <td className="mb-5 mr-5 table-cell">
-                                                                                {Data.assessment_code === null || Data.assessment_code === 'NA' || Data.assessment_code === ''
-                                                                                    ? 'NA'
-                                                                                    : Data.assessment_code}
-                                                                            </td>
-                                                                        </tr>
-                                                                    )}
-                                                                <tr>
-                                                                    <td className="mb-5 mr-5 table-cell title">Booking Reason</td>
-                                                                    <td className="mb-5 mr-5 table-cell">{Data.reason_of_booking}</td>
-                                                                </tr>
+                                                                    <tr>
+                                                                        <td className="mb-5 mr-5 table-cell title">Assessment Code</td>
+                                                                        <td className="mb-5 mr-5 table-cell">
+                                                                            {Data.assessment_code === null || Data.assessment_code === 'NA' || Data.assessment_code === ''
+                                                                                ? 'NA'
+                                                                                : Data.assessment_code}
+                                                                        </td>
+                                                                    </tr>
+                                                                ) : (
+                                                                    <tr>
+                                                                        <td className="mb-5 mr-5 table-cell title">Project Code</td>
+                                                                        <td className="mb-5 mr-5 table-cell">
+                                                                            {Data.assessment_code === null || Data.assessment_code === 'NA' || Data.assessment_code === ''
+                                                                                ? 'NA'
+                                                                                : Data.assessment_code}
+                                                                        </td>
+                                                                    </tr>
+                                                                )}
+
+                                                                {Admin_id == '13' ? (
+                                                                    <tr>
+                                                                        <td className="mb-5 mr-5 table-cell title">Remark</td>
+                                                                        <td className="mb-5 mr-5 table-cell">{Data.reason_of_booking}</td>
+                                                                    </tr>
+                                                                ) : (
+                                                                    <tr>
+                                                                        <td className="mb-5 mr-5 table-cell title">Booking Reason</td>
+                                                                        <td className="mb-5 mr-5 table-cell">{Data.reason_of_booking}</td>
+                                                                    </tr>
+                                                                )}
                                                             </tbody>
                                                         </table>
                                                     </div>
@@ -1511,13 +1527,13 @@ const ActiveUnassignBusDetail: React.FC = () => {
                                                                                 <td className="mb-5 mr-5 table-cell">{passenger.people_contact || 'NA'}</td>
                                                                             </tr>
                                                                             <tr>
-                                                                                    <td className="mb-5 mr-5 table-cell title">Designation</td>
-                                                                                    <td className="mb-5 mr-5 table-cell">{passenger.designation_name || 'NA'}</td>
-                                                                                </tr>
-                                                                                <tr>
-                                                                                    <td className="mb-5 mr-5 table-cell title">Travel Policy</td>
-                                                                                    <td className="mb-5 mr-5 table-cell"><button className='btn button_color test2  btn-success' onClick={() => { TravelPolicy(passenger.id); setModal3(true) }}>Travel Policy</button> </td>
-                                                                                </tr>
+                                                                                <td className="mb-5 mr-5 table-cell title">Designation</td>
+                                                                                <td className="mb-5 mr-5 table-cell">{passenger.designation_name || 'NA'}</td>
+                                                                            </tr>
+                                                                            <tr>
+                                                                                <td className="mb-5 mr-5 table-cell title">Travel Policy</td>
+                                                                                <td className="mb-5 mr-5 table-cell"><button className='btn button_color test2  btn-success' onClick={() => { TravelPolicy(passenger.id); setModal3(true) }}>Travel Policy</button> </td>
+                                                                            </tr>
                                                                         </React.Fragment>
                                                                     ))}
                                                                 </tbody>
@@ -1549,7 +1565,7 @@ const ActiveUnassignBusDetail: React.FC = () => {
                                                                 <tr>
                                                                     <td className="mb-5 mr-5 table-cell title">Approval Date | Time </td>
                                                                     <td className="mb-5 mr-5 table-cell">
-                                                                    {Data.auth_accept_time === '0000-00-00 00:00:00' || Data.auth_accept_time === 'NA' || Data.auth_accept_time === null ? 'NA' : formatDate(Data.auth_accept_time)}
+                                                                        {Data.auth_accept_time === '0000-00-00 00:00:00' || Data.auth_accept_time === 'NA' || Data.auth_accept_time === null ? 'NA' : formatDate(Data.auth_accept_time)}
                                                                     </td>
                                                                 </tr>
                                                                 <tr>
@@ -1559,14 +1575,14 @@ const ActiveUnassignBusDetail: React.FC = () => {
                                                                 <tr>
                                                                     <td className="mb-5 mr-5 table-cell title">Booking Email</td>
                                                                     <td className="mb-5 mr-5 table-cell title" >
-                                                                    {Data.booking_email ? (
-                                                                                <a href={Data.booking_email} target="_blank" rel="noopener noreferrer" style={{ textDecoration: 'underline', color: 'blue' }}>
+                                                                        {Data.booking_email ? (
+                                                                            <a href={Data.booking_email} target="_blank" rel="noopener noreferrer" style={{ textDecoration: 'underline', color: 'blue' }}>
 
-                                                                                    Click To Open
-                                                                                </a>
-                                                                            ) : (
-                                                                                <p style={{ color: 'red' }}>Email Not Attached</p>
-                                                                            )}
+                                                                                Click To Open
+                                                                            </a>
+                                                                        ) : (
+                                                                            <p style={{ color: 'red' }}>Email Not Attached</p>
+                                                                        )}
                                                                     </td>
                                                                 </tr>
                                                                 <tr>
@@ -1596,32 +1612,39 @@ const ActiveUnassignBusDetail: React.FC = () => {
                                                                     <td className="mb-5 mr-5 table-cell">{formatDate(Data.date_of_journey)}</td>
                                                                 </tr>
                                                                 <tr>
-                                                                    <td className="mb-5 mr-5 table-cell title">Booking Rasied By</td>
+                                                                    <td className="mb-5 mr-5 table-cell title">Booking Raised By</td>
                                                                     <td className="mb-5 mr-5 table-cell">{Data.created_type || 'NA'}</td>
                                                                 </tr>
                                                                 {has_assessmebt_codes ? (
-                                                                        <tr>
-                                                                            <td className="mb-5 mr-5 table-cell title">Assessment Code</td>
-                                                                            <td className="mb-5 mr-5 table-cell">
-                                                                                {Data.assessment_code === null || Data.assessment_code === 'NA' || Data.assessment_code === ''
-                                                                                    ? 'NA'
-                                                                                    : Data.assessment_code}
-                                                                            </td>
-                                                                        </tr>
-                                                                    ):(
-                                                                        <tr>
-                                                                            <td className="mb-5 mr-5 table-cell title">Project Code</td>
-                                                                            <td className="mb-5 mr-5 table-cell">
-                                                                                {Data.assessment_code === null || Data.assessment_code === 'NA' || Data.assessment_code === ''
-                                                                                    ? 'NA'
-                                                                                    : Data.assessment_code}
-                                                                            </td>
-                                                                        </tr>
-                                                                    )}
-                                                                <tr>
-                                                                    <td className="mb-5 mr-5 table-cell title">Booking Reason</td>
-                                                                    <td className="mb-5 mr-5 table-cell">{Data.reason_of_booking}</td>
-                                                                </tr>
+                                                                    <tr>
+                                                                        <td className="mb-5 mr-5 table-cell title">Assessment Code</td>
+                                                                        <td className="mb-5 mr-5 table-cell">
+                                                                            {Data.assessment_code === null || Data.assessment_code === 'NA' || Data.assessment_code === ''
+                                                                                ? 'NA'
+                                                                                : Data.assessment_code}
+                                                                        </td>
+                                                                    </tr>
+                                                                ) : (
+                                                                    <tr>
+                                                                        <td className="mb-5 mr-5 table-cell title">Project Code</td>
+                                                                        <td className="mb-5 mr-5 table-cell">
+                                                                            {Data.assessment_code === null || Data.assessment_code === 'NA' || Data.assessment_code === ''
+                                                                                ? 'NA'
+                                                                                : Data.assessment_code}
+                                                                        </td>
+                                                                    </tr>
+                                                                )}
+                                                                {Admin_id == '13' ? (
+                                                                    <tr>
+                                                                        <td className="mb-5 mr-5 table-cell title">Remark</td>
+                                                                        <td className="mb-5 mr-5 table-cell">{Data.reason_of_booking}</td>
+                                                                    </tr>
+                                                                ) : (
+                                                                    <tr>
+                                                                        <td className="mb-5 mr-5 table-cell title">Booking Reason</td>
+                                                                        <td className="mb-5 mr-5 table-cell">{Data.reason_of_booking}</td>
+                                                                    </tr>
+                                                                )}
                                                             </tbody>
                                                         </table>
                                                     </div>
@@ -1711,13 +1734,13 @@ const ActiveUnassignBusDetail: React.FC = () => {
                                                                                 <td className="mb-5 mr-5 table-cell">{passenger.people_contact || 'NA'}</td>
                                                                             </tr>
                                                                             <tr>
-                                                                                    <td className="mb-5 mr-5 table-cell title">Designation</td>
-                                                                                    <td className="mb-5 mr-5 table-cell">{passenger.designation_name || 'NA'}</td>
-                                                                                </tr>
-                                                                                <tr>
-                                                                                    <td className="mb-5 mr-5 table-cell title">Travel Policy</td>
-                                                                                    <td className="mb-5 mr-5 table-cell"><button className='btn button_color test2  btn-success' onClick={() => { TravelPolicy(passenger.id); setModal3(true) }}>Travel Policy</button> </td>
-                                                                                </tr>
+                                                                                <td className="mb-5 mr-5 table-cell title">Designation</td>
+                                                                                <td className="mb-5 mr-5 table-cell">{passenger.designation_name || 'NA'}</td>
+                                                                            </tr>
+                                                                            <tr>
+                                                                                <td className="mb-5 mr-5 table-cell title">Travel Policy</td>
+                                                                                <td className="mb-5 mr-5 table-cell"><button className='btn button_color test2  btn-success' onClick={() => { TravelPolicy(passenger.id); setModal3(true) }}>Travel Policy</button> </td>
+                                                                            </tr>
                                                                         </React.Fragment>
                                                                     ))}
                                                                 </tbody>
@@ -1749,7 +1772,7 @@ const ActiveUnassignBusDetail: React.FC = () => {
                                                                 <tr>
                                                                     <td className="mb-5 mr-5 table-cell title">Approval Date | Time </td>
                                                                     <td className="mb-5 mr-5 table-cell">
-                                                                    {Data.auth_accept_time === '0000-00-00 00:00:00' || Data.auth_accept_time === 'NA' || Data.auth_accept_time === null ? 'NA' : formatDate(Data.auth_accept_time)}
+                                                                        {Data.auth_accept_time === '0000-00-00 00:00:00' || Data.auth_accept_time === 'NA' || Data.auth_accept_time === null ? 'NA' : formatDate(Data.auth_accept_time)}
                                                                     </td>
                                                                 </tr>
                                                                 <tr>
@@ -1767,14 +1790,14 @@ const ActiveUnassignBusDetail: React.FC = () => {
                                                                 <tr>
                                                                     <td className="mb-5 mr-5 table-cell title">Booking Email</td>
                                                                     <td className="mb-5 mr-5 table-cell title">
-                                                                    {Data.booking_email ? (
-                                                                                <a href={Data.booking_email} target="_blank" rel="noopener noreferrer" style={{ textDecoration: 'underline', color: 'blue' }}>
+                                                                        {Data.booking_email ? (
+                                                                            <a href={Data.booking_email} target="_blank" rel="noopener noreferrer" style={{ textDecoration: 'underline', color: 'blue' }}>
 
-                                                                                    Click To Open
-                                                                                </a>
-                                                                            ) : (
-                                                                                <p style={{ color: 'red' }}>Email Not Attached</p>
-                                                                            )}
+                                                                                Click To Open
+                                                                            </a>
+                                                                        ) : (
+                                                                            <p style={{ color: 'red' }}>Email Not Attached</p>
+                                                                        )}
                                                                     </td>
                                                                 </tr>
                                                                 <tr>
@@ -1804,32 +1827,39 @@ const ActiveUnassignBusDetail: React.FC = () => {
                                                                     <td className="mb-5 mr-5 table-cell">{formatDate(Data.date_of_journey)}</td>
                                                                 </tr>
                                                                 <tr>
-                                                                    <td className="mb-5 mr-5 table-cell title">Booking Rasied By</td>
+                                                                    <td className="mb-5 mr-5 table-cell title">Booking Raised By</td>
                                                                     <td className="mb-5 mr-5 table-cell">{Data.created_type || 'NA'}</td>
                                                                 </tr>
                                                                 {has_assessmebt_codes ? (
-                                                                        <tr>
-                                                                            <td className="mb-5 mr-5 table-cell title">Assessment Code</td>
-                                                                            <td className="mb-5 mr-5 table-cell">
-                                                                                {Data.assessment_code === null || Data.assessment_code === 'NA' || Data.assessment_code === ''
-                                                                                    ? 'NA'
-                                                                                    : Data.assessment_code}
-                                                                            </td>
-                                                                        </tr>
-                                                                    ):(
-                                                                        <tr>
-                                                                            <td className="mb-5 mr-5 table-cell title">Project Code</td>
-                                                                            <td className="mb-5 mr-5 table-cell">
-                                                                                {Data.assessment_code === null || Data.assessment_code === 'NA' || Data.assessment_code === ''
-                                                                                    ? 'NA'
-                                                                                    : Data.assessment_code}
-                                                                            </td>
-                                                                        </tr>
-                                                                    )}
-                                                                <tr>
-                                                                    <td className="mb-5 mr-5 table-cell title">Booking Reason</td>
-                                                                    <td className="mb-5 mr-5 table-cell">{Data.reason_of_booking}</td>
-                                                                </tr>
+                                                                    <tr>
+                                                                        <td className="mb-5 mr-5 table-cell title">Assessment Code</td>
+                                                                        <td className="mb-5 mr-5 table-cell">
+                                                                            {Data.assessment_code === null || Data.assessment_code === 'NA' || Data.assessment_code === ''
+                                                                                ? 'NA'
+                                                                                : Data.assessment_code}
+                                                                        </td>
+                                                                    </tr>
+                                                                ) : (
+                                                                    <tr>
+                                                                        <td className="mb-5 mr-5 table-cell title">Project Code</td>
+                                                                        <td className="mb-5 mr-5 table-cell">
+                                                                            {Data.assessment_code === null || Data.assessment_code === 'NA' || Data.assessment_code === ''
+                                                                                ? 'NA'
+                                                                                : Data.assessment_code}
+                                                                        </td>
+                                                                    </tr>
+                                                                )}
+                                                                {Admin_id == '13' ? (
+                                                                    <tr>
+                                                                        <td className="mb-5 mr-5 table-cell title">Remark</td>
+                                                                        <td className="mb-5 mr-5 table-cell">{Data.reason_of_booking}</td>
+                                                                    </tr>
+                                                                ) : (
+                                                                    <tr>
+                                                                        <td className="mb-5 mr-5 table-cell title">Booking Reason</td>
+                                                                        <td className="mb-5 mr-5 table-cell">{Data.reason_of_booking}</td>
+                                                                    </tr>
+                                                                )}
                                                             </tbody>
                                                         </table>
                                                     </div>
@@ -1919,13 +1949,13 @@ const ActiveUnassignBusDetail: React.FC = () => {
                                                                                 <td className="mb-5 mr-5 table-cell">{passenger.people_contact || 'NA'}</td>
                                                                             </tr>
                                                                             <tr>
-                                                                                    <td className="mb-5 mr-5 table-cell title">Designation</td>
-                                                                                    <td className="mb-5 mr-5 table-cell">{passenger.designation_name || 'NA'}</td>
-                                                                                </tr>
-                                                                                <tr>
-                                                                                    <td className="mb-5 mr-5 table-cell title">Travel Policy</td>
-                                                                                    <td className="mb-5 mr-5 table-cell"><button className='btn button_color test2  btn-success' onClick={() => { TravelPolicy(passenger.id); setModal3(true) }}>Travel Policy</button> </td>
-                                                                                </tr>
+                                                                                <td className="mb-5 mr-5 table-cell title">Designation</td>
+                                                                                <td className="mb-5 mr-5 table-cell">{passenger.designation_name || 'NA'}</td>
+                                                                            </tr>
+                                                                            <tr>
+                                                                                <td className="mb-5 mr-5 table-cell title">Travel Policy</td>
+                                                                                <td className="mb-5 mr-5 table-cell"><button className='btn button_color test2  btn-success' onClick={() => { TravelPolicy(passenger.id); setModal3(true) }}>Travel Policy</button> </td>
+                                                                            </tr>
                                                                         </React.Fragment>
                                                                     ))}
                                                                 </tbody>
@@ -1957,7 +1987,7 @@ const ActiveUnassignBusDetail: React.FC = () => {
                                                                 <tr>
                                                                     <td className="mb-5 mr-5 table-cell title">Approval Date | Time </td>
                                                                     <td className="mb-5 mr-5 table-cell">
-                                                                    {Data.auth_accept_time === '0000-00-00 00:00:00' || Data.auth_accept_time === 'NA' || Data.auth_accept_time === null ? 'NA' : formatDate(Data.auth_accept_time)}
+                                                                        {Data.auth_accept_time === '0000-00-00 00:00:00' || Data.auth_accept_time === 'NA' || Data.auth_accept_time === null ? 'NA' : formatDate(Data.auth_accept_time)}
                                                                     </td>
                                                                 </tr>
                                                                 <tr>
@@ -1975,14 +2005,14 @@ const ActiveUnassignBusDetail: React.FC = () => {
                                                                 <tr>
                                                                     <td className="mb-5 mr-5 table-cell title">Booking Email</td>
                                                                     <td className="mb-5 mr-5 table-cell title">
-                                                                    {Data.booking_email ? (
-                                                                                <a href={Data.booking_email} target="_blank" rel="noopener noreferrer" style={{ textDecoration: 'underline', color: 'blue' }}>
+                                                                        {Data.booking_email ? (
+                                                                            <a href={Data.booking_email} target="_blank" rel="noopener noreferrer" style={{ textDecoration: 'underline', color: 'blue' }}>
 
-                                                                                    Click To Open
-                                                                                </a>
-                                                                            ) : (
-                                                                                <p style={{ color: 'red' }}>Email Not Attached</p>
-                                                                            )}
+                                                                                Click To Open
+                                                                            </a>
+                                                                        ) : (
+                                                                            <p style={{ color: 'red' }}>Email Not Attached</p>
+                                                                        )}
                                                                     </td>
                                                                 </tr>
                                                                 <tr>
@@ -2012,32 +2042,39 @@ const ActiveUnassignBusDetail: React.FC = () => {
                                                                     <td className="mb-5 mr-5 table-cell">{formatDate(Data.date_of_journey)}</td>
                                                                 </tr>
                                                                 <tr>
-                                                                    <td className="mb-5 mr-5 table-cell title">Booking Rasied By</td>
+                                                                    <td className="mb-5 mr-5 table-cell title">Booking Raised By</td>
                                                                     <td className="mb-5 mr-5 table-cell">{Data.created_type || 'NA'}</td>
                                                                 </tr>
                                                                 {has_assessmebt_codes ? (
-                                                                        <tr>
-                                                                            <td className="mb-5 mr-5 table-cell title">Assessment Code</td>
-                                                                            <td className="mb-5 mr-5 table-cell">
-                                                                                {Data.assessment_code === null || Data.assessment_code === 'NA' || Data.assessment_code === ''
-                                                                                    ? 'NA'
-                                                                                    : Data.assessment_code}
-                                                                            </td>
-                                                                        </tr>
-                                                                    ):(
-                                                                        <tr>
-                                                                            <td className="mb-5 mr-5 table-cell title">Project Code</td>
-                                                                            <td className="mb-5 mr-5 table-cell">
-                                                                                {Data.assessment_code === null || Data.assessment_code === 'NA' || Data.assessment_code === ''
-                                                                                    ? 'NA'
-                                                                                    : Data.assessment_code}
-                                                                            </td>
-                                                                        </tr>
-                                                                    )}
-                                                                <tr>
-                                                                    <td className="mb-5 mr-5 table-cell title">Booking Reason</td>
-                                                                    <td className="mb-5 mr-5 table-cell">{Data.reason_of_booking}</td>
-                                                                </tr>
+                                                                    <tr>
+                                                                        <td className="mb-5 mr-5 table-cell title">Assessment Code</td>
+                                                                        <td className="mb-5 mr-5 table-cell">
+                                                                            {Data.assessment_code === null || Data.assessment_code === 'NA' || Data.assessment_code === ''
+                                                                                ? 'NA'
+                                                                                : Data.assessment_code}
+                                                                        </td>
+                                                                    </tr>
+                                                                ) : (
+                                                                    <tr>
+                                                                        <td className="mb-5 mr-5 table-cell title">Project Code</td>
+                                                                        <td className="mb-5 mr-5 table-cell">
+                                                                            {Data.assessment_code === null || Data.assessment_code === 'NA' || Data.assessment_code === ''
+                                                                                ? 'NA'
+                                                                                : Data.assessment_code}
+                                                                        </td>
+                                                                    </tr>
+                                                                )}
+                                                                {Admin_id == '13' ? (
+                                                                    <tr>
+                                                                        <td className="mb-5 mr-5 table-cell title">Remark</td>
+                                                                        <td className="mb-5 mr-5 table-cell">{Data.reason_of_booking}</td>
+                                                                    </tr>
+                                                                ) : (
+                                                                    <tr>
+                                                                        <td className="mb-5 mr-5 table-cell title">Booking Reason</td>
+                                                                        <td className="mb-5 mr-5 table-cell">{Data.reason_of_booking}</td>
+                                                                    </tr>
+                                                                )}
                                                             </tbody>
                                                         </table>
                                                     </div>
@@ -2127,13 +2164,13 @@ const ActiveUnassignBusDetail: React.FC = () => {
                                                                                 <td className="mb-5 mr-5 table-cell">{passenger.people_contact || 'NA'}</td>
                                                                             </tr>
                                                                             <tr>
-                                                                                    <td className="mb-5 mr-5 table-cell title">Designation</td>
-                                                                                    <td className="mb-5 mr-5 table-cell">{passenger.designation_name || 'NA'}</td>
-                                                                                </tr>
-                                                                                <tr>
-                                                                                    <td className="mb-5 mr-5 table-cell title">Travel Policy</td>
-                                                                                    <td className="mb-5 mr-5 table-cell"><button className='btn button_color test2  btn-success' onClick={() => { TravelPolicy(passenger.id); setModal3(true) }}>Travel Policy</button> </td>
-                                                                                </tr>
+                                                                                <td className="mb-5 mr-5 table-cell title">Designation</td>
+                                                                                <td className="mb-5 mr-5 table-cell">{passenger.designation_name || 'NA'}</td>
+                                                                            </tr>
+                                                                            <tr>
+                                                                                <td className="mb-5 mr-5 table-cell title">Travel Policy</td>
+                                                                                <td className="mb-5 mr-5 table-cell"><button className='btn button_color test2  btn-success' onClick={() => { TravelPolicy(passenger.id); setModal3(true) }}>Travel Policy</button> </td>
+                                                                            </tr>
                                                                         </React.Fragment>
                                                                     ))}
                                                                 </tbody>
@@ -2183,14 +2220,14 @@ const ActiveUnassignBusDetail: React.FC = () => {
                                                                 <tr>
                                                                     <td className="mb-5 mr-5 table-cell title">Booking Email</td>
                                                                     <td className="mb-5 mr-5 table-cell title">
-                                                                    {Data.booking_email ? (
-                                                                                <a href={Data.booking_email} target="_blank" rel="noopener noreferrer" style={{ textDecoration: 'underline', color: 'blue' }}>
+                                                                        {Data.booking_email ? (
+                                                                            <a href={Data.booking_email} target="_blank" rel="noopener noreferrer" style={{ textDecoration: 'underline', color: 'blue' }}>
 
-                                                                                    Click To Open
-                                                                                </a>
-                                                                            ) : (
-                                                                                <p style={{ color: 'red' }}>Email Not Attached</p>
-                                                                            )}
+                                                                                Click To Open
+                                                                            </a>
+                                                                        ) : (
+                                                                            <p style={{ color: 'red' }}>Email Not Attached</p>
+                                                                        )}
                                                                     </td>
                                                                 </tr>
                                                                 <tr>
@@ -2220,32 +2257,39 @@ const ActiveUnassignBusDetail: React.FC = () => {
                                                                     <td className="mb-5 mr-5 table-cell">{formatDate(Data.date_of_journey)}</td>
                                                                 </tr>
                                                                 <tr>
-                                                                    <td className="mb-5 mr-5 table-cell title">Booking Rasied By</td>
+                                                                    <td className="mb-5 mr-5 table-cell title">Booking Raised By</td>
                                                                     <td className="mb-5 mr-5 table-cell">{Data.created_type || 'NA'}</td>
                                                                 </tr>
                                                                 {has_assessmebt_codes ? (
-                                                                        <tr>
-                                                                            <td className="mb-5 mr-5 table-cell title">Assessment Code</td>
-                                                                            <td className="mb-5 mr-5 table-cell">
-                                                                                {Data.assessment_code === null || Data.assessment_code === 'NA' || Data.assessment_code === ''
-                                                                                    ? 'NA'
-                                                                                    : Data.assessment_code}
-                                                                            </td>
-                                                                        </tr>
-                                                                    ):(
-                                                                        <tr>
-                                                                            <td className="mb-5 mr-5 table-cell title">Project Code</td>
-                                                                            <td className="mb-5 mr-5 table-cell">
-                                                                                {Data.assessment_code === null || Data.assessment_code === 'NA' || Data.assessment_code === ''
-                                                                                    ? 'NA'
-                                                                                    : Data.assessment_code}
-                                                                            </td>
-                                                                        </tr>
-                                                                    )}
-                                                                <tr>
-                                                                    <td className="mb-5 mr-5 table-cell title">Booking Reason</td>
-                                                                    <td className="mb-5 mr-5 table-cell">{Data.reason_of_booking}</td>
-                                                                </tr>
+                                                                    <tr>
+                                                                        <td className="mb-5 mr-5 table-cell title">Assessment Code</td>
+                                                                        <td className="mb-5 mr-5 table-cell">
+                                                                            {Data.assessment_code === null || Data.assessment_code === 'NA' || Data.assessment_code === ''
+                                                                                ? 'NA'
+                                                                                : Data.assessment_code}
+                                                                        </td>
+                                                                    </tr>
+                                                                ) : (
+                                                                    <tr>
+                                                                        <td className="mb-5 mr-5 table-cell title">Project Code</td>
+                                                                        <td className="mb-5 mr-5 table-cell">
+                                                                            {Data.assessment_code === null || Data.assessment_code === 'NA' || Data.assessment_code === ''
+                                                                                ? 'NA'
+                                                                                : Data.assessment_code}
+                                                                        </td>
+                                                                    </tr>
+                                                                )}
+                                                                {Admin_id == '13' ? (
+                                                                    <tr>
+                                                                        <td className="mb-5 mr-5 table-cell title">Remark</td>
+                                                                        <td className="mb-5 mr-5 table-cell">{Data.reason_of_booking}</td>
+                                                                    </tr>
+                                                                ) : (
+                                                                    <tr>
+                                                                        <td className="mb-5 mr-5 table-cell title">Booking Reason</td>
+                                                                        <td className="mb-5 mr-5 table-cell">{Data.reason_of_booking}</td>
+                                                                    </tr>
+                                                                )}
                                                             </tbody>
                                                         </table>
                                                     </div>
@@ -2335,13 +2379,13 @@ const ActiveUnassignBusDetail: React.FC = () => {
                                                                                 <td className="mb-5 mr-5 table-cell">{passenger.people_contact || 'NA'}</td>
                                                                             </tr>
                                                                             <tr>
-                                                                                    <td className="mb-5 mr-5 table-cell title">Designation</td>
-                                                                                    <td className="mb-5 mr-5 table-cell">{passenger.designation_name || 'NA'}</td>
-                                                                                </tr>
-                                                                                <tr>
-                                                                                    <td className="mb-5 mr-5 table-cell title">Travel Policy</td>
-                                                                                    <td className="mb-5 mr-5 table-cell"><button className='btn button_color test2  btn-success' onClick={() => { TravelPolicy(passenger.id); setModal3(true) }}>Travel Policy</button> </td>
-                                                                                </tr>
+                                                                                <td className="mb-5 mr-5 table-cell title">Designation</td>
+                                                                                <td className="mb-5 mr-5 table-cell">{passenger.designation_name || 'NA'}</td>
+                                                                            </tr>
+                                                                            <tr>
+                                                                                <td className="mb-5 mr-5 table-cell title">Travel Policy</td>
+                                                                                <td className="mb-5 mr-5 table-cell"><button className='btn button_color test2  btn-success' onClick={() => { TravelPolicy(passenger.id); setModal3(true) }}>Travel Policy</button> </td>
+                                                                            </tr>
                                                                         </React.Fragment>
                                                                     ))}
                                                                 </tbody>
@@ -2373,7 +2417,7 @@ const ActiveUnassignBusDetail: React.FC = () => {
                                                                 <tr>
                                                                     <td className="mb-5 mr-5 table-cell title">Approval Date | Time </td>
                                                                     <td className="mb-5 mr-5 table-cell">
-                                                                    {Data.auth_accept_time === '0000-00-00 00:00:00' || Data.auth_accept_time === 'NA' || Data.auth_accept_time === null ? 'NA' : formatDate(Data.auth_accept_time)}
+                                                                        {Data.auth_accept_time === '0000-00-00 00:00:00' || Data.auth_accept_time === 'NA' || Data.auth_accept_time === null ? 'NA' : formatDate(Data.auth_accept_time)}
                                                                     </td>
                                                                 </tr>
                                                                 <tr>
@@ -2391,14 +2435,14 @@ const ActiveUnassignBusDetail: React.FC = () => {
                                                                 <tr>
                                                                     <td className="mb-5 mr-5 table-cell title">Booking Email</td>
                                                                     <td className="mb-5 mr-5 table-cell title">
-                                                                    {Data.booking_email ? (
-                                                                                <a href={Data.booking_email} target="_blank" rel="noopener noreferrer" style={{ textDecoration: 'underline', color: 'blue' }}>
+                                                                        {Data.booking_email ? (
+                                                                            <a href={Data.booking_email} target="_blank" rel="noopener noreferrer" style={{ textDecoration: 'underline', color: 'blue' }}>
 
-                                                                                    Click To Open
-                                                                                </a>
-                                                                            ) : (
-                                                                                <p style={{ color: 'red' }}>Email Not Attached</p>
-                                                                            )}
+                                                                                Click To Open
+                                                                            </a>
+                                                                        ) : (
+                                                                            <p style={{ color: 'red' }}>Email Not Attached</p>
+                                                                        )}
                                                                     </td>
                                                                 </tr>
                                                                 <tr>
@@ -2432,28 +2476,35 @@ const ActiveUnassignBusDetail: React.FC = () => {
                                                                     <td className="mb-5 mr-5 table-cell">{Data.created_type || 'NA'}</td>
                                                                 </tr>
                                                                 {has_assessmebt_codes ? (
-                                                                        <tr>
-                                                                            <td className="mb-5 mr-5 table-cell title">Assessment Code</td>
-                                                                            <td className="mb-5 mr-5 table-cell">
-                                                                                {Data.assessment_code === null || Data.assessment_code === 'NA' || Data.assessment_code === ''
-                                                                                    ? 'NA'
-                                                                                    : Data.assessment_code}
-                                                                            </td>
-                                                                        </tr>
-                                                                    ):(
-                                                                        <tr>
-                                                                            <td className="mb-5 mr-5 table-cell title">Project Code</td>
-                                                                            <td className="mb-5 mr-5 table-cell">
-                                                                                {Data.assessment_code === null || Data.assessment_code === 'NA' || Data.assessment_code === ''
-                                                                                    ? 'NA'
-                                                                                    : Data.assessment_code}
-                                                                            </td>
-                                                                        </tr>
-                                                                    )}
-                                                                <tr>
-                                                                    <td className="mb-5 mr-5 table-cell title">Booking Reason</td>
-                                                                    <td className="mb-5 mr-5 table-cell">{Data.reason_of_booking}</td>
-                                                                </tr>
+                                                                    <tr>
+                                                                        <td className="mb-5 mr-5 table-cell title">Assessment Code</td>
+                                                                        <td className="mb-5 mr-5 table-cell">
+                                                                            {Data.assessment_code === null || Data.assessment_code === 'NA' || Data.assessment_code === ''
+                                                                                ? 'NA'
+                                                                                : Data.assessment_code}
+                                                                        </td>
+                                                                    </tr>
+                                                                ) : (
+                                                                    <tr>
+                                                                        <td className="mb-5 mr-5 table-cell title">Project Code</td>
+                                                                        <td className="mb-5 mr-5 table-cell">
+                                                                            {Data.assessment_code === null || Data.assessment_code === 'NA' || Data.assessment_code === ''
+                                                                                ? 'NA'
+                                                                                : Data.assessment_code}
+                                                                        </td>
+                                                                    </tr>
+                                                                )}
+                                                                {Admin_id == '13' ? (
+                                                                    <tr>
+                                                                        <td className="mb-5 mr-5 table-cell title">Remark</td>
+                                                                        <td className="mb-5 mr-5 table-cell">{Data.reason_of_booking}</td>
+                                                                    </tr>
+                                                                ) : (
+                                                                    <tr>
+                                                                        <td className="mb-5 mr-5 table-cell title">Booking Reason</td>
+                                                                        <td className="mb-5 mr-5 table-cell">{Data.reason_of_booking}</td>
+                                                                    </tr>
+                                                                )}
                                                             </tbody>
                                                         </table>
                                                     </div>
@@ -2543,13 +2594,13 @@ const ActiveUnassignBusDetail: React.FC = () => {
                                                                                 <td className="mb-5 mr-5 table-cell">{passenger.people_contact || 'NA'}</td>
                                                                             </tr>
                                                                             <tr>
-                                                                                    <td className="mb-5 mr-5 table-cell title">Designation</td>
-                                                                                    <td className="mb-5 mr-5 table-cell">{passenger.designation_name || 'NA'}</td>
-                                                                                </tr>
-                                                                                <tr>
-                                                                                    <td className="mb-5 mr-5 table-cell title">Travel Policy</td>
-                                                                                    <td className="mb-5 mr-5 table-cell"><button className='btn button_color test2  btn-success' onClick={() => { TravelPolicy(passenger.id); setModal3(true) }}>Travel Policy</button> </td>
-                                                                                </tr>
+                                                                                <td className="mb-5 mr-5 table-cell title">Designation</td>
+                                                                                <td className="mb-5 mr-5 table-cell">{passenger.designation_name || 'NA'}</td>
+                                                                            </tr>
+                                                                            <tr>
+                                                                                <td className="mb-5 mr-5 table-cell title">Travel Policy</td>
+                                                                                <td className="mb-5 mr-5 table-cell"><button className='btn button_color test2  btn-success' onClick={() => { TravelPolicy(passenger.id); setModal3(true) }}>Travel Policy</button> </td>
+                                                                            </tr>
                                                                         </React.Fragment>
                                                                     ))}
                                                                 </tbody>
@@ -2561,7 +2612,7 @@ const ActiveUnassignBusDetail: React.FC = () => {
                                         </div>
                                     </div>
                                 )}
-                                  {Data.booking_status == 'Cancelled By Employee' && (
+                                {Data.booking_status == 'Cancelled By Employee' && (
                                     <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-3">
                                         <div className="py-4 px-6  md:py-6 md:px-5 lg:py-4 lg:px-5 ">
                                             <div className=" w-full bg-white card_shadow  rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none">
@@ -2581,7 +2632,7 @@ const ActiveUnassignBusDetail: React.FC = () => {
                                                                 <tr>
                                                                     <td className="mb-5 mr-5 table-cell title">Approval Date | Time </td>
                                                                     <td className="mb-5 mr-5 table-cell">
-                                                                    {Data.auth_accept_time === '0000-00-00 00:00:00' || Data.auth_accept_time === 'NA' || Data.auth_accept_time === null ? 'NA' : formatDate(Data.auth_accept_time)}
+                                                                        {Data.auth_accept_time === '0000-00-00 00:00:00' || Data.auth_accept_time === 'NA' || Data.auth_accept_time === null ? 'NA' : formatDate(Data.auth_accept_time)}
                                                                     </td>
                                                                 </tr>
                                                                 <tr>
@@ -2599,14 +2650,14 @@ const ActiveUnassignBusDetail: React.FC = () => {
                                                                 <tr>
                                                                     <td className="mb-5 mr-5 table-cell title">Booking Email</td>
                                                                     <td className="mb-5 mr-5 table-cell title">
-                                                                    {Data.booking_email ? (
-                                                                                <a href={Data.booking_email} target="_blank" rel="noopener noreferrer" style={{ textDecoration: 'underline', color: 'blue' }}>
+                                                                        {Data.booking_email ? (
+                                                                            <a href={Data.booking_email} target="_blank" rel="noopener noreferrer" style={{ textDecoration: 'underline', color: 'blue' }}>
 
-                                                                                    Click To Open
-                                                                                </a>
-                                                                            ) : (
-                                                                                <p style={{ color: 'red' }}>Email Not Attached</p>
-                                                                            )}
+                                                                                Click To Open
+                                                                            </a>
+                                                                        ) : (
+                                                                            <p style={{ color: 'red' }}>Email Not Attached</p>
+                                                                        )}
                                                                     </td>
                                                                 </tr>
                                                                 <tr>
@@ -2640,28 +2691,35 @@ const ActiveUnassignBusDetail: React.FC = () => {
                                                                     <td className="mb-5 mr-5 table-cell">{Data.created_type || 'NA'}</td>
                                                                 </tr>
                                                                 {has_assessmebt_codes ? (
-                                                                        <tr>
-                                                                            <td className="mb-5 mr-5 table-cell title">Assessment Code</td>
-                                                                            <td className="mb-5 mr-5 table-cell">
-                                                                                {Data.assessment_code === null || Data.assessment_code === 'NA' || Data.assessment_code === ''
-                                                                                    ? 'NA'
-                                                                                    : Data.assessment_code}
-                                                                            </td>
-                                                                        </tr>
-                                                                    ):(
-                                                                        <tr>
-                                                                            <td className="mb-5 mr-5 table-cell title">Project Code</td>
-                                                                            <td className="mb-5 mr-5 table-cell">
-                                                                                {Data.assessment_code === null || Data.assessment_code === 'NA' || Data.assessment_code === ''
-                                                                                    ? 'NA'
-                                                                                    : Data.assessment_code}
-                                                                            </td>
-                                                                        </tr>
-                                                                    )}
-                                                                <tr>
-                                                                    <td className="mb-5 mr-5 table-cell title">Booking Reason</td>
-                                                                    <td className="mb-5 mr-5 table-cell">{Data.reason_of_booking}</td>
-                                                                </tr>
+                                                                    <tr>
+                                                                        <td className="mb-5 mr-5 table-cell title">Assessment Code</td>
+                                                                        <td className="mb-5 mr-5 table-cell">
+                                                                            {Data.assessment_code === null || Data.assessment_code === 'NA' || Data.assessment_code === ''
+                                                                                ? 'NA'
+                                                                                : Data.assessment_code}
+                                                                        </td>
+                                                                    </tr>
+                                                                ) : (
+                                                                    <tr>
+                                                                        <td className="mb-5 mr-5 table-cell title">Project Code</td>
+                                                                        <td className="mb-5 mr-5 table-cell">
+                                                                            {Data.assessment_code === null || Data.assessment_code === 'NA' || Data.assessment_code === ''
+                                                                                ? 'NA'
+                                                                                : Data.assessment_code}
+                                                                        </td>
+                                                                    </tr>
+                                                                )}
+                                                                {Admin_id == '13' ? (
+                                                                    <tr>
+                                                                        <td className="mb-5 mr-5 table-cell title">Remark</td>
+                                                                        <td className="mb-5 mr-5 table-cell">{Data.reason_of_booking}</td>
+                                                                    </tr>
+                                                                ) : (
+                                                                    <tr>
+                                                                        <td className="mb-5 mr-5 table-cell title">Booking Reason</td>
+                                                                        <td className="mb-5 mr-5 table-cell">{Data.reason_of_booking}</td>
+                                                                    </tr>
+                                                                )}
                                                             </tbody>
                                                         </table>
                                                     </div>
@@ -2751,13 +2809,13 @@ const ActiveUnassignBusDetail: React.FC = () => {
                                                                                 <td className="mb-5 mr-5 table-cell">{passenger.people_contact || 'NA'}</td>
                                                                             </tr>
                                                                             <tr>
-                                                                                    <td className="mb-5 mr-5 table-cell title">Designation</td>
-                                                                                    <td className="mb-5 mr-5 table-cell">{passenger.designation_name || 'NA'}</td>
-                                                                                </tr>
-                                                                                <tr>
-                                                                                    <td className="mb-5 mr-5 table-cell title">Travel Policy</td>
-                                                                                    <td className="mb-5 mr-5 table-cell"><button className='btn button_color test2  btn-success' onClick={() => { TravelPolicy(passenger.id); setModal3(true) }}>Travel Policy</button> </td>
-                                                                                </tr>
+                                                                                <td className="mb-5 mr-5 table-cell title">Designation</td>
+                                                                                <td className="mb-5 mr-5 table-cell">{passenger.designation_name || 'NA'}</td>
+                                                                            </tr>
+                                                                            <tr>
+                                                                                <td className="mb-5 mr-5 table-cell title">Travel Policy</td>
+                                                                                <td className="mb-5 mr-5 table-cell"><button className='btn button_color test2  btn-success' onClick={() => { TravelPolicy(passenger.id); setModal3(true) }}>Travel Policy</button> </td>
+                                                                            </tr>
                                                                         </React.Fragment>
                                                                     ))}
                                                                 </tbody>
@@ -2798,9 +2856,9 @@ const ActiveUnassignBusDetail: React.FC = () => {
                                                                         </td>
                                                                     </tr>
                                                                     <tr>
-                                                                    <td className="mb-5 mr-5 table-cell title">Booking Email</td>
-                                                                    <td className="mb-5 mr-5 table-cell title">
-                                                                    {Data.booking_email ? (
+                                                                        <td className="mb-5 mr-5 table-cell title">Booking Email</td>
+                                                                        <td className="mb-5 mr-5 table-cell title">
+                                                                            {Data.booking_email ? (
                                                                                 <a href={Data.booking_email} target="_blank" rel="noopener noreferrer" style={{ textDecoration: 'underline', color: 'blue' }}>
 
                                                                                     Click To Open
@@ -2808,8 +2866,8 @@ const ActiveUnassignBusDetail: React.FC = () => {
                                                                             ) : (
                                                                                 <p style={{ color: 'red' }}>Email Not Attached</p>
                                                                             )}
-                                                                    </td>
-                                                                </tr>
+                                                                        </td>
+                                                                    </tr>
                                                                     <tr>
                                                                         <td className="mb-5 mr-5 table-cell title">Booking Status</td>
                                                                         <td className={`mb-5 mr-5 table-cell title ${getStatusClass(Data.booking_status)}`}>{Data.booking_status}</td>
@@ -2851,7 +2909,7 @@ const ActiveUnassignBusDetail: React.FC = () => {
                                                                                     : Data.assessment_code}
                                                                             </td>
                                                                         </tr>
-                                                                    ):(
+                                                                    ) : (
                                                                         <tr>
                                                                             <td className="mb-5 mr-5 table-cell title">Project Code</td>
                                                                             <td className="mb-5 mr-5 table-cell">
@@ -3022,13 +3080,13 @@ const ActiveUnassignBusDetail: React.FC = () => {
                                                                                 <td className="mb-5 mr-5 table-cell">{passenger.people_contact || 'NA'}</td>
                                                                             </tr>
                                                                             <tr>
-                                                                                    <td className="mb-5 mr-5 table-cell title">Designation</td>
-                                                                                    <td className="mb-5 mr-5 table-cell">{passenger.designation_name || 'NA'}</td>
-                                                                                </tr>
-                                                                                <tr>
-                                                                                    <td className="mb-5 mr-5 table-cell title">Travel Policy</td>
-                                                                                    <td className="mb-5 mr-5 table-cell"><button className='btn button_color test2  btn-success' onClick={() => { TravelPolicy(passenger.id); setModal3(true) }}>Travel Policy</button> </td>
-                                                                                </tr>
+                                                                                <td className="mb-5 mr-5 table-cell title">Designation</td>
+                                                                                <td className="mb-5 mr-5 table-cell">{passenger.designation_name || 'NA'}</td>
+                                                                            </tr>
+                                                                            <tr>
+                                                                                <td className="mb-5 mr-5 table-cell title">Travel Policy</td>
+                                                                                <td className="mb-5 mr-5 table-cell"><button className='btn button_color test2  btn-success' onClick={() => { TravelPolicy(passenger.id); setModal3(true) }}>Travel Policy</button> </td>
+                                                                            </tr>
                                                                             <tr>
                                                                                 <td className="mb-5 mr-5 table-cell title">Seat Number</td>
                                                                                 <td className="mb-5 mr-5 table-cell">{passenger.seat_no}</td>

@@ -24,7 +24,7 @@ interface Passenger {
     id: string;
     budget: string;
     flight_eligibility: string;
-    desigantion:string;
+    desigantion: string;
     // Add other properties if needed
 }
 interface PackageData {
@@ -142,15 +142,16 @@ const ActiveUnassignedFlightDetail: React.FC = () => {
     const [DepartureDate, setDepartureDate] = useState('');
     const [referenceno, setreferenceno] = useState('');
     const currentRole = localStorage.getItem('currentRole');
-    const storedThemeColor=localStorage.getItem(`${currentRole}_colors`);
-     const has_auth_level = localStorage.getItem('has_auth_level_after_options') ?? 0;
-        const [sbtBooking, setSbtBooking] = useState('');
+    const storedThemeColor = localStorage.getItem(`${currentRole}_colors`);
+    const Admin_id = localStorage.getItem(`${currentRole}_admin_id`);
+    const has_auth_level = localStorage.getItem('has_auth_level_after_options') ?? 0;
+    const [sbtBooking, setSbtBooking] = useState('');
     if (storedThemeColor) {
         const themeColor = JSON.parse(storedThemeColor);
         document.documentElement.style.setProperty('--variable--body--maincolor', themeColor.Body["main color"]);
         document.documentElement.style.setProperty('--variable--body--text2', themeColor.Body["textColor2"]);
         document.documentElement.style.setProperty('--variable--body--hovercolor', themeColor.Body["Hover-color"]);
-      }
+    }
     useEffect(() => {
         const fetchData = async () => {
             try {
@@ -273,129 +274,129 @@ const ActiveUnassignedFlightDetail: React.FC = () => {
         const options: Intl.DateTimeFormatOptions = { day: '2-digit', month: 'short', year: 'numeric' };
         return new Date(date).toLocaleDateString('en-GB', options);
     }
-     const [acceptIds, setAcceptIds] = useState<string[]>([]);
-        const [hiddenIds, setHiddenIds] = useState<string[]>([]);
-        const [modal1, setModal1] = useState(false);
-        const [bookingIds, setBookingIds] = useState<number[]>([]);
-        const [modal6, setModal6] = useState(false);
-        const [flightOptions, setFlightOptions] = useState<FlightOption[]>([]);
-    
-        const handleDetailsButtonClick = async (rowData: any) => {
-            try {
-                if (access_token) {
-                    const booking_id: any = ParamsId.id;
-                    const formData = new URLSearchParams();
-                    formData.append('access_token', access_token);
-                    formData.append('booking_id', booking_id);
-    
-                    // console.log(formData.toString());
-                    const response = await fetch(`${API_BASE_URL}/flights/getCotravFlightOptions`, {
+    const [acceptIds, setAcceptIds] = useState<string[]>([]);
+    const [hiddenIds, setHiddenIds] = useState<string[]>([]);
+    const [modal1, setModal1] = useState(false);
+    const [bookingIds, setBookingIds] = useState<number[]>([]);
+    const [modal6, setModal6] = useState(false);
+    const [flightOptions, setFlightOptions] = useState<FlightOption[]>([]);
+
+    const handleDetailsButtonClick = async (rowData: any) => {
+        try {
+            if (access_token) {
+                const booking_id: any = ParamsId.id;
+                const formData = new URLSearchParams();
+                formData.append('access_token', access_token);
+                formData.append('booking_id', booking_id);
+
+                // console.log(formData.toString());
+                const response = await fetch(`${API_BASE_URL}/flights/getCotravFlightOptions`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/x-www-form-urlencoded',
+                    },
+                    body: formData.toString(),
+                });
+
+                if (!response.ok) {
+                    throw new Error('Network response was not ok');
+                }
+
+                const responseData = await response.json();
+                const data = responseData.data;
+                setFlightOptions(data);
+                setModal6(true);
+            }
+        } catch (error) {
+            // console.error('Error fetching data:', error);
+        }
+    };
+    const [selectedFlights, setSelectedFlights] = useState<string[]>([]);
+    const handleCheckboxChange = (e: React.ChangeEvent<HTMLInputElement>, flight: any) => {
+        const { checked, value } = e.target;
+
+        setSelectedFlights((prev) => {
+            if (checked && prev.length >= 2) {
+                // Show SweetAlert if more than 2 checkboxes are selected
+                Swal.fire({
+                    icon: 'warning',
+                    title: 'Limit Reached',
+                    text: 'You can only select up to 2 flights.',
+                });
+                return prev; // Prevent adding the flight
+            }
+
+            return checked
+                ? [...prev, value] // Add flight ID
+                : prev.filter((id) => id !== value); // Remove flight ID
+        });
+    };
+
+    const handleApproveFlightSBT = async (selectedFlights: any) => {
+        try {
+            if (access_token) {
+                const id = JSON.stringify(selectedFlights);
+
+                const formData = new URLSearchParams();
+                formData.append('access_token', access_token);
+                formData.append('flight_option_ids', id); // Append the correctly formatted ID
+
+                console.log('Form Data:', formData.toString());
+
+                const confirmation = await Swal.fire({
+                    title: 'Approve Options',
+                    html: `<span style="color: green;">Are you sure you want to approve this flight option?</span>`,
+                    showCancelButton: true,
+                    confirmButtonColor: '#008000',
+                    cancelButtonColor: '#3085d6',
+                    confirmButtonText: 'Yes!',
+                    customClass: 'sweet-alerts',
+                });
+
+                if (confirmation.isConfirmed) {
+                    // Immediately show "Accepted"
+                    Swal.fire({
+                        title: 'Options Approved',
+                        html: `<span style="color: green;">The options have been successfully approved</span>`,
+                        icon: 'success',
+                        customClass: 'sweet-alerts',
+                    });
+
+                    setAcceptIds((prevIds) => [...prevIds, id]);
+
+                    // Proceed with acceptance
+                    const response = await fetch(`${API_BASE_URL}/flights/approveFlightOptions`, {
                         method: 'POST',
                         headers: {
                             'Content-Type': 'application/x-www-form-urlencoded',
                         },
                         body: formData.toString(),
                     });
-    
-                    if (!response.ok) {
-                        throw new Error('Network response was not ok');
-                    }
-    
-                    const responseData = await response.json();
-                    const data = responseData.data;
-                    setFlightOptions(data);
-                    setModal6(true);
-                }
-            } catch (error) {
-                // console.error('Error fetching data:', error);
-            }
-        };
-        const [selectedFlights, setSelectedFlights] = useState<string[]>([]);
-        const handleCheckboxChange = (e: React.ChangeEvent<HTMLInputElement>, flight: any) => {
-            const { checked, value } = e.target;
-    
-            setSelectedFlights((prev) => {
-                if (checked && prev.length >= 2) {
-                    // Show SweetAlert if more than 2 checkboxes are selected
-                    Swal.fire({
-                        icon: 'warning',
-                        title: 'Limit Reached',
-                        text: 'You can only select up to 2 flights.',
-                    });
-                    return prev; // Prevent adding the flight
-                }
-    
-                return checked
-                    ? [...prev, value] // Add flight ID
-                    : prev.filter((id) => id !== value); // Remove flight ID
-            });
-        };
-    
-        const handleApproveFlightSBT = async (selectedFlights: any) => {
-            try {
-                if (access_token) {
-                    const id = JSON.stringify(selectedFlights);
-    
-                    const formData = new URLSearchParams();
-                    formData.append('access_token', access_token);
-                    formData.append('flight_option_ids', id); // Append the correctly formatted ID
-    
-                    console.log('Form Data:', formData.toString());
-    
-                    const confirmation = await Swal.fire({
-                        title: 'Approve Options',
-                        html: `<span style="color: green;">Are you sure you want to approve this flight option?</span>`,
-                        showCancelButton: true,
-                        confirmButtonColor: '#008000',
-                        cancelButtonColor: '#3085d6',
-                        confirmButtonText: 'Yes!',
-                        customClass: 'sweet-alerts',
-                    });
-    
-                    if (confirmation.isConfirmed) {
-                        // Immediately show "Accepted"
+
+                    const data = await response.json();
+                    console.log(data);
+                    if (response.ok && data.success === '1') {
+                        setModal6(false);
+                    } else {
+                        // Handle error or display error message
                         Swal.fire({
-                            title: 'Options Approved',
-                            html: `<span style="color: green;">The options have been successfully approved</span>`,
-                            icon: 'success',
+                            title: 'Something Went Wrong',
+                            text: 'Please Try Later',
+                            icon: 'error',
                             customClass: 'sweet-alerts',
                         });
-    
-                        setAcceptIds((prevIds) => [...prevIds, id]);
-    
-                        // Proceed with acceptance
-                        const response = await fetch(`${API_BASE_URL}/flights/approveFlightOptions`, {
-                            method: 'POST',
-                            headers: {
-                                'Content-Type': 'application/x-www-form-urlencoded',
-                            },
-                            body: formData.toString(),
-                        });
-    
-                        const data = await response.json();
-                        console.log(data);
-                        if (response.ok && data.success === '1') {
-                            setModal6(false);
-                        } else {
-                            // Handle error or display error message
-                            Swal.fire({
-                                title: 'Something Went Wrong',
-                                text: 'Please Try Later',
-                                icon: 'error',
-                                customClass: 'sweet-alerts',
-                            });
-                        }
                     }
                 }
-            } catch (error) {
-                Swal.fire({
-                    title: 'Error',
-                    text: 'An error occurred while processing your request. Please try again later.',
-                    icon: 'error',
-                });
             }
-        };
-   
+        } catch (error) {
+            Swal.fire({
+                title: 'Error',
+                text: 'An error occurred while processing your request. Please try again later.',
+                icon: 'error',
+            });
+        }
+    };
+
     const Approve = async () => {
         try {
             if (access_token) {
@@ -552,7 +553,7 @@ const ActiveUnassignedFlightDetail: React.FC = () => {
                 <div className="flex justify-center gap-2">
                     {Data && (
                         <>
-                             {Data.status === 'Pending for Approval' && (
+                            {Data.status === 'Pending for Approval' && (
                                 <>
                                     {has_auth_level === '1' ? (
                                         sbtBooking === '1' ? (
@@ -560,11 +561,11 @@ const ActiveUnassignedFlightDetail: React.FC = () => {
                                                 Approve
                                             </button>
                                         ) : null
-                                    ) : has_auth_level === '0' && sbtBooking !== '0' ? (
+                                    ) : (
                                         <button type="submit" className="btn btn-outline-success" onClick={Approve}>
                                             Approve
                                         </button>
-                                    ) : null}
+                                    )}
 
                                     <button type="submit" className="btn btn-outline-danger" onClick={() => setModal1(true)}>
                                         Reject
@@ -614,7 +615,7 @@ const ActiveUnassignedFlightDetail: React.FC = () => {
                 return 'text-green-500'; // green color class
             case 'Active':
             case 'Accepted By Vendor':
-                case 'Accepted By Cotrav':
+            case 'Accepted By Cotrav':
                 return 'text-blue-500'; // blue color class
             case 'Pending Approval':
             case 'Approved':
@@ -622,7 +623,7 @@ const ActiveUnassignedFlightDetail: React.FC = () => {
                 return 'text-orange-500'; // orange color class
             case 'Rejected By Approver':
             case 'Rejected By Vendor':
-                case 'Rejected By Cotrav':
+            case 'Rejected By Cotrav':
             case 'Cancelled':
             case 'Cancelled By SPOC':
             case 'Rejected | Approver':
@@ -710,7 +711,7 @@ const ActiveUnassignedFlightDetail: React.FC = () => {
     }
     return (
         <div className="panel">
-              <div className="mb-5">
+            <div className="mb-5">
                 <Transition appear show={modal6} as={Fragment}>
                     <Dialog as="div" open={modal6} onClose={() => setModal6(true)}>
                         <Transition.Child
@@ -967,9 +968,9 @@ const ActiveUnassignedFlightDetail: React.FC = () => {
                                                         {policydata.map((Policy, index) => (
                                                             <tr key={index} className="hover:bg-gray-50">
                                                                 <td className="border border-gray-300 text-xs px-4 py-2">{index + 1}</td>
-                                                                <td className="border border-gray-300 text-xs px-4 py-2">{Policy.flight_trip_type ||"NA"}</td>
-                                                                <td className="border border-gray-300 text-xs px-4 py-2">{Policy.flight_eligibility||"NA"}</td>
-                                                                <td className="border border-gray-300 text-xs px-4 py-2">{Policy.flight_budget||"NA"}</td>
+                                                                <td className="border border-gray-300 text-xs px-4 py-2">{Policy.flight_trip_type || "NA"}</td>
+                                                                <td className="border border-gray-300 text-xs px-4 py-2">{Policy.flight_eligibility || "NA"}</td>
+                                                                <td className="border border-gray-300 text-xs px-4 py-2">{Policy.flight_budget || "NA"}</td>
                                                             </tr>
                                                         ))}
                                                     </tbody>
@@ -1080,7 +1081,7 @@ const ActiveUnassignedFlightDetail: React.FC = () => {
                                                             </tr>
 
                                                             <tr>
-                                                                <td className="mb-5 mr-5 table-cell title">Booking Rasied By</td>
+                                                                <td className="mb-5 mr-5 table-cell title">Booking Raised By</td>
                                                                 <td className="mb-5 mr-5 table-cell">{Data.created_type || 'NA'}</td>
                                                             </tr>
                                                             {/* <tr>
@@ -1106,10 +1107,17 @@ const ActiveUnassignedFlightDetail: React.FC = () => {
                                                                     </td>
                                                                 </tr>
                                                             )}
-                                                            <tr>
-                                                                <td className="mb-5 mr-5 table-cell title">Booking Reason </td>
-                                                                <td className="mb-5 mr-5 table-cell">{Data.reason_of_booking}</td>
-                                                            </tr>
+                                                            {Admin_id == '13' ? (
+                                                                <tr>
+                                                                    <td className="mb-5 mr-5 table-cell title">Remark</td>
+                                                                    <td className="mb-5 mr-5 table-cell">{Data.reason_of_booking}</td>
+                                                                </tr>
+                                                            ) : (
+                                                                <tr>
+                                                                    <td className="mb-5 mr-5 table-cell title">Booking Reason</td>
+                                                                    <td className="mb-5 mr-5 table-cell">{Data.reason_of_booking}</td>
+                                                                </tr>
+                                                            )}
                                                         </tbody>
                                                     </table>
                                                 </div>
@@ -1273,7 +1281,7 @@ const ActiveUnassignedFlightDetail: React.FC = () => {
                                                                 </tr>
 
                                                                 <tr>
-                                                                    <td className="mb-5 mr-5 table-cell title">Booking Rasied By</td>
+                                                                    <td className="mb-5 mr-5 table-cell title">Booking Raised By</td>
                                                                     <td className="mb-5 mr-5 table-cell">{Data.created_type || 'NA'}</td>
                                                                 </tr>
                                                                 {has_assessment_codes ? (
@@ -1295,10 +1303,17 @@ const ActiveUnassignedFlightDetail: React.FC = () => {
                                                                         </td>
                                                                     </tr>
                                                                 )}
-                                                                <tr>
-                                                                    <td className="mb-5 mr-5 table-cell title">Booking Reason </td>
-                                                                    <td className="mb-5 mr-5 table-cell">{Data.reason_of_booking}</td>
-                                                                </tr>
+                                                                {Admin_id == '13' ? (
+                                                                    <tr>
+                                                                        <td className="mb-5 mr-5 table-cell title">Remark</td>
+                                                                        <td className="mb-5 mr-5 table-cell">{Data.reason_of_booking}</td>
+                                                                    </tr>
+                                                                ) : (
+                                                                    <tr>
+                                                                        <td className="mb-5 mr-5 table-cell title">Booking Reason</td>
+                                                                        <td className="mb-5 mr-5 table-cell">{Data.reason_of_booking}</td>
+                                                                    </tr>
+                                                                )}
                                                             </tbody>
                                                         )}
                                                     </table>
@@ -1463,7 +1478,7 @@ const ActiveUnassignedFlightDetail: React.FC = () => {
                                                                 </tr>
 
                                                                 <tr>
-                                                                    <td className="mb-5 mr-5 table-cell title">Booking Rasied By</td>
+                                                                    <td className="mb-5 mr-5 table-cell title">Booking Raised By</td>
                                                                     <td className="mb-5 mr-5 table-cell">{Data.created_type || 'NA'}</td>
                                                                 </tr>
                                                                 {has_assessment_codes ? (
@@ -1485,10 +1500,17 @@ const ActiveUnassignedFlightDetail: React.FC = () => {
                                                                         </td>
                                                                     </tr>
                                                                 )}
-                                                                <tr>
-                                                                    <td className="mb-5 mr-5 table-cell title">Booking Reason </td>
-                                                                    <td className="mb-5 mr-5 table-cell">{Data.reason_of_booking}</td>
-                                                                </tr>
+                                                                {Admin_id == '13' ? (
+                                                                    <tr>
+                                                                        <td className="mb-5 mr-5 table-cell title">Remark</td>
+                                                                        <td className="mb-5 mr-5 table-cell">{Data.reason_of_booking}</td>
+                                                                    </tr>
+                                                                ) : (
+                                                                    <tr>
+                                                                        <td className="mb-5 mr-5 table-cell title">Booking Reason</td>
+                                                                        <td className="mb-5 mr-5 table-cell">{Data.reason_of_booking}</td>
+                                                                    </tr>
+                                                                )}
                                                             </tbody>
                                                         )}
                                                     </table>
@@ -1647,7 +1669,7 @@ const ActiveUnassignedFlightDetail: React.FC = () => {
                                                             </tr>
 
                                                             <tr>
-                                                                <td className="mb-5 mr-5 table-cell title">Booking Rasied By</td>
+                                                                <td className="mb-5 mr-5 table-cell title">Booking Raised By</td>
                                                                 <td className="mb-5 mr-5 table-cell">{Data.created_type || 'NA'}</td>
                                                             </tr>
                                                             {has_assessment_codes ? (
@@ -1669,10 +1691,17 @@ const ActiveUnassignedFlightDetail: React.FC = () => {
                                                                     </td>
                                                                 </tr>
                                                             )}
-                                                            <tr>
-                                                                <td className="mb-5 mr-5 table-cell title">Booking Reason </td>
-                                                                <td className="mb-5 mr-5 table-cell">{Data.reason_of_booking}</td>
-                                                            </tr>
+                                                            {Admin_id == '13' ? (
+                                                                <tr>
+                                                                    <td className="mb-5 mr-5 table-cell title">Remark</td>
+                                                                    <td className="mb-5 mr-5 table-cell">{Data.reason_of_booking}</td>
+                                                                </tr>
+                                                            ) : (
+                                                                <tr>
+                                                                    <td className="mb-5 mr-5 table-cell title">Booking Reason</td>
+                                                                    <td className="mb-5 mr-5 table-cell">{Data.reason_of_booking}</td>
+                                                                </tr>
+                                                            )}
                                                         </tbody>
                                                     </table>
                                                 </div>
@@ -1822,7 +1851,7 @@ const ActiveUnassignedFlightDetail: React.FC = () => {
                                                                 </tr>
 
                                                                 <tr>
-                                                                    <td className="mb-5 mr-5 table-cell title">Booking Rasied By</td>
+                                                                    <td className="mb-5 mr-5 table-cell title">Booking Raised By</td>
                                                                     <td className="mb-5 mr-5 table-cell">{Data.created_type || 'NA'}</td>
                                                                 </tr>
                                                                 {has_assessment_codes ? (
@@ -1844,10 +1873,17 @@ const ActiveUnassignedFlightDetail: React.FC = () => {
                                                                         </td>
                                                                     </tr>
                                                                 )}
-                                                                <tr>
-                                                                    <td className="mb-5 mr-5 table-cell title">Booking Reason </td>
-                                                                    <td className="mb-5 mr-5 table-cell">{Data.reason_of_booking}</td>
-                                                                </tr>
+                                                                {Admin_id == '13' ? (
+                                                                    <tr>
+                                                                        <td className="mb-5 mr-5 table-cell title">Remark</td>
+                                                                        <td className="mb-5 mr-5 table-cell">{Data.reason_of_booking}</td>
+                                                                    </tr>
+                                                                ) : (
+                                                                    <tr>
+                                                                        <td className="mb-5 mr-5 table-cell title">Booking Reason</td>
+                                                                        <td className="mb-5 mr-5 table-cell">{Data.reason_of_booking}</td>
+                                                                    </tr>
+                                                                )}
                                                             </tbody>
                                                         </table>
                                                     </div>
@@ -2191,7 +2227,7 @@ const ActiveUnassignedFlightDetail: React.FC = () => {
                                                             </tr>
 
                                                             <tr>
-                                                                <td className="mb-5 mr-5 table-cell title">Booking Rasied By</td>
+                                                                <td className="mb-5 mr-5 table-cell title">Booking Raised By</td>
                                                                 <td className="mb-5 mr-5 table-cell">{Data.created_type || 'NA'}</td>
                                                             </tr>
                                                             {has_assessment_codes ? (
@@ -2213,10 +2249,17 @@ const ActiveUnassignedFlightDetail: React.FC = () => {
                                                                     </td>
                                                                 </tr>
                                                             )}
-                                                            <tr>
-                                                                <td className="mb-5 mr-5 table-cell title">Booking Reason </td>
-                                                                <td className="mb-5 mr-5 table-cell">{Data.reason_of_booking}</td>
-                                                            </tr>
+                                                            {Admin_id == '13' ? (
+                                                                <tr>
+                                                                    <td className="mb-5 mr-5 table-cell title">Remark</td>
+                                                                    <td className="mb-5 mr-5 table-cell">{Data.reason_of_booking}</td>
+                                                                </tr>
+                                                            ) : (
+                                                                <tr>
+                                                                    <td className="mb-5 mr-5 table-cell title">Booking Reason</td>
+                                                                    <td className="mb-5 mr-5 table-cell">{Data.reason_of_booking}</td>
+                                                                </tr>
+                                                            )}
                                                         </tbody>
                                                     </table>
                                                 </div>
@@ -2448,7 +2491,7 @@ const ActiveUnassignedFlightDetail: React.FC = () => {
                                     </div>
                                 </div>
                             )}
-                            {(Data.status == 'Rejected By Vendor' ||  Data.status == 'Rejected By Cotrav')&& (
+                            {(Data.status == 'Rejected By Vendor' || Data.status == 'Rejected By Cotrav') && (
                                 <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-3">
                                     <div className="py-4 px-6  md:py-6 md:px-5 lg:py-4 lg:px-5 ">
                                         <div className=" w-full bg-white card_shadow  rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none">
@@ -2517,7 +2560,7 @@ const ActiveUnassignedFlightDetail: React.FC = () => {
                                                             </tr>
 
                                                             <tr>
-                                                                <td className="mb-5 mr-5 table-cell title">Booking Rasied By</td>
+                                                                <td className="mb-5 mr-5 table-cell title">Booking Raised By</td>
                                                                 <td className="mb-5 mr-5 table-cell">{Data.created_type || 'NA'}</td>
                                                             </tr>
                                                             {has_assessment_codes ? (
@@ -2539,10 +2582,17 @@ const ActiveUnassignedFlightDetail: React.FC = () => {
                                                                     </td>
                                                                 </tr>
                                                             )}
-                                                            <tr>
-                                                                <td className="mb-5 mr-5 table-cell title">Booking Reason </td>
-                                                                <td className="mb-5 mr-5 table-cell">{Data.reason_of_booking}</td>
-                                                            </tr>
+                                                            {Admin_id == '13' ? (
+                                                                <tr>
+                                                                    <td className="mb-5 mr-5 table-cell title">Remark</td>
+                                                                    <td className="mb-5 mr-5 table-cell">{Data.reason_of_booking}</td>
+                                                                </tr>
+                                                            ) : (
+                                                                <tr>
+                                                                    <td className="mb-5 mr-5 table-cell title">Booking Reason</td>
+                                                                    <td className="mb-5 mr-5 table-cell">{Data.reason_of_booking}</td>
+                                                                </tr>
+                                                            )}
                                                         </tbody>
                                                     </table>
                                                 </div>
@@ -2629,7 +2679,7 @@ const ActiveUnassignedFlightDetail: React.FC = () => {
                                     </div>
                                 </div>
                             )}
-                            {(Data.status == 'Accepted By Vendor'||  Data.status == 'Accepted By Cotrav') && (
+                            {(Data.status == 'Accepted By Vendor' || Data.status == 'Accepted By Cotrav') && (
                                 <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-3">
                                     <div className="py-4 px-6  md:py-6 md:px-5 lg:py-4 lg:px-5 ">
                                         <div className=" w-full bg-white card_shadow  rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none">
@@ -2690,7 +2740,7 @@ const ActiveUnassignedFlightDetail: React.FC = () => {
                                                             </tr>
 
                                                             <tr>
-                                                                <td className="mb-5 mr-5 table-cell title">Booking Rasied By</td>
+                                                                <td className="mb-5 mr-5 table-cell title">Booking Raised By</td>
                                                                 <td className="mb-5 mr-5 table-cell">{Data.created_type || 'NA'}</td>
                                                             </tr>
                                                             {has_assessment_codes ? (
@@ -2712,10 +2762,17 @@ const ActiveUnassignedFlightDetail: React.FC = () => {
                                                                     </td>
                                                                 </tr>
                                                             )}
-                                                            <tr>
-                                                                <td className="mb-5 mr-5 table-cell title">Booking Reason </td>
-                                                                <td className="mb-5 mr-5 table-cell">{Data.reason_of_booking}</td>
-                                                            </tr>
+                                                            {Admin_id == '13' ? (
+                                                                <tr>
+                                                                    <td className="mb-5 mr-5 table-cell title">Remark</td>
+                                                                    <td className="mb-5 mr-5 table-cell">{Data.reason_of_booking}</td>
+                                                                </tr>
+                                                            ) : (
+                                                                <tr>
+                                                                    <td className="mb-5 mr-5 table-cell title">Booking Reason</td>
+                                                                    <td className="mb-5 mr-5 table-cell">{Data.reason_of_booking}</td>
+                                                                </tr>
+                                                            )}
                                                         </tbody>
                                                     </table>
                                                 </div>
@@ -2863,7 +2920,7 @@ const ActiveUnassignedFlightDetail: React.FC = () => {
                                                             </tr>
 
                                                             <tr>
-                                                                <td className="mb-5 mr-5 table-cell title">Booking Rasied By</td>
+                                                                <td className="mb-5 mr-5 table-cell title">Booking Raised By</td>
                                                                 <td className="mb-5 mr-5 table-cell">{Data.created_type || 'NA'}</td>
                                                             </tr>
                                                             {has_assessment_codes ? (
@@ -2885,10 +2942,17 @@ const ActiveUnassignedFlightDetail: React.FC = () => {
                                                                     </td>
                                                                 </tr>
                                                             )}
-                                                            <tr>
-                                                                <td className="mb-5 mr-5 table-cell title">Booking Reason </td>
-                                                                <td className="mb-5 mr-5 table-cell">{Data.reason_of_booking}</td>
-                                                            </tr>
+                                                            {Admin_id == '13' ? (
+                                                                <tr>
+                                                                    <td className="mb-5 mr-5 table-cell title">Remark</td>
+                                                                    <td className="mb-5 mr-5 table-cell">{Data.reason_of_booking}</td>
+                                                                </tr>
+                                                            ) : (
+                                                                <tr>
+                                                                    <td className="mb-5 mr-5 table-cell title">Booking Reason</td>
+                                                                    <td className="mb-5 mr-5 table-cell">{Data.reason_of_booking}</td>
+                                                                </tr>
+                                                            )}
                                                         </tbody>
                                                     </table>
                                                 </div>

@@ -26,7 +26,7 @@ interface Passenger {
     taxi_budget: string;
     quota_name: string;
     taxi_city_names: string;
-    desigantion:string;
+    desigantion: string;
     // Add other properties if needed
 }
 interface PackageData {
@@ -121,6 +121,7 @@ const Detail: React.FC = () => {
     const [referenceno, setreferenceno] = useState('');
     const currentRole = localStorage.getItem('currentRole');
     const storedThemeColor = localStorage.getItem(`${currentRole}_colors`);
+    const Admin_id = localStorage.getItem(`${currentRole}_admin_id`);
     if (storedThemeColor) {
         const themeColor = JSON.parse(storedThemeColor);
         document.documentElement.style.setProperty('--variable--body--maincolor', themeColor.Body["main color"]);
@@ -800,7 +801,7 @@ const Detail: React.FC = () => {
                                                                     <td className="mb-5 mr-5 table-cell">{formatDate(Data.pickup_datetime)}</td>
                                                                 </tr>
                                                                 <tr>
-                                                                    <td className="mb-5 mr-5 table-cell title">Booking Rasied By</td>
+                                                                    <td className="mb-5 mr-5 table-cell title">Booking Raised By</td>
                                                                     <td className="mb-5 mr-5 table-cell">{Data.created_type || 'NA'}</td>
                                                                 </tr>
                                                                 {has_assessment_codes ? (
@@ -822,10 +823,17 @@ const Detail: React.FC = () => {
                                                                         </td>
                                                                     </tr>
                                                                 )}
-                                                                <tr>
-                                                                    <td className="mb-5 mr-5 table-cell title">Booking Reason</td>
-                                                                    <td className="mb-5 mr-5 table-cell">{Data.reason_booking}</td>
-                                                                </tr>
+                                                                {Admin_id == '13' ? (
+                                                                    <tr>
+                                                                        <td className="mb-5 mr-5 table-cell title">Remark</td>
+                                                                        <td className="mb-5 mr-5 table-cell">{Data.reason_booking}</td>
+                                                                    </tr>
+                                                                ) : (
+                                                                    <tr>
+                                                                        <td className="mb-5 mr-5 table-cell title">Booking Reason</td>
+                                                                        <td className="mb-5 mr-5 table-cell">{Data.reason_booking}</td>
+                                                                    </tr>
+                                                                )}
                                                             </tbody>
                                                         </table>
                                                     </div>
@@ -963,7 +971,7 @@ const Detail: React.FC = () => {
                                                                             </tr>
                                                                             <tr>
                                                                                 <td className="mb-5 mr-5 table-cell title">Eligibility</td>
-                                                                                <td className="mb-5 mr-5 table-cell">{passenger.quota_name || 'NA'} ({passenger.taxi_city_names|| 'NA'})</td>
+                                                                                <td className="mb-5 mr-5 table-cell">{passenger.quota_name || 'NA'} ({passenger.taxi_city_names || 'NA'})</td>
                                                                             </tr>
                                                                         </React.Fragment>
                                                                     ))}
@@ -1093,7 +1101,7 @@ const Detail: React.FC = () => {
                                                                     <td className="mb-5 mr-5 table-cell">{formatDate(Data.pickup_datetime)}</td>
                                                                 </tr>
                                                                 <tr>
-                                                                    <td className="mb-5 mr-5 table-cell title">Booking Rasied By</td>
+                                                                    <td className="mb-5 mr-5 table-cell title">Booking Raised By</td>
                                                                     <td className="mb-5 mr-5 table-cell">{Data.created_type || 'NA'}</td>
                                                                 </tr>
                                                                 {has_assessment_codes ? (
@@ -1115,10 +1123,17 @@ const Detail: React.FC = () => {
                                                                         </td>
                                                                     </tr>
                                                                 )}
-                                                                <tr>
-                                                                    <td className="mb-5 mr-5 table-cell title">Booking Reason</td>
-                                                                    <td className="mb-5 mr-5 table-cell">{Data.reason_booking}</td>
-                                                                </tr>
+                                                                {Admin_id == '13' ? (
+                                                                    <tr>
+                                                                        <td className="mb-5 mr-5 table-cell title">Remark</td>
+                                                                        <td className="mb-5 mr-5 table-cell">{Data.reason_booking}</td>
+                                                                    </tr>
+                                                                ) : (
+                                                                    <tr>
+                                                                        <td className="mb-5 mr-5 table-cell title">Booking Reason</td>
+                                                                        <td className="mb-5 mr-5 table-cell">{Data.reason_booking}</td>
+                                                                    </tr>
+                                                                )}
 
                                                             </tbody>
                                                         </table>
@@ -1199,7 +1214,7 @@ const Detail: React.FC = () => {
                                                                             </tr>
                                                                             <tr>
                                                                                 <td className="mb-5 mr-5 table-cell title">Eligibility</td>
-                                                                                <td className="mb-5 mr-5 table-cell">{passenger.quota_name || 'NA'} ({passenger.taxi_city_names|| 'NA'})</td>
+                                                                                <td className="mb-5 mr-5 table-cell">{passenger.quota_name || 'NA'} ({passenger.taxi_city_names || 'NA'})</td>
                                                                             </tr>
                                                                         </React.Fragment>
                                                                     ))}
@@ -1292,7 +1307,7 @@ const Detail: React.FC = () => {
                                                                     <td className="mb-5 mr-5 table-cell">{formatDate(Data.pickup_datetime)}</td>
                                                                 </tr>
                                                                 <tr>
-                                                                    <td className="mb-5 mr-5 table-cell title">Booking Rasied By</td>
+                                                                    <td className="mb-5 mr-5 table-cell title">Booking Raised By</td>
                                                                     <td className="mb-5 mr-5 table-cell">{Data.created_type || 'NA'}</td>
                                                                 </tr>
                                                                 {has_assessment_codes ? (
@@ -1314,10 +1329,17 @@ const Detail: React.FC = () => {
                                                                         </td>
                                                                     </tr>
                                                                 )}
-                                                                <tr>
-                                                                    <td className="mb-5 mr-5 table-cell title">Booking Reason</td>
-                                                                    <td className="mb-5 mr-5 table-cell">{Data.reason_booking}</td>
-                                                                </tr>
+                                                                {Admin_id == '13' ? (
+                                                                    <tr>
+                                                                        <td className="mb-5 mr-5 table-cell title">Remark</td>
+                                                                        <td className="mb-5 mr-5 table-cell">{Data.reason_booking}</td>
+                                                                    </tr>
+                                                                ) : (
+                                                                    <tr>
+                                                                        <td className="mb-5 mr-5 table-cell title">Booking Reason</td>
+                                                                        <td className="mb-5 mr-5 table-cell">{Data.reason_booking}</td>
+                                                                    </tr>
+                                                                )}
                                                             </tbody>
                                                         </table>
                                                     </div>
@@ -1471,7 +1493,7 @@ const Detail: React.FC = () => {
                                                                             </tr>
                                                                             <tr>
                                                                                 <td className="mb-5 mr-5 table-cell title">Eligibility</td>
-                                                                                <td className="mb-5 mr-5 table-cell">{passenger.quota_name || 'NA'} ({passenger.taxi_city_names|| 'NA'})</td>
+                                                                                <td className="mb-5 mr-5 table-cell">{passenger.quota_name || 'NA'} ({passenger.taxi_city_names || 'NA'})</td>
                                                                             </tr>
                                                                         </React.Fragment>
                                                                     ))}
@@ -1551,7 +1573,7 @@ const Detail: React.FC = () => {
                                                                     <td className="mb-5 mr-5 table-cell">{formatDate(Data.pickup_datetime)}</td>
                                                                 </tr>
                                                                 <tr>
-                                                                    <td className="mb-5 mr-5 table-cell title">Booking Rasied By</td>
+                                                                    <td className="mb-5 mr-5 table-cell title">Booking Raised By</td>
                                                                     <td className="mb-5 mr-5 table-cell">{Data.created_type || 'NA'}</td>
                                                                 </tr>
                                                                 {has_assessment_codes ? (
@@ -1573,10 +1595,17 @@ const Detail: React.FC = () => {
                                                                         </td>
                                                                     </tr>
                                                                 )}
-                                                                <tr>
-                                                                    <td className="mb-5 mr-5 table-cell title">Booking Reason</td>
-                                                                    <td className="mb-5 mr-5 table-cell">{Data.reason_booking}</td>
-                                                                </tr>
+                                                                {Admin_id == '13' ? (
+                                                                    <tr>
+                                                                        <td className="mb-5 mr-5 table-cell title">Remark</td>
+                                                                        <td className="mb-5 mr-5 table-cell">{Data.reason_booking}</td>
+                                                                    </tr>
+                                                                ) : (
+                                                                    <tr>
+                                                                        <td className="mb-5 mr-5 table-cell title">Booking Reason</td>
+                                                                        <td className="mb-5 mr-5 table-cell">{Data.reason_booking}</td>
+                                                                    </tr>
+                                                                )}
                                                             </tbody>
                                                         </table>
                                                     </div>
@@ -1677,7 +1706,7 @@ const Detail: React.FC = () => {
                                                                             </tr>
                                                                             <tr>
                                                                                 <td className="mb-5 mr-5 table-cell title">Eligibility</td>
-                                                                                <td className="mb-5 mr-5 table-cell">{passenger.quota_name || 'NA'} ({passenger.taxi_city_names|| 'NA'})</td>
+                                                                                <td className="mb-5 mr-5 table-cell">{passenger.quota_name || 'NA'} ({passenger.taxi_city_names || 'NA'})</td>
                                                                             </tr>
                                                                         </React.Fragment>
                                                                     ))}
@@ -1768,7 +1797,7 @@ const Detail: React.FC = () => {
                                                                     <td className="mb-5 mr-5 table-cell">{formatDate(Data.pickup_datetime)}</td>
                                                                 </tr>
                                                                 <tr>
-                                                                    <td className="mb-5 mr-5 table-cell title">Booking Rasied By</td>
+                                                                    <td className="mb-5 mr-5 table-cell title">Booking Raised By</td>
                                                                     <td className="mb-5 mr-5 table-cell">{Data.created_type || 'NA'}</td>
                                                                 </tr>
                                                                 {has_assessment_codes ? (
@@ -1790,10 +1819,17 @@ const Detail: React.FC = () => {
                                                                         </td>
                                                                     </tr>
                                                                 )}
-                                                                <tr>
-                                                                    <td className="mb-5 mr-5 table-cell title">Booking Reason</td>
-                                                                    <td className="mb-5 mr-5 table-cell">{Data.reason_booking}</td>
-                                                                </tr>
+                                                                {Admin_id == '13' ? (
+                                                                    <tr>
+                                                                        <td className="mb-5 mr-5 table-cell title">Remark</td>
+                                                                        <td className="mb-5 mr-5 table-cell">{Data.reason_booking}</td>
+                                                                    </tr>
+                                                                ) : (
+                                                                    <tr>
+                                                                        <td className="mb-5 mr-5 table-cell title">Booking Reason</td>
+                                                                        <td className="mb-5 mr-5 table-cell">{Data.reason_booking}</td>
+                                                                    </tr>
+                                                                )}
                                                             </tbody>
                                                         </table>
                                                     </div>
@@ -2546,7 +2582,7 @@ const Detail: React.FC = () => {
                                                                         </tr>
                                                                         <tr>
                                                                             <td className="mb-5 mr-5 table-cell title">Eligibility</td>
-                                                                            <td className="mb-5 mr-5 table-cell">{passenger.quota_name || 'NA'} ({passenger.taxi_city_names|| 'NA'})</td>
+                                                                            <td className="mb-5 mr-5 table-cell">{passenger.quota_name || 'NA'} ({passenger.taxi_city_names || 'NA'})</td>
                                                                         </tr>
                                                                     </React.Fragment>
                                                                 ))}
@@ -2634,7 +2670,7 @@ const Detail: React.FC = () => {
                                                                         <td className="mb-5 mr-5 table-cell">{formatDate(Data.pickup_datetime)}</td>
                                                                     </tr>
                                                                     <tr>
-                                                                        <td className="mb-5 mr-5 table-cell title">Booking Rasied By</td>
+                                                                        <td className="mb-5 mr-5 table-cell title">Booking Raised By</td>
                                                                         <td className="mb-5 mr-5 table-cell">{Data.created_type || 'NA'}</td>
                                                                     </tr>
                                                                     {has_assessment_codes ? (

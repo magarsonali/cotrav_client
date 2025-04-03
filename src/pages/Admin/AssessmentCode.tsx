@@ -52,7 +52,7 @@ const Assessment : React.FC = () => {
     const navigate = useNavigate();
 
     useEffect(() => {
-        dispatch(setPageTitle('Project'));
+        dispatch(setPageTitle('Project Code'));
     }, [dispatch]);
 
     const isRtl = useSelector((state: IRootState) => state.themeConfig.rtlClass === 'rtl');
@@ -72,6 +72,8 @@ const Assessment : React.FC = () => {
     const user_type = localStorage.getItem('userRole');
     const [errors, setErrors] = useState<Partial<InputState>>({});
     // console.log(admin_id);
+    const has_project_code = localStorage.getItem('admin_has_project_code') ||'';
+    const has_assessment_code =localStorage.getItem('admin_has_assessment_codes') ||'';
     const currentRole = localStorage.getItem('currentRole');
     const storedThemeColor=localStorage.getItem(`${currentRole}_colors`);
     if (storedThemeColor) {
@@ -148,9 +150,10 @@ const Assessment : React.FC = () => {
         if (!inputValues.Assessment_Code) newErrors.Assessment_Code = 'Assessment Code / Project Code is required';
         if (!inputValues.From_Date) newErrors.From_Date = 'From Date is required';
         if (!inputValues.To_Date) newErrors.To_Date = 'To Date is required';
+        if (has_assessment_code == '1'){
         if (!inputValues.Service_From) newErrors.Service_From = 'Service From Date is required';
         if (!inputValues.Service_To) newErrors.Service_To = 'Service To Date is required';
-
+        }
         setErrors(newErrors);
         return Object.keys(newErrors).length === 0;
     };
@@ -170,9 +173,13 @@ const Assessment : React.FC = () => {
                 formData.append('code_desc', inputValues.Code_Desc);
                 formData.append('from_date', inputValues.From_Date);
                 formData.append('to_date', inputValues.To_Date);
+                if(has_assessment_code =='1'){
                 formData.append('service_from_date', inputValues.Service_From);
                 formData.append('service_to_date', inputValues.Service_To);
-
+                }else{
+                    formData.append('service_from_date', inputValues.From_Date);
+                    formData.append('service_to_date', inputValues.To_Date);
+                }
                 // console.log(formData.toString());
                 const response = await fetch(`${API_BASE_URL}/addAssessmentCode`, {
                     method: 'POST',
@@ -182,7 +189,7 @@ const Assessment : React.FC = () => {
                     body: formData.toString(),
                 });
                 const confirmation = await Swal.fire({
-                    title: 'Add Assessmentm Code / project Code',
+                    title: 'Add Assessment Code / project Code',
                     html:'<span style="color: green;">Are you sure you want to add assessment Code / project Code ?</span>',
                     // icon: 'warning',
                     showCancelButton: true,
@@ -672,7 +679,7 @@ const Assessment : React.FC = () => {
                             >
                                 <Dialog.Panel as="div" className="panel my-8 w-full max-w-lg overflow-hidden rounded-lg border-0 p-0 text-black dark:text-white-dark">
                                     <div className="flex items-center justify-between bg-[#fbfbfb] px-5 py-3 dark:bg-[#121c2c]">
-                                        <div className="text-sm font-bold text-center get-text-middle">Add Assessment Code / Project Code </div>
+                                        <div className="text-sm font-bold text-center get-text-middle">Add Project / Assessment Code </div>
                                         <button type="button" className="text-white-dark hover:text-dark"style={{color:'red'}} onClick={handleModal}>
                                             <IconX />
                                         </button>
@@ -681,7 +688,7 @@ const Assessment : React.FC = () => {
                                         <form className="space-y-2" onSubmit={handleSubmit}>
                                         <div className="flex flex-row items-center w-full gap-2  sm:gap-4">
                                             <label htmlFor="horizontalCode_desc" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                                Assessment Description<span>*</span>
+                                                Assessment Description<span className='text-red-500'>*</span>
                                             </label>
                                           
                                             <input
@@ -705,7 +712,7 @@ const Assessment : React.FC = () => {
                                             
                                             <div className="flex flex-row items-center w-full gap-2 sm:gap-4">
                                                 <label htmlFor="horizontalAssessment_Code" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                                    Assessment Code / Project Code<span>*</span>
+                                                    Assessment Code / Project Code<span className='text-red-500'>*</span>
                                                 </label>
                                                
                                                 <input
@@ -729,7 +736,7 @@ const Assessment : React.FC = () => {
                         
                                             <div className="flex flex-row items-center w-full gap-7 sm:gap-4">
                                                 <label htmlFor="horizontalFrom_Date" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                                    From Date<span>*</span>
+                                                    From Date<span className='text-red-500'>*</span>
                                                 </label>
                                                
                                                 <input
@@ -750,7 +757,7 @@ const Assessment : React.FC = () => {
                                         )}
                                             <div className="flex flex-row items-center w-full gap-7 sm:gap-4">
                                                 <label htmlFor="horizontalTo_Date" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                                    To Date<span>*</span>
+                                                    To Date<span className='text-red-500'>*</span>
                                                 </label>
                                               
                                                 <input
@@ -769,10 +776,12 @@ const Assessment : React.FC = () => {
                                                 {errors.To_Date}
                                             </div>
                                         )}
-                                            
+
+                                       {has_assessment_code =='1' &&(
+                                        <>    
                                             <div className="flex flex-row items-center w-full gap-7 sm:gap-4">
                                                 <label htmlFor="horizontalService_From" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                                    Service From Date<span>*</span>
+                                                    Service From Date<span className='text-red-500'>*</span>
                                                 </label>
                                                 
                                                 <input
@@ -793,7 +802,7 @@ const Assessment : React.FC = () => {
                                         )}
                                             <div className="flex flex-row items-center w-full gap-7 sm:gap-4">
                                                 <label htmlFor="horizontalService_To" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                                    Service To Date<span>*</span>
+                                                    Service To Date<span className='text-red-500'>*</span>
                                                 </label>
                                                 <input
                                                     id="horizontalService_To"
@@ -813,6 +822,8 @@ const Assessment : React.FC = () => {
                                                 {errors.Service_To}
                                             </div>
                                         )}
+                                        </>
+                                       )}
                                             <div className="mt-8 flex items-center justify-end">
                                                 <button type="button" className="btn btn-danger danger test2" onClick={handleModal}>
                                                     Close
@@ -857,7 +868,7 @@ const Assessment : React.FC = () => {
                                 >
                                     <Dialog.Panel as="div" className="panel my-8 w-full max-w-lg overflow-hidden rounded-lg border-0 p-0 text-black dark:text-white-dark">
                                         <div className="flex items-center justify-between bg-[#fbfbfb] px-5 py-3 dark:bg-[#121c2c]">
-                                            <div className="text-sm font-bold">Edit Assessment Code / Project Code</div>
+                                            <div className="text-sm font-bold">Edit Project / Assessment Code</div>
                                             <button type="button" className="text-white-dark hover:text-dark" style={{color:'red'}} onClick={handleModal}>
                                                 <IconX />
                                             </button>
@@ -1174,11 +1185,13 @@ const Assessment : React.FC = () => {
                                       },
                                 
                                 },
+                                ...(has_project_code !== '1'
+                                    ? [
                                 {
                                     accessor: '',
                                     title: 'Service Dates',
                                     sortable: true,
-                                    render: (rowData) => {
+                                    render: (rowData:any) => {
                                         const isMobileView = window.innerWidth <= 768;
                                         if (isMobileView) {
                                           return (
@@ -1207,6 +1220,8 @@ const Assessment : React.FC = () => {
                                       },
                             
                                 },
+                            ]
+                            :[]),
                                 {
                                     accessor: 'edit',
                                     title: 'Edit',

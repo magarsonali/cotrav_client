@@ -150,6 +150,7 @@ const ActiveUnassignedFlightDetail: React.FC = () => {
     const user_type = localStorage.getItem('userRole');
     const [Apierror, setApierror] = useState('');
     const currentRole = localStorage.getItem('currentRole');
+    const Admin_id = localStorage.getItem(`${currentRole}_admin_id`);
     const storedThemeColor = localStorage.getItem(`${currentRole}_colors`);
     if (storedThemeColor) {
         const themeColor = JSON.parse(storedThemeColor);
@@ -1123,7 +1124,7 @@ const ActiveUnassignedFlightDetail: React.FC = () => {
                                                 <td className="mb-5 mr-5 table-cell">{rowData.status}</td>
                                             </tr> */}{' '}
                                                                     <tr>
-                                                                        <td className="mb-5 mr-5 table-cell title">Booking Rasied By</td>
+                                                                        <td className="mb-5 mr-5 table-cell title">Booking Raised By</td>
                                                                         <td className="mb-5 mr-5 table-cell">
                                                                             {Data.created_type === null || Data.created_type === 'NA' || Data.created_type === '' ? 'NA' : Data.created_type}
                                                                         </td>
@@ -1147,10 +1148,17 @@ const ActiveUnassignedFlightDetail: React.FC = () => {
                                                                             </td>
                                                                         </tr>
                                                                     )}
-                                                                    <tr>
-                                                                        <td className="mb-5 mr-5 table-cell title">Booking Reason</td>
-                                                                        <td className="mb-5 mr-5 table-cell">{Data.reason_of_booking}</td>
-                                                                    </tr>
+                                                                    {Admin_id == '13' ? (
+                                                                            <tr>
+                                                                                <td className="mb-5 mr-5 table-cell title">Remark</td>
+                                                                                <td className="mb-5 mr-5 table-cell">{Data.reason_of_booking}</td>
+                                                                            </tr>
+                                                                        ) : (
+                                                                            <tr>
+                                                                                <td className="mb-5 mr-5 table-cell title">Booking Reason</td>
+                                                                                <td className="mb-5 mr-5 table-cell">{Data.reason_of_booking}</td>
+                                                                            </tr>
+                                                                        )}
                                                                 </tbody>
                                                             </table>
                                                         </div>
@@ -1358,7 +1366,7 @@ const ActiveUnassignedFlightDetail: React.FC = () => {
                                                                         </tr>
 
                                                                         <tr>
-                                                                            <td className="mb-5 mr-5 table-cell title">Booking Rasied By</td>
+                                                                            <td className="mb-5 mr-5 table-cell title">Booking Raised By</td>
                                                                             <td className="mb-5 mr-5 table-cell">
                                                                                 {Data.created_type === null || Data.created_type === 'NA' || Data.created_type === '' ? 'NA' : Data.created_type}
                                                                             </td>
@@ -1382,10 +1390,17 @@ const ActiveUnassignedFlightDetail: React.FC = () => {
                                                                                 </td>
                                                                             </tr>
                                                                         )}
-                                                                        <tr>
-                                                                            <td className="mb-5 mr-5 table-cell title">Booking Reason</td>
-                                                                            <td className="mb-5 mr-5 table-cell">{Data.reason_of_booking}</td>
-                                                                        </tr>
+                                                                        {Admin_id == '13' ? (
+                                                                            <tr>
+                                                                                <td className="mb-5 mr-5 table-cell title">Remark</td>
+                                                                                <td className="mb-5 mr-5 table-cell">{Data.reason_of_booking}</td>
+                                                                            </tr>
+                                                                        ) : (
+                                                                            <tr>
+                                                                                <td className="mb-5 mr-5 table-cell title">Booking Reason</td>
+                                                                                <td className="mb-5 mr-5 table-cell">{Data.reason_of_booking}</td>
+                                                                            </tr>
+                                                                        )}
                                                                     </tbody>
                                                                 )}
                                                             </table>
@@ -1552,7 +1567,7 @@ const ActiveUnassignedFlightDetail: React.FC = () => {
                                                                         </tr>
 
                                                                         <tr>
-                                                                            <td className="mb-5 mr-5 table-cell title">Booking Rasied By</td>
+                                                                            <td className="mb-5 mr-5 table-cell title">Booking Raised By</td>
                                                                             <td className="mb-5 mr-5 table-cell">
                                                                                 {Data.created_type === null || Data.created_type === 'NA' || Data.created_type === '' ? 'NA' : Data.created_type}
                                                                             </td>
@@ -1576,10 +1591,17 @@ const ActiveUnassignedFlightDetail: React.FC = () => {
                                                                                 </td>
                                                                             </tr>
                                                                         )}
-                                                                        <tr>
-                                                                            <td className="mb-5 mr-5 table-cell title">Booking Reason</td>
-                                                                            <td className="mb-5 mr-5 table-cell">{Data.reason_of_booking}</td>
-                                                                        </tr>
+                                                                       {Admin_id == '13' ? (
+                                                                            <tr>
+                                                                                <td className="mb-5 mr-5 table-cell title">Remark</td>
+                                                                                <td className="mb-5 mr-5 table-cell">{Data.reason_of_booking}</td>
+                                                                            </tr>
+                                                                        ) : (
+                                                                            <tr>
+                                                                                <td className="mb-5 mr-5 table-cell title">Booking Reason</td>
+                                                                                <td className="mb-5 mr-5 table-cell">{Data.reason_of_booking}</td>
+                                                                            </tr>
+                                                                        )}
                                                                     </tbody>
                                                                 )}
                                                             </table>
@@ -1738,7 +1760,7 @@ const ActiveUnassignedFlightDetail: React.FC = () => {
                                                                     </tr>
 
                                                                     <tr>
-                                                                        <td className="mb-5 mr-5 table-cell title">Booking Rasied By</td>
+                                                                        <td className="mb-5 mr-5 table-cell title">Booking Raised By</td>
                                                                         <td className="mb-5 mr-5 table-cell">
                                                                             {Data.created_type === null || Data.created_type === 'NA' || Data.created_type === '' ? 'NA' : Data.created_type}
                                                                         </td>
@@ -1762,10 +1784,17 @@ const ActiveUnassignedFlightDetail: React.FC = () => {
                                                                             </td>
                                                                         </tr>
                                                                     )}
-                                                                    <tr>
-                                                                        <td className="mb-5 mr-5 table-cell title">Booking Reason</td>
-                                                                        <td className="mb-5 mr-5 table-cell">{Data.reason_of_booking}</td>
-                                                                    </tr>
+                                                                    {Admin_id == '13' ? (
+                                                                            <tr>
+                                                                                <td className="mb-5 mr-5 table-cell title">Remark</td>
+                                                                                <td className="mb-5 mr-5 table-cell">{Data.reason_of_booking}</td>
+                                                                            </tr>
+                                                                        ) : (
+                                                                            <tr>
+                                                                                <td className="mb-5 mr-5 table-cell title">Booking Reason</td>
+                                                                                <td className="mb-5 mr-5 table-cell">{Data.reason_of_booking}</td>
+                                                                            </tr>
+                                                                        )}
                                                                 </tbody>
                                                             </table>
                                                         </div>
@@ -1956,7 +1985,7 @@ const ActiveUnassignedFlightDetail: React.FC = () => {
                                                                         </tr>
 
                                                                         <tr>
-                                                                            <td className="mb-5 mr-5 table-cell title">Booking Rasied By</td>
+                                                                            <td className="mb-5 mr-5 table-cell title">Booking Raised By</td>
                                                                             <td className="mb-5 mr-5 table-cell">
                                                                                 {Data.created_type === null || Data.created_type === 'NA' || Data.created_type === '' ? 'NA' : Data.created_type}
                                                                             </td>
@@ -1980,10 +2009,17 @@ const ActiveUnassignedFlightDetail: React.FC = () => {
                                                                                 </td>
                                                                             </tr>
                                                                         )}
-                                                                        <tr>
-                                                                            <td className="mb-5 mr-5 table-cell title">Booking Reason</td>
-                                                                            <td className="mb-5 mr-5 table-cell">{Data.reason_of_booking}</td>
-                                                                        </tr>
+                                                                        {Admin_id == '13' ? (
+                                                                            <tr>
+                                                                                <td className="mb-5 mr-5 table-cell title">Remark</td>
+                                                                                <td className="mb-5 mr-5 table-cell">{Data.reason_of_booking}</td>
+                                                                            </tr>
+                                                                        ) : (
+                                                                            <tr>
+                                                                                <td className="mb-5 mr-5 table-cell title">Booking Reason</td>
+                                                                                <td className="mb-5 mr-5 table-cell">{Data.reason_of_booking}</td>
+                                                                            </tr>
+                                                                        )}
                                                                     </tbody>
                                                                 </table>
                                                             </div>
@@ -2379,7 +2415,7 @@ const ActiveUnassignedFlightDetail: React.FC = () => {
                                                                         </tr>
 
                                                                         <tr>
-                                                                            <td className="mb-5 mr-5 table-cell title">Booking Rasied By</td>
+                                                                            <td className="mb-5 mr-5 table-cell title">Booking Raised By</td>
                                                                             <td className="mb-5 mr-5 table-cell">
                                                                                 {Data.created_type === null || Data.created_type === 'NA' || Data.created_type === '' ? 'NA' : Data.created_type}
                                                                             </td>
@@ -2403,10 +2439,17 @@ const ActiveUnassignedFlightDetail: React.FC = () => {
                                                                                 </td>
                                                                             </tr>
                                                                         )}
-                                                                        <tr>
-                                                                            <td className="mb-5 mr-5 table-cell title">Booking Reason</td>
-                                                                            <td className="mb-5 mr-5 table-cell">{Data.reason_of_booking}</td>
-                                                                        </tr>
+                                                                        {Admin_id == '13' ? (
+                                                                            <tr>
+                                                                                <td className="mb-5 mr-5 table-cell title">Remark</td>
+                                                                                <td className="mb-5 mr-5 table-cell">{Data.reason_of_booking}</td>
+                                                                            </tr>
+                                                                        ) : (
+                                                                            <tr>
+                                                                                <td className="mb-5 mr-5 table-cell title">Booking Reason</td>
+                                                                                <td className="mb-5 mr-5 table-cell">{Data.reason_of_booking}</td>
+                                                                            </tr>
+                                                                        )}
                                                                     </tbody>
                                                                 </table>
                                                             </div>
@@ -2800,7 +2843,7 @@ const ActiveUnassignedFlightDetail: React.FC = () => {
                                                                     </tr>
 
                                                                     <tr>
-                                                                        <td className="mb-5 mr-5 table-cell title">Booking Rasied By</td>
+                                                                        <td className="mb-5 mr-5 table-cell title">Booking Raised By</td>
                                                                         <td className="mb-5 mr-5 table-cell">
                                                                             {Data.created_type === null || Data.created_type === 'NA' || Data.created_type === '' ? 'NA' : Data.created_type}
                                                                         </td>
@@ -2824,10 +2867,17 @@ const ActiveUnassignedFlightDetail: React.FC = () => {
                                                                             </td>
                                                                         </tr>
                                                                     )}
-                                                                    <tr>
-                                                                        <td className="mb-5 mr-5 table-cell title">Booking Reason</td>
-                                                                        <td className="mb-5 mr-5 table-cell">{Data.reason_of_booking}</td>
-                                                                    </tr>
+                                                                    {Admin_id == '13' ? (
+                                                                            <tr>
+                                                                                <td className="mb-5 mr-5 table-cell title">Remark</td>
+                                                                                <td className="mb-5 mr-5 table-cell">{Data.reason_of_booking}</td>
+                                                                            </tr>
+                                                                        ) : (
+                                                                            <tr>
+                                                                                <td className="mb-5 mr-5 table-cell title">Booking Reason</td>
+                                                                                <td className="mb-5 mr-5 table-cell">{Data.reason_of_booking}</td>
+                                                                            </tr>
+                                                                        )}
                                                                 </tbody>
                                                             </table>
                                                         </div>
@@ -3018,7 +3068,7 @@ const ActiveUnassignedFlightDetail: React.FC = () => {
                                                                     </tr>
 
                                                                     <tr>
-                                                                        <td className="mb-5 mr-5 table-cell title">Booking Rasied By</td>
+                                                                        <td className="mb-5 mr-5 table-cell title">Booking Raised By</td>
                                                                         <td className="mb-5 mr-5 table-cell">
                                                                             {Data.created_type === null || Data.created_type === 'NA' || Data.created_type === '' ? 'NA' : Data.created_type}
                                                                         </td>
@@ -3042,10 +3092,17 @@ const ActiveUnassignedFlightDetail: React.FC = () => {
                                                                             </td>
                                                                         </tr>
                                                                     )}
-                                                                    <tr>
-                                                                        <td className="mb-5 mr-5 table-cell title">Booking Reason</td>
-                                                                        <td className="mb-5 mr-5 table-cell">{Data.reason_of_booking}</td>
-                                                                    </tr>
+                                                                    {Admin_id == '13' ? (
+                                                                            <tr>
+                                                                                <td className="mb-5 mr-5 table-cell title">Remark</td>
+                                                                                <td className="mb-5 mr-5 table-cell">{Data.reason_of_booking}</td>
+                                                                            </tr>
+                                                                        ) : (
+                                                                            <tr>
+                                                                                <td className="mb-5 mr-5 table-cell title">Booking Reason</td>
+                                                                                <td className="mb-5 mr-5 table-cell">{Data.reason_of_booking}</td>
+                                                                            </tr>
+                                                                        )}
                                                                 </tbody>
                                                             </table>
                                                         </div>
@@ -3235,7 +3292,7 @@ const ActiveUnassignedFlightDetail: React.FC = () => {
                                                                     </tr>
 
                                                                     <tr>
-                                                                        <td className="mb-5 mr-5 table-cell title">Booking Rasied By</td>
+                                                                        <td className="mb-5 mr-5 table-cell title">Booking Raised By</td>
                                                                         <td className="mb-5 mr-5 table-cell">
                                                                             {Data.created_type === null || Data.created_type === 'NA' || Data.created_type === '' ? 'NA' : Data.created_type}
                                                                         </td>
@@ -3259,10 +3316,17 @@ const ActiveUnassignedFlightDetail: React.FC = () => {
                                                                             </td>
                                                                         </tr>
                                                                     )}
-                                                                    <tr>
-                                                                        <td className="mb-5 mr-5 table-cell title">Booking Reason</td>
-                                                                        <td className="mb-5 mr-5 table-cell">{Data.reason_of_booking}</td>
-                                                                    </tr>
+                                                                    {Admin_id == '13' ? (
+                                                                            <tr>
+                                                                                <td className="mb-5 mr-5 table-cell title">Remark</td>
+                                                                                <td className="mb-5 mr-5 table-cell">{Data.reason_of_booking}</td>
+                                                                            </tr>
+                                                                        ) : (
+                                                                            <tr>
+                                                                                <td className="mb-5 mr-5 table-cell title">Booking Reason</td>
+                                                                                <td className="mb-5 mr-5 table-cell">{Data.reason_of_booking}</td>
+                                                                            </tr>
+                                                                        )}
                                                                 </tbody>
                                                             </table>
                                                         </div>

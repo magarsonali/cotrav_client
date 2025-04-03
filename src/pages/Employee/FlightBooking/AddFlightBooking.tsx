@@ -80,25 +80,25 @@ interface codeOption {
 }
 interface budget {
     hotel_eligibility_meal: string;
-    hotel_eligibility_tier:string;
-    flight_eligibility:string;
-    taxi_eligibility:string;
-    train_eligibility:string;
-    bus_eligibilty:string;
+    hotel_eligibility_tier: string;
+    flight_eligibility: string;
+    taxi_eligibility: string;
+    train_eligibility: string;
+    bus_eligibilty: string;
     taxi_budget: string;
     bus_budget: string;
     flight_budget: string;
     hotel_budget: string;
     train_budget: string;
-    taxi_city_names:string;
-    hotel_categories:string;
-    hotel_city_names:string;
-    train_support_email:string;
-    bus_support_email:string;
-    cab_support_email:string;
-    flight_support_email:string;
-    hotel_support_email:string;
-    band_remark:string;
+    taxi_city_names: string;
+    hotel_categories: string;
+    hotel_city_names: string;
+    train_support_email: string;
+    bus_support_email: string;
+    cab_support_email: string;
+    flight_support_email: string;
+    hotel_support_email: string;
+    band_remark: string;
 }
 
 
@@ -113,6 +113,7 @@ const AddTaxiBookings: React.FC = () => {
     const subgroup_id = localStorage.getItem('employee_subgroup_id');
     const group_id = localStorage.getItem('employee_group_id');
     const has_assessment_codes = localStorage.getItem('employee_has_assessment_codes') == '1';
+    const has_project_code =localStorage.getItem('employee_has_project_code')||'';
     const user_type = localStorage.getItem('userRole');
     const [code, setCode] = useState<Assessment[]>([]);
     const [asseCity, setAsseCity] = useState<Assessment_city[]>([]);
@@ -124,8 +125,8 @@ const AddTaxiBookings: React.FC = () => {
     const currentRole = localStorage.getItem('currentRole');
     const [is_flight, setIsFlight] = useState<boolean | null>(null);
     const [is_flight_0, setIsFlight_0] = useState<boolean | null>(null);
-    const has_auth_level =localStorage.getItem('employee_has_auth_level');
-   
+    const has_auth_level = localStorage.getItem('employee_has_auth_level');
+
     const [loading, setLoading] = useState(true);
     const employee_mail = localStorage.getItem('userEmail') || '';
     const employee_id = localStorage.getItem(`${currentRole}_userID`) || '';
@@ -147,13 +148,13 @@ const AddTaxiBookings: React.FC = () => {
     const employee_is_train = localStorage.getItem('employee_is_train') == '1';
     const company_name = localStorage.getItem(`${currentRole}_company_name`) || '';
     const [modal2, setModal2] = useState(false);
-    const storedThemeColor=localStorage.getItem(`${currentRole}_colors`);
+    const storedThemeColor = localStorage.getItem(`${currentRole}_colors`);
     if (storedThemeColor) {
         const themeColor = JSON.parse(storedThemeColor);
         document.documentElement.style.setProperty('--variable--body--maincolor', themeColor.Body["main color"]);
-    
+
         document.documentElement.style.setProperty('--variable--body--hovercolor', themeColor.Body["Hover-color"]);
-      }
+    }
     const {
         register,
         handleSubmit,
@@ -239,7 +240,7 @@ const AddTaxiBookings: React.FC = () => {
             }
         }
     };
-   
+
     useEffect(() => {
         // Fetch data from API
         fetchData3();
@@ -777,7 +778,7 @@ const AddTaxiBookings: React.FC = () => {
 
         autocompleteList2.style.display = 'block'; // Show the list if there are results
     };
-    
+
     useEffect(() => {
         if (fromCityIsoCountry && ToCityIsoCountry) {
             const flightType = fromCityIsoCountry === 'IN' && ToCityIsoCountry === 'IN' ? 'Domestic' : 'International';
@@ -803,7 +804,7 @@ const AddTaxiBookings: React.FC = () => {
         const values = watch();
 
         if (has_assessment_codes && !values.assessment_code && !values.assessment_city) return false;
-        if(!has_assessment_codes && !values.assessment_code) return false;
+        if (!has_assessment_codes && !values.assessment_code) return false;
         if (Return && !values.Return_DateTime) return false;
 
         return requiredFields.every((field) => values[field]);
@@ -839,67 +840,67 @@ const AddTaxiBookings: React.FC = () => {
     const handleTrvaelPolicy = () => {
         setModal2(true);
     };
-    const Apierrorpage =()=>{
+    const Apierrorpage = () => {
         navigate('/Employee/Flight')
     }
     return (
         <>
-        <div className="mb-5">
-            <Transition appear show={modal2} as={Fragment}>
-                <Dialog as="div" open={modal2} onClose={() => { }}>
-                    <Transition.Child
-                        as={Fragment}
-                        enter="ease-out duration-300"
-                        enterFrom="opacity-0"
-                        enterTo="opacity-100"
-                        leave="ease-in duration-200"
-                        leaveFrom="opacity-100"
-                        leaveTo="opacity-0"
-                    >
-                        <div className="fixed inset-0" />
-                    </Transition.Child>
+            <div className="mb-5">
+                <Transition appear show={modal2} as={Fragment}>
+                    <Dialog as="div" open={modal2} onClose={() => { }}>
+                        <Transition.Child
+                            as={Fragment}
+                            enter="ease-out duration-300"
+                            enterFrom="opacity-0"
+                            enterTo="opacity-100"
+                            leave="ease-in duration-200"
+                            leaveFrom="opacity-100"
+                            leaveTo="opacity-0"
+                        >
+                            <div className="fixed inset-0" />
+                        </Transition.Child>
 
-                    <div className="fixed inset-0 z-[999] overflow-y-auto bg-[black]/60">
-                        <div className="testste flex min-h-screen items-start justify-center px-4">
-                            <Transition.Child
-                                as={Fragment}
-                                enter="ease-out duration-300"
-                                enterFrom="opacity-0 scale-95"
-                                enterTo="opacity-100 scale-100"
-                                leave="ease-in duration-200"
-                                leaveFrom="opacity-100 scale-100"
-                                leaveTo="opacity-0 scale-95"
-                            >
-                                <Dialog.Panel as="div" className="panel my-8 w-full max-w-lg overflow-hidden rounded-lg border-0 p-0 text-black dark:text-white-dark">
-                                    <div className="flex items-center justify-between bg-[#fbfbfb] px-5 py-3 dark:bg-[#121c2c]">
-                                        <div className="text-sm font-bold">Travel Policy Overview</div>
-                                        <button
-                                            type="button"
-                                            className="text-white-dark hover:text-dark"
-                                            style={{ color: 'red' }}
-                                            onClick={() => {
-                                                handleClear();
-                                            }}
-                                        >
-                                            <IconX />
-                                        </button>
-                                    </div>
-                                    <div className="p-4">
+                        <div className="fixed inset-0 z-[999] overflow-y-auto bg-[black]/60">
+                            <div className="testste flex min-h-screen items-start justify-center px-4">
+                                <Transition.Child
+                                    as={Fragment}
+                                    enter="ease-out duration-300"
+                                    enterFrom="opacity-0 scale-95"
+                                    enterTo="opacity-100 scale-100"
+                                    leave="ease-in duration-200"
+                                    leaveFrom="opacity-100 scale-100"
+                                    leaveTo="opacity-0 scale-95"
+                                >
+                                    <Dialog.Panel as="div" className="panel my-8 w-full max-w-lg overflow-hidden rounded-lg border-0 p-0 text-black dark:text-white-dark">
+                                        <div className="flex items-center justify-between bg-[#fbfbfb] px-5 py-3 dark:bg-[#121c2c]">
+                                            <div className="text-sm font-bold">Travel Policy Overview</div>
+                                            <button
+                                                type="button"
+                                                className="text-white-dark hover:text-dark"
+                                                style={{ color: 'red' }}
+                                                onClick={() => {
+                                                    handleClear();
+                                                }}
+                                            >
+                                                <IconX />
+                                            </button>
+                                        </div>
+                                        <div className="p-4">
                                             <p className="text-sm font-semibold">Welcome, {userName}!</p>
                                             <p className="text-xs font-medium">
                                                 Band: <span className="font-bold">{Employee_Band}</span> |
                                                 Designation: <span className="font-bold">{Employee_designation}</span>
                                             </p>
-                                            {budget &&(
-                                            < p className='text-xs'>
-                                               Remark :  <span className='text-xs'>{budget.band_remark}</span>
-                                               </p>
+                                            {budget && (
+                                                < p className='text-xs'>
+                                                    Remark :  <span className='text-xs'>{budget.band_remark}</span>
+                                                </p>
                                             )}
                                             <p className="text-xs">
                                                 Here’s a snapshot of your travel policy as defined by <span className="font-bold">{company_name} </span>. These guidelines ensure your travel bookings
                                                 comply with your organization’s policies while leveraging the seamless booking experience powered by <span className="font-bold">CoTrav</span>
                                             </p>
-                                            
+
                                             <h6 className="font-semibold text-sm mt-2">Your Travel Policy Details</h6>
                                             {/* <br></br> */}
                                             <table className="table-auto w-full">
@@ -907,48 +908,48 @@ const AddTaxiBookings: React.FC = () => {
                                                     <tbody className="">
                                                         <tr className="">
                                                             <th className="border border-gray-300 text-xs text-white theme_color px-4 py-2 align-left">Booking Type</th>
-                                                            <th className="border border-gray-300 text-xs text-white theme_color px-4 py-2 align-right">Maximum Limit</th>
+                                                            <th className="border border-gray-300 text-xs text-white theme_color px-4 py-2 align-right">Maximum Budget Allowed</th>
                                                             <th className="border border-gray-300 text-xs text-white theme_color px-2 py-2 align-left">Eligibility/Details</th>
                                                         </tr>
                                                         {employee_is_hotel && (
                                                             <tr>
                                                                 <td className="border border-gray-300 text-xs px-4 py-2">Accommodation</td>
                                                                 <td className="border border-gray-300 text-xs px-4 py-2 align-right">{budget.hotel_budget || "NA"}</td>
-                                                                <td className="border border-gray-300 text-xs px-2 py-2">{budget.hotel_eligibility_tier|| "NA"} : {budget.hotel_city_names|| "NA"} <br/> {budget.hotel_categories|| "NA"} <br/> Meal : {budget.hotel_eligibility_meal|| "NA"}</td>
+                                                                <td className="border border-gray-300 text-xs px-2 py-2">{budget.hotel_eligibility_tier || "NA"} : {budget.hotel_city_names || "NA"} <br /> {budget.hotel_categories || "NA"} <br /> Meal : {budget.hotel_eligibility_meal || "NA"}</td>
                                                             </tr>
                                                         )}
                                                         {employee_is_flight && (
                                                             <tr>
                                                                 <td className="border border-gray-300 text-xs px-4 py-2">Flights</td>
-                                                                <td className="border border-gray-300 text-xs px-4 py-2 align-right">{budget.flight_budget|| "NA"}</td>
-                                                                <td className="border border-gray-300 text-xs px-2 py-2">{budget.flight_eligibility|| "NA"}</td>
+                                                                <td className="border border-gray-300 text-xs px-4 py-2 align-right">{budget.flight_budget || "NA"}</td>
+                                                                <td className="border border-gray-300 text-xs px-2 py-2">{budget.flight_eligibility || "NA"}</td>
                                                             </tr>
                                                         )}
                                                         {(employee_is_local || employee_is_outstation || employee_is_radio) && (
                                                             <tr>
                                                                 <td className="border border-gray-300 text-xs px-4 py-2">Cab/Car Rentals</td>
-                                                                <td className="border border-gray-300 text-xs px-4 py-2 align-right">{budget.taxi_budget|| "NA"}</td>
-                                                                <td className="border border-gray-300 text-xs px-2 py-2">{budget.taxi_eligibility|| "NA"} ({budget.taxi_city_names|| "NA"})</td>
+                                                                <td className="border border-gray-300 text-xs px-4 py-2 align-right">{budget.taxi_budget || "NA"}</td>
+                                                                <td className="border border-gray-300 text-xs px-2 py-2">{budget.taxi_eligibility || "NA"} ({budget.taxi_city_names || "NA"})</td>
                                                             </tr>
                                                         )}
                                                         {employee_is_train && (
                                                             <tr>
                                                                 <td className="border border-gray-300 text-xs px-4 py-2">Train Travel</td>
-                                                                <td className="border border-gray-300 text-xs px-4 py-2 align-right">{budget.train_budget|| "NA"}</td>
-                                                                <td className="border border-gray-300 text-xs px-2 py-2">{budget.train_eligibility|| "NA"}</td>
+                                                                <td className="border border-gray-300 text-xs px-4 py-2 align-right">{budget.train_budget || "NA"}</td>
+                                                                <td className="border border-gray-300 text-xs px-2 py-2">{budget.train_eligibility || "NA"}</td>
                                                             </tr>
                                                         )}
                                                         {employee_is_bus && (
                                                             <tr>
                                                                 <td className="border border-gray-300 text-xs px-4 py-2">Bus Travel</td>
-                                                                <td className="border border-gray-300 text-xs px-4 py-2 align-right">{budget.bus_budget|| "NA"}</td>
-                                                                <td className="border border-gray-300 text-xs px-2 py-2">{budget.bus_eligibilty|| "NA"}</td>
+                                                                <td className="border border-gray-300 text-xs px-4 py-2 align-right">{budget.bus_budget || "NA"}</td>
+                                                                <td className="border border-gray-300 text-xs px-2 py-2">{budget.bus_eligibilty || "NA"}</td>
                                                             </tr>
                                                         )}
                                                     </tbody>
                                                 )}
                                             </table>
-                                            
+
                                             <h6 className="font-semibold mt-2">Important Notes</h6>
                                             <ul className="text-xs list-disc pl-5">
                                                 <li>
@@ -969,7 +970,7 @@ const AddTaxiBookings: React.FC = () => {
                                                 <span className="font-bold"> {company_name} Relationship Manage</span> or <span className="font-bold">Support Team at </span>:
                                             </p>
                                             <table className="table-auto w-full mt-2">
-                                            {budget &&(
+                                                {budget && (
                                                     <>
                                                         {employee_is_flight && (
                                                             <tr className="">
@@ -997,16 +998,16 @@ const AddTaxiBookings: React.FC = () => {
                                                                 <th className="border border-gray-300 text-xs px-4 py-2">Bus/Train</th>
                                                                 {budget.bus_support_email === budget.train_support_email ? (
                                                                     <td className="border border-gray-300 text-xs px-4 py-2">{budget.bus_support_email}</td>
-                                                                ):( 
-                                                                <td className="border border-gray-300 text-xs px-4 py-2">{budget.bus_support_email}<br/>{budget.train_support_email}</td>
+                                                                ) : (
+                                                                    <td className="border border-gray-300 text-xs px-4 py-2">{budget.bus_support_email}<br />{budget.train_support_email}</td>
                                                                 )}
 
                                                             </tr>
                                                         )}
                                                     </>
-                                                    )}
+                                                )}
                                             </table>
-                                           
+
                                             <p className='text-xs text-center mt-2'>Travel responsibly and enjoy your journey!</p>
 
                                             <div className="mt-4 flex items-center justify-end">
@@ -1024,14 +1025,14 @@ const AddTaxiBookings: React.FC = () => {
                                                 </button> */}
                                             </div>
                                         </div>
-                                </Dialog.Panel>
-                            </Transition.Child>
+                                    </Dialog.Panel>
+                                </Transition.Child>
+                            </div>
                         </div>
-                    </div>
-                </Dialog>
-            </Transition>
-        </div>
-        <div>
+                    </Dialog>
+                </Transition>
+            </div>
+            <div>
                 <div className="mb-5">
                     <Transition appear show={modal1} as={Fragment}>
                         <Dialog as="div" open={modal1} onClose={() => { }}>
@@ -1118,11 +1119,11 @@ const AddTaxiBookings: React.FC = () => {
                                                                         <td className='mb-2 mr-2 preview text-xs title'>Assessment Code </td>
                                                                         <td className='mb-2 mr-2 preview text-xs'>{inputValues.assessment_code}</td>
                                                                     </tr></>
-                                                            ):(
+                                                            ) : (
                                                                 <tr>
-                                                                        <td className='mb-2 mr-2 preview text-xs title'> Project Code</td>
-                                                                        <td className='mb-2 mr-2 preview text-xs'>{inputValues.assessment_code}</td>
-                                                                    </tr>
+                                                                    <td className='mb-2 mr-2 preview text-xs title'> Project Code</td>
+                                                                    <td className='mb-2 mr-2 preview text-xs'>{inputValues.assessment_code}</td>
+                                                                </tr>
                                                             )}
                                                             <tr>
                                                                 <td className='mb-2 mr-2 preview text-xs title'>Preferred Flight / Time</td>
@@ -1132,10 +1133,17 @@ const AddTaxiBookings: React.FC = () => {
                                                                 <td className='mb-2 mr-2 preview text-xs title'>Comment</td>
                                                                 <td className='mb-2 mr-2 preview text-xs'>{inputValues.spoc_comment}</td>
                                                             </tr> */}
-                                                            <tr>
-                                                                <td className='mb-2 mr-2 preview text-xs title'>Booking Reason</td>
-                                                                <td className='mb-2 mr-2 preview text-xs'>{inputValues.bookingReason}</td>
-                                                            </tr>
+                                                            {admin_id == '13' ? (
+                                                                <tr>
+                                                                    <td className='mb-2 mr-2 preview text-xs title'>Remark</td>
+                                                                    <td className='mb-2 mr-2 preview text-xs'>{inputValues.bookingReason}</td>
+                                                                </tr>
+                                                            ) : (
+                                                                <tr>
+                                                                    <td className='mb-2 mr-2 preview text-xs title'>Booking Reason</td>
+                                                                    <td className='mb-2 mr-2 preview text-xs'>{inputValues.bookingReason}</td>
+                                                                </tr>
+                                                            )}
                                                             <tr>
                                                                 <td className='mb-2 mr-2 preview text-xs title'>Employee Details</td>
                                                                 <td className='mb-2 mr-2 preview text-xs'>
@@ -1177,84 +1185,84 @@ const AddTaxiBookings: React.FC = () => {
                     </Transition>
                 </div>
                 {employee_is_flight ? (
-                <div className="panel" id="justify_pills">
-                    {loading ? ( // Display loader if loading state is true
-                        <div className="loader custom-loader item-center justify-center">
-                            <IconLoader className="w-full h-12 animate-[spin_2s_linear_infinite] inline-block align-middle ltr:ml-2 rtl:mr-2 shrink-0" />
-                        </div>
-                    ) : (
-                        <>
-                            <h5 className="heading_text font-bold dark:text-white-light ml-2 text-center">Add Flight Booking</h5>
-                            <form className="md:space-y-2 ml-4" onSubmit={handleSubmit(preview)}>
-                                <div className="grid lg:grid-cols-2  p-2 gap-5 Add_form">
-                                    <div className="lg:grid-rows-6">
-                                        <div className="flex flex-row items-center w-full gap-4 mt-5 ">
-                                            <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                                Trip Type<span className='text-red-500'>*</span>
-                                            </label>
-                                            <div className="sm:flex-row flex-col center w-full">
-                                                <select
-                                                    id="Trip_Type"
-                                                    className="form-select text-white-dark"
-                                                    {...register('Trip_Type', { required: 'Select the Trip type' })}
-                                                    onChange={(e) => {
-                                                        handleInputChange('Trip_Type', e.target.value);
-                                                        clearErrors('Trip_Type');
-                                                    }}
-                                                >
-                                                    <option value="">--Select--</option>
-                                                    <option value="One Way">One Way</option>
-                                                    <option value="Round Trip">Round Trip</option>
-                                                </select>
-                                                {errors.Trip_Type && <p style={{ color: 'red', fontSize: '10px' }}>{String(errors.Trip_Type.message)}</p>}
-                                            </div>
-                                        </div>
-                                        <div className="flex flex-row items-center w-full gap-4 mt-5">
-                                            <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                                Select Class<span className='text-red-500'>*</span>
-                                            </label>
-                                            <div className="sm:flex-row flex-col center w-full">
-                                                <select
-                                                    id="class"
-                                                    className="form-select text-white-dark"
-                                                    {...register('class', { required: 'Select the Class' })}
-                                                    onChange={(e) => {
-                                                        handleSelectClass(e.target.value);
-                                                        clearErrors('class');
-                                                    }}
-                                                >
-                                                    <option value="">--Select--</option>
-                                                    <option value="Economy">Economy</option>
-                                                    <option value="Premium Economy">Premium Economy</option>
-                                                    <option value="Business">Business</option>
-                                                </select>
-                                                {errors.class && <p style={{ color: 'red', fontSize: '10px' }}>{String(errors.class.message)}</p>}
-                                            </div>
-                                        </div>
-                                        <div className="flex flex-row items-center w-full gap-4 mt-5">
-                                            <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                                From City<span className='text-red-500'>*</span>
-                                            </label>
-                                            <div className="sm:flex-row flex-col  w-full">
-                                                <div className="autocomplete-container" style={{ position: 'relative' }}>
-                                                    <input
-                                                        type="text"
-                                                        id="searchInput"
-                                                        // value={FromCity} // Set the input's value to the state
-                                                        placeholder="Enter City"
-                                                        className="form-input "
-                                                        {...register('from_city', { required: 'Enter From City' })}
+                    <div className="panel" id="justify_pills">
+                        {loading ? ( // Display loader if loading state is true
+                            <div className="loader custom-loader item-center justify-center">
+                                <IconLoader className="w-full h-12 animate-[spin_2s_linear_infinite] inline-block align-middle ltr:ml-2 rtl:mr-2 shrink-0" />
+                            </div>
+                        ) : (
+                            <>
+                                <h5 className="heading_text font-bold dark:text-white-light ml-2 text-center">Add Flight Booking</h5>
+                                <form className="md:space-y-2 ml-4" onSubmit={handleSubmit(preview)}>
+                                    <div className="grid lg:grid-cols-2  p-2 gap-5 Add_form">
+                                        <div className="lg:grid-rows-6">
+                                            <div className="flex flex-row items-center w-full gap-4 mt-5 ">
+                                                <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                                    Trip Type<span className='text-red-500'>*</span>
+                                                </label>
+                                                <div className="sm:flex-row flex-col center w-full">
+                                                    <select
+                                                        id="Trip_Type"
+                                                        className="form-select text-white-dark"
+                                                        {...register('Trip_Type', { required: 'Select the Trip type' })}
                                                         onChange={(e) => {
-                                                            handleInputChange('from_city', e.target.value);
-                                                            clearErrors('from_city');
+                                                            handleInputChange('Trip_Type', e.target.value);
+                                                            clearErrors('Trip_Type');
                                                         }}
-                                                        autoComplete="off"
-                                                        // onKeyUp={SortAirport}
-                                                        onKeyUp={(e) => SortAirport((e.target as HTMLInputElement).value, setFromCity)} />
-
-                                                    <div id="autocomplete-list" className="autocomplete-items text-xs"></div>
+                                                    >
+                                                        <option value="">--Select--</option>
+                                                        <option value="One Way">One Way</option>
+                                                        <option value="Round Trip">Round Trip</option>
+                                                    </select>
+                                                    {errors.Trip_Type && <p style={{ color: 'red', fontSize: '10px' }}>{String(errors.Trip_Type.message)}</p>}
                                                 </div>
-                                                {/* <Controller
+                                            </div>
+                                            <div className="flex flex-row items-center w-full gap-4 mt-5">
+                                                <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                                    Select Class<span className='text-red-500'>*</span>
+                                                </label>
+                                                <div className="sm:flex-row flex-col center w-full">
+                                                    <select
+                                                        id="class"
+                                                        className="form-select text-white-dark"
+                                                        {...register('class', { required: 'Select the Class' })}
+                                                        onChange={(e) => {
+                                                            handleSelectClass(e.target.value);
+                                                            clearErrors('class');
+                                                        }}
+                                                    >
+                                                        <option value="">--Select--</option>
+                                                        <option value="Economy">Economy</option>
+                                                        <option value="Premium Economy">Premium Economy</option>
+                                                        <option value="Business">Business</option>
+                                                    </select>
+                                                    {errors.class && <p style={{ color: 'red', fontSize: '10px' }}>{String(errors.class.message)}</p>}
+                                                </div>
+                                            </div>
+                                            <div className="flex flex-row items-center w-full gap-4 mt-5">
+                                                <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                                    From City<span className='text-red-500'>*</span>
+                                                </label>
+                                                <div className="sm:flex-row flex-col  w-full">
+                                                    <div className="autocomplete-container" style={{ position: 'relative' }}>
+                                                        <input
+                                                            type="text"
+                                                            id="searchInput"
+                                                            // value={FromCity} // Set the input's value to the state
+                                                            placeholder="Enter City"
+                                                            className="form-input "
+                                                            {...register('from_city', { required: 'Enter From City' })}
+                                                            onChange={(e) => {
+                                                                handleInputChange('from_city', e.target.value);
+                                                                clearErrors('from_city');
+                                                            }}
+                                                            autoComplete="off"
+                                                            // onKeyUp={SortAirport}
+                                                            onKeyUp={(e) => SortAirport((e.target as HTMLInputElement).value, setFromCity)} />
+
+                                                        <div id="autocomplete-list" className="autocomplete-items text-xs"></div>
+                                                    </div>
+                                                    {/* <Controller
                 name="from_city"
                 control={control}
                 rules={{ required: 'Select the Station' }}
@@ -1276,33 +1284,33 @@ const AddTaxiBookings: React.FC = () => {
                         styles={selectStyles} />
                 )} /> */}
 
-                                                {errors.from_city && <p style={{ color: 'red', fontSize: '10px' }}>{String(errors.from_city.message)}</p>}
-                                            </div>
-                                        </div>
-
-                                        <div className="flex flex-row items-center w-full gap-4 mt-5">
-                                            <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                                To City<span className='text-red-500'>*</span>
-                                            </label>
-                                            <div className="sm:flex-row flex-col  w-full">
-                                                <div className="autocomplete-container" style={{ position: 'relative' }}>
-                                                    <input
-                                                        type="text"
-                                                        id="searchInput2"
-                                                        // value={FromCity} // Set the input's value to the state
-                                                        placeholder="Enter City"
-                                                        className="form-input "
-                                                        {...register('to_city', { required: 'Enter To City' })}
-                                                        onChange={(e) => {
-                                                            handleInputChange('to_city', e.target.value);
-                                                            clearErrors('to_city');
-                                                        }}
-                                                        autoComplete="off"
-                                                        onKeyUp={(e) => SortAirport2((e.target as HTMLInputElement).value, setToCity)} />
-
-                                                    <div id="autocomplete-list2" className="autocomplete-items text-xs"></div>
+                                                    {errors.from_city && <p style={{ color: 'red', fontSize: '10px' }}>{String(errors.from_city.message)}</p>}
                                                 </div>
-                                                {/* <Controller
+                                            </div>
+
+                                            <div className="flex flex-row items-center w-full gap-4 mt-5">
+                                                <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                                    To City<span className='text-red-500'>*</span>
+                                                </label>
+                                                <div className="sm:flex-row flex-col  w-full">
+                                                    <div className="autocomplete-container" style={{ position: 'relative' }}>
+                                                        <input
+                                                            type="text"
+                                                            id="searchInput2"
+                                                            // value={FromCity} // Set the input's value to the state
+                                                            placeholder="Enter City"
+                                                            className="form-input "
+                                                            {...register('to_city', { required: 'Enter To City' })}
+                                                            onChange={(e) => {
+                                                                handleInputChange('to_city', e.target.value);
+                                                                clearErrors('to_city');
+                                                            }}
+                                                            autoComplete="off"
+                                                            onKeyUp={(e) => SortAirport2((e.target as HTMLInputElement).value, setToCity)} />
+
+                                                        <div id="autocomplete-list2" className="autocomplete-items text-xs"></div>
+                                                    </div>
+                                                    {/* <Controller
                 name="to_city"
                 control={control}
                 rules={{ required: 'Select the Station' }}
@@ -1323,23 +1331,23 @@ const AddTaxiBookings: React.FC = () => {
                     />
                 )}
             /> */}
-                                                {errors.to_city && <p style={{ color: 'red', fontSize: '10px' }}>{String(errors.to_city.message)}</p>}
-                                                {/* <div className="error test2 text-danger">{errors.to_city}</div> */}
+                                                    {errors.to_city && <p style={{ color: 'red', fontSize: '10px' }}>{String(errors.to_city.message)}</p>}
+                                                    {/* <div className="error test2 text-danger">{errors.to_city}</div> */}
+                                                </div>
                                             </div>
-                                        </div>
-                                        <div className="flex flex-row items-center w-full gap-4 mt-5">
-                                            <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                                Flight Type
-                                            </label>
-                                            <div className="sm:flex-row flex-col center w-full">
-                                                <input
-                                                type='text'
-                                                    id="Flight_Type"
-                                                    className="form-input text-white-dark"
-                                                    value={inputValues.Flight_Type}
-                                                    readOnly
-                                                   
-                                                />
+                                            <div className="flex flex-row items-center w-full gap-4 mt-5">
+                                                <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                                    Flight Type
+                                                </label>
+                                                <div className="sm:flex-row flex-col center w-full">
+                                                    <input
+                                                        type='text'
+                                                        id="Flight_Type"
+                                                        className="form-input text-white-dark"
+                                                        value={inputValues.Flight_Type}
+                                                        readOnly
+
+                                                    />
                                                     {/* <option value="">--Select--</option>
                                                     {fromCityIsoCountry === 'IN' && ToCityIsoCountry === 'IN' ? (
                                                         <option value="Domestic">Domestic</option>
@@ -1348,118 +1356,118 @@ const AddTaxiBookings: React.FC = () => {
                                                     )}
                                                 </select>
                                                 {errors.Flight_Type && <p style={{ color: 'red', fontSize: '10px' }}>{String(errors.Flight_Type.message)}</p>} */}
+                                                </div>
                                             </div>
+                                            {has_assessment_codes && (
+                                                <div className="flex flex-row items-center w-full gap-4 mt-5">
+                                                    <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                                        Assessment City<span className='text-red-500'>*</span>
+                                                    </label>
+                                                    <div className="sm:flex-row flex-col center w-full">
+                                                        <Controller
+                                                            name="assessment_city"
+                                                            control={control}
+                                                            rules={{ required: 'Select the Assessment City' }}
+                                                            render={({ field }) => (
+                                                                <Select
+                                                                    id="assessment_city"
+                                                                    className="Select input text-white-dark"
+                                                                    value={options.find((option) => option.value === inputValues.assessment_city)}
+                                                                    onChange={(selectedOption: any) => {
+                                                                        handleCityChange(selectedOption, 'assessment_city');
+                                                                        field.onChange(selectedOption);
+                                                                        clearErrors('assessment_city');
+                                                                    }}
+                                                                    options={options}
+                                                                    isClearable
+                                                                    placeholder="--Select--"
+                                                                    classNamePrefix="select"
+                                                                    styles={selectStyles} />
+                                                            )} />
+                                                        {errors.assessment_city && <p style={{ color: 'red', fontSize: '10px' }}>{String(errors.assessment_city.message)}</p>}
+                                                    </div>
+                                                </div>
+                                            )}
                                         </div>
-                                        {has_assessment_codes && (
+
+                                        <div className="lg:grid-rows-6">
                                             <div className="flex flex-row items-center w-full gap-4 mt-5">
                                                 <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                                    Assessment City<span className='text-red-500'>*</span>
+                                                    Departure Date<span className='text-red-500'>*</span>
                                                 </label>
                                                 <div className="sm:flex-row flex-col center w-full">
                                                     <Controller
-                                                        name="assessment_city"
+                                                        name="departure_date"
                                                         control={control}
-                                                        rules={{ required: 'Select the Assessment City' }}
-                                                        render={({ field }) => (
-                                                            <Select
-                                                                id="assessment_city"
-                                                                className="Select input text-white-dark"
-                                                                value={options.find((option) => option.value === inputValues.assessment_city)}
-                                                                onChange={(selectedOption :any) => {
-                                                                    handleCityChange(selectedOption, 'assessment_city');
-                                                                    field.onChange(selectedOption);
-                                                                    clearErrors('assessment_city');
-                                                                }}
-                                                                options={options}
-                                                                isClearable
-                                                                placeholder="--Select--"
-                                                                classNamePrefix="select"
-                                                                styles={selectStyles} />
-                                                        )} />
-                                                    {errors.assessment_city && <p style={{ color: 'red', fontSize: '10px' }}>{String(errors.assessment_city.message)}</p>}
-                                                </div>
-                                            </div>
-                                        )}
-                                    </div>
-
-                                    <div className="lg:grid-rows-6">
-                                        <div className="flex flex-row items-center w-full gap-4 mt-5">
-                                            <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                                Departure Date<span className='text-red-500'>*</span>
-                                            </label>
-                                            <div className="sm:flex-row flex-col center w-full">
-                                                <Controller
-                                                    name="departure_date"
-                                                    control={control}
-                                                    defaultValue="" // Default value
-                                                    rules={{ required: 'Choose the Pickup Date' }}
-                                                    render={({ field }) => {
-                                                        const { onChange, onBlur, name, ref, value } = field;
-
-                                                        return (
-                                                            <Flatpickr
-                                                                options={{
-                                                                    // enableTime: true,
-                                                                    dateFormat: 'd-m-Y', // Use DD-MM-YYYY format
-
-
-                                                                    // time_24hr: true, // Use 24-hour format
-                                                                    position: isRtl ? 'auto right' : 'auto left',
-                                                                    minDate: getCurrentDateTime(),
-                                                                    onChange: (dates, dateStr, instance) => onDateChange(dates, dateStr, instance, field),
-                                                                }}
-                                                                value={value || inputValues.departure_date} // Set value once
-                                                                placeholder="DD-MM-YYYY"
-                                                                className="form-input"
-                                                                onChange={onChange} // Set onChange
-                                                                onBlur={onBlur} // Set onBlur
-                                                                name={name} // Set name
-                                                                ref={ref} // Set ref
-                                                            />
-                                                        );
-                                                    }} />
-                                                {errors.departure_date && <p style={{ color: 'red', fontSize: '10px' }}>{String(errors.departure_date.message)}</p>}
-                                            </div>
-                                        </div>
-                                        {Return && (
-                                            <div className="flex flex-row items-center w-full gap-4 mt-5">
-                                                <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-22">
-                                                    Return Date<span className='text-red-500'>*</span>
-                                                </label>
-                                                <div className="sm:flex-row flex-col center w-full">
-                                                    <Controller
-                                                        name="Return_DateTime"
-                                                        control={control}
-                                                        defaultValue=""
+                                                        defaultValue="" // Default value
                                                         rules={{ required: 'Choose the Pickup Date' }}
-                                                        render={({ field }) => (
-                                                            <Flatpickr
-                                                                // data-enable-time
-                                                                options={{
-                                                                    // enableTime: true,
-                                                                    dateFormat: 'd-m-Y', // Update date format to DD-MM-YYYY
+                                                        render={({ field }) => {
+                                                            const { onChange, onBlur, name, ref, value } = field;
+
+                                                            return (
+                                                                <Flatpickr
+                                                                    options={{
+                                                                        // enableTime: true,
+                                                                        dateFormat: 'd-m-Y', // Use DD-MM-YYYY format
 
 
-                                                                    // time_24hr: true, // Use 24-hour format
-                                                                    position: isRtl ? 'auto right' : 'auto left',
-                                                                    minDate: minDateTo,
-                                                                }}
-                                                                value={inputValues.Return_DateTime ? new Date(inputValues.Return_DateTime) : undefined}
-                                                                placeholder="DD-MM-YYYY"
-                                                                className="form-input"
-                                                                onChange={(dates2) => {
-                                                                    if (dates2.length) {
-                                                                        const selectedDate2 = formatDate(dates2[0]);
-                                                                        handleInputChange('Return_DateTime', selectedDate2);
-                                                                        field.onChange(selectedDate2);
-                                                                    }
-                                                                }} />
-                                                        )} />
-                                                    {errors.Return_DateTime && <p style={{ color: 'red', fontSize: '10px' }}>{String(errors.Return_DateTime.message)}</p>}
+                                                                        // time_24hr: true, // Use 24-hour format
+                                                                        position: isRtl ? 'auto right' : 'auto left',
+                                                                        minDate: getCurrentDateTime(),
+                                                                        onChange: (dates, dateStr, instance) => onDateChange(dates, dateStr, instance, field),
+                                                                    }}
+                                                                    value={value || inputValues.departure_date} // Set value once
+                                                                    placeholder="DD-MM-YYYY"
+                                                                    className="form-input"
+                                                                    onChange={onChange} // Set onChange
+                                                                    onBlur={onBlur} // Set onBlur
+                                                                    name={name} // Set name
+                                                                    ref={ref} // Set ref
+                                                                />
+                                                            );
+                                                        }} />
+                                                    {errors.departure_date && <p style={{ color: 'red', fontSize: '10px' }}>{String(errors.departure_date.message)}</p>}
                                                 </div>
                                             </div>
-                                        )}
-                                        {/* <div className="flex flex-row items-center w-full gap-4 mt-5">
+                                            {Return && (
+                                                <div className="flex flex-row items-center w-full gap-4 mt-5">
+                                                    <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-22">
+                                                        Return Date<span className='text-red-500'>*</span>
+                                                    </label>
+                                                    <div className="sm:flex-row flex-col center w-full">
+                                                        <Controller
+                                                            name="Return_DateTime"
+                                                            control={control}
+                                                            defaultValue=""
+                                                            rules={{ required: 'Choose the Pickup Date' }}
+                                                            render={({ field }) => (
+                                                                <Flatpickr
+                                                                    // data-enable-time
+                                                                    options={{
+                                                                        // enableTime: true,
+                                                                        dateFormat: 'd-m-Y', // Update date format to DD-MM-YYYY
+
+
+                                                                        // time_24hr: true, // Use 24-hour format
+                                                                        position: isRtl ? 'auto right' : 'auto left',
+                                                                        minDate: minDateTo,
+                                                                    }}
+                                                                    value={inputValues.Return_DateTime ? new Date(inputValues.Return_DateTime) : undefined}
+                                                                    placeholder="DD-MM-YYYY"
+                                                                    className="form-input"
+                                                                    onChange={(dates2) => {
+                                                                        if (dates2.length) {
+                                                                            const selectedDate2 = formatDate(dates2[0]);
+                                                                            handleInputChange('Return_DateTime', selectedDate2);
+                                                                            field.onChange(selectedDate2);
+                                                                        }
+                                                                    }} />
+                                                            )} />
+                                                        {errors.Return_DateTime && <p style={{ color: 'red', fontSize: '10px' }}>{String(errors.Return_DateTime.message)}</p>}
+                                                    </div>
+                                                </div>
+                                            )}
+                                            {/* <div className="flex flex-row items-center w-full gap-4 mt-5">
                                             <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                                 Comment<span className='text-red-500'>*</span>
                                             </label>
@@ -1478,177 +1486,232 @@ const AddTaxiBookings: React.FC = () => {
                                                 {errors.spoc_comment && <p style={{ color: 'red', fontSize: '10px' }}>{String(errors.spoc_comment.message)}</p>}
                                             </div>
                                         </div> */}
-                                        <div className="flex flex-row items-center w-full gap-4 mt-5">
-                                            <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                                Preferred Flight / Time<span className='text-red-500'>*</span>
-                                            </label>
-                                            <div className="sm:flex-row flex-col center w-full">
-                                                <input
-                                                    id="Preferred"
-                                                    type="text"
-                                                    placeholder="Preferred Flight"
-                                                    className="textarea"
-                                                    value={inputValues.Preferred}
-                                                    {...register('Preferred', { required: 'Enter the Preferred Flight' })}
-                                                    onChange={(e) => {
-                                                        // const value = e.target.value;
-                                                        // const alphanumericValue = value.replace(/[^a-zA-Z0-9 ]/g, '');
-                                                        handleInputChange('Preferred', e.target.value);
-                                                        // handleInputChange('Preferred', e.target.value);
-                                                        clearErrors('Preferred');
-                                                    }}
-                                                    autoComplete='off' 
-                                                    />
-                                                {errors.Preferred && <p style={{ color: 'red', fontSize: '10px' }}>{String(errors.Preferred.message)}</p>}
-                                              
-                                            </div>
-                                        </div>
-                                        <div className="flex flex-row items-center w-full gap-4 mt-5">
-                                            <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                                Booking Reason/ Comment<span className='text-red-500'>*</span>
-                                            </label>
-                                            <div className="sm:flex-row flex-col center w-full">
-                                                <textarea
-                                                    id="bookingReason"
-                                                    // type="text"
-                                                    placeholder="Reason/Comment For Booking"
-                                                    className="textarea"
-                                                    value={inputValues.bookingReason}
-                                                    {...register('bookingReason', { required: 'Enter the Booking Reason' })}
-                                                    onChange={(e) => {
-                                                        // const value = e.target.value;
-                                                        // const alphanumericValue = value.replace(/[^a-zA-Z0-9 ]/g, '');
-                                                        handleInputChange('bookingReason', e.target.value);
-                                                        // handleInputChange('bookingReason', e.target.value);
-                                                        clearErrors('bookingReason');
-                                                    }} />
-
-                                                {errors.bookingReason && <p style={{ color: 'red', fontSize: '10px' }}>{String(errors.bookingReason.message)}</p>}
-                                                {/* <div className="error test2 text-danger">{errors.bookingReason}</div> */}
-                                            </div>
-                                        </div>
-                                        {has_assessment_codes ? (
                                             <div className="flex flex-row items-center w-full gap-4 mt-5">
                                                 <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                                    Assessment Code <span className='text-red-500'>*</span>
+                                                    Preferred Flight / Time<span className='text-red-500'>*</span>
                                                 </label>
                                                 <div className="sm:flex-row flex-col center w-full">
-                                                    <Controller
-                                                        name="assessment_code"
-                                                        control={control}
-                                                        rules={{ required: 'Select the Assessment Code / Project Code' }}
-                                                        render={({ field }) => (
-                                                            <Select
-                                                                id="assessment_code"
-                                                                className="Select input text-white-dark"
-                                                                value={codeoptions.find((option) => option.value === inputValues.assessment_code)}
-                                                                onChange={(selectedOption :any) => {
-                                                                    handleCodeChange(selectedOption, 'assessment_code');
-                                                                    clearErrors('assessment_code');
-                                                                    field.onChange(selectedOption);
-                                                                }}
-                                                                options={codeoptions}
-                                                                isClearable
-                                                                placeholder="--Select--"
-                                                                classNamePrefix="select"
-                                                                styles={selectStyles} />
-                                                        )} />
-                                                    {errors.assessment_code && <p style={{ color: 'red', fontSize: '10px' }}>{String(errors.assessment_code.message)}</p>}
+                                                    <input
+                                                        id="Preferred"
+                                                        type="text"
+                                                        placeholder="Preferred Flight"
+                                                        className="textarea"
+                                                        value={inputValues.Preferred}
+                                                        {...register('Preferred', { required: 'Enter the Preferred Flight' })}
+                                                        onChange={(e) => {
+                                                            // const value = e.target.value;
+                                                            // const alphanumericValue = value.replace(/[^a-zA-Z0-9 ]/g, '');
+                                                            handleInputChange('Preferred', e.target.value);
+                                                            // handleInputChange('Preferred', e.target.value);
+                                                            clearErrors('Preferred');
+                                                        }}
+                                                        autoComplete='off'
+                                                    />
+                                                    {errors.Preferred && <p style={{ color: 'red', fontSize: '10px' }}>{String(errors.Preferred.message)}</p>}
+
                                                 </div>
                                             </div>
-                                        ):(
+                                            {admin_id =='13'?( <div className="flex flex-row items-center w-full gap-4 mt-5">
+                                                <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                                    Remark<span className='text-red-500'>*</span>
+                                                </label>
+                                                <div className="sm:flex-row flex-col center w-full">
+                                                    <textarea
+                                                        id="bookingReason"
+                                                        // type="text"
+                                                        placeholder="Remark"
+                                                        className="textarea"
+                                                        value={inputValues.bookingReason}
+                                                        {...register('bookingReason', { required: 'Enter the Remark' })}
+                                                        onChange={(e) => {
+                                                            // const value = e.target.value;
+                                                            // const alphanumericValue = value.replace(/[^a-zA-Z0-9 ]/g, '');
+                                                            handleInputChange('bookingReason', e.target.value);
+                                                            // handleInputChange('bookingReason', e.target.value);
+                                                            clearErrors('bookingReason');
+                                                        }} />
+
+                                                    {errors.bookingReason && <p style={{ color: 'red', fontSize: '10px' }}>{String(errors.bookingReason.message)}</p>}
+                                                    {/* <div className="error test2 text-danger">{errors.bookingReason}</div> */}
+                                                </div>
+                                            </div>):(
                                             <div className="flex flex-row items-center w-full gap-4 mt-5">
                                                 <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                                    Project Code<span className='text-red-500'>*</span>
+                                                    Booking Reason/ Comment<span className='text-red-500'>*</span>
                                                 </label>
                                                 <div className="sm:flex-row flex-col center w-full">
-                                                            <input
-                                                                id="assessment_code"
-                                                                type='text'
-                                                                placeholder='Enter the project code'
-                                                                className=" form-input text-white-dark"
-                                                                value={inputValues.assessment_code}
-                                                    {...register('assessment_code', { required: 'Enter the projectcode' })}
-                                                    onChange={(e) => {
-                                                        // const value = e.target.value;
-                                                        // const alphanumericValue = value.replace(/[^a-zA-Z0-9 ]/g, '');
-                                                        handleInputChange('assessment_code', e.target.value);
-                                                        // handleInputChange('bookingReason', e.target.value);
-                                                        clearErrors('assessment_code');
-                                                    }}
-                                                    autoComplete='off'
-                                                    />
-                                                       
-                                                    {errors.assessment_code && <p style={{ color: 'red', fontSize: '10px' }}>{String(errors.assessment_code.message)}</p>}
+                                                    <textarea
+                                                        id="bookingReason"
+                                                        // type="text"
+                                                        placeholder="Reason/Comment For Booking"
+                                                        className="textarea"
+                                                        value={inputValues.bookingReason}
+                                                        {...register('bookingReason', { required: 'Enter the Booking Reason' })}
+                                                        onChange={(e) => {
+                                                            // const value = e.target.value;
+                                                            // const alphanumericValue = value.replace(/[^a-zA-Z0-9 ]/g, '');
+                                                            handleInputChange('bookingReason', e.target.value);
+                                                            // handleInputChange('bookingReason', e.target.value);
+                                                            clearErrors('bookingReason');
+                                                        }} />
+
+                                                    {errors.bookingReason && <p style={{ color: 'red', fontSize: '10px' }}>{String(errors.bookingReason.message)}</p>}
+                                                    {/* <div className="error test2 text-danger">{errors.bookingReason}</div> */}
                                                 </div>
-                                            </div> 
-                                        )}
-
-                                    </div>
-                                </div>
-                                <div>
-                                    <h5 className="heading_text font-bold dark:text-white-light ml-2 text-center">Employee Details</h5>
-                                </div>
-                                <br />
-                                <div className="grid lg:grid-cols-1 p-2 Add_form space-y-2 ">
-                                    <div className="flex flex-row w-full gap-4">
-                                        <div className="grid lg:grid-cols-4 mt-3 w-full">
-                                            <div className="mb-3">
-                                                <div className="sm:flex-row flex-col mb-3 center w-full">
-                                                    <input type="text" placeholder="Name" className="form-input text-white-dark" value={userName} style={{ color: 'grey' }} readOnly />
+                                            </div>
+                                            )}
+                                            {has_assessment_codes ? (
+                                                <div className="flex flex-row items-center w-full gap-4 mt-5">
+                                                    <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                                        Assessment Code <span className='text-red-500'>*</span>
+                                                    </label>
+                                                    <div className="sm:flex-row flex-col center w-full">
+                                                        <Controller
+                                                            name="assessment_code"
+                                                            control={control}
+                                                            rules={{ required: 'Select the Assessment Code / Project Code' }}
+                                                            render={({ field }) => (
+                                                                <Select
+                                                                    id="assessment_code"
+                                                                    className="Select input text-white-dark"
+                                                                    value={codeoptions.find((option) => option.value === inputValues.assessment_code)}
+                                                                    onChange={(selectedOption: any) => {
+                                                                        handleCodeChange(selectedOption, 'assessment_code');
+                                                                        clearErrors('assessment_code');
+                                                                        field.onChange(selectedOption);
+                                                                    }}
+                                                                    options={codeoptions}
+                                                                    isClearable
+                                                                    placeholder="--Select--"
+                                                                    classNamePrefix="select"
+                                                                    styles={selectStyles} />
+                                                            )} />
+                                                        {errors.assessment_code && <p style={{ color: 'red', fontSize: '10px' }}>{String(errors.assessment_code.message)}</p>}
+                                                    </div>
                                                 </div>
+                                            ) : has_project_code =='1' ?(
+                                                <div className="flex flex-row items-center w-full gap-4 mt-5">
+                                                    <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                                        Project Code <span className='text-red-500'>*</span>
+                                                    </label>
+                                                    <div className="sm:flex-row flex-col center w-full">
+                                                        <Controller
+                                                            name="assessment_code"
+                                                            control={control}
+                                                            rules={{ required: 'Select the Project Code' }}
+                                                            render={({ field }) => (
+                                                                <Select
+                                                                    id="assessment_code"
+                                                                    className="Select input text-white-dark"
+                                                                    value={codeoptions.find((option) => option.value === inputValues.assessment_code)}
+                                                                    onChange={(selectedOption: any) => {
+                                                                        handleCodeChange(selectedOption, 'assessment_code');
+                                                                        field.onChange(selectedOption);
+                                                                        clearErrors('assessment_code');
+                                                                        
+                                                                    }}
+                                                                    options={codeoptions}
+                                                                    isClearable
+                                                                    placeholder="--Select--"
+                                                                    classNamePrefix="select"
+                                                                    styles={selectStyles} />
+                                                            )} />
+                                                        {errors.assessment_code && <p style={{ color: 'red', fontSize: '10px' }}>{String(errors.assessment_code.message)}</p>}
+                                                    </div>
+                                                </div>
+                                            ):(
+                                                <div className="flex flex-row items-center w-full gap-4 mt-5">
+                                                    <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                                        Project Code<span className='text-red-500'>*</span>
+                                                    </label>
+                                                    <div className="sm:flex-row flex-col center w-full">
+                                                        <input
+                                                            id="assessment_code"
+                                                            type='text'
+                                                            placeholder='Enter the project code'
+                                                            className=" form-input text-white-dark"
+                                                            value={inputValues.assessment_code}
+                                                            {...register('assessment_code', { required: 'Enter the Project Code' })}
+                                                            onChange={(e) => {
+                                                                // const value = e.target.value;
+                                                                // const alphanumericValue = value.replace(/[^a-zA-Z0-9 ]/g, '');
+                                                                handleInputChange('assessment_code', e.target.value);
+                                                                // handleInputChange('bookingReason', e.target.value);
+                                                                clearErrors('assessment_code');
+                                                            }}
+                                                            autoComplete='off'
+                                                        />
 
-                                            </div>
-                                            <div className="sm:flex-row flex-col mb-3 center w-full">
-                                                <input type="text" placeholder="Employee ID" className="form-input text-white-dark" value={employee_id} style={{ color: 'grey' }} readOnly />
-                                            </div>
-                                            <div className="sm:flex-row flex-col mb-3 center w-full">
-                                                <input
-                                                    type="text"
-                                                    placeholder="Contact Number"
-                                                    className="form-input text-white-dark"
-                                                    value={employee_contact}
-                                                    style={{ color: 'grey' }}
-                                                    readOnly />
-                                            </div>
-                                            <div className="sm:flex-row flex-col mb-3 center w-full">
-                                                <input type="text" placeholder="Email" className="form-input text-white-dark" value={employee_mail} style={{ color: 'grey' }} readOnly />
-                                            </div>
-
+                                                        {errors.assessment_code && <p style={{ color: 'red', fontSize: '10px' }}>{String(errors.assessment_code.message)}</p>}
+                                                    </div>
+                                                </div>
+                                            )}
 
                                         </div>
                                     </div>
-                                </div>
-
-                                <hr />
-                                <br />
-
-                                {is_flight_0 && <h6 className="red-text text-center">You do not have access to request Flight Booking.</h6>}
-                                <div className="text-center">
-                                    <a className='blue-text underline hover:text-sm cursor-pointer' onClick={handleTrvaelPolicy} >
-                                        Travel Policy
-                                    </a>
-                                </div>
-                                {has_auth_level == '1' ? (
-                                <div className="flex justify-center">
                                     <div>
-                                        <button type="submit" className="btn btn-primary mr-2 button_color" disabled={buttonDisabled}>
-                                            Send For Approval And Book
-                                        </button>
+                                        <h5 className="heading_text font-bold dark:text-white-light ml-2 text-center">Employee Details</h5>
                                     </div>
-                                </div>
-                                ):(
-                                    <div className="flex  justify-center">
-                        <div className="flex-col">
-                            <div>
-                                <button type="submit" className="btn btn-primary mr-2 button_color" disabled={buttonDisabled}>
-                                Book Now
-                                </button>
-                            </div>
-                        </div>
-                    </div>
-                                )}
-                                {/* {has_auth_level2 && is_flight && (
+                                    <br />
+                                    <div className="grid lg:grid-cols-1 p-2 Add_form space-y-2 ">
+                                        <div className="flex flex-row w-full gap-4">
+                                            <div className="grid lg:grid-cols-4 mt-3 w-full">
+                                                <div className="mb-3">
+                                                    <div className="sm:flex-row flex-col mb-3 center w-full">
+                                                        <input type="text" placeholder="Name" className="form-input text-white-dark" value={userName} style={{ color: 'grey' }} readOnly />
+                                                    </div>
+
+                                                </div>
+                                                <div className="sm:flex-row flex-col mb-3 center w-full">
+                                                    <input type="text" placeholder="Employee ID" className="form-input text-white-dark" value={employee_id} style={{ color: 'grey' }} readOnly />
+                                                </div>
+                                                <div className="sm:flex-row flex-col mb-3 center w-full">
+                                                    <input
+                                                        type="text"
+                                                        placeholder="Contact Number"
+                                                        className="form-input text-white-dark"
+                                                        value={employee_contact}
+                                                        style={{ color: 'grey' }}
+                                                        readOnly />
+                                                </div>
+                                                <div className="sm:flex-row flex-col mb-3 center w-full">
+                                                    <input type="text" placeholder="Email" className="form-input text-white-dark" value={employee_mail} style={{ color: 'grey' }} readOnly />
+                                                </div>
+
+
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <hr />
+                                    <br />
+
+                                    {is_flight_0 && <h6 className="red-text text-center">You do not have access to request Flight Booking.</h6>}
+                                    <div className="text-center">
+                                        <a className='blue-text underline hover:text-sm cursor-pointer' onClick={handleTrvaelPolicy} >
+                                            Travel Policy
+                                        </a>
+                                    </div>
+                                    {has_auth_level == '1' ? (
+                                        <div className="flex justify-center">
+                                            <div>
+                                                <button type="submit" className="btn btn-primary mr-2 button_color" disabled={buttonDisabled}>
+                                                    Send For Approval And Book
+                                                </button>
+                                            </div>
+                                        </div>
+                                    ) : (
+                                        <div className="flex  justify-center">
+                                            <div className="flex-col">
+                                                <div>
+                                                    <button type="submit" className="btn btn-primary mr-2 button_color" disabled={buttonDisabled}>
+                                                        Book Now
+                                                    </button>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    )}
+                                    {/* {has_auth_level2 && is_flight && (
 <div className="flex justify-center">
 <div>
     <button type="submit" className="btn btn-primary mr-2" onClick={validateForm} disabled={buttonDisabled}>
@@ -1657,16 +1720,16 @@ const AddTaxiBookings: React.FC = () => {
 </div>
 </div>
 )} */}
-                            </form>
-                        </>
-                    )}
-                </div>
-                 ):(
+                                </form>
+                            </>
+                        )}
+                    </div>
+                ) : (
                     <div className="p-2">
                         <div>
                             <img src="/assets/images/bookingaccesspage.png" alt="File not available" className="w-full h-full" />
                         </div>
-    
+
                         <div className="flex justify-center">
                             <button className="btn btn-success button_color justify-center" onClick={() => Apierrorpage()}>
                                 {' '}

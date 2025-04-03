@@ -67,7 +67,8 @@ const Header: React.FC = () => {
     const currentRole = localStorage.getItem('currentRole');
     const userName = localStorage.getItem(`${userRole}_userName`) || '';
     const userEmail = localStorage.getItem('userEmail');
-    const has_assessment_codes = localStorage.getItem('admin_has_assessment_codes') == '1';
+    const has_assessment_codes = localStorage.getItem('admin_has_assessment_codes') ||'';
+    const has_project_code =localStorage.getItem('admin_has_project_code')||'';
     const has_auth_level = localStorage.getItem('admin_has_auth_level') == '1';
     const navigate = useNavigate();
     const isRtl = useSelector((state: IRootState) => state.themeConfig.rtlClass) === 'rtl' ? true : false;
@@ -196,6 +197,7 @@ const Header: React.FC = () => {
                     [`${lowerCaseRole}employee_id`]: roleData.data.employee_id,
                     [`${lowerCaseRole}_is_local`]: roleData.data.is_local,
                     [`${lowerCaseRole}_has_assessment_codes`]: roleData.data.has_assessment_codes,
+                    [`${lowerCaseRole}_has_project_code`]:roleData.data.has_project_code ,
                     [`${lowerCaseRole}_has_auth_level`]: roleData.data.has_auth_level,
                     [`${lowerCaseRole}_has_single_employee`]: roleData.data.has_single_employee,
                     [`${lowerCaseRole}_is_outstation`]: roleData.data.is_outstation,
@@ -212,7 +214,7 @@ const Header: React.FC = () => {
                     [`${lowerCaseRole}_userID`]: roleData.data.employee_id,
                     [`${lowerCaseRole}_company_name`]: roleData.data.corporate_name,
                     [`${lowerCaseRole}_web_logo`]:roleData.data.website_logo,
-                    // [`${lowerCaseRole}_colors`]:JSON.stringify(roleData.data.colors),
+                    [`${lowerCaseRole}_colors`]:JSON.stringify(roleData.data.colors),
                 };
 
                 // Set localStorage values and log them
@@ -681,7 +683,7 @@ const Header: React.FC = () => {
                                         </div>
                                     </NavLink>
                                 </li>
-                                {has_assessment_codes && (
+                                {(has_assessment_codes =='1' || has_project_code =='1') && (
                                     <li className={`menu nav-item relative ${selected === '/Admin/ProjectCode' ? 'active-nav-item' : ''}`} onClick={() => handleSelect('/Admin/ProjectCode')}>
                                         <NavLink to="/Admin/ProjectCode" className="nav-link">
                                             <div className="flex items-center">
