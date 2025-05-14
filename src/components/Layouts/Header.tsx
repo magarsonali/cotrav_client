@@ -8,14 +8,15 @@ import i18next from 'i18next';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import Dropdown from '../Dropdown';
 import IconMenu from '../Icon/IconMenu';
-
 import IconUser from '../Icon/IconUser';
 import moment from 'moment';
 import IconLogout from '../Icon/IconLogout';
-
 import IconMenuDocumentation from '../Icon/Menu/IconMenuDocumentation';
+import Masterbookingform from '../../pages/Employee/UnifiedBookings/Unifiedbookingform';
 
 import {
+    faBagShopping,
+    faBasketShopping,
     faBell,
     faBellConcierge,
     faBellSlash,
@@ -32,6 +33,9 @@ import {
     faPeopleGroup,
     faPlane,
     faPlaneDeparture,
+    faScrewdriver,
+    faScrewdriverWrench,
+    faShoppingBag,
     faSubway,
     faTaxi,
     faTrain,
@@ -58,6 +62,7 @@ interface CustomNotification {
 }
 import Swal from 'sweetalert2';
 import { event } from 'jquery';
+import { FaTripadvisor } from 'react-icons/fa';
 
 const Header: React.FC = () => {
     const location = useLocation();
@@ -83,7 +88,7 @@ const Header: React.FC = () => {
     const Bus = localStorage.getItem('is_bus') == '1';
     const Hotel = localStorage.getItem('is_hotel') == '1';
     const Flight = localStorage.getItem('is_flight') == '1';
-    const Admin_id = localStorage.getItem('admin_admin_id') ||'';
+    const Admin_id = localStorage.getItem(`${currentRole}_admin_id`) ||'';
     const Spoc_Admin_id = localStorage.getItem('spoc_admin_id') == '1';
     // const Employee = localStorage.getItem('is_employee_self_spoc') == '0';
     const UserRole1 = localStorage.getItem('userRole') == 'admin';
@@ -215,6 +220,10 @@ const Header: React.FC = () => {
                     [`${lowerCaseRole}_company_name`]: roleData.data.corporate_name,
                     [`${lowerCaseRole}_web_logo`]:roleData.data.website_logo,
                     [`${lowerCaseRole}_colors`]:JSON.stringify(roleData.data.colors),
+                    [`${lowerCaseRole}_has_admin_approve`]:roleData.data.has_admin_approve,
+                    [`${lowerCaseRole}_gender`]:roleData.data.gender,
+                    [`${lowerCaseRole}_designation`]:roleData.data.designation,
+                    [`${lowerCaseRole}_department`]:roleData.data.department,
                 };
 
                 // Set localStorage values and log them
@@ -567,7 +576,7 @@ const Header: React.FC = () => {
                                                 <li>
                                                     {notifications.length ?
                                                         <div className="flex items-center px-4 py-2 justify-between font-semibold">
-                                                            <h4 className="text-sm">Remainder</h4>
+                                                            <h4 className="text-sm">Notifications</h4>
                                                             <span className="badge button_color">{notifications.length} New</span>
                                                         </div>
                                                         : ''}
@@ -851,6 +860,20 @@ const Header: React.FC = () => {
                                         </div>
                                     </NavLink>
                                 </li>
+                                {Admin_id =='13'&&(
+                                <li className={`menu nav-item relative ${location.pathname.startsWith('/Admin/UnifiedBooking') ? 'active-nav-item' : ''}`} onClick={() => handleSelect('/Admin/UnifiedBooking')}>
+                                    <NavLink to="/Admin/UnifiedBooking" className="nav-link">
+                                        <div className="flex items-center">
+                                            <FontAwesomeIcon
+                                                icon={faScrewdriverWrench}
+                                                style={{ width: '13px' }}
+                                                className={`nav-icon-color shrink-0 ${selected === '/Admin/UnifiedBooking' ? 'active-icon-color' : ''}`}
+                                            />
+                                            <span className={`px-1 test nav-color ${selected === '/Admin/UnifiedBooking' ? 'active-text-color' : ''}`}>{t('Trip Bookings')}</span>
+                                        </div>
+                                    </NavLink>
+                                </li>
+                                )}
                             </ul>
                         </div>
                     )}
@@ -938,6 +961,20 @@ const Header: React.FC = () => {
                                         </div>
                                     </NavLink>
                                 </li>
+                                {Admin_id =='13'&&(
+                                <li className={`menu nav-item relative ${location.pathname.startsWith('/Spoc/UnifiedBooking') ? 'active-nav-item' : ''}`} onClick={() => handleSelect('/Spoc/UnifiedBooking')}>
+                                    <NavLink to="/Spoc/UnifiedBooking" className="nav-link">
+                                        <div className="flex items-center">
+                                            <FontAwesomeIcon
+                                                icon={faScrewdriverWrench}
+                                                style={{ width: '13px' }}
+                                                className={`nav-icon-color shrink-0 ${selected === '/Spoc/UnifiedBooking' ? 'active-icon-color' : ''}`}
+                                            />
+                                            <span className={`px-1 test nav-color ${selected === '/Spoc/UnifiedBooking' ? 'active-text-color' : ''}`}>{t('Trip Bookings')}</span>
+                                        </div>
+                                    </NavLink>
+                                </li>
+                                )}
                                 {/* )} */}
                             </ul>
                         </div>
@@ -1021,6 +1058,20 @@ const Header: React.FC = () => {
                                         </div>
                                     </NavLink>
                                 </li>
+                                {Admin_id =='13'&&(
+                                <li className={`menu nav-item relative ${location.pathname.startsWith('/Approver_1/UnifiedBooking') ? 'active-nav-item' : ''}`} onClick={() => handleSelect('/Approver_1/MasterBooking')}>
+                                    <NavLink to="/Approver_1/UnifiedBooking" className="nav-link">
+                                        <div className="flex items-center">
+                                            <FontAwesomeIcon
+                                                icon={faScrewdriverWrench}
+                                                style={{ width: '13px' }}
+                                                className={`nav-icon-color shrink-0 ${selected === '/Approver_1/UnifiedBooking' ? 'active-icon-color' : ''}`}
+                                            />
+                                            <span className={`px-1 test nav-color ${selected === '/Approver_1/UnifiedBooking' ? 'active-text-color' : ''}`}>{t('Trip Bookings')}</span>
+                                        </div>
+                                    </NavLink>
+                                </li>
+                                )}
                             </ul>
                         </div>
                     )}
@@ -1101,6 +1152,20 @@ const Header: React.FC = () => {
                                         </div>
                                     </NavLink>
                                 </li>
+                                {Admin_id =='13'&&(
+                                <li className={`menu nav-item relative ${location.pathname.startsWith('/Approver_2/UnifiedBooking') ? 'active-nav-item' : ''}`} onClick={() => handleSelect('/Approver_2/UnifiedBooking')}>
+                                    <NavLink to="/Approver_2/UnifiedBooking" className="nav-link">
+                                        <div className="flex items-center">
+                                            <FontAwesomeIcon
+                                                icon={faScrewdriverWrench}
+                                                style={{ width: '13px' }}
+                                                className={`nav-icon-color shrink-0 ${selected === '/Approver_2/UnifiedBooking' ? 'active-icon-color' : ''}`}
+                                            />
+                                            <span className={`px-1 test nav-color ${selected === '/Approver_2/UnifiedBooking' ? 'active-text-color' : ''}`}>{t('Trip Bookings')}</span>
+                                        </div>
+                                    </NavLink>
+                                </li>
+                                )}
                             </ul>
                         </div>
                     )}
@@ -1181,6 +1246,21 @@ const Header: React.FC = () => {
                                         </div>
                                     </NavLink>
                                 </li>
+                                {Admin_id =='13'&&(
+                                <li className={`menu nav-item relative ${location.pathname.startsWith('/Employee/UnifiedBooking') ? 'active-nav-item' : ''}`} onClick={() => handleSelect('/Employee/UnifiedBooking')}>
+                                    <NavLink to="/Employee/UnifiedBooking" className="nav-link">
+                                        <div className="flex items-center">
+                                            <FontAwesomeIcon
+                                                icon={faScrewdriverWrench}
+                                                style={{ width: '13px' }}
+                                                className={`nav-icon-color shrink-0 ${selected === '/Employee/UnifiedBooking' ? 'active-icon-color' : ''}`}
+                                            />
+                                            <span className={`px-1 test nav-color ${selected === '/Employee/UnifiedBooking' ? 'active-text-color' : ''}`}>{t('Trip Bookings')}</span>
+                                        </div>
+                                    </NavLink>
+                                </li>
+                                )}
+                                
                             </ul>
                         </div>
                     )}
@@ -1253,7 +1333,7 @@ const Header: React.FC = () => {
                         } bg-white fixed ltr:-right-[400px] rtl:-left-[400px] notifications top-0 bottom-0 w-full max-w-[286px] shadow-[5px_0_25px_0_rgba(94,92,154,0.1)] transition-[right] duration-300 z-[51] dark:bg-black p-4`}
                 >
                     <div className="flex items-center justify-between font-semibold mb-4">
-                        <h4 className="text-sm">Remainder</h4>
+                        <h4 className="text-sm">Notifications</h4>
                         {notifications.length > 0 && <span className="badge button_color">{notifications.length} New</span>}
                     </div>
 

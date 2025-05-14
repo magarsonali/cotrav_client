@@ -56,7 +56,7 @@
 import { useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 
-const useAuth = (timeout: number = 30 * 60 * 1000) => {
+const useAuth = (timeout: number = 120*60*1000) => {
   const navigate = useNavigate();
 
   useEffect(() => {

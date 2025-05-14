@@ -18,21 +18,19 @@ const Maintenence = () => {
                     <img
                         src={isDark ? '/assets/images/error/maintenence-dark.svg' : '/assets/images/error/maintenence-light.svg'}
                         alt="maintenence"
-                        className="mx-auto -mt-10 w-full max-w-xs object-cover md:-mt-20 md:max-w-lg"
+                        className="mx-auto  w-full max-w-xs object-cover"
                     />
-                    <div className="-mt-8 font-semibold dark:text-white">
-                        <h2 className="mb-5 text-3xl font-bold text-primary md:text-5xl">Under Maintenance</h2>
-                        <h4 className="mb-7 text-xl sm:text-2xl">Thank you for visiting us.</h4>
-                        <p className="text-base">
+                    <div className="-mt-3 font-semibold dark:text-white">
+                        <h2 className="mb-1 text-xl font-bold text-primary md:text-2xl">Under Maintenance</h2>
+                        <h4 className="mb-2 text-sm">Thank you for visiting us.</h4>
+                        <p className="text-xs">
                             We are currently working on making some improvements <br className="hidden sm:block" />
                             to give you better user experience. <br />
                             <br />
                             Please visit us again shortly.
                         </p>
                     </div>
-                    <Link to="/" className="btn btn-gradient mx-auto !mt-7 w-max border-0 uppercase shadow-none">
-                        Home
-                    </Link>
+                    
                 </div>
             </div>
         </div>

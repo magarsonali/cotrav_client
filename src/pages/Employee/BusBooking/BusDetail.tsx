@@ -144,6 +144,7 @@ const ActiveUnassignedBusDetails: React.FC = () => {
     const [selectedFeedbackDetails, setSelectedFeedbackDetails] = useState<string | null>(null);
     const [isuueType, setIssueType] = useState<string>('--Select One--');
     const [rating, setRating] = useState(0); // Track selected rating
+    const [UserRating,setUserRating] = useState('');
     const [Comment, setComment] = useState('');
     const [userFeedback, setuserfeedback] = useState<FeedbackDetails[]>([]);
     const [modal1, setModal1] = useState(false);
@@ -201,8 +202,7 @@ const ActiveUnassignedBusDetails: React.FC = () => {
                     const responseData = await response.json();
                     if (responseData.success == '0') {
                         setApierror(responseData.error);
-                        // return false;
-                        // console.log(responseData.error)
+                    
                     }
                     const data = responseData.response.BookingDetail;
                     setBookingStatus(data.booking_status);
@@ -221,15 +221,18 @@ const ActiveUnassignedBusDetails: React.FC = () => {
                     const userfeedback = data.Feedback_details;
 
                     setuserfeedback(userfeedback);
+                    const Userrating = userfeedback.find((feedback:any)=> feedback.user_id == employee_id)?.rating;
+                   
+                    setUserRating(Userrating);
                     if (responseData.success == '0') {
                         setApierror(responseData.error);
-                        console.log(responseData.error)
+                        // console.log(responseData.error)
                     }
 
                     setLoading(false); // Set loading state to true while fetching data
                 }
             } catch (error) {
-                // console.error('Error fetching data:', error);
+            
                 setLoading(false); // Set loading state to true while fetching data
             }
         };
@@ -391,8 +394,6 @@ const ActiveUnassignedBusDetails: React.FC = () => {
                         console.log(responseData);
                         const feedback = responseData.result;
                         setFeedbackDetails(feedback);
-                        // console.log(feedback);
-                        // console.log('Feedback submitted successfully:', responseData);
                     } catch (error) {
                         console.error('Error submitting feedback:', error);
                     }
@@ -536,9 +537,7 @@ const ActiveUnassignedBusDetails: React.FC = () => {
     const handleClear = async () => {
         setModal1(false);
         setModal3(false);
-        // setInputValues({
-        //     Comment: '',
-        // });
+      
     };
     const JourneyDate = (dateString: string) => {
         const date = new Date(dateString);
@@ -546,9 +545,6 @@ const ActiveUnassignedBusDetails: React.FC = () => {
             day: '2-digit',
             month: 'short',
             year: 'numeric',
-            // hour: '2-digit',
-            // minute: '2-digit',
-            // hour12: true,
         };
         const formattedDate = date.toLocaleDateString('en-GB', options).replace(',', '');
         return formattedDate;
@@ -556,10 +552,6 @@ const ActiveUnassignedBusDetails: React.FC = () => {
     const renderTimeline = () => {
         const steps = [];
 
-        // Booking Date
-        // if(BookingStatus === 'Pending for Approval' || BookingStatus === 'Rejected By Approver'||BookingStatus === 'Cancelled By SPOC' || BookingStatus === 'Invoice Cancelled' ||
-        //     BookingStatus === 'Approved' || BookingStatus === 'Assigned' || BookingStatus === 'Rejected By Cotrav' || BookingStatus === 'Accepted By Cotrav'
-        // ){
         steps.push(
             <div className="timeline-step timeline" key="booking">
                 <FontAwesomeIcon icon={faCheckCircle} fill="Green" className="color-text" style={{ height: '30px' }} />
@@ -569,7 +561,7 @@ const ActiveUnassignedBusDetails: React.FC = () => {
                 <div className="timeline-text">{formatDate(Data?.booking_datetime || 'NA')}</div>
             </div>
         );
-        // }
+      
         // Arrow and Icon for Pending for Approval
         if (BookingStatus === 'Pending for Approval') {
             steps.push(
@@ -793,13 +785,17 @@ const ActiveUnassignedBusDetails: React.FC = () => {
             });
 
             const responseData = await response.json();
-            const Data = responseData.result;
-            setPolicyData(Data);
-            // console.log(Data);
+            if(responseData.success== '1'){
+                const Data = responseData.result;
+                setPolicyData(Data);
+                }else{
+                setPolicyData([]);
+                }
         } catch {
 
         }
     }
+
     return (
         <div>
             <div className="flex flex-wrap justify-center ">
@@ -886,7 +882,7 @@ const ActiveUnassignedBusDetails: React.FC = () => {
                                                             </tr>
 
                                                             {/* Issue Type */}
-                                                            {rating < 5 && Data.rating !== '5' && (
+                                                            {rating < 5 && UserRating !=='5' && (
                                                                 <tr>
                                                                     <td className="text-sm title">Issue Type</td>
                                                                     <td className="text-xs">
@@ -913,7 +909,7 @@ const ActiveUnassignedBusDetails: React.FC = () => {
                                                             )}
 
                                                             {/* Feedback Reason */}
-                                                            {rating < 5 && Data.rating !== '5' && (
+                                                            {rating < 5  && UserRating !== '5' && (
                                                                 <tr>
                                                                     <td className="text-sm title">Reason</td>
                                                                     <td className="text-xs">
@@ -1024,6 +1020,7 @@ const ActiveUnassignedBusDetails: React.FC = () => {
                                                                 </tr>
                                                             </thead>
                                                             {/* Table Body */}
+                                                            {policydata.length >0 ?(
                                                             <tbody>
                                                                 {policydata.map((Policy, index) => (
                                                                     <tr key={index} className="hover:bg-gray-50">
@@ -1033,6 +1030,13 @@ const ActiveUnassignedBusDetails: React.FC = () => {
                                                                     </tr>
                                                                 ))}
                                                             </tbody>
+                                                             ):(
+                                                                <tbody>
+                                                                    <tr>
+                                                                    <td colSpan={3} className="border border-gray-300 text-xs px-4 py-2"> <center> Not covered under any travel policy </center>  </td>
+                                                                    </tr>
+                                                                </tbody>
+                                                            )}
                                                         </table>
                                                     </div>
                                                     {/* Close Button */}
@@ -1262,6 +1266,7 @@ const ActiveUnassignedBusDetails: React.FC = () => {
                                                 </div>
                                             </div>
                                             <div>
+                                            {Data.created_type =='Spoc' || Data.created_type=='spoc' &&(
                                                 <div className="py-4 px-6  md:py-6 md:px-5 lg:py-4 lg:px-5">
                                                     <div className="w-full bg-white card_shadow  rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none">
                                                         <div className="py-7 px-6 cards-top-border">
@@ -1289,6 +1294,7 @@ const ActiveUnassignedBusDetails: React.FC = () => {
                                                         </div>
                                                     </div>
                                                 </div>
+                                            )}
                                                 {has_auth_level == '1' && (
                                                     <div className="py-4 px-6  md:py-6 md:px-5 lg:py-4 lg:px-5">
                                                         <div className="w-full bg-white card_shadow  rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none">
@@ -1430,6 +1436,7 @@ const ActiveUnassignedBusDetails: React.FC = () => {
                                                         </div>
                                                     </div>
                                                 </div>
+                                                {Data.created_type =='Spoc' || Data.created_type=='spoc' &&(
                                                 <div className="py-4 px-6  md:py-6 md:px-5 lg:py-4 lg:px-5">
                                                     <div className="w-full bg-white card_shadow  rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none">
                                                         <div className="py-7 px-6 cards-top-border">
@@ -1457,6 +1464,7 @@ const ActiveUnassignedBusDetails: React.FC = () => {
                                                         </div>
                                                     </div>
                                                 </div>
+                                                )}
                                                 {has_auth_level == '1' && (
                                                     <div className="py-4 px-6  md:py-6 md:px-5 lg:py-4 lg:px-5">
                                                         <div className="w-full bg-white card_shadow  rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none">
@@ -1557,20 +1565,13 @@ const ActiveUnassignedBusDetails: React.FC = () => {
                                                                                     <td className="mb-5 mr-5 table-cell title">Invoice Date | Time</td>
                                                                                     <td className="mb-5 mr-5 table-cell">{formatDate(Data.created)}</td>
                                                                                 </tr>
-                                                                                <tr>
-                                                                                    <td className="mb-5 mr-5 table-cell title">Ticket Price</td>
-                                                                                    <td className="mb-5 mr-5 table-cell">{invoice.total}</td>
-                                                                                </tr>
-                                                                                {/* <tr>
-                                          <td className="mb-5 mr-5 table-cell">Management Fees</td>
-                                          <td className="mb-5 mr-5 table-cell">{Data.taxivaxi_charge}</td>
-                                      </tr> */}
+                                                                               
 
                                                                                 <tr>
                                                                                     <td className="mb-5 mr-5 table-cell title">Ticket</td>
                                                                                     <td className="mb-5 mr-5 table-cell title">
-                                                                                        {Data.ticket ? (
-                                                                                            <a href={Data.ticket} target="blank" style={{ color: 'blue' }}>
+                                                                                        {invoice.ticket  ? (
+                                                                                            <a href={invoice.ticket} target="blank" style={{ color: 'blue' }}>
                                                                                                 {' '}
                                                                                                 Click To Open
                                                                                             </a>
@@ -1892,6 +1893,7 @@ const ActiveUnassignedBusDetails: React.FC = () => {
                                 </div>
                             </div>
                         </div> */}
+                          {Data.created_type =='Spoc' || Data.created_type=='spoc' &&(
                                                 <div className="py-4 px-6  md:py-6 md:px-5 lg:py-4 lg:px-5">
                                                     <div className="w-full bg-white card_shadow  rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none">
                                                         <div className="py-7 px-6 cards-top-border">
@@ -1919,6 +1921,7 @@ const ActiveUnassignedBusDetails: React.FC = () => {
                                                         </div>
                                                     </div>
                                                 </div>
+                          )}
                                                 {has_auth_level == '1' && (
                                                     <div className="py-4 px-6  md:py-6 md:px-5 lg:py-4 lg:px-5">
                                                         <div className="w-full bg-white card_shadow  rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none">
@@ -2173,7 +2176,9 @@ const ActiveUnassignedBusDetails: React.FC = () => {
                                                 </div>
                                             </div>
                                             <div>
+                                            {Data.created_type =='Spoc' || Data.created_type=='spoc' &&(
                                                 <div>
+
                                                     <div className="py-4 px-6  md:py-6 md:px-5 lg:py-4 lg:px-5">
                                                         <div className="w-full bg-white card_shadow  rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none">
                                                             <div className="py-7 px-6 cards-top-border">
@@ -2202,6 +2207,7 @@ const ActiveUnassignedBusDetails: React.FC = () => {
                                                         </div>
                                                     </div>
                                                 </div>
+                                            )}
                                                 {has_auth_level == '1' && (
                                                     <div className="py-4 px-6  md:py-6 md:px-5 lg:py-4 lg:px-5">
                                                         <div className="w-full bg-white card_shadow  rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none">
@@ -2401,6 +2407,7 @@ const ActiveUnassignedBusDetails: React.FC = () => {
                                                 </div>
                                             </div>
                                             <div>
+                                            {Data.created_type =='Spoc' || Data.created_type=='spoc' &&(
                                                 <div className="py-4 px-6  md:py-6 md:px-5 lg:py-4 lg:px-5">
                                                     <div className="w-full bg-white card_shadow  rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none">
                                                         <div className="py-7 px-6 cards-top-border">
@@ -2428,6 +2435,7 @@ const ActiveUnassignedBusDetails: React.FC = () => {
                                                         </div>
                                                     </div>
                                                 </div>
+                                            )}
                                             </div>
                                             {has_auth_level == '1' && (
                                                 <div className="py-4 px-6  md:py-6 md:px-5 lg:py-4 lg:px-5">
@@ -2626,6 +2634,7 @@ const ActiveUnassignedBusDetails: React.FC = () => {
                                                     </div>
                                                 </div>
                                             </div>
+                                            {Data.created_type =='Spoc' || Data.created_type=='spoc' &&(
                                             <div>
                                                 <div className="py-4 px-6  md:py-6 md:px-5 lg:py-4 lg:px-5">
                                                     <div className="w-full bg-white card_shadow  rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none">
@@ -2655,6 +2664,7 @@ const ActiveUnassignedBusDetails: React.FC = () => {
                                                     </div>
                                                 </div>
                                             </div>
+                                            )}
                                             {has_auth_level == '1' && (
                                                 <div className="py-4 px-6  md:py-6 md:px-5 lg:py-4 lg:px-5">
                                                     <div className="w-full bg-white card_shadow  rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none">
@@ -2866,20 +2876,13 @@ const ActiveUnassignedBusDetails: React.FC = () => {
                                                                                     <td className="mb-5 mr-5 table-cell title">Invoice Date | Time</td>
                                                                                     <td className="mb-5 mr-5 table-cell">{formatDate(Data.created)}</td>
                                                                                 </tr>
-                                                                                <tr>
-                                                                                    <td className="mb-5 mr-5 table-cell title">Ticket Price</td>
-                                                                                    <td className="mb-5 mr-5 table-cell">{invoice.total}</td>
-                                                                                </tr>
-                                                                                {/* <tr>
-                                          <td className="mb-5 mr-5 table-cell">Management Fees</td>
-                                          <td className="mb-5 mr-5 table-cell">{Data.taxivaxi_charge}</td>
-                                      </tr> */}
+                                                                               
 
                                                                                 <tr>
                                                                                     <td className="mb-5 mr-5 table-cell title">Ticket</td>
                                                                                     <td className="mb-5 mr-5 table-cell title">
-                                                                                        {Data.ticket ? (
-                                                                                            <a href={Data.ticket} target="blank" style={{ color: 'blue' }}>
+                                                                                        {invoice.ticket ? (
+                                                                                            <a href={invoice.ticket} target="blank" style={{ color: 'blue' }}>
                                                                                                 {' '}
                                                                                                 Click To Open
                                                                                             </a>
@@ -2900,7 +2903,7 @@ const ActiveUnassignedBusDetails: React.FC = () => {
                                                         </div>
                                                     </div>
                                                 </div>
-
+                                                {Data.created_type =='Spoc' || Data.created_type=='spoc' &&(
                                                 <div className="py-4 px-6  md:py-6 md:px-5 lg:py-4 lg:px-5">
                                                     <div className="w-full bg-white card_shadow  rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none">
                                                         <div className="py-7 px-6 cards-top-border">
@@ -2928,6 +2931,7 @@ const ActiveUnassignedBusDetails: React.FC = () => {
                                                         </div>
                                                     </div>
                                                 </div>
+                                                )}
                                                 {has_auth_level == '1' && (
                                                     <div className="py-4 px-6  md:py-6 md:px-5 lg:py-4 lg:px-5">
                                                         <div className="w-full bg-white card_shadow  rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none">
@@ -3147,6 +3151,7 @@ const ActiveUnassignedBusDetails: React.FC = () => {
                                                 </div>
                                             </div>
                                             <div>
+                                            {Data.created_type =='Spoc' || Data.created_type=='spoc' &&(
                                                 <div className="py-4 px-6  md:py-6 md:px-5 lg:py-4 lg:px-5">
                                                     <div className="w-full bg-white card_shadow  rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none">
                                                         <div className="py-7 px-6 cards-top-border">
@@ -3174,6 +3179,7 @@ const ActiveUnassignedBusDetails: React.FC = () => {
                                                         </div>
                                                     </div>
                                                 </div>
+                                            )}
                                                 {has_auth_level == '1' && (
                                                     <div className="py-4 px-6  md:py-6 md:px-5 lg:py-4 lg:px-5">
                                                         <div className="w-full bg-white card_shadow  rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none">
@@ -3366,6 +3372,7 @@ const ActiveUnassignedBusDetails: React.FC = () => {
                                                 </div>
                                             </div>
                                             <div>
+                                            {Data.created_type =='Spoc' || Data.created_type=='spoc' &&(
                                                 <div className="py-4 px-6  md:py-6 md:px-5 lg:py-4 lg:px-5">
                                                     <div className="w-full bg-white card_shadow  rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none">
                                                         <div className="py-7 px-6 cards-top-border">
@@ -3393,6 +3400,7 @@ const ActiveUnassignedBusDetails: React.FC = () => {
                                                         </div>
                                                     </div>
                                                 </div>
+                                            )}
                                                 {has_auth_level == '1' && (
                                                     <div className="py-4 px-6  md:py-6 md:px-5 lg:py-4 lg:px-5">
                                                         <div className="w-full bg-white card_shadow  rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none">

@@ -88,13 +88,13 @@ const Train: React.FC = () => {
     const access_token = localStorage.getItem('approver2_access_token');
     const [one, setOne] = useState([]);
     const currentRole = localStorage.getItem('currentRole');
-    const storedThemeColor=localStorage.getItem(`${currentRole}_colors`);
+    const storedThemeColor = localStorage.getItem(`${currentRole}_colors`);
     if (storedThemeColor) {
         // Parse the string into an object
         const themeColor = JSON.parse(storedThemeColor);
-         document.documentElement.style.setProperty('--variable--body--maincolor', themeColor.Body["main color"]);
+        document.documentElement.style.setProperty('--variable--body--maincolor', themeColor.Body["main color"]);
         document.documentElement.style.setProperty('--variable--body--hovercolor', themeColor.Body["Hover-color"]);
-      }
+    }
     const formatDate = (dateString: string) => {
         const date = new Date(dateString);
 
@@ -1376,7 +1376,7 @@ const Train: React.FC = () => {
 
                 if (confirmation.isConfirmed) {
                     // Immediately show "Accepted"
-               
+
 
                     setAcceptIds((prevIds) => [...prevIds, id]);
 
@@ -1439,7 +1439,10 @@ const Train: React.FC = () => {
         const isAccepted = acceptIds.includes(id);
         const isHidden = hiddenIds.includes(id);
         const isApproved = rowData.status_company === 'Approved';
-
+        const isJourney = rowData.journey_id;
+        if (isJourney !== '0') {
+            return <div className='text-green-500' style={{fontSize:'11px'}}>Approve from Trip Bookings</div>;
+          }
         if (isHidden || isApproved) {
             return null; // Render nothing if ID is in hiddenIds or status_company is
             ('approved');
@@ -1705,14 +1708,14 @@ const Train: React.FC = () => {
                             </Tab>
                         </Tab.List> */}
                         <Tab.List className="mt-3 flex justify-center border-b border-white-light gap-1 dark:border-[#191e3a] ">
-                        <Tab as={Fragment}>
-                                            {({ selected }) => (
-                                                <button
-                                                    className={`relative font-bold  px-4 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out 
+                            <Tab as={Fragment}>
+                                {({ selected }) => (
+                                    <button
+                                        className={`relative font-bold  px-4 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out 
                                                         ${selected
-                                                            ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
-                                                            : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] tabs-border'
-                                                        }`}
+                                                ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
+                                                : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] tabs-border'
+                                            }`}
                                     >
                                         Train Bookings
                                         {selected && <span className="absolute bottom-0 left-0 w-full h-[3px] theme_color transition-all duration-300"></span>}
@@ -1720,13 +1723,13 @@ const Train: React.FC = () => {
                                 )}
                             </Tab>
                             <Tab as={Fragment}>
-                                            {({ selected }) => (
-                                                <button
-                                                    className={`relative font-bold px-4 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out 
+                                {({ selected }) => (
+                                    <button
+                                        className={`relative font-bold px-4 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out 
                                                         ${selected
-                                                            ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
-                                                            : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] tabs-border'
-                                                        }`}
+                                                ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
+                                                : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] tabs-border'
+                                            }`}
                                     >
                                         Train Invoices
                                         {selected && <span className="absolute bottom-0 left-0 w-full h-[3px] theme_color transition-all duration-300"></span>}
@@ -1862,9 +1865,9 @@ const Train: React.FC = () => {
                                                 </div>
                                             ) : (
                                                 <div className="datatables pt-0 bg-white dark:bg-[#191e3a]">
-                                                <DataTable
-                                                    highlightOnHover
-                                                    className="responsive-table whitespace-nowrap shadow-md table-striped table-hover table-bordered table-compact
+                                                    <DataTable
+                                                        highlightOnHover
+                                                        className="responsive-table whitespace-nowrap shadow-md table-striped table-hover table-bordered table-compact
                                                                border border-gray-300 dark:border-[#2c365d] rounded-sm overflow-hidden"
                                                         records={unassignedrecordsData}
                                                         columns={[
@@ -1917,15 +1920,22 @@ const Train: React.FC = () => {
                                                                 sortable: true,
                                                                 render: (row) => {
                                                                     const isMobileView = window.innerWidth <= 768;
+                                                                    const spocname = () => {
+                                                                        if (row.created_type == 'spoc' || row.created_type == "Spoc") {
+                                                                            return <span>{row.user_name}</span>
+                                                                        } else {
+                                                                            return <span>NA</span>
+                                                                        }
+                                                                    }
                                                                     if (isMobileView) {
                                                                         return (
                                                                             <div className="table-row">
                                                                                 <span className="label">Spoc Name </span>
-                                                                                <span className="data">{row.user_name}</span>
+                                                                                <span className="data">{spocname()}</span>
                                                                             </div>
                                                                         );
                                                                     } else {
-                                                                        return row.user_name; // or return an empty string, or a different JSX element
+                                                                        return spocname(); // or return an empty string, or a different JSX element
                                                                     }
                                                                 },
                                                             },
@@ -2103,8 +2113,12 @@ const Train: React.FC = () => {
                                                                         const isCancelled = cancelledIds.includes(id);
                                                                         const { status_taxivaxi } = rowData;
                                                                         const { status_company } = rowData;
+                                                                        const { journey_id } = rowData
                                                                         if (status_taxivaxi === 'Accepted') {
                                                                             return null; // Hide the Cancel button
+                                                                        }
+                                                                        if (journey_id !== '0') {
+                                                                            return <div className='text-red-500' style={{ fontSize: '11px' }}>Reject from Trip Bookings</div>;
                                                                         }
                                                                         return isCancelled ? (
                                                                             <p style={{ color: 'red' }}>Rejected</p>
@@ -2185,9 +2199,9 @@ const Train: React.FC = () => {
                                                 </div>
                                             ) : (
                                                 <div className="datatables pt-0 bg-white dark:bg-[#191e3a]">
-                                                <DataTable
-                                                    highlightOnHover
-                                                    className="responsive-table whitespace-nowrap shadow-md table-striped table-hover table-bordered table-compact
+                                                    <DataTable
+                                                        highlightOnHover
+                                                        className="responsive-table whitespace-nowrap shadow-md table-striped table-hover table-bordered table-compact
                                                                border border-gray-300 dark:border-[#2c365d] rounded-sm overflow-hidden"
                                                         records={assignedrecordsData}
                                                         columns={[
@@ -2239,15 +2253,22 @@ const Train: React.FC = () => {
                                                                 sortable: true,
                                                                 render: (row) => {
                                                                     const isMobileView = window.innerWidth <= 768;
+                                                                    const spocname = () => {
+                                                                        if (row.created_type == 'spoc' || row.created_type == "Spoc") {
+                                                                            return <span>{row.user_name}</span>
+                                                                        } else {
+                                                                            return <span>NA</span>
+                                                                        }
+                                                                    }
                                                                     if (isMobileView) {
                                                                         return (
                                                                             <div className="table-row">
                                                                                 <span className="label">Spoc Name </span>
-                                                                                <span className="data">{row.user_name}</span>
+                                                                                <span className="data">{spocname()}</span>
                                                                             </div>
                                                                         );
                                                                     } else {
-                                                                        return row.user_name; // or return an empty string, or a different JSX element
+                                                                        return spocname(); // or return an empty string, or a different JSX element
                                                                     }
                                                                 },
                                                             },
@@ -2401,9 +2422,9 @@ const Train: React.FC = () => {
                                                 </div>
                                             ) : (
                                                 <div className="datatables pt-0 bg-white dark:bg-[#191e3a]">
-                                                <DataTable
-                                                    highlightOnHover
-                                                    className="responsive-table whitespace-nowrap shadow-md table-striped table-hover table-bordered table-compact
+                                                    <DataTable
+                                                        highlightOnHover
+                                                        className="responsive-table whitespace-nowrap shadow-md table-striped table-hover table-bordered table-compact
                                                                border border-gray-300 dark:border-[#2c365d] rounded-sm overflow-hidden"
                                                         records={archivedrecordsData}
                                                         columns={[
@@ -2455,15 +2476,22 @@ const Train: React.FC = () => {
                                                                 sortable: true,
                                                                 render: (row) => {
                                                                     const isMobileView = window.innerWidth <= 768;
+                                                                    const spocname = () => {
+                                                                        if (row.created_type == 'spoc' || row.created_type == "Spoc") {
+                                                                            return <span>{row.user_name}</span>
+                                                                        } else {
+                                                                            return <span>NA</span>
+                                                                        }
+                                                                    }
                                                                     if (isMobileView) {
                                                                         return (
                                                                             <div className="table-row">
                                                                                 <span className="label">Spoc Name </span>
-                                                                                <span className="data">{row.user_name}</span>
+                                                                                <span className="data">{spocname()}</span>
                                                                             </div>
                                                                         );
                                                                     } else {
-                                                                        return row.user_name; // or return an empty string, or a different JSX element
+                                                                        return spocname(); // or return an empty string, or a different JSX element
                                                                     }
                                                                 },
                                                             },
@@ -2673,9 +2701,9 @@ const Train: React.FC = () => {
                                                 </div>
                                             ) : (
                                                 <div className="datatables pt-0 bg-white dark:bg-[#191e3a]">
-                                                <DataTable
-                                                    highlightOnHover
-                                                    className="responsive-table whitespace-nowrap shadow-md table-striped table-hover table-bordered table-compact
+                                                    <DataTable
+                                                        highlightOnHover
+                                                        className="responsive-table whitespace-nowrap shadow-md table-striped table-hover table-bordered table-compact
                                                                border border-gray-300 dark:border-[#2c365d] rounded-sm overflow-hidden"
                                                         records={cancelledrecordsData}
                                                         columns={[
@@ -2727,15 +2755,22 @@ const Train: React.FC = () => {
                                                                 sortable: true,
                                                                 render: (row) => {
                                                                     const isMobileView = window.innerWidth <= 768;
+                                                                    const spocname = () => {
+                                                                        if (row.created_type == 'spoc' || row.created_type == "Spoc") {
+                                                                            return <span>{row.user_name}</span>
+                                                                        } else {
+                                                                            return <span>NA</span>
+                                                                        }
+                                                                    }
                                                                     if (isMobileView) {
                                                                         return (
                                                                             <div className="table-row">
                                                                                 <span className="label">Spoc Name </span>
-                                                                                <span className="data">{row.user_name}</span>
+                                                                                <span className="data">{spocname()}</span>
                                                                             </div>
                                                                         );
                                                                     } else {
-                                                                        return row.user_name; // or return an empty string, or a different JSX element
+                                                                        return spocname(); // or return an empty string, or a different JSX element
                                                                     }
                                                                 },
                                                             },
@@ -2844,7 +2879,7 @@ const Train: React.FC = () => {
                                                                             return <><span style={{ color: 'red' }}>{row.status_company} </span><p>({formatDate(row.auth_reject_time)})</p></>;
                                                                         } else if (row.status_company === 'Cancelled | SPOC') {
                                                                             return <><span style={{ color: 'red' }}>{row.status_company} </span><p>({formatDate(row.spoc_cancel_date)})</p></>;
-                                                                        }else if(row.status_company === 'Cancelled | Employee'){
+                                                                        } else if (row.status_company === 'Cancelled | Employee') {
                                                                             return <><span style={{ color: 'red' }}>{row.status_company} </span><p>({formatDate(row.employee_cancel_date)})</p></>;
                                                                         }
                                                                     }
@@ -3110,15 +3145,22 @@ const Train: React.FC = () => {
                                                             sortable: true,
                                                             render: (row) => {
                                                                 const isMobileView = window.innerWidth <= 768;
+                                                                const spocname = () => {
+                                                                    if (row.created_type == 'spoc' || row.created_type == "Spoc") {
+                                                                        return <span>{row.user_name}</span>
+                                                                    } else {
+                                                                        return <span>NA</span>
+                                                                    }
+                                                                }
                                                                 if (isMobileView) {
                                                                     return (
                                                                         <div className="table-row">
                                                                             <span className="label">Spoc Name</span>
-                                                                            <span className="data">{row.user_name}</span>
+                                                                            <span className="data">{spocname()}</span>
                                                                         </div>
                                                                     );
                                                                 } else {
-                                                                    return row.user_name; // or return an empty string, or a different JSX element
+                                                                    return spocname(); // or return an empty string, or a different JSX element
                                                                 }
                                                             },
                                                         },
@@ -3245,7 +3287,7 @@ const Train: React.FC = () => {
                                                                         </div>
                                                                     );
                                                                 } else {
-                                                                    return  <p className='align-right'>{row.sub_total}</p>; // or return an empty string, or a different JSX element
+                                                                    return <p className='align-right'>{row.sub_total}</p>; // or return an empty string, or a different JSX element
                                                                 }
                                                             },
                                                         },
@@ -3308,9 +3350,9 @@ const Train: React.FC = () => {
                                                 </div>
                                             ) : (
                                                 <div className="datatables pt-0 bg-white dark:bg-[#191e3a]">
-                                                <DataTable
-                                                    highlightOnHover
-                                                    className="responsive-table whitespace-nowrap shadow-md table-striped table-hover table-bordered table-compact
+                                                    <DataTable
+                                                        highlightOnHover
+                                                        className="responsive-table whitespace-nowrap shadow-md table-striped table-hover table-bordered table-compact
                                                                border border-gray-300 dark:border-[#2c365d] rounded-sm overflow-hidden"
                                                         records={adminapprorecordsData}
                                                         columns={[
@@ -3363,15 +3405,22 @@ const Train: React.FC = () => {
                                                                 sortable: true,
                                                                 render: (row) => {
                                                                     const isMobileView = window.innerWidth <= 768;
+                                                                    const spocname = () => {
+                                                                        if (row.created_type == 'spoc' || row.created_type == "Spoc") {
+                                                                            return <span>{row.user_name}</span>
+                                                                        } else {
+                                                                            return <span>NA</span>
+                                                                        }
+                                                                    }
                                                                     if (isMobileView) {
                                                                         return (
                                                                             <div className="table-row">
                                                                                 <span className="label">Spoc Name</span>
-                                                                                <span className="data">{row.user_name}</span>
+                                                                                <span className="data">{spocname()}</span>
                                                                             </div>
                                                                         );
                                                                     } else {
-                                                                        return row.user_name; // or return an empty string, or a different JSX element
+                                                                        return spocname(); // or return an empty string, or a different JSX element
                                                                     }
                                                                 },
                                                             },
@@ -3498,7 +3547,7 @@ const Train: React.FC = () => {
                                                                             </div>
                                                                         );
                                                                     } else {
-                                                                        return  <p className='align-right'>{row.sub_total}</p>; // or return an empty string, or a different JSX element
+                                                                        return <p className='align-right'>{row.sub_total}</p>; // or return an empty string, or a different JSX element
                                                                     }
                                                                 },
                                                             },
@@ -3580,9 +3629,9 @@ const Train: React.FC = () => {
                                                 </div>
                                             ) : (
                                                 <div className="datatables pt-0 bg-white dark:bg-[#191e3a]">
-                                                <DataTable
-                                                    highlightOnHover
-                                                    className="responsive-table whitespace-nowrap shadow-md table-striped table-hover table-bordered table-compact
+                                                    <DataTable
+                                                        highlightOnHover
+                                                        className="responsive-table whitespace-nowrap shadow-md table-striped table-hover table-bordered table-compact
                                                                border border-gray-300 dark:border-[#2c365d] rounded-sm overflow-hidden"
                                                         records={unbilledrecordsData}
                                                         columns={[
@@ -3635,15 +3684,22 @@ const Train: React.FC = () => {
                                                                 sortable: true,
                                                                 render: (row) => {
                                                                     const isMobileView = window.innerWidth <= 768;
+                                                                    const spocname = () => {
+                                                                        if (row.created_type == 'spoc' || row.created_type == "Spoc") {
+                                                                            return <span>{row.user_name}</span>
+                                                                        } else {
+                                                                            return <span>NA</span>
+                                                                        }
+                                                                    }
                                                                     if (isMobileView) {
                                                                         return (
                                                                             <div className="table-row">
                                                                                 <span className="label">Spoc Name</span>
-                                                                                <span className="data">{row.user_name}</span>
+                                                                                <span className="data">{spocname()}</span>
                                                                             </div>
                                                                         );
                                                                     } else {
-                                                                        return row.user_name; // or return an empty string, or a different JSX element
+                                                                        return spocname(); // or return an empty string, or a different JSX element
                                                                     }
                                                                 },
                                                             },
@@ -3770,7 +3826,7 @@ const Train: React.FC = () => {
                                                                             </div>
                                                                         );
                                                                     } else {
-                                                                        return  <p className='align-right'>{row.sub_total}</p>; // or return an empty string, or a different JSX element
+                                                                        return <p className='align-right'>{row.sub_total}</p>; // or return an empty string, or a different JSX element
                                                                     }
                                                                 },
                                                             },
@@ -3869,9 +3925,9 @@ const Train: React.FC = () => {
                                                 </div>
                                             ) : (
                                                 <div className="datatables pt-0 bg-white dark:bg-[#191e3a]">
-                                                <DataTable
-                                                    highlightOnHover
-                                                    className="responsive-table whitespace-nowrap shadow-md table-striped table-hover table-bordered table-compact
+                                                    <DataTable
+                                                        highlightOnHover
+                                                        className="responsive-table whitespace-nowrap shadow-md table-striped table-hover table-bordered table-compact
                                                                border border-gray-300 dark:border-[#2c365d] rounded-sm overflow-hidden"
                                                         records={pendingrecordsData}
                                                         columns={[
@@ -3923,15 +3979,22 @@ const Train: React.FC = () => {
                                                                 sortable: true,
                                                                 render: (row) => {
                                                                     const isMobileView = window.innerWidth <= 768;
+                                                                    const spocname = () => {
+                                                                        if (row.created_type == 'spoc' || row.created_type == "Spoc") {
+                                                                            return <span>{row.user_name}</span>
+                                                                        } else {
+                                                                            return <span>NA</span>
+                                                                        }
+                                                                    }
                                                                     if (isMobileView) {
                                                                         return (
                                                                             <div className="table-row">
                                                                                 <span className="label">Spoc Name </span>
-                                                                                <span className="data">{row.user_name}</span>
+                                                                                <span className="data">{spocname()}</span>
                                                                             </div>
                                                                         );
                                                                     } else {
-                                                                        return row.user_name; // or return an empty string, or a different JSX element
+                                                                        return spocname(); // or return an empty string, or a different JSX element
                                                                     }
                                                                 },
                                                             },
@@ -4058,7 +4121,7 @@ const Train: React.FC = () => {
                                                                             </div>
                                                                         );
                                                                     } else {
-                                                                        return  <p className='align-right'>{row.sub_total}</p>; // or return an empty string, or a different JSX element
+                                                                        return <p className='align-right'>{row.sub_total}</p>; // or return an empty string, or a different JSX element
                                                                     }
                                                                 },
                                                             },
@@ -4157,9 +4220,9 @@ const Train: React.FC = () => {
                                                 </div>
                                             ) : (
                                                 <div className="datatables pt-0 bg-white dark:bg-[#191e3a]">
-                                                <DataTable
-                                                    highlightOnHover
-                                                    className="responsive-table whitespace-nowrap shadow-md table-striped table-hover table-bordered table-compact
+                                                    <DataTable
+                                                        highlightOnHover
+                                                        className="responsive-table whitespace-nowrap shadow-md table-striped table-hover table-bordered table-compact
                                                                border border-gray-300 dark:border-[#2c365d] rounded-sm overflow-hidden"
                                                         records={billunpaidrecordsData}
                                                         columns={[
@@ -4236,15 +4299,22 @@ const Train: React.FC = () => {
                                                                 sortable: true,
                                                                 render: (row) => {
                                                                     const isMobileView = window.innerWidth <= 768;
+                                                                    const spocname = () => {
+                                                                        if (row.created_type == 'spoc' || row.created_type == "Spoc") {
+                                                                            return <span>{row.user_name}</span>
+                                                                        } else {
+                                                                            return <span>NA</span>
+                                                                        }
+                                                                    }
                                                                     if (isMobileView) {
                                                                         return (
                                                                             <div className="table-row">
                                                                                 <span className="label">Spoc Name</span>
-                                                                                <span className="data">{row.user_name}</span>
+                                                                                <span className="data">{spocname()}</span>
                                                                             </div>
                                                                         );
                                                                     } else {
-                                                                        return row.user_name; // or return an empty string, or a different JSX element
+                                                                        return spocname(); // or return an empty string, or a different JSX element
                                                                     }
                                                                 },
                                                             },
@@ -4353,7 +4423,7 @@ const Train: React.FC = () => {
                                                                             </div>
                                                                         );
                                                                     } else {
-                                                                        return  <p className='align-right'>{row.sub_total}</p>; // or return an empty string, or a different JSX element
+                                                                        return <p className='align-right'>{row.sub_total}</p>; // or return an empty string, or a different JSX element
                                                                     }
                                                                 },
                                                             },
@@ -4416,9 +4486,9 @@ const Train: React.FC = () => {
                                                 </div>
                                             ) : (
                                                 <div className="datatables pt-0 bg-white dark:bg-[#191e3a]">
-                                                <DataTable
-                                                    highlightOnHover
-                                                    className="responsive-table whitespace-nowrap shadow-md table-striped table-hover table-bordered table-compact
+                                                    <DataTable
+                                                        highlightOnHover
+                                                        className="responsive-table whitespace-nowrap shadow-md table-striped table-hover table-bordered table-compact
                                                                border border-gray-300 dark:border-[#2c365d] rounded-sm overflow-hidden"
                                                         records={billpaidrecordsData}
                                                         columns={[
@@ -4495,15 +4565,22 @@ const Train: React.FC = () => {
                                                                 sortable: true,
                                                                 render: (row) => {
                                                                     const isMobileView = window.innerWidth <= 768;
+                                                                    const spocname = () => {
+                                                                        if (row.created_type == 'spoc' || row.created_type == "Spoc") {
+                                                                            return <span>{row.user_name}</span>
+                                                                        } else {
+                                                                            return <span>NA</span>
+                                                                        }
+                                                                    }
                                                                     if (isMobileView) {
                                                                         return (
                                                                             <div className="table-row">
                                                                                 <span className="label">Spoc Name</span>
-                                                                                <span className="data">{row.user_name}</span>
+                                                                                <span className="data">{spocname()}</span>
                                                                             </div>
                                                                         );
                                                                     } else {
-                                                                        return row.user_name; // or return an empty string, or a different JSX element
+                                                                        return spocname(); // or return an empty string, or a different JSX element
                                                                     }
                                                                 },
                                                             },
@@ -4612,7 +4689,7 @@ const Train: React.FC = () => {
                                                                             </div>
                                                                         );
                                                                     } else {
-                                                                        return  <p className='align-right'>{row.sub_total}</p>; // or return an empty string, or a different JSX element
+                                                                        return <p className='align-right'>{row.sub_total}</p>; // or return an empty string, or a different JSX element
                                                                     }
                                                                 },
                                                             },

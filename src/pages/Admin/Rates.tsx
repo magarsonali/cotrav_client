@@ -293,11 +293,11 @@ const Rate : React.FC = () => {
                                   if (isMobileView) {
                                     return ( <div className="table-row mobile-only">
                                       <span className="label">Tour Type</span>
-                                      <span className="data">{row.tour_type}</span>
+                                      <span className="data">{row.tour_type_name}</span>
                                     </div>
                                   );
                                 } else {
-                                  return row.tour_type; // or return an empty string, or a different JSX element
+                                  return row.tour_type_name; // or return an empty string, or a different JSX element
                                 }
                               }, },
                                 { accessor: 'kms', title: 'Kms Include', sortable: true ,render: (row) => {
@@ -374,7 +374,7 @@ const Rate : React.FC = () => {
                                     </div>
                                    );
                                   } else {
-                                    return row.city_name; // or return an empty string, or a different JSX element
+                                    return row.night_rate; // or return an empty string, or a different JSX element
                                   }
                                 }, },
                             ]}

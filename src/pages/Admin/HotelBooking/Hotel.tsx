@@ -20,6 +20,7 @@ import 'flatpickr/dist/flatpickr.css';
 import { ClientRequest } from 'http';
 import { Rating,Popover,Text } from '@mantine/core';
 import { FaStar } from 'react-icons/fa';
+import { flatMap } from 'lodash';
 interface RowData {
   [key: string]: string;
   reference_no: string;
@@ -45,11 +46,12 @@ interface InputState {
   Data: string;
   Comment: string;
   reference_no3: string;
-
+  admin_approver_reason:string,
   spoc_name3: string;
   prn_no2: string;
   city2: string;
   date3: string;
+  reason_cancel:string;
 }
 interface Booking {
   booking_datetime: string;
@@ -124,9 +126,12 @@ const Hotel: React.FC = () => {
   const admin_id = localStorage.getItem("admin_admin_id");
   const [modal1, setModal1] = useState(false);
   const [modal2, setModal2] = useState(false);
+  const [modal4,setModal4] = useState(false);
+  const [Cancelpreview, setCancelPreview] = useState(false);
   const [error, setError] = useState<string>('');
   const [download, setdownload] = useState('');
   const currentRole = localStorage.getItem('currentRole');
+  const has_admin_approve = localStorage.getItem(`${currentRole}_has_admin_approve`)|| '';
   const storedThemeColor=localStorage.getItem(`${currentRole}_colors`);
   if (storedThemeColor) {
       const themeColor = JSON.parse(storedThemeColor);
@@ -144,12 +149,14 @@ const Hotel: React.FC = () => {
     Data: '',
     Comment: '',
     reference_no3: '',
+    admin_approver_reason:'',
     // pickup_location2: string;
     // pickup_datetime2: string;
     spoc_name3: '',
     prn_no2: '',
     city2: '',
     date3: '',
+    reason_cancel:''
   });
 
   const [minDate, setMinDate] = useState<string>('');
@@ -238,12 +245,14 @@ const Hotel: React.FC = () => {
       Data: '',
       Comment: '',
       reference_no3: '',
+      admin_approver_reason:'',
       // pickup_location2: string;
       // pickup_datetime2: string;
       spoc_name3: '',
       prn_no2: '',
       city2: '',
       date3: '',
+      reason_cancel:''
     })
   };
   const [invoiceStatus, setInvoiceStatus] = useState('');
@@ -1259,10 +1268,194 @@ const Hotel: React.FC = () => {
       // console.error('Error during rejection process:', error);
     }
   };
+
+
+    //Approve on behalf of approver
+    const [BookingId, setBookingId] = useState<RowData | null>(null);
+    const handleapprove = (rowData: RowData) => {
+        setBookingId(rowData);
+        setModal4(true);
+    }
+    const Approve = async (rowData: RowData) => {
+        const { reference_no: referenceNo, id: bookingid } = rowData;
+        if (!InputValues.admin_approver_reason.trim()) {
+            Swal.fire({
+                // title: 'Error',
+                title: 'aprrove reason is required',
+                confirmButtonColor: '#d33',
+                // icon: 'error',
+                customClass: 'sweet-alerts',
+            });
+            return; // Exit if the comment is empty
+        }
+        try {
+            if (access_token) {
+                const formData = new URLSearchParams();
+                formData.append('access_token', access_token);
+                formData.append('booking_id', bookingid);
+                formData.append('admin_approver_reason', InputValues.admin_approver_reason);
+                const confirmation = await Swal.fire({
+                    title: 'Approve Booking',
+                    // text: 'Are you sure you want to approve this taxi booking?',
+                    html: `<span style="color: green;">Are you sure you want to approve this hotel booking on behalf of approver?</span><br/><span style="color:blue;">Booking ID: ${referenceNo}</span>`,
+                    showCancelButton: true,
+                    confirmButtonColor: '#008000',
+                    cancelButtonColor: '#3085d6',
+                    confirmButtonText: 'Yes!',
+                    customClass: 'sweet-alerts',
+                });
+                setModal4(false);
+                if (confirmation.isConfirmed) {
+                    const response = await fetch(`${API_BASE_URL}/hotels/acceptAuthAdminHotelBooking`, {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/x-www-form-urlencoded',
+                        },
+                        body: formData.toString(),
+                    });
+                    const data = await response.json();
+                    
+                    if (response.ok && data.success === '1') {
+                        Swal.fire({
+                            title: 'Booking Approved',
+                            html: `<span style="color: green;">The booking has been successfully approved</span><br/><span style="color:blue;">Booking ID: ${referenceNo}</span>`,
+
+                            icon: 'success',
+                            customClass: 'sweet-alerts',
+                        }).then((result) => {
+                          if (result.isConfirmed) {
+                              window.location.reload(); // Reload the page after the user clicks "OK"
+                          }
+                      }); setModal4(false);
+                        setVisibleButtons((prevState) => ({
+                            ...prevState,
+                            [referenceNo]: true,
+                        }));
+                      
+                        // Optionally, update comments or other UI elements
+                    } else {
+                        Swal.fire('Error!', 'There was an error approving the booking.', 'error');
+                    }
+                }
+            }
+        } catch (error) {
+            // console.error('Error fetching additional data:', error);
+        }
+    };
+
+    const [RejectRowData, setRejectRowData] = useState<RowData | null>(null);
+    const handleAdminReject = (rowData: RowData) => {
+        setRejectRowData(rowData); // Store the rowData in state
+        setCancelPreview(true); // Open the modal
+    };
+    //canncel Booking
+    const [cancelledIds, setCancelledIds] = useState<string[]>([]);
+
+    const AdminReject = async (rowData: any) => {
+        const { reference_no: referenceNo } = rowData;
+        if (!InputValues.reason_cancel.trim()) {
+            Swal.fire({
+                // title: 'Error',
+                title: 'Rejection reason is required',
+                confirmButtonColor: '#d33',
+                // icon: 'error',
+                customClass: 'sweet-alerts',
+            });
+            return; // Exit if the comment is empty
+        }
+        try {
+            if (access_token) {
+                const reference_no = rowData.reference_no;
+                const id = rowData.id;
+                const send_sms = '1';
+                const send_email = '1';
+                const formData = new URLSearchParams();
+                formData.append('access_token', access_token);
+                formData.append('booking_id', id);
+                // formData.append('send_sms', send_sms);
+                // formData.append('send_email', send_email);
+                formData.append('reason_cancel', InputValues.reason_cancel);
+
+                // Show confirmation dialog
+                const confirmation = await Swal.fire({
+                    title: 'Reject Booking',
+                    html: `<span style="color: red;">Are you sure you want to reject this hotel booking?</span><br/><strong>Booking ID: ${reference_no}</strong>`,
+                    // icon: 'warning',
+                    showCancelButton: true,
+                    confirmButtonColor: '#d33',
+                    cancelButtonColor: '#3085d6',
+                    confirmButtonText: 'Yes, Reject it!',
+                    customClass: 'sweet-alerts',
+                });
+
+
+                if (confirmation.isConfirmed) {
+                    // Proceed with cancellation
+
+                    const response = await fetch(`${API_BASE_URL}/hotels/rejectAuthAdminHotelBooking`, {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/x-www-form-urlencoded',
+                        },
+                        body: formData.toString(),
+                    });
+
+                    const data = await response.json();
+
+                    // console.log(data);
+                    if (response.ok && data.success == '1') {
+                        setCancelPreview(false);
+
+                        Swal.fire({
+                            title: 'Booking Rejected',
+                            html: `<span style="color: red;">The booking has been successfully rejected</span><br/><strong>Booking ID: ${reference_no}</strong>`,
+                            iconHtml: '<i class="fa fa-check" style="font-size: 2rem; color: red;"></i>', // Custom check icon in red
+                            customClass: {
+                                popup: 'sweet-alerts',
+                                icon: 'no-circle', // Custom class for further styling
+                            },
+                            didOpen: () => {
+                                // This will target the icon container (not the icon itself) if necessary
+                                const iconElement = document.querySelector('.swal2-icon.no-circle') as HTMLElement;
+                                if (iconElement) {
+                                    iconElement.style.borderColor = 'red'; // Set the border color of the icon
+                                }
+                            },
+                        }).then(() => {
+                            location.reload(); // Reload the page after clicking OK
+                        });
+                        // Update UI to reflect cancellation
+                        setCancelledIds((prevIds) => [...prevIds, id]);
+                    } else {
+                        // Handle error or display error message
+                        Swal.fire({
+                            title: 'Time Limit Exceeded',
+
+                            text: 'You can no longer reject the booking as the time limit has passed..',
+                            icon: 'error',
+                            customClass: 'sweet-alerts',
+                        });
+                    }
+                }
+            }
+        } catch (error) {
+            console.error('Error cancelling booking:', error);
+            // Handle error, e.g., display a generic error message
+            Swal.fire({
+                title: 'Error',
+                text: 'An error occurred while processing your request. Please try again later.',
+                icon: 'error',
+                customClass: 'sweet-alerts',
+            });
+        }
+    };
+
   const handleClear = () => {
     setModal5(false);
     setModal1(false);
+    setModal4(false);
     setModal2(false);
+    setCancelPreview(false)
     setInputValues({
       fromdate: '',
       todate: '',
@@ -1275,9 +1468,11 @@ const Hotel: React.FC = () => {
       // pickup_location2: string;
       // pickup_datetime2: string;
       spoc_name3: '',
+      admin_approver_reason:'',
       prn_no2: '',
       city2: '',
       date3: '',
+      reason_cancel:''
     })
   }
   const handleDownload = (value: any) => {
@@ -1334,6 +1529,76 @@ const Hotel: React.FC = () => {
   };
   return (
     <div>
+      <div className="mb-5">
+                <Transition appear show={modal4} as={Fragment}>
+                    <Dialog as="div" open={modal4} onClose={() => setModal4(true)}>
+                        <Transition.Child
+                            as={Fragment}
+                            enter="ease-out duration-300"
+                            enterFrom="opacity-0"
+                            enterTo="opacity-100"
+                            leave="ease-in duration-200"
+                            leaveFrom="opacity-100"
+                            leaveTo="opacity-0"
+                        >
+                            <div className="fixed inset-0" />
+                        </Transition.Child>
+
+                        <div className="fixed inset-0 z-[999] overflow-y-auto bg-[black]/60">
+                            <div className="testste flex min-h-screen items-start justify-center px-4" style={{ width: '30%', margin: 'auto' }}>
+                                <Transition.Child
+                                    as={Fragment}
+                                    enter="ease-out duration-300"
+                                    enterFrom="opacity-0 scale-95"
+                                    enterTo="opacity-100 scale-100"
+                                    leave="ease-in duration-200"
+                                    leaveFrom="opacity-100 scale-100"
+                                    leaveTo="opacity-0 scale-95"
+                                >
+                                    <Dialog.Panel as="div" className="panel my-8 w-full max-w-lg overflow-hidden rounded-lg border-0 p-0 text-black dark:text-white-dark">
+                                        <div className="flex items-center justify-between bg-[#fbfbfb] px-5 py-3 dark:bg-[#121c2c]">
+                                            <div className="text-sm font-bold">Approving Reason</div>
+                                            <button type="button" className="text-white-dark hover:text-dark" style={{ color: 'red' }} onClick={() => handleClear()}>
+                                                <IconX />
+                                            </button>
+                                        </div>
+
+                                        <div className="p-5">
+                                            <div className="flex sm:flex-row flex-col">
+                                                <label htmlFor="horizontalAssessmentCode" className="mb-0 sm:w-1/2 sm:ltr:mr-2 rtl:ml-2">
+                                                     Reason<span className='text-red-500'>*</span>
+                                                </label>
+                                                <textarea
+                                                    id="horizontalAssessmentCode"
+                                                    // type="text"
+                                                    placeholder="Enter reason for approval"
+                                                    value={InputValues.admin_approver_reason}
+                                                    onChange={(e) => handleInputChange('admin_approver_reason', e.target.value)}
+                                                    className="textarea"
+                                                    required
+                                                />
+                                            </div>
+
+                                            <div className="mt-8 flex items-center justify-end">
+                                                <button type="button" className="btn btn-danger danger test2" onClick={() => handleClear()}>
+                                                    Cancel
+                                                </button>
+                                                <button type="submit" className="btn btn-success success test2 ltr:ml-4 rtl:mr-4"  onClick={() => {
+                                                    if (BookingId) {
+                                                        Approve(BookingId);
+                                                   }
+                                                }}>
+                                                    Approve
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </Dialog.Panel>
+                                </Transition.Child>
+                            </div>
+                        </div>
+                    </Dialog>
+                </Transition>
+            </div>
       <div className="mb-5">
         <Transition appear show={modal5} as={Fragment}>
           <Dialog as="div" open={modal5} onClose={() => setModal5(true)}>
@@ -1664,11 +1929,77 @@ const Hotel: React.FC = () => {
           </Dialog>
         </Transition>
       </div>
-      {/* {loading ? ( // Display loader if loading state is true
-                <div className="loader custom-loader item-center justify-center">
-                    <IconLoader className="w-full h-12 animate-[spin_2s_linear_infinite] inline-block align-middle ltr:ml-2 rtl:mr-2 shrink-0" />
-                </div>
-            ) : ( */}
+      <div className="mb-5">
+                <Transition appear show={Cancelpreview} as={Fragment}>
+                    <Dialog as="div" open={Cancelpreview} onClose={() => { }}>
+                        <Transition.Child
+                            as={Fragment}
+                            enter="ease-out duration-300"
+                            enterFrom="opacity-0"
+                            enterTo="opacity-100"
+                            leave="ease-in duration-200"
+                            leaveFrom="opacity-100"
+                            leaveTo="opacity-0"
+                        >
+                            <div className="fixed inset-0" />
+                        </Transition.Child>
+
+                        <div className="fixed inset-0 z-[999] overflow-y-auto bg-[black]/60">
+                            <div className="testste flex min-h-screen items-start justify-center px-4" style={{ width: "50%", margin: "auto" }}>
+                                <Transition.Child
+                                    as={Fragment}
+                                    enter="ease-out duration-300"
+                                    enterFrom="opacity-0 scale-95"
+                                    enterTo="opacity-100 scale-100"
+                                    leave="ease-in duration-200"
+                                    leaveFrom="opacity-100 scale-100"
+                                    leaveTo="opacity-0 scale-95"
+                                >
+                                    <Dialog.Panel
+                                        as="div"
+                                        className="panel my-8 w-full max-w-md overflow-hidden rounded-lg border-0 p-0 text-black dark:text-white-dark"
+                                    >
+                                        <div className="flex items-center justify-between bg-[#fbfbfb] px-5 py-3 dark:bg-[#121c2c]">
+                                            <div className="text-sm font-bold">Reason</div>
+                                            <button type="button" className="text-white-dark hover:text-dark" style={{ color: 'red' }} onClick={() => handleClear()}>
+                                                <IconX />
+                                            </button>
+                                        </div>
+
+                                        <div className="p-5">
+                                            <div className="flex sm:flex-row flex-col">
+                                                <label htmlFor="horizontalAssessmentCode" className="mb-0 sm:w-1/2 sm:ltr:mr-2 rtl:ml-2">
+                                                    Rejection Reason<span className='text-red-500'>*</span>
+                                                </label>
+                                                <textarea
+                                                    id="horizontalAssessmentCode"
+                                                    // type="text"
+                                                    placeholder="Enter reason for rejection"
+                                                    value={InputValues.reason_cancel}
+                                                    onChange={(e) => handleInputChange('reason_cancel', e.target.value)}
+                                                    className="textarea"
+                                                    required
+                                                />
+                                            </div>
+
+                                            <div className="mt-8 flex items-center justify-end">
+                                                <button type="button" className="btn btn-danger danger test2" onClick={() => handleClear()}>
+                                                    Close
+                                                </button>
+                                                <button type="submit" className="btn btn-primary test2  details-button  ltr:ml-4 rtl:mr-4" onClick={() => AdminReject(RejectRowData)}>
+                                                    Submit
+                                                </button>
+                                            </div>
+                                        </div>
+
+
+                                    </Dialog.Panel>
+                                </Transition.Child>
+                            </div>
+                        </div>
+                    </Dialog>
+                </Transition>
+            </div>
       <div className="panel">
         <div className="flex  flex-col mb-5 gap-5 mt-6">
           <div className="ltr:ml-auto rtl:mr-auto grid gap-4 grid-cols-1 sm:grid-cols-2 md:grid-cols-2 lg:grid-cols-2">
@@ -1865,15 +2196,22 @@ const Hotel: React.FC = () => {
                             {
                               accessor: 'user_name', title: 'Spoc Name', sortable: true, render: (row) => {
                                 const isMobileView = window.innerWidth <= 768;
+                                const spocname = ()=>{
+                                  if(row.created_type =='spoc' || row.created_type =="Spoc"){
+                                   return <span>{row.user_name}</span>
+                                  }else{
+                                   return <span>NA</span>
+                                  }
+                                 }
                                 if (isMobileView) {
                                   return (
                                     <div className="table-row">
                                       <span className="label">Spoc Name</span>
-                                      <span className="data">{row.user_name}</span>
+                                      <span className="data">{spocname()}</span>
                                     </div>
                                   );
                                 } else {
-                                  return row.user_name; // or return an empty string, or a different JSX element
+                                  return spocname(); // or return an empty string, or a different JSX element
                                 }
                               },
                             },
@@ -1971,20 +2309,7 @@ const Hotel: React.FC = () => {
                                 }
                               },
                             },
-                            // { accessor: 'room_type_name', title: 'Room Type', sortable: true, render: (row) => {
-                            //     const isMobileView = window.innerWidth <= 768;
-                            //     if (isMobileView) {
-                            //       return (
-                            //         <div className="table-row">
-                            //           <span className="label">Room Type</span>
-                            //           <span className="data">{row.room_type_name}</span>
-                            //         </div>
-                            //       );
-                            //     } else {
-                            //       return row.room_type_name; // or return an empty string, or a different JSX element
-                            //     }
-                            //   }, },
-
+                        
                             {
                               accessor: 'status_company',
                               title: 'Client Approval Status',
@@ -2041,6 +2366,81 @@ const Hotel: React.FC = () => {
                               },
 
                             },
+                            ...(has_admin_approve == "1"
+                              ? [
+                          {
+                              accessor: 'Approve',
+                              title: 'Approve On Behalf of Approver',
+                              sortable: false,
+                              render: (rowData:any) => {
+                                  const isMobileView = window.innerWidth <= 768;
+                                  const approvebutton = (rowData:RowData) => {
+                                    const isJourney = rowData.journey_id;
+                                    if (isJourney !== '0') {
+                                        return <div className='text-green-500' style={{fontSize:'11px'}}>Approve from Trip Bookings</div>;
+                                      }
+                                      if (rowData.status_company == 'Pending | Approver' && isJourney == '0') {
+                                          return <button className="btn btn-success datatable-icon success" onClick={() => handleapprove(rowData)} > Approve </button>
+                                      }
+                                  }
+                                  if (isMobileView) {
+                                      return (
+                                          <div className="table-row">
+                                              <span className="label">Approve On Behalf of Approver</span>
+                                              <span className="data ">
+                                                 {approvebutton(rowData)}
+                                              </span>
+                                          </div>
+                                      );
+                                  } else {
+                                      return (
+                                          <div>
+                                              <center>
+                                                 {approvebutton(rowData)}
+                                              </center>
+                                          </div>
+                                      );
+                                  }
+                              },
+                          },
+                          {
+                            accessor: 'Reject_booking',
+                            title: 'Reject On Behalf of Approver',
+                            sortable: false,
+                            render: (rowData: any) => {
+                                const isMobileView = window.innerWidth <= 768;
+                                const Rejectbooking = () => {
+                                    const id = rowData.id;
+                                    const isCancelled = cancelledIds.includes(id);
+                                    const { journey_id } = rowData;
+                                    if (journey_id !== '0') {
+                                        return <div className='text-red-500' style={{ fontSize: '11px' }}>Reject from Trip Bookings</div>;
+                                    }
+                                    if (rowData.status_taxivaxi === 'Accepted') {
+                                        return null; // Hide the Cancel button
+                                    }
+                                    return isCancelled ? (
+                                        <p style={{ color: 'red' }}>Rejected</p>
+                                    ) : (
+                                        <button className="btn btn-danger datatable-icon danger" onClick={() => handleAdminReject(rowData)}>
+                                            Reject
+                                        </button>
+                                    );
+                                };
+                                if (isMobileView) {
+                                    return (
+                                        <div className="table-row">
+                                            <span className="label">Reject On Behalf of Approver</span>
+                                            <span className="data">{Rejectbooking()}</span>
+                                        </div>
+                                    );
+                                } else {
+                                    return Rejectbooking(); // or return an empty string, or a different JSX element
+                                }
+                            },
+                        },
+                      ]
+                      :[]),
                             {
                               accessor: 'actions',
                               title: 'Details',
@@ -2145,15 +2545,22 @@ const Hotel: React.FC = () => {
                             {
                               accessor: 'user_name', title: 'Spoc Name', sortable: true, render: (row) => {
                                 const isMobileView = window.innerWidth <= 768;
+                                const spocname = ()=>{
+                                  if(row.created_type =='spoc' || row.created_type =="Spoc"){
+                                   return <span>{row.user_name}</span>
+                                  }else{
+                                   return <span>NA</span>
+                                  }
+                                 }
                                 if (isMobileView) {
                                   return (
                                     <div className="table-row">
                                       <span className="label">Spoc Name</span>
-                                      <span className="data">{row.user_name}</span>
+                                      <span className="data">{spocname()}</span>
                                     </div>
                                   );
                                 } else {
-                                  return row.user_name; // or return an empty string, or a different JSX element
+                                  return spocname(); // or return an empty string, or a different JSX element
                                 }
                               },
                             },
@@ -2356,15 +2763,22 @@ const Hotel: React.FC = () => {
                             {
                               accessor: 'user_name', title: 'Spoc Name', sortable: true, render: (row) => {
                                 const isMobileView = window.innerWidth <= 768;
+                                const spocname = ()=>{
+                                  if(row.created_type =='spoc' || row.created_type =="Spoc"){
+                                   return <span>{row.user_name}</span>
+                                  }else{
+                                   return <span>NA</span>
+                                  }
+                                 }
                                 if (isMobileView) {
                                   return (
                                     <div className="table-row">
                                       <span className="label">Spoc Name</span>
-                                      <span className="data">{row.user_name}</span>
+                                      <span className="data">{spocname()}</span>
                                     </div>
                                   );
                                 } else {
-                                  return row.user_name; // or return an empty string, or a different JSX element
+                                  return spocname(); // or return an empty string, or a different JSX element
                                 }
                               },
                             },
@@ -2661,15 +3075,22 @@ const Hotel: React.FC = () => {
                             {
                               accessor: 'user_name', title: 'Spoc Name', sortable: true, render: (row) => {
                                 const isMobileView = window.innerWidth <= 768;
+                                const spocname = ()=>{
+                                  if(row.created_type =='spoc' || row.created_type =="Spoc"){
+                                   return <span>{row.user_name}</span>
+                                  }else{
+                                   return <span>NA</span>
+                                  }
+                                 }
                                 if (isMobileView) {
                                   return (
                                     <div className="table-row">
                                       <span className="label">Spoc Name</span>
-                                      <span className="data">{row.user_name}</span>
+                                      <span className="data">{spocname()}</span>
                                     </div>
                                   );
                                 } else {
-                                  return row.user_name; // or return an empty string, or a different JSX element
+                                  return spocname(); // or return an empty string, or a different JSX element
                                 }
                               },
                             },
@@ -3044,15 +3465,22 @@ const Hotel: React.FC = () => {
                             {
                               accessor: 'user_name', title: 'Spoc Name', sortable: true, render: (row) => {
                                 const isMobileView = window.innerWidth <= 768;
+                                const spocname = ()=>{
+                                  if(row.created_type =='spoc' || row.created_type =="Spoc"){
+                                   return <span>{row.user_name}</span>
+                                  }else{
+                                   return <span>NA</span>
+                                  }
+                                 }
                                 if (isMobileView) {
                                   return (
                                     <div className="table-row">
                                       <span className="label">Spoc Name</span>
-                                      <span className="data">{row.user_name}</span>
+                                      <span className="data">{spocname()}</span>
                                     </div>
                                   );
                                 } else {
-                                  return row.user_name; // or return an empty string, or a different JSX element
+                                  return spocname(); // or return an empty string, or a different JSX element
                                 }
                               },
                             },
@@ -3330,15 +3758,22 @@ const Hotel: React.FC = () => {
                             {
                               accessor: 'user_name', title: 'Spoc Name', sortable: true, render: (row) => {
                                 const isMobileView = window.innerWidth <= 768;
+                                const spocname = ()=>{
+                                  if(row.created_type =='spoc' || row.created_type =="Spoc"){
+                                   return <span>{row.user_name}</span>
+                                  }else{
+                                   return <span>NA</span>
+                                  }
+                                 }
                                 if (isMobileView) {
                                   return (
                                     <div className="table-row">
                                       <span className="label">Spoc Name</span>
-                                      <span className="data">{row.user_name}</span>
+                                      <span className="data">{spocname()}</span>
                                     </div>
                                   );
                                 } else {
-                                  return row.user_name; // or return an empty string, or a different JSX element
+                                  return spocname(); // or return an empty string, or a different JSX element
                                 }
                               },
                             },
@@ -3746,15 +4181,22 @@ const Hotel: React.FC = () => {
                             {
                               accessor: 'user_name', title: 'Spoc Name', sortable: true, render: (row) => {
                                 const isMobileView = window.innerWidth <= 768;
+                                const spocname = ()=>{
+                                  if(row.created_type =='spoc' || row.created_type =="Spoc"){
+                                   return <span>{row.user_name}</span>
+                                  }else{
+                                   return <span>NA</span>
+                                  }
+                                 }
                                 if (isMobileView) {
                                   return (
                                     <div className="table-row">
                                       <span className="label">Spoc Name</span>
-                                      <span className="data">{row.user_name}</span>
+                                      <span className="data">{spocname()}</span>
                                     </div>
                                   );
                                 } else {
-                                  return row.user_name; // or return an empty string, or a different JSX element
+                                  return spocname(); // or return an empty string, or a different JSX element
                                 }
                               },
                             },
@@ -3871,30 +4313,32 @@ const Hotel: React.FC = () => {
                             {
                               accessor: 'spoc_accept_time', title: 'SPOC Clearance Date|time	', sortable: true, render: (row) => {
                                 const isMobileView = window.innerWidth <= 768;
+                                 const  displayValue = row.spoc_accept_time ? formatDate(row.spoc_accept_time) : 'NA';
                                 if (isMobileView) {
                                   return (
                                     <div className="table-row">
                                       <span className="label">SPOC Clearance Date|time</span>
-                                      <span className="data">{row.spoc_accept_time}</span>
+                                      <span className="data">{displayValue}</span>
                                     </div>
                                   );
                                 } else {
-                                  return row.spoc_accept_time; // or return an empty string, or a different JSX element
+                                  return displayValue; // or return an empty string, or a different JSX element
                                 }
                               },
                             },
                             {
                               accessor: 'admin_accept_time', title: 'Admin Clearance Date|time', render: (row) => {
                                 const isMobileView = window.innerWidth <= 768;
+                                 const  displayValue = row.admin_accept_time ? formatDate(row.admin_accept_time) : 'NA';
                                 if (isMobileView) {
                                   return (
                                     <div className="table-row">
                                       <span className="label">Admin Clearance Date|time</span>
-                                      <span className="data">{row.admin_accept_time}</span>
+                                      <span className="data">{displayValue}</span>
                                     </div>
                                   );
                                 } else {
-                                  return row.admin_accept_time; // or return an empty string, or a different JSX element
+                                  return displayValue; // or return an empty string, or a different JSX element
                                 }
                               },
                             },
@@ -4065,15 +4509,22 @@ const Hotel: React.FC = () => {
                             {
                               accessor: 'user_name', title: 'Spoc Name	', sortable: true, render: (row) => {
                                 const isMobileView = window.innerWidth <= 768;
+                                const spocname = ()=>{
+                                  if(row.created_type =='spoc' || row.created_type =="Spoc"){
+                                   return <span>{row.user_name}</span>
+                                  }else{
+                                   return <span>NA</span>
+                                  }
+                                 }
                                 if (isMobileView) {
                                   return (
                                     <div className="table-row">
                                       <span className="label">Spoc Name</span>
-                                      <span className="data">{row.user_name}</span>
+                                      <span className="data">{spocname()}</span>
                                     </div>
                                   );
                                 } else {
-                                  return row.user_name; // or return an empty string, or a different JSX element
+                                  return spocname(); // or return an empty string, or a different JSX element
                                 }
                               },
                             },
@@ -4413,15 +4864,22 @@ const Hotel: React.FC = () => {
                             {
                               accessor: 'user_name', title: 'Spoc Name	', sortable: true, render: (row) => {
                                 const isMobileView = window.innerWidth <= 768;
+                                const spocname = ()=>{
+                                  if(row.created_type =='spoc' || row.created_type =="Spoc"){
+                                   return <span>{row.user_name}</span>
+                                  }else{
+                                   return <span>NA</span>
+                                  }
+                                 }
                                 if (isMobileView) {
                                   return (
                                     <div className="table-row">
                                       <span className="label">Spoc Name</span>
-                                      <span className="data">{row.user_name}</span>
+                                      <span className="data">{spocname()}</span>
                                     </div>
                                   );
                                 } else {
-                                  return row.user_name; // or return an empty string, or a different JSX element
+                                  return spocname(); // or return an empty string, or a different JSX element
                                 }
                               },
                             },
@@ -4717,15 +5175,22 @@ const Hotel: React.FC = () => {
                             {
                               accessor: 'user_name', title: 'Spoc Name	', sortable: true, render: (row) => {
                                 const isMobileView = window.innerWidth <= 768;
+                                const spocname = ()=>{
+                                  if(row.created_type =='spoc' || row.created_type =="Spoc"){
+                                   return <span>{row.user_name}</span>
+                                  }else{
+                                   return <span>NA</span>
+                                  }
+                                 }
                                 if (isMobileView) {
                                   return (
                                     <div className="table-row">
                                       <span className="label">Spoc Name</span>
-                                      <span className="data">{row.user_name}</span>
+                                      <span className="data">{spocname()}</span>
                                     </div>
                                   );
                                 } else {
-                                  return row.user_name; // or return an empty string, or a different JSX element
+                                  return spocname(); // or return an empty string, or a different JSX element
                                 }
                               },
                             },

@@ -1707,37 +1707,6 @@ const OrderSorting: React.FC = () => {
                           />
                         </div>
 
-                        {/* <div className="flex sm:flex-row flex-col">
-                                        <label htmlFor="flightspoc" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                            SPOC Name
-                                        </label>
-                                        <input
-                                            id="horizontalPassword"
-                                            type="text"
-                                            placeholder='Spoc Name'
-                                            className="form-input text-white-dark"
-                                            value={InputValues.spoc_name4}
-                                            onChange={(e) => handleInputChange('spoc_name4', e.target.value)}
-                                        /> */}
-                        {/* <select
-                                            id="flightspoc"
-                                            className="form-select text-white-dark"
-                                            value={inputValues.spoc_name4}
-                                            onChange={(e) => handleInputChange('spoc_name4', e.target.value)}
-                                            required
-                                        >
-                                            <option value="">Select</option>
-                                            {spoc.length > 0 &&
-                                                spoc.map((Spoc) => (
-                                                    <option key={Spoc.id} value={Spoc.id}>
-                                                        {Spoc.user_name}
-                                                    </option>
-                                                ))}
-                                        </select> */}
-                        {/* </div> */}
-
-
-
                         <div className="button-center mt-5">
                           <button type="button" className="btn btn-primary mb-2 ml-2 mt-2 details-button" onClick={handleSearch}>
                             Search
@@ -2091,16 +2060,23 @@ const OrderSorting: React.FC = () => {
                             },
                             {
                               accessor: 'user_name', title: 'Spoc Name', sortable: true, render: (row) => {
-                                const isMobileView = window.innerWidth <= 768; // adjust the breakpoint value as needed
+                                const isMobileView = window.innerWidth <= 768; 
+                                const spocname = ()=>{
+                                  if(row.created_type =='spoc' || row.created_type =="Spoc"){
+                                   return <span>{row.user_name}</span>
+                                  }else{
+                                   return <span>NA</span>
+                                  }
+                                 }
                                 if (isMobileView) {
                                   return (
                                     <div className="table-row">
                                       <span className="label">Spoc Name</span>
-                                      <span className="data">{row.user_name}</span>
+                                      <span className="data">{spocname()}</span>
                                     </div>
                                   );
                                 } else {
-                                  return row.user_name; // or return an empty string, or a different JSX element
+                                  return spocname(); // or return an empty string, or a different JSX element
                                 }
                               },
                             },
@@ -2398,16 +2374,23 @@ const OrderSorting: React.FC = () => {
                             },
                             {
                               accessor: 'user_name', title: 'Spoc Name', sortable: true, render: (row) => {
-                                const isMobileView = window.innerWidth <= 768; // adjust the breakpoint value as needed
+                                const isMobileView = window.innerWidth <= 768; 
+                                const spocname = ()=>{
+                                  if(row.created_type =='spoc' || row.created_type =="Spoc"){
+                                   return <span>{row.user_name}</span>
+                                  }else{
+                                   return <span>NA</span>
+                                  }
+                                 }
                                 if (isMobileView) {
                                   return (
                                     <div className="table-row">
                                       <span className="label">Spoc Name</span>
-                                      <span className="data">{row.user_name}</span>
+                                      <span className="data">{spocname()}</span>
                                     </div>
                                   );
                                 } else {
-                                  return row.user_name; // or return an empty string, or a different JSX element
+                                  return spocname(); // or return an empty string, or a different JSX element
                                 }
                               },
                             },
@@ -2612,16 +2595,23 @@ const OrderSorting: React.FC = () => {
                             },
                             {
                               accessor: 'user_name', title: 'Spoc Name', sortable: true, render: (row) => {
-                                const isMobileView = window.innerWidth <= 768; // adjust the breakpoint value as needed
+                                const isMobileView = window.innerWidth <= 768; 
+                                const spocname = ()=>{
+                                  if(row.created_type =='spoc' || row.created_type =="Spoc"){
+                                   return <span>{row.user_name}</span>
+                                  }else{
+                                   return <span>NA</span>
+                                  }
+                                 }
                                 if (isMobileView) {
                                   return (
                                     <div className="table-row">
                                       <span className="label">Spoc Name</span>
-                                      <span className="data">{row.user_name}</span>
+                                      <span className="data">{spocname()}</span>
                                     </div>
                                   );
                                 } else {
-                                  return row.user_name; // or return an empty string, or a different JSX element
+                                  return spocname(); // or return an empty string, or a different JSX element
                                 }
                               },
                             },
@@ -2896,16 +2886,23 @@ const OrderSorting: React.FC = () => {
                             },
                             {
                               accessor: 'user_name', title: 'Spoc Name', sortable: true, render: (row) => {
-                                const isMobileView = window.innerWidth <= 768; // adjust the breakpoint value as needed
+                                const isMobileView = window.innerWidth <= 768;
+                                const spocname = ()=>{
+                                  if(row.created_type =='spoc' || row.created_type =="Spoc"){
+                                   return <span>{row.user_name}</span>
+                                  }else{
+                                   return <span>NA</span>
+                                  }
+                                 }
                                 if (isMobileView) {
                                   return (
                                     <div className="table-row">
                                       <span className="label">Spoc Name</span>
-                                      <span className="data">{row.user_name}</span>
+                                      <span className="data">{spocname()}</span>
                                     </div>
                                   );
                                 } else {
-                                  return row.user_name; // or return an empty string, or a different JSX element
+                                  return spocname(); // or return an empty string, or a different JSX element
                                 }
                               },
                             },
@@ -3254,16 +3251,23 @@ const OrderSorting: React.FC = () => {
                             },
                             {
                               accessor: 'user_name', title: 'Spoc Name', sortable: true, render: (row) => {
-                                const isMobileView = window.innerWidth <= 768; // adjust the breakpoint value as needed
+                                const isMobileView = window.innerWidth <= 768;
+                                const spocname = ()=>{
+                                  if(row.created_type =='spoc' || row.created_type =="Spoc"){
+                                   return <span>{row.user_name}</span>
+                                  }else{
+                                   return <span>NA</span>
+                                  }
+                                 }
                                 if (isMobileView) {
                                   return (
                                     <div className="table-row">
                                       <span className="label">Spoc Name</span>
-                                      <span className="data">{row.user_name}</span>
+                                      <span className="data">{spocname()}</span>
                                     </div>
                                   );
                                 } else {
-                                  return row.user_name; // or return an empty string, or a different JSX element
+                                  return spocname(); // or return an empty string, or a different JSX element
                                 }
                               },
                             },
@@ -3641,16 +3645,23 @@ const OrderSorting: React.FC = () => {
                             },
                             {
                               accessor: 'user_name', title: 'Spoc Name', sortable: true, render: (row) => {
-                                const isMobileView = window.innerWidth <= 768; // adjust the breakpoint value as needed
+                                const isMobileView = window.innerWidth <= 768;
+                                const spocname = ()=>{
+                                  if(row.created_type =='spoc' || row.created_type =="Spoc"){
+                                   return <span>{row.user_name}</span>
+                                  }else{
+                                   return <span>NA</span>
+                                  }
+                                 }
                                 if (isMobileView) {
                                   return (
                                     <div className="table-row">
                                       <span className="label">Spoc Name</span>
-                                      <span className="data">{row.user_name}</span>
+                                      <span className="data">{spocname()}</span>
                                     </div>
                                   );
                                 } else {
-                                  return row.user_name; // or return an empty string, or a different JSX element
+                                  return spocname(); // or return an empty string, or a different JSX element
                                 }
                               },
                             },
@@ -3929,16 +3940,23 @@ const OrderSorting: React.FC = () => {
                             },
                             {
                               accessor: 'user_name', title: 'Spoc Name', sortable: true, render: (row) => {
-                                const isMobileView = window.innerWidth <= 768; // adjust the breakpoint value as needed
+                                const isMobileView = window.innerWidth <= 768; 
+                                const spocname = ()=>{
+                                  if(row.created_type =='spoc' || row.created_type =="Spoc"){
+                                   return <span>{row.user_name}</span>
+                                  }else{
+                                   return <span>NA</span>
+                                  }
+                                 }
                                 if (isMobileView) {
                                   return (
                                     <div className="table-row">
                                       <span className="label">Spoc Name</span>
-                                      <span className="data">{row.user_name}</span>
+                                      <span className="data">{spocname()}</span>
                                     </div>
                                   );
                                 } else {
-                                  return row.user_name; // or return an empty string, or a different JSX element
+                                  return spocname(); // or return an empty string, or a different JSX element
                                 }
                               },
                             },
@@ -4045,30 +4063,32 @@ const OrderSorting: React.FC = () => {
                             {
                               accessor: 'spoc_accept_time', title: 'SPOC Clearance Date|time	', sortable: true, render: (row) => {
                                 const isMobileView = window.innerWidth <= 768; // adjust the breakpoint value as needed
+                                 const  displayValue = row.spoc_accept_time ? formatDate(row.spoc_accept_time) : 'NA';
                                 if (isMobileView) {
                                   return (
                                     <div className="table-row">
                                       <span className="label">SPOC Clearance Date|time</span>
-                                      <span className="data">{formatDate(row.spoc_accept_time)}</span>
+                                      <span className="data">{displayValue}</span>
                                     </div>
                                   );
                                 } else {
-                                  return formatDate(row.spoc_accept_time); // or return an empty string, or a different JSX element
+                                  return displayValue; // or return an empty string, or a different JSX element
                                 }
                               },
                             },
                             {
                               accessor: 'admin_accept_time', title: 'Admin Clearance Date|time	', sortable: true, render: (row) => {
                                 const isMobileView = window.innerWidth <= 768; // adjust the breakpoint value as needed
+                                 const  displayValue = row.admin_accept_time ? formatDate(row.admin_accept_time) : 'NA';
                                 if (isMobileView) {
                                   return (
                                     <div className="table-row">
                                       <span className="label">Admin Clearance Date|time</span>
-                                      <span className="data">{formatDate(row.admin_accept_time)}</span>
+                                      <span className="data">{displayValue}</span>
                                     </div>
                                   );
                                 } else {
-                                  return formatDate(row.admin_accept_time); // or return an empty string, or a different JSX element
+                                  return displayValue; // or return an empty string, or a different JSX element
                                 }
                               },
                             },
@@ -4207,16 +4227,23 @@ const OrderSorting: React.FC = () => {
                             },
                             {
                               accessor: 'user_name', title: 'Spoc Name', sortable: true, render: (row) => {
-                                const isMobileView = window.innerWidth <= 768; // adjust the breakpoint value as needed
+                                const isMobileView = window.innerWidth <= 768; 
+                                const spocname = ()=>{
+                                  if(row.created_type =='spoc' || row.created_type =="Spoc"){
+                                   return <span>{row.user_name}</span>
+                                  }else{
+                                   return <span>NA</span>
+                                  }
+                                 }
                                 if (isMobileView) {
                                   return (
                                     <div className="table-row">
                                       <span className="label">Spoc Name</span>
-                                      <span className="data">{row.user_name}</span>
+                                      <span className="data">{spocname()}</span>
                                     </div>
                                   );
                                 } else {
-                                  return row.user_name; // or return an empty string, or a different JSX element
+                                  return spocname(); // or return an empty string, or a different JSX element
                                 }
                               },
                             },
@@ -4499,16 +4526,23 @@ const OrderSorting: React.FC = () => {
                             },
                             {
                               accessor: 'user_name', title: 'Spoc Name', sortable: true, render: (row) => {
-                                const isMobileView = window.innerWidth <= 768; // adjust the breakpoint value as needed
+                                const isMobileView = window.innerWidth <= 768; 
+                                const spocname = ()=>{
+                                  if(row.created_type =='spoc' || row.created_type =="Spoc"){
+                                   return <span>{row.user_name}</span>
+                                  }else{
+                                   return <span>NA</span>
+                                  }
+                                 }
                                 if (isMobileView) {
                                   return (
                                     <div className="table-row">
                                       <span className="label">Spoc Name</span>
-                                      <span className="data">{row.user_name}</span>
+                                      <span className="data">{spocname()}</span>
                                     </div>
                                   );
                                 } else {
-                                  return row.user_name; // or return an empty string, or a different JSX element
+                                  return spocname(); // or return an empty string, or a different JSX element
                                 }
                               },
                             },
@@ -4747,12 +4781,19 @@ const OrderSorting: React.FC = () => {
                             },
                             {
                               accessor: 'user_name', title: 'Spoc Name', sortable: true, render: (row) => {
-                                const isMobileView = window.innerWidth <= 768; // adjust the breakpoint value as needed
+                                const isMobileView = window.innerWidth <= 768; 
+                                const spocname = ()=>{
+                                  if(row.created_type =='spoc' || row.created_type =="Spoc"){
+                                   return <span>{row.user_name}</span>
+                                  }else{
+                                   return <span>NA</span>
+                                  }
+                                 }
                                 if (isMobileView) {
                                   return (
                                     <div className="table-row">
                                       <span className="label">Spoc Name</span>
-                                      <span className="data">{row.user_name}</span>
+                                      <span className="data">{spocname()}</span>
                                     </div>
                                   );
                                 } else {

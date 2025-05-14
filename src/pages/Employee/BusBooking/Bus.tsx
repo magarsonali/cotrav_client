@@ -964,15 +964,22 @@ const handleClear=()=>{
                               accessor: 'spoc_details.spoc_name', title: 'Spoc Name', sortable: true, render: (row: RowData) => {
                                 const isMobileView = window.innerWidth <= 768;
                                 const spocName = row.spoc_details?.spoc_name || 'Unknown';
+                                const spocname = ()=>{
+                                  if(row.created_type =='spoc' || row.created_type =="Spoc"){
+                                   return <span>{spocName}</span>
+                                  }else{
+                                   return <span>NA</span>
+                                  }
+                                 }
                                 if (isMobileView) {
                                   return (
                                     <div className="table-row">
                                       <span className="label">Spoc Name</span>
-                                      <span className="data">{spocName}</span>
+                                      <span className="data">{spocname()}</span>
                                     </div>
                                   );
                                 } else {
-                                  return spocName; // or return an empty string, or a different JSX element
+                                  return spocname(); // or return an empty string, or a different JSX element
                                 }
                               },
                             },
@@ -1192,15 +1199,22 @@ const handleClear=()=>{
                               accessor: 'spoc_details.spoc_name', title: 'Spoc Name', sortable: true, render: (row: RowData) => {
                                 const isMobileView = window.innerWidth <= 768;
                                 const spocName = row.spoc_details?.spoc_name || 'Unknown';
+                                const spocname = ()=>{
+                                  if(row.created_type =='spoc' || row.created_type =="Spoc"){
+                                   return <span>{spocName}</span>
+                                  }else{
+                                   return <span>NA</span>
+                                  }
+                                 }
                                 if (isMobileView) {
                                   return (
                                     <div className="table-row">
                                       <span className="label">Spoc Name</span>
-                                      <span className="data">{spocName}</span>
+                                      <span className="data">{spocname()}</span>
                                     </div>
                                   );
                                 } else {
-                                  return spocName; // or return an empty string, or a different JSX element
+                                  return spocname(); // or return an empty string, or a different JSX element
                                 }
                               },
                             },
@@ -1458,15 +1472,22 @@ const handleClear=()=>{
                               accessor: 'spoc_details.spoc_name', title: 'Spoc Name', sortable: true, render: (row: RowData) => {
                                 const isMobileView = window.innerWidth <= 768;
                                 const spocName = row.spoc_details?.spoc_name || 'Unknown';
+                                const spocname = ()=>{
+                                  if(row.created_type =='spoc' || row.created_type =="Spoc"){
+                                   return <span>{spocName}</span>
+                                  }else{
+                                   return <span>NA</span>
+                                  }
+                                 }
                                 if (isMobileView) {
                                   return (
                                     <div className="table-row">
                                       <span className="label">Spoc Name</span>
-                                      <span className="data">{spocName}</span>
+                                      <span className="data">{spocname()}</span>
                                     </div>
                                   );
                                 } else {
-                                  return spocName; // or return an empty string, or a different JSX element
+                                  return spocname(); // or return an empty string, or a different JSX element
                                 }
                               },
                             },
@@ -1693,15 +1714,22 @@ const handleClear=()=>{
                               accessor: 'spoc_details.spoc_name', title: 'Spoc Name', sortable: true, render: (row: RowData) => {
                                 const isMobileView = window.innerWidth <= 768;
                                 const spocName = row.spoc_details?.spoc_name || 'Unknown';
+                                const spocname = ()=>{
+                                  if(row.created_type =='spoc' || row.created_type =="Spoc"){
+                                   return <span>{spocName}</span>
+                                  }else{
+                                   return <span>NA</span>
+                                  }
+                                 }
                                 if (isMobileView) {
                                   return (
                                     <div className="table-row">
                                       <span className="label">Spoc Name</span>
-                                      <span className="data">{spocName}</span>
+                                      <span className="data">{spocname()}</span>
                                     </div>
                                   );
                                 } else {
-                                  return spocName; // or return an empty string, or a different JSX element
+                                  return spocname(); // or return an empty string, or a different JSX element
                                 }
                               },
                             },

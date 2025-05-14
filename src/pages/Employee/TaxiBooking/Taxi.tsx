@@ -102,10 +102,6 @@ const Taxi: React.FC = () => {
         document.documentElement.style.setProperty('--variable--bosy-text1',themeColor.Body["textColor"])
         document.documentElement.style.setProperty('--variable--body--hovercolor', themeColor.Body["Hover-color"]);
       }
-    const handleIconClick = () => {
-        // Optionally handle any logic with rowData
-        setModal1(true); // Open the modal
-    };
     // const API_URL='http://demo.taxivaxi.com/mapi/v2_1';
     useEffect(() => {
         if (location.state && location.state.message) {
@@ -1016,15 +1012,22 @@ const Taxi: React.FC = () => {
                                                             render: (row: RowData) => {
                                                                 const isMobileView = window.innerWidth <= 768;
                                                                 const spocName = row.spoc_details?.spoc_name || 'Unknown';
+                                                                const spocname = ()=>{
+                                                                    if(row.created_type =='spoc' || row.created_type =="Spoc"){
+                                                                     return <span>{spocName}</span>
+                                                                    }else{
+                                                                     return <span>NA</span>
+                                                                    }
+                                                                   }
                                                                 if (isMobileView) {
                                                                     return (
                                                                         <div className="table-row">
                                                                             <span className="label">Spoc Name</span>
-                                                                            <span className="data">{spocName}</span>
+                                                                            <span className="data">{spocname()}</span>
                                                                         </div>
                                                                     );
                                                                 } else {
-                                                                    return spocName; // or return an empty string, or a different JSX element
+                                                                    return spocname(); // or return an empty string, or a different JSX element
                                                                 }
                                                             },
                                                         },
@@ -1302,15 +1305,22 @@ const Taxi: React.FC = () => {
                                                             render: (row: RowData) => {
                                                                 const isMobileView = window.innerWidth <= 768;
                                                                 const spocName = row.spoc_details?.spoc_name || 'Unknown';
+                                                                const spocname = ()=>{
+                                                                    if(row.created_type =='spoc' || row.created_type =="Spoc"){
+                                                                     return <span>{spocName}</span>
+                                                                    }else{
+                                                                     return <span>NA</span>
+                                                                    }
+                                                                   }
                                                                 if (isMobileView) {
                                                                     return (
                                                                         <div className="table-row">
                                                                             <span className="label">Spoc Name</span>
-                                                                            <span className="data">{spocName}</span>
+                                                                            <span className="data">{spocname()}</span>
                                                                         </div>
                                                                     );
                                                                 } else {
-                                                                    return spocName; // or return an empty string, or a different JSX element
+                                                                    return spocname(); // or return an empty string, or a different JSX element
                                                                 }
                                                             },
                                                         },
@@ -1630,15 +1640,22 @@ const Taxi: React.FC = () => {
                                                             render: (row: RowData) => {
                                                                 const isMobileView = window.innerWidth <= 768;
                                                                 const spocName = row.spoc_details?.spoc_name || 'Unknown';
+                                                                const spocname = ()=>{
+                                                                    if(row.created_type =='spoc' || row.created_type =="Spoc"){
+                                                                     return <span>{spocName}</span>
+                                                                    }else{
+                                                                     return <span>NA</span>
+                                                                    }
+                                                                   }
                                                                 if (isMobileView) {
                                                                     return (
                                                                         <div className="table-row">
                                                                             <span className="label">Spoc Name</span>
-                                                                            <span className="data">{spocName}</span>
+                                                                            <span className="data">{spocname()}</span>
                                                                         </div>
                                                                     );
                                                                 } else {
-                                                                    return spocName; // or return an empty string, or a different JSX element
+                                                                    return spocname(); // or return an empty string, or a different JSX element
                                                                 }
                                                             },
                                                         },
@@ -1924,15 +1941,22 @@ const Taxi: React.FC = () => {
                                                             render: (row: RowData) => {
                                                                 const isMobileView = window.innerWidth <= 768;
                                                                 const spocName = row.spoc_details?.spoc_name || 'Unknown';
+                                                                const spocname = ()=>{
+                                                                    if(row.created_type =='spoc' || row.created_type =="Spoc"){
+                                                                     return <span>{spocName}</span>
+                                                                    }else{
+                                                                     return <span>NA</span>
+                                                                    }
+                                                                   }
                                                                 if (isMobileView) {
                                                                     return (
                                                                         <div className="table-row">
                                                                             <span className="label">Spoc Name</span>
-                                                                            <span className="data">{spocName}</span>
+                                                                            <span className="data">{spocname()}</span>
                                                                         </div>
                                                                     );
                                                                 } else {
-                                                                    return spocName; // or return an empty string, or a different JSX element
+                                                                    return spocname(); // or return an empty string, or a different JSX element
                                                                 }
                                                             },
                                                         },

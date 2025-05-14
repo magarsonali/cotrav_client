@@ -142,6 +142,7 @@ const ActiveUnassignedTrainDetail: React.FC = () => {
     const [modal1, setModal1] = useState(false);
     const [isuueType, setIssueType] = useState<string>('--Select One--');
     const [rating, setRating] = useState(0); // Track selected rating
+    const [UserRating,setUserRating] = useState('');
     const [Comment, setComment] = useState('');
     const [BookingStatus, setBookingStatus] = useState('');
     const user_type = localStorage.getItem('userRole');
@@ -213,6 +214,9 @@ const ActiveUnassignedTrainDetail: React.FC = () => {
                     setCompanyData(Invoice);
                     const userfeedback = Data.Feedback_details;
                     setuserfeedback(userfeedback);
+                       const Userrating = userfeedback.find((feedback:any)=> feedback.user_id == employee_id)?.rating;
+                   
+                    setUserRating(Userrating);
                     setLoading(false); // Set loading state to true while fetching data
                 }
                 setLoading(false);
@@ -746,9 +750,12 @@ const ActiveUnassignedTrainDetail: React.FC = () => {
             });
 
             const responseData = await response.json();
-            const Data = responseData.result;
-            setPolicyData(Data);
-            // console.log(Data);
+            if(responseData.success== '1'){
+                const Data = responseData.result;
+                setPolicyData(Data);
+                }else{
+                setPolicyData([]);
+                }
         } catch {
 
         }
@@ -831,7 +838,7 @@ const ActiveUnassignedTrainDetail: React.FC = () => {
                                                             </tr>
 
                                                             {/* Issue Type */}
-                                                            {rating < 5 && Data.rating !== '5' && (
+                                                            {rating < 5 && UserRating !== '5' && (
                                                                 <tr>
                                                                     <td className="text-sm title">Issue Type</td>
                                                                     <td className="text-xs">
@@ -855,7 +862,7 @@ const ActiveUnassignedTrainDetail: React.FC = () => {
                                                             )}
 
                                                             {/* Feedback Reason */}
-                                                            {rating < 5 && Data.rating !== '5' && (
+                                                            {rating < 5 && UserRating !== '5' && (
                                                                 <tr>
                                                                     <td className="text-sm title"> Reason</td>
                                                                     <td className="text-xs">
@@ -960,6 +967,7 @@ const ActiveUnassignedTrainDetail: React.FC = () => {
                                                                 </tr>
                                                             </thead>
                                                             {/* Table Body */}
+                                                            {policydata.length>0?(
                                                             <tbody>
                                                                 {policydata.map((Policy, index) => (
                                                                     <tr key={index} className="hover:bg-gray-50">
@@ -969,6 +977,13 @@ const ActiveUnassignedTrainDetail: React.FC = () => {
                                                                     </tr>
                                                                 ))}
                                                             </tbody>
+                                                             ):(
+                                                                <tbody>
+                                                                    <tr>
+                                                                    <td colSpan={3} className="border border-gray-300 text-xs px-4 py-2"> <center> Not covered under any travel policy </center>  </td>
+                                                                    </tr>
+                                                                </tbody>
+                                                            )}
                                                         </table>
                                                     </div>
                                                     {/* Close Button */}
@@ -1197,6 +1212,7 @@ const ActiveUnassignedTrainDetail: React.FC = () => {
                                                 </div>
                                             </div>
                                             <div>
+                                            {Data.created_type =='Spoc' || Data.created_type=='spoc' &&(
                                                 <div className=" py-4 px-6  md:py-6 md:px-5 lg:py-4 lg:px-5 ">
                                                     <div className=" w-full bg-white card_shadow  rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none">
                                                         <div className="py-7 px-6 cards-top-border">
@@ -1224,6 +1240,7 @@ const ActiveUnassignedTrainDetail: React.FC = () => {
                                                         </div>
                                                     </div>
                                                 </div>
+                                            )}
                                                 {has_auth_level == '1' && (
                                                     <div className=" py-4 px-6  md:py-6 md:px-5 lg:py-4 lg:px-5 ">
                                                         <div className=" w-full bg-white card_shadow  rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none">
@@ -1411,6 +1428,7 @@ const ActiveUnassignedTrainDetail: React.FC = () => {
                                                 </div>
                                             </div>
                                             <div>
+                                            {Data.created_type =='Spoc' || Data.created_type=='spoc' &&(
                                                 <div className=" py-4 px-6  md:py-6 md:px-5 lg:py-4 lg:px-5 ">
                                                     <div className=" w-full bg-white card_shadow  rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none">
                                                         <div className="py-7 px-6 cards-top-border">
@@ -1438,6 +1456,7 @@ const ActiveUnassignedTrainDetail: React.FC = () => {
                                                         </div>
                                                     </div>
                                                 </div>
+                                            )}
                                                 {has_auth_level == '1' && (
                                                     <div className=" py-4 px-6  md:py-6 md:px-5 lg:py-4 lg:px-5 ">
                                                         <div className=" w-full bg-white card_shadow  rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none">
@@ -1625,6 +1644,7 @@ const ActiveUnassignedTrainDetail: React.FC = () => {
                                                 </div>
                                             </div>
                                             <div>
+                                            {Data.created_type =='Spoc' || Data.created_type=='spoc' &&(
                                                 <div className=" py-4 px-6  md:py-6 md:px-5 lg:py-4 lg:px-5 ">
                                                     <div className=" w-full bg-white card_shadow  rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none">
                                                         <div className="py-7 px-6 cards-top-border">
@@ -1652,6 +1672,7 @@ const ActiveUnassignedTrainDetail: React.FC = () => {
                                                         </div>
                                                     </div>
                                                 </div>
+                                            )}
                                                 {has_auth_level == '1' && (
                                                     <div className=" py-4 px-6  md:py-6 md:px-5 lg:py-4 lg:px-5 ">
                                                         <div className=" w-full bg-white card_shadow  rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none">
@@ -1848,6 +1869,7 @@ const ActiveUnassignedTrainDetail: React.FC = () => {
                                                 </div>
                                             </div>
                                             <div>
+                                            {Data.created_type =='Spoc' || Data.created_type=='spoc' &&(
                                                 <div className=" py-4 px-6  md:py-6 md:px-5 lg:py-4 lg:px-5 ">
                                                     <div className=" w-full bg-white card_shadow  rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none">
                                                         <div className="py-7 px-6 cards-top-border">
@@ -1875,6 +1897,7 @@ const ActiveUnassignedTrainDetail: React.FC = () => {
                                                         </div>
                                                     </div>
                                                 </div>
+                                            )}
                                                 {has_auth_level == '1' && (
                                                     <div className=" py-4 px-6  md:py-6 md:px-5 lg:py-4 lg:px-5 ">
                                                         <div className=" w-full bg-white card_shadow  rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none">
@@ -2071,6 +2094,7 @@ const ActiveUnassignedTrainDetail: React.FC = () => {
                                                 </div>
                                             </div>
                                             <div>
+                                            {Data.created_type =='Spoc' || Data.created_type=='spoc' &&(
                                                 <div className=" py-4 px-6  md:py-6 md:px-5 lg:py-4 lg:px-5 ">
                                                     <div className=" w-full bg-white card_shadow  rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none">
                                                         <div className="py-7 px-6 cards-top-border">
@@ -2098,6 +2122,7 @@ const ActiveUnassignedTrainDetail: React.FC = () => {
                                                         </div>
                                                     </div>
                                                 </div>
+                                            )}
                                                 {has_auth_level == '1' && (
                                                     <div className=" py-4 px-6  md:py-6 md:px-5 lg:py-4 lg:px-5 ">
                                                         <div className=" w-full bg-white card_shadow  rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none">
@@ -2293,6 +2318,7 @@ const ActiveUnassignedTrainDetail: React.FC = () => {
                                                 </div>
                                             </div>
                                             <div>
+                                            {Data.created_type =='Spoc' || Data.created_type=='spoc' &&(
                                                 <div className=" py-4 px-6  md:py-6 md:px-5 lg:py-4 lg:px-5 ">
                                                     <div className=" w-full bg-white card_shadow  rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none">
                                                         <div className="py-7 px-6 cards-top-border">
@@ -2320,6 +2346,7 @@ const ActiveUnassignedTrainDetail: React.FC = () => {
                                                         </div>
                                                     </div>
                                                 </div>
+                                            )}
                                                 {has_auth_level == '1' && (
                                                     <div className=" py-4 px-6  md:py-6 md:px-5 lg:py-4 lg:px-5 ">
                                                         <div className=" w-full bg-white card_shadow  rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none">
@@ -2555,10 +2582,10 @@ const ActiveUnassignedTrainDetail: React.FC = () => {
                                                                                     <td className="mb-5 mr-5 table-cell">{formatDate(Company.created)}</td>
                                                                                 </tr>
 
-                                                                                <tr>
+                                                                                {/* <tr>
                                                                                     <td className="mb-5 mr-5 table-cell title">Ticket Price</td>
                                                                                     <td className="mb-5 mr-5 table-cell">{Company.total_ex_surcharge}</td>
-                                                                                </tr>
+                                                                                </tr> */}
                                                                                 <tr>
                                                                                     <td className="mb-5 mr-5 table-cell title">Ticket</td>
                                                                                     <td className="mb-5 mr-5 table-cell title">
@@ -2586,6 +2613,7 @@ const ActiveUnassignedTrainDetail: React.FC = () => {
                                                     </div>
                                                 </div>
                                                 <div>
+                                                {Data.created_type =='Spoc' || Data.created_type=='spoc' &&(
                                                     <div className=" py-4 px-6  md:py-6 md:px-5 lg:py-4 lg:px-5 ">
                                                         <div className=" w-full bg-white card_shadow  rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none">
                                                             <div className="py-7 px-6 cards-top-border">
@@ -2613,6 +2641,7 @@ const ActiveUnassignedTrainDetail: React.FC = () => {
                                                             </div>
                                                         </div>
                                                     </div>
+                                                )}
                                                     {has_auth_level == '1' && (
                                                         <div className=" py-4 px-6  md:py-6 md:px-5 lg:py-4 lg:px-5 ">
                                                             <div className=" w-full bg-white card_shadow  rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none">
@@ -2857,6 +2886,7 @@ const ActiveUnassignedTrainDetail: React.FC = () => {
                                                 </div>
                                             </div>
                                             <div>
+                                            {Data.created_type =='Spoc' || Data.created_type=='spoc' &&(
                                                 <div className=" py-4 px-6  md:py-6 md:px-5 lg:py-4 lg:px-5 ">
                                                     <div className=" w-full bg-white card_shadow  rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none">
                                                         <div className="py-7 px-6 cards-top-border">
@@ -2884,6 +2914,7 @@ const ActiveUnassignedTrainDetail: React.FC = () => {
                                                         </div>
                                                     </div>
                                                 </div>
+                                            )}
                                                 {has_auth_level == '1' && (
                                                     <div className=" py-4 px-6  md:py-6 md:px-5 lg:py-4 lg:px-5 ">
                                                         <div className=" w-full bg-white card_shadow  rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none">

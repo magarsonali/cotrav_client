@@ -89,7 +89,16 @@ const Profile: React.FC = () => {
     const UserRole3 = localStorage.getItem('approver1_access_token');
     const UserRole4 = localStorage.getItem('approver2_access_token');
     const UserRole1 = localStorage.getItem('admin_access_token');
+    const approver1_name = localStorage.getItem('approver1_name');
+    const approver1_contact = localStorage.getItem('approver1_contact');
+    const approver1_email = localStorage.getItem('approver1_email');
+    const approver2_name = localStorage.getItem('approver2_name');
+    const approver2_contact = localStorage.getItem('approver2_contact');
+    const approver2_email = localStorage.getItem('approver2_email');
     const currentRole = localStorage.getItem('currentRole');
+    const spoc_name = localStorage.getItem(`${currentRole}_spoc_name`)||"";
+    const spoc_contact = localStorage.getItem(`${currentRole}_spoc_contact`)||"";
+    const spoc_email = localStorage.getItem(`${currentRole}_spoc_email`)||"";
     const userName = localStorage.getItem(`${currentRole}_userName`) || '';
     const is_bus = localStorage.getItem(`${currentRole}_is_bus`) == '1';
     const is_flight = localStorage.getItem(`${currentRole}_is_flight`) == '1';
@@ -99,17 +108,18 @@ const Profile: React.FC = () => {
     const is_radio = localStorage.getItem(`${currentRole}_is_radio`) == '1';
     const is_train = localStorage.getItem(`${currentRole}_is_train`) == '1';
     const company_name = localStorage.getItem(`${currentRole}_company_name`);
+    const has_auth_level = localStorage.getItem(`${currentRole}_has_auth_level`) || '';
     const UserRole5 = localStorage.getItem('access_token'); // employee token
-    const Designation =localStorage.getItem('designation');
+    const Designation = localStorage.getItem('designation');
     const Band = localStorage.getItem('band');
-    const storedThemeColor=localStorage.getItem(`${currentRole}_colors`);
+    const storedThemeColor = localStorage.getItem(`${currentRole}_colors`);
     if (storedThemeColor) {
         const themeColor = JSON.parse(storedThemeColor);
         document.documentElement.style.setProperty('--variable--body--maincolor', themeColor.Body["main color"]);
         document.documentElement.style.setProperty('--variable--body--text2', themeColor.Body["textColor2"]);
         document.documentElement.style.setProperty('--variable--body--hovercolor', themeColor.Body["Hover-color"]);
-      }
-    
+    }
+
     const handleSubmit = async (event: any) => {
         event.preventDefault();
         if (!access_token) {
@@ -523,7 +533,7 @@ const Profile: React.FC = () => {
                             <li>
                                 <button className="flex items-center gap-3 text-gray-700 dark:text-gray-300">
                                     <IconPhone className="w-3 h-3" />
-                                    <span className="truncate font-semibold text-xs">{contact|| 'NA'}</span>
+                                    <span className="truncate font-semibold text-xs">{contact || 'NA'}</span>
                                 </button>
                             </li>
                             <li>
@@ -532,24 +542,24 @@ const Profile: React.FC = () => {
                                     <span className="truncate font-semibold text-xs">{company_name}</span>
                                 </button>
                             </li>
-                            {userRole === 'employee' &&(
-                               <>
-                               <li>
-                                    <div className='flex flex-row gap-3 text-gray-700 dark:text-gray-300 cursor-pointer'>
-                                        <IconPencilPaper className="w-3 h-3" />
-                                        <span className="truncate font-semibold text-xs">{Designation}</span>
-                                    </div>
-                                </li>
-                                <li>
+                            {userRole === 'employee' && (
+                                <>
+                                    <li>
+                                        <div className='flex flex-row gap-3 text-gray-700 dark:text-gray-300 cursor-pointer'>
+                                            <IconPencilPaper className="w-3 h-3" />
+                                            <span className="truncate font-semibold text-xs">{Designation}</span>
+                                        </div>
+                                    </li>
+                                    <li>
                                         <div className='flex flex-row gap-3 text-gray-700 dark:text-gray-300 cursor-pointer'>
                                             <IconPaperclip className="w-3 h-3" />
                                             <span className="truncate font-semibold text-xs">{Band}</span>
                                         </div>
-                                </li>
-                                </> 
+                                    </li>
+                                </>
                             )}
                         </ul>
-                     
+
 
                         {(userRole === 'spoc' || userRole === 'employee') && (
 
@@ -670,7 +680,7 @@ const Profile: React.FC = () => {
                                         </div>
                                         <span className="mt-2 text-xs text-black-500 font-semibold ">Local</span>
                                     </div>
-                                
+
                                     {/* <div className="flex flex-col items-center text-center ">
                                         <div className="flex items-center justify-center w-10 h-10 bg-pink-100 text-pink-500 rounded-full shadow-sm">
                                             <i className="fas fa-car text-xl"></i>
@@ -693,8 +703,8 @@ const Profile: React.FC = () => {
                             <div className="space-y-4">
                                 {[
                                     { type: 'Taxi', progress: Taxi, color: 'bg-red-500', icon: <FontAwesomeIcon icon={faCab} style={{ width: '30px' }} className='profile-icon' /> },
-                                    { type: 'Bus ', progress: Bus, color: 'bg-blue-500', icon: <FontAwesomeIcon icon={faBusSimple} style={{ width: '30px' }} className='profile-icon'/> },
-                                    { type: 'Train', progress: Train, color: 'bg-yellow-500', icon: <FontAwesomeIcon icon={faTrainSubway} style={{  width: '30px' }} className='profile-icon'/> },
+                                    { type: 'Bus ', progress: Bus, color: 'bg-blue-500', icon: <FontAwesomeIcon icon={faBusSimple} style={{ width: '30px' }} className='profile-icon' /> },
+                                    { type: 'Train', progress: Train, color: 'bg-yellow-500', icon: <FontAwesomeIcon icon={faTrainSubway} style={{ width: '30px' }} className='profile-icon' /> },
                                     { type: 'Hotel', progress: Hotel, color: 'bg-green-500', icon: <FontAwesomeIcon icon={faHotel} style={{ width: '30px' }} className='profile-icon' /> },
                                     { type: 'Flight', progress: Flight, color: 'bg-purple-500', icon: <FontAwesomeIcon icon={faPlaneDeparture} style={{ width: '30px' }} className='profile-icon' /> },
                                 ].map(({ type, progress, color, icon }) => (
@@ -722,13 +732,110 @@ const Profile: React.FC = () => {
                         </div>
                     </div>
                 </div>
-
-                <div className=" p-6 ">
-                    <div className="panel">
+                {(userRole == 'spoc' || userRole == 'employee') ? (
+                <div className=" grid grid-cols-1 lg:grid-cols-3 xl:grid-cols-4 px-8 md:px-4 gap-8 mb-2">
+                    <div className="panel bg-white shadow-md rounded-lg p-6 dark:bg-gray-800">
+                        {(has_auth_level == '1') && (userRole =='spoc' || userRole=='employee')&&(
+                        <>
+                        {approver1_email == approver2_email ?(
+                        <ul className=" space-y-3">
+                                <h6 className='font-medium theme-text text-center'>Approver Details</h6>
+                            <li>
+                                <button className="flex items-center gap-3 text-gray-700 dark:text-gray-300">
+                                    <IconUser className="w-3 h-3" />
+                                    <span className="truncate font-semibold text-xs">{approver1_name}</span>
+                                </button>
+                            </li>
+                            <li>
+                                <button className="flex items-center gap-3 text-gray-700 dark:text-gray-300">
+                                    <IconPhone className="w-3 h-3" />
+                                    <span className="truncate font-semibold text-xs">{approver1_contact || 'NA'}</span>
+                                </button>
+                            </li>
+                            <li>
+                                <button className="flex items-center gap-3 text-gray-700 dark:text-gray-300">
+                                    <IconMail className="w-3 h-3" />
+                                    <span className="truncate font-semibold text-xs">{approver1_email || 'NA'}</span>
+                                </button>
+                            </li>
+                        </ul>
+                        ):(
+                            <>
+                            <ul className=" space-y-3">
+                                <h6 className='font-medium theme-text text-center'>Approver 1 Details</h6>
+                            <li>
+                                <button className="flex items-center gap-3 text-gray-700 dark:text-gray-300">
+                                    <IconUser className="w-3 h-3" />
+                                    <span className="truncate font-semibold text-xs">{approver1_name}</span>
+                                </button>
+                            </li>
+                            <li>
+                                <button className="flex items-center gap-3 text-gray-700 dark:text-gray-300">
+                                    <IconPhone className="w-3 h-3" />
+                                    <span className="truncate font-semibold text-xs">{approver1_contact || 'NA'}</span>
+                                </button>
+                            </li>
+                            <li>
+                                <button className="flex items-center gap-3 text-gray-700 dark:text-gray-300">
+                                    <IconMail className="w-3 h-3" />
+                                    <span className="truncate font-semibold text-xs">{approver1_email || 'NA'}</span>
+                                </button>
+                            </li>
+                        </ul>
+                        <ul className=" space-y-3">
+                                <h6 className='font-medium theme-text text-center'>Approver 2 Details</h6>
+                            <li>
+                                <button className="flex items-center gap-3 text-gray-700 dark:text-gray-300">
+                                    <IconUser className="w-3 h-3" />
+                                    <span className="truncate font-semibold text-xs">{approver2_name}</span>
+                                </button>
+                            </li>
+                            <li>
+                                <button className="flex items-center gap-3 text-gray-700 dark:text-gray-300">
+                                    <IconPhone className="w-3 h-3" />
+                                    <span className="truncate font-semibold text-xs">{approver2_contact || 'NA'}</span>
+                                </button>
+                            </li>
+                            <li>
+                                <button className="flex items-center gap-3 text-gray-700 dark:text-gray-300">
+                                    <IconMail className="w-3 h-3" />
+                                    <span className="truncate font-semibold text-xs">{approver2_email || 'NA'}</span>
+                                </button>
+                            </li>
+                        </ul>
+                        </>
+                        )}
+                        </>
+                        )}
+                        {userRole == 'employee'&&(
+                         <ul className=" space-y-3">
+                                <h6 className='font-medium theme-text text-center'>Spoc Details</h6>
+                            <li>
+                                <button className="flex items-center gap-3 text-gray-700 dark:text-gray-300">
+                                    <IconUser className="w-3 h-3" />
+                                    <span className="truncate font-semibold text-xs">{spoc_name}</span>
+                                </button>
+                            </li>
+                            <li>
+                                <button className="flex items-center gap-3 text-gray-700 dark:text-gray-300">
+                                    <IconPhone className="w-3 h-3" />
+                                    <span className="truncate font-semibold text-xs">{spoc_contact || 'NA'}</span>
+                                </button>
+                            </li>
+                            <li>
+                                <button className="flex items-center gap-3 text-gray-700 dark:text-gray-300">
+                                    <IconMail className="w-3 h-3" />
+                                    <span className="truncate font-semibold text-xs">{spoc_email || 'NA'}</span>
+                                </button>
+                            </li>
+                        </ul>
+                        )}
+                    </div>
+                    <div className="panel lg:col-span-2 xl:col-span-3 bg-white shadow-md rounded-lg p-6 dark:bg-gray-800">
                         <div className="mb-6">
                             <h5 className="font-semibold text-lg dark:text-white-light">Summary</h5>
                         </div>
-                        <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
+                        <div className="grid gap-6 grid-cols-2 lg:grid-cols-4">
                             <div className="border rounded-lg theme_color p-6 shadow-lg dark:border-0 dark:theme_color">
                                 <div className="flex items-center space-x-4">
                                     <div className="p-4 rounded-lg bg-white text-secondary ">
@@ -779,6 +886,64 @@ const Profile: React.FC = () => {
                         </div>
                     </div>
                 </div>
+                ):(
+                    <div className='px-5'>
+                    <div className="panel">
+                        <div className="mb-6">
+                            <h5 className="font-semibold text-lg dark:text-white-light">Summary</h5>
+                        </div>
+                        <div className="grid gap-6 grid-cols-2 lg:grid-cols-4">
+                            <div className="border rounded-lg theme_color p-6 shadow-lg dark:border-0 dark:theme_color">
+                                <div className="flex items-center space-x-4">
+                                    <div className="p-4 rounded-lg bg-white text-secondary ">
+                                        <IconShoppingBag />
+                                    </div>
+                                    <div className="flex-1">
+                                        <h6 className="text-white title ">Total Upcoming Bookings</h6>
+                                        <p className="text-white font-semibold">{total_uc}</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div className="border rounded-lg theme_color p-6 shadow-lg dark:border-0 dark:theme_color">
+                                <div className="flex items-center space-x-4">
+                                    <div className="p-4 rounded-lg bg-white text-info ">
+                                        <IconBook />
+                                    </div>
+                                    <div className="flex-1">
+                                        <h6 className="text-white title ">{userRole === 'employee' ? 'Total Tomorrow Bookings' : 'Total Active Users'}</h6>
+                                        <p className="text-white font-semibold">{total_user}</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div className="border rounded-lg theme_color p-6 shadow-lg dark:border-0 dark:theme_color">
+                                <div className="flex items-center space-x-4">
+                                    <div className="p-4 rounded-lg bg-white text-info ">
+                                        <IconTag />
+                                    </div>
+                                    <div className="flex-1">
+                                        <h6 className="text-white title ">Total Pending Bookings</h6>
+                                        <p className="text-white font-semibold">{total_pa}</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div className="border rounded-lg theme_color p-6 shadow-lg dark:border-0 dark:theme_color">
+                                <div className="flex items-center space-x-4">
+                                    <div className="p-4 rounded-lg bg-white text-warning ">
+                                        <IconCreditCard />
+                                    </div>
+                                    <div className="flex-1">
+                                        <h6 className="text-white title ">Total Bookings</h6>
+                                        <p className="text-white font-semibold">{total_booking}</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div> 
+                    </div>
+                )}
             </div>
         </div>
     );

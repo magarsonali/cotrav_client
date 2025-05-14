@@ -964,7 +964,7 @@ const Bills: React.FC = () => {
 
                                             {
                                                 accessor: 'Reject',
-                                                title: 'Reject',
+                                                title: 'Verify',
                                                 sortable: false,
                                                 render: (rowData) => {
                                                     const isMobileView = window.innerWidth <= 768;

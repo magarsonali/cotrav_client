@@ -285,6 +285,7 @@ if (userAgent.includes('Edg/')) {
                 localStorage.setItem('employee_group_id', roleData.group_id);
                 localStorage.setItem('employee_subgroup_id', roleData.subgroup_id);
                 localStorage.setItem('contact', roleData.employee_contact);
+                localStorage.setItem('employee_gender',roleData.gender);
                 localStorage.setItem('userRole', 'employee');
                 localStorage.setItem('employee_emp_id', roleData.emp_id);
                 localStorage.setItem('employee_has_assessment_codes', roleData.has_assessment_codes);
@@ -302,9 +303,19 @@ if (userAgent.includes('Edg/')) {
                 localStorage.setItem('employee_userName', roleData.employee_name);
                 localStorage.setItem('userEmail', roleData.employee_email);
                 localStorage.setItem('contact', roleData.employee_contact);
+                localStorage.setItem('approver1_email',roleData.approver1_email);
+                localStorage.setItem('approver1_name',roleData.approver1_name);
+                localStorage.setItem('approver1_contact',roleData.approver1_contact);
+                localStorage.setItem('approver2_name',roleData.approver2_name);
+                localStorage.setItem('approver2_email',roleData.approver2_email);
+                localStorage.setItem('approver2_contact',roleData.approver2_contact);
+                localStorage.setItem('employee_spoc_name',roleData.spoc_details.spoc_name);
+                localStorage.setItem('employee_spoc_contact',roleData.spoc_details.spoc_contact);
+                localStorage.setItem('employee_spoc_email',roleData.spoc_details.spoc_email);
                 localStorage.setItem('employee_company_name', roleData.corporate_name);
                 localStorage.setItem('currentRole', 'employee');
-                localStorage.setItem('designation', roleData.designation);
+                localStorage.setItem('employee_designation', roleData.designation);
+                localStorage.setItem('employee_department',roleData.department);
                 localStorage.setItem('band', roleData.band_name);
                 localStorage.setItem('employee_web_logo',roleData.website_logo);
                 localStorage.setItem('privacy_policy',roleData.privacy_policy);
@@ -359,6 +370,12 @@ if (userAgent.includes('Edg/')) {
                 localStorage.setItem('spoc_id', roleData.id);
                 localStorage.setItem('currentRole', 'spoc');
                 localStorage.setItem('spoc_userName', roleData.employee_name);
+                localStorage.setItem('approver1_email',roleData.approver1_email);
+                localStorage.setItem('approver1_name',roleData.approver1_name);
+                localStorage.setItem('approver1_contact',roleData.approver1_contact);
+                localStorage.setItem('approver2_name',roleData.approver2_name);
+                localStorage.setItem('approver2_email',roleData.approver2_email);
+                localStorage.setItem('approver2_contact',roleData.approver2_contact);
                 localStorage.setItem('userEmail', roleData.email);
                 localStorage.setItem('spoc_company_name', roleData.corporate_name);
                 localStorage.setItem('spoc_web_logo',roleData.website_logo);
@@ -482,6 +499,7 @@ if (userAgent.includes('Edg/')) {
                 localStorage.setItem('admin_company_name', roleData.corporate_name);
                 localStorage.setItem('has_assessment_codes', roleData.has_assessment_codes);
                 localStorage.setItem('admin_has_project_code',roleData.has_project_code);
+                localStorage.setItem('has_assessment_code_validity',roleData.has_assessment_code_validity);
                 localStorage.setItem('admin_has_auth_level',roleData.has_auth_level);
                 localStorage.setItem('currentRole', 'admin');
                 localStorage.setItem('admin_web_logo',roleData.website_logo);
@@ -491,6 +509,8 @@ if (userAgent.includes('Edg/')) {
                 localStorage.setItem('terms_conditions',roleData.terms_conditions);
                 localStorage.setItem('disclaimer',roleData.disclaimer);
                 localStorage.setItem('customer_care',roleData.customer_care);
+                localStorage.setItem('has_reporting_manager',roleData.has_reporting_manager);
+                localStorage.setItem('admin_has_admin_approve',roleData.has_admin_approve);
                 localStorage.setItem('admin_colors',JSON.stringify(roleData.colors));
                
                 document.documentElement.style.setProperty('--variable-header-bgcolor',JSON.stringify(roleData.colors.header["Background-color"]));

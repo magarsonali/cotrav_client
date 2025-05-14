@@ -1090,11 +1090,14 @@ const sortData = (data: any[], column: string, direction: "asc" | "desc") => {
         const isAccepted = acceptIds.includes(id);
         const isHidden = hiddenIds.includes(id);
         const isApproved = rowData.status_company === 'Approved';
-
+        const isJourney = rowData.journey_id;
+        if (isJourney !== '0') {
+            return <div className='text-green-500' style={{fontSize:'11px'}}>Approve from Trip Bookings</div>;
+          }
         if (isHidden || isApproved) {
             return null; // Render nothing if ID is in hiddenIds or status_company is 'approved'
         }
-
+        
         return isAccepted ? (
             <p style={{ color: 'blue' }}>Approved</p>
         ) : (
@@ -1527,15 +1530,22 @@ const sortData = (data: any[], column: string, direction: "asc" | "desc") => {
                                                             sortable: true,
                                                             render: (row) => {
                                                                 const isMobileView = window.innerWidth <= 768;
+                                                                const spocname = ()=>{
+                                                                    if(row.created_type =='spoc' || row.created_type =="Spoc"){
+                                                                     return <span>{row.user_name}</span>
+                                                                    }else{
+                                                                     return <span>NA</span>
+                                                                    }
+                                                                   }
                                                                 if (isMobileView) {
                                                                     return (
                                                                         <div className="table-row">
                                                                             <span className="label">Spoc Name </span>
-                                                                            <span className="data">{row.user_name}</span>
+                                                                            <span className="data">{spocname()}</span>
                                                                         </div>
                                                                     );
                                                                 } else {
-                                                                    return row.user_name; // or return an empty string, or a different JSX element
+                                                                    return spocname(); // or return an empty string, or a different JSX element
                                                                 }
                                                             },
                                                         },
@@ -1713,9 +1723,13 @@ const sortData = (data: any[], column: string, direction: "asc" | "desc") => {
                                                                     const isCancelled = cancelledIds.includes(id);
                                                                     const { status_taxivaxi } = rowData;
                                                                     const { status_company } = rowData;
+                                                                    const {journey_id} =rowData
                                                                     if (status_taxivaxi === 'Accepted') {
                                                                         return null; // Hide the Cancel button
                                                                     }
+                                                                    if (journey_id !== '0') {
+                                                                        return <div className='text-red-500' style={{fontSize:'11px'}}>Reject from Trip Bookings</div>;
+                                                                      }
                                                                     return isCancelled ? (
                                                                         <p style={{ color: 'red' }}>Rejected</p>
                                                                     ) : (
@@ -1875,15 +1889,22 @@ const sortData = (data: any[], column: string, direction: "asc" | "desc") => {
                                                             sortable: true,
                                                             render: (row) => {
                                                                 const isMobileView = window.innerWidth <= 768;
+                                                                const spocname = ()=>{
+                                                                    if(row.created_type =='spoc' || row.created_type =="Spoc"){
+                                                                     return <span>{row.user_name}</span>
+                                                                    }else{
+                                                                     return <span>NA</span>
+                                                                    }
+                                                                   }
                                                                 if (isMobileView) {
                                                                     return (
                                                                         <div className="table-row">
                                                                             <span className="label">Spoc Name </span>
-                                                                            <span className="data">{row.user_name}</span>
+                                                                            <span className="data">{spocname()}</span>
                                                                         </div>
                                                                     );
                                                                 } else {
-                                                                    return row.user_name; // or return an empty string, or a different JSX element
+                                                                    return spocname(); // or return an empty string, or a different JSX element
                                                                 }
                                                             },
                                                         },
@@ -2117,15 +2138,22 @@ const sortData = (data: any[], column: string, direction: "asc" | "desc") => {
                                                             sortable: true,
                                                             render: (row) => {
                                                                 const isMobileView = window.innerWidth <= 768;
+                                                                const spocname = ()=>{
+                                                                    if(row.created_type =='spoc' || row.created_type =="Spoc"){
+                                                                     return <span>{row.user_name}</span>
+                                                                    }else{
+                                                                     return <span>NA</span>
+                                                                    }
+                                                                   }
                                                                 if (isMobileView) {
                                                                     return (
                                                                         <div className="table-row">
                                                                             <span className="label">Spoc Name</span>
-                                                                            <span className="data">{row.user_name}</span>
+                                                                            <span className="data">{spocname()}</span>
                                                                         </div>
                                                                     );
                                                                 } else {
-                                                                    return row.user_name; // or return an empty string, or a different JSX element
+                                                                    return spocname(); // or return an empty string, or a different JSX element
                                                                 }
                                                             },
                                                         },
@@ -2447,16 +2475,23 @@ const sortData = (data: any[], column: string, direction: "asc" | "desc") => {
                                                             sortable: true,
                                                             render: (row) => {
                                                                 const isMobileView = window.innerWidth <= 768;
+                                                                const spocname = ()=>{
+                                                                    if(row.created_type =='spoc' || row.created_type =="Spoc"){
+                                                                     return <span>{row.user_name}</span>
+                                                                    }else{
+                                                                     return <span>NA</span>
+                                                                    }
+                                                                   }
                                                                 if (isMobileView) {
                                                                     return (
                                                                         <div className="table-row">
                                                                             <span className="label">Spoc Name</span>
 
-                                                                            <span className="data">{row.user_name}</span>
+                                                                            <span className="data">{spocname()}</span>
                                                                         </div>
                                                                     );
                                                                 } else {
-                                                                    return row.user_name; // or return an empty string, or a different JSX element
+                                                                    return spocname(); // or return an empty string, or a different JSX element
                                                                 }
                                                             },
                                                         },
@@ -2846,15 +2881,22 @@ const sortData = (data: any[], column: string, direction: "asc" | "desc") => {
                                                             sortable: true,
                                                             render: (row) => {
                                                                 const isMobileView = window.innerWidth <= 768;
+                                                                const spocname = ()=>{
+                                                                    if(row.created_type =='spoc' || row.created_type =="Spoc"){
+                                                                     return <span>{row.user_name}</span>
+                                                                    }else{
+                                                                     return <span>NA</span>
+                                                                    }
+                                                                   }
                                                                 if (isMobileView) {
                                                                     return (
                                                                         <div className="table-row">
                                                                             <span className="label">Spoc Name </span>
-                                                                            <span className="data">{row.user_name}</span>
+                                                                            <span className="data">{spocname()}</span>
                                                                         </div>
                                                                     );
                                                                 } else {
-                                                                    return row.user_name; // or return an empty string, or a different JSX element
+                                                                    return spocname(); // or return an empty string, or a different JSX element
                                                                 }
                                                             },
                                                         },
@@ -3105,15 +3147,22 @@ const sortData = (data: any[], column: string, direction: "asc" | "desc") => {
                                                             sortable: true,
                                                             render: (row) => {
                                                                 const isMobileView = window.innerWidth <= 768;
+                                                                const spocname = ()=>{
+                                                                    if(row.created_type =='spoc' || row.created_type =="Spoc"){
+                                                                     return <span>{row.user_name}</span>
+                                                                    }else{
+                                                                     return <span>NA</span>
+                                                                    }
+                                                                   }
                                                                 if (isMobileView) {
                                                                     return (
                                                                         <div className="table-row">
                                                                             <span className="label">Spoc Name </span>
-                                                                            <span className="data">{row.user_name}</span>
+                                                                            <span className="data">{spocname()}</span>
                                                                         </div>
                                                                     );
                                                                 } else {
-                                                                    return row.user_name; // or return an empty string, or a different JSX element
+                                                                    return spocname(); // or return an empty string, or a different JSX element
                                                                 }
                                                             },
                                                         },
@@ -3382,15 +3431,22 @@ const sortData = (data: any[], column: string, direction: "asc" | "desc") => {
                                                             sortable: true,
                                                             render: (row) => {
                                                                 const isMobileView = window.innerWidth <= 768;
+                                                                const spocname = ()=>{
+                                                                    if(row.created_type =='spoc' || row.created_type =="Spoc"){
+                                                                     return <span>{row.user_name}</span>
+                                                                    }else{
+                                                                     return <span>NA</span>
+                                                                    }
+                                                                   }
                                                                 if (isMobileView) {
                                                                     return (
                                                                         <div className="table-row">
                                                                             <span className="label">Spoc Name </span>
-                                                                            <span className="data">{row.user_name}</span>
+                                                                            <span className="data">{spocname()}</span>
                                                                         </div>
                                                                     );
                                                                 } else {
-                                                                    return row.user_name; // or return an empty string, or a different JSX element
+                                                                    return spocname(); // or return an empty string, or a different JSX element
                                                                 }
                                                             },
                                                         },
@@ -3509,15 +3565,16 @@ const sortData = (data: any[], column: string, direction: "asc" | "desc") => {
                                                             sortable: true,
                                                             render: (row) => {
                                                                 const isMobileView = window.innerWidth <= 768;
+                                                                 const  displayValue = row.spoc_accept_time ? formatDate(row.spoc_accept_time) : 'NA';
                                                                 if (isMobileView) {
                                                                     return (
                                                                         <div className="table-row">
                                                                             <span className="label">SPOC Clearance Date|Time</span>
-                                                                            <span className="data">{formatDate(row.spoc_accept_time)}</span>
+                                                                            <span className="data">{displayValue}</span>
                                                                         </div>
                                                                     );
                                                                 } else {
-                                                                    return formatDate(row.spoc_accept_time); // or return an empty string, or a different JSX element
+                                                                    return displayValue; // or return an empty string, or a different JSX element
                                                                 }
                                                             },
                                                         },
@@ -3527,15 +3584,16 @@ const sortData = (data: any[], column: string, direction: "asc" | "desc") => {
                                                             sortable: true,
                                                             render: (row) => {
                                                                 const isMobileView = window.innerWidth <= 768;
+                                                                 const  displayValue = row.admin_accept_time ? formatDate(row.admin_accept_time) : 'NA';
                                                                 if (isMobileView) {
                                                                     return (
                                                                         <div className="table-row">
                                                                             <span className="label">SPOC Clearance Date|Time</span>
-                                                                            <span className="data">{formatDate(row.admin_accept_time)}</span>
+                                                                            <span className="data">{displayValue}</span>
                                                                         </div>
                                                                     );
                                                                 } else {
-                                                                    return formatDate(row.admin_accept_time); // or return an empty string, or a different JSX element
+                                                                    return displayValue; // or return an empty string, or a different JSX element
                                                                 }
                                                             },
                                                         },
@@ -3677,15 +3735,22 @@ const sortData = (data: any[], column: string, direction: "asc" | "desc") => {
                                                             sortable: true,
                                                             render: (row) => {
                                                                 const isMobileView = window.innerWidth <= 768;
+                                                                const spocname = ()=>{
+                                                                    if(row.created_type =='spoc' || row.created_type =="Spoc"){
+                                                                     return <span>{row.user_name}</span>
+                                                                    }else{
+                                                                     return <span>NA</span>
+                                                                    }
+                                                                   }
                                                                 if (isMobileView) {
                                                                     return (
                                                                         <div className="table-row">
                                                                             <span className="label">Spoc Name </span>
-                                                                            <span className="data">{row.user_name}</span>
+                                                                            <span className="data">{spocname()}</span>
                                                                         </div>
                                                                     );
                                                                 } else {
-                                                                    return row.user_name; // or return an empty string, or a different JSX element
+                                                                    return spocname(); // or return an empty string, or a different JSX element
                                                                 }
                                                             },
                                                         },
@@ -3975,15 +4040,22 @@ const sortData = (data: any[], column: string, direction: "asc" | "desc") => {
                                                             sortable: true,
                                                             render: (row) => {
                                                                 const isMobileView = window.innerWidth <= 768;
+                                                                const spocname = ()=>{
+                                                                    if(row.created_type =='spoc' || row.created_type =="Spoc"){
+                                                                     return <span>{row.user_name}</span>
+                                                                    }else{
+                                                                     return <span>NA</span>
+                                                                    }
+                                                                   }
                                                                 if (isMobileView) {
                                                                     return (
                                                                         <div className="table-row">
                                                                             <span className="label">Spoc Name </span>
-                                                                            <span className="data">{row.user_name}</span>
+                                                                            <span className="data">{spocname()}</span>
                                                                         </div>
                                                                     );
                                                                 } else {
-                                                                    return row.user_name; // or return an empty string, or a different JSX element
+                                                                    return spocname(); // or return an empty string, or a different JSX element
                                                                 }
                                                             },
                                                         },
@@ -4236,15 +4308,22 @@ const sortData = (data: any[], column: string, direction: "asc" | "desc") => {
                                                             sortable: true,
                                                             render: (row) => {
                                                                 const isMobileView = window.innerWidth <= 768;
+                                                                const spocname = ()=>{
+                                                                    if(row.created_type =='spoc' || row.created_type =="Spoc"){
+                                                                     return <span>{row.user_name}</span>
+                                                                    }else{
+                                                                     return <span>NA</span>
+                                                                    }
+                                                                   }
                                                                 if (isMobileView) {
                                                                     return (
                                                                         <div className="table-row">
                                                                             <span className="label">Spoc Name </span>
-                                                                            <span className="data">{row.user_name}</span>
+                                                                            <span className="data">{spocname()}</span>
                                                                         </div>
                                                                     );
                                                                 } else {
-                                                                    return row.user_name; // or return an empty string, or a different JSX element
+                                                                    return spocname(); // or return an empty string, or a different JSX element
                                                                 }
                                                             },
                                                         },

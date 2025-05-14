@@ -4,7 +4,7 @@ import { setPageTitle } from '../../store/themeConfigSlice';
 import CodeHighlight from '../../components/Highlight';
 import IconCode from '../../components/Icon/IconCode';
 import IconDroplet from '../../components/Icon/IconDroplet';
-import { useNavigate } from 'react-router-dom';
+import { useLocation, useNavigate } from 'react-router-dom';
 import { IRootState } from '../../store';
 import IconUser from '../../components/Icon/IconUser';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
@@ -67,6 +67,8 @@ const dashboard: React.FC = () => {
     const [totalupcoming, settotalupcoming] = useState(['']);
     const isDark = useSelector((state: IRootState) => state.themeConfig.theme === 'dark' || state.themeConfig.isDarkMode);
     const isRtl = useSelector((state: IRootState) => state.themeConfig.rtlClass) === 'rtl' ? true : false;
+    const location = useLocation();
+ 
     useEffect(() => {
         loderData();
     }, []);
@@ -438,7 +440,7 @@ const dashboard: React.FC = () => {
 
     return (
         <div>
-
+                    
             <div className="p-6 panel">
 
                 <h5 className="text-black font-semibold text-sm text-base dark:text-white-light flex tems-center ">BOOKING PENDING FOR APPROVAL</h5>

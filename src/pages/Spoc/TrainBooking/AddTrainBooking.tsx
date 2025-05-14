@@ -55,8 +55,10 @@ interface Employee {
     age: string;
     gender: string;
     id_proof_type: string;
+    department:string;
     id_proof_no: string;
     people_email: string;
+    designation_name:string;
 }
 interface AssessmentOption {
     value: string;
@@ -384,8 +386,8 @@ const AddTrainBookings: React.FC = () => {
                 const data2 = data.response.AssCodes;
                 const formatted: codeOption[] = data.response.AssCodes.map((Assessment: any) => ({
                     key: Assessment.id,
-                    value: `${Assessment.assessment_code}  ${Assessment.code_desc}`,
-                    label: `${Assessment.assessment_code}  ${Assessment.code_desc}`,
+                    value: `${Assessment.assessment_code}`,
+                    label: `${Assessment.assessment_code}`,
                 }));
                 setcodeOptions(formatted);
                 // console.log(formatted);
@@ -1395,7 +1397,7 @@ const AddTrainBookings: React.FC = () => {
                             </div>
                             <div className="flex flex-row items-center w-full gap-4 mt-5">
                                 <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                    Boarding Stations<span className='text-red-500'>*</span>
+                                    Boarding Station<span className='text-red-500'>*</span>
                                 </label>
                                 <div className="sm:flex-row flex-col center w-full">
                                     <input
@@ -1428,11 +1430,12 @@ const AddTrainBookings: React.FC = () => {
                                         <Controller
                                             name="assessment_code"
                                             control={control}
-                                            rules={{ required: 'Select the Assessment Code' }}
+                                            // rules={{ required: 'Select the Assessment Code' }}
                                             render={({ field }) => (
                                                 <Select
                                                     id="assessment_code"
                                                     className="Select input text-white-dark"
+                                                    {...register('assessment_code', { required: 'Select the Assessment Code' })}
                                                     value={codeoptions.find((option) => option.value === inputValues.assessment_code)}
                                                     onChange={(selectedOption: any) => {
                                                         handleCodeChange(selectedOption, 'assessment_code'), field.onChange(selectedOption);
@@ -1440,6 +1443,7 @@ const AddTrainBookings: React.FC = () => {
                                                     }}
                                                     options={codeoptions}
                                                     isClearable
+                                                    isSearchable
                                                     placeholder="--Select--"
                                                     classNamePrefix="select"
                                                     styles={selectStyles}
@@ -1470,6 +1474,7 @@ const AddTrainBookings: React.FC = () => {
                                                     }}
                                                     options={codeoptions}
                                                     isClearable
+                                                    isSearchable
                                                     placeholder="--Select--"
                                                     classNamePrefix="select"
                                                     styles={selectStyles}
@@ -1777,11 +1782,12 @@ const AddTrainBookings: React.FC = () => {
 
                                         return (
                                             <div key={index} className="flex flex-row w-full gap-4">
-                                                <label htmlFor={`employee${index + 1}`} className="mb-0 mt-3 label_width_employee sm:ltr:mr-2 rtl:ml-2">
+                                                <label htmlFor={`employee${index + 1}`} className="mb-0 mt-6 pt-4 label_width_employee sm:ltr:mr-2 rtl:ml-2">
                                                     Employee {index + 1} <span className='text-red-500'>*</span>
                                                 </label>
-                                                <div className="grid lg:grid-cols-4 mt-3 w-full">
+                                                <div className="grid lg:grid-cols-5 mt-3 w-full">
                                                     <div className="mb-3">
+                                                        <label>Employee Name | ID</label>
                                                         <Select
                                                             id={`employee${index + 1}`}
                                                             className="Select2"
@@ -1808,6 +1814,7 @@ const AddTrainBookings: React.FC = () => {
                                                         {reqerrors[employeeKey] && <div className="error">{reqerrors[employeeKey]}</div>}
                                                     </div>
                                                     <div className="sm:flex-row flex-col mb-3 center w-full">
+                                                        <label>Contact No</label>
                                                         <input
                                                             id={`contact_number${index + 1}`}
                                                             type="text"
@@ -1827,6 +1834,7 @@ const AddTrainBookings: React.FC = () => {
                                                         {/* {reqerrors[contactKey] && <div className="error">{reqerrors[contactKey]}</div>} */}
                                                     </div>
                                                     <div className="sm:flex-row flex-col mb-3 center w-full">
+                                                        <label>Email</label>
                                                         <input
                                                             id={`people_email${index + 1}`}
                                                             type="text"
@@ -1858,6 +1866,7 @@ const AddTrainBookings: React.FC = () => {
                                                         {/* {reqerrors[ageKey] && <div className="error">{reqerrors[ageKey]}</div>} */}
                                                     </div>
                                                     <div className="sm:flex-row flex-col mb-3 center w-full">
+                                                        <label>Gender</label>
                                                         <input
                                                             id={`gender${index + 1}`}
                                                             className="form-input text-white-dark"
@@ -1867,6 +1876,19 @@ const AddTrainBookings: React.FC = () => {
                                                             onChange={(e) => {
                                                                 handleChange(index, 'gender', e.target.value);
                                                             }}
+                                                            style={{ color: 'grey' }}
+                                                            readOnly
+                                                        />
+
+                                                        {/* {reqerrors[genderKey] && <div className="error">{reqerrors[genderKey]}</div>} */}
+                                                    </div>
+                                                    <div className="sm:flex-row flex-col mb-3 center w-full">
+                                                        <label>Department</label>
+                                                        <input
+                                                            id={`department${index + 1}`}
+                                                            className="form-input text-white-dark"
+                                                            placeholder="designation"
+                                                            value={(employeeDetails[index] as Employee)?.department || 'NA'}
                                                             style={{ color: 'grey' }}
                                                             readOnly
                                                         />

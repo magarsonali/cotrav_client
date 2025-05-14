@@ -82,6 +82,7 @@ type PackageData = {
     auth_reject_reason: string;
     rating: string;
     issue_type: string;
+    booking_email:string;
     feedback_comment: string;
     Feedback_Details: FeedbackDetails[];
     // auth_accept_time?: string;
@@ -171,6 +172,7 @@ const ActiveUnassignedFlightDetail: React.FC = () => {
     const [selectedFeedbackDetails, setSelectedFeedbackDetails] = useState<string | null>(null);
     const [isuueType, setIssueType] = useState<string>('--Select One--');
     const [rating, setRating] = useState(0); // Track selected rating
+    const [UserRating,setUserRating] = useState('');
     const [Comment, setComment] = useState('');
     const [BookingStatus, setBookingStatus] = useState('');
     const user_type = localStorage.getItem('userRole');
@@ -526,7 +528,7 @@ const ActiveUnassignedFlightDetail: React.FC = () => {
                     setPassengerData(bookings);
 
                     setData(data);
-                    console.log(Tracking)
+                    
                     setPassengerData(bookings);
                     const userfeedback = data.Feedback_details;
                     setuserfeedback(userfeedback);
@@ -539,7 +541,9 @@ const ActiveUnassignedFlightDetail: React.FC = () => {
                         // console.log(passenger)
                         setTicket(passenger);
                     }
-
+                       const Userrating = userfeedback.find((feedback:any)=> feedback.user_id == spoc_id)?.rating;
+                   
+                    setUserRating(Userrating);
                     setLoading(false); // Set loading state to true while fetching data
                 }
             } catch (error) {
@@ -1032,9 +1036,12 @@ const ActiveUnassignedFlightDetail: React.FC = () => {
             });
 
             const responseData = await response.json();
-            const Data = responseData.result;
-            setPolicyData(Data);
-            // console.log(Data);
+            if(responseData.success== '1'){
+                const Data = responseData.result;
+                setPolicyData(Data);
+                }else{
+                setPolicyData([]);
+                }
         } catch {
 
         }
@@ -1129,7 +1136,7 @@ const ActiveUnassignedFlightDetail: React.FC = () => {
                                                             </tr>
 
                                                             {/* Issue Type */}
-                                                            {rating < 5 && Data.rating !== '5' && (
+                                                            {rating < 5 && UserRating !== '5' && (
                                                                 <tr>
                                                                     <td className="text-sm title">Issue Type</td>
                                                                     <td className="text-xs">
@@ -1153,7 +1160,7 @@ const ActiveUnassignedFlightDetail: React.FC = () => {
                                                             )}
 
                                                             {/* Feedback Reason */}
-                                                            {rating < 5 && Data.rating !== '5' && (
+                                                            {rating < 5 && UserRating !== '5' && (
                                                                 <tr>
                                                                     <td className="text-sm title">Reason</td>
                                                                     <td className="text-xs">
@@ -1354,7 +1361,7 @@ const ActiveUnassignedFlightDetail: React.FC = () => {
                                                                     <th className="border border-gray-300 text-xs px-4 py-2">Budget</th>
                                                                 </tr>
                                                             </thead>
-                                                            {/* Table Body */}
+                                                            {policydata.length>0 ?(
                                                             <tbody>
                                                                 {policydata.map((Policy, index) => (
                                                                     <tr key={index} className="hover:bg-gray-50">
@@ -1365,6 +1372,13 @@ const ActiveUnassignedFlightDetail: React.FC = () => {
                                                                     </tr>
                                                                 ))}
                                                             </tbody>
+                                                             ):(
+                                                                <tbody>
+                                                                    <tr>
+                                                                    <td colSpan={4} className="border border-gray-300 text-xs px-4 py-2"> <center> Not covered under any travel policy </center>  </td>
+                                                                    </tr>
+                                                                </tbody>
+                                                            )}
                                                         </table>
                                                     </div>
                                                     {/* Close Button */}
@@ -1532,6 +1546,19 @@ const ActiveUnassignedFlightDetail: React.FC = () => {
                                                                 <td className={`mb-5 mr-5 table-cell title ${getStatusClass(Data.status)}`}>{Data.status}</td>
                                                             </tr>
                                                             <tr>
+                                                                    <td className="mb-5 mr-5 table-cell title">Booking Email</td>
+                                                                    <td className="mb-5 mr-5 table-cell title">
+                                                                        {Data.booking_email ? (
+                                                                            <a href={Data.booking_email} target="_blank" rel="noopener noreferrer" style={{ textDecoration: 'underline', color: 'blue' }}>
+
+                                                                                Click To Open
+                                                                            </a>
+                                                                        ) : (
+                                                                            <p style={{ color: 'red' }}>Email Not Attached</p>
+                                                                        )}
+                                                                    </td>
+                                                                </tr>
+                                                            <tr>
                                                                 <td className="mb-5 mr-5 table-cell title">Usage Type</td>
                                                                 <td className="mb-5 mr-5 table-cell">{Data.usage_type}</td>
                                                             </tr>
@@ -1659,6 +1686,7 @@ const ActiveUnassignedFlightDetail: React.FC = () => {
                                         </div>
                                     </div>
                                     <div>
+                                    {Data.created_type =='Spoc' || Data.created_type=='spoc' &&(
                                         <div className="py-4 px-6  md:py-6 md:px-5 lg:py-4 lg:px-5 ">
                                             <div className=" w-full bg-white card_shadow  rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
                                                 <div className="py-7 px-6 cards-top-border">
@@ -1686,6 +1714,7 @@ const ActiveUnassignedFlightDetail: React.FC = () => {
                                                 </div>
                                             </div>
                                         </div>
+                                    )}
                                         {has_auth_level == '1' && Data && (
                                             <div className="py-4 px-6  md:py-6 md:px-5 lg:py-4 lg:px-5 ">
                                                 <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
@@ -1750,6 +1779,19 @@ const ActiveUnassignedFlightDetail: React.FC = () => {
                                                                     'NA'
                                                                     : formatDate(Data.auth_accept_time)}</td>
                                                             </tr>
+                                                            <tr>
+                                                                    <td className="mb-5 mr-5 table-cell title">Booking Email</td>
+                                                                    <td className="mb-5 mr-5 table-cell title">
+                                                                        {Data.booking_email ? (
+                                                                            <a href={Data.booking_email} target="_blank" rel="noopener noreferrer" style={{ textDecoration: 'underline', color: 'blue' }}>
+
+                                                                                Click To Open
+                                                                            </a>
+                                                                        ) : (
+                                                                            <p style={{ color: 'red' }}>Email Not Attached</p>
+                                                                        )}
+                                                                    </td>
+                                                                </tr>
                                                             <tr>
                                                                 <td className="mb-5 mr-5 table-cell title">Booking Status</td>
                                                                 <td className={`mb-5 mr-5 table-cell title ${getStatusClass(Data.status)}`}>{Data.status}</td>
@@ -1889,6 +1931,7 @@ const ActiveUnassignedFlightDetail: React.FC = () => {
                                         </div>
                                     </div>
                                     <div>
+                                    {Data.created_type =='Spoc' || Data.created_type=='spoc' &&(
                                         <div className="py-4 px-6  md:py-6 md:px-5 lg:py-4 lg:px-5 ">
                                             <div className=" w-full bg-white card_shadow  rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
                                                 <div className="py-7 px-6 cards-top-border">
@@ -1916,6 +1959,7 @@ const ActiveUnassignedFlightDetail: React.FC = () => {
                                                 </div>
                                             </div>
                                         </div>
+                                    )}
                                         {has_auth_level == '1' && Data && (
                                             <div className="py-4 px-6  md:py-6 md:px-5 lg:py-4 lg:px-5 ">
                                                 <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
@@ -1980,6 +2024,19 @@ const ActiveUnassignedFlightDetail: React.FC = () => {
                                                                     'NA'
                                                                     : formatDate(Data.auth_accept_time)}</td>
                                                             </tr>
+                                                            <tr>
+                                                                    <td className="mb-5 mr-5 table-cell title">Booking Email</td>
+                                                                    <td className="mb-5 mr-5 table-cell title">
+                                                                        {Data.booking_email ? (
+                                                                            <a href={Data.booking_email} target="_blank" rel="noopener noreferrer" style={{ textDecoration: 'underline', color: 'blue' }}>
+
+                                                                                Click To Open
+                                                                            </a>
+                                                                        ) : (
+                                                                            <p style={{ color: 'red' }}>Email Not Attached</p>
+                                                                        )}
+                                                                    </td>
+                                                                </tr>
                                                             <tr>
                                                                 <td className="mb-5 mr-5 table-cell title">Booking Status</td>
                                                                 <td className={`mb-5 mr-5 table-cell title ${getStatusClass(Data.status)}`}>{Data.status}</td>
@@ -2119,6 +2176,7 @@ const ActiveUnassignedFlightDetail: React.FC = () => {
                                         </div>
                                     </div>
                                     <div>
+                                    {Data.created_type =='Spoc' || Data.created_type=='spoc' &&(
                                         <div className="py-4 px-6  md:py-6 md:px-5 lg:py-4 lg:px-5 ">
                                             <div className=" w-full bg-white card_shadow  rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
                                                 <div className="py-7 px-6 cards-top-border">
@@ -2146,6 +2204,7 @@ const ActiveUnassignedFlightDetail: React.FC = () => {
                                                 </div>
                                             </div>
                                         </div>
+                                    )}
                                         {has_auth_level == '1' && Data && (
                                             <div className="py-4 px-6  md:py-6 md:px-5 lg:py-4 lg:px-5 ">
                                                 <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
@@ -2210,6 +2269,19 @@ const ActiveUnassignedFlightDetail: React.FC = () => {
                                              'NA'
                                             : formatDate(rowData.auth_accept_time)}</td>
         </tr> */}
+         <tr>
+                                                                    <td className="mb-5 mr-5 table-cell title">Booking Email</td>
+                                                                    <td className="mb-5 mr-5 table-cell title">
+                                                                        {Data.booking_email ? (
+                                                                            <a href={Data.booking_email} target="_blank" rel="noopener noreferrer" style={{ textDecoration: 'underline', color: 'blue' }}>
+
+                                                                                Click To Open
+                                                                            </a>
+                                                                        ) : (
+                                                                            <p style={{ color: 'red' }}>Email Not Attached</p>
+                                                                        )}
+                                                                    </td>
+                                                                </tr>
                                                             <tr>
                                                                 <td className="mb-5 mr-5 table-cell title">Booking Status</td>
                                                                 <td className={`mb-5 mr-5 table-cell title ${getStatusClass(Data.status)}`}>{Data.status}</td>
@@ -2349,6 +2421,7 @@ const ActiveUnassignedFlightDetail: React.FC = () => {
                                         </div>
                                     </div>
                                     <div>
+                                    {Data.created_type =='Spoc' || Data.created_type=='spoc' &&(
                                         <div className="py-4 px-6  md:py-6 md:px-5 lg:py-4 lg:px-5 ">
                                             <div className=" w-full bg-white card_shadow  rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
                                                 <div className="py-7 px-6 cards-top-border">
@@ -2376,6 +2449,7 @@ const ActiveUnassignedFlightDetail: React.FC = () => {
                                                 </div>
                                             </div>
                                         </div>
+                                    )}
                                         {has_auth_level == '1' && Data && (
                                             <div className="py-4 px-6  md:py-6 md:px-5 lg:py-4 lg:px-5 ">
                                                 <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
@@ -2440,6 +2514,19 @@ const ActiveUnassignedFlightDetail: React.FC = () => {
                                                                     'NA'
                                                                     : formatDate(Data.auth_accept_time)}</td>
                                                             </tr>
+                                                            <tr>
+                                                                    <td className="mb-5 mr-5 table-cell title">Booking Email</td>
+                                                                    <td className="mb-5 mr-5 table-cell title">
+                                                                        {Data.booking_email ? (
+                                                                            <a href={Data.booking_email} target="_blank" rel="noopener noreferrer" style={{ textDecoration: 'underline', color: 'blue' }}>
+
+                                                                                Click To Open
+                                                                            </a>
+                                                                        ) : (
+                                                                            <p style={{ color: 'red' }}>Email Not Attached</p>
+                                                                        )}
+                                                                    </td>
+                                                                </tr>
                                                             <tr>
                                                                 <td className="mb-5 mr-5 table-cell title">Booking Status</td>
                                                                 <td className={`mb-5 mr-5 table-cell title ${getStatusClass(Data.status)}`}>{Data.status}</td>
@@ -2641,7 +2728,7 @@ const ActiveUnassignedFlightDetail: React.FC = () => {
                                                 </div>
                                             </div>
                                         </div>
-
+                                        {Data.created_type =='Spoc' || Data.created_type=='spoc' &&(
                                         <div className="py-4 px-6  md:py-6 md:px-5 lg:py-4 lg:px-5 ">
                                             <div className=" w-full bg-white card_shadow  rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
                                                 <div className="py-7 px-6 cards-top-border">
@@ -2669,6 +2756,7 @@ const ActiveUnassignedFlightDetail: React.FC = () => {
                                                 </div>
                                             </div>
                                         </div>
+                                        )}
                                         {has_auth_level == '1' && Data && (
                                             <div className="py-4 px-6  md:py-6 md:px-5 lg:py-4 lg:px-5 ">
                                                 <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
@@ -2792,6 +2880,19 @@ const ActiveUnassignedFlightDetail: React.FC = () => {
                                                                             'NA'
                                                                             : formatDate(Data.auth_accept_time)}</td>
                                                                     </tr>
+                                                                    <tr>
+                                                                    <td className="mb-5 mr-5 table-cell title">Booking Email</td>
+                                                                    <td className="mb-5 mr-5 table-cell title">
+                                                                        {Data.booking_email ? (
+                                                                            <a href={Data.booking_email} target="_blank" rel="noopener noreferrer" style={{ textDecoration: 'underline', color: 'blue' }}>
+
+                                                                                Click To Open
+                                                                            </a>
+                                                                        ) : (
+                                                                            <p style={{ color: 'red' }}>Email Not Attached</p>
+                                                                        )}
+                                                                    </td>
+                                                                </tr>
                                                                     <tr>
                                                                         <td className="mb-5 mr-5 table-cell title">Booking Status</td>
                                                                         <td className={`mb-5 mr-5 table-cell title ${getStatusClass(Data.status)}`}>{Data.status}</td>
@@ -3083,26 +3184,6 @@ const ActiveUnassignedFlightDetail: React.FC = () => {
                                                                         </td>
                                                                     </tr>
 
-                                                                    {/* <tr>
-       <td className="mb-5 mr-5 table-cell">Management Fees</td>
-       <td className="mb-5 mr-5 table-cell">{Data.taxivaxi_charge}</td>
-    </tr> */}
-                                                                    {/* <tr>
-       <td className="mb-5 mr-5 table-cell">Management Fees</td>
-       <td className="mb-5 mr-5 table-cell">{Data.taxivaxi_charge}</td>
-    </tr>
-    <tr>
-       <td className="mb-5 mr-5 table-cell">GST</td>
-       <td className="mb-5 mr-5 table-cell">{Data.taxivaxi_tax_charge}</td>
-    </tr>
-    <tr>
-       <td className="mb-5 mr-5 table-cell">Sub Total</td>
-       <td className="mb-5 mr-5 table-cell">{Data.sub_total}</td>
-    </tr>
-    <tr>
-       <td className="mb-5 mr-5 table-cell">Vochar</td>
-       <td className="mb-5 mr-5 table-cell"><a href={Data.voucher} target='blank' style={{color:'blue'}}> Click To Open</a></td>
-    </tr> */}
                                                                     <tr>
                                                                         <td className="mb-5 mr-5 table-cell title">Invoice Status</td>
                                                                         <td className="mb-5 mr-5 table-cell">{Data.invoice_status_str}</td>
@@ -3115,6 +3196,7 @@ const ActiveUnassignedFlightDetail: React.FC = () => {
                                                 </div>
                                             </div>
                                         </div>
+                                        {Data.created_type =='Spoc' || Data.created_type=='spoc' &&(
                                         <div className="py-4 px-6  md:py-6 md:px-5 lg:py-4 lg:px-5 ">
                                             <div className=" w-full bg-white card_shadow rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
                                                 <div className="py-7 px-6 cards-top-border">
@@ -3142,7 +3224,7 @@ const ActiveUnassignedFlightDetail: React.FC = () => {
                                                 </div>
                                             </div>
                                         </div>
-
+                                        )}
                                     </div>
                                     <div>
                                         <div className="py-4 px-6  md:py-6 md:px-5 lg:py-4 lg:px-5 ">
@@ -3228,6 +3310,19 @@ const ActiveUnassignedFlightDetail: React.FC = () => {
                                                                             'NA'
                                                                             : formatDate(Data.auth_accept_time)}</td>
                                                                     </tr>
+                                                                    <tr>
+                                                                    <td className="mb-5 mr-5 table-cell title">Booking Email</td>
+                                                                    <td className="mb-5 mr-5 table-cell title">
+                                                                        {Data.booking_email ? (
+                                                                            <a href={Data.booking_email} target="_blank" rel="noopener noreferrer" style={{ textDecoration: 'underline', color: 'blue' }}>
+
+                                                                                Click To Open
+                                                                            </a>
+                                                                        ) : (
+                                                                            <p style={{ color: 'red' }}>Email Not Attached</p>
+                                                                        )}
+                                                                    </td>
+                                                                </tr>
                                                                     <tr>
                                                                         <td className="mb-5 mr-5 table-cell title">Booking Status</td>
                                                                         <td className={`mb-5 mr-5 table-cell title ${getStatusClass(Data.status)}`}>{Data.status}</td>
@@ -3518,26 +3613,6 @@ const ActiveUnassignedFlightDetail: React.FC = () => {
                                                                         </td>
                                                                     </tr>
 
-                                                                    {/* <tr>
-       <td className="mb-5 mr-5 table-cell">Management Fees</td>
-       <td className="mb-5 mr-5 table-cell">{Data.taxivaxi_charge}</td>
-    </tr> */}
-                                                                    {/* <tr>
-       <td className="mb-5 mr-5 table-cell">Management Fees</td>
-       <td className="mb-5 mr-5 table-cell">{Data.taxivaxi_charge}</td>
-    </tr>
-    <tr>
-       <td className="mb-5 mr-5 table-cell">GST</td>
-       <td className="mb-5 mr-5 table-cell">{Data.taxivaxi_tax_charge}</td>
-    </tr>
-    <tr>
-       <td className="mb-5 mr-5 table-cell">Sub Total</td>
-       <td className="mb-5 mr-5 table-cell">{Data.sub_total}</td>
-    </tr>
-    <tr>
-       <td className="mb-5 mr-5 table-cell">Vochar</td>
-       <td className="mb-5 mr-5 table-cell"><a href={Data.voucher} target='blank' style={{color:'blue'}}> Click To Open</a></td>
-    </tr> */}
                                                                     <tr>
                                                                         <td className="mb-5 mr-5 table-cell title">Invoice Status</td>
                                                                         <td className="mb-5 mr-5 table-cell">{Data.invoice_status_str}</td>
@@ -3549,6 +3624,7 @@ const ActiveUnassignedFlightDetail: React.FC = () => {
                                                 </div>
                                             </div>
                                         </div>
+                                        {Data.created_type =='Spoc' || Data.created_type=='spoc' &&(
                                         <div className="py-4 px-6  md:py-6 md:px-5 lg:py-4 lg:px-5 ">
                                             <div className=" w-full bg-white card_shadow  rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
                                                 <div className="py-7 px-6 cards-top-border">
@@ -3576,79 +3652,8 @@ const ActiveUnassignedFlightDetail: React.FC = () => {
                                                 </div>
                                             </div>
                                         </div>
-                                        {/* <div className="py-4 px-6  md:py-6 md:px-5 lg:py-4 lg:px-5 ">
-            <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
-                <div className="py-7 px-6 cards-top-border">
-                    <h5 className="theme text-[#3b3f5c] text-sm  mb-4 dark:text-white-light">FEEDBACK</h5>
-                    {Data && (
-                        <div className="overflow-x-auto whitespace-nowrap table-bordered table-striped">
-                            <table className="w-full table-auto table-striped">
-                                <tbody>
-                                    {!Data.rating || Data.rating === 'null' ? (
-                                        <tr>
-                                            <td className="mb-5 mr-5 table-cell">Rating</td>
-                                            <td className="mb-5 mr-5 table-cell">
-                                                <div className="flex gap-2">
-                                                    {[1, 2, 3, 4, 5].map((starValue) => (
-                                                        <FaStar
-                                                            key={starValue}
-                                                            size={20}
-                                                            className="cursor-pointer"
-                                                            color={starValue <= rating ? '#FFD700' : '#C0C0C0'} // Gold for selected, Silver for unselected
-                                                            onClick={() => handleRatingChange(starValue)} // Update rating on click
-                                                        />
-                                                    ))}
-                                                </div>
-                                            </td>
-                                        </tr>
-                                    ) : (
-                                        <tr>
-                                            <td className="mb-5 mr-5 table-cell">Rating</td>
-                                            <td className="mb-5 mr-5 table-cell">
-                                                <div className="flex gap-2">
-                                                    {[1, 2, 3, 4, 5].map((starValue) => (
-                                                        <FaStar
-                                                            key={starValue}
-                                                            size={20}
-                                                            color={
-                                                                starValue <= Number(Data.rating) // Convert Data.rating to number
-                                                                    ? '#FFD700'
-                                                                    : '#C0C0C0'
-                                                            }
-                                                        />
-                                                    ))}
-                                                </div>
-                                            </td>
-                                        </tr>
-                                    )}
-
-                                    {!Data.feedback_comment || Data.feedback_comment === 'null' ? (
-                                        <tr>
-                                            <td className="mb-5 mr-5 table-cell">Remark</td>
-                                            <td className="mb-5 mr-5 table-cell">
-                                                <textarea id="horizontalPassword" placeholder="remark" className="textarea" onChange={(e) => handlecomment(e.target.value)} />
-                                            </td>
-                                        </tr>
-                                    ) : (
-                                        <tr>
-                                            <td className="mb-5 mr-5 table-cell">feedback comment</td>
-                                            <td className="mb-5 mr-5 table-cell">{Data.feedback_comment}</td>
-                                        </tr>
-                                    )}
-                                </tbody>
-                            </table>
-                            {(Data.issue_type == null || Data.feedback_comment == null || Data.rating == null) && (
-                                <div className="button-center item-center">
-                                    <button type="button" className="btn btn-primary mt-2" onClick={handlesubmit}>
-                                        Submit Feedback
-                                    </button>
-                                </div>
-                            )}
-                        </div>
-                    )}
-                </div>
-            </div>
-        </div> */}
+                                        )}
+                                     
                                     </div>
                                     <div>
                                         <div className="py-4 px-6  md:py-6 md:px-5 lg:py-4 lg:px-5 ">
@@ -3690,13 +3695,7 @@ const ActiveUnassignedFlightDetail: React.FC = () => {
                                                                             <td className="mb-5 mr-5 table-cell"><button className='btn button_color test2  btn-success' onClick={() => { TravelPolicy(passenger.id); setModal4(true) }}>Travel Policy</button></td>
                                                                         </tr>
 
-                                                                        {/* Find the matching ticket for this passenger */}
-                                                                        {/* {Ticket.filter((ticket) => ticket.people_id === passenger.id).map((ticket: any, ticketIndex: any) => (
-                    <tr key={ticketIndex}>
-                        <td className="mb-5 mr-5 table-cell">Ticket Number</td>
-                        <td className="mb-5 mr-5 table-cell">{ticket.ticket_no}</td>
-                    </tr>
-                ))} */}
+                                                                   
                                                                     </React.Fragment>
                                                                 ))}
                                                             </tbody>
@@ -3731,6 +3730,19 @@ const ActiveUnassignedFlightDetail: React.FC = () => {
                                                                     'NA'
                                                                     : formatDate(Data.auth_accept_time)}</td>
                                                             </tr>
+                                                            <tr>
+                                                                    <td className="mb-5 mr-5 table-cell title">Booking Email</td>
+                                                                    <td className="mb-5 mr-5 table-cell title">
+                                                                        {Data.booking_email ? (
+                                                                            <a href={Data.booking_email} target="_blank" rel="noopener noreferrer" style={{ textDecoration: 'underline', color: 'blue' }}>
+
+                                                                                Click To Open
+                                                                            </a>
+                                                                        ) : (
+                                                                            <p style={{ color: 'red' }}>Email Not Attached</p>
+                                                                        )}
+                                                                    </td>
+                                                                </tr>
                                                             <tr>
                                                                 <td className="mb-5 mr-5 table-cell title">Booking Status</td>
                                                                 <td className={`mb-5 mr-5 table-cell title ${getStatusClass(Data.status)}`}>{Data.status}</td>
@@ -3869,6 +3881,7 @@ const ActiveUnassignedFlightDetail: React.FC = () => {
                                         </div>
                                     </div>
                                     <div>
+                                    {Data.created_type =='Spoc' || Data.created_type=='spoc' &&(
                                         <div className="py-4 px-6  md:py-6 md:px-5 lg:py-4 lg:px-5 ">
                                             <div className=" w-full bg-white card_shadow  rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
                                                 <div className="py-7 px-6 cards-top-border">
@@ -3896,6 +3909,7 @@ const ActiveUnassignedFlightDetail: React.FC = () => {
                                                 </div>
                                             </div>
                                         </div>
+                                    )}
                                         {has_auth_level == '1' && Data && (
                                             <div className="py-4 px-6  md:py-6 md:px-5 lg:py-4 lg:px-5 ">
                                                 <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
@@ -3960,6 +3974,19 @@ const ActiveUnassignedFlightDetail: React.FC = () => {
                                                                     'NA'
                                                                     : formatDate(Data.auth_accept_time)}</td>
                                                             </tr>
+                                                            <tr>
+                                                                    <td className="mb-5 mr-5 table-cell title">Booking Email</td>
+                                                                    <td className="mb-5 mr-5 table-cell title">
+                                                                        {Data.booking_email ? (
+                                                                            <a href={Data.booking_email} target="_blank" rel="noopener noreferrer" style={{ textDecoration: 'underline', color: 'blue' }}>
+
+                                                                                Click To Open
+                                                                            </a>
+                                                                        ) : (
+                                                                            <p style={{ color: 'red' }}>Email Not Attached</p>
+                                                                        )}
+                                                                    </td>
+                                                                </tr>
                                                             <tr>
                                                                 <td className="mb-5 mr-5 table-cell title">Booking Status</td>
                                                                 <td className={`mb-5 mr-5 table-cell title ${getStatusClass(Data.status)}`}>{Data.status}</td>
@@ -4087,6 +4114,7 @@ const ActiveUnassignedFlightDetail: React.FC = () => {
                                         </div>
                                     </div>
                                     <div>
+                                    {Data.created_type =='Spoc' || Data.created_type=='spoc' &&(
                                         <div className="py-4 px-6  md:py-6 md:px-5 lg:py-4 lg:px-5 ">
                                             <div className=" w-full bg-white card_shadow  rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
                                                 <div className="py-7 px-6 cards-top-border">
@@ -4114,6 +4142,7 @@ const ActiveUnassignedFlightDetail: React.FC = () => {
                                                 </div>
                                             </div>
                                         </div>
+                                    )}
                                         {has_auth_level == '1' && Data && (
                                             <div className="py-4 px-6  md:py-6 md:px-5 lg:py-4 lg:px-5 ">
                                                 <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
@@ -4178,6 +4207,19 @@ const ActiveUnassignedFlightDetail: React.FC = () => {
                                                                     'NA'
                                                                     : formatDate(Data.auth_accept_time)}</td>
                                                             </tr>
+                                                            <tr>
+                                                                    <td className="mb-5 mr-5 table-cell title">Booking Email</td>
+                                                                    <td className="mb-5 mr-5 table-cell title">
+                                                                        {Data.booking_email ? (
+                                                                            <a href={Data.booking_email} target="_blank" rel="noopener noreferrer" style={{ textDecoration: 'underline', color: 'blue' }}>
+
+                                                                                Click To Open
+                                                                            </a>
+                                                                        ) : (
+                                                                            <p style={{ color: 'red' }}>Email Not Attached</p>
+                                                                        )}
+                                                                    </td>
+                                                                </tr>
                                                             <tr>
                                                                 <td className="mb-5 mr-5 table-cell title">Booking Status</td>
                                                                 <td className={`mb-5 mr-5 table-cell title ${getStatusClass(Data.status)}`}>{Data.status}</td>
@@ -4306,6 +4348,7 @@ const ActiveUnassignedFlightDetail: React.FC = () => {
                                         </div>
                                     </div>
                                     <div>
+                                    {Data.created_type =='Spoc' || Data.created_type=='spoc' &&(
                                         <div className="py-4 px-6  md:py-6 md:px-5 lg:py-4 lg:px-5 ">
                                             <div className=" w-full bg-white card_shadow  rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
                                                 <div className="py-7 px-6 cards-top-border">
@@ -4333,6 +4376,7 @@ const ActiveUnassignedFlightDetail: React.FC = () => {
                                                 </div>
                                             </div>
                                         </div>
+                                    )}
                                         {has_auth_level == '1' && Data && (
                                             <div className="py-4 px-6  md:py-6 md:px-5 lg:py-4 lg:px-5 ">
                                                 <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">

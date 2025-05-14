@@ -1818,34 +1818,6 @@ const RatingWithFeedback: React.FC<RatingWithFeedbackProps> = ({ value, feedback
                           />
                         </div>
 
-                        {/* <div className="flex sm:flex-row flex-col">
-                                                    <label htmlFor="horizontalPassword" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                                        SPOC Name
-                                                    </label>
-                                                    <input
-                                                        id="horizontalPassword"
-                                                        type="text"
-                                                        placeholder="Spoc Name"
-                                                        className="form-input text-white-dark"
-                                                        value={InputValues.spoc_name1}
-                                                        onChange={(e) => handleInputChange('spoc_name1', e.target.value)}
-                                                    /> */}
-                        {/* <select
-                                            id="ctnSelect1"
-                                            className="form-select text-white-dark"
-                                            value={inputValues.spoc_name1}
-                                            onChange={(e) => handleInputChange('spoc_name1', e.target.value)}
-                                            required
-                                        >
-                                            <option value="">Select</option>
-                                            {spoc.length > 0 &&
-                                                spoc.map((Spoc) => (
-                                                    <option key={Spoc.id} value={Spoc.id}>
-                                                        {Spoc.user_name}
-                                                    </option>
-                                                ))}
-                                        </select> */}
-                        {/* </div> */}
                         <div className="button-center mt-5">
                           <button type="button" className="btn btn-primary mb-2 ml-2 mt-2 details-button" onClick={handleSearch}>
                             Search
@@ -1860,11 +1832,7 @@ const RatingWithFeedback: React.FC<RatingWithFeedbackProps> = ({ value, feedback
           </Dialog>
         </Transition>
       </div>
-      {/* {loading ? ( // Display loader if loading state is true
-                <div className="loader custom-loader item-center justify-center">
-                    <IconLoader className="w-full h-12 animate-[spin_2s_linear_infinite] inline-block align-middle ltr:ml-2 rtl:mr-2 shrink-0" />
-                </div>
-            ) : ( */}
+      
       <div className="panel">
         {message && (
           <div className={`alert alert-success ${fadeOut ? 'fade-out' : ''}`} role="alert">
@@ -2078,16 +2046,23 @@ const RatingWithFeedback: React.FC<RatingWithFeedbackProps> = ({ value, feedback
                             {
                               accessor: 'user_name', title: 'Spoc Name', sortable: true
                               , render: (row) => {
-                                const isMobileView = window.innerWidth <= 768; // adjust the breakpoint value as needed
+                                const isMobileView = window.innerWidth <= 768; 
+                                const spocname = ()=>{
+                                  if(row.created_type =='spoc' || row.created_type =="Spoc"){
+                                   return <span>{row.user_name}</span>
+                                  }else{
+                                   return <span>NA</span>
+                                  }
+                                 }
                                 if (isMobileView) {
                                   return (
                                     <div className="table-row">
                                       <span className="label">Spoc Name</span>
-                                      <span className="data">{row.user_name}</span>
+                                      <span className="data">{spocname()}</span>
                                     </div>
                                   );
                                 } else {
-                                  return row.user_name; // or return an empty string, or a different JSX element
+                                  return spocname(); // or return an empty string, or a different JSX element
                                 }
                               },
                             },
@@ -2371,16 +2346,23 @@ const RatingWithFeedback: React.FC<RatingWithFeedbackProps> = ({ value, feedback
                             },
                             {
                               accessor: 'user_name', title: 'Spoc Name', sortable: true, render: (row) => {
-                                const isMobileView = window.innerWidth <= 768; // adjust the breakpoint value as needed
+                                const isMobileView = window.innerWidth <= 768; 
+                                const spocname = ()=>{
+                                  if(row.created_type =='spoc' || row.created_type =="Spoc"){
+                                   return <span>{row.user_name}</span>
+                                  }else{
+                                   return <span>NA</span>
+                                  }
+                                 }
                                 if (isMobileView) {
                                   return (
                                     <div className="table-row">
                                       <span className="label">Spoc Name</span>
-                                      <span className="data">{row.user_name}</span>
+                                      <span className="data">{spocname()}</span>
                                     </div>
                                   );
                                 } else {
-                                  return row.user_name; // or return an empty string, or a different JSX element
+                                  return spocname(); // or return an empty string, or a different JSX element
                                 }
                               },
                             },
@@ -2580,16 +2562,23 @@ const RatingWithFeedback: React.FC<RatingWithFeedbackProps> = ({ value, feedback
                             },
                             {
                               accessor: 'user_name', title: 'Spoc Name', sortable: true, render: (row) => {
-                                const isMobileView = window.innerWidth <= 768; // adjust the breakpoint value as needed
+                                const isMobileView = window.innerWidth <= 768; 
+                                const spocname = ()=>{
+                                  if(row.created_type =='spoc' || row.created_type =="Spoc"){
+                                   return <span>{row.user_name}</span>
+                                  }else{
+                                   return <span>NA</span>
+                                  }
+                                 }
                                 if (isMobileView) {
                                   return (
                                     <div className="table-row">
                                       <span className="label">Spoc Name</span>
-                                      <span className="data">{row.user_name}</span>
+                                      <span className="data">{spocname()}</span>
                                     </div>
                                   );
                                 } else {
-                                  return row.user_name; // or return an empty string, or a different JSX element
+                                  return spocname(); // or return an empty string, or a different JSX element
                                 }
                               },
                             },
@@ -2859,16 +2848,23 @@ const RatingWithFeedback: React.FC<RatingWithFeedbackProps> = ({ value, feedback
                             },
                             {
                               accessor: 'user_name', title: 'Spoc Name', sortable: true, render: (row) => {
-                                const isMobileView = window.innerWidth <= 768; // adjust the breakpoint value as needed
+                                const isMobileView = window.innerWidth <= 768; 
+                                const spocname = ()=>{
+                                  if(row.created_type =='spoc' || row.created_type =="Spoc"){
+                                   return <span>{row.user_name}</span>
+                                  }else{
+                                   return <span>NA</span>
+                                  }
+                                 }
                                 if (isMobileView) {
                                   return (
                                     <div className="table-row">
                                       <span className="label">Spoc Name</span>
-                                      <span className="data">{row.user_name}</span>
+                                      <span className="data">{spocname()}</span>
                                     </div>
                                   );
                                 } else {
-                                  return row.user_name; // or return an empty string, or a different JSX element
+                                  return spocname(); // or return an empty string, or a different JSX element
                                 }
                               },
                             },
@@ -3214,16 +3210,23 @@ const RatingWithFeedback: React.FC<RatingWithFeedbackProps> = ({ value, feedback
                             // { accessor: 'assessment_code', title: 'Assessment Code', sortable: true },
                             {
                               accessor: 'user_name', title: 'Spoc Name', sortable: true, render: (row) => {
-                                const isMobileView = window.innerWidth <= 768; // adjust the breakpoint value as needed
+                                const isMobileView = window.innerWidth <= 768; 
+                                const spocname = ()=>{
+                                  if(row.created_type =='spoc' || row.created_type =="Spoc"){
+                                   return <span>{row.user_name}</span>
+                                  }else{
+                                   return <span>NA</span>
+                                  }
+                                 }
                                 if (isMobileView) {
                                   return (
                                     <div className="table-row">
                                       <span className="label">Spoc Name</span>
-                                      <span className="data">{row.user_name}</span>
+                                      <span className="data">{spocname()}</span>
                                     </div>
                                   );
                                 } else {
-                                  return row.user_name; // or return an empty string, or a different JSX element
+                                  return spocname(); // or return an empty string, or a different JSX element
                                 }
                               },
                             },
@@ -3599,16 +3602,23 @@ const RatingWithFeedback: React.FC<RatingWithFeedbackProps> = ({ value, feedback
                             // { accessor: 'assessment_code', title: 'Assessment Code', sortable: true },
                             {
                               accessor: 'user_name', title: 'Spoc Name', sortable: true, render: (row) => {
-                                const isMobileView = window.innerWidth <= 768; // adjust the breakpoint value as needed
+                                const isMobileView = window.innerWidth <= 768; 
+                                const spocname = ()=>{
+                                  if(row.created_type =='spoc' || row.created_type =="Spoc"){
+                                   return <span>{row.user_name}</span>
+                                  }else{
+                                   return <span>NA</span>
+                                  }
+                                 }
                                 if (isMobileView) {
                                   return (
                                     <div className="table-row">
                                       <span className="label">Spoc Name</span>
-                                      <span className="data">{row.user_name}</span>
+                                      <span className="data">{spocname()}</span>
                                     </div>
                                   );
                                 } else {
-                                  return row.user_name; // or return an empty string, or a different JSX element
+                                  return spocname(); // or return an empty string, or a different JSX element
                                 }
                               },
                             },
@@ -3858,16 +3868,23 @@ const RatingWithFeedback: React.FC<RatingWithFeedbackProps> = ({ value, feedback
                             },
                             {
                               accessor: 'user_name', title: 'Spoc Name', sortable: true, render: (row) => {
-                                const isMobileView = window.innerWidth <= 768; // adjust the breakpoint value as needed
+                                const isMobileView = window.innerWidth <= 768; 
+                                const spocname = ()=>{
+                                  if(row.created_type =='spoc' || row.created_type =="Spoc"){
+                                   return <span>{row.user_name}</span>
+                                  }else{
+                                   return <span>NA</span>
+                                  }
+                                 }
                                 if (isMobileView) {
                                   return (
                                     <div className="table-row">
                                       <span className="label">Spoc Name</span>
-                                      <span className="data">{row.user_name}</span>
+                                      <span className="data">{spocname()}</span>
                                     </div>
                                   );
                                 } else {
-                                  return row.user_name; // or return an empty string, or a different JSX element
+                                  return spocname(); // or return an empty string, or a different JSX element
                                 }
                               },
                             },
@@ -3969,30 +3986,32 @@ const RatingWithFeedback: React.FC<RatingWithFeedbackProps> = ({ value, feedback
                             {
                               accessor: 'spoc_accept_time', title: 'SPOC Clearance Date|time', sortable: true, render: (row) => {
                                 const isMobileView = window.innerWidth <= 768; // adjust the breakpoint value as needed
+                                 const  displayValue = row.spoc_accept_time ? formatDate(row.spoc_accept_time) : 'NA';
                                 if (isMobileView) {
                                   return (
                                     <div className="table-row">
                                       <span className="label">SPOC Clearance Date|time</span>
-                                      <span className="data">{formatDate(row.spoc_accept_time)}</span>
+                                      <span className="data">{displayValue}</span>
                                     </div>
                                   );
                                 } else {
-                                  return formatDate(row.spoc_accept_time); // or return an empty string, or a different JSX element
+                                  return displayValue; // or return an empty string, or a different JSX element
                                 }
                               },
                             },
                             {
                               accessor: 'admin_accept_time', title: 'Admin Clearance Date|time', sortable: true, render: (row) => {
                                 const isMobileView = window.innerWidth <= 768; // adjust the breakpoint value as needed
+                                 const  displayValue = row.admin_accept_time ? formatDate(row.admin_accept_time) : 'NA';
                                 if (isMobileView) {
                                   return (
                                     <div className="table-row">
                                       <span className="label">Admin Clearance Date|time</span>
-                                      <span className="data">{formatDate(row.admin_accept_time)}</span>
+                                      <span className="data">{displayValue}</span>
                                     </div>
                                   );
                                 } else {
-                                  return formatDate(row.admin_accept_time); // or return an empty string, or a different JSX element
+                                  return displayValue; // or return an empty string, or a different JSX element
                                 }
                               },
                             },
@@ -4133,16 +4152,23 @@ const RatingWithFeedback: React.FC<RatingWithFeedbackProps> = ({ value, feedback
                             // { accessor: 'tour_type', title: 'Usage Type	', sortable: true },
                             {
                               accessor: 'user_name', title: 'Spoc Name', sortable: true, render: (row) => {
-                                const isMobileView = window.innerWidth <= 768; // adjust the breakpoint value as needed
+                                const isMobileView = window.innerWidth <= 768; 
+                                const spocname = ()=>{
+                                  if(row.created_type =='spoc' || row.created_type =="Spoc"){
+                                   return <span>{row.user_name}</span>
+                                  }else{
+                                   return <span>NA</span>
+                                  }
+                                 }
                                 if (isMobileView) {
                                   return (
                                     <div className="table-row">
                                       <span className="label">Spoc Name</span>
-                                      <span className="data">{row.user_name}</span>
+                                      <span className="data">{spocname()}</span>
                                     </div>
                                   );
                                 } else {
-                                  return row.user_name; // or return an empty string, or a different JSX element
+                                  return spocname(); // or return an empty string, or a different JSX element
                                 }
                               },
                             },
@@ -4423,16 +4449,23 @@ const RatingWithFeedback: React.FC<RatingWithFeedbackProps> = ({ value, feedback
 
                             {
                               accessor: 'user_name', title: 'Spoc Name', sortable: true, render: (row) => {
-                                const isMobileView = window.innerWidth <= 768; // adjust the breakpoint value as needed
+                                const isMobileView = window.innerWidth <= 768; 
+                                const spocname = ()=>{
+                                  if(row.created_type =='spoc' || row.created_type =="Spoc"){
+                                   return <span>{row.user_name}</span>
+                                  }else{
+                                   return <span>NA</span>
+                                  }
+                                 }
                                 if (isMobileView) {
                                   return (
                                     <div className="table-row">
                                       <span className="label">Spoc Name</span>
-                                      <span className="data">{row.user_name}</span>
+                                      <span className="data">{spocname()}</span>
                                     </div>
                                   );
                                 } else {
-                                  return row.user_name; // or return an empty string, or a different JSX element
+                                  return spocname(); // or return an empty string, or a different JSX element
                                 }
                               },
                             },
@@ -4667,16 +4700,23 @@ const RatingWithFeedback: React.FC<RatingWithFeedbackProps> = ({ value, feedback
 
                             {
                               accessor: 'user_name', title: 'Spoc Name', sortable: true, render: (row) => {
-                                const isMobileView = window.innerWidth <= 768; // adjust the breakpoint value as needed
+                                const isMobileView = window.innerWidth <= 768;
+                                const spocname = ()=>{
+                                  if(row.created_type =='spoc' || row.created_type =="Spoc"){
+                                   return <span>{row.user_name}</span>
+                                  }else{
+                                   return <span>NA</span>
+                                  }
+                                 }
                                 if (isMobileView) {
                                   return (
                                     <div className="table-row">
                                       <span className="label">Spoc Name</span>
-                                      <span className="data">{row.user_name}</span>
+                                      <span className="data">{spocname()}</span>
                                     </div>
                                   );
                                 } else {
-                                  return row.user_name; // or return an empty string, or a different JSX element
+                                  return spocname(); // or return an empty string, or a different JSX element
                                 }
                               },
                             },

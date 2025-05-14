@@ -929,7 +929,7 @@ const Flight: React.FC = () => {
         const Data = responseData.response.Policies;
         // console.log(Data);
         setEmployeePolicy(Data);
-        handleAccept(rowData, Data)
+        // handleAccept(rowData, Data)
         
     } catch {
 
@@ -943,7 +943,7 @@ const Flight: React.FC = () => {
     const [hiddenIds, setHiddenIds] = useState<string[]>([]);
 
     // Function to handle acceptance request
-    const handleAccept = async (rowData: RowData, Data :any) => {
+    const handleAccept = async (rowData: RowData) => {
         try {
          
             // console.log(Data)
@@ -960,48 +960,48 @@ const Flight: React.FC = () => {
                 formData.append('send_email', send_email);
                 // console.log(formData.toString());
                 // Show confirmation dialog
-               const rasied_by = rowData.created_type;
-                const Travelpolicy = rasied_by == "Employee" ?
-                `
-                <span style="color: green;">Are you sure you want to approve this flight booking?</span><br/><span style="color:blue;">Booking ID: ${reference_no}</span>
+            //    const rasied_by = rowData.created_type;
+            //     const Travelpolicy = rasied_by == "Employee" ?
+            //     `
+            //     <span style="color: green;">Are you sure you want to approve this flight booking?</span><br/><span style="color:blue;">Booking ID: ${reference_no}</span>
                 
-                <table style="width:100%; border-collapse: collapse; border: 1px solid #ccc;margin-top:2px;">
-                        <thead>
-                        <tr style="background-color: #f2f2f2;">
-                            <th style="border: 1px solid #ddd; padding: 2px;">Sr No.</th>
-                            <th style="border: 1px solid #ddd; padding: 2px;">Name</th>
-                            <th style="border: 1px solid #ddd; padding: 2px;">Budget</th>
-                            <th style="border: 1px solid #ddd; padding: 2px;">Class Allowed</th>
-                            <th style="border: 1px solid #ddd; padding: 2px;">Flight Type</th>
-                        </tr>
-                        </thead>
-                        <tbody>
-                        ${Data
-                            .map(
-                            (item:any ,index :any) => `
-                            <tr style="color:black;">
-                            <td style="border: 1px solid #ddd; padding: 2px;font-size :10px;">${index+1}</td>
-                            <td style="border: 1px solid #ddd; padding: 2px;font-size :10px;">${item.people_name}</td>
-                            <td style="border: 1px solid #ddd; padding: 2px;font-size :10px;">${item.flight_budget}</td>
-                            <td style="border: 1px solid #ddd; padding: 2px;font-size :10px;">${item.class_name}</td>
-                            <td style="border: 1px solid #ddd; padding: 2px;font-size :10px;">${item.flight_trip_type}</td>
-                            </tr>
-                        `
-                            )
-                            .join("")}
-                        </tbody>
-                </table>
-                `:` <span style="color: green;">Are you sure you want to approve this flight booking?</span><br/><span style="color:blue;">Booking ID: ${reference_no}</span>`;
+            //     <table style="width:100%; border-collapse: collapse; border: 1px solid #ccc;margin-top:2px;">
+            //             <thead>
+            //             <tr style="background-color: #f2f2f2;">
+            //                 <th style="border: 1px solid #ddd; padding: 2px;">Sr No.</th>
+            //                 <th style="border: 1px solid #ddd; padding: 2px;">Name</th>
+            //                 <th style="border: 1px solid #ddd; padding: 2px;">Budget</th>
+            //                 <th style="border: 1px solid #ddd; padding: 2px;">Class Allowed</th>
+            //                 <th style="border: 1px solid #ddd; padding: 2px;">Flight Type</th>
+            //             </tr>
+            //             </thead>
+            //             <tbody>
+            //             ${Data
+            //                 .map(
+            //                 (item:any ,index :any) => `
+            //                 <tr style="color:black;">
+            //                 <td style="border: 1px solid #ddd; padding: 2px;font-size :10px;">${index+1}</td>
+            //                 <td style="border: 1px solid #ddd; padding: 2px;font-size :10px;">${item.people_name}</td>
+            //                 <td style="border: 1px solid #ddd; padding: 2px;font-size :10px;">${item.flight_budget}</td>
+            //                 <td style="border: 1px solid #ddd; padding: 2px;font-size :10px;">${item.class_name}</td>
+            //                 <td style="border: 1px solid #ddd; padding: 2px;font-size :10px;">${item.flight_trip_type}</td>
+            //                 </tr>
+            //             `
+            //                 )
+            //                 .join("")}
+            //             </tbody>
+            //     </table>
+            //     `:` <span style="color: green;">Are you sure you want to approve this flight booking?</span><br/><span style="color:blue;">Booking ID: ${reference_no}</span>`;
                 const confirmation = await Swal.fire({
                     title: 'Approve Booking',
                     // text: 'Are you sure you want to approve this taxi booking?',
-                    html: Travelpolicy,
+                    html:  `<span style="color: green;">Are you sure you want to approve this flight booking?</span><br/><span style="color:blue;">Booking ID: ${reference_no}</span>`,
                     showCancelButton: true,
                     confirmButtonColor: '#008000',
                     cancelButtonColor: '#3085d6',
                     confirmButtonText: 'Yes!',
                     customClass: 'sweet-alerts',
-                    width: "450px", 
+                    // width: "450px", 
                 });
 
                 if (confirmation.isConfirmed) {
@@ -1074,15 +1074,18 @@ const Flight: React.FC = () => {
         const isAccepted = acceptIds.includes(id);
         const isHidden = hiddenIds.includes(id);
         const isApproved = rowData.status_company === 'Approved';
-        
+        const isJourney = rowData.journey_id;
+        if (isJourney !== '0') {
+            return <div className='text-green-500' style={{fontSize:'11px'}}>Approve from Trip Bookings</div>;
+          }
         if (isHidden || isApproved) {
             return null; // Render nothing if ID is in hiddenIds or status_company is 'approved'
         }
-
+       
         return isAccepted ? (
             <p style={{ color: 'blue' }}>Approved</p>
         ) : (
-            <button className="btn btn-success datatable-icon success" onClick={() =>{TravelPolicy(rowData)}}>
+            <button className="btn btn-success datatable-icon success" onClick={() =>{handleAccept(rowData)}}>
                 Approve
             </button>
         );
@@ -1645,6 +1648,7 @@ const Flight: React.FC = () => {
                     </Dialog>
                 </Transition>
             </div>
+            
 
             <div className="panel">
                 {/* <h5 className="font-semibold text-xs dark:text-white-light">Taxi</h5> */}
@@ -1834,15 +1838,22 @@ const Flight: React.FC = () => {
                                                             sortable: true,
                                                             render: (row) => {
                                                                 const isMobileView = window.innerWidth <= 768;
+                                                                const spocname = ()=>{
+                                                                    if(row.created_type =='spoc' || row.created_type =="Spoc"){
+                                                                     return <span>{row.user_name}</span>
+                                                                    }else{
+                                                                     return <span>NA</span>
+                                                                    }
+                                                                   }
                                                                 if (isMobileView) {
                                                                     return (
                                                                         <div className="table-row">
                                                                             <span className="label">Spoc Name </span>
-                                                                            <span className="data">{row.user_name}</span>
+                                                                            <span className="data">{spocname()}</span>
                                                                         </div>
                                                                     );
                                                                 } else {
-                                                                    return row.user_name; // or return an empty string, or a different JSX element
+                                                                    return spocname(); // or return an empty string, or a different JSX element
                                                                 }
                                                             },
                                                         },
@@ -2070,12 +2081,14 @@ const Flight: React.FC = () => {
                                                                     const id = rowData.id;
                                                                     const isCancelled = cancelledIds.includes(id);
                                                                     const { status_taxivaxi } = rowData;
-
+                                                                    const {journey_id} =rowData
                                                                     // Ensure the Reject button is hidden based on the conditions
                                                                     if (status_taxivaxi === 'Accepted' || approver1_admin_id == '1') {
                                                                         return null; // Hide the Reject button
                                                                     }
-
+                                                                    if (journey_id !== '0') {
+                                                                        return <div className='text-red-500' style={{fontSize:'11px'}}>Reject from Trip Bookings</div>;
+                                                                      }
                                                                     return isCancelled ? (
                                                                         <p style={{ color: 'red' }}>Rejected</p>
                                                                     ) : (
@@ -2218,15 +2231,22 @@ const Flight: React.FC = () => {
                                                             sortable: true,
                                                             render: (row) => {
                                                                 const isMobileView = window.innerWidth <= 768;
+                                                                const spocname = ()=>{
+                                                                    if(row.created_type =='spoc' || row.created_type =="Spoc"){
+                                                                     return <span>{row.user_name}</span>
+                                                                    }else{
+                                                                     return <span>NA</span>
+                                                                    }
+                                                                   }
                                                                 if (isMobileView) {
                                                                     return (
                                                                         <div className="table-row">
                                                                             <span className="label">Spoc Name </span>
-                                                                            <span className="data">{row.user_name}</span>
+                                                                            <span className="data">{spocname()}</span>
                                                                         </div>
                                                                     );
                                                                 } else {
-                                                                    return row.user_name; // or return an empty string, or a different JSX element
+                                                                    return spocname(); // or return an empty string, or a different JSX element
                                                                 }
                                                             },
                                                         },
@@ -2450,15 +2470,22 @@ const Flight: React.FC = () => {
                                                             sortable: true,
                                                             render: (row) => {
                                                                 const isMobileView = window.innerWidth <= 768;
+                                                                const spocname = ()=>{
+                                                                    if(row.created_type =='spoc' || row.created_type =="Spoc"){
+                                                                     return <span>{row.user_name}</span>
+                                                                    }else{
+                                                                     return <span>NA</span>
+                                                                    }
+                                                                   }
                                                                 if (isMobileView) {
                                                                     return (
                                                                         <div className="table-row">
                                                                             <span className="label">Spoc Name </span>
-                                                                            <span className="data">{row.user_name}</span>
+                                                                            <span className="data">{spocname()}</span>
                                                                         </div>
                                                                     );
                                                                 } else {
-                                                                    return row.user_name; // or return an empty string, or a different JSX element
+                                                                    return spocname(); // or return an empty string, or a different JSX element
                                                                 }
                                                             },
                                                         },
@@ -2756,15 +2783,22 @@ const Flight: React.FC = () => {
                                                             sortable: true,
                                                             render: (row) => {
                                                                 const isMobileView = window.innerWidth <= 768;
+                                                                const spocname = ()=>{
+                                                                    if(row.created_type =='spoc' || row.created_type =="Spoc"){
+                                                                     return <span>{row.user_name}</span>
+                                                                    }else{
+                                                                     return <span>NA</span>
+                                                                    }
+                                                                   }
                                                                 if (isMobileView) {
                                                                     return (
                                                                         <div className="table-row">
                                                                             <span className="label">Spoc Name </span>
-                                                                            <span className="data">{row.user_name}</span>
+                                                                            <span className="data">{spocname()}</span>
                                                                         </div>
                                                                     );
                                                                 } else {
-                                                                    return row.user_name; // or return an empty string, or a different JSX element
+                                                                    return spocname(); // or return an empty string, or a different JSX element
                                                                 }
                                                             },
                                                         },
@@ -3194,15 +3228,22 @@ const Flight: React.FC = () => {
                                                             sortable: true,
                                                             render: (row) => {
                                                                 const isMobileView = window.innerWidth <= 768;
+                                                                const spocname = ()=>{
+                                                                    if(row.created_type =='spoc' || row.created_type =="Spoc"){
+                                                                     return <span>{row.user_name}</span>
+                                                                    }else{
+                                                                     return <span>NA</span>
+                                                                    }
+                                                                   }
                                                                 if (isMobileView) {
                                                                     return (
                                                                         <div className="table-row">
                                                                             <span className="label">Spoc Name </span>
-                                                                            <span className="data">{row.user_name}</span>
+                                                                            <span className="data">{spocname()}</span>
                                                                         </div>
                                                                     );
                                                                 } else {
-                                                                    return row.user_name; // or return an empty string, or a different JSX element
+                                                                    return spocname(); // or return an empty string, or a different JSX element
                                                                 }
                                                             },
                                                         },
@@ -3462,15 +3503,22 @@ const Flight: React.FC = () => {
                                                             sortable: true,
                                                             render: (row) => {
                                                                 const isMobileView = window.innerWidth <= 768;
+                                                                const spocname = ()=>{
+                                                                    if(row.created_type =='spoc' || row.created_type =="Spoc"){
+                                                                     return <span>{row.user_name}</span>
+                                                                    }else{
+                                                                     return <span>NA</span>
+                                                                    }
+                                                                   }
                                                                 if (isMobileView) {
                                                                     return (
                                                                         <div className="table-row">
                                                                             <span className="label">Spoc Name </span>
-                                                                            <span className="data">{row.user_name}</span>
+                                                                            <span className="data">{spocname()}</span>
                                                                         </div>
                                                                     );
                                                                 } else {
-                                                                    return row.user_name; // or return an empty string, or a different JSX element
+                                                                    return spocname(); // or return an empty string, or a different JSX element
                                                                 }
                                                             },
                                                         },
@@ -3778,15 +3826,22 @@ const Flight: React.FC = () => {
                                                             sortable: true,
                                                             render: (row) => {
                                                                 const isMobileView = window.innerWidth <= 768;
+                                                                const spocname = ()=>{
+                                                                    if(row.created_type =='spoc' || row.created_type =="Spoc"){
+                                                                     return <span>{row.user_name}</span>
+                                                                    }else{
+                                                                     return <span>NA</span>
+                                                                    }
+                                                                   }
                                                                 if (isMobileView) {
                                                                     return (
                                                                         <div className="table-row">
                                                                             <span className="label">Spoc Name </span>
-                                                                            <span className="data">{row.user_name}</span>
+                                                                            <span className="data">{spocname()}</span>
                                                                         </div>
                                                                     );
                                                                 } else {
-                                                                    return row.user_name; // or return an empty string, or a different JSX element
+                                                                    return spocname(); // or return an empty string, or a different JSX element
                                                                 }
                                                             },
                                                         },
@@ -3923,15 +3978,16 @@ const Flight: React.FC = () => {
                                                             sortable: true,
                                                             render: (row) => {
                                                                 const isMobileView = window.innerWidth <= 768;
+                                                                const  displayValue = row.spoc_accept_time ? formatDate(row.spoc_accept_time) : 'NA';
                                                                 if (isMobileView) {
                                                                     return (
                                                                         <div className="table-row">
                                                                             <span className="label">SPOC Clearance Date | Time</span>
-                                                                            <span className="data">{formatDate(row.spoc_accept_time)}</span>
+                                                                            <span className="data">{displayValue}</span>
                                                                         </div>
                                                                     );
                                                                 } else {
-                                                                    return formatDate(row.spoc_accept_time); // or return an empty string, or a different JSX element
+                                                                    return displayValue; // or return an empty string, or a different JSX element
                                                                 }
                                                             },
                                                         },
@@ -3941,15 +3997,16 @@ const Flight: React.FC = () => {
                                                             sortable: true,
                                                             render: (row) => {
                                                                 const isMobileView = window.innerWidth <= 768;
+                                                                 const  displayValue = row.admin_accept_time ? formatDate(row.admin_accept_time) : 'NA';
                                                                 if (isMobileView) {
                                                                     return (
                                                                         <div className="table-row">
                                                                             <span className="label">Admin Clearance Date | Time</span>
-                                                                            <span className="data">{formatDate(row.admin_accept_time)}</span>
+                                                                            <span className="data">{displayValue}</span>
                                                                         </div>
                                                                     );
                                                                 } else {
-                                                                    return formatDate(row.admin_accept_time); // or return an empty string, or a different JSX element
+                                                                    return displayValue; // or return an empty string, or a different JSX element
                                                                 }
                                                             },
                                                         },
@@ -4080,15 +4137,22 @@ const Flight: React.FC = () => {
                                                             sortable: true,
                                                             render: (row) => {
                                                                 const isMobileView = window.innerWidth <= 768;
+                                                                const spocname = ()=>{
+                                                                    if(row.created_type =='spoc' || row.created_type =="Spoc"){
+                                                                     return <span>{row.user_name}</span>
+                                                                    }else{
+                                                                     return <span>NA</span>
+                                                                    }
+                                                                   }
                                                                 if (isMobileView) {
                                                                     return (
                                                                         <div className="table-row">
                                                                             <span className="label">Spoc Name </span>
-                                                                            <span className="data">{row.user_name}</span>
+                                                                            <span className="data">{spocname()}</span>
                                                                         </div>
                                                                     );
                                                                 } else {
-                                                                    return row.user_name; // or return an empty string, or a different JSX element
+                                                                    return spocname(); // or return an empty string, or a different JSX element
                                                                 }
                                                             },
                                                         },
@@ -4405,15 +4469,22 @@ const Flight: React.FC = () => {
                                                             sortable: true,
                                                             render: (row) => {
                                                                 const isMobileView = window.innerWidth <= 768;
+                                                                const spocname = ()=>{
+                                                                    if(row.created_type =='spoc' || row.created_type =="Spoc"){
+                                                                     return <span>{row.user_name}</span>
+                                                                    }else{
+                                                                     return <span>NA</span>
+                                                                    }
+                                                                   }
                                                                 if (isMobileView) {
                                                                     return (
                                                                         <div className="table-row">
                                                                             <span className="label">Spoc Name </span>
-                                                                            <span className="data">{row.user_name}</span>
+                                                                            <span className="data">{spocname()}</span>
                                                                         </div>
                                                                     );
                                                                 } else {
-                                                                    return row.user_name; // or return an empty string, or a different JSX element
+                                                                    return spocname(); // or return an empty string, or a different JSX element
                                                                 }
                                                             },
                                                         },
@@ -4676,15 +4747,22 @@ const Flight: React.FC = () => {
                                                             sortable: true,
                                                             render: (row) => {
                                                                 const isMobileView = window.innerWidth <= 768;
+                                                                const spocname = ()=>{
+                                                                    if(row.created_type =='spoc' || row.created_type =="Spoc"){
+                                                                     return <span>{row.user_name}</span>
+                                                                    }else{
+                                                                     return <span>NA</span>
+                                                                    }
+                                                                   }
                                                                 if (isMobileView) {
                                                                     return (
                                                                         <div className="table-row">
                                                                             <span className="label">Spoc Name </span>
-                                                                            <span className="data">{row.user_name}</span>
+                                                                            <span className="data">{spocname()}</span>
                                                                         </div>
                                                                     );
                                                                 } else {
-                                                                    return row.user_name; // or return an empty string, or a different JSX element
+                                                                    return spocname(); // or return an empty string, or a different JSX element
                                                                 }
                                                             },
                                                         },

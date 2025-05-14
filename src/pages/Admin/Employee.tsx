@@ -114,6 +114,7 @@ const Employee: React.FC = () => {
     const [sortStatus, setSortStatus] = useState<DataTableSortStatus>({ columnAccessor: 'reference_no', direction: 'asc' });
     const [loading, setLoading] = useState(true); // State to track loading
     const currentRole = localStorage.getItem('currentRole');
+    const has_reporting_manager = localStorage.getItem(`has_reporting_manager`) || "";
     const admin_id = localStorage.getItem(`${currentRole}_admin_id`) || "";
     const storedThemeColor = localStorage.getItem(`${currentRole}_colors`);
     
@@ -261,7 +262,7 @@ const Employee: React.FC = () => {
 
     const spocOptions = spoc.map((spoc) => ({
         value: spoc.id,
-        label: `${spoc.user_name} (${spoc.subgroup_name})`,
+        label: `${spoc.user_name} (${spoc.user_cid})`,
     }));
 
     const [designation, setdesignation] = useState<DesignationOptions[]>([]);
@@ -554,9 +555,9 @@ const Employee: React.FC = () => {
         inputValues.has_booking_access = hasBookingAccess;
 
         // Check if `has_booking_access` array is empty
-        if (hasBookingAccess.length === 0) {
-            newErrors.has_booking_access = ['Please select at least one service type']; // Assign an array as the error
-        }
+        // if (hasBookingAccess.length === 0) {
+        //     newErrors.has_booking_access = ['Please select at least one service type']; // Assign an array as the error
+        // }
 
         setErrors(newErrors);
         return Object.keys(newErrors).length === 0;
@@ -605,13 +606,20 @@ const Employee: React.FC = () => {
                 formData.append('gender', inputValues.gender);
                 formData.append('home_city', inputValues.Location);
                 formData.append('aadhar_card_number', inputValues.aadhar_card_number);
+             
+                if(admin_id == '13'){
                 if (!selectedDesignationId?.__isNew__)
                     formData.append('designation_id', selectedDesignationId.value || '');
                 else
                     formData.append('designation_name', selectedDesignationId.value || '')
+                }       
+                   
                 formData.append('has_booking_access', JSON.stringify(selectedIds));
                 formData.append('reporting_manager_id',inputValues.reporting_manager_id);
-                console.log(formData.toString());
+                
+                // formData.forEach( (val, key)=>{
+                //     console.log(key+":"+val)
+                // })
                 const response = await fetch(`${API_BASE_URL}/addPeople`, {
                     method: 'POST',
                     headers: {
@@ -1123,6 +1131,7 @@ const Employee: React.FC = () => {
                                                         required
                                                     />
                                                 </div>
+                                                {has_reporting_manager== '1' && (
                                                 <div className="flex flex-row items-center w-full gap-4 ">
                                                     <label htmlFor="horizontalSpocid" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                                         Reporting Manager
@@ -1139,6 +1148,7 @@ const Employee: React.FC = () => {
                                                         required
                                                     />
                                                 </div>
+                                                )}
                                                 <div className="flex flex-row items-center w-full gap-1 sm:gap-4">
                                                     <label htmlFor="horizontalSpocid" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                                         Gender
@@ -1372,6 +1382,7 @@ const Employee: React.FC = () => {
                                                     />
                                                 </div>
                                                 {errors.spoc_id && <div className="error sm:pl-[calc(27%+0.5rem)]  sm:text-sm mt-1">{errors.spoc_id}</div>}
+                                                {has_reporting_manager == '1' &&(
                                                 <div className="flex flex-row items-center w-full gap-4 ">
                                                     <label htmlFor="horizontalSpocid" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                                         Reporting Manager
@@ -1387,6 +1398,7 @@ const Employee: React.FC = () => {
                                                         required
                                                     />
                                                 </div>
+                                                )}
                                                 {/* {errors.spoc_id && <div className="error sm:pl-[calc(27%+0.5rem)]  sm:text-sm mt-1">{errors.spoc_id}</div>} */}
 
                                                 <div className="flex flex-row items-center w-full gap-4">
@@ -1470,7 +1482,7 @@ const Employee: React.FC = () => {
                                                 {errors.aadhar_card_number && <div className="error sm:pl-[calc(27%+0.5rem)]   sm:text-sm mt-1 ">{errors.aadhar_card_number}</div>} */}
                                                 <div className="flex flex-row items-center w-full gap-4">
                                                     <label htmlFor="serviceTypeSelect" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                                        Select Service Types<span className='text-red-500'>*</span>
+                                                        Select Service Types
                                                     </label>
                                                     <Select
                                                         id="serviceTypeSelect"
@@ -1487,11 +1499,11 @@ const Employee: React.FC = () => {
                                                     />
 
                                                 </div>
-                                                {errors.has_booking_access && (
+                                                {/* {errors.has_booking_access && (
                                                     <div className="error sm:pl-[calc(27%+0.5rem)] sm:text-sm mt-1">
                                                         {errors.has_booking_access}
                                                     </div>
-                                                )}
+                                                )} */}
                                             </form>
 
                                             <div className="mt-8 flex items-center justify-end">
@@ -1666,6 +1678,8 @@ const Employee: React.FC = () => {
                                         }
                                     },
                                 },
+                                ...(has_reporting_manager == "1"
+                                    ? [
                                 {
                                     accessor: 'reporting_manager_name',
                                     title: 'Reporting Manager',
@@ -1684,6 +1698,8 @@ const Employee: React.FC = () => {
                                         }
                                     },
                                 },
+                            ]
+                            :[]),
                                 {
                                     accessor: 'band',
                                     title: 'Band',
@@ -1702,7 +1718,7 @@ const Employee: React.FC = () => {
                                         }
                                     },
                                 },
-                                ...(admin_id !== "13"
+                                ...(has_reporting_manager !== "1"
                                     ? [
                                 {
                                     accessor: 'group_name',

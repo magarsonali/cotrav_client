@@ -656,8 +656,8 @@ const Train: React.FC = () => {
       if (access_token) {
         const reference_no = rowData.reference_no;
         const id = rowData.id;
-        console.log(id)
-        console.log(reference_no)
+        // console.log(id)
+        // console.log(reference_no)
         const formData = new URLSearchParams();
         formData.append('access_token', access_token);
         formData.append('booking_id', id);
@@ -989,15 +989,22 @@ const Train: React.FC = () => {
                           {
                             accessor: 'user_name', title: 'Spoc Name', sortable: true, render: (row) => {
                               const isMobileView = window.innerWidth <= 768;
+                              const spocname = ()=>{
+                                if(row.created_type =='spoc' || row.created_type =="Spoc"){
+                                 return <span>{row.user_name}</span>
+                                }else{
+                                 return <span>NA</span>
+                                }
+                               }
                               if (isMobileView) {
                                 return (
                                   <div className="table-row">
                                     <span className="label">Spoc Name </span>
-                                    <span className="data">{row.user_name}</span>
+                                    <span className="data">{spocname()}</span>
                                   </div>
                                 );
                               } else {
-                                return row.user_name; // or return an empty string, or a different JSX element
+                                return spocname(); // or return an empty string, or a different JSX element
                               }
                             },
                           },
@@ -1213,15 +1220,22 @@ const Train: React.FC = () => {
                           {
                             accessor: 'user_name', title: 'Spoc Name', sortable: true, render: (row) => {
                               const isMobileView = window.innerWidth <= 768;
+                              const spocname = ()=>{
+                                if(row.created_type =='spoc' || row.created_type =="Spoc"){
+                                 return <span>{row.user_name}</span>
+                                }else{
+                                 return <span>NA</span>
+                                }
+                               }
                               if (isMobileView) {
                                 return (
                                   <div className="table-row">
                                     <span className="label">Spoc Name </span>
-                                    <span className="data">{row.user_name}</span>
+                                    <span className="data">{spocname()}</span>
                                   </div>
                                 );
                               } else {
-                                return row.user_name; // or return an empty string, or a different JSX element
+                                return spocname(); // or return an empty string, or a different JSX element
                               }
                             },
                           },
@@ -1482,15 +1496,22 @@ const Train: React.FC = () => {
                           {
                             accessor: 'user_name', title: 'Spoc Name', sortable: true, render: (row) => {
                               const isMobileView = window.innerWidth <= 768;
+                              const spocname = ()=>{
+                                if(row.created_type =='spoc' || row.created_type =="Spoc"){
+                                 return <span>{row.user_name}</span>
+                                }else{
+                                 return <span>NA</span>
+                                }
+                               }
                               if (isMobileView) {
                                 return (
                                   <div className="table-row">
                                     <span className="label">Spoc Name </span>
-                                    <span className="data">{row.user_name}</span>
+                                    <span className="data">{spocname()}</span>
                                   </div>
                                 );
                               } else {
-                                return row.user_name; // or return an empty string, or a different JSX element
+                                return spocname(); // or return an empty string, or a different JSX element
                               }
                             },
                           },
@@ -1719,15 +1740,22 @@ const Train: React.FC = () => {
                           {
                             accessor: 'user_name', title: 'Spoc Name', sortable: true, render: (row) => {
                               const isMobileView = window.innerWidth <= 768;
+                              const spocname = ()=>{
+                                if(row.created_type =='spoc' || row.created_type =="Spoc"){
+                                 return <span>{row.user_name}</span>
+                                }else{
+                                 return <span>NA</span>
+                                }
+                               }
                               if (isMobileView) {
                                 return (
                                   <div className="table-row">
                                     <span className="label">Spoc Name </span>
-                                    <span className="data">{row.user_name}</span>
+                                    <span className="data">{spocname()}</span>
                                   </div>
                                 );
                               } else {
-                                return row.user_name; // or return an empty string, or a different JSX element
+                                return spocname(); // or return an empty string, or a different JSX element
                               }
                             },
                           },

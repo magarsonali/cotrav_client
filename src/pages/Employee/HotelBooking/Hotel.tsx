@@ -921,15 +921,22 @@ const Hotel: React.FC = () => {
                                                             sortable: true,
                                                             render: (row) => {
                                                                 const isMobileView = window.innerWidth <= 768;
+                                                                const spocname = ()=>{
+                                                                    if(row.created_type =='spoc' || row.created_type =="Spoc"){
+                                                                     return <span>{row.user_name}</span>
+                                                                    }else{
+                                                                     return <span>NA</span>
+                                                                    }
+                                                                   }
                                                                 if (isMobileView) {
                                                                     return (
                                                                         <div className="table-row">
                                                                             <span className="label">Spoc Name </span>
-                                                                            <span className="data">{row.user_name}</span>
+                                                                            <span className="data">{spocname()}</span>
                                                                         </div>
                                                                     );
                                                                 } else {
-                                                                    return row.user_name; // or return an empty string, or a different JSX element
+                                                                    return spocname(); // or return an empty string, or a different JSX element
                                                                 }
                                                             },
                                                         },
@@ -1215,15 +1222,22 @@ const Hotel: React.FC = () => {
                                                             sortable: true,
                                                             render: (row) => {
                                                                 const isMobileView = window.innerWidth <= 768;
+                                                                const spocname = ()=>{
+                                                                    if(row.created_type =='spoc' || row.created_type =="Spoc"){
+                                                                     return <span>{row.user_name}</span>
+                                                                    }else{
+                                                                     return <span>NA</span>
+                                                                    }
+                                                                   }
                                                                 if (isMobileView) {
                                                                     return (
                                                                         <div className="table-row">
                                                                             <span className="label">Spoc Name </span>
-                                                                            <span className="data">{row.user_name}</span>
+                                                                            <span className="data">{spocname()}</span>
                                                                         </div>
                                                                     );
                                                                 } else {
-                                                                    return row.user_name; // or return an empty string, or a different JSX element
+                                                                    return spocname(); // or return an empty string, or a different JSX element
                                                                 }
                                                             },
                                                         },
@@ -1548,15 +1562,22 @@ const Hotel: React.FC = () => {
                                                             sortable: true,
                                                             render: (row) => {
                                                                 const isMobileView = window.innerWidth <= 768;
+                                                                const spocname = ()=>{
+                                                                    if(row.created_type =='spoc' || row.created_type =="Spoc"){
+                                                                     return <span>{row.user_name}</span>
+                                                                    }else{
+                                                                     return <span>NA</span>
+                                                                    }
+                                                                   }
                                                                 if (isMobileView) {
                                                                     return (
                                                                         <div className="table-row">
                                                                             <span className="label">Spoc Name </span>
-                                                                            <span className="data">{row.user_name}</span>
+                                                                            <span className="data">{spocname()}</span>
                                                                         </div>
                                                                     );
                                                                 } else {
-                                                                    return row.user_name; // or return an empty string, or a different JSX element
+                                                                    return spocname(); // or return an empty string, or a different JSX element
                                                                 }
                                                             },
                                                         },
@@ -1848,15 +1869,22 @@ const Hotel: React.FC = () => {
                                                             sortable: true,
                                                             render: (row) => {
                                                                 const isMobileView = window.innerWidth <= 768;
+                                                                const spocname = ()=>{
+                                                                    if(row.created_type =='spoc' || row.created_type =="Spoc"){
+                                                                     return <span>{row.user_name}</span>
+                                                                    }else{
+                                                                     return <span>NA</span>
+                                                                    }
+                                                                   }
                                                                 if (isMobileView) {
                                                                     return (
                                                                         <div className="table-row">
                                                                             <span className="label">Spoc Name </span>
-                                                                            <span className="data">{row.user_name}</span>
+                                                                            <span className="data">{spocname()}</span>
                                                                         </div>
                                                                     );
                                                                 } else {
-                                                                    return row.user_name; // or return an empty string, or a different JSX element
+                                                                    return spocname(); // or return an empty string, or a different JSX element
                                                                 }
                                                             },
                                                         },

@@ -141,8 +141,11 @@ const AddBusBookings: React.FC = () => {
     const employee_is_radio = localStorage.getItem('employee_is_radio') == '1';
     const employee_is_train = localStorage.getItem('employee_is_train') == '1';
     const company_name = localStorage.getItem(`${currentRole}_company_name`) || '';
+    const Gender = localStorage.getItem(`${currentRole}_gender`)||'';
     const Employee_Band = localStorage.getItem('band') || '';
-    const Employee_designation = localStorage.getItem('designation') || '';
+    const Employee_designation = localStorage.getItem(`${currentRole}_designation`) || '';
+    const employee_department = localStorage.getItem(`${currentRole}_department`)||'';
+    // console.log(Employee_designation)
     const [modal2, setModal2] = useState(false);
     const isRtl = useSelector((state: IRootState) => state.themeConfig.rtlClass) === 'rtl' ? true : false;
     // console.log(group_id);
@@ -316,8 +319,8 @@ const AddBusBookings: React.FC = () => {
                 const data2 = data.response.AssCodes;
                 const formatted: codeOption[] = data.response.AssCodes.map((Assessment: any) => ({
                     key: Assessment.id,
-                    value: `${Assessment.assessment_code}  ${Assessment.code_desc}`,
-                    label: `${Assessment.assessment_code}  ${Assessment.code_desc}`,
+                    value: `${Assessment.assessment_code}`,
+                    label: `${Assessment.assessment_code}`,
                 }));
                 setcodeOptions(formatted); // Set the fetched cities to state
             }
@@ -468,6 +471,11 @@ const AddBusBookings: React.FC = () => {
                 formData.append('gender_1', '');
                 formData.append('id_proof_type_1', '');
                 formData.append('id_proof_no_1', '');
+                // formData.forEach((key,val)=>{
+                //     console.log(key+':'+val)
+                // })
+
+                console.log('Form Data:', formData.toString());
                 const confirmation = await Swal.fire({
                     title: 'Confirm Booking',
 
@@ -481,7 +489,7 @@ const AddBusBookings: React.FC = () => {
                     customClass: 'sweet-alerts',
                 });
 
-                // console.log('Form Data:', formData.toString());
+                
                 if (confirmation.isConfirmed) {
                     const response = await fetch(`${API_BASE_URL}/employee/addBusBooking`, {
                         method: 'POST',
@@ -1219,6 +1227,7 @@ const AddBusBookings: React.FC = () => {
                                                         }}
                                                         options={codeoptions}
                                                         isClearable
+                                                        isSearchable
                                                         placeholder="--Select--"
                                                         classNamePrefix="select"
                                                         styles={selectStyles}
@@ -1249,6 +1258,7 @@ const AddBusBookings: React.FC = () => {
                                                     }}
                                                     options={codeoptions}
                                                     isClearable
+                                                    isSearchable
                                                     placeholder="--Select--"
                                                     classNamePrefix="select"
                                                     styles={selectStyles}
@@ -1508,35 +1518,48 @@ const AddBusBookings: React.FC = () => {
                                 )}
                             </div>
                         </div>
+                        <hr></hr>
+
                         <div>
                             <h5 className="heading_text font-bold dark:text-white-light ml-2 text-center">Employee Details</h5>
                         </div>
-                        <br />
-                        <div className="grid lg:grid-cols-1 p-2 Add_form space-y-2 ">
-                            <div className="flex flex-row w-full gap-4">
-                                <div className="grid lg:grid-cols-4 mt-3 w-full">
-                                    <div className="sm:flex-row flex-col mb-3 center w-full">
-                                        <input type="text" placeholder="Name" className="form-input text-white-dark" value={userName} style={{ color: 'grey' }} readOnly />
+                       
+                        <div className="grid lg:grid-cols-1 px-6 py-2 mr-6  space-y-2 ">
+                        <div className="flex flex-row w-full gap-4">
+                                <div className="grid lg:grid-cols-6 mt-3 w-full">
+                                    <div className=" mb-3 center w-full">
+                                        <label>Name</label>
+                                        <input type="text" placeholder="Name" className="form-input text-white-dark" value={userName||'NA'} style={{ color: 'grey' }} readOnly />
                                     </div>
                                     <div className="mb-3">
-                                        <div className="sm:flex-row flex-col mb-3 center w-full">
-                                            <input type="text" placeholder="Employee ID" className="form-input text-white-dark " value={employee_id} style={{ color: 'grey' }} readOnly />
+                                        <div className=" mb-3 center w-full">
+                                            <label>Employee ID</label>
+                                            <input type="text" placeholder="Employee ID" className="form-input text-white-dark " value={employee_id||'NA'} style={{ color: 'grey' }} readOnly />
                                         </div>
                                     </div>
-                                    <div className="sm:flex-row flex-col mb-3 center w-full">
-                                        <input type="text" placeholder="Contact Number" className="form-input text-white-dark " value={employee_contact} style={{ color: 'grey' }} readOnly />
+                                    <div className=" mb-3 center w-full">
+                                        <label>Contact No</label>
+                                        <input type="text" placeholder="Contact Number" className="form-input text-white-dark " value={employee_contact||'NA'} style={{ color: 'grey' }} readOnly />
                                     </div>
-                                    <div className="sm:flex-row flex-col mb-3 center w-full">
-                                        <input type="text" placeholder="Email" className="form-input text-white-dark " value={employee_mail} style={{ color: 'grey' }} readOnly />
+                                    <div className=" mb-3 center w-full">
+                                        <label>Email</label>
+                                        <input type="text" placeholder="Email" className="form-input text-white-dark " value={employee_mail||'NA'} style={{ color: 'grey' }} readOnly />
                                     </div>
-
+                                    <div className=" mb-3 center w-full">
+                                        <label>Gender</label>
+                                        <input type="text" placeholder="Email" className="form-input text-white-dark " value={Gender || 'NA'} style={{ color: 'grey' }} readOnly />
+                                    </div>
+                                    <div className=" mb-3 center w-full">
+                                        <label>Department</label>
+                                        <input type="text" placeholder="Email" className="form-input text-white-dark " value={employee_department||'NA'} style={{ color: 'grey' }} readOnly />
+                                    </div>
 
                                 </div>
                             </div>
-                        </div>
-                        <hr></hr>
 
-                        <br></br>
+                        </div>
+                       
+                       
                         <div className="text-center">
                             <a className='blue-text underline hover:text-sm cursor-pointer' onClick={handleTrvaelPolicy} >
                                 Travel Policy
