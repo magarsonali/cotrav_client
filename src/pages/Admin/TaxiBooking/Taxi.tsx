@@ -51,6 +51,8 @@ interface VisibleButtons {
 }
 interface InputState {
     id: string;
+    spoc_id: string;
+    spoc_id1: string;
     fromdate: string;
     todate: string;
     bookingtype: string;
@@ -60,10 +62,15 @@ interface InputState {
     Comment: string;
     reference_no: string;
     date: string;
-    admin_approver_reason:string;
+    admin_approver_reason: string;
     pickup_location: string;
     spoc_name: string;
-    reason_cancel:string;
+    reason_cancel: string;
+    AssCode: string;
+    fromdate1: string;
+    todate1: string;
+    Data1: string;
+    people_id1: string;
 }
 interface Booking {
     booking_datetime: string;
@@ -95,6 +102,7 @@ const Taxi: React.FC = () => {
     const [initialRecords, setInitialRecords] = useState<RowData[]>([]);
     const [modal1, setModal1] = useState(false);
     const [modal2, setModal2] = useState(false);
+    const [modal3, setModal3] = useState(false);
     const [modal4, setModal4] = useState(false);
     const [Cancelpreview, setCancelPreview] = useState(false);
     const [unassignedRecords, setUnAssignedRecords] = useState<RowData[]>([]);
@@ -107,7 +115,8 @@ const Taxi: React.FC = () => {
     const [correactionRecords, setCorreactionRecords] = useState<RowData[]>([]);
     const [unpaidRecords, setUnpaidRecords] = useState<RowData[]>([]);
     const [paidRecords, setPaidRecords] = useState<RowData[]>([]);
-    const has_assessment_codes = localStorage.getItem('admin_has_assessment_codes') == '1';
+    const has_assessment_codes = localStorage.getItem('admin_has_assessment_codes') || '';
+    const has_project_code = localStorage.getItem('admin_has_project_code') || '';
     const [unassignedRecordsData, setUnAssignedRecordsData] = useState<RowData[]>([]);
     const [assignedRecordsData, setAssignedRecordsData] = useState<RowData[]>([]);
     const [archivedRecordsData, setArchivedRecordsData] = useState<RowData[]>([]);
@@ -133,7 +142,7 @@ const Taxi: React.FC = () => {
     const [downloadData, setDownloadData] = useState<Booking[]>([]);
     const [invoiceStatus, setInvoiceStatus] = useState('');
     const currentRole = localStorage.getItem('currentRole');
-    const has_admin_approve = localStorage.getItem(`${currentRole}_has_admin_approve`)|| '';
+    const has_admin_approve = localStorage.getItem(`${currentRole}_has_admin_approve`) || '';
     const storedThemeColor = localStorage.getItem(`${currentRole}_colors`);
     if (storedThemeColor) {
         const themeColor = JSON.parse(storedThemeColor);
@@ -143,6 +152,8 @@ const Taxi: React.FC = () => {
     }
     const [InputValues, setInputValues] = useState<InputState>({
         id: '',
+        spoc_id: '',
+        spoc_id1: '',
         fromdate: '',
         todate: '',
         bookingtype: '',
@@ -152,10 +163,15 @@ const Taxi: React.FC = () => {
         Comment: '',
         reference_no: '',
         date: '',
-        admin_approver_reason:'',
+        admin_approver_reason: '',
         pickup_location: '',
         spoc_name: '',
-        reason_cancel:''
+        reason_cancel: '',
+        AssCode: '',
+        fromdate1: '',
+        todate1: '',
+        Data1: '',
+        people_id1: ''
     });
 
     const [minDate, setMinDate] = useState<string>('');
@@ -164,6 +180,14 @@ const Taxi: React.FC = () => {
         setInputValues((prevValues) => ({ ...prevValues, [field]: value }));
 
         if (field === 'fromdate') {
+            const fromDate = new Date(value);
+
+            // Calculate min date (31 days after from date)
+            const minDate = new Date(fromDate);
+            minDate.setDate(fromDate.getDate() + 30);
+            setMinDate(minDate.toISOString().split('T')[0]);
+        }
+        if (field === 'fromdate1') {
             const fromDate = new Date(value);
 
             // Calculate min date (31 days after from date)
@@ -199,7 +223,13 @@ const Taxi: React.FC = () => {
                 formData.append('access_token', access_token);
                 formData.append('is_invoice', is_invoice);
                 formData.append('invoice_status', invoiceStatus);
-
+                formData.append('ass_code', InputValues.AssCode)
+                formData.append('from_date', InputValues.fromdate1);
+                formData.append('to_date', InputValues.todate1);
+                formData.append('date_type', InputValues.Data1);
+                formData.append('people_id', InputValues.people_id1);
+                formData.append('spoc_id', InputValues.spoc_id1);
+                // console.log(formData.toString())
                 const response = await fetch(`${API_BASE_URL}/taxis/getAdminTaxiBookingReport`, {
                     method: 'POST',
                     headers: {
@@ -248,6 +278,30 @@ const Taxi: React.FC = () => {
         const workbook = XLSX.utils.book_new();
         XLSX.utils.book_append_sheet(workbook, worksheet, 'Report');
         XLSX.writeFile(workbook, 'Taxi_Invoice_Report.xlsx');
+        setModal3(false);
+        setInputValues({
+            id: '',
+            fromdate: '',
+            todate: '',
+            bookingtype: '',
+            people_id: '',
+            Assessment_code: '',
+            Data: '',
+            Comment: '',
+            reference_no: '',
+            date: '',
+            admin_approver_reason: '',
+            pickup_location: '',
+            spoc_name: '',
+            reason_cancel: '',
+            AssCode: '',
+            fromdate1: '',
+            todate1: '',
+            Data1: '',
+            people_id1: '',
+            spoc_id: '',
+            spoc_id1: ''
+        })
     };
 
     const Reporting = async () => {
@@ -260,6 +314,7 @@ const Taxi: React.FC = () => {
                 formData.append('date_type', InputValues.Data);
                 formData.append('people_id', InputValues.id);
                 formData.append('ass_code', InputValues.Assessment_code);
+                formData.append('spoc_id', InputValues.spoc_id);
                 // console.log(formData.toString());
                 const response = await fetch(`${API_BASE_URL}/taxis/getAdminTaxiBookingReport`, {
                     method: 'POST',
@@ -325,10 +380,17 @@ const Taxi: React.FC = () => {
             Comment: '',
             reference_no: '',
             date: '',
-            admin_approver_reason:'',
+            admin_approver_reason: '',
             pickup_location: '',
             spoc_name: '',
-            reason_cancel:''
+            reason_cancel: '',
+            AssCode: '',
+            fromdate1: '',
+            todate1: '',
+            Data1: '',
+            people_id1: '',
+            spoc_id: '',
+            spoc_id1: ''
         })
     };
 
@@ -349,6 +411,42 @@ const Taxi: React.FC = () => {
         // Navigate if at least one field is filled
         navigate('/admin/taxi/SearchTaxi', { state: { InputValues } });
     };
+    const [spoc, setSpoc] = useState<any[]>([]);
+    useEffect(() => {
+        fetchspocData();
+    }, []);
+
+    const fetchspocData = async () => {
+        try {
+            if (access_token) {
+                const formData = new URLSearchParams();
+                formData.append('access_token', access_token);
+
+                const response = await fetch(`${API_BASE_URL}/getAllSpocs`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/x-www-form-urlencoded',
+                    },
+                    body: formData.toString(),
+                });
+
+                if (!response.ok) {
+                    throw new Error('Network response was not ok');
+                }
+
+                const responseData = await response.json();
+                const data = responseData.response.Employees;
+                setSpoc(data);
+            }
+        } catch (error) {
+            console.error('Error fetching Spocs:', error);
+        }
+    };
+
+    const spocOptions = spoc.map((spoc) => ({
+        value: spoc.id,
+        label: `${spoc.user_name} (${spoc.user_cid})`,
+    }));
     const [employee, setEmployee] = useState<Employee[]>([]);
     useEffect(() => {
         EmployeeData();
@@ -384,7 +482,7 @@ const Taxi: React.FC = () => {
             // console.error('Error fetching data');
         }
     };
-    const spocOptions = employee.map((Employee) => ({
+    const EmployeeOptions = employee.map((Employee) => ({
         value: Employee.id,
         label: `${Employee.people_name} (${Employee.people_cid})`,
     }));
@@ -866,7 +964,7 @@ const Taxi: React.FC = () => {
         const sortedData = [...unpaidRecords].sort((a, b) =>
             new Date(b.booking_date).getTime() - new Date(a.booking_date).getTime()
         );
-        setUnbilledRecordsData(sortedData.slice(0, pageSize));
+        setUnpaidRecords(sortedData.slice(0, pageSize));
     }, [unpaidRecords]);
 
     useEffect(() => {
@@ -1301,194 +1399,197 @@ const Taxi: React.FC = () => {
         }
     };
 
-      //Approve on behalf of approver
-      const [BookingId, setBookingId] = useState<RowData | null>(null);
-      const handleapprove = (rowData: RowData) => {
-          setBookingId(rowData);
-          setModal4(true);
-      }
-      const Approve = async (rowData: RowData) => {
-          const { reference_no: referenceNo, id: bookingid } = rowData;
-          if (!InputValues.admin_approver_reason.trim()) {
-              Swal.fire({
-                  // title: 'Error',
-                  title: 'aprrove reason is required',
-                  confirmButtonColor: '#d33',
-                  // icon: 'error',
-                  customClass: 'sweet-alerts',
-              });
-              return; // Exit if the comment is empty
-          }
-          try {
-              if (access_token) {
-                  const formData = new URLSearchParams();
-                  formData.append('access_token', access_token);
-                  formData.append('booking_id', bookingid);
-                  formData.append('admin_approver_reason', InputValues.admin_approver_reason);
-                  const confirmation = await Swal.fire({
-                      title: 'Approve Booking',
-                      // text: 'Are you sure you want to approve this taxi booking?',
-                      html: `<span style="color: green;">Are you sure you want to approve this taxi booking on behalf of approver?</span><br/><span style="color:blue;">Booking ID: ${referenceNo}</span>`,
-                      showCancelButton: true,
-                      confirmButtonColor: '#008000',
-                      cancelButtonColor: '#3085d6',
-                      confirmButtonText: 'Yes!',
-                      customClass: 'sweet-alerts',
-                  });
-                  setModal4(false);
-                  if (confirmation.isConfirmed) {
-                      const response = await fetch(`${API_BASE_URL}/taxis/acceptAuthAdminBooking`, {
-                          method: 'POST',
-                          headers: {
-                              'Content-Type': 'application/x-www-form-urlencoded',
-                          },
-                          body: formData.toString(),
-                      });
-                      const data = await response.json();
-                      
-                      if (response.ok && data.success === '1') {
-                          Swal.fire({
-                              title: 'Booking Approved',
-                              html: `<span style="color: green;">The booking has been successfully approved</span><br/><span style="color:blue;">Booking ID: ${referenceNo}</span>`,
-  
-                              icon: 'success',
-                              customClass: 'sweet-alerts',
-                          }).then((result) => {
+    //Approve on behalf of approver
+    const [BookingId, setBookingId] = useState<RowData | null>(null);
+    const handleapprove = (rowData: RowData) => {
+        setBookingId(rowData);
+        setModal4(true);
+    }
+    const Approve = async (rowData: RowData) => {
+        const { reference_no: referenceNo, id: bookingid } = rowData;
+        if (!InputValues.admin_approver_reason.trim()) {
+            Swal.fire({
+                // title: 'Error',
+                title: 'approve reason is required',
+                confirmButtonColor: '#d33',
+                // icon: 'error',
+                customClass: 'sweet-alerts',
+            });
+            return; // Exit if the comment is empty
+        }
+        try {
+            if (access_token) {
+                const formData = new URLSearchParams();
+                formData.append('access_token', access_token);
+                formData.append('booking_id', bookingid);
+                formData.append('admin_approver_reason', InputValues.admin_approver_reason);
+                const confirmation = await Swal.fire({
+                    title: 'Approve Booking',
+                    // text: 'Are you sure you want to approve this taxi booking?',
+                    html: `<span style="color: green;">Are you sure you want to approve this taxi booking on behalf of approver?</span><br/><span style="color:blue;">Booking ID: ${referenceNo}</span>`,
+                    showCancelButton: true,
+                    confirmButtonColor: '#008000',
+                    cancelButtonColor: '#3085d6',
+                    confirmButtonText: 'Yes!',
+                    customClass: 'sweet-alerts',
+                });
+                setModal4(false);
+                if (confirmation.isConfirmed) {
+                    const response = await fetch(`${API_BASE_URL}/taxis/acceptAuthAdminBooking`, {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/x-www-form-urlencoded',
+                        },
+                        body: formData.toString(),
+                    });
+                    const data = await response.json();
+
+                    if (response.ok && data.success === '1') {
+                        Swal.fire({
+                            title: 'Booking Approved',
+                            html: `<span style="color: green;">The booking has been successfully approved</span><br/><span style="color:blue;">Booking ID: ${referenceNo}</span>`,
+
+                            icon: 'success',
+                            customClass: 'sweet-alerts',
+                        }).then((result) => {
                             if (result.isConfirmed) {
                                 window.location.reload();
-                                 // Reload the page after the user clicks "OK"
+                                // Reload the page after the user clicks "OK"
                             }
                         });
-                          setVisibleButtons((prevState) => ({
-                              ...prevState,
-                              [referenceNo]: true,
-                          }));
-                          // Optionally, update comments or other UI elements
-                      } else {
-                          Swal.fire('Error!', 'There was an error approving the booking.', 'error');
-                      }
-                  }
-              }
-          } catch (error) {
-              // console.error('Error fetching additional data:', error);
-          }
-      };
+                        setVisibleButtons((prevState) => ({
+                            ...prevState,
+                            [referenceNo]: true,
+                        }));
+                        // Optionally, update comments or other UI elements
+                    } else {
+                        Swal.fire('Error!', 'There was an error approving the booking.', 'error');
+                    }
+                }
+            }
+        } catch (error) {
+            // console.error('Error fetching additional data:', error);
+        }
+    };
 
-      const [RejectRowData, setRejectRowData] = useState<RowData | null>(null);
-      const handleAdminReject = (rowData: RowData) => {
-          setRejectRowData(rowData); // Store the rowData in state
-          setCancelPreview(true); // Open the modal
-      };
-      //canncel Booking
-      const [cancelledIds, setCancelledIds] = useState<string[]>([]);
-  
-      const AdminReject = async (rowData: any) => {
-          const { reference_no: referenceNo } = rowData;
-          if (!InputValues.reason_cancel.trim()) {
-              Swal.fire({
-                  // title: 'Error',
-                  title: 'Rejection reason is required',
-                  confirmButtonColor: '#d33',
-                  // icon: 'error',
-                  customClass: 'sweet-alerts',
-              });
-              return; // Exit if the comment is empty
-          }
-          try {
-              if (access_token) {
-                  const reference_no = rowData.reference_no;
-                  const id = rowData.id;
-                  const send_sms = '1';
-                  const send_email = '1';
-                  const formData = new URLSearchParams();
-                  formData.append('access_token', access_token);
-                  formData.append('booking_id', id);
-                  // formData.append('send_sms', send_sms);
-                  // formData.append('send_email', send_email);
-                  formData.append('reason_cancel', InputValues.reason_cancel);
-  
-                  // Show confirmation dialog
-                  const confirmation = await Swal.fire({
-                      title: 'Reject Booking',
-                      html: `<span style="color: red;">Are you sure you want to reject this taxi booking?</span><br/><strong>Booking ID: ${reference_no}</strong>`,
-                      // icon: 'warning',
-                      showCancelButton: true,
-                      confirmButtonColor: '#d33',
-                      cancelButtonColor: '#3085d6',
-                      confirmButtonText: 'Yes, Reject it!',
-                      customClass: 'sweet-alerts',
-                  });
-  
-  
-                  if (confirmation.isConfirmed) {
-                      // Proceed with cancellation
-  
-                      const response = await fetch(`${API_BASE_URL}/taxis/rejectAuthAdminBooking`, {
-                          method: 'POST',
-                          headers: {
-                              'Content-Type': 'application/x-www-form-urlencoded',
-                          },
-                          body: formData.toString(),
-                      });
-  
-                      const data = await response.json();
-  
-                      // console.log(data);
-                      if (response.ok && data.success == '1') {
-                          setCancelPreview(false);
-  
-                          Swal.fire({
-                              title: 'Booking Rejected',
-                              html: `<span style="color: red;">The booking has been successfully rejected</span><br/><strong>Booking ID: ${reference_no}</strong>`,
-                              iconHtml: '<i class="fa fa-check" style="font-size: 2rem; color: red;"></i>', // Custom check icon in red
-                              customClass: {
-                                  popup: 'sweet-alerts',
-                                  icon: 'no-circle', // Custom class for further styling
-                              },
-                              didOpen: () => {
-                                  // This will target the icon container (not the icon itself) if necessary
-                                  const iconElement = document.querySelector('.swal2-icon.no-circle') as HTMLElement;
-                                  if (iconElement) {
-                                      iconElement.style.borderColor = 'red'; // Set the border color of the icon
-                                  }
-                              },
-                          }).then(() => {
-                              location.reload(); // Reload the page after clicking OK
-                          });
-                          // Update UI to reflect cancellation
-                          setCancelledIds((prevIds) => [...prevIds, id]);
-                      } else {
-                          // Handle error or display error message
-                          Swal.fire({
-                              title: 'Time Limit Exceeded',
-  
-                              text: 'You can no longer reject the booking as the time limit has passed..',
-                              icon: 'error',
-                              customClass: 'sweet-alerts',
-                          });
-                      }
-                  }
-              }
-          } catch (error) {
-              console.error('Error cancelling booking:', error);
-              // Handle error, e.g., display a generic error message
-              Swal.fire({
-                  title: 'Error',
-                  text: 'An error occurred while processing your request. Please try again later.',
-                  icon: 'error',
-                  customClass: 'sweet-alerts',
-              });
-          }
-      };
+    const [RejectRowData, setRejectRowData] = useState<RowData | null>(null);
+    const handleAdminReject = (rowData: RowData) => {
+        setRejectRowData(rowData); // Store the rowData in state
+        setCancelPreview(true); // Open the modal
+    };
+    //canncel Booking
+    const [cancelledIds, setCancelledIds] = useState<string[]>([]);
+
+    const AdminReject = async (rowData: any) => {
+        const { reference_no: referenceNo } = rowData;
+        if (!InputValues.reason_cancel.trim()) {
+            Swal.fire({
+                // title: 'Error',
+                title: 'Rejection reason is required',
+                confirmButtonColor: '#d33',
+                // icon: 'error',
+                customClass: 'sweet-alerts',
+            });
+            return; // Exit if the comment is empty
+        }
+        try {
+            if (access_token) {
+                const reference_no = rowData.reference_no;
+                const id = rowData.id;
+                const send_sms = '1';
+                const send_email = '1';
+                const formData = new URLSearchParams();
+                formData.append('access_token', access_token);
+                formData.append('booking_id', id);
+                // formData.append('send_sms', send_sms);
+                // formData.append('send_email', send_email);
+                formData.append('reason_cancel', InputValues.reason_cancel);
+
+                // Show confirmation dialog
+                const confirmation = await Swal.fire({
+                    title: 'Reject Booking',
+                    html: `<span style="color: red;">Are you sure you want to reject this taxi booking?</span><br/><strong>Booking ID: ${reference_no}</strong>`,
+                    // icon: 'warning',
+                    showCancelButton: true,
+                    confirmButtonColor: '#d33',
+                    cancelButtonColor: '#3085d6',
+                    confirmButtonText: 'Yes, Reject it!',
+                    customClass: 'sweet-alerts',
+                });
+
+
+                if (confirmation.isConfirmed) {
+                    // Proceed with cancellation
+
+                    const response = await fetch(`${API_BASE_URL}/taxis/rejectAuthAdminBooking`, {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/x-www-form-urlencoded',
+                        },
+                        body: formData.toString(),
+                    });
+
+                    const data = await response.json();
+
+                    // console.log(data);
+                    if (response.ok && data.success == '1') {
+                        setCancelPreview(false);
+
+                        Swal.fire({
+                            title: 'Booking Rejected',
+                            html: `<span style="color: red;">The booking has been successfully rejected</span><br/><strong>Booking ID: ${reference_no}</strong>`,
+                            iconHtml: '<i class="fa fa-check" style="font-size: 2rem; color: red;"></i>', // Custom check icon in red
+                            customClass: {
+                                popup: 'sweet-alerts',
+                                icon: 'no-circle', // Custom class for further styling
+                            },
+                            didOpen: () => {
+                                // This will target the icon container (not the icon itself) if necessary
+                                const iconElement = document.querySelector('.swal2-icon.no-circle') as HTMLElement;
+                                if (iconElement) {
+                                    iconElement.style.borderColor = 'red'; // Set the border color of the icon
+                                }
+                            },
+                        }).then(() => {
+                            location.reload(); // Reload the page after clicking OK
+                        });
+                        // Update UI to reflect cancellation
+                        setCancelledIds((prevIds) => [...prevIds, id]);
+                    } else {
+                        // Handle error or display error message
+                        Swal.fire({
+                            title: 'Time Limit Exceeded',
+
+                            text: 'You can no longer reject the booking as the time limit has passed..',
+                            icon: 'error',
+                            customClass: 'sweet-alerts',
+                        });
+                    }
+                }
+            }
+        } catch (error) {
+            console.error('Error cancelling booking:', error);
+            // Handle error, e.g., display a generic error message
+            Swal.fire({
+                title: 'Error',
+                text: 'An error occurred while processing your request. Please try again later.',
+                icon: 'error',
+                customClass: 'sweet-alerts',
+            });
+        }
+    };
 
     const handleClear = () => {
         setModal5(false);
         setModal1(false);
         setModal2(false);
+        setModal3(false);
         setModal4(false);
         setCancelPreview(false)
         setInputValues({
             id: '',
+            spoc_id: '',
+            spoc_id1: '',
             fromdate: '',
             todate: '',
             bookingtype: '',
@@ -1498,10 +1599,15 @@ const Taxi: React.FC = () => {
             Comment: '',
             reference_no: '',
             date: '',
-            admin_approver_reason:'',
+            admin_approver_reason: '',
             pickup_location: '',
             spoc_name: '',
-            reason_cancel:''
+            reason_cancel: '',
+            AssCode: '',
+            fromdate1: '',
+            todate1: '',
+            Data1: '',
+            people_id1: ''
         });
     };
     const handleDownload = (value: any) => {
@@ -1616,10 +1722,10 @@ const Taxi: React.FC = () => {
                                                 <button type="button" className="btn btn-danger danger test2" onClick={() => handleClear()}>
                                                     Cancel
                                                 </button>
-                                                <button type="submit" className="btn btn-success success test2 ltr:ml-4 rtl:mr-4"  onClick={() => {
+                                                <button type="submit" className="btn btn-success success test2 ltr:ml-4 rtl:mr-4" onClick={() => {
                                                     if (BookingId) {
                                                         Approve(BookingId);
-                                                   }
+                                                    }
                                                 }}>
                                                     Approve
                                                 </button>
@@ -1759,36 +1865,6 @@ const Taxi: React.FC = () => {
                                                         required
                                                     />
                                                 </div>
-                                                <div className="flex flex-row items-center w-full gap-6 sm:gap-4 employees">
-                                                    <label htmlFor="horizontalAssessmentCode" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                                        Select Employee
-                                                    </label>
-
-                                                    <Select
-                                                        id="horizontalSpocid"
-                                                        className="Select input"
-                                                        options={spocOptions} // Use `options` for react-select
-                                                        onChange={(selectedOption: any) => handleInputChange('id', selectedOption ? selectedOption.value : InputValues.id)}
-                                                        isClearable // For react-select, use `isClearable`
-                                                        required
-                                                    />
-                                                </div>
-                                                {has_assessment_codes && (
-                                                    <div className="flex flex-row items-center w-full gap-4">
-                                                        <label htmlFor="horizontalAssessmentCode" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                                            Select Assessment
-                                                        </label>
-                                                      
-                                                        <Select
-                                                            id="horizontalSpocid"
-                                                            className="Select input"
-                                                            options={assessments} // Use `options` for react-select
-                                                            onChange={(selectedassessment: any) => handleInputChange('id', selectedassessment ? selectedassessment.value : InputValues.id)}
-                                                            isClearable // For react-select, use `isClearable`
-                                                            required
-                                                        />
-                                                    </div>
-                                                )}
                                                 <div className="flex flex-row items-center w-full gap-6 sm:gap-4">
                                                     <label htmlFor="horizontalAssessmentCode" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                                         Select Date
@@ -1805,6 +1881,62 @@ const Taxi: React.FC = () => {
                                                         <option value="service_date">Service Date</option>
                                                     </select>
                                                 </div>
+                                                <div className="flex flex-row items-center w-full gap-6 sm:gap-4 employees">
+                                                    <label htmlFor="horizontalAssessmentCode" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                                        Select Employee
+                                                    </label>
+
+                                                    <Select
+                                                        id="horizontalSpocid"
+                                                        className="Select input"
+                                                        options={EmployeeOptions} // Use `options` for react-select
+                                                        onChange={(selectedOption: any) => handleInputChange('id', selectedOption ? selectedOption.value : InputValues.id)}
+                                                        isClearable // For react-select, use `isClearable`
+                                                    // required
+                                                    />
+                                                </div>
+                                                <div className="flex flex-row items-center w-full gap-6 sm:gap-4  ">
+                                                    <label htmlFor="horizontalSpocid" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                                        Select Spoc
+                                                    </label>
+                                                    <Select
+                                                        id="horizontalSpocid"
+                                                        className="Select input"
+                                                        options={spocOptions}
+                                                        onChange={(selectedOption: any) => handleInputChange('spoc_id', selectedOption?.value || InputValues.spoc_id)}
+                                                        // value={spocOptions.find((option) => option.value.toString() === InputValues.spoc_name)}
+                                                        menuPlacement='auto'
+                                                        isClearable
+                                                    // required
+                                                    />
+                                                </div>
+
+                                                <div className="flex flex-row items-center w-full gap-4">
+                                                    <label htmlFor="horizontalAssessmentCode" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                                        Project Code
+                                                    </label>
+                                                    <input
+                                                        id="horizontalCode_desc"
+                                                        type="text"
+                                                        className="form-input"
+                                                        placeholder='Enter Project code'
+                                                        value={InputValues.Assessment_code}
+                                                        onChange={(e) => handleInputChange('Assessment_code', e.target.value)}
+                                                        autoComplete='off'
+                                                    // min={minDate}
+                                                    // required
+                                                    />
+                                                    {/* <Select
+                                                            id="horizontalSpocid"
+                                                            className="Select input"
+                                                            options={assessments} // Use `options` for react-select
+                                                            onChange={(selectedassessment: any) => handleInputChange('id', selectedassessment ? selectedassessment.value : InputValues.id)}
+                                                            isClearable // For react-select, use `isClearable`
+                                                            // required
+                                                        /> */}
+                                                </div>
+
+
 
 
                                                 {error && <div className="text-red-500">{error}</div>}
@@ -2014,6 +2146,148 @@ const Taxi: React.FC = () => {
                     </Dialog>
                 </Transition>
             </div>
+            <div className="mb-5">
+                <Transition appear show={modal3} as={Fragment}>
+                    <Dialog as="div" open={modal3} onClose={() => setModal3(true)}>
+                        <Transition.Child
+                            as={Fragment}
+                            enter="ease-out duration-300"
+                            enterFrom="opacity-0"
+                            enterTo="opacity-100"
+                            leave="ease-in duration-200"
+                            leaveFrom="opacity-100"
+                            leaveTo="opacity-0"
+                        >
+                            <div className="fixed inset-0" />
+                        </Transition.Child>
+                        <div className="fixed inset-0 z-[999] overflow-y-auto bg-[black]/60">
+                            <div className="flex min-h-screen items-start justify-center px-4" style={{ width: '30%', margin: 'auto' }}>
+                                <Transition.Child
+                                    as={Fragment}
+                                    enter="ease-out duration-300"
+                                    enterFrom="opacity-0 scale-95"
+                                    enterTo="opacity-100 scale-100"
+                                    leave="ease-in duration-200"
+                                    leaveFrom="opacity-100 scale-100"
+                                    leaveTo="opacity-0 scale-95"
+                                >
+                                    <Dialog.Panel as="div" className="panel my-8 w-full max-w-lg overflow-hidden rounded-lg border-0 p-0 text-black dark:text-white-dark">
+                                        <div className="flex items-center justify-between bg-[#fbfbfb] px-5 py-3 dark:bg-[#121c2c]">
+                                            <div className="text-sm font-bold">Download Report</div>
+                                            <button type="button" className="text-white-dark hover:text-dark" style={{ color: 'red' }} onClick={handleClear}>
+                                                <IconX />
+                                            </button>
+                                        </div>
+                                        <div className="p-5">
+                                            <form className="space-y-2 center" onSubmit={handleDownloadClick2}>
+                                                <div className="flex flex-row items-center w-full gap-6 sm:gap-4">
+                                                    <label htmlFor="horizontalAssessmentCode" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                                        From Date
+                                                    </label>
+                                                    <input
+                                                        id="horizontalAssessmentCode"
+                                                        type="date"
+                                                        value={InputValues.fromdate1}
+                                                        onChange={(e) => handleInputChange('fromdate1', e.target.value)}
+                                                        className="form-input"
+                                                        required
+                                                    />
+                                                </div>
+                                                <div className="flex flex-row items-center w-full gap-6 sm:gap-4">
+                                                    <label htmlFor="horizontalAssessmentCode" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                                        To Date
+                                                    </label>
+                                                    <input
+                                                        id="horizontalCode_desc"
+                                                        type="date"
+                                                        className="form-input"
+                                                        value={InputValues.todate1}
+                                                        onChange={(e) => handleInputChange('todate1', e.target.value)}
+                                                        min={minDate}
+                                                        required
+                                                    />
+                                                </div>
+                                                <div className="flex flex-row items-center w-full gap-6 sm:gap-4">
+                                                    <label htmlFor="horizontalAssessmentCode" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                                        Select Date
+                                                    </label>
+                                                    <select
+                                                        id="ctnSelect1"
+                                                        className="form-select text-white-dark"
+                                                        value={InputValues.Data1}
+                                                        onChange={(e) => handleInputChange('Data1', e.target.value)}
+                                                        required
+                                                    >
+                                                        <option value="">--Select By--</option>
+                                                        <option value="booking_date">Booking Date</option>
+                                                        <option value="service_date">Service Date</option>
+                                                    </select>
+                                                </div>
+                                                <div className="flex flex-row items-center w-full gap-6 sm:gap-4 employees">
+                                                    <label htmlFor="horizontalAssessmentCode" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                                        Select Employee
+                                                    </label>
+
+                                                    <Select
+                                                        id="horizontalSpocid"
+                                                        className="Select input"
+                                                        options={EmployeeOptions} // Use `options` for react-select
+                                                        onChange={(selectedOption: any) => handleInputChange('people_id1', selectedOption ? selectedOption.value : InputValues.people_id1)}
+                                                        isClearable // For react-select, use `isClearable`
+                                                    // required
+                                                    />
+                                                </div>
+                                                <div className="flex flex-row items-center w-full gap-6 sm:gap-4 ">
+                                                    <label htmlFor="horizontalSpocid" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                                        Select Spoc
+                                                    </label>
+                                                    <Select
+                                                        id="horizontalSpocid"
+                                                        className="Select input"
+                                                        options={spocOptions}
+                                                        onChange={(selectedOption: any) => handleInputChange('spoc_id1', selectedOption?.value || InputValues.spoc_id1)}
+                                                        // value={spocOptions.find((option) => option.value.toString() === inputValues.spoc_name)}
+                                                        menuPlacement='auto'
+                                                        isClearable
+                                                    // required
+                                                    />
+                                                </div>
+
+                                                <div className="flex flex-row items-center w-full gap-4">
+                                                    <label htmlFor="horizontalAssessmentCode" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                                        Project code
+                                                    </label>
+                                                    <input
+                                                        id="ctnSelect1"
+                                                        type='text'
+                                                        className="form-input text-white-dark"
+                                                        placeholder='Enter Assessment Code'
+                                                        value={InputValues.AssCode}
+                                                        onChange={(e) => handleInputChange('AssCode', e.target.value)}
+
+                                                    />
+                                                </div>
+
+
+
+                                                {error && <div className="text-red-500">{error}</div>}
+                                                <div className="mt-8 flex items-center justify-end">
+                                                    <button type="button" className="btn btn-danger danger test2" onClick={handleClear}>
+                                                        Close
+                                                    </button>
+                                                    <button type="submit" className="btn btn-primary button_color test2 ltr:ml-4 rtl:mr-4">
+                                                        Download Report
+                                                    </button>
+                                                </div>
+                                            </form>
+                                        </div>
+                                    </Dialog.Panel>
+                                </Transition.Child>
+                            </div>
+                        </div>
+                    </Dialog>
+                </Transition>
+            </div>
             {/* {loading ? ( 
                 <div className="loader custom-loader item-center justify-center">
                     <IconLoader className="w-full h-12 animate-[spin_2s_linear_infinite] inline-block align-middle ltr:ml-2 rtl:mr-2 shrink-0" />
@@ -2023,15 +2297,15 @@ const Taxi: React.FC = () => {
                 <div className="flex  flex-col mb-5 gap-5 mt-6">
                     <div className="ltr:ml-auto rtl:mr-auto grid gap-4 grid-cols-1 sm:grid-cols-2 md:grid-cols-2 lg:grid-cols-2">
                         {download === '2' ? (
-                            <form onSubmit={handleDownloadClick2}>
-                                <button
-                                    type="submit"
-                                    className="btn btn-success test2 button_color custom-size-btn"
-                                    disabled={buttonDisabled} // Disable button based on state
-                                >
-                                    Download&nbsp;Invoice&nbsp;Report
-                                </button>
-                            </form>
+                            <button
+                                type="submit"
+                                className="btn btn-success test2 button_color custom-size-btn"
+                                onClick={() => setModal3(true)}
+                                disabled={buttonDisabled} // Disable button based on state
+                            >
+                                Download&nbsp;Invoice&nbsp;Report
+                            </button>
+
                         ) : (
                             <button
                                 className="btn btn-success test2 button_color custom-size-btn"
@@ -2404,79 +2678,79 @@ const Taxi: React.FC = () => {
                                                         },
                                                         ...(has_admin_approve == "1"
                                                             ? [
-                                                        {
-                                                            accessor: 'Approve',
-                                                            title: 'Approve On Behalf of Approver',
-                                                            sortable: false,
-                                                            render: (rowData:any) => {
-                                                                const isMobileView = window.innerWidth <= 768;
-                                                                const approvebutton = (rowData:RowData) => {
-                                                                    const isJourney = rowData.journey_id;
-                                                                    if (isJourney !== '0') {
-                                                                        return <div className='text-green-500' style={{fontSize:'11px'}}>Approve from Trip Bookings</div>;
-                                                                      }
-                                                                    if (rowData.status_company == 'Pending | Approver' && isJourney == '0') {
-                                                                        return <button className="btn btn-success datatable-icon success" onClick={() => handleapprove(rowData)} > Approve </button>
-                                                                    }
-                                                                }
-                                                                if (isMobileView) {
-                                                                    return (
-                                                                        <div className="table-row">
-                                                                            <span className="label">Approve On Behalf of Approver</span>
-                                                                            <span className="data ">
-                                                                               {approvebutton(rowData)}
-                                                                            </span>
-                                                                        </div>
-                                                                    );
-                                                                } else {
-                                                                    return (
-                                                                        <div>
-                                                                            <center>
-                                                                               {approvebutton(rowData)}
-                                                                            </center>
-                                                                        </div>
-                                                                    );
-                                                                }
-                                                            },
-                                                        },
-                                                        {
-                                                            accessor: 'Reject_booking',
-                                                            title: 'Reject On Behalf of Approver',
-                                                            sortable: false,
-                                                            render: (rowData: any) => {
-                                                                const isMobileView = window.innerWidth <= 768;
-                                                                const Rejectbooking = () => {
-                                                                    const id = rowData.id;
-                                                                    const isCancelled = cancelledIds.includes(id);
-                                                                    const { journey_id } = rowData;
-                                                                    if (journey_id !== '0') {
-                                                                        return <div className='text-red-500' style={{ fontSize: '11px' }}>Reject from Trip Bookings</div>;
-                                                                    }
-                                                                    if (rowData.status_taxivaxi === 'Accepted') {
-                                                                        return null; // Hide the Cancel button
-                                                                    }
-                                                                    return isCancelled ? (
-                                                                        <p style={{ color: 'red' }}>Rejected</p>
-                                                                    ) : (
-                                                                        <button className="btn btn-danger datatable-icon danger" onClick={() => handleAdminReject(rowData)}>
-                                                                            Reject
-                                                                        </button>
-                                                                    );
-                                                                };
-                                                                if (isMobileView) {
-                                                                    return (
-                                                                        <div className="table-row">
-                                                                            <span className="label">Reject On Behalf of Approver</span>
-                                                                            <span className="data">{Rejectbooking()}</span>
-                                                                        </div>
-                                                                    );
-                                                                } else {
-                                                                    return Rejectbooking(); // or return an empty string, or a different JSX element
-                                                                }
-                                                            },
-                                                        },
-                                                    ]
-                                                    :[]),
+                                                                {
+                                                                    accessor: 'Approve',
+                                                                    title: 'Approve On Behalf of Approver',
+                                                                    sortable: false,
+                                                                    render: (rowData: any) => {
+                                                                        const isMobileView = window.innerWidth <= 768;
+                                                                        const approvebutton = (rowData: RowData) => {
+                                                                            const isJourney = rowData.journey_id;
+                                                                            if (isJourney !== '0') {
+                                                                                return <div className='text-green-500' style={{ fontSize: '11px' }}>Approve from Trip Bookings</div>;
+                                                                            }
+                                                                            if (rowData.status_company == 'Pending | Approver' && isJourney == '0') {
+                                                                                return <button className="btn btn-success datatable-icon success" onClick={() => handleapprove(rowData)} > Approve </button>
+                                                                            }
+                                                                        }
+                                                                        if (isMobileView) {
+                                                                            return (
+                                                                                <div className="table-row">
+                                                                                    <span className="label">Approve On Behalf of Approver</span>
+                                                                                    <span className="data ">
+                                                                                        {approvebutton(rowData)}
+                                                                                    </span>
+                                                                                </div>
+                                                                            );
+                                                                        } else {
+                                                                            return (
+                                                                                <div>
+                                                                                    <center>
+                                                                                        {approvebutton(rowData)}
+                                                                                    </center>
+                                                                                </div>
+                                                                            );
+                                                                        }
+                                                                    },
+                                                                },
+                                                                {
+                                                                    accessor: 'Reject_booking',
+                                                                    title: 'Reject On Behalf of Approver',
+                                                                    sortable: false,
+                                                                    render: (rowData: any) => {
+                                                                        const isMobileView = window.innerWidth <= 768;
+                                                                        const Rejectbooking = () => {
+                                                                            const id = rowData.id;
+                                                                            const isCancelled = cancelledIds.includes(id);
+                                                                            const { journey_id } = rowData;
+                                                                            if (journey_id !== '0') {
+                                                                                return <div className='text-red-500' style={{ fontSize: '11px' }}>Reject from Trip Bookings</div>;
+                                                                            }
+                                                                            if (rowData.status_taxivaxi === 'Accepted') {
+                                                                                return null; // Hide the Cancel button
+                                                                            }
+                                                                            return isCancelled ? (
+                                                                                <p style={{ color: 'red' }}>Rejected</p>
+                                                                            ) : (
+                                                                                <button className="btn btn-danger datatable-icon danger" onClick={() => handleAdminReject(rowData)}>
+                                                                                    Reject
+                                                                                </button>
+                                                                            );
+                                                                        };
+                                                                        if (isMobileView) {
+                                                                            return (
+                                                                                <div className="table-row">
+                                                                                    <span className="label">Reject On Behalf of Approver</span>
+                                                                                    <span className="data">{Rejectbooking()}</span>
+                                                                                </div>
+                                                                            );
+                                                                        } else {
+                                                                            return Rejectbooking(); // or return an empty string, or a different JSX element
+                                                                        }
+                                                                    },
+                                                                },
+                                                            ]
+                                                            : []),
                                                         {
                                                             accessor: 'actions',
                                                             title: 'Details',
@@ -4619,7 +4893,7 @@ const Taxi: React.FC = () => {
                                                             sortable: true,
                                                             render: (row) => {
                                                                 const isMobileView = window.innerWidth <= 768;
-                                                                 const  displayValue = row.spoc_accept_time ? formatDate(row.spoc_accept_time) : 'NA';
+                                                                const displayValue = row.spoc_accept_time ? formatDate(row.spoc_accept_time) : 'NA';
                                                                 if (isMobileView) {
                                                                     return (
                                                                         <div className="table-row">
@@ -4638,7 +4912,7 @@ const Taxi: React.FC = () => {
                                                             sortable: true,
                                                             render: (row) => {
                                                                 const isMobileView = window.innerWidth <= 768;
-                                                                 const  displayValue = row.admin_accept_time ? formatDate(row.admin_accept_time) : 'NA';
+                                                                const displayValue = row.admin_accept_time ? formatDate(row.admin_accept_time) : 'NA';
                                                                 if (isMobileView) {
                                                                     return (
                                                                         <div className="table-row">

@@ -1,4 +1,5 @@
 import React, { Fragment, useCallback, useEffect, useRef, useState } from 'react'
+import { DragDropContext, Droppable, Draggable } from "react-beautiful-dnd";
 import { API_BASE_URL } from '../../API';
 import { Dialog, Transition } from '@headlessui/react';
 import IconX from '../../../components/Icon/IconX';
@@ -6,7 +7,7 @@ import Select, { SingleValue } from 'react-select';
 import LocalForm from './LocalBookingform';
 import Outstation from './Outstationbookingform';
 import Busform from './BusBookingform';
-import { faCheck, faDeleteLeft, faPen, faXmark } from '@fortawesome/free-solid-svg-icons';
+import { faAngleLeft, faAngleRight, faCheck, faDeleteLeft, faLeftLong, faPen, faRightLong, faXmark } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import Trainform from './TrainBookingform';
 import Hotelform from './HotelBookingform';
@@ -15,6 +16,7 @@ import { Controller, useForm } from 'react-hook-form';
 import Swal from 'sweetalert2';
 import { useNavigate } from 'react-router-dom';
 import moment from 'moment';
+import { ReactSortable } from 'react-sortablejs';
 
 interface Travelpolicy {
     taxi_budget: string;
@@ -51,7 +53,10 @@ interface FormData {
     reason_booking: string;
     ass_code: string;
 }
-
+interface ItemInterface {
+    id: string;
+    name: string;
+}
 const Masterbookingform = React.memo(() => {
     const navigate = useNavigate();
     const access_token = localStorage.getItem('access_token');
@@ -230,67 +235,90 @@ const Masterbookingform = React.memo(() => {
         }
     }, [selectedOptions, currentStep]);
 
+    const moveLeft = (index: number) => {
+        if (index === 0) return;
+        const newOptions = [...selectedOptions];
+        [newOptions[index - 1], newOptions[index]] = [newOptions[index], newOptions[index - 1]];
+        setSelectedOptions(newOptions);
+    };
 
+    const moveRight = (index: number) => {
+        if (index === selectedOptions.length - 1) return;
+        const newOptions = [...selectedOptions];
+        [newOptions[index + 1], newOptions[index]] = [newOptions[index], newOptions[index + 1]];
+        setSelectedOptions(newOptions);
+    };
 
+    const getFormName = (option: string, index: number): string => {
+        // Count how many times this option appears before the current index
+        const sameOptionsBefore = selectedOptions.slice(0, index).filter(opt => opt === option).length;
+        return `${option}_${sameOptionsBefore + 1}`;
+    };
 
+    const handleFormSave = useCallback((formName: any, data: any, activeStep: number) => {
+        setFormsData((prevFormsData) => {
+            const updated = [...prevFormsData];
 
+            // Check if there's already a form saved at activeStep
+            if (updated[activeStep]) {
+                updated[activeStep] = {
+                    formName: updated[activeStep].formName, // Keep existing form name
+                    data,
+                };
+            } else {
+                // Count existing forms with the same formName prefix
+                const count = prevFormsData.filter(form => form.formName.startsWith(formName)).length + 1;
+                const numberedFormName = `${formName}_${currentStep + 1}`;
 
-    const handleFormSave = useCallback((formName: any, data: any) => {
-        const count = formsData.filter((form) => form.formName.startsWith(formName)).length + 1;
+                // Insert new entry at the correct step index
+                updated[activeStep] = {
+                    formName: numberedFormName,
+                    data,
+                };
+            }
 
-        // Construct unique form name like local_1, local_2, etc.
-        const numberedFormName = `${formName}_${count}`;
-        const newFormEntry = {
-            formName: numberedFormName,
-            data,
-        };
-
-        setFormsData((prev) => [...prev, newFormEntry]);
+            return updated;
+        });
 
         setSavedstep((prev) => ({
             ...prev,
-            [currentStep]: true,
+            [activeStep]: true,
         }));
 
         setCompletedSteps((prev) => ({
             ...prev,
-            [currentStep]: true,
+            [activeStep]: true,
         }));
 
-
-        // Check if the current step is the last one
-        const isLastStep = currentStep === selectedOptions.length - 1;
+        const isLastStep = activeStep === selectedOptions.length - 1;
 
         if (isLastStep) {
-            // Handle form submission directly
-            validate();
+            validate(); // Submit
         } else {
-            // Move to the next uncompleted form
             const nextUncompletedStep = selectedOptions.findIndex(
-                (_, index) => !completedSteps[index] && index > currentStep
+                (_, index) => !completedSteps[index] && index > activeStep
             );
 
             if (nextUncompletedStep !== -1) {
                 setCurrentStep(nextUncompletedStep);
             } else {
-                // If no uncompleted steps, move to the next form
-                setCurrentStep(currentStep + 1);
+                setCurrentStep(activeStep + 1);
             }
         }
-
     }, [formsData, currentStep, selectedOptions, completedSteps]);
 
+    console.log(formsData)
     const currentFormKey = selectedOptions[currentStep]?.toLowerCase();
 
     const currentFormEntry = formsData[currentStep];
     const currentFormData = currentFormEntry?.data || {};
     const BookingForms: any = {
-        Local: () => <LocalForm OnSave={handleFormSave} defaultData={currentFormData} />,
-        Outstation: () => <Outstation OnSave={handleFormSave} defaultData={currentFormData} />,
-        Bus: () => <Busform OnSave={handleFormSave} defaultData={currentFormData} />,
-        Train: () => <Trainform OnSave={handleFormSave} defaultData={currentFormData} />,
-        Hotel: () => <Hotelform OnSave={handleFormSave} defaultData={currentFormData} />,
-        Flight: () => <Flightform OnSave={handleFormSave} defaultData={currentFormData} />,
+        Local: () => <LocalForm OnSave={handleFormSave} defaultData={currentFormData} currentStep={currentStep} />,
+        Outstation: () => <Outstation OnSave={handleFormSave} defaultData={currentFormData} currentStep={currentStep} />,
+        Bus: () => <Busform OnSave={handleFormSave} defaultData={currentFormData} currentStep={currentStep} />,
+        Train: () => <Trainform OnSave={handleFormSave} defaultData={currentFormData} currentStep={currentStep} />,
+        Hotel: () => <Hotelform OnSave={handleFormSave} defaultData={currentFormData} currentStep={currentStep} />,
+        Flight: () => <Flightform OnSave={handleFormSave} defaultData={currentFormData} currentStep={currentStep} />,
     };
 
 
@@ -374,7 +402,7 @@ const Masterbookingform = React.memo(() => {
             const newEntry = { ...entry };
             if (newEntry.formName && newEntry.formName.includes("Hotel") && newEntry.data) {
                 const fields = ['check_in', 'check_out'];
-                console.log()
+                // console.log()
                 fields.forEach((field) => {
                     if (newEntry.data[field]) {
                         try {
@@ -492,7 +520,7 @@ const Masterbookingform = React.memo(() => {
                 if (response.ok && data.success === '1') {
                     const message = data.response.Message;
                     // console.log(message);
-                    localStorage.removeItem('Journey_Date')
+                    // localStorage.removeItem('Journey_Date')
                     navigate('/Employee/UnifiedBooking', { state: { message, selectedIndex: 1 } });
                 } else {
                     const message2 = data.error;
@@ -585,14 +613,16 @@ const Masterbookingform = React.memo(() => {
     }
 
     function formatHotelDateTime(dateTimeString: any) {
+        if(dateTimeString){
         const [datePart, timePart, ampm] = dateTimeString.split(' ');
-
+        
         const [day, month, year] = datePart.split('-');
         const monthNames = ["Jan", "Feb", "Mar", "Apr", "May", "Jun",
             "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
         const monthName = monthNames[parseInt(month, 10) - 1];
 
         return `${day} ${monthName} ${year} | ${timePart} ${ampm}`;
+        }
     }
 
     const capitalizeFirstLetter = (text: string | null | undefined) => {
@@ -697,15 +727,17 @@ const Masterbookingform = React.memo(() => {
                                                                         </span>
                                                                     </td>
                                                                 </tr>
-                                                                {Data.formName.includes('local') && (
+                                                                {Data.formName.includes('Local') && (
                                                                     <tr>
                                                                         <td className="mb-2 mr-2 preview text-xs "> <strong>Pickup Location :</strong> {Data.data.pickupLocation}</td>
+                                                                        <td className="mb-2 mr-2 preview text-xs "> <strong>Drop Location :</strong> {Data.data.dropLocation || 'NA'}</td>
                                                                         <td colSpan={2} className="mb-2 mr-2 preview text-xs "><strong>Pickup Date :</strong> {formatDatePreivew(Data.data.pickupDateTime)}</td>
                                                                     </tr>
                                                                 )}
                                                                 {Data.formName.includes('Outstation') && (
                                                                     <tr>
                                                                         <td className="mb-2 mr-2 preview text-xs "> <strong>Pickup Location :</strong> {Data.data.pickupLocation}</td>
+                                                                        <td className="mb-2 mr-2 preview text-xs "> <strong>Drop Location :</strong> {Data.data.dropLocation}</td>
                                                                         <td colSpan={2} className="mb-2 mr-2 preview text-xs "><strong>Pickup Date :</strong> {formatDatePreivew(Data.data.pickupDateTime)}</td>
                                                                     </tr>
                                                                 )}
@@ -962,7 +994,7 @@ const Masterbookingform = React.memo(() => {
             <div className='panel'>
                 <>
                     <div className='flex justify-center '>
-                        <h5 className="heading_text font-bold dark:text-white-light ml-2">ADD UNIFIED BOOKING</h5>
+                        <h5 className="heading_text font-bold dark:text-white-light ml-2">ADD TRIP BOOKING</h5>
                     </div>
                     <form className="p-6 bg-white space-y-6">
 
@@ -1096,7 +1128,7 @@ const Masterbookingform = React.memo(() => {
                             {has_assessment_codes ? (
                                 <div className="flex flex-row items-center w-full gap-4 ">
                                     <label htmlFor="horizontalEmail" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                        Assessment Code<span className='text-red-500'>*</span>
+                                        Project Code<span className='text-red-500'>*</span>
                                     </label>
                                     <div className="sm:flex-row flex-col center w-full">
                                         <Controller
@@ -1227,27 +1259,94 @@ const Masterbookingform = React.memo(() => {
                                 </select>
 
                                 <div className="flex items-center ml-6 gap-2">
-                                    {selectedOptions.map((opt, index) => (
-                                        <div
-                                            key={index}
-                                            className={`flex items-center text-gray-800 px-3 py-1 rounded-full ${currentStep === index ? 'bg-blue-100 border border-blue-500 font-semibold' : ''}`}
-                                        >
-                                            <span className="cursor-pointer">{opt}</span>
+                                 
+                                    <ReactSortable
+                                        list={selectedOptions.map((name, idx) => ({ id: String(idx), name }))}
+                                        setList={(newList) => {
+                                            const newNames = newList.map((item) => item.name);
+                                            const prevNames = [...selectedOptions];
 
-                                            <button
-                                                type="button"
-                                                className="ml-2 font-bold"
-                                                onClick={() => handleRemove(index)}
-                                                style={{ color: 'red' }}
+                                            setSelectedOptions(newNames);
+
+                                                setFormsData((prevData) => {
+                                                    const nameToDataMap: Record<string, any[]> = {};
+
+                                                    prevData.forEach((form) => {
+                                                        const [baseName] = form.formName.split('_');
+                                                        if (!nameToDataMap[baseName]) nameToDataMap[baseName] = [];
+                                                        nameToDataMap[baseName].push(form);
+                                                    });
+
+                                                    const reorderedData = newNames.map((name, index) => {
+                                                        const dataList = nameToDataMap[name];
+                                                        let data = dataList?.shift() || { data: {} };
+
+                                                        return {
+                                                            ...data,
+                                                            formName: `${name}_${index + 1}`,
+                                                        };
+                                                    });
+
+                                                    return reorderedData;
+                                                });
+                                            }}
+                                        animation={150}
+                                        className="flex items-center ml-6 gap-2"
+                                    >
+
+                                        {selectedOptions.map((opt, index) => (
+                                            <div
+                                                key={index}
+                                                className={`flex items-center border border-gray-500  text-gray-800 px-1 rounded-full ${currentStep === index
+                                                    ? 'bg-blue-100 border border-blue-500 font-semibold'
+                                                    : ''
+                                                    }`}
                                             >
-                                                ×
-                                            </button>
+                                                {index > 0 && (
+                                                    <div className="flex items-center">
+                                                        <button
+                                                            type="button"
+                                                            onClick={() => moveLeft(index)}
+                                                            className="p-1  hover:text-blue-800 text-blue-600"
+                                                            title="Move Left"
+                                                        >
+                                                            <FontAwesomeIcon icon={faAngleLeft} style={{ height: '13px' }} />
+                                                        </button>
+                                                        <div className="h-5 w-px bg-gray-300 mx-1" />
+                                                    </div>
+                                                )}
 
-                                            {index < selectedOptions.length - 1 && <span className="mx-2">→</span>}
-                                        </div>
-                                    ))}
+                                                <div className='px-1'>
+                                                    <span className="cursor-pointer text-xs">{opt}</span>
+
+                                                    <button
+                                                        type="button"
+                                                        onClick={() => handleRemove(index)}
+                                                        className="ml-2 text-red-500 font-bold hover:text-red-700"
+                                                        title="Remove"
+                                                    >
+                                                        <FontAwesomeIcon icon={faXmark} style={{ height: '13px' }} />
+                                                    </button>
+                                                </div>
+                                                {index < selectedOptions.length - 1 && (
+                                                    <div className="flex items-center ml-2">
+                                                        <div className="h-5 w-px bg-gray-300 mx-1" />
+                                                        <button
+                                                            type="button"
+                                                            onClick={() => moveRight(index)}
+                                                            className="p-1  hover:text-blue-800 text-blue-600"
+                                                            title="Move Right"
+                                                        >
+                                                            <FontAwesomeIcon icon={faAngleRight} style={{ height: '13px' }} />
+                                                        </button>
+                                                    </div>
+                                                )}
+                                            </div>
+                                        ))}
+                                    </ReactSortable>
 
                                 </div>
+
                             </div>
                         </div>
 
@@ -1288,12 +1387,23 @@ const Masterbookingform = React.memo(() => {
                                                     });
                                                 }}
                                                 defaultData={formsData[currentStep]}
+                                                currentStep={currentStep}
                                             />
                                         ) : null;
                                     })()}
+                                    <div className="mt-4 flex justify-between">
+                                        {currentStep > 0 && (
+                                            <button
+                                                type="button"
+                                                className="btn btn-primary button_color"
+                                                onClick={() => { setCurrentStep(prev => prev - 1) }}
+                                                title='Back'
+                                            >
+                                               Prev
+                                            </button>
+                                        )}
 
 
-                                    <div className="mt-4 flex justify-center">
                                         <div>
                                             {selectedOptions.length > 0 &&
                                                 savedstep[selectedOptions.length - 1] &&
@@ -1309,12 +1419,22 @@ const Masterbookingform = React.memo(() => {
 
                                         </div>
 
+                                        {savedstep[currentStep] && currentStep < selectedOptions.length - 1 && (
+                                            <button
+                                                type="button"
+                                                className="btn btn-primary button_color" // Tailwind: add margin-right if using Bootstrap, or use Tailwind classes
+                                                onClick={() => { setCurrentStep(prev => prev + 1) }}
+                                                title='Next'
+                                            >
+                                                Next
+                                            </button>
+                                        )}
                                     </div>
-
-
                                 </div>
                             </div>
                         )}
+
+
 
 
                     </form>

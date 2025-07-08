@@ -1,4 +1,4 @@
-import React, { Fragment, useEffect, useState } from 'react';
+import React, { Fragment, useEffect, useRef, useState } from 'react';
 import { API_BASE_URL } from '../../API';
 import Select, { SingleValue } from 'react-select';
 import ReactGoogleAutocomplete from 'react-google-autocomplete';
@@ -24,6 +24,7 @@ interface FormData {
   City_name: string;
   Taxi_name: string;
   package_name: string;
+  Is_editable: string;
 }
 
 interface InputState {
@@ -85,15 +86,19 @@ interface Package {
   id: number;
 }
 type outstationFormProps = {
-  OnSave: (name: string, data: FormData) => void;
+  OnSave: (name: string, data: FormData, step: number) => void;
   defaultData?: FormData;
+  currentStep: number;
 };
-const Outstation = React.memo(({ OnSave, defaultData }: outstationFormProps) => {
+const Outstation = React.memo(({ OnSave, defaultData, currentStep }: outstationFormProps) => {
   const access_token = localStorage.getItem('access_token');
   const admin_id = localStorage.getItem('employee_admin_id') || '';
   const user_type = localStorage.getItem('userRole');
   const [Previewmodal, setPreviewModal] = useState(false);
   const [InputError, setInputError] = useState<Partial<FormData>>({});
+  const [Isdisabled, setIsdisabled] = useState(false);
+  const [Isedit, setIsedit] = useState(false);
+  const [Showadd, Setshowadd] = useState(true);
   const isRtl = useSelector((state: IRootState) => state.themeConfig.rtlClass) === 'rtl' ? true : false;
   const {
     register,
@@ -114,6 +119,7 @@ const Outstation = React.memo(({ OnSave, defaultData }: outstationFormProps) => 
     City_name: '',
     Taxi_name: '',
     package_name: '',
+    Is_editable: '',
   });
 
 
@@ -161,14 +167,20 @@ const Outstation = React.memo(({ OnSave, defaultData }: outstationFormProps) => 
       };
 
       fetchPackages();
+      if (defaultData?.Is_editable == '1') {
+        setIsdisabled(true);
+        setIsedit(true);
+        Setshowadd(false);
+      }
     }
   }, [defaultData]);
 
   const handleSave = () => {
     localStorage.removeItem('Outstation_formData');
-    localStorage.setItem('Journey_Date', formData.pickupDateTime);
+    // localStorage.setItem('Journey_Date', formData.pickupDateTime);
     const formName = `Outstation`;
-    OnSave(formName, formData); // send data to parent
+    const ActiveStep = currentStep
+    OnSave(formName, formData, ActiveStep); // send data to parent
   };
 
   const validate = () => {
@@ -206,6 +218,7 @@ const Outstation = React.memo(({ OnSave, defaultData }: outstationFormProps) => 
       error.remark = "Enter Remark";
       valid = false;
     }
+    handleInputChange('Is_editable', '1')
     setInputError(error);
     if (valid) {
       setPreviewModal(true);
@@ -506,13 +519,13 @@ const Outstation = React.memo(({ OnSave, defaultData }: outstationFormProps) => 
   const getCurrentDateTime = () => {
     const storedDateStr = localStorage.getItem('Journey_Date');
 
-    if (storedDateStr) {
-      const storedDate = new Date(storedDateStr);
-      const plusOneHour = new Date(storedDate.getTime() + 60 * 60 * 1000);
-      return plusOneHour;
-    } else {
-      return new Date().toISOString(); // Default to now if nothing stored
-    } // Assuming you want the current date and time in ISO format
+    // if (storedDateStr) {
+    //   const storedDate = new Date(storedDateStr);
+    //   const plusOneHour = new Date(storedDate.getTime() + 60 * 60 * 1000);
+    //   return plusOneHour;
+    // } else {
+    return new Date().toISOString(); // Default to now if nothing stored
+    // } // Assuming you want the current date and time in ISO format
   };
 
   const formatDate = (date: Date) => {
@@ -607,10 +620,22 @@ const Outstation = React.memo(({ OnSave, defaultData }: outstationFormProps) => 
     singleValue: (styles: any) => ({
       ...styles,
       fontSize: 10,
-      color: 'black',
+       color: Isdisabled ? 'gray' : 'black',
     }),
   };
+//Disable the Autocomplete field
+const pickupRef = useRef<HTMLInputElement | null>(null);
+const dropRef = useRef<HTMLInputElement | null>(null);
 
+// Disable the inputs when Isdisabled is true
+useEffect(() => {
+  if (pickupRef.current) {
+    pickupRef.current.disabled = Isdisabled;
+  }
+  if (dropRef.current) {
+    dropRef.current.disabled = Isdisabled;
+  }
+}, [Isdisabled]);
   return (
     <>
       <div className="mb-5">
@@ -751,6 +776,7 @@ const Outstation = React.memo(({ OnSave, defaultData }: outstationFormProps) => 
                     classNamePrefix="select"
                     menuPlacement='auto'
                     styles={selectStyles}
+                    isDisabled={Isdisabled}
                   />
                   {InputError.pickupCity && <div className='error sm:pl-[calc(-1%+0.3rem)] pl-0'>{InputError.pickupCity}</div>}
                 </div>
@@ -764,12 +790,12 @@ const Outstation = React.memo(({ OnSave, defaultData }: outstationFormProps) => 
                 <div className="autocomplete-container" style={{ position: 'relative' }}>
                   <select
                     id="ctnSelect1"
-                    className="form-select  input-length text-white-dark "
+                    className={`form-select  input-length ${Isdisabled ? 'bg-gray-100 text-gray-500':''}`}
                     value={formData.taxiType}
                     onChange={(e) => handleInputChange('taxiType', e.target.value)}
                     // onBlur={() => handleInputBlur('taxiType')}
                     onInput={(e) => handle}
-
+                    disabled={Isdisabled}
 
                   >
                     <option value="">--Select--</option>
@@ -794,9 +820,10 @@ const Outstation = React.memo(({ OnSave, defaultData }: outstationFormProps) => 
                 <div className="autocomplete-container" style={{ position: 'relative' }}>
                   <select
                     id="ctnSelect1"
-                    className="form-select input-length text-white-dark"
+                    className={`form-select input-length ${Isdisabled ? 'bg-gray-100 text-gray-500':''}`}
                     value={formData.packages}
                     onChange={(e) => { handleselectedPackage(e), handleInputChange('packages', e.target.value) }}
+                    disabled={Isdisabled}
                   >
                     <option value="">--Select--</option>
                     {packages.map((pkg) => (
@@ -819,7 +846,7 @@ const Outstation = React.memo(({ OnSave, defaultData }: outstationFormProps) => 
                   <ReactGoogleAutocomplete
                     apiKey="AIzaSyCnfQ-TTa0kZzAPvcgc9qyorD34aIxaZhk"
                     language="en"
-                    className="form-input input-length"
+                    className={`form-input input-length ${Isdisabled ? 'bg-gray-100 text-gray-500':''}`}
                     id="PickupLocation"
                     defaultValue={formData.pickupLocation}
                     onPlaceSelected={(place) => handleSelectPickuplocation('pickupLocation', place)}
@@ -827,6 +854,7 @@ const Outstation = React.memo(({ OnSave, defaultData }: outstationFormProps) => 
                       types: ['geocode'],
                       componentRestrictions: { country: 'in' },
                     }}
+                  ref={pickupRef}
                   // isSearchable={true}
                   />
                 </div>
@@ -844,13 +872,14 @@ const Outstation = React.memo(({ OnSave, defaultData }: outstationFormProps) => 
                     apiKey="AIzaSyCnfQ-TTa0kZzAPvcgc9qyorD34aIxaZhk"
                     language="en"
                     id="dropLocation"
-                    className="form-input input-length"
+                    className={`form-input input-length ${Isdisabled ? 'bg-gray-100 text-gray-500':''}`}
                     defaultValue={formData.dropLocation}
                     onPlaceSelected={(place) => handleSelectDroplocation('dropLocation', place)}
                     options={{
                       types: ['geocode'],
                       componentRestrictions: { country: 'in' },
                     }}
+                    ref={dropRef}
                   // isSearchable={true}
                   />
                 </div>
@@ -868,10 +897,11 @@ const Outstation = React.memo(({ OnSave, defaultData }: outstationFormProps) => 
                     id="numberOfDays"
                     type="number"
                     placeholder="No Of Days"
-                    className="form-input input-length"
-                    value={formData.numberOfDays2}
+                    className={`form-input input-length ${Isdisabled ? 'bg-gray-100 text-gray-500':''}`}
+                    value={formData.numberOfDays2||''}
                     onChange={(e) => handleInputChange('numberOfDays2', e.target.value)}
                   // onBlur={() => handleInputBlur('numberOfDays2')}
+                  disabled={Isdisabled}
                   />
                 </div>
                 {InputError.numberOfDays2 && <div className='error sm:pl-[calc(-1%+0.3rem)] pl-0'>{InputError.numberOfDays2}</div>}
@@ -909,11 +939,12 @@ const Outstation = React.memo(({ OnSave, defaultData }: outstationFormProps) => 
                           }}
                           value={value || formData.pickupDateTime} // Set value once
                           placeholder="DD-MM-YYYY"
-                          className="form-input input-length"
+                          className={`form-input input-length ${Isdisabled ? 'bg-gray-100 text-gray-500':''}`}
                           onChange={onChange}
                           onBlur={onBlur}
                           name={name}
                           ref={ref}
+                          disabled={Isdisabled}
                         />
                       );
                     }}
@@ -933,8 +964,8 @@ const Outstation = React.memo(({ OnSave, defaultData }: outstationFormProps) => 
                     id="Remark"
                     type="text"
                     placeholder="Remark"
-                    className="form-input input-length"
-                    value={formData.remark}
+                    className={`form-input input-length ${Isdisabled ? 'bg-gray-100 text-gray-500':''}`}
+                    value={formData.remark||''}
                     // {...register('remark', { required: 'Enter the preferred Bus' })}
                     onChange={(e) => {
                       const value = e.target.value;
@@ -943,6 +974,7 @@ const Outstation = React.memo(({ OnSave, defaultData }: outstationFormProps) => 
                       // clearErrors('remark');
                     }}
                     autoComplete='off'
+                    disabled={Isdisabled}
                   />
                 </div>
                 {InputError.remark && <div className='error sm:pl-[calc(-1%+0.3rem)] pl-0'>{InputError.remark}</div>}
@@ -950,7 +982,19 @@ const Outstation = React.memo(({ OnSave, defaultData }: outstationFormProps) => 
             </div>
 
           </div>
-          {defaultData?.numberOfDays2 == null && (
+          {Isedit && !Showadd && (
+            <div className="flex justify-end mt-1">
+
+              <button
+                type="button"
+                onClick={() => { setIsdisabled(false), Setshowadd(true) }}
+                className="btn btn-primary button_color text-white px-4 py-2 rounded"
+              >
+                Edit
+              </button>
+            </div>
+          )}
+          {Showadd  && (
             <div className="flex justify-end mt-1">
 
               <button

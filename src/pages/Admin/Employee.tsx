@@ -114,7 +114,7 @@ const Employee: React.FC = () => {
     const [sortStatus, setSortStatus] = useState<DataTableSortStatus>({ columnAccessor: 'reference_no', direction: 'asc' });
     const [loading, setLoading] = useState(true); // State to track loading
     const currentRole = localStorage.getItem('currentRole');
-    const has_reporting_manager = localStorage.getItem(`has_reporting_manager`) || "";
+    const has_reporting_manager = localStorage.getItem(`${currentRole}_has_reporting_manager`) || "";
     const admin_id = localStorage.getItem(`${currentRole}_admin_id`) || "";
     const storedThemeColor = localStorage.getItem(`${currentRole}_colors`);
     
@@ -1125,7 +1125,7 @@ const Employee: React.FC = () => {
                                                         className="Select input"
                                                         options={spocOptions}
                                                         onChange={(selectedOption: any) => handleInputChange('spoc_id', selectedOption?.value || inputValues.spoc_id)}
-                                                        defaultInputValue={`${inputValues.spoc_name} (${inputValues.subgroup_name})`}
+                                                        defaultInputValue={`${inputValues.spoc_name} (${inputValues.spoc_id})`}
                                                         isClearable
                                                         menuPlacement='auto'
                                                         required

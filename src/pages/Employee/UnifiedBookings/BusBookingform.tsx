@@ -1,4 +1,4 @@
-import { ChangeEvent, Fragment, useEffect, useState } from "react";
+import { ChangeEvent, Fragment, useEffect, useRef, useState } from "react";
 import ReactGoogleAutocomplete from "react-google-autocomplete";
 import { Controller, useForm } from "react-hook-form";
 import Select from "react-select";
@@ -21,18 +21,23 @@ interface FormData {
   busPriority_3: string;
   boarding: string;
   remark: string;
-  time_range:string;
-  Is_Add:string;
+  time_range: string;
+  Is_editable: string;
 }
 type BusFormProps = {
-  OnSave: (name: string, data: FormData) => void;
+  OnSave: (name: string, data: FormData, step: number) => void;
   defaultData?: FormData;
+  currentStep: number;
+
 };
-const Busform = React.memo(({ OnSave, defaultData }: BusFormProps) => {
+const Busform = React.memo(({ OnSave, defaultData, currentStep }: BusFormProps) => {
   const [Previewmodal, setPreviewModal] = useState(false);
   const [InputError, setInputError] = useState<Partial<FormData>>({});
-  const [pickupdate,setpickupdate] = useState({});
-  
+  const [Isdisabled, setIsdisabled] = useState(false);
+  const [Isedit, setIsedit] = useState(false);
+  const [Showadd, Setshowadd] = useState(true);
+  const [pickupdate, setpickupdate] = useState({});
+
   const isRtl = useSelector((state: IRootState) => state.themeConfig.rtlClass) === 'rtl' ? true : false;
   const {
     register,
@@ -55,22 +60,28 @@ const Busform = React.memo(({ OnSave, defaultData }: BusFormProps) => {
     busPriority_3: '',
     boarding: '',
     remark: '',
-    time_range:'',
-    Is_Add:'',
+    time_range: '',
+    Is_editable: '',
   });
- 
+
   useEffect(() => {
     if (defaultData) {
       setFormData(defaultData);
-      
+      if (defaultData?.Is_editable == '1') {
+        setIsdisabled(true);
+        setIsedit(true);
+        Setshowadd(false);
+      }
+
     }
   }, [defaultData]);
   //DATA SHARE TO PARENT
   const handleSave = () => {
     localStorage.removeItem('Bus_formData');
-    localStorage.setItem('Journey_Date', formData.pickup_time_to);
+    // localStorage.setItem('Journey_Date', formData.pickup_time_to);
     const formName = `Bus`;
-    OnSave(formName, formData); // send data to parent
+    const ActiveStep = currentStep;
+    OnSave(formName, formData, ActiveStep); // send data to parent
   };
 
   const validate = () => {
@@ -116,17 +127,18 @@ const Busform = React.memo(({ OnSave, defaultData }: BusFormProps) => {
       error.remark = 'Enter Remark';
       valid = false;
     }
+    handleInputChange('Is_editable', '1');
     setInputError(error)
-     if (formData.pickupLocation == formData.dropLocation) {
-                Swal.fire({
-                    // icon: 'warning',
-                    title: 'Invalid Selection',
-                    text: 'Pickup and Drop locations cannot be the same. Please select different locations.',
-                    confirmButtonText: 'OK',
-                    customClass: 'sweet-alerts',
-                });
-                return;
-            }
+    if (formData.pickupLocation == formData.dropLocation) {
+      Swal.fire({
+        // icon: 'warning',
+        title: 'Invalid Selection',
+        text: 'Pickup and Drop locations cannot be the same. Please select different locations.',
+        confirmButtonText: 'OK',
+        customClass: 'sweet-alerts',
+      });
+      return;
+    }
     if (valid) {
       setPreviewModal(true);
     }
@@ -145,7 +157,7 @@ const Busform = React.memo(({ OnSave, defaultData }: BusFormProps) => {
 
     return `${year}-${month}-${day} ${hours}:${minutes}`;
 
-};
+  };
 
   //Handle Input
   const handleInputChange = async (name: keyof FormData, value: string) => {
@@ -167,9 +179,9 @@ const Busform = React.memo(({ OnSave, defaultData }: BusFormProps) => {
     }));
     const from_date = formatToYYYYMMDD_HHMMSS(formData.pickup_time_from);
     const to_date = formatToYYYYMMDD_HHMMSS(formData.pickup_time_to);
-    setFormData((prev)=>({
-      ...prev ,
-      ['time_range']:`${from_date}::${to_date}`,
+    setFormData((prev) => ({
+      ...prev,
+      ['time_range']: `${to_date}::${from_date}`,
     }))
 
 
@@ -217,13 +229,13 @@ const Busform = React.memo(({ OnSave, defaultData }: BusFormProps) => {
   //PICKUP DATE TIME
   const getCurrentDateTime = () => {
     const storedDateStr = localStorage.getItem('Journey_Date');
-    
+
     if (storedDateStr) {
-        const storedDate = new Date(storedDateStr);
-        const plusOneHour = new Date(storedDate.getTime() + 60 * 60 * 1000);
-        return plusOneHour;
+      const storedDate = new Date(storedDateStr);
+      const plusOneHour = new Date(storedDate.getTime() + 60 * 60 * 1000);
+      return plusOneHour;
     } else {
-        return new Date(); // Default to now if nothing stored
+      return new Date(); // Default to now if nothing stored
     }
   };
 
@@ -276,7 +288,7 @@ const Busform = React.memo(({ OnSave, defaultData }: BusFormProps) => {
       setpickupdate(formattedDate)
       handleInputChange('pickup_time_from', formattedDate);
       // console.log(formattedDate)
-      
+
       field.onChange(formattedDate); // Call field.onChange with the formatted date
     }
   };
@@ -336,21 +348,38 @@ const Busform = React.memo(({ OnSave, defaultData }: BusFormProps) => {
     setPreviewModal(false);
   }
 
-  const pickup_dateformat=(dateString:any) =>{
+  const pickup_dateformat = (dateString: any) => {
     const date = new Date(dateString);
-  
+
     const day = String(date.getDate()).padStart(2, '0');
     const month = String(date.getMonth() + 1).padStart(2, '0'); // Months are 0-based
     const year = date.getFullYear();
-  
+
     let hours = date.getHours();
     const minutes = String(date.getMinutes()).padStart(2, '0');
     const ampm = hours >= 12 ? 'PM' : 'AM';
     hours = hours % 12 || 12; // Convert 0 to 12 for 12-hour clock
-  
+
     return `${day}-${month}-${year} ${hours}:${minutes} ${ampm}`;
   }
-  
+
+  //Disbale the Autocomplete fields
+const pickupRef = useRef<HTMLInputElement | null>(null);
+const dropRef = useRef<HTMLInputElement | null>(null);
+const BoardingRef = useRef<HTMLInputElement | null>(null);
+
+// Disable the inputs when Isdisabled is true
+useEffect(() => {
+  if (pickupRef.current) {
+    pickupRef.current.disabled = Isdisabled;
+  }
+  if (dropRef.current) {
+    dropRef.current.disabled = Isdisabled;
+  }
+  if (BoardingRef.current) {
+    BoardingRef.current.disabled = Isdisabled;
+  }
+}, [Isdisabled]);
   return (
     <>
       <div className="mb-5">
@@ -489,7 +518,7 @@ const Busform = React.memo(({ OnSave, defaultData }: BusFormProps) => {
                       <ReactGoogleAutocomplete
                         apiKey="AIzaSyDhNKv2nSAgOoF7-O2zfQrgvYxSy4PDT2c"
                         language="en"
-                        className="form-input input-length text-white-dark "
+                        className={`form-input input-length  ${Isdisabled ? 'bg-gray-100 text-gray-500':''}`}
                         id="pickupLocation"
                         defaultValue={formData.pickupLocation}
                         // {...register('pickupLocation', { required: 'Enter the Pickup Location' })}
@@ -506,6 +535,7 @@ const Busform = React.memo(({ OnSave, defaultData }: BusFormProps) => {
                           types: ['geocode'],
                           componentRestrictions: { country: 'in' },
                         }}
+                          ref={pickupRef}
                       />
                     )}
                   />
@@ -528,7 +558,7 @@ const Busform = React.memo(({ OnSave, defaultData }: BusFormProps) => {
                       <ReactGoogleAutocomplete
                         apiKey="AIzaSyCnfQ-TTa0kZzAPvcgc9qyorD34aIxaZhk"
                         language="en"
-                        className="form-input input-length text-white-dark"
+                        className={`form-input input-length  ${Isdisabled ? 'bg-gray-100 text-gray-500':''}`}
                         id="dropLocation"
                         defaultValue={formData.dropLocation}
                         // {...register('dropLocation', { required: 'Enter the Drop Location' })}
@@ -545,7 +575,7 @@ const Busform = React.memo(({ OnSave, defaultData }: BusFormProps) => {
                           types: ['geocode'],
                           componentRestrictions: { country: 'in' },
                         }}
-
+                         ref={dropRef}
                       />
                     )}
                   />
@@ -569,7 +599,7 @@ const Busform = React.memo(({ OnSave, defaultData }: BusFormProps) => {
                       <ReactGoogleAutocomplete
                         apiKey="AIzaSyCnfQ-TTa0kZzAPvcgc9qyorD34aIxaZhk"
                         language="en"
-                        className="form-input input-length text-white-dark "
+                        className={`form-input input-length  ${Isdisabled ? 'bg-gray-100 text-gray-500':''}`}
                         id="boarding"
                         defaultValue={formData.boarding}
                         // {...register('pickupLocation', { required: 'Enter the Pickup Location' })}
@@ -586,7 +616,8 @@ const Busform = React.memo(({ OnSave, defaultData }: BusFormProps) => {
                         options={{
                           types: ['geocode'],
                           componentRestrictions: { country: 'in' },
-                        }}
+                        }} 
+                         ref={BoardingRef}
                       />
                     )}
                   />
@@ -605,8 +636,8 @@ const Busform = React.memo(({ OnSave, defaultData }: BusFormProps) => {
                     id="Preferred"
                     type="text"
                     placeholder="Preferred Bus"
-                    className="form-input input-length"
-                    value={formData.Preferred||''}
+                    className={`form-input input-length  ${Isdisabled ? 'bg-gray-100 text-gray-500':''}`}
+                    value={formData.Preferred || ''}
                     {...register('Preferred', { required: 'Enter the preferred Bus' })}
                     onChange={(e) => {
                       const value = e.target.value;
@@ -614,6 +645,7 @@ const Busform = React.memo(({ OnSave, defaultData }: BusFormProps) => {
                       handleInputChange('Preferred', alphanumericValue);
                       clearErrors('Preferred');
                     }}
+                    disabled={Isdisabled}
                     autoComplete='off'
                   />
                 </div>
@@ -628,40 +660,39 @@ const Busform = React.memo(({ OnSave, defaultData }: BusFormProps) => {
               </label>
               <div className="sm:flex-row flex-col center w-full">
                 <div className="autocomplete-container" style={{ position: 'relative' }}>
-                  {defaultData?.pickup_time_from == null ?(
-                  <Controller
-                    name="pickup_time_from"
-                    control={control}
-                    defaultValue={defaultData?.pickup_time_from} // Default value
-                    rules={{ required: 'Choose the Pickup Date' }}
-                    render={({ field }) => {
-                      const { onChange, onBlur, name, ref, value } = field;
+                  
+                    <Controller
+                      name="pickup_time_from"
+                      control={control}
+                      defaultValue={defaultData?.pickup_time_from} // Default value
+                      rules={{ required: 'Choose the Pickup Date' }}
+                      render={({ field }) => {
+                        const { onChange, onBlur, name, ref, value } = field;
 
-                      return (
-                        <Flatpickr
-                          data-enable-time
-                          options={{
-                            enableTime: true,
-                            dateFormat: 'd-m-Y h:i K', // Update to 12-hour AM/PM format
-                            time_24hr: false, // Use 12-hour format with AM/PM
-                            position: isRtl ? 'auto right' : 'auto left',
-                            minDate: getCurrentDateTime(),
-                            onChange: (dates, dateStr, instance) => onDateChange(dates, dateStr, instance, field),
-                          }}
-                          value={ formData.pickup_time_from||value||defaultData?.pickup_time_from} // Set value once
-                          placeholder="DD-MM-YYYY"
-                          className="form-input input-length text-white-dark "
-                          onChange={onChange} // Set onChange
-                          onBlur={onBlur} // Set onBlur
-                          name={name} // Set name
-                          ref={ref} // Set ref
-                        />
-                      );
-                    }}
-                  />
-                ):(
-                  <div className="form-input input-length pt-1 text-gray-500">{pickup_dateformat(defaultData?.pickup_time_from)}</div>
-                )}
+                        return (
+                          <Flatpickr
+                            data-enable-time
+                            options={{
+                              enableTime: true,
+                              dateFormat: 'd-m-Y h:i K', // Update to 12-hour AM/PM format
+                              time_24hr: false, // Use 12-hour format with AM/PM
+                              position: isRtl ? 'auto right' : 'auto left',
+                              minDate: getCurrentDateTime(),
+                              onChange: (dates, dateStr, instance) => onDateChange(dates, dateStr, instance, field),
+                            }}
+                            value={formData.pickup_time_from || value || defaultData?.pickup_time_from} // Set value once
+                            placeholder="DD-MM-YYYY"
+                            className={`form-input input-length  ${Isdisabled ? 'bg-gray-100 text-gray-500':''}`}
+                            onChange={onChange} // Set onChange
+                            onBlur={onBlur} // Set onBlur
+                            name={name} // Set name
+                            ref={ref} // Set ref
+                            disabled={Isdisabled}
+                          />
+                        );
+                      }}
+                    />
+                
                 </div>
                 {InputError.pickup_time_from && <div className='error sm:pl-[calc(-1%+0.3rem)] pl-0'>{InputError.pickup_time_from}</div>}
               </div>
@@ -690,7 +721,7 @@ const Busform = React.memo(({ OnSave, defaultData }: BusFormProps) => {
                         }}
                         value={formData.pickup_time_to ? new Date(formData.pickup_time_to) : undefined}
                         placeholder="DD-MM-YYYY"
-                        className="form-input input-length text-white-dark "
+                        className={`form-input input-length ${Isdisabled ? 'bg-gray-100 text-gray-500':''}`}
                         onChange={(dates2) => {
                           if (dates2.length) {
                             const selectedDate2 = dates2[0].toString(); // Raw Date object
@@ -698,6 +729,7 @@ const Busform = React.memo(({ OnSave, defaultData }: BusFormProps) => {
                             field.onChange(selectedDate2);
                           }
                         }}
+                        disabled={Isdisabled}
                       />
                     )}
                   />
@@ -714,13 +746,14 @@ const Busform = React.memo(({ OnSave, defaultData }: BusFormProps) => {
                 <div className="autocomplete-container" style={{ position: 'relative' }}>
                   <select
                     id="busPriority_1"
-                    className="form-select input-length text-white-dark "
+                    className={`form-select input-length  ${Isdisabled ? 'bg-gray-100 text-gray-500':''}`}
                     value={formData.busPriority_1}
                     {...register('busPriority_1', { required: ' Select Bus Priority' })}
                     onChange={(e) => {
                       handleInputChange('busPriority_1', e.target.value);
                       clearErrors('busPriority_1');
                     }}
+                    disabled={Isdisabled}
                   >
                     <option value="">--Select--</option>
                     <option value="AC Seater">AC Seater</option>
@@ -741,13 +774,14 @@ const Busform = React.memo(({ OnSave, defaultData }: BusFormProps) => {
                 <div className="autocomplete-container" style={{ position: 'relative' }}>
                   <select
                     id="busPriority_2"
-                    className="form-select input-length text-white-dark "
+                    className={`form-select input-length  ${Isdisabled ? 'bg-gray-100 text-gray-500':''}`}
                     value={formData.busPriority_2}
                     {...register('busPriority_2', { required: 'Select Bus Priority' })}
                     onChange={(e) => {
                       handleInputChange('busPriority_2', e.target.value);
                       clearErrors('busPriority_2');
                     }}
+                    disabled={Isdisabled}
                   >
                     <option value="">--Select--</option>
                     <option value="AC Seater">AC Seater</option>
@@ -768,13 +802,14 @@ const Busform = React.memo(({ OnSave, defaultData }: BusFormProps) => {
                 <div className="autocomplete-container" style={{ position: 'relative' }}>
                   <select
                     id="busPriority_3"
-                    className="form-select input-length text-white-dark"
+                    className={`form-select input-length  ${Isdisabled ? 'bg-gray-100 text-gray-500':''}`}
                     value={formData.busPriority_3}
                     {...register('busPriority_3', { required: ' Select Bus Priority' })}
                     onChange={(e) => {
                       handleInputChange('busPriority_3', e.target.value);
                       clearErrors('busPriority_3');
                     }}
+                    disabled={Isdisabled}
                   >
                     <option value="">--Select--</option>
                     <option value="AC Seater">AC Seater</option>
@@ -797,8 +832,8 @@ const Busform = React.memo(({ OnSave, defaultData }: BusFormProps) => {
                     id="Remark"
                     type="text"
                     placeholder="Remark"
-                    className="form-input input-length"
-                    value={formData.remark||''}
+                    className={`form-input input-length  ${Isdisabled ? 'bg-gray-100 text-gray-500':''}`}
+                    value={formData.remark || ''}
                     {...register('remark', { required: 'Enter the preferred Bus' })}
                     onChange={(e) => {
                       const value = e.target.value;
@@ -807,13 +842,27 @@ const Busform = React.memo(({ OnSave, defaultData }: BusFormProps) => {
                       clearErrors('remark');
                     }}
                     autoComplete='off'
+                    disabled={Isdisabled}
                   />
                 </div>
                 {InputError.remark && <div className='error sm:pl-[calc(-1%+0.3rem)] pl-0'>{InputError.remark}</div>}
               </div>
             </div>
           </div>
-          {defaultData?.pickupLocation == null && (
+          {Isedit && !Showadd && (
+            <div className="flex justify-end mt-1">
+
+              <button
+                type="button"
+                onClick={() => { setIsdisabled(false), Setshowadd(true) }}
+                className="btn btn-primary button_color text-white px-4 py-2 rounded"
+              >
+                Edit
+              </button>
+            </div>
+          )}
+
+          {Showadd && (
             <div className="flex justify-end mt-1">
 
               <button

@@ -434,7 +434,7 @@ const MasterBooking = () => {
       <div className='panel'>
         <div className="">
           <div className="flex flex-col mb-5 gap-5">
-            <div className="ltr:ml-auto rtl:mr-auto grid grid-cols-1 sm:grid-cols-2 md:grid-cols-2 lg:grid-cols-2">
+            <div className="ltr:ml-auto rtl:mr-auto ">
               <div>
                 <input type="text" className="form-input w-auto shadow search-width" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
               </div>

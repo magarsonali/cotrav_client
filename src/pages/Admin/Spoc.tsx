@@ -95,6 +95,7 @@ const OrderSorting: React.FC = () => {
     const [errors, setErrors] = useState<Partial<InputState>>({});
     const currentRole = localStorage.getItem('currentRole');
     const Admin_id = localStorage.getItem(`${currentRole}_admin_id`) ||'';
+    const has_reporting_manager =localStorage.getItem(`${currentRole}_has_reporting_manager`)||'';
     const storedThemeColor=localStorage.getItem(`${currentRole}_colors`);
     if (storedThemeColor) {
         const themeColor = JSON.parse(storedThemeColor);
@@ -1420,7 +1421,7 @@ const OrderSorting: React.FC = () => {
                                         }
                                     },
                                 },
-                                ...(Admin_id !== '13'
+                                ...(has_reporting_manager !=='1'
                                     ? [
                                 {
                                     accessor: 'subgroup_name',

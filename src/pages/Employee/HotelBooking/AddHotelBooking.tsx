@@ -244,7 +244,7 @@ const AddHotelBookings: React.FC = () => {
                 return roundToNearest15Minutes(sixHoursLater);
             } else {
                 const now = new Date();
-                const sixHoursLater = new Date(now.setHours(now.getHours() + 6));
+                const sixHoursLater = new Date(now.setHours(now.getHours() + 2));
                 return roundToNearest15Minutes(sixHoursLater);
             }
         };

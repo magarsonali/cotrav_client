@@ -32,7 +32,7 @@ import IconMenuPages from '../Icon/Menu/IconMenuPages';
 import IconMenuAuthentication from '../Icon/Menu/IconMenuAuthentication';
 import IconMenuDocumentation from '../Icon/Menu/IconMenuDocumentation';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faBus, faBusSimple, faCab, faCircleDollarToSlot, faCode, faHome, faHotel, faMoneyBill, faPeopleGroup, faPlaneDeparture, faSubway, faTaxi, faTrain, faTrainSubway, faUser, faUserGroup } from '@fortawesome/free-solid-svg-icons';
+import { faBus, faBusSimple, faCab, faCircleDollarToSlot, faCode, faHome, faScrewdriverWrench, faHotel, faMoneyBill, faPeopleGroup, faPlaneDeparture, faSubway, faTaxi, faTrain, faTrainSubway, faUser, faUserGroup } from '@fortawesome/free-solid-svg-icons';
 import Dropdown from '../Dropdown';
 import IconLogout from '../Icon/IconLogout';
 import IconUser from '../Icon/IconUser';
@@ -72,6 +72,7 @@ const Sidebar = () => {
     const UserRole5 = localStorage.getItem('userRole') == 'employee';
     const currentRole = localStorage.getItem('currentRole');
     const Admin_id = localStorage.getItem('admin_admin_id') || '';
+        const has_trip_booking_access= localStorage.getItem(`${currentRole}_has_trip_booking_access`)||'';
     const has_auth_level = localStorage.getItem('admin_has_auth_level') == '1';
     const web_logo = localStorage.getItem(`${currentRole}_web_logo`);
     const storedThemeColor = localStorage.getItem(`${currentRole}_colors`);
@@ -134,6 +135,8 @@ const Sidebar = () => {
     useEffect(() => {
         if (Host_Name === 'innovatiview') {
             setLogo("/assets/images/Innovative_logo.svg")
+        }else if(Host_Name === 'getitrent'){
+              setLogo("/assets/images/Getitrent_Logo.svg")   
         } else {
             setLogo("/assets/images/taxivaxi_logo.svg");
         }
@@ -191,7 +194,7 @@ const Sidebar = () => {
 
                             <div className="sm:flex-1 ltr:sm:ml-0 ltr:ml-auto sm:rtl:mr-0 rtl:mr-auto flex  sm:flex-row items-center space-y-2 sm:space-y-0 space-x-0 sm:space-x-1.5 lg:space-x-2  rtl:space-x-reverse dark:text-[#d0d2d6]">
                                 <div className="sm:ltr:mr-auto sm:rtl:ml-auto mt-2">
-                                    {(!UserRole1 && !UserRole2 && !UserRole3 && !UserRole4 && !UserRole5) && Host_Name !== 'innovatiview' ? (
+                                    {(!UserRole1 && !UserRole2 && !UserRole3 && !UserRole4 && !UserRole5) && ( Host_Name === 'demo' || Host_Name === 'portal' )? (
                                         <><NavLink to="" className="">
                                             <div className="flex items-center">
 
@@ -451,6 +454,20 @@ const Sidebar = () => {
                                                     </div>
                                                 </NavLink>
                                             </li>
+                                              {has_trip_booking_access=='1' &&(
+                                <li className={`menu nav-item relative ${location.pathname.startsWith('/Admin/UnifiedBooking') ? 'active-nav-item' : ''}`} onClick={() => handleSelect('/Admin/UnifiedBooking')}>
+                                    <NavLink to="/Admin/UnifiedBooking" className="nav-link">
+                                        <div className="flex items-center">
+                                            <FontAwesomeIcon
+                                                icon={faScrewdriverWrench}
+                                                style={{ width: '13px' }}
+                                                className={`nav-icon-color shrink-0 ${selected === '/Admin/UnifiedBooking' ? 'active-icon-color' : ''}`}
+                                            />
+                                            <span className={`px-1 test nav-color ${selected === '/Admin/UnifiedBooking' ? 'active-text-color' : ''}`}>{t('Trip Bookings')}</span>
+                                        </div>
+                                    </NavLink>
+                                </li>
+                                )}
                                         </ul>
                                     </div>
                                 )}
@@ -546,6 +563,20 @@ const Sidebar = () => {
                                                     </div>
                                                 </NavLink>
                                             </li>
+                                            {has_trip_booking_access =='1'&&(
+                                                                            <li className={`menu nav-item relative ${location.pathname.startsWith('/Spoc/UnifiedBooking') ? 'active-nav-item' : ''}`} onClick={() => handleSelect('/Spoc/UnifiedBooking')}>
+                                                                                <NavLink to="/Spoc/UnifiedBooking" className="nav-link">
+                                                                                    <div className="flex items-center">
+                                                                                        <FontAwesomeIcon
+                                                                                            icon={faScrewdriverWrench}
+                                                                                            style={{ width: '13px' }}
+                                                                                            className={`nav-icon-color shrink-0 ${selected === '/Spoc/UnifiedBooking' ? 'active-icon-color' : ''}`}
+                                                                                        />
+                                                                                        <span className={`px-1 test nav-color ${selected === '/Spoc/UnifiedBooking' ? 'active-text-color' : ''}`}>{t('Trip Bookings')}</span>
+                                                                                    </div>
+                                                                                </NavLink>
+                                                                            </li>
+                                                                            )}
                                             {/* )} */}
 
 
@@ -612,6 +643,20 @@ const Sidebar = () => {
                                                     </div>
                                                 </NavLink>
                                             </li>
+                                             {has_trip_booking_access =='1'&&(
+                                                                            <li className={`menu nav-item relative ${location.pathname.startsWith('/Approver_1/UnifiedBooking') ? 'active-nav-item' : ''}`} onClick={() => handleSelect('/Approver_1/MasterBooking')}>
+                                                                                <NavLink to="/Approver_1/UnifiedBooking" className="nav-link">
+                                                                                    <div className="flex items-center">
+                                                                                        <FontAwesomeIcon
+                                                                                            icon={faScrewdriverWrench}
+                                                                                            style={{ width: '13px' }}
+                                                                                            className={`nav-icon-color shrink-0 ${selected === '/Approver_1/UnifiedBooking' ? 'active-icon-color' : ''}`}
+                                                                                        />
+                                                                                        <span className={`px-1 test nav-color ${selected === '/Approver_1/UnifiedBooking' ? 'active-text-color' : ''}`}>{t('Trip Bookings')}</span>
+                                                                                    </div>
+                                                                                </NavLink>
+                                                                            </li>
+                                                                            )}
                                         </ul>
                                     </div>
                                 )}
@@ -672,6 +717,20 @@ const Sidebar = () => {
                                                     </div>
                                                 </NavLink>
                                             </li>
+                                             {has_trip_booking_access =='1'&&(
+                                <li className={`menu nav-item relative ${location.pathname.startsWith('/Approver_2/UnifiedBooking') ? 'active-nav-item' : ''}`} onClick={() => handleSelect('/Approver_2/UnifiedBooking')}>
+                                    <NavLink to="/Approver_2/UnifiedBooking" className="nav-link">
+                                        <div className="flex items-center">
+                                            <FontAwesomeIcon
+                                                icon={faScrewdriverWrench}
+                                                style={{ width: '13px' }}
+                                                className={`nav-icon-color shrink-0 ${selected === '/Approver_2/UnifiedBooking' ? 'active-icon-color' : ''}`}
+                                            />
+                                            <span className={`px-1 test nav-color ${selected === '/Approver_2/UnifiedBooking' ? 'active-text-color' : ''}`}>{t('Trip Bookings')}</span>
+                                        </div>
+                                    </NavLink>
+                                </li>
+                                )}
                                         </ul>
                                     </div>
                                 )}
@@ -738,6 +797,20 @@ const Sidebar = () => {
                                                     </div>
                                                 </NavLink>
                                             </li>
+                                            {has_trip_booking_access == '1' &&(
+                                                                            <li className={`menu nav-item relative ${location.pathname.startsWith('/Employee/UnifiedBooking') ? 'active-nav-item' : ''}`} onClick={() => handleSelect('/Employee/UnifiedBooking')}>
+                                                                                <NavLink to="/Employee/UnifiedBooking" className="nav-link">
+                                                                                    <div className="flex items-center">
+                                                                                        <FontAwesomeIcon
+                                                                                            icon={faScrewdriverWrench}
+                                                                                            style={{ width: '13px' }}
+                                                                                            className={`nav-icon-color shrink-0 ${selected === '/Employee/UnifiedBooking' ? 'active-icon-color' : ''}`}
+                                                                                        />
+                                                                                        <span className={`px-1 test nav-color ${selected === '/Employee/UnifiedBooking' ? 'active-text-color' : ''}`}>{t('Trip Bookings')}</span>
+                                                                                    </div>
+                                                                                </NavLink>
+                                                                            </li>
+                                                                            )}
 
                                         </ul>
                                     </div>

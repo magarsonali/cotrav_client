@@ -23,6 +23,7 @@ interface FormData {
     Flight_Type: string;
     // employeeDetails: Employee[];
     remark: string;
+    Is_editable: string;
 }
 interface Airport {
     airport_municipality: string;
@@ -34,18 +35,24 @@ interface StationOption {
     label: string;
 }
 type FLightFormProps = {
-    OnSave: (name: string, data: FormData) => void;
+    OnSave: (name: string, data: FormData, step: number) => void;
     defaultData?: FormData;
+    currentStep: number;
+
 };
-const Flightform = React.memo(({ OnSave, defaultData }: FLightFormProps) => {
+const Flightform = React.memo(({ OnSave, defaultData, currentStep }: FLightFormProps) => {
     const access_token = localStorage.getItem('access_token');
     const [Return, setReturn] = useState(false);
     const [selectClass, setSelectClass] = useState('');
     const [FromCity, setFromCity] = useState<string>('');
     const [ToCity, setToCity] = useState<string>('');
     const [fromCityInput, setFromCityInput] = useState('');
+    const [DepartureDate,setDepartureDate]=useState('');
     const [Previewmodal, setPreviewModal] = useState(false);
     const [InputError, setInputError] = useState<Partial<FormData>>({});
+    const [Isdisabled, setIsdisabled] = useState(false);
+    const [Isedit, setIsedit] = useState(false);
+    const [Showadd, Setshowadd] = useState(true);
     const isRtl = useSelector((state: IRootState) => state.themeConfig.rtlClass) === 'rtl' ? true : false;
 
 
@@ -69,22 +76,30 @@ const Flightform = React.memo(({ OnSave, defaultData }: FLightFormProps) => {
         Trip_Type: '',
         Flight_Type: '',
         remark: '',
+        Is_editable: '',
     });
 
     //share data to parent
     const handleSave = () => {
         localStorage.removeItem('Flight_formData');
-        localStorage.setItem('Journey_Date',formData.departure_date.toString());
+        // localStorage.setItem('Journey_Date',formData.departure_date.toString());
         const formName = `Flight`;
-        OnSave(formName, formData); // send data to parent
+        const ActiveStep = currentStep;
+        OnSave(formName, formData, ActiveStep); // send data to parent
     };
     useEffect(() => {
         if (defaultData) {
             setFormData(defaultData);
+            if (defaultData?.Is_editable == '1') {
+                setIsdisabled(true);
+                setIsedit(true);
+                Setshowadd(false);
+            }
             setFromCityInput(defaultData.from_city); // React state
             setFromCity(defaultData.from_city);
             setValue('from_city', defaultData.from_city);
             setValue('to_city', defaultData.to_city);
+            setDepartureDate(defaultData.departure_date)
 
 
         }
@@ -121,17 +136,18 @@ const Flightform = React.memo(({ OnSave, defaultData }: FLightFormProps) => {
             error.remark = 'Enter Remark';
             valid = false;
         }
+        handleInputChange('Is_editable', '1')
         setInputError(error);
-         if (formData.from_city == formData.to_city) {
-                    Swal.fire({
-                        // icon: 'warning',
-                        title: 'Invalid Selection',
-                        text: 'From City and To City cannot be the same. Please select different locations.',
-                        confirmButtonText: 'OK',
-                        customClass: 'sweet-alerts',
-                    });
-                    return;
-                }
+        if (formData.from_city == formData.to_city) {
+            Swal.fire({
+                // icon: 'warning',
+                title: 'Invalid Selection',
+                text: 'From City and To City cannot be the same. Please select different locations.',
+                confirmButtonText: 'OK',
+                customClass: 'sweet-alerts',
+            });
+            return;
+        }
         if (valid) {
             setPreviewModal(true);
         }
@@ -146,15 +162,15 @@ const Flightform = React.memo(({ OnSave, defaultData }: FLightFormProps) => {
             // Save to localStorage
             localStorage.setItem('Flight_formData', JSON.stringify(updatedData));
             return updatedData;
-          });
-        setInputError((prev) =>({ ...prev, [fieldName]:''}))
+        });
+        setInputError((prev) => ({ ...prev, [fieldName]: '' }))
     };
     useEffect(() => {
         const savedData = localStorage.getItem('Flight_formData');
         if (savedData) {
-          setFormData(JSON.parse(savedData));
+            setFormData(JSON.parse(savedData));
         }
-      }, []);
+    }, []);
     //CLass Type
     const handleSelectClass = (e: any) => {
         handleInputChange('class', e)
@@ -360,137 +376,178 @@ const Flightform = React.memo(({ OnSave, defaultData }: FLightFormProps) => {
             });
         }
     }, [fromCityIsoCountry, ToCityIsoCountry]);
-    
+
 
     //Departure date
-    const getCurrentDateTime = () => {
-        const storedDateStr = localStorage.getItem('Journey_Date');
-        if (storedDateStr) {
-            const journeyDate = new Date(storedDateStr);
-            journeyDate.setHours(journeyDate.getHours() + 1); // Add 1 hour
-            return journeyDate.toISOString(); // Return ISO string
-        }
-    
-        return new Date().toISOString(); // Default to now if nothing stored
+    const convertToISOString = (dateStr: string) => {
+        const localDateStr = dateStr.replace(" ", "T") + ":00";
+        const localDate = new Date(localDateStr);
+        return localDate.toISOString();
     };
-    
+    const getCurrentDateTime = () => {
+        // const storedDateStr = localStorage.getItem('Journey_Date');
+        // if (storedDateStr) {
+        //     const journeyDate = new Date(storedDateStr);
+        //     journeyDate.setHours(journeyDate.getHours() + 1); // Add 1 hour
+        //     return journeyDate.toISOString(); // Return ISO string
+        // }
+        console.log(new Date().toISOString())
+        if (defaultData?.departure_date != null) {
+            return convertToISOString(defaultData.departure_date)
+        } else {
+            return new Date().toISOString(); // Default to now if nothing stored
+        }
+    };
+    const formatDate = (date: any) => {
+        // Function to format date as 'Y-m-d H:i'
+        const year = date.getFullYear();
+        const month = String(date.getMonth() + 1).padStart(2, '0');
+        const day = String(date.getDate()).padStart(2, '0');
+        const hours = String(date.getHours()).padStart(2, '0');
+        const minutes = String(date.getMinutes()).padStart(2, '0');
+        return `${year}-${month}-${day} ${hours}:${minutes}`;
+    };
+    // const onDateChange = (dates: any, dateStr: any, instance: any, field: any) => {
+    //     if (dates.length) {
+    //         const date = dates[0];
+    //         const now = new Date();
+
+    //         // Round minutes to the nearest 5
+    //         const roundMinutes = (minutes: number) => Math.ceil(minutes / 5) * 5;
+
+    //         let minTime: Date;
+
+    //         const storedJourneyDateStr = localStorage.getItem('Journey_Date');
+    //         if (storedJourneyDateStr) {
+    //             const journeyDate = new Date(storedJourneyDateStr);
+    //             minTime = new Date(journeyDate.getTime() + 1 * 60 * 60 * 1000); // 1 hour after journey date
+    //         } else {
+    //             minTime = new Date(now.getTime() + 6 * 60 * 60 * 1000); // default to 6 hours from now
+    //         }
+
+
+    //         const isSameDay = (
+    //             date.getDate() === minTime.getDate() &&
+    //             date.getMonth() === minTime.getMonth() &&
+    //             date.getFullYear() === minTime.getFullYear()
+    //         );
+
+    //         let roundedMinutes = roundMinutes(minTime.getMinutes());
+
+    //         // If rounded minutes are 60, increment hour and reset minutes
+    //         if (roundedMinutes === 60) {
+    //             minTime.setHours(minTime.getHours() + 1);
+    //             roundedMinutes = 0;
+    //         }
+    //         minTime.setMinutes(roundedMinutes);
+
+    //         const minTimeString = `${minTime.getHours()}:${minTime.getMinutes().toString().padStart(2, '0')}`;
+
+    //         // Allow selecting the same date if the time is after or exactly 1 hour after the journey date
+    //         if (isSameDay && date.getTime() < minTime.getTime()) {
+    //             // If it's the same day and the selected time is before minTime, adjust the time to minTime
+    //             date.setHours(minTime.getHours());
+    //             date.setMinutes(minTime.getMinutes());
+    //             instance.setDate(date, false);
+    //         }
+
+    //         instance.set('minTime', isSameDay ? minTimeString : '00:00');
+
+    //         // Round selected date minutes
+    //         let selectedMinutes = roundMinutes(date.getMinutes());
+    //         if (selectedMinutes === 60) {
+    //             date.setHours(date.getHours() + 1);
+    //             selectedMinutes = 0;
+    //         }
+    //         date.setMinutes(selectedMinutes);
+
+    //         const formattedDate = date;
+    //         handleInputChange('departure_date', formattedDate);
+    //         field.onChange(formattedDate);
+    //     }
+    // };
     const onDateChange = (dates: any, dateStr: any, instance: any, field: any) => {
         if (dates.length) {
             const date = dates[0];
-            const now = new Date();
-    
+
             // Round minutes to the nearest 5
-            const roundMinutes = (minutes: number) => Math.ceil(minutes / 5) * 5;
-    
-            let minTime: Date;
-    
-            const storedJourneyDateStr = localStorage.getItem('Journey_Date');
-            if (storedJourneyDateStr) {
-                const journeyDate = new Date(storedJourneyDateStr);
-                minTime = new Date(journeyDate.getTime() + 1 * 60 * 60 * 1000); // 1 hour after journey date
-            } else {
-                minTime = new Date(now.getTime() + 6 * 60 * 60 * 1000); // default to 6 hours from now
-            }
-    
-            // Check if the selected date is the same as the journey date
-            const isSameDay = (
-                date.getDate() === minTime.getDate() &&
-                date.getMonth() === minTime.getMonth() &&
-                date.getFullYear() === minTime.getFullYear()
-            );
-    
-            let roundedMinutes = roundMinutes(minTime.getMinutes());
-    
-            // If rounded minutes are 60, increment hour and reset minutes
-            if (roundedMinutes === 60) {
-                minTime.setHours(minTime.getHours() + 1);
-                roundedMinutes = 0;
-            }
-            minTime.setMinutes(roundedMinutes);
-    
-            const minTimeString = `${minTime.getHours()}:${minTime.getMinutes().toString().padStart(2, '0')}`;
-    
-            // Allow selecting the same date if the time is after or exactly 1 hour after the journey date
-            if (isSameDay && date.getTime() < minTime.getTime()) {
-                // If it's the same day and the selected time is before minTime, adjust the time to minTime
-                date.setHours(minTime.getHours());
-                date.setMinutes(minTime.getMinutes());
-                instance.setDate(date, false);
-            }
-    
-            instance.set('minTime', isSameDay ? minTimeString : '00:00');
-    
-            // Round selected date minutes
+            const roundMinutes = (minutes: number) => {
+                return Math.ceil(minutes / 5) * 5;
+            };
+
             let selectedMinutes = roundMinutes(date.getMinutes());
+
+            // If rounded minutes are 60, increment the hour
             if (selectedMinutes === 60) {
                 date.setHours(date.getHours() + 1);
                 selectedMinutes = 0;
             }
+
             date.setMinutes(selectedMinutes);
-    
-            const formattedDate = date;
+
+            // Format and update the field value
+            const formattedDate = formatDate(date);
             handleInputChange('departure_date', formattedDate);
             field.onChange(formattedDate);
         }
     };
-    
-    
 
-    // const [minDateTo, setMinDateTo] = useState<any | null>(null);
 
-    // useEffect(() => {
-    //     if (formData.departure_date) {
-    //         const minDate = formatDateTime(formData.departure_date);
-    //         // Set the minDate to the same day as pickup_time_from
-    //         // minDate.setHours(0, 0, 0, 0);
-    //         setMinDateTo(minDate);
-    //         // console.log(minDate);
-    //     } else {
-    //         setMinDateTo(null); // No min date if pickup_time_from is not set
-    //     }
-    // }, [formData.departure_date]);
+    const [minDateTo, setMinDateTo] = useState<any | null>(null);
+
+    useEffect(() => {
+        if (formData.departure_date) {
+            const minDate = formatDateTime(formData.departure_date);
+            // Set the minDate to the same day as pickup_time_from
+            // minDate.setHours(0, 0, 0, 0);
+            setMinDateTo(minDate);
+            // console.log(minDate);
+        } else {
+            setMinDateTo(null); // No min date if pickup_time_from is not set
+        }
+    }, [formData.departure_date]);
     const formatDateTime = (dateTime: any) => {
         const [date, time] = dateTime.split(' ');
         const [year, month, day] = date.split('-');
         return `${day}-${month}-${year} ${time}`;
     };
-    function formatDatePreivew(dateString :any) {
+    function formatDatePreivew(dateString: any) {
         const date = new Date(dateString);
-      
+
         const day = date.getDate().toString().padStart(2, '0'); // 01, 02, 03...
         const monthNames = ["Jan", "Feb", "Mar", "Apr", "May", "Jun",
-                            "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+            "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
         const month = monthNames[date.getMonth()];
         const year = date.getFullYear();
-      
+
         let hours = date.getHours();
         const minutes = date.getMinutes().toString().padStart(2, '0');
         const ampm = hours >= 12 ? 'PM' : 'AM';
-      
+
         hours = hours % 12;
         hours = hours ? hours : 12; // the hour '0' should be '12'
-      
+
         return `${day} ${month} ${year}`;
-      }
-      
+    }
+
 
     const handleClear = () => {
         setPreviewModal(false);
     }
-    const pickup_dateformat=(dateString:any) =>{
+    const pickup_dateformat = (dateString: any) => {
         const date = new Date(dateString);
-      
+
         const day = String(date.getDate()).padStart(2, '0');
         const month = String(date.getMonth() + 1).padStart(2, '0'); // Months are 0-based
         const year = date.getFullYear();
-      
+
         let hours = date.getHours();
         const minutes = String(date.getMinutes()).padStart(2, '0');
         const ampm = hours >= 12 ? 'PM' : 'AM';
         hours = hours % 12 || 12; // Convert 0 to 12 for 12-hour clock
-      
+
         return `${day}-${month}-${year}`;
-      }
+    }
     return (
         <>
             <div className="mb-5">
@@ -620,13 +677,14 @@ const Flightform = React.memo(({ OnSave, defaultData }: FLightFormProps) => {
                                 <div className="autocomplete-container" style={{ position: 'relative' }}>
                                     <select
                                         id="Trip_Type"
-                                        className="form-select input-length text-white-dark"
+                                        className={`form-select input-length  ${Isdisabled ? 'bg-gray-100 text-gray-500' : ''}`}
                                         value={formData.Trip_Type}
                                         {...register('Trip_Type', { required: 'Select the Trip type' })}
                                         onChange={(e) => {
                                             handleInputChange('Trip_Type', e.target.value);
                                             clearErrors('Trip_Type');
                                         }}
+                                        disabled={Isdisabled}
                                     >
                                         <option value="">--Select--</option>
                                         <option value="One Way">One Way</option>
@@ -644,13 +702,14 @@ const Flightform = React.memo(({ OnSave, defaultData }: FLightFormProps) => {
                                 <div className="autocomplete-container" style={{ position: 'relative' }}>
                                     <select
                                         id="class"
-                                        className="form-select input-length text-white-dark"
+                                        className={`form-select input-length  ${Isdisabled ? 'bg-gray-100 text-gray-500' : ''}`}
                                         value={formData.class}
                                         {...register('class', { required: 'Select the Class' })}
                                         onChange={(e) => {
                                             handleSelectClass(e.target.value);
                                             clearErrors('class');
                                         }}
+                                        disabled={Isdisabled}
                                     >
                                         <option value="">--Select--</option>
                                         <option value="Economy">Economy</option>
@@ -674,7 +733,7 @@ const Flightform = React.memo(({ OnSave, defaultData }: FLightFormProps) => {
                                         id="searchInput"
                                         value={formData.from_city} // Set the input's value to the state
                                         placeholder="Enter City"
-                                        className="form-input input-length"
+                                        className={`form-input input-length  ${Isdisabled ? 'bg-gray-100 text-gray-500' : ''}`}
                                         {...register('from_city', { required: 'Enter From City' })}
                                         onChange={(e) => {
                                             const val = e.target.value;
@@ -684,6 +743,7 @@ const Flightform = React.memo(({ OnSave, defaultData }: FLightFormProps) => {
                                         }}
                                         autoComplete="off"
                                         // onKeyUp={SortAirport}
+                                        disabled={Isdisabled}
                                         onKeyUp={(e) => SortAirport((e.target as HTMLInputElement).value, setFromCity)} />
 
                                     <div id="autocomplete-list" className="autocomplete-items text-xs"></div>
@@ -703,7 +763,7 @@ const Flightform = React.memo(({ OnSave, defaultData }: FLightFormProps) => {
                                         id="searchInput2"
                                         // value={FromCity} // Set the input's value to the state
                                         placeholder="Enter City"
-                                        className="form-input input-length"
+                                        className={`form-input input-length ${Isdisabled ? 'bg-gray-100 text-gray-500' : ''}`}
                                         value={formData.to_city}
                                         {...register('to_city', { required: 'Enter To City' })}
                                         onChange={(e) => {
@@ -711,6 +771,7 @@ const Flightform = React.memo(({ OnSave, defaultData }: FLightFormProps) => {
                                             clearErrors('to_city');
                                         }}
                                         autoComplete="off"
+                                        disabled={Isdisabled}
                                         onKeyUp={(e) => SortAirport2((e.target as HTMLInputElement).value, setToCity)} />
 
                                     <div id="autocomplete-list2" className="autocomplete-items text-xs"></div>
@@ -729,7 +790,7 @@ const Flightform = React.memo(({ OnSave, defaultData }: FLightFormProps) => {
                                         type='text'
                                         id="Flight_Type"
                                         placeholder="Select First City"
-                                        className="form-input input-length text-white-dark"
+                                        className={`form-input input-length  ${Isdisabled ? 'bg-gray-100 text-gray-500' : ''}`}
                                         value={formData.Flight_Type}
                                         readOnly
 
@@ -744,38 +805,40 @@ const Flightform = React.memo(({ OnSave, defaultData }: FLightFormProps) => {
                             </label>
                             <div className="sm:flex-row flex-col center w-full">
                                 <div className="autocomplete-container" style={{ position: 'relative' }}>
-                                {defaultData?.departure_date == null ?(
-                                    <Controller
-                                        name="departure_date"
-                                        control={control}
-                                        defaultValue="" // Default value
-                                        rules={{ required: 'Choose the Pickup Date' }}
-                                        render={({ field }) => {
-                                            const { onChange, onBlur, name, ref, value } = field;
+                                    {!Isdisabled ? (
+                                        <Controller
+                                            name="departure_date"
+                                            control={control}
+                                            defaultValue="" // Default value
+                                            rules={{ required: 'Choose the Pickup Date' }}
+                                            render={({ field }) => {
+                                                const { onChange, onBlur, name, ref, value } = field;
 
-                                            return (
-                                                <Flatpickr
-                                                    options={{
-                                                        // enableTime: true,
-                                                        dateFormat: 'd-m-Y', // Use DD-MM-YYYY format
-                                                        // time_24hr: true, // Use 24-hour format
-                                                        position: isRtl ? 'auto right' : 'auto left',
-                                                        minDate: getCurrentDateTime(),
-                                                        onChange: (dates, dateStr, instance) => onDateChange(dates, dateStr, instance, field),
-                                                    }}
-                                                    value={ formData.departure_date} // Set value once
-                                                    placeholder="DD-MM-YYYY"
-                                                    className="form-input input-length"
-                                                    onChange={onChange} // Set onChange
-                                                    onBlur={onBlur} // Set onBlur
-                                                    name={name} // Set name
-                                                    ref={ref} // Set ref
-                                                />
-                                            );
-                                        }} />
-                                    ):(
+                                                return (
+                                                    <Flatpickr
+                                                        options={{
+                                                            // enableTime: true,
+                                                            dateFormat: 'd-m-Y', // Use DD-MM-YYYY format
+                                                            // time_24hr: true, // Use 24-hour format
+                                                            position: isRtl ? 'auto right' : 'auto left',
+                                                            // minDate: getCurrentDateTime(),
+                                                            minDate: "today",
+                                                            onChange: (dates, dateStr, instance) => onDateChange(dates, dateStr, instance, field),
+                                                        }}
+                                                        value={formData.departure_date} // Set value once
+                                                        placeholder="DD-MM-YYYY"
+                                                        className={`form-input input-length  ${Isdisabled ? 'bg-gray-100 text-gray-500' : ''}`}
+                                                        onChange={onChange} // Set onChange
+                                                        onBlur={onBlur} // Set onBlur
+                                                        name={name} // Set name
+                                                        ref={ref} // Set ref
+                                                    />
+                                                );
+                                            }} />
+                                    ) : (
                                         <div className="form-input input-length pt-1 text-gray-500">{pickup_dateformat(defaultData?.departure_date)}</div>
-                                      )}
+                                    )}
+
                                 </div>
                                 {InputError.departure_date && <div className='error sm:pl-[calc(-1%+0.3rem)] pl-0'>{InputError.departure_date}</div>}
                             </div>
@@ -793,7 +856,7 @@ const Flightform = React.memo(({ OnSave, defaultData }: FLightFormProps) => {
                                         id="Preferred"
                                         type="text"
                                         placeholder="Preferred Flight"
-                                        className="textarea input-length"
+                                        className={`textarea input-length ${Isdisabled ? 'bg-gray-100 text-gray-500' : ''}`}
                                         value={formData.Preferred}
                                         {...register('Preferred', { required: 'Enter the Preferred Flight' })}
                                         onChange={(e) => {
@@ -804,6 +867,7 @@ const Flightform = React.memo(({ OnSave, defaultData }: FLightFormProps) => {
                                             clearErrors('Preferred');
                                         }}
                                         autoComplete='off'
+                                        disabled={Isdisabled}
                                     />
                                 </div>
                                 {InputError.Preferred && <div className='error sm:pl-[calc(-1%+0.3rem)] pl-0'>{InputError.Preferred}</div>}
@@ -820,7 +884,7 @@ const Flightform = React.memo(({ OnSave, defaultData }: FLightFormProps) => {
                                         id="Remark"
                                         type="text"
                                         placeholder="Remark"
-                                        className="form-input input-length"
+                                        className={`form-input input-length  ${Isdisabled ? 'bg-gray-100 text-gray-500' : ''}`}
                                         value={formData.remark}
                                         {...register('remark', { required: 'Enter the preferred Bus' })}
                                         onChange={(e) => {
@@ -830,13 +894,27 @@ const Flightform = React.memo(({ OnSave, defaultData }: FLightFormProps) => {
                                             clearErrors('remark');
                                         }}
                                         autoComplete='off'
+                                        disabled={Isdisabled}
                                     />
                                 </div>
                                 {InputError.remark && <div className='error sm:pl-[calc(-1%+0.3rem)] pl-0'>{InputError.remark}</div>}
                             </div>
                         </div>
                     </div>
-                    {defaultData?.Trip_Type == null && (
+                    {Isedit && !Showadd && (
+                        <div className="flex justify-end mt-1">
+
+                            <button
+                                type="button"
+                                onClick={() => { setIsdisabled(false), Setshowadd(true) }}
+                                className="btn btn-primary button_color text-white px-4 py-2 rounded"
+                            >
+                                Edit
+                            </button>
+                        </div>
+                    )}
+
+                    {Showadd && (
                         <div className="flex justify-end mt-1">
 
                             <button

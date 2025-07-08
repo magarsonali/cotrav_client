@@ -75,7 +75,7 @@ interface PackageData {
     invoice_status_str: string;
     taxivaxi_tax_charge: string;
     voucher: string;
-    journey_id:string;
+    journey_id: string;
     reference_no: string;
     booking_datetime: string;
     auth_accept_time: string;
@@ -115,11 +115,11 @@ interface InputState {
     Comment: string;
 }
 interface TravelPolicy {
-    class_name:string;
+    class_name: string;
     flight_trip_type: string;
     flight_eligibility: string;
     flight_budget: string;
-    people_name:string;
+    people_name: string;
 }
 const ActiveUnassignedFlightDetail: React.FC = () => {
     useAuth();
@@ -130,6 +130,8 @@ const ActiveUnassignedFlightDetail: React.FC = () => {
     const [passengerData, setPassengerData] = useState<Passenger[]>([]);
     const [Data, setData] = useState<PackageData>();
     const [modal3, setModal3] = useState(false);
+    const [modal4, setModal4] = useState(false);
+    const [selectedPassengers, setSelectedPassengers] = useState<{ name: string; boardingPass: string | null }[]>([]);
     const [policydata, setPolicyData] = useState<TravelPolicy[]>([]);
     const [returnFlight, setReturnFlight] = useState<any[]>([]); // Define state for return flight
     const [Flight, setFlight] = useState<any[]>([]); // Define state for return flight
@@ -555,7 +557,7 @@ const ActiveUnassignedFlightDetail: React.FC = () => {
                 <div className="flex justify-center gap-2">
                     {Data && (
                         <>
-                            {Data.status === 'Pending for Approval'  && Data.journey_id == '0'&& (
+                            {Data.status === 'Pending for Approval' && Data.journey_id == '0' && (
                                 <>
                                     {has_auth_level === '1' ? (
                                         sbtBooking === '1' ? (
@@ -604,6 +606,7 @@ const ActiveUnassignedFlightDetail: React.FC = () => {
 
     const handleClear = () => {
         setModal6(false);
+        setModal4(false);
         setModal3(false);
         setModal1(false);
         setInputValues({
@@ -911,6 +914,89 @@ const ActiveUnassignedFlightDetail: React.FC = () => {
                                                 </button>
                                             </div>
                                         </div>
+                                    </Dialog.Panel>
+                                </Transition.Child>
+                            </div>
+                        </div>
+                    </Dialog>
+                </Transition>
+            </div>
+            <div className="mb-1">
+                <Transition appear show={modal4} as={Fragment}>
+                    <Dialog as="div" open={modal4} onClose={() => setModal4(true)}>
+                        <Transition.Child
+                            as={Fragment}
+                            enter="ease-out duration-300"
+                            enterFrom="opacity-0"
+                            enterTo="opacity-100"
+                            leave="ease-in duration-200"
+                            leaveFrom="opacity-100"
+                            leaveTo="opacity-0"
+                        >
+                            <div className="fixed inset-0" />
+                        </Transition.Child>
+                        <div className="fixed inset-0 z-[999] overflow-y-auto bg-[black]/60">
+                            <div className="testste flex min-h-screen items-start justify-center px-4" style={{ width: '100%', margin: 'auto' }}>
+                                <Transition.Child
+                                    as={Fragment}
+                                    enter="ease-out duration-300"
+                                    enterFrom="opacity-0 scale-95"
+                                    enterTo="opacity-100 scale-100"
+                                    leave="ease-in duration-200"
+                                    leaveFrom="opacity-100 scale-100"
+                                    leaveTo="opacity-0 scale-95"
+                                >
+                                    <Dialog.Panel as="div" className="panel my-8 w-full max-w-md overflow-hidden rounded-lg border-0 p-0 text-black dark:text-white-dark">
+                                        <div className="flex items-center justify-between bg-[#fbfbfb] px-5 py-3 dark:bg-[#121c2c]">
+                                            <div className="text-sm font-bold">Boarding Pass</div>
+                                            <button type="button" className="text-white-dark hover:text-dark" style={{ color: 'red' }} onClick={() => handleClear()}>
+                                                <IconX />
+                                            </button>
+                                        </div>
+                                        <hr />
+                                        <div className="p-5 space-y-5">
+                                            <div className="overflow-x-auto">
+                                                <table className="table-auto w-full border-collapse border border-gray-300">
+                                                    {/* Table Header */}
+                                                    <thead>
+                                                        <tr className=" theme_color text-white">
+                                                            <th className="border border-gray-300 text-xs px-4 py-2">Passenger</th>
+                                                            <th className="border border-gray-300 text-xs px-4 py-2">Boarding Pass</th>
+
+                                                        </tr>
+                                                    </thead>
+                                                    {/* Table Body */}
+
+                                                    <tbody>
+                                                        {selectedPassengers.map((Data, index) => (
+                                                            <tr key={index} className="hover:bg-gray-50">
+                                                                <td className="border border-gray-300 text-xs px-4 py-2">{Data.name}</td>
+                                                                <td className="border border-gray-300 text-xs px-4 py-2">
+                                                                    {Data.boardingPass ? (
+                                                                        <a href={Data.boardingPass} target="blank" style={{ color: 'blue' }}>
+                                                                            {' '}
+                                                                            Click To Open
+                                                                        </a>
+                                                                    ) : (
+                                                                        <span style={{ color: 'red' }}>Boarding Pass Not Available</span>
+                                                                    )}
+                                                                </td>
+                                                            </tr>
+                                                        ))}
+                                                    </tbody>
+
+                                                </table>
+                                            </div>
+                                            {/* Close Button */}
+
+                                            <div className="mt-8 flex items-center justify-end">
+                                                <button type="button" className="btn btn-danger" onClick={handleClear}>
+                                                    Close
+                                                </button>
+                                            </div>
+
+                                        </div>
+
                                     </Dialog.Panel>
                                 </Transition.Child>
                             </div>
@@ -2071,119 +2157,177 @@ const ActiveUnassignedFlightDetail: React.FC = () => {
                                                     <h5 className="theme text-[#3b3f5c] text-sm  mb-4 dark:text-white-light">ASSIGNED FLIGHT DETAILS</h5>
                                                     <div className=" overflow-x-auto whitespace-nowrap table-bordered table-striped">
                                                         <table className=" w-full table-auto table-striped">
-                                                       
-                                                                {Data && (
-                                                                    <tbody>
-                                                                        {/* <tr>
+
+                                                            {Data && (
+                                                                <tbody>
+                                                                    {/* <tr>
                                                             <td className="mb-5 mr-5 table-cell">Assign Date | Time</td>
                                                             <td className="mb-5 mr-5 table-cell">{formatDate(Data.taxivaxi_assign_time)}</td>
                                                         </tr> */}
-                                                                        <tr>
-                                                                            <th colSpan={2} className=" nav-color2 p-2 ">
-                                                                                Onward Jounery Details
-                                                                            </th>
-                                                                        </tr>
-                                                                        {Flight && Flight.length > 0 ? (
-                                                                            Flight.map((flight: any, index: number) => (
-                                                                                <React.Fragment key={index}>
-                                                                                    <tr>
-                                                                                        <td className="mb-5 mr-5 table-cell title">From City</td>
-                                                                                        <td className="mb-5 mr-5 table-cell">{flight.from_city || 'NA'}</td>
-                                                                                    </tr>
-                                                                                    <tr>
-                                                                                        <td className="mb-5 mr-5 table-cell title">To City</td>
-                                                                                        <td className="mb-5 mr-5 table-cell">{flight.to_city || 'NA'}</td>
-                                                                                    </tr>
-
-                                                                                    <tr>
-                                                                                        <td className="mb-5 mr-5 table-cell title">Arrives Date | Time</td>
-                                                                                        <td className="mb-5 mr-5 table-cell">
-                                                                                            {flight.arrival_datetime ? formatDate(flight.arrival_datetime) : 'N/A'}
-                                                                                        </td>
-                                                                                    </tr>
-                                                                                    <tr>
-                                                                                        <td className="mb-5 mr-5 table-cell title">Departure Date | Time</td>
-                                                                                        <td className="mb-5 mr-5 table-cell">
-                                                                                            {flight.departure_datetime ? formatDate(flight.departure_datetime) : 'N/A'}
-                                                                                        </td>
-                                                                                    </tr>
-                                                                                    <tr>
-                                                                                        <td className="mb-5 mr-5 table-cell title">Flight Name</td>
-                                                                                        <td className="mb-5 mr-5 table-cell">{flight.flight_name || 'NA'}</td>
-                                                                                    </tr>
-                                                                                    <tr>
-                                                                                        <td className="mb-5 mr-5 table-cell title">Flight Number</td>
-                                                                                        <td className="mb-5 mr-5 table-cell">{flight.flight_no || 'NA'}</td>
-                                                                                    </tr>
-                                                                                    <tr>
-                                                                                        <td className="mb-5 mr-5 table-cell title">PNR Number</td>
-                                                                                        <td className="mb-5 mr-5 table-cell">{flight.pnr_no || ''}</td>
-                                                                                    </tr>
-                                                                                </React.Fragment>
-                                                                            ))
-                                                                        ) : (
-                                                                            <tr>
-                                                                                <th colSpan={2} className="  p-2 ">
-                                                                                    No Journey Details Available
-                                                                                </th>
-                                                                            </tr>
-                                                                        )}
-                                                                        {Data.trip_type === 'Round Trip' && (
-                                                                            <>
+                                                                    <tr>
+                                                                        <th colSpan={2} className=" nav-color2 p-2 ">
+                                                                            Onward Jounery Details
+                                                                        </th>
+                                                                    </tr>
+                                                                    {Flight && Flight.length > 0 ? (
+                                                                        Flight.map((flight: any, index: number) => (
+                                                                            <React.Fragment key={index}>
                                                                                 <tr>
-                                                                                    <th colSpan={2} className=" nav-color2 p-2 ">
-                                                                                        Return Journey Details
+                                                                                    <th colSpan={2} className="theme p-2 ">
+                                                                                        From {flight.from_city} To {flight.to_city}
                                                                                     </th>
                                                                                 </tr>
-                                                                                {returnFlight && returnFlight.length > 0 ? (
-                                                                                    returnFlight.map((flight: any, index: number) => (
-                                                                                        <React.Fragment key={index}>
-                                                                                            <tr>
-                                                                                                <td className="mb-5 mr-5 table-cell title">From City</td>
-                                                                                                <td className="mb-5 mr-5 table-cell">{flight.from_city || 'NA'}</td>
-                                                                                            </tr>
-                                                                                            <tr>
-                                                                                                <td className="mb-5 mr-5 table-cell title">To City</td>
-                                                                                                <td className="mb-5 mr-5 table-cell">{flight.to_city || 'NA'}</td>
-                                                                                            </tr>
-                                                                                            <tr>
-                                                                                                <td className="mb-5 mr-5 table-cell title">Arrives Date | Time</td>
-                                                                                                <td className="mb-5 mr-5 table-cell">
-                                                                                                    {flight.arrival_datetime ? formatDate(flight.arrival_datetime) : 'N/A'}
-                                                                                                </td>
-                                                                                            </tr>
-                                                                                            <tr>
-                                                                                                <td className="mb-5 mr-5 table-cell title">Departure Date | Time</td>
-                                                                                                <td className="mb-5 mr-5 table-cell">
-                                                                                                    {flight.departure_datetime ? formatDate(flight.departure_datetime) : 'N/A'}
-                                                                                                </td>
-                                                                                            </tr>
-                                                                                            <tr>
-                                                                                                <td className="mb-5 mr-5 table-cell title">Flight Name</td>
-                                                                                                <td className="mb-5 mr-5 table-cell">{flight.flight_name || 'NA'}</td>
-                                                                                            </tr>
-                                                                                            <tr>
-                                                                                                <td className="mb-5 mr-5 table-cell title">Flight Number</td>
-                                                                                                <td className="mb-5 mr-5 table-cell">{flight.flight_no || 'NA'}</td>
-                                                                                            </tr>
-                                                                                            <tr>
-                                                                                                <td className="mb-5 mr-5 table-cell title">PNR Number</td>
-                                                                                                <td className="mb-5 mr-5 table-cell">{flight.pnr_no || ''}</td>
-                                                                                            </tr>
-                                                                                        </React.Fragment>
-                                                                                    ))
-                                                                                ) : (
-                                                                                    <tr>
-                                                                                        <th colSpan={2} className=" p-2 ">
-                                                                                            No Return Journey Details Available
-                                                                                        </th>
-                                                                                    </tr>
-                                                                                )}
-                                                                            </>
-                                                                        )}
-                                                                    </tbody>
-                                                                )}
-                                                           
+                                                                                <tr>
+                                                                                    <td className="mb-5 mr-5 table-cell title">From City</td>
+                                                                                    <td className="mb-5 mr-5 table-cell">{flight.from_city || 'NA'}</td>
+                                                                                </tr>
+                                                                                <tr>
+                                                                                    <td className="mb-5 mr-5 table-cell title">To City</td>
+                                                                                    <td className="mb-5 mr-5 table-cell">{flight.to_city || 'NA'}</td>
+                                                                                </tr>
+
+                                                                                <tr>
+                                                                                    <td className="mb-5 mr-5 table-cell title">Arrives Date | Time</td>
+                                                                                    <td className="mb-5 mr-5 table-cell">
+                                                                                        {flight.arrival_datetime ? formatDate(flight.arrival_datetime) : 'N/A'}
+                                                                                    </td>
+                                                                                </tr>
+                                                                                <tr>
+                                                                                    <td className="mb-5 mr-5 table-cell title">Departure Date | Time</td>
+                                                                                    <td className="mb-5 mr-5 table-cell">
+                                                                                        {flight.departure_datetime ? formatDate(flight.departure_datetime) : 'N/A'}
+                                                                                    </td>
+                                                                                </tr>
+                                                                                <tr>
+                                                                                    <td className="mb-5 mr-5 table-cell title">Flight Name</td>
+                                                                                    <td className="mb-5 mr-5 table-cell">{flight.flight_name || 'NA'}</td>
+                                                                                </tr>
+                                                                                <tr>
+                                                                                    <td className="mb-5 mr-5 table-cell title">Flight Number</td>
+                                                                                    <td className="mb-5 mr-5 table-cell">{flight.flight_no || 'NA'}</td>
+                                                                                </tr>
+                                                                                <tr>
+                                                                                    <td className="mb-5 mr-5 table-cell title">PNR Number</td>
+                                                                                    <td className="mb-5 mr-5 table-cell">{flight.pnr_no || ''}</td>
+                                                                                </tr>
+                                                                                <tr>
+                                                                                    <td className="mb-5 mr-5 table-cell title">Boarding Pass</td>
+                                                                                    <td className="mb-5 mr-5 table-cell">   {flight.passenger_data?.every(
+                                                                                        (p: any) => !p.boarding_pass || p.boarding_pass.trim() === ""
+                                                                                    ) ? (
+                                                                                        <span className="text-red-500 font-semibold">Not Available</span>
+                                                                                    ) : (
+                                                                                        <button
+                                                                                            className="btn button_color test2 btn-success"
+                                                                                            onClick={() => {
+                                                                                                const passengers = flight.passenger_data?.map((p: any) => ({
+                                                                                                    name: p.people_name || "Unknown Passenger",
+                                                                                                    boardingPass: p.boarding_pass?.trim() || null,
+                                                                                                })) || [];
+
+                                                                                                setSelectedPassengers(passengers);
+                                                                                                setModal4(true);
+                                                                                            }}
+                                                                                        >
+                                                                                            Boarding Pass
+                                                                                        </button>
+                                                                                    )}
+                                                                                    </td>
+                                                                                </tr>
+                                                                            </React.Fragment>
+                                                                        ))
+                                                                    ) : (
+                                                                        <tr>
+                                                                            <th colSpan={2} className="  p-2 ">
+                                                                                No Journey Details Available
+                                                                            </th>
+                                                                        </tr>
+                                                                    )}
+                                                                    {Data.trip_type === 'Round Trip' && (
+                                                                        <>
+                                                                            <tr>
+                                                                                <th colSpan={2} className=" nav-color2 p-2 ">
+                                                                                    Return Journey Details
+                                                                                </th>
+                                                                            </tr>
+                                                                            {returnFlight && returnFlight.length > 0 ? (
+                                                                                returnFlight.map((flight: any, index: number) => (
+                                                                                    <React.Fragment key={index}>
+                                                                                        <tr>
+                                                                                            <th colSpan={2} className="theme p-2 ">
+                                                                                                From {flight.from_city} To {flight.to_city}
+                                                                                            </th>
+                                                                                        </tr>
+                                                                                        <tr>
+                                                                                            <td className="mb-5 mr-5 table-cell title">From City</td>
+                                                                                            <td className="mb-5 mr-5 table-cell">{flight.from_city || 'NA'}</td>
+                                                                                        </tr>
+                                                                                        <tr>
+                                                                                            <td className="mb-5 mr-5 table-cell title">To City</td>
+                                                                                            <td className="mb-5 mr-5 table-cell">{flight.to_city || 'NA'}</td>
+                                                                                        </tr>
+                                                                                        <tr>
+                                                                                            <td className="mb-5 mr-5 table-cell title">Arrives Date | Time</td>
+                                                                                            <td className="mb-5 mr-5 table-cell">
+                                                                                                {flight.arrival_datetime ? formatDate(flight.arrival_datetime) : 'N/A'}
+                                                                                            </td>
+                                                                                        </tr>
+                                                                                        <tr>
+                                                                                            <td className="mb-5 mr-5 table-cell title">Departure Date | Time</td>
+                                                                                            <td className="mb-5 mr-5 table-cell">
+                                                                                                {flight.departure_datetime ? formatDate(flight.departure_datetime) : 'N/A'}
+                                                                                            </td>
+                                                                                        </tr>
+                                                                                        <tr>
+                                                                                            <td className="mb-5 mr-5 table-cell title">Flight Name</td>
+                                                                                            <td className="mb-5 mr-5 table-cell">{flight.flight_name || 'NA'}</td>
+                                                                                        </tr>
+                                                                                        <tr>
+                                                                                            <td className="mb-5 mr-5 table-cell title">Flight Number</td>
+                                                                                            <td className="mb-5 mr-5 table-cell">{flight.flight_no || 'NA'}</td>
+                                                                                        </tr>
+                                                                                        <tr>
+                                                                                            <td className="mb-5 mr-5 table-cell title">PNR Number</td>
+                                                                                            <td className="mb-5 mr-5 table-cell">{flight.pnr_no || ''}</td>
+                                                                                        </tr>
+                                                                                        <tr>
+                                                                                            <td className="mb-5 mr-5 table-cell title">Boarding Pass</td>
+                                                                                            <td className="mb-5 mr-5 table-cell">   {flight.passenger_data?.every(
+                                                                                                (p: any) => !p.boarding_pass || p.boarding_pass.trim() === ""
+                                                                                            ) ? (
+                                                                                                <span className="text-red-500 font-semibold">Not Available</span>
+                                                                                            ) : (
+                                                                                                <button
+                                                                                                    className="btn button_color test2 btn-success"
+                                                                                                    onClick={() => {
+                                                                                                        const passengers = flight.passenger_data?.map((p: any) => ({
+                                                                                                            name: p.people_name || "Unknown Passenger",
+                                                                                                            boardingPass: p.boarding_pass?.trim() || null,
+                                                                                                        })) || [];
+
+                                                                                                        setSelectedPassengers(passengers);
+                                                                                                        setModal4(true);
+                                                                                                    }}
+                                                                                                >
+                                                                                                    Boarding Pass
+                                                                                                </button>
+                                                                                            )}
+                                                                                            </td>
+                                                                                        </tr>
+                                                                                    </React.Fragment>
+                                                                                ))
+                                                                            ) : (
+                                                                                <tr>
+                                                                                    <th colSpan={2} className=" p-2 ">
+                                                                                        No Return Journey Details Available
+                                                                                    </th>
+                                                                                </tr>
+                                                                            )}
+                                                                        </>
+                                                                    )}
+                                                                </tbody>
+                                                            )}
+
                                                         </table>
                                                     </div>
                                                 </div>
@@ -2495,6 +2639,11 @@ const ActiveUnassignedFlightDetail: React.FC = () => {
                                                                         {Flight && Flight.length > 0 ? (
                                                                             Flight.map((flight: any, index: number) => (
                                                                                 <React.Fragment key={index}>
+                                                                                      <tr>
+                                                                                                            <th colSpan={2} className="theme p-2 ">
+                                                                                                                From {flight.from_city} To {flight.to_city}
+                                                                                                            </th>
+                                                                                                        </tr>
                                                                                     <tr>
                                                                                         <td className="mb-5 mr-5 table-cell title">From City</td>
                                                                                         <td className="mb-5 mr-5 table-cell">{flight.from_city || 'NA'}</td>
@@ -2528,6 +2677,30 @@ const ActiveUnassignedFlightDetail: React.FC = () => {
                                                                                         <td className="mb-5 mr-5 table-cell title">PNR Number</td>
                                                                                         <td className="mb-5 mr-5 table-cell">{flight.pnr_no || ''}</td>
                                                                                     </tr>
+                                                                                       <tr>
+                                                                                                            <td className="mb-5 mr-5 table-cell title">Boarding Pass</td>
+                                                                                                            <td className="mb-5 mr-5 table-cell">   {flight.passenger_data?.every(
+                                                                                                                (p: any) => !p.boarding_pass || p.boarding_pass.trim() === ""
+                                                                                                            ) ? (
+                                                                                                                <span className="text-red-500 font-semibold">Not Available</span>
+                                                                                                            ) : (
+                                                                                                                <button
+                                                                                                                    className="btn button_color test2 btn-success"
+                                                                                                                    onClick={() => {
+                                                                                                                        const passengers = flight.passenger_data?.map((p: any) => ({
+                                                                                                                            name: p.people_name || "Unknown Passenger",
+                                                                                                                            boardingPass: p.boarding_pass?.trim() || null,
+                                                                                                                        })) || [];
+
+                                                                                                                        setSelectedPassengers(passengers);
+                                                                                                                        setModal4(true);
+                                                                                                                    }}
+                                                                                                                >
+                                                                                                                    Boarding Pass
+                                                                                                                </button>
+                                                                                                            )}
+                                                                                                            </td>
+                                                                                                        </tr>
                                                                                 </React.Fragment>
                                                                             ))
                                                                         ) : (
@@ -2547,6 +2720,11 @@ const ActiveUnassignedFlightDetail: React.FC = () => {
                                                                                 {returnFlight && returnFlight.length > 0 ? (
                                                                                     returnFlight.map((flight: any, index: number) => (
                                                                                         <React.Fragment key={index}>
+                                                                                              <tr>
+                                                                                                            <th colSpan={2} className="theme p-2 ">
+                                                                                                                From {flight.from_city} To {flight.to_city}
+                                                                                                            </th>
+                                                                                                        </tr>
                                                                                             <tr>
                                                                                                 <td className="mb-5 mr-5 table-cell title">From City</td>
                                                                                                 <td className="mb-5 mr-5 table-cell">{flight.from_city || 'NA'}</td>
@@ -2579,6 +2757,30 @@ const ActiveUnassignedFlightDetail: React.FC = () => {
                                                                                                 <td className="mb-5 mr-5 table-cell title">PNR Number</td>
                                                                                                 <td className="mb-5 mr-5 table-cell">{flight.pnr_no || ''}</td>
                                                                                             </tr>
+                                                                                               <tr>
+                                                                                                            <td className="mb-5 mr-5 table-cell title">Boarding Pass</td>
+                                                                                                            <td className="mb-5 mr-5 table-cell">   {flight.passenger_data?.every(
+                                                                                                                (p: any) => !p.boarding_pass || p.boarding_pass.trim() === ""
+                                                                                                            ) ? (
+                                                                                                                <span className="text-red-500 font-semibold">Not Available</span>
+                                                                                                            ) : (
+                                                                                                                <button
+                                                                                                                    className="btn button_color test2 btn-success"
+                                                                                                                    onClick={() => {
+                                                                                                                        const passengers = flight.passenger_data?.map((p: any) => ({
+                                                                                                                            name: p.people_name || "Unknown Passenger",
+                                                                                                                            boardingPass: p.boarding_pass?.trim() || null,
+                                                                                                                        })) || [];
+
+                                                                                                                        setSelectedPassengers(passengers);
+                                                                                                                        setModal4(true);
+                                                                                                                    }}
+                                                                                                                >
+                                                                                                                    Boarding Pass
+                                                                                                                </button>
+                                                                                                            )}
+                                                                                                            </td>
+                                                                                                        </tr>
                                                                                         </React.Fragment>
                                                                                     ))
                                                                                 ) : (
