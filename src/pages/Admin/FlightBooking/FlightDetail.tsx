@@ -3916,7 +3916,7 @@ const ActiveUnassignFlightDetail: React.FC = () => {
                                                                                                     <td className="mb-5 mr-5 table-cell">{flight.pnr_no || ''}</td>
                                                                                                 </tr>
                                                                                                 <tr>
-                                                                                                    <td className="mb-5 mr-5 table-cell title">Boarding Passes</td>
+                                                                                                    <td className="mb-5 mr-5 table-cell title">Boarding Pass</td>
                                                                                                     <td className="mb-5 mr-5 table-cell">   {flight.passenger_data?.every(
                                                                                                         (p: any) => !p.boarding_pass || p.boarding_pass.trim() === ""
                                                                                                     ) ? (

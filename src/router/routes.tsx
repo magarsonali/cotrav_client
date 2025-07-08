@@ -275,8 +275,8 @@ const getHomeComponent = () => {
             case "getitrent":
                 return <GetitRentLogin/>;
             default:
-                return <Index />;
-                //  return <Tcslogin/>
+                // return <Index />;
+                 return <Tcslogin/>
         }
     }
 
@@ -299,8 +299,8 @@ const getLoginComponent = () => {
             case "getitrent":
                 return <GetitRentLogin/>;    
             default:
-                return <Index />;
-                //   return <Tcslogin/>
+                // return <Index />;
+                  return <Tcslogin/>
                 
         }
     }
@@ -637,7 +637,7 @@ const routes = [
         path: '/Admin/UnifiedBooking',
         element: <Admin_UnifiedBooking />,
     },
-        {
+    {
         path: '/Admin/Invoice',
         element: <Admin_Invoice />,
     },

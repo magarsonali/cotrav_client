@@ -30,12 +30,9 @@ function Resetpassword() {
                 body: formData.toString(),
             });
             const data = await response.json();
-            console.log(data)
+            // console.log(data)
             if (response.ok && data.success === '1') {
-
                 const Passwordchangemessage = ' Password changed successfully ';
-
-
                 navigate('/login', { state: { Passwordchangemessage } });
             }
 
@@ -128,7 +125,7 @@ function Resetpassword() {
                                     </div>
                                 </div>
                                 {password !== confirmpassword &&(
-                                    <div>Both password didn't match</div>
+                                    <p className='error'>Both password didn't match</p>
                                 )}
                                 <button type="submit" className="btn btn-gradient !mt-6 w-full border-0 uppercase shadow-[0_10px_20px_-10px_rgba(199, 94, 255,1)]" onClick={handlechange} >
                                     Change Password
