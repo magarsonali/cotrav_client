@@ -1,4 +1,4 @@
-import React, { Fragment, useEffect, useState } from 'react';
+import React, { Fragment, useEffect, useRef, useState } from 'react';
 import { API_BASE_URL } from '../../API';
 import Select, { SingleValue } from 'react-select';
 import ReactGoogleAutocomplete from 'react-google-autocomplete';
@@ -26,6 +26,7 @@ interface FormData {
     City_name: string;
     Taxi_name: string;
     package_name: string;
+    Is_editable: string;
 }
 interface InputState {
     [key: string]: any;
@@ -87,10 +88,12 @@ interface Package {
 }
 
 type LocalFormProps = {
-    OnSave: (name: string, data: FormData) => void;
+    OnSave: (name: string, data: FormData, step: number) => void;
     defaultData?: FormData;
+    currentStep: number;
+
 };
-const LocalForm = React.memo(({ OnSave, defaultData }: LocalFormProps) => {
+const LocalForm = React.memo(({ OnSave, defaultData, currentStep }: LocalFormProps) => {
 
     const access_token = localStorage.getItem('access_token');
     const admin_id = localStorage.getItem('employee_admin_id') || '';
@@ -101,6 +104,9 @@ const LocalForm = React.memo(({ OnSave, defaultData }: LocalFormProps) => {
     const userName = localStorage.getItem(`${currentRole}_userName`) || '';
     const employee_contact = localStorage.getItem('contact') || '';
     const [InputError, setInputError] = useState<Partial<FormData>>({});
+    const [Isdisabled, setIsdisabled] = useState(false);
+    const [Isedit, setIsedit] = useState(false);
+    const [Showadd, Setshowadd] = useState(true);
     const isRtl = useSelector((state: IRootState) => state.themeConfig.rtlClass) === 'rtl' ? true : false;
 
     const {
@@ -122,12 +128,12 @@ const LocalForm = React.memo(({ OnSave, defaultData }: LocalFormProps) => {
         City_name: '',
         Taxi_name: '',
         package_name: '',
+        Is_editable: '',
     });
 
 
     useEffect(() => {
         const shouldFetch = defaultData && defaultData.pickupCity && defaultData.taxiType;
-
         if (shouldFetch) {
             // Set form data
             setFormData(defaultData);
@@ -168,6 +174,12 @@ const LocalForm = React.memo(({ OnSave, defaultData }: LocalFormProps) => {
 
             fetchPackages();
         }
+        if (defaultData?.Is_editable == '1') {
+            setIsdisabled(true);
+            setIsedit(true);
+            Setshowadd(false);
+        }
+
     }, [defaultData]);
 
 
@@ -201,7 +213,7 @@ const LocalForm = React.memo(({ OnSave, defaultData }: LocalFormProps) => {
             error.remark = 'Enter Remark';
             valid = false;
         }
-
+        handleInputChange('Is_editable', '1');
         setInputError(error);
         if (formData.pickupLocation == formData.dropLocation) {
             Swal.fire({
@@ -215,7 +227,7 @@ const LocalForm = React.memo(({ OnSave, defaultData }: LocalFormProps) => {
         }
         if (valid) {
             setPreviewModal(true);
-           
+
         }
 
     }
@@ -223,10 +235,11 @@ const LocalForm = React.memo(({ OnSave, defaultData }: LocalFormProps) => {
     const handleSave = () => {
         localStorage.removeItem('Local_formData');
         // console.log('After remove:', localStorage.getItem('formData'));
-        localStorage.setItem('Journey_Date', formData.pickupDateTime);
+        // localStorage.setItem('Journey_Date', formData.pickupDateTime);
         // setFormData(prev => ({ ...prev, Is_Add: 1 }));
-        const formName = `local`;
-        OnSave(formName, formData); // send data to parent    
+        const formName = `Local`;
+        const ActiveStep = currentStep;
+        OnSave(formName, formData, ActiveStep);  // send data to parent    
     };
 
     const handle = (fieldName: keyof InputState, value: string) => {
@@ -355,6 +368,7 @@ const LocalForm = React.memo(({ OnSave, defaultData }: LocalFormProps) => {
             localStorage.setItem('Local_formData', JSON.stringify(updatedData));
             return updatedData;
         });
+
         setInputError((prevValues) => ({ ...prevValues, [fieldName]: '' }));
         if (fieldName === 'taxiType') {
             const selectedTaxi = taxiType.find((taxi) => taxi.id === value);
@@ -587,19 +601,15 @@ const LocalForm = React.memo(({ OnSave, defaultData }: LocalFormProps) => {
     const calculateMinDate = () => {
         const storedDateStr = localStorage.getItem('Journey_Date');
 
-        if (storedDateStr) {
-            const storedDate = new Date(storedDateStr);
-            const plusOneHour = new Date(storedDate.getTime() + 60 * 60 * 1000);
-            return plusOneHour;
-        } else {
-            return new Date().toISOString(); // Default to now if nothing stored
-        }
+        // if (storedDateStr) {
+        //     const storedDate = new Date(storedDateStr);
+        //     const plusOneHour = new Date(storedDate.getTime() + 60 * 60 * 1000);
+        //     return plusOneHour;
+        // } else {
+        return new Date().toISOString(); // Default to now if nothing stored
+        // }
     };
-    //add
-    const HandleAdd = () => {
-        handleInputChange('Is_Add', '1');
-        handleSave();
-    }
+
 
     //Handleclear
     const handleClear = () => {
@@ -635,7 +645,7 @@ const LocalForm = React.memo(({ OnSave, defaultData }: LocalFormProps) => {
         singleValue: (styles: any) => ({
             ...styles,
             fontSize: 10,
-            color: 'black',
+            color: Isdisabled ? 'gray' : 'black',
         }),
     };
 
@@ -644,7 +654,19 @@ const LocalForm = React.memo(({ OnSave, defaultData }: LocalFormProps) => {
         return moment(dateString, 'DD-MM-YYYY hh:mm A').format('YYYY-MM-DD HH:mm');
     };
 
+    //Disable the Autocomplete field
+    const pickupRef = useRef<HTMLInputElement | null>(null);
+    const dropRef = useRef<HTMLInputElement | null>(null);
 
+    // Disable the inputs when Isdisabled is true
+    useEffect(() => {
+        if (pickupRef.current) {
+            pickupRef.current.disabled = Isdisabled;
+        }
+        if (dropRef.current) {
+            dropRef.current.disabled = Isdisabled;
+        }
+    }, [Isdisabled]);
     return (
         <>
             <div className="mb-5">
@@ -770,7 +792,7 @@ const LocalForm = React.memo(({ OnSave, defaultData }: LocalFormProps) => {
                             <div className="sm:flex-row flex-col center w-full">
                                 <Select
                                     id="pickupCity"
-                                    className="Select  input-length"
+                                    className="Select  input-length "
                                     // {...register('pickupCity', { required: 'Select the Pickup location' })}
                                     value={Pickupoptions.find((option) => option.value === formData.pickupCity)}
                                     onChange={(selectedOption: any) => {
@@ -784,6 +806,7 @@ const LocalForm = React.memo(({ OnSave, defaultData }: LocalFormProps) => {
                                     classNamePrefix="select"
                                     menuPlacement='auto'
                                     styles={selectStyles}
+                                    isDisabled={Isdisabled}
                                 />
                                 {InputError.pickupCity && <div className='error sm:pl-[calc(-1%+0.5rem)] pl-0'>{InputError.pickupCity}</div>}
                             </div>
@@ -796,12 +819,12 @@ const LocalForm = React.memo(({ OnSave, defaultData }: LocalFormProps) => {
                             <div className="sm:flex-row flex-col center w-full">
                                 <select
                                     id="ctnSelect1"
-                                    className="form-select  input-length text-white-dark "
+                                    className={`form-select input-length ${Isdisabled ? 'bg-gray-100 text-gray-500' : ''}`}
                                     value={formData.taxiType}
                                     onChange={(e) => handleInputChange('taxiType', e.target.value)}
                                     // onBlur={() => handleInputBlur('taxiType')}
                                     onInput={(e) => handle}
-                                    // disabled={isEdit}
+                                    disabled={Isdisabled}
 
                                 >
                                     <option value="">--Select--</option>
@@ -824,9 +847,10 @@ const LocalForm = React.memo(({ OnSave, defaultData }: LocalFormProps) => {
                             <div className="sm:flex-row flex-col center w-full">
                                 <select
                                     id="ctnSelect1"
-                                    className="form-select input-length text-white-dark"
+                                    className={`form-select input-length ${Isdisabled ? 'bg-gray-100 text-gray-500' : ''}`}
                                     value={formData.packages}
                                     onChange={(e) => { handleselectedPackage(e) }}
+                                    disabled={Isdisabled}
                                 >
                                     <option value="">--Select--</option>
                                     {packages.map((pkg) => (
@@ -845,7 +869,7 @@ const LocalForm = React.memo(({ OnSave, defaultData }: LocalFormProps) => {
                                 <ReactGoogleAutocomplete
                                     apiKey="AIzaSyCnfQ-TTa0kZzAPvcgc9qyorD34aIxaZhk"
                                     language="en"
-                                    className="form-input input-length"
+                                    className={`form-input input-length ${Isdisabled ? 'bg-gray-100 text-gray-500' : ''}`}
                                     id="PickupLocation"
                                     defaultValue={formData.pickupLocation}
                                     onPlaceSelected={(place) => handleSelectPickuplocation('pickupLocation', place)}
@@ -853,7 +877,8 @@ const LocalForm = React.memo(({ OnSave, defaultData }: LocalFormProps) => {
                                         types: ['geocode'],
                                         componentRestrictions: { country: 'in' },
                                     }}
-                                // isSearchable={true}
+                                    // isSearchable={true}
+                                    ref={pickupRef}
                                 />
                                 {InputError.pickupLocation && <div className='error sm:pl-[calc(-1%+0.5rem)] pl-0'>{InputError.pickupLocation}</div>}
                             </div>
@@ -868,14 +893,15 @@ const LocalForm = React.memo(({ OnSave, defaultData }: LocalFormProps) => {
                                     apiKey="AIzaSyCnfQ-TTa0kZzAPvcgc9qyorD34aIxaZhk"
                                     language="en"
                                     id="dropLocation"
-                                    className="form-input input-length"
+                                    className={`form-input input-length ${Isdisabled ? 'bg-gray-100 text-gray-500' : ''}`}
                                     defaultValue={formData.dropLocation}
                                     onPlaceSelected={(place) => handleSelectDroplocation('dropLocation', place)}
                                     options={{
                                         types: ['geocode'],
                                         componentRestrictions: { country: 'in' },
                                     }}
-                                // isSearchable={true}
+                                    // isSearchable={true}
+                                    ref={dropRef}
                                 />
                             </div>
                         </div>
@@ -907,11 +933,12 @@ const LocalForm = React.memo(({ OnSave, defaultData }: LocalFormProps) => {
                                                 }}
                                                 value={value || formData.pickupDateTime} // Set value once
                                                 placeholder="DD-MM-YYYY"
-                                                className="form-input input-length"
+                                                className={`form-input input-length ${Isdisabled ? 'bg-gray-100 text-gray-500' : ''}`}
                                                 onChange={onChange}
                                                 onBlur={onBlur}
                                                 name={name}
                                                 ref={ref}
+                                                disabled={Isdisabled}
                                             />
                                         );
                                     }}
@@ -930,8 +957,8 @@ const LocalForm = React.memo(({ OnSave, defaultData }: LocalFormProps) => {
                                         id="Remark"
                                         type="text"
                                         placeholder="Remark"
-                                        className="form-input input-length"
-                                        value={formData.remark}
+                                        className={`form-input input-length ${Isdisabled ? 'bg-gray-100 text-gray-500' : ''}`}
+                                        value={formData.remark || ''}
                                         {...register('remark', { required: 'Enter the preferred Bus' })}
                                         onChange={(e) => {
                                             const value = e.target.value;
@@ -940,6 +967,7 @@ const LocalForm = React.memo(({ OnSave, defaultData }: LocalFormProps) => {
                                             clearErrors('remark');
                                         }}
                                         autoComplete='off'
+                                        disabled={Isdisabled}
                                     />
                                 </div>
                                 {InputError.remark && <div className='error sm:pl-[calc(-1%+0.5rem)] pl-0'>{InputError.remark}</div>}
@@ -947,9 +975,21 @@ const LocalForm = React.memo(({ OnSave, defaultData }: LocalFormProps) => {
                         </div>
 
                     </div>
+                    {Isedit && !Showadd && (
+                        <div className="flex justify-end mt-1">
+
+                            <button
+                                type="button"
+                                onClick={() => { setIsdisabled(false), Setshowadd(true) }}
+                                className="btn btn-primary button_color text-white px-4 py-2 rounded"
+                            >
+                                Edit
+                            </button>
+                        </div>
+                    )}
 
                     {/* Buttons */}
-                    {defaultData?.pickupCity == null && (
+                    {Showadd && (
                         <div className="flex justify-end mt-1">
 
                             <button

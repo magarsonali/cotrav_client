@@ -1,5 +1,5 @@
 import { DataTable, DataTableSortStatus } from 'mantine-datatable';
-import { Fragment, useEffect, useState } from 'react';
+import { Fragment, useEffect, useRef, useState } from 'react';
 import sortBy from 'lodash/sortBy';
 import { useDispatch, useSelector } from 'react-redux';
 import { IRootState } from '../../store';
@@ -150,9 +150,9 @@ const Assessment: React.FC = () => {
         const newErrors: Partial<InputState> = {};
         if (!inputValues.Code_Desc) newErrors.Code_Desc = 'Assessment Description is required';
         if (!inputValues.Assessment_Code) newErrors.Assessment_Code = 'Assessment Code / Project Code is required';
-        if(has_assessment_code_validity == '1'){
-        if (!inputValues.From_Date) newErrors.From_Date = 'From Date is required';
-        if (!inputValues.To_Date) newErrors.To_Date = 'To Date is required';
+        if (has_assessment_code_validity == '1') {
+            if (!inputValues.From_Date) newErrors.From_Date = 'From Date is required';
+            if (!inputValues.To_Date) newErrors.To_Date = 'To Date is required';
         }
         if (has_assessment_code == '1') {
             if (!inputValues.Service_From) newErrors.Service_From = 'Service From Date is required';
@@ -655,6 +655,116 @@ const Assessment: React.FC = () => {
         })
     }
 
+    //Download the Basic excel sheet for a Bulk Booking 
+    const handleDownload = () => {
+
+        const data = [
+            {
+                'Code Name': 'A123',
+                'Code Description': 'Item A',
+
+                // Status: 'Active',
+            },
+            {
+                'Code Name': 'B123',
+                'Code Description': 'Item B',
+
+                // Status: 'Inactive',
+            },
+        ];
+
+
+        const worksheet = XLSX.utils.json_to_sheet(data);
+
+        const workbook = XLSX.utils.book_new();
+        XLSX.utils.book_append_sheet(workbook, worksheet, 'Sheet1');
+
+
+        const excelBuffer = XLSX.write(workbook, {
+            bookType: 'xlsx',
+            type: 'array',
+        });
+
+        // Save the file
+        const fileData = new Blob([excelBuffer], {
+            type: 'application/octet-stream',
+        });
+
+        saveAs(fileData, 'Sample.xlsx');
+    };
+    const fileInputRef = useRef<HTMLInputElement | null>(null);
+    const [file, setFile] = useState<File | null>(null);
+
+
+    const handleUploadClick = () => {
+        fileInputRef.current?.click();
+    };
+    const handleFileChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
+        const file = e.target.files?.[0];
+        if (!file) return;
+
+        // Validate file type
+        if (!file.name.match(/\.(xlsx|xls)$/i)) {
+            alert('Please upload an Excel file (.xlsx or .xls)');
+            return;
+        }
+
+        try {
+            if (!access_token) {
+                Swal.fire({
+                    icon: 'warning',
+                    title: 'Authentication Required',
+                    text: 'Please log in to continue.',
+                    customClass: 'sweet-alerts',
+                    confirmButtonColor: '#f27474'
+                });
+                return;
+            }
+
+            const formData = new FormData();
+            formData.append('excel_file', file);
+            formData.append('access_token', access_token);
+
+            const response = await fetch(`${API_BASE_URL}/addBulkAssessmentCodes`, {
+                method: 'POST',
+                body: formData,
+                // Headers are automatically set by browser for FormData
+            });
+
+            if (!response.ok) {
+                const errorData = await response.json();
+                throw new Error(errorData.message || 'Upload failed');
+            }
+
+            const responseData = await response.json();
+            // console.log('Upload successful:', responseData);
+            Swal.fire({
+                icon: 'success',
+                title: 'Success!',
+                text: 'File uploaded successfully!',
+                confirmButtonColor: '#3085d6',
+                customClass: 'sweet-alerts',
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    window.location.reload();
+                }
+            });
+
+            // Clear the file input
+            if (e.target) e.target.value = '';
+
+        } catch (error) {
+            console.error('Upload failed:', error);
+            Swal.fire({
+                icon: 'error',
+                title: 'Upload Failed',
+                text: error instanceof Error ? error.message : 'File upload failed. Please try again.',
+                confirmButtonColor: '#d33',
+                customClass: 'sweet-alerts'
+            });
+        }
+    };
+
     return (
         <div>
             <div className="mb-5">
@@ -739,52 +849,52 @@ const Assessment: React.FC = () => {
                                                 )}
 
 
-                                                {has_assessment_code_validity =='1' &&(
+                                                {has_assessment_code_validity == '1' && (
                                                     <>
-                                                <div className="flex flex-row items-center w-full gap-7 sm:gap-4">
-                                                    <label htmlFor="horizontalFrom_Date" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                                        From Date<span className='text-red-500'>*</span>
-                                                    </label>
+                                                        <div className="flex flex-row items-center w-full gap-7 sm:gap-4">
+                                                            <label htmlFor="horizontalFrom_Date" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                                                From Date<span className='text-red-500'>*</span>
+                                                            </label>
 
-                                                    <input
-                                                        id="horizontalFrom_Date"
-                                                        type="date"
-                                                        className="form-input "
-                                                        value={inputValues.From_Date}
-                                                        onChange={(e) => handleInputChange('From_Date', e.target.value)}
-                                                    />
+                                                            <input
+                                                                id="horizontalFrom_Date"
+                                                                type="date"
+                                                                className="form-input "
+                                                                value={inputValues.From_Date}
+                                                                onChange={(e) => handleInputChange('From_Date', e.target.value)}
+                                                            />
 
 
 
-                                                </div>
-                                                {errors.From_Date && (
-                                                    <div className="error sm:pl-[calc(27%+0.5rem)]  sm:text-sm mt-1 ">
-                                                        {errors.From_Date}
-                                                    </div>
+                                                        </div>
+                                                        {errors.From_Date && (
+                                                            <div className="error sm:pl-[calc(27%+0.5rem)]  sm:text-sm mt-1 ">
+                                                                {errors.From_Date}
+                                                            </div>
+                                                        )}
+                                                        <div className="flex flex-row items-center w-full gap-7 sm:gap-4">
+                                                            <label htmlFor="horizontalTo_Date" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                                                To Date<span className='text-red-500'>*</span>
+                                                            </label>
+
+                                                            <input
+                                                                id="horizontalTo_Date"
+                                                                type="date"
+                                                                className="form-input"
+                                                                value={inputValues.To_Date}
+                                                                onChange={(e) => handleInputChange('To_Date', e.target.value)}
+                                                                min={inputValues.From_Date ? new Date(minToDate).toISOString().split('T')[0] : ''}
+                                                            />
+
+
+                                                        </div>
+                                                        {errors.To_Date && (
+                                                            <div className="error sm:pl-[calc(27%+0.5rem)]  sm:text-sm mt-1">
+                                                                {errors.To_Date}
+                                                            </div>
+                                                        )}
+                                                    </>
                                                 )}
-                                                <div className="flex flex-row items-center w-full gap-7 sm:gap-4">
-                                                    <label htmlFor="horizontalTo_Date" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                                        To Date<span className='text-red-500'>*</span>
-                                                    </label>
-
-                                                    <input
-                                                        id="horizontalTo_Date"
-                                                        type="date"
-                                                        className="form-input"
-                                                        value={inputValues.To_Date}
-                                                        onChange={(e) => handleInputChange('To_Date', e.target.value)}
-                                                        min={inputValues.From_Date ? new Date(minToDate).toISOString().split('T')[0] : ''}
-                                                    />
-
-
-                                                </div>
-                                                {errors.To_Date && (
-                                                    <div className="error sm:pl-[calc(27%+0.5rem)]  sm:text-sm mt-1">
-                                                        {errors.To_Date}
-                                                    </div>
-                                                )}
-                                                </>
-                                            )}
 
                                                 {has_assessment_code == '1' && (
                                                     <>
@@ -908,34 +1018,34 @@ const Assessment: React.FC = () => {
                                                         onChange={(e) => handleInputChange('Code_Desc', e.target.value)}
                                                     />
                                                 </div>
-                                                {has_assessment_code_validity =='1' &&(
-                                                <>
-                                                <div className="flex flex-row items-center w-full gap-7 sm:gap-4">
-                                                    <label htmlFor="horizontalvalid" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                                        Valid Form
-                                                    </label>
-                                                    <input
-                                                        id="horizontalvalid"
-                                                        type="date"
-                                                        className="form-input"
-                                                        value={inputValues.From_Date}
-                                                        onChange={(e) => handleInputChange('From_Date', e.target.value)}
-                                                    />
-                                                </div>
-                                                <div className="flex flex-row items-center w-full  gap-7 sm:gap-4">
-                                                    <label htmlFor="horizontalvalidtill" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
-                                                        Valid till
-                                                    </label>
-                                                    <input
-                                                        id="horizontalvalidtill"
-                                                        type="date"
-                                                        className="form-input"
-                                                        value={inputValues.To_Date}
-                                                        onChange={(e) => handleInputChange('To_Date', e.target.value)}
-                                                        min={inputValues.From_Date ? new Date(minToDate).toISOString().split('T')[0] : ''}
-                                                    />
-                                                </div>
-                                                </>
+                                                {has_assessment_code_validity == '1' && (
+                                                    <>
+                                                        <div className="flex flex-row items-center w-full gap-7 sm:gap-4">
+                                                            <label htmlFor="horizontalvalid" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                                                Valid Form
+                                                            </label>
+                                                            <input
+                                                                id="horizontalvalid"
+                                                                type="date"
+                                                                className="form-input"
+                                                                value={inputValues.From_Date}
+                                                                onChange={(e) => handleInputChange('From_Date', e.target.value)}
+                                                            />
+                                                        </div>
+                                                        <div className="flex flex-row items-center w-full  gap-7 sm:gap-4">
+                                                            <label htmlFor="horizontalvalidtill" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
+                                                                Valid till
+                                                            </label>
+                                                            <input
+                                                                id="horizontalvalidtill"
+                                                                type="date"
+                                                                className="form-input"
+                                                                value={inputValues.To_Date}
+                                                                onChange={(e) => handleInputChange('To_Date', e.target.value)}
+                                                                min={inputValues.From_Date ? new Date(minToDate).toISOString().split('T')[0] : ''}
+                                                            />
+                                                        </div>
+                                                    </>
                                                 )}
                                                 <div className="flex flex-row items-center w-full gap-7 sm:gap-4">
                                                     <label htmlFor="horizontalSpocid" className="w-1/4 sm:ltr:mr-2 rtl:ml-2">
@@ -1086,10 +1196,40 @@ const Assessment: React.FC = () => {
                         </div>
                     )}
                     <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5">
+
                         <h5 className="font-semibold text-sm dark:text-white-light flex"><IconCode className='w-10 h-5 px-1' />Project Code</h5>
-                        <div className="grid lg:grid-cols-3 ltr:ml-auto rtl:mr-auto flex gap-2">
+
+                        <div className="grid lg:grid-cols-5 ltr:ml-auto rtl:mr-auto flex gap-2">
+                            {has_assessment_code_validity === '0' && (
+                                <div>
+                                    <button className="btn btn-success button_color ml-2  " onClick={handleDownload}>
+                                        Download&nbsp;Sample&nbsp;Sheet
+                                    </button>
+                                </div>
+                            )}
+                            {has_assessment_code_validity === '0' && (
+
+                                <div>
+                                    {/* Hidden file input */}
+                                    <input
+                                        type="file"
+                                        ref={fileInputRef}
+                                        onChange={handleFileChange}
+                                        style={{ display: 'none' }}
+                                        accept=".xlsx, .xls"
+                                    />
+
+                                    {/* Upload button that triggers the hidden file input */}
+                                    <button
+                                        className="btn btn-success button_color"
+                                        onClick={handleUploadClick}
+                                    >
+                                        Upload&nbsp;Sample&nbsp;Sheet
+                                    </button>
+                                </div>
+                            )}
                             <div>
-                                <button className="btn btn-success button_color test2 mr-2" onClick={handleDownloadClick} disabled={buttonDisabled}>
+                                <button className="btn btn-success button_color test2 mr-3" onClick={handleDownloadClick} disabled={buttonDisabled}>
                                     Download&nbsp;Code&nbsp;List
                                 </button>
                             </div>
@@ -1098,6 +1238,7 @@ const Assessment: React.FC = () => {
                                     Add&nbsp;Project&nbsp;Code
                                 </button>
                             </div>
+
                             <input type="text" className="form-input shadow" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
                         </div>
                     </div>

@@ -1239,20 +1239,10 @@ label {
 select option:disabled {
     font-weight: bold;
   }
-/* .css-1i837h3-ValueContainer2{
-    padding: 0px !important;
+.disabled-field {
+  @apply bg-gray-200 text-gray-500 cursor-not-allowed;
 }
-.css-1y7rh0y-MultiValueGeneric2{
-    padding:0px !important;
+.css-1nmdiq5-menu{
+    overlay: darken !important;
+    position:absolute !important;
 }
-.css-1p3m7a8-multiValue{
-  margin-top: 0px !important;
-}
-.css-12a83d4-MultiValueRemove{
- padding-left: 1px !important;
- padding-right: 1px !important;
-}
-.css-4xgw5l-IndicatorsContainer2{
-align-items: baseline !important;
-padding-top: 2px !important;
-} */

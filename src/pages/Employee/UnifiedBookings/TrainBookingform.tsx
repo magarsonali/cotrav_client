@@ -31,14 +31,16 @@ interface FormData {
   coach_priority_2: string;
   coach_priority_3: string;
   remark: string;
-  time_range:string;
+  time_range: string;
+  Is_editable: string;
 }
 
 type TrainFormProps = {
-  OnSave: (name: string, data: FormData) => void;
+  OnSave: (name: string, data: FormData, step: number) => void;
   defaultData?: FormData;
+  currentStep: number;
 };
-const Trainform = React.memo(({ OnSave, defaultData }: TrainFormProps) => {
+const Trainform = React.memo(({ OnSave, defaultData, currentStep }: TrainFormProps) => {
   const access_token = localStorage.getItem('access_token');
   const [FromCity, setFromCity] = useState<string>('');
   const [ToCity, setToCity] = useState<string>('');
@@ -48,6 +50,9 @@ const Trainform = React.memo(({ OnSave, defaultData }: TrainFormProps) => {
   const [fromCityInput, setFromCityInput] = useState('');
   const [Previewmodal, setPreviewModal] = useState(false);
   const [InputError, setInputError] = useState<Partial<FormData>>({});
+  const [Isdisabled, setIsdisabled] = useState(false);
+  const [Isedit, setIsedit] = useState(false);
+  const [Showadd, Setshowadd] = useState(true);
   const isRtl = useSelector((state: IRootState) => state.themeConfig.rtlClass) === 'rtl' ? true : false;
   const {
     register,
@@ -72,21 +77,29 @@ const Trainform = React.memo(({ OnSave, defaultData }: TrainFormProps) => {
     Preferred: '',
     boarding: '',
     remark: '',
-    time_range:'',
+    time_range: '',
+    Is_editable: '',
   });
 
   //share Data to parent form
   const handleSave = () => {
-    localStorage.removeItem('Train_formData');  
-    localStorage.setItem('Journey_Date',formData.pickup_time_to);
+    localStorage.removeItem('Train_formData');
+    // localStorage.setItem('Journey_Date',formData.pickup_time_to);
     const formName = `Train`;
-    OnSave(formName, formData); // send data to parent
+    const ActiveStep = currentStep;
+    OnSave(formName, formData, ActiveStep); // send data to parent
   };
 
 
   useEffect(() => {
     if (defaultData) {
       setFormData(defaultData)
+      if (defaultData?.Is_editable == '1') {
+        setIsdisabled(true);
+        setIsedit(true);
+        Setshowadd(false);
+      }
+
     }
   }, [defaultData]);
 
@@ -133,22 +146,23 @@ const Trainform = React.memo(({ OnSave, defaultData }: TrainFormProps) => {
       error.remark = 'Enter Remark';
       valid = false;
     }
+    handleInputChange('Is_editable', '1');
     setInputError(error);
-     if (formData.from_station == formData.to_station) {
-                Swal.fire({
-                    // icon: 'warning',
-                    title: 'Invalid Selection',
-                    text: 'From Station and To Station cannot be the same. Please select different locations.',
-                    confirmButtonText: 'OK',
-                    customClass: 'sweet-alerts',
-                });
-                return;
-            }
+    if (formData.from_station == formData.to_station) {
+      Swal.fire({
+        // icon: 'warning',
+        title: 'Invalid Selection',
+        text: 'From Station and To Station cannot be the same. Please select different locations.',
+        confirmButtonText: 'OK',
+        customClass: 'sweet-alerts',
+      });
+      return;
+    }
     if (valid) {
       setPreviewModal(true)
     }
   }
-//format date
+  //format date
   const formatToYYYYMMDD_HHMMSS = (dateInput: string) => {
     const date = new Date(dateInput);
 
@@ -161,7 +175,7 @@ const Trainform = React.memo(({ OnSave, defaultData }: TrainFormProps) => {
 
     return `${year}-${month}-${day} ${hours}:${minutes}`;
 
-};
+  };
 
   //Handle Input
   const handleInputChange = (fieldName: keyof FormData, value: string) => {
@@ -171,15 +185,15 @@ const Trainform = React.memo(({ OnSave, defaultData }: TrainFormProps) => {
       localStorage.setItem('Train_formData', JSON.stringify(updatedData));
       return updatedData;
     });
-    setInputError((prev)=>({
+    setInputError((prev) => ({
       ...prev,
-      [fieldName]:'',
+      [fieldName]: '',
     }))
     const from_date = formatToYYYYMMDD_HHMMSS(formData.pickup_time_from);
     const to_date = formatToYYYYMMDD_HHMMSS(formData.pickup_time_to);
-    setFormData((prev)=>({
-      ...prev ,
-      ['time_range']:`${from_date}::${to_date}`,
+    setFormData((prev) => ({
+      ...prev,
+      ['time_range']: `${to_date}::${from_date}`,
     }))
   };
   useEffect(() => {
@@ -233,17 +247,17 @@ const Trainform = React.memo(({ OnSave, defaultData }: TrainFormProps) => {
 
 
   // console.log(rowAirport);
-  const handleFromstationChange = async(selectedOption: SingleValue<StationOption>, fieldName: string) => {
+  const handleFromstationChange = async (selectedOption: SingleValue<StationOption>, fieldName: string) => {
     if (selectedOption) {
       setFormData({ ...formData, from_station: selectedOption.value });
-      setInputError((prev)=>({...prev, from_station:''}));
+      setInputError((prev) => ({ ...prev, from_station: '' }));
     }
   }
 
-  const handleTostationChange = async(selectedOption: SingleValue<StationOption>, fieldName: string) => {
+  const handleTostationChange = async (selectedOption: SingleValue<StationOption>, fieldName: string) => {
     if (selectedOption) {
       setFormData({ ...formData, to_station: selectedOption.value });
-      setInputError((prev)=>({...prev, to_station:''}));
+      setInputError((prev) => ({ ...prev, to_station: '' }));
     }
   }
 
@@ -253,14 +267,14 @@ const Trainform = React.memo(({ OnSave, defaultData }: TrainFormProps) => {
 
   const getCurrentDateTime = () => {
     const storedDateStr = localStorage.getItem('Journey_Date');
-    
-    if (storedDateStr) {
-        const storedDate = new Date(storedDateStr);
-        const plusOneHour = new Date(storedDate.getTime() + 60 * 60 * 1000);
-        return plusOneHour;
-    } else {
-        return new Date().toISOString(); // Default to now if nothing stored
-    }// Assuming you want the current date and time in ISO format
+
+    // if (storedDateStr) {
+    //     const storedDate = new Date(storedDateStr);
+    //     const plusOneHour = new Date(storedDate.getTime() + 60 * 60 * 1000);
+    //     return plusOneHour;
+    // } else {
+    return new Date().toISOString(); // Default to now if nothing stored
+    // }// Assuming you want the current date and time in ISO format
   };
 
   const onDateChange = (dates: any, dateStr: any, instance: any, field: any) => {
@@ -361,20 +375,36 @@ const Trainform = React.memo(({ OnSave, defaultData }: TrainFormProps) => {
   const handleClear = () => {
     setPreviewModal(false);
   }
-  const pickup_dateformat=(dateString:any) =>{
+  const pickup_dateformat = (dateString: any) => {
     const date = new Date(dateString);
-  
+
     const day = String(date.getDate()).padStart(2, '0');
     const month = String(date.getMonth() + 1).padStart(2, '0'); // Months are 0-based
     const year = date.getFullYear();
-  
+
     let hours = date.getHours();
     const minutes = String(date.getMinutes()).padStart(2, '0');
     const ampm = hours >= 12 ? 'PM' : 'AM';
     hours = hours % 12 || 12; // Convert 0 to 12 for 12-hour clock
-  
+
     return `${day}-${month}-${year} ${hours}:${minutes} ${ampm}`;
   }
+
+  //Select style
+  const selectStyles = {
+    option: (styles: any, { isSelected }: any) => ({
+      ...styles,
+      fontSize: 10,
+      color: isSelected ? 'black' : 'black',
+      backgroundColor: isSelected ? 'lightgray' : 'white',
+    }),
+    singleValue: (styles: any) => ({
+      ...styles,
+      fontSize: 10,
+      color: 'black',
+    }),
+  };
+
   return (
     <>
       <div className="mb-5">
@@ -503,24 +533,28 @@ const Trainform = React.memo(({ OnSave, defaultData }: TrainFormProps) => {
               <label htmlFor="horizontalEmail" className="w-1/4 ">
                 From Station<span className='text-red-500'>*</span>
               </label>
-          
-              <div className="sm:flex-row flex-col center w-full">
-                <div className="autocomplete-container" style={{ position: 'relative' }}>
 
-                  <Select
-                    className="input-length"
-                    value={Stationoption.find((option) => option.value === formData.from_station)}
-                    onChange={(selectedoption: any) => {
-                      handleFromstationChange(selectedoption, 'from_station')
-                    }}
-                    options={Stationoption}
-                    isClearable
-                    
-                  />
-                </div>
+              <div className="sm:flex-row flex-col center w-full">
+                {/* <div className="autocomplete-container" style={{ position: 'relative' }}> */}
+
+                <Select
+                  className="Select input-length"
+                  value={Stationoption.find((option) => option.value === formData.from_station)}
+                  onChange={(selectedoption: any) => {
+                    handleFromstationChange(selectedoption, 'from_station')
+                  }}
+                  style={selectStyles}
+                  options={Stationoption}
+                  isClearable
+                  placeholder="--Select--"
+                  classNamePrefix="select"
+                  menuPlacement='auto'
+                  isDisabled={Isdisabled}
+                />
+                {/* </div> */}
                 {InputError.from_station && <div className='error sm:pl-[calc(-1%+0.3rem)] pl-0'>{InputError.from_station}</div>}
               </div>
-             
+
             </div>
 
             <div className="flex flex-row items-center w-full gap-1 mt-2">
@@ -528,17 +562,22 @@ const Trainform = React.memo(({ OnSave, defaultData }: TrainFormProps) => {
                 To Station<span className='text-red-500'>*</span>
               </label>
               <div className="sm:flex-row flex-col center w-full">
-                <div className="autocomplete-container" style={{ position: 'relative' }}>
-                  <Select
-                    className="input-length"
-                    value={Stationoption.find((option) => option.value === formData.to_station)}
-                    onChange={(selectedoption: any) => {
-                      handleTostationChange(selectedoption, 'to_station')
-                    }}
-                    options={Stationoption}
-                    isClearable
-                  />
-                </div>
+                {/* <div className="autocomplete-container" style={{ position: 'relative' }}> */}
+                <Select
+                  className="Select  input-length "
+                  value={Stationoption.find((option) => option.value === formData.to_station)}
+                  onChange={(selectedoption: any) => {
+                    handleTostationChange(selectedoption, 'to_station')
+                  }}
+                  style={selectStyles}
+                  options={Stationoption}
+                  isClearable
+                  placeholder="--Select--"
+                  classNamePrefix="select"
+                  menuPlacement='auto'
+                  isDisabled={Isdisabled}
+                />
+                {/* </div> */}
                 {InputError.to_station && <div className='error sm:pl-[calc(-1%+0.3rem)] pl-0'>{InputError.to_station}</div>}
               </div>
             </div>
@@ -553,8 +592,8 @@ const Trainform = React.memo(({ OnSave, defaultData }: TrainFormProps) => {
                     id="Boarding"
                     type="text"
                     placeholder="Boarding Point"
-                    className="form-input input-length"
-                    value={formData.boarding}
+                    className={`form-input input-length ${Isdisabled ? 'bg-gray-100 text-gray-500':''}`}
+                    value={formData.boarding ||''}
                     {...register('Boarding', { required: 'Enter the Boarding Point' })}
                     onChange={(e) => {
                       const value = e.target.value;
@@ -565,6 +604,7 @@ const Trainform = React.memo(({ OnSave, defaultData }: TrainFormProps) => {
                     }}
                     // onBlur={() => handleInputBlur('boarding')}
                     autoComplete='off'
+                    disabled={Isdisabled}
                   />
                 </div>
                 {InputError.boarding && <div className='error sm:pl-[calc(-1%+0.3rem)] pl-0'>{InputError.boarding}</div>}
@@ -581,12 +621,13 @@ const Trainform = React.memo(({ OnSave, defaultData }: TrainFormProps) => {
                     id="Preferred"
                     type="text"
                     placeholder="Preferred Train"
-                    className="form-input input-length"
-                    value={formData.Preferred}
+                    className={`form-input input-length ${Isdisabled ? 'bg-gray-100 text-gray-500':''}`}
+                    value={formData.Preferred ||''}
                     {...register('Preferred', { required: 'Enter the Preferred Train' })}
                     onChange={(e) => { handleInputChange('Preferred', e.target.value); clearErrors('Preferred') }}
                     // onBlur={() => handleInputBlur('Preferred')}
                     autoComplete='off'
+                    disabled={Isdisabled}
                   />
                 </div>
                 {InputError.Preferred && <div className='error sm:pl-[calc(-1%+0.3rem)] pl-0'>{InputError.Preferred}</div>}
@@ -599,40 +640,39 @@ const Trainform = React.memo(({ OnSave, defaultData }: TrainFormProps) => {
               </label>
               <div className="sm:flex-row flex-col center w-full">
                 <div className="autocomplete-container" style={{ position: 'relative' }}>
-                {defaultData?.pickup_time_from == null ?(
-                  <Controller
-                    name="pickup_time_from"
-                    control={control}
-                    defaultValue="" // Default value
-                    rules={{ required: 'Choose the Pickup Date' }}
-                    render={({ field }) => {
-                      const { onChange, onBlur, name, ref, value } = field;
+                 
+                    <Controller
+                      name="pickup_time_from"
+                      control={control}
+                      defaultValue="" // Default value
+                      rules={{ required: 'Choose the Pickup Date' }}
+                      render={({ field }) => {
+                        const { onChange, onBlur, name, ref, value } = field;
 
-                      return (
-                        <Flatpickr
-                          data-enable-time
-                          options={{
-                            enableTime: true,
-                            dateFormat: 'd-m-Y h:i K', // Update to 12-hour AM/PM format
-                            time_24hr: false, // Use 12-hour format with AM/PM
-                            position: isRtl ? 'auto right' : 'auto left',
-                            minDate: getCurrentDateTime(),
-                            onChange: (dates, dateStr, instance) => onDateChange(dates, dateStr, instance, field),
-                          }}
-                          value={value || formData.pickup_time_from} // Set value once
-                          placeholder="DD-MM-YYYY"
-                          className="form-input input-length"
-                          onChange={onChange} // Set onChange
-                          onBlur={onBlur} // Set onBlur
-                          name={name} // Set name
-                          ref={ref} // Set ref
-                        />
-                      );
-                    }}
-                  />
-                ):(
-                  <div className="form-input input-length pt-1 text-gray-500">{pickup_dateformat(defaultData?.pickup_time_from)}</div>
-                )}
+                        return (
+                          <Flatpickr
+                            data-enable-time
+                            options={{
+                              enableTime: true,
+                              dateFormat: 'd-m-Y h:i K', // Update to 12-hour AM/PM format
+                              time_24hr: false, // Use 12-hour format with AM/PM
+                              position: isRtl ? 'auto right' : 'auto left',
+                              minDate: getCurrentDateTime(),
+                              onChange: (dates, dateStr, instance) => onDateChange(dates, dateStr, instance, field),
+                            }}
+                            value={value || formData.pickup_time_from} // Set value once
+                            placeholder="DD-MM-YYYY"
+                            className={`form-input input-length ${Isdisabled ? 'bg-gray-100 text-gray-500':''}`}
+                            onChange={onChange} // Set onChange
+                            onBlur={onBlur} // Set onBlur
+                            name={name} // Set name
+                            ref={ref} // Set ref
+                            disabled={Isdisabled}
+                          />
+                        );
+                      }}
+                    />
+                  
                 </div>
                 {InputError.pickup_time_from && <div className='error sm:pl-[calc(-1%+0.3rem)] pl-0'>{InputError.pickup_time_from}</div>}
               </div>
@@ -662,7 +702,7 @@ const Trainform = React.memo(({ OnSave, defaultData }: TrainFormProps) => {
                         }}
                         value={formData.pickup_time_to ? new Date(formData.pickup_time_to) : undefined}
                         placeholder="DD-MM-YYYY"
-                        className="form-input input-length"
+                        className={`form-input input-length ${Isdisabled ? 'bg-gray-100 text-gray-500':''}`}
                         onChange={(dates2) => {
                           if (dates2.length) {
                             const selectedDate2 = dates2[0].toString();
@@ -670,6 +710,7 @@ const Trainform = React.memo(({ OnSave, defaultData }: TrainFormProps) => {
                             field.onChange(selectedDate2);
                           }
                         }}
+                        disabled={Isdisabled}
                       />
                     )}
                   />
@@ -689,10 +730,11 @@ const Trainform = React.memo(({ OnSave, defaultData }: TrainFormProps) => {
                     id="searchInput"
                     // value={employee_contact} // Set the input's value to the state
                     placeholder="Employee Contact"
-                    className="form-select input-length"
+                    className={`form-select input-length ${Isdisabled ? 'bg-gray-100 text-gray-500':''}`}
                     value={formData.coach_priority_1}
                     {...register('coach_priority_1', { required: 'Select the Priority Coach' })}
                     onChange={(e) => { handleInputChange('coach_priority_1', e.target.value); clearErrors('coach_priority_1') }}
+                    disabled={Isdisabled}
                   >
                     <option value=''>--Select--</option>
                     <option value='First AC (1A)'>First AC (1A)</option>
@@ -721,10 +763,11 @@ const Trainform = React.memo(({ OnSave, defaultData }: TrainFormProps) => {
                     id="searchInput"
                     // value={employee_contact} // Set the input's value to the state
                     placeholder="Employee Contact"
-                    className="form-select input-length"
+                    className={`form-select input-length ${Isdisabled ? 'bg-gray-100 text-gray-500':''}`}
                     value={formData.coach_priority_2}
                     {...register('coach_priority_2', { required: 'Select the Priority Coach' })}
                     onChange={(e) => { handleInputChange('coach_priority_2', e.target.value); clearErrors('coach_priority_2') }}
+                    disabled={Isdisabled}
                   >
                     <option value=''>--Select--</option>
                     <option value='First AC (1A)'>First AC (1A)</option>
@@ -753,10 +796,11 @@ const Trainform = React.memo(({ OnSave, defaultData }: TrainFormProps) => {
                     id="searchInput"
                     // value={employee_contact} // Set the input's value to the state
                     placeholder="Employee Contact"
-                    className="form-select input-length"
+                    className={`form-select input-length ${Isdisabled ? 'bg-gray-100 text-gray-500':''}`}
                     value={formData.coach_priority_3}
                     {...register('coach_priority_3', { required: 'Select the Priority Coach' })}
                     onChange={(e) => { handleInputChange('coach_priority_3', e.target.value); clearErrors('coach_priority_3') }}
+                    disabled={Isdisabled}
                   >
                     <option value=''>--Select--</option>
                     <option value='First AC (1A)'>First AC (1A)</option>
@@ -784,8 +828,8 @@ const Trainform = React.memo(({ OnSave, defaultData }: TrainFormProps) => {
                     id="Remark"
                     type="text"
                     placeholder="Remark"
-                    className="form-input input-length"
-                    value={formData.remark}
+                    className={`form-input input-length ${Isdisabled ? 'bg-gray-100 text-gray-500 ':''}`} 
+                    value={formData.remark ||''}
                     {...register('remark', { required: 'Enter the preferred Bus' })}
                     onChange={(e) => {
                       const value = e.target.value;
@@ -794,6 +838,7 @@ const Trainform = React.memo(({ OnSave, defaultData }: TrainFormProps) => {
                       clearErrors('remark');
                     }}
                     autoComplete='off'
+                    disabled={Isdisabled}
                   />
                 </div>
                 {InputError.remark && <div className='error sm:pl-[calc(-1%+0.3rem)] pl-0'>{InputError.remark}</div>}
@@ -801,7 +846,20 @@ const Trainform = React.memo(({ OnSave, defaultData }: TrainFormProps) => {
             </div>
 
           </div>
-          {defaultData?.from_station == null && (
+          {Isedit && !Showadd && (
+            <div className="flex justify-end mt-1">
+
+              <button
+                type="button"
+                onClick={() => { setIsdisabled(false), Setshowadd(true) }}
+                className="btn btn-primary button_color text-white px-4 py-2 rounded"
+              >
+                Edit
+              </button>
+            </div>
+          )}
+
+          {Showadd && (
             <div className="flex justify-end mt-1">
               <button
                 type="button"

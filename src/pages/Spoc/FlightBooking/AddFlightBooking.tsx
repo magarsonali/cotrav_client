@@ -626,7 +626,7 @@ const AddTaxiBookings: React.FC = () => {
                     const formDataForCheck = new URLSearchParams();
                     formDataForCheck.append('departure_date', departureDate);
                     formDataForCheck.append('employees', JSON.stringify(selectedEmployeeIds)); // Convert array to JSON format
-                    console.log(departureDate)
+                    // console.log(departureDate)
                     // Call the /flights/isBookingAvailableCotrav API
                     const responseCheck = await fetch(`${API_BASE_URL}/flights/isBookingAvailableCotrav`, {
                         method: 'POST',

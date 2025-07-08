@@ -185,7 +185,7 @@ const Footer = () => {
                 </Transition>
             </div>
             <div className=" p-1  custom-footer">
-                {(defaultRoute === '/login' || defaultRoute == '/sign_up' || defaultRoute === '/' || defaultRoute === '/Escalation_Matrix') && Host_Name !== 'innovatiview' && (
+                {(defaultRoute === '/login' || defaultRoute == '/sign_up' || defaultRoute === '/' || defaultRoute === '/Escalation_Matrix') && (Host_Name === 'demo' || Host_Name ==="portal")&& (
                     <div>
                         <div className=" p-2 table-background footer test w-full">
                             <div className="grid grid-cols-1 md:grid-cols-12 lg:grid-cols-12  ">
@@ -399,9 +399,12 @@ const Footer = () => {
                     )}
                 </div>
                 
-                {Host_Name == 'innovatiview' ?(
+                {Host_Name == 'innovatiview' || Host_Name =='demoinnovatiview' ?(
                 <div className="dark:text-white-dark text-center ">© {new Date().getFullYear()}. Innovatiview India Limited All rights reserved.</div>
-            ):(
+            ): Host_Name == 'getitrent'?(
+                  <div className="dark:text-white-dark text-center ">© {new Date().getFullYear()}. Get It Rent India Limited All rights reserved.</div>
+            ):
+            (
                 <div className="dark:text-white-dark text-center ">© {new Date().getFullYear()}. BAI Infosolution Private Limited All rights reserved.</div>
             )}
             </div>

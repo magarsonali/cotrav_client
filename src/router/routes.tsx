@@ -7,6 +7,8 @@ const Signup = lazy(() => import('../pages/signup'));
 const NotFound = lazy(() => import('../pages/Pages/NotFound'));
 const Esclation = lazy(() => import('../pages/EscalationMatrix'));
 const Innovativelogin = lazy(() => import('../pages/Innovativelogin'));
+const GetitRentLogin = lazy (() => import('../pages/GetitRentLogin'));
+const Tcslogin = lazy(() => import('../pages/TCSlogin'));
 //ADMIN
 const Admindashboard = lazy(() => import('../pages/Admin/AdminDashboard'));
 const AdminTaxi = lazy(() => import('../pages/Admin/TaxiBooking/Taxi'));
@@ -46,6 +48,7 @@ const AdminSubGroup = lazy(() => import('../pages/Admin/SubGroup'));
 const AdminTaxiEmployee = lazy(() => import('../pages/Admin/TaxiEmployee'));
 const AdminSpoc = lazy(() => import('../pages/Admin/Spoc'));
 const Admin_UnifiedBooking = lazy(() => import('../pages/Admin/UnifiedBooking/UnifiedBooking'));
+const Admin_Invoice = lazy(() => import('../pages/Admin/Invoice'));
 //SPOC 
 const Dashborad_spoc = lazy(() => import('../pages/Spoc/Dashborad'));
 const Spoc_Taxi = lazy(() => import('../pages/Spoc/TaxiBooking/Taxi'));
@@ -131,7 +134,7 @@ const Employee_AddFlightBooking = lazy(() => import('../pages/Employee/FlightBoo
 
 const Employee_AddUnifiedBooking = lazy(() => import('../pages/Employee/UnifiedBookings/Unifiedbookingform'));
 const Employee_UnifiedBooking = lazy(() => import('../pages/Employee/UnifiedBookings/UnifiedBooking'));
-const Unifiedform= lazy(()=> import('../pages/Employee/UnifiedBookings/Unifiedform'));
+const Unifiedform = lazy(() => import('../pages/Employee/UnifiedBookings/Unifiedform'));
 //Approver 2
 const Dashborad_Approver2 = lazy(() => import('../pages/Approver2/Dashbord'));
 const Approver2_Taxi = lazy(() => import('../pages/Approver2/TaxiBooking/Taxi'));
@@ -219,6 +222,7 @@ const Export = lazy(() => import('../pages/DataTables/Export'));
 const ColumnChooser = lazy(() => import('../pages/DataTables/ColumnChooser'));
 const Profile = lazy(() => import('../pages/Users/Profile'));
 const Forgot = lazy(() => import('../pages/forgot'));
+const Resetpassword = lazy (() => import('../pages/Resetpassword'));
 
 const KnowledgeBase = lazy(() => import('../pages/Pages/KnowledgeBase'));
 const ContactUsBoxed = lazy(() => import('../pages/Pages/ContactUsBoxed'));
@@ -266,12 +270,18 @@ const getHomeComponent = () => {
         switch (subdomain) {
             case "innovatiview":
                 return <Innovativelogin />;
+            case "demoinnovatiview":
+                return <Innovativelogin />;
+            case "getitrent":
+                return <GetitRentLogin/>;
             default:
                 return <Index />;
+                //  return <Tcslogin/>
         }
     }
 
-    return <Index />; // Default for the main domain
+    // return <Index />; // Default for the main domain
+      return <Tcslogin/>
 };
 
 const getLoginComponent = () => {
@@ -284,12 +294,19 @@ const getLoginComponent = () => {
         switch (subdomain) {
             case "innovatiview":
                 return <Innovativelogin />;
+            case "demoinnovatiview":
+                return <Innovativelogin />;
+            case "getitrent":
+                return <GetitRentLogin/>;    
             default:
                 return <Index />;
+                //   return <Tcslogin/>
+                
         }
     }
 
-    return <Index />; // Default for the main domain
+    // return <Index />; // Default for the main domain
+      return <Tcslogin/>
 };
 const routes = [
     {
@@ -310,7 +327,10 @@ const routes = [
         path: '/login',
         element: getLoginComponent(),
     },
-
+    {
+        path: '/LoginTcs',
+        element: <Tcslogin />,
+    },
     {
         path: '/Escalation_Matrix',
         element: <Esclation />,
@@ -319,6 +339,11 @@ const routes = [
         path: '/sign_up',
         element: <Signup />,
         // layout: 'blank',
+    },
+        {
+        path: '/ResetPassword/:encodedEmail',
+        element: <Resetpassword />,
+        layout: 'blank',
     },
     // {
     //     path: '*',
@@ -610,7 +635,11 @@ const routes = [
 
     {
         path: '/Admin/UnifiedBooking',
-        element : <Admin_UnifiedBooking/>,
+        element: <Admin_UnifiedBooking />,
+    },
+        {
+        path: '/Admin/Invoice',
+        element: <Admin_Invoice />,
     },
     //Approver1
     //Taxi

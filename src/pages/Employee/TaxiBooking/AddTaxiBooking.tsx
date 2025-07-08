@@ -1442,7 +1442,7 @@ const AddTaxiBookings: React.FC = () => {
                 const newTaxiType = fieldName === 'taxiType' ? value : inputValues.taxiType;
                 if (newPickupCity && newTaxiType) {
                     if (access_token && admin_id) {
-                        const user_type = 'spoc';
+                        const user_type = 'employee';
 
                         const tour_type = '1';
                         const formData = new URLSearchParams();
@@ -1453,7 +1453,7 @@ const AddTaxiBookings: React.FC = () => {
                         formData.append('user_type', user_type);
                         formData.append('access_token', access_token);
 
-                        // console.log('Form Data:', formData.toString());
+                        console.log('Form Data:', formData.toString());
 
                         const response = await fetch(`${API_BASE_URL}/employee/getRateByCityAndTaxi`, {
                             method: 'POST',

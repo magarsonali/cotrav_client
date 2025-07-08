@@ -3149,7 +3149,7 @@ const ActiveUnassignedHotelDetail: React.FC = () => {
                                                                             </tr> */}
 
                                                                             <tr>
-                                                                                <td className="mb-5 mr-5 table-cell title">Ticket</td>
+                                                                                <td className="mb-5 mr-5 table-cell title">Voucher</td>
                                                                                 <td className="mb-5 mr-5 table-cell title">
                                                                                     <a href={Data.voucher} target="blank" style={{ color: 'blue' }}>
                                                                                         {' '}

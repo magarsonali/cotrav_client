@@ -1294,7 +1294,7 @@ const AddBusBookings: React.FC = () => {
                                             <Select
                                                 id="assessment_code"
                                                 className="Select input text-white-dark"
-                                                {...register('assessment_city', { required: 'Select the Project Code' })}
+                                                {...register('assessment_code', { required: 'Select the Project Code' })}
                                                 value={codeoptions.find((option) => option.value === inputValues.assessment_code)}
                                                 onChange={(selectedOption: any) => {
                                                     handleCodeChange(selectedOption, 'assessment_code');

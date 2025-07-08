@@ -438,36 +438,38 @@ const OrderSorting: React.FC = () => {
         });
         const responseData = await response.json();
         const data = responseData.response;
+        // console.log(data)
         const unassignedbookings = data.Bookings.filter((booking: any) => booking.booking_type === 'unassigned');
-        const bookingsWithEmployeeNames = unassignedbookings.map((booking: any) => {
-          const employeeName = booking.People.map((person: any) => person.employee_name).join(', ');
-          // console.log(employeeName);
-          return {
-            ...booking,
-            employee_name: employeeName,
-          };
-        });
+        // console.log(unassignedbookings)
+        // const bookingsWithEmployeeNames = unassignedbookings.map((booking: any) => {
+        //   const employeeName = booking.People.map((person: any) => person.employee_name).join(', ');
+        //   // console.log(employeeName);
+        //   return {
+        //     ...booking,
+        //     employee_name: employeeName,
+        //   };
+        // });
         // console.log('Bookings with employee names:', bookingsWithEmployeeNames);
-        if (Array.isArray(bookingsWithEmployeeNames)) {
-          setUnAssignedRecords(bookingsWithEmployeeNames);
-          setUnAssignedRecordsData(bookingsWithEmployeeNames.slice(0, pageSize));
+        if (Array.isArray(unassignedbookings)) {
+          setUnAssignedRecords(unassignedbookings);
+          setUnAssignedRecordsData(unassignedbookings.slice(0, pageSize));
         } else {
           console.error('Error: Response data is not an array');
         }
         const assignedbookings = data.Bookings.filter((booking: any) => booking.booking_type === 'assigned');
-        const AssignedWithEmployee = assignedbookings.map((booking: any) => {
-          const employeeName = booking.People.map((person: any) => person.employee_name).join(', ');
-          // console.log(employeeName);
-          return {
-            ...booking,
-            employee_name: employeeName,
-          };
-        });
+        // const AssignedWithEmployee = assignedbookings.map((booking: any) => {
+        //   const employeeName = booking.People.map((person: any) => person.employee_name).join(', ');
+        //   // console.log(employeeName);
+        //   return {
+        //     ...booking,
+        //     employee_name: employeeName,
+        //   };
+        // });
         // console.log(assignedbookings);
 
-        if (Array.isArray(AssignedWithEmployee)) {
-          setAssignedRecords(AssignedWithEmployee);
-          setAssignedRecordsData(AssignedWithEmployee.slice(0, pageSize));
+        if (Array.isArray(assignedbookings)) {
+          setAssignedRecords(assignedbookings);
+          setAssignedRecordsData(assignedbookings.slice(0, pageSize));
         } else {
           console.error('Error: Response data is not an array');
         }

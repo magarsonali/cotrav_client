@@ -320,6 +320,7 @@ if (userAgent.includes('Edg/')) {
                 localStorage.setItem('faq',roleData.faq);
                 localStorage.setItem('relationalship_manager',roleData.relationalship_manager);
                 localStorage.setItem('terms_conditions',roleData.terms_conditions);
+                localStorage.setItem('employee_has_trip_booking_access',roleData.has_trip_booking_access);
                 localStorage.setItem('disclaimer',roleData.disclaimer);
                 localStorage.setItem('customer_care',roleData.customer_care);
                 localStorage.setItem('employee_web_logo',roleData.website_logo);
@@ -381,6 +382,7 @@ if (userAgent.includes('Edg/')) {
                 localStorage.setItem('contact', roleData.user_contact);
                 localStorage.setItem('privacy_policy',roleData.privacy_policy);
                 localStorage.setItem('faq',roleData.faq);
+                localStorage.setItem('spoc_has_trip_booking_access',roleData.has_trip_booking_access);
                 localStorage.setItem('relationalship_manager',roleData.relationalship_manager);
                 localStorage.setItem('terms_conditions',roleData.terms_conditions);
                 localStorage.setItem('disclaimer',roleData.disclaimer);
@@ -417,6 +419,7 @@ if (userAgent.includes('Edg/')) {
                 localStorage.setItem('approver1_company_name', roleData.corporate_name);
                 localStorage.setItem('approver1_admin_id', roleData.admin_id);
                 localStorage.setItem('has_auth_level_after_options',roleData.has_auth_level_after_options);
+                localStorage.setItem('approver1_has_trip_booking_access',roleData.has_trip_booking_access);
                 localStorage.setItem('currentRole', 'approver1');
                 localStorage.setItem('approver1_web_logo',roleData.website_logo);
                 localStorage.setItem('privacy_policy',roleData.privacy_policy);
@@ -458,6 +461,7 @@ if (userAgent.includes('Edg/')) {
                 localStorage.setItem('approver2_admin_id', roleData.admin_id);
                 localStorage.setItem('currentRole', 'approver2');
                 localStorage.setItem('has_auth_level_after_options',roleData.has_auth_level_after_options);
+                localStorage.setItem('approver2_has_trip_booking_access',roleData.has_trip_booking_access);
                 localStorage.setItem('approver2_web_logo',roleData.website_logo);
                 localStorage.setItem('privacy_policy',roleData.privacy_policy);
                 localStorage.setItem('faq',roleData.faq);
@@ -500,6 +504,7 @@ if (userAgent.includes('Edg/')) {
                 localStorage.setItem('admin_has_project_code',roleData.has_project_code);
                 localStorage.setItem('has_assessment_code_validity',roleData.has_assessment_code_validity);
                 localStorage.setItem('admin_has_auth_level',roleData.has_auth_level);
+                localStorage.setItem('admin_has_trip_booking_access',roleData.has_trip_booking_access);
                 localStorage.setItem('currentRole', 'admin');
                 localStorage.setItem('privacy_policy',roleData.privacy_policy);
                 localStorage.setItem('faq',roleData.faq);
@@ -507,7 +512,7 @@ if (userAgent.includes('Edg/')) {
                 localStorage.setItem('terms_conditions',roleData.terms_conditions);
                 localStorage.setItem('disclaimer',roleData.disclaimer);
                 localStorage.setItem('customer_care',roleData.customer_care);
-                localStorage.setItem('has_reporting_manager',roleData.has_reporting_manager);
+                localStorage.setItem('admin_has_reporting_manager',roleData.has_reporting_manager);
                 localStorage.setItem('admin_web_logo',roleData.website_logo);
                 localStorage.setItem('admin_has_admin_approve',roleData.has_admin_approve);
                 localStorage.setItem('admin_colors',JSON.stringify(roleData.colors));
