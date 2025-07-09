@@ -46,7 +46,7 @@ const TCSlogin = () => {
     const location = useLocation();
     const [emailValidated, setEmailValidated] = useState(false); // New state for email validation
     const [message, setMessage] = useState('');
-     const [passwormessage, setPassMessage] = useState('');
+    const [passwormessage, setPassMessage] = useState('');
     const [message2, setMessage2] = useState('');
     const [fadeOut, setFadeOut] = useState(false);
     const [showMessage, setshowMessage] = useState(true);
@@ -68,7 +68,7 @@ const TCSlogin = () => {
             return () => clearTimeout(fadeTimer);
         }
     }, [location.state, navigate]);
-       useEffect(() => {
+    useEffect(() => {
         if (location.state?.Passwordchangemessage) {
             setChangedPassword(location.state.Passwordchangemessage);
             const fadeTimer = setTimeout(() => {
@@ -577,7 +577,7 @@ const TCSlogin = () => {
                 localStorage.setItem('terms_conditions', roleData.terms_conditions);
                 localStorage.setItem('disclaimer', roleData.disclaimer);
                 localStorage.setItem('customer_care', roleData.customer_care);
-                localStorage.setItem('has_reporting_manager', roleData.has_reporting_manager);
+                localStorage.setItem('admin_has_reporting_manager', roleData.has_reporting_manager);
                 localStorage.setItem('admin_web_logo', roleData.website_logo);
                 localStorage.setItem('admin_has_admin_approve', roleData.has_admin_approve);
                 localStorage.setItem('admin_colors', JSON.stringify(roleData.colors));
@@ -714,16 +714,16 @@ const TCSlogin = () => {
                     </div>
                     <div className="relative flex w-full flex-col items-center justify-center gap-6 px-4 pb-10 pt-4 sm:px-6 lg:max-w-[667px]">
                         <div className="w-full max-w-[440px] lg:mt-16">
-                             {passwormessage && (
-                                    <div className={`alert alert-success`} role="alert">
-                                        {passwormessage}
-                                    </div>
-                                )}
-                                    {Chnagedpassword && (
-                                    <div className={`alert alert-success`} role="alert">
-                                        {Chnagedpassword}
-                                    </div>
-                                )}
+                            {passwormessage && (
+                                <div className={`alert alert-success`} role="alert">
+                                    {passwormessage}
+                                </div>
+                            )}
+                            {Chnagedpassword && (
+                                <div className={`alert alert-success`} role="alert">
+                                    {Chnagedpassword}
+                                </div>
+                            )}
                             <div className="mb-6">
                                 {Successfulllogin == '0' && (
                                     <h1 className="text-3xl font-extrabold uppercase !leading-snug  md:text-4xl" style={{ color: '#785eff' }}>
@@ -752,7 +752,7 @@ const TCSlogin = () => {
 
                                 </div>
 
-                                {!showOtp && !selectUser && !showRoleDropdown && <p className="text-base font-bold leading-normal text-white-dark ">{authMethod =="otp"? 'Enter your Email':'Enter your Email & Password'}</p>}
+                                {!showOtp && !selectUser && !showRoleDropdown && <p className="text-base font-bold leading-normal text-white-dark ">{authMethod == "otp" ? 'Enter your Email' : 'Enter your Email & Password'}</p>}
                                 {Successfulllogin == '0' && (
                                     <>
                                         {showOtp && <p className="text-base font-bold leading-normal text-white-dark ">Enter your OTP</p>}
@@ -784,28 +784,28 @@ const TCSlogin = () => {
                                 )}
                                 {authMethod == 'password' && (
                                     <>
-                                    <div>
-                                        <label htmlFor="password" className="text-sm">
-                                            Password
-                                        </label>
-                                        <div className="relative text-white-dark">
-                                            <input
-                                                id="password"
-                                                type="password"
-                                                placeholder="Enter password"
-                                                className="form-input-sm w-full h-full ps-10 placeholder:text-white-dark"
-                                                value={password}
-                                                onChange={(e) => setPassword(e.target.value)}
-                                            />
-                                            <span className="absolute start-4 top-1/2 -translate-y-1/2">
-                                                <IconLock fill={true} className='w-5 h-5' />
-                                            </span>
+                                        <div>
+                                            <label htmlFor="password" className="text-sm">
+                                                Password
+                                            </label>
+                                            <div className="relative text-white-dark">
+                                                <input
+                                                    id="password"
+                                                    type="password"
+                                                    placeholder="Enter password"
+                                                    className="form-input-sm w-full h-full ps-10 placeholder:text-white-dark"
+                                                    value={password}
+                                                    onChange={(e) => setPassword(e.target.value)}
+                                                />
+                                                <span className="absolute start-4 top-1/2 -translate-y-1/2">
+                                                    <IconLock fill={true} className='w-5 h-5' />
+                                                </span>
+                                            </div>
                                         </div>
-                                    </div>
-                                     <Link to="/Forgot" className="text-primary underline transition hover:text-black dark:hover:text-white">
+                                        <Link to="/Forgot" className="text-primary underline transition hover:text-black dark:hover:text-white">
                                             Forgot Password
                                         </Link>
-                                        </>
+                                    </>
                                 )}
 
                                 {/* OTP Input Section */}
@@ -879,11 +879,11 @@ const TCSlogin = () => {
                                     <button type="submit" className="btn btn-gradient !mt-6 w-full border-0 uppercase shadow-[0_10px_20px_-10px_rgba(199, 94, 255,1)]" onClick={handleLogin}>
                                         Verify Email
                                     </button>
-                                ): authMethod == 'password' ?(
-                                       <button type="submit" className="btn btn-gradient !mt-6 w-full border-0 uppercase shadow-[0_10px_20px_-10px_rgba(199, 94, 255,1)]" onClick={handleLogin}>
+                                ) : authMethod == 'password' ? (
+                                    <button type="submit" className="btn btn-gradient !mt-6 w-full border-0 uppercase shadow-[0_10px_20px_-10px_rgba(199, 94, 255,1)]" onClick={handleLogin}>
                                         Verify Email
                                     </button>
-                                ):(null)}
+                                ) : (null)}
 
                                 <div className="mb-5" >
                                     <Transition appear show={modal1} as={Fragment}>
