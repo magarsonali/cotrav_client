@@ -465,13 +465,14 @@ const Detail: React.FC = () => {
                     const responseData = await response.json();
                     if (responseData.success == '0') {
                         setApierror(responseData.error);
-                        console.log(responseData.error)
+                        // console.log(responseData.error)
                     }
                     const data = responseData.response.BookingDetail;
                     setBookingStatus(data.booking_status);
                     setData(data);
                     setBooking_id(data.id || []);
                     setReference(data.reference_no);
+                    setInvoice(data.invoice_id||[]);
                     setFeedbackTypes(data.Feedback_type || []);
                     setPassengerData(data.People || []);
                     const company = data.InvoiceDetail || [];
@@ -550,6 +551,7 @@ const Detail: React.FC = () => {
         return `${formattedDate} | ${formattedTime}`;
     };
     const Approve = async ({ reference_no, invoice_id }: { reference_no: string; invoice_id: string }) => {
+
         try {
             if (access_token) {
                 const formData = new URLSearchParams();
@@ -590,7 +592,7 @@ const Detail: React.FC = () => {
                             icon: 'success',
                             customClass: 'sweet-alerts',
                         });
-                        // window.location.reload();
+                        window.location.reload();
 
                         // navigate('/Spoc/Train');
                     } else {
@@ -677,7 +679,7 @@ const Detail: React.FC = () => {
                                 window.location.reload(); // Reload the page after the user clicks "OK"
                             }
                         });
-                        // window.location.reload();
+                        window.location.reload();
                         // navigate('/Spoc/Train');
                     } else {
                         const message2 = data.error;

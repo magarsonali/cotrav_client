@@ -607,12 +607,12 @@ const Employee: React.FC = () => {
                 formData.append('home_city', inputValues.Location);
                 formData.append('aadhar_card_number', inputValues.aadhar_card_number);
              
-                if(admin_id == '13'){
+                // if(admin_id == '13'){
                 if (!selectedDesignationId?.__isNew__)
                     formData.append('designation_id', selectedDesignationId.value || '');
                 else
                     formData.append('designation_name', selectedDesignationId.value || '')
-                }       
+                // }       
                    
                 formData.append('has_booking_access', JSON.stringify(selectedIds));
                 formData.append('reporting_manager_id',inputValues.reporting_manager_id);
