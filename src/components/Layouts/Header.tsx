@@ -763,28 +763,26 @@ const Header: React.FC = () => {
                                     </NavLink>
                                 </li>
 
-                                {Admin_id == '1' && (
-                                    <li className={`menu nav-item relative ${selected === '/Admin/TaxiEmployee' ? 'active-nav-item' : ''}`} onClick={() => handleSelect('/Admin/TaxiEmployee')}>
-                                        <NavLink to="/Admin/TaxiEmployee" className="nav-link">
-                                            <div className="flex items-center">
-                                                <FontAwesomeIcon
-                                                    icon={faUser}
-                                                    style={{ width: '13px' }}
-                                                    className={`nav-icon-color shrink-0 ${selected === '/Admin/TaxiEmployee' ? 'active-icon-color' : ''}`}
-                                                />
-                                                <span className={`px-1 test nav-color ${selected === '/Admin/TaxiEmployee' ? 'active-text-color' : ''}`}>{t('Taxi Employee')}</span>
-                                            </div>
-                                        </NavLink>
-                                    </li>
-                                )}
-                                <li className={`menu nav-item relative ${location.pathname.startsWith('/Admin/Taxi') ? 'active-nav-item' : ''}`} onClick={() => handleSelect('/Admin/Taxi')}>
-                                    <NavLink to="/Admin/Taxi" className="nav-link">
-                                        <div className="flex items-center">
-                                            <FontAwesomeIcon icon={faCab} style={{ width: '13px' }} className={`nav-icon-color shrink-0 ${selected === '/Admin/Taxi' ? 'active-icon-color' : ''}`} />
-                                            <span className={`px-1 test nav-color ${selected === '/Admin/Taxi' ? 'active-icon-color' : ''}`}>{t('Taxi')}</span>
-                                        </div>
-                                    </NavLink>
-                                </li>
+                            {Admin_id == '1' && (
+                                                <li className={`menu nav-item relative ${selected === '/Admin/TaxiEmployee' ? 'active-nav-item' : ''}`}
+                                                    onClick={() => handleSelect('/Admin/TaxiEmployee')}>
+                                                    <NavLink to="/Admin/TaxiEmployee" className="nav-link">
+                                                        <div className="flex items-center">
+                                                            <FontAwesomeIcon icon={faUser} style={{ width: '13px' }} className={`nav-icon-color shrink-0 ${selected === '/Admin/TaxiEmployee' ? 'active-icon-color' : ''}`} />
+                                                            <span className={`lg:px-1 px-3 test nav-color ${selected === '/Admin/TaxiEmployee' ? 'active-text-color' : ''}`}>{t('Taxi Employee')}</span>
+                                                        </div>
+                                                    </NavLink>
+                                                </li>
+                                            )}
+                                            <li className={`menu nav-item relative ${selected === '/Admin/Taxi' ? 'active-nav-item' : ''}`}
+                                                onClick={() => handleSelect('/Admin/Taxi')}>
+                                                <NavLink to="/Admin/Taxi" className="nav-link">
+                                                    <div className="flex items-center">
+                                                        <FontAwesomeIcon icon={faCab} style={{ width: '13px' }} className={`nav-icon-color shrink-0 ${selected === '/Admin/Taxi' ? 'active-icon-color' : ''}`} />
+                                                        <span className={`lg:px-1 px-3 test nav-color ${selected === '/Admin/Taxi' ? 'active-icon-color' : ''}`} >{t('Taxi')}</span>
+                                                    </div>
+                                                </NavLink>
+                                            </li>
 
                                 <li className={`menu nav-item relative ${location.pathname.startsWith('/Admin/Bus') ? 'active-nav-item' : ''}`} onClick={() => handleSelect('/Admin/Bus')}>
                                     <NavLink to="/Admin/Bus" className="nav-link">

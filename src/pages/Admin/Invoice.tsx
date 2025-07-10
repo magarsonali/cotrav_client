@@ -74,6 +74,11 @@ interface RatingWithFeedbackProps {
     value: number;
     feedbacks: Feedback[];
 }
+type SelectedData = {
+  rowData: RowData;
+  type: string;
+};
+
 const Invoice: React.FC = () => {
     useAuth();
     const dispatch = useDispatch();
@@ -83,27 +88,30 @@ const Invoice: React.FC = () => {
         dispatch(setPageTitle('Invoice'));
     }, [dispatch]);
 
-    const monthNames = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+  const monthNames = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 
-    const currentDate = new Date();
-    const currentMonth = currentDate.getMonth();
+const currentDate = new Date();
+const currentMonth = currentDate.getMonth(); // 0-indexed: 0 = Jan, 5 = June
+const startMonth = 3; // April
+
+// Memoized list of months from April to last completed month (e.g., if currentMonth is July, use up to June)
+const months = useMemo(() => {
+    const list = [];
+    for (let m = startMonth; m < currentMonth; m++) {
+        list.push({ name: monthNames[m], index: m });
+    }
+    return list;
+}, [currentMonth]);
+
+// Set default selected month index to the last item (e.g., June if available)
+const defaultMonthIndex = months.length - 1;
+
+    const [flightMonthIndex, setFlightMonthIndex] = useState(defaultMonthIndex);
+    const [taxiMonthIndex, setTaxiMonthIndex] = useState(defaultMonthIndex);
+    const [trainMonthIndex, setTrainMonthIndex] = useState(defaultMonthIndex);
+    const [busMonthIndex, setBusMonthIndex] = useState(defaultMonthIndex);
+    const [hotelMonthIndex, setHotelMonthIndex] = useState(defaultMonthIndex);
     const [selectedTabIndex, setSelectedTabIndex] = useState(0);
-    const months = useMemo(() => {
-        const list = [];
-        const startMonth = 3; // April (index 3)
-        const endMonth = currentMonth - 1; // Last fully completed month
-
-        for (let m = endMonth; m >= startMonth; m--) {
-            list.push({ name: monthNames[m], index: m });
-        }
-
-        return list;
-    }, [currentMonth]);
-    const [flightMonthIndex, setFlightMonthIndex] = useState(currentMonth - 1); // Default: Previous month
-    const [taxiMonthIndex, setTaxiMonthIndex] = useState(currentMonth - 1);
-    const [trainMonthIndex, setTrainMonthIndex] = useState(currentMonth - 1);
-    const [busMonthIndex, setBusMonthIndex] = useState(currentMonth - 1);
-    const [hotelMonthIndex, setHotelMonthIndex] = useState(currentMonth - 1);
     // Similarly for Bus & Hotel if needed
 
     const isRtl = useSelector((state: IRootState) => state.themeConfig.rtlClass === 'rtl');
@@ -169,12 +177,15 @@ const Invoice: React.FC = () => {
 
         document.documentElement.style.setProperty('--variable--body--hovercolor', themeColor.Body['Hover-color']);
     }
-    useEffect(() => {
-        const selectedMonth = months[selectedTabIndex]; // should be June initially
+  useEffect(() => {
+    if (months.length > 0) {
+        const selectedMonth = months[flightMonthIndex];
         if (selectedMonth) {
             callFlightApiWithMonthYear(selectedMonth.index, currentDate.getFullYear());
         }
-    }, [months]);
+    }
+}, [months, flightMonthIndex]);
+
 
     const callFlightApiWithMonthYear = async (month: number, year: number) => {
         const formattedMonth = String(month + 1).padStart(2, '0'); // month + 1 to get 1-based month
@@ -227,11 +238,14 @@ const Invoice: React.FC = () => {
     };
 
     useEffect(() => {
-        const selectedMonth = months[selectedTabIndex]; // should be June initially
+    if (months.length > 0) {
+        const selectedMonth = months[taxiMonthIndex];
         if (selectedMonth) {
             callTaxiApiWithMonthYear(selectedMonth.index, currentDate.getFullYear());
         }
-    }, [months]);
+    }
+}, [months, taxiMonthIndex]);
+
     const callTaxiApiWithMonthYear = async (month: number, year: number) => {
         try {
             setLoading(true); // Set loading state to true while fetching data
@@ -291,12 +305,15 @@ const Invoice: React.FC = () => {
             setLoading(false); // Ensure loading state is set to false in case of error
         }
     };
-    useEffect(() => {
-        const selectedMonth = months[selectedTabIndex]; // should be June initially
+useEffect(() => {
+    if (months.length > 0) {
+        const selectedMonth = months[trainMonthIndex];
         if (selectedMonth) {
             callTrainApiWithMonthYear(selectedMonth.index, currentDate.getFullYear());
         }
-    }, [months]);
+    }
+}, [months, trainMonthIndex]);
+
     const callTrainApiWithMonthYear = async (month: number, year: number) => {
         try {
             setLoading(true); // Set loading state to true while fetching data
@@ -357,12 +374,15 @@ const Invoice: React.FC = () => {
             setLoading(false); // Ensure loading state is set to false in case of error
         }
     };
-    useEffect(() => {
-        const selectedMonth = months[selectedTabIndex]; // should be June initially
+useEffect(() => {
+    if (months.length > 0) {
+        const selectedMonth = months[busMonthIndex];
         if (selectedMonth) {
             callBusApiWithMonthYear(selectedMonth.index, currentDate.getFullYear());
         }
-    }, [months]);
+    }
+}, [months, busMonthIndex]);
+
     const callBusApiWithMonthYear = async (month: number, year: number) => {
         try {
             setLoading(true); // Set loading state to true while fetching data
@@ -423,12 +443,15 @@ const Invoice: React.FC = () => {
             setLoading(false); // Ensure loading state is set to false in case of error
         }
     };
-    useEffect(() => {
-        const selectedMonth = months[selectedTabIndex]; // should be June initially
+useEffect(() => {
+    if (months.length > 0) {
+        const selectedMonth = months[hotelMonthIndex];
         if (selectedMonth) {
             callHotelApiWithMonthYear(selectedMonth.index, currentDate.getFullYear());
         }
-    }, [months]);
+    }
+}, [months, hotelMonthIndex]);
+
     const callHotelApiWithMonthYear = async (month: number, year: number) => {
         try {
             setLoading(true); // Set loading state to true while fetching data
@@ -535,16 +558,7 @@ const Invoice: React.FC = () => {
                     customClass: 'sweet-alerts',
                 });
 
-                if (confirmation.isConfirmed) {
-                    const confirmation = await Swal.fire({
-                        title: 'Approve Booking',
-                        html: `<span style="color: green;">Are you sure you want to approve this ${type} invoice?</span><br/><span style="color:blue;">Booking ID: ${referenceNo}</span>`,
-                        showCancelButton: true,
-                        confirmButtonColor: '#008000',
-                        cancelButtonColor: '#3085d6',
-                        confirmButtonText: 'Yes!',
-                        customClass: 'sweet-alerts',
-                    });
+                
 
                     if (!confirmation.isConfirmed) return;
 
@@ -592,21 +606,28 @@ const Invoice: React.FC = () => {
                     } else {
                         Swal.fire('Error!', 'There was an error approving the booking.', 'error');
                     }
-                }
+                
             }
         } catch (error) {
             // console.error('Error fetching additional data:', error);
         }
     };
+    const handleInputChange = (field: string, value: any) => {
+        setInputValues((prevValues) => ({ ...prevValues, [field]: value }));
+
+    };
     const [modal5, setModal5] = useState(false);
-    const [selectedRowData, setSelectedRowData] = useState<RowData | null>(null);
-    const handleReject = (rowData: RowData) => {
-        setSelectedRowData(rowData); // Store the rowData in state
+    const [selectedRowData, setSelectedRowData] = useState<SelectedData | null>(null);
+    const handleReject = (rowData: RowData , type: string) => {
+        setSelectedRowData({ rowData, type });
         setModal5(true); // Open the modal
     };
 
-    const Reject = async (rowData: any) => {
-        const { reference_no: referenceNo, invoice_id: invoiceId } = rowData;
+    const Reject = async () => {
+       if (!selectedRowData) return;
+
+  const { rowData, type } = selectedRowData;
+  const { reference_no: referenceNo, invoice_id: invoiceId } = rowData;
         try {
             if (access_token) {
                 const formData = new URLSearchParams();
@@ -618,7 +639,7 @@ const Invoice: React.FC = () => {
                 // console.log(formData.toString());
                 const confirmation = await Swal.fire({
                     title: 'Reject Booking',
-                    html: `<span style="color: red;">Are you sure you want to reject this flight invoice?</span><br/><strong>Booking ID: ${referenceNo}</strong>`,
+                    html: `<span style="color: red;">Are you sure you want to reject this ${type} invoice?</span><br/><strong>Booking ID: ${referenceNo}</strong>`,
                     showCancelButton: true,
                     confirmButtonColor: '#d33',
                     cancelButtonColor: '#3085d6',
@@ -626,8 +647,26 @@ const Invoice: React.FC = () => {
                     customClass: 'sweet-alerts',
                 });
 
-                if (confirmation.isConfirmed) {
-                    const response = await fetch(`${API_BASE_URL}/flights/adminCommentFlightInvoice`, {
+              
+                if (!confirmation.isConfirmed) return;
+
+                    let endpoint = '';
+                    if (type === 'flight') {
+                        endpoint = `${API_BASE_URL}/flights/adminCommentFlightInvoice`;
+                    } else if (type === 'taxi') {
+                        endpoint = `${API_BASE_URL}/taxi/adminCommentInvoice`;
+                    } else if (type === 'train') {
+                        endpoint = `${API_BASE_URL}/trains/adminCommentTrainInvoice`;
+                    } else if (type === 'bus') {
+                        endpoint = `${API_BASE_URL}/bus/adminCommentBusInvoice`;
+                    } else if (type === 'hotel') {
+                        endpoint = `${API_BASE_URL}/hotels/adminCommentHotelInvoice`;
+                    } else {
+                        Swal.fire('Error!', 'Invalid booking type.', 'error');
+                        return;
+                    }
+
+                    const response = await fetch(endpoint, {
                         method: 'POST',
                         headers: {
                             'Content-Type': 'application/x-www-form-urlencoded',
@@ -641,37 +680,64 @@ const Invoice: React.FC = () => {
                         Swal.fire({
                             title: 'Booking Rejected',
                             html: `<span style="color: red;">The booking has been successfully rejected</span><br/><strong>Booking ID: ${referenceNo}</strong>`,
-                            iconHtml: '<i class="fa fa-check" style="font-size: 2rem; color: red;"></i>', // Custom check icon in red
+                            iconHtml: '<i class="fa fa-check" style="font-size: 2rem; color: red;"></i>', 
                             customClass: {
                                 popup: 'sweet-alerts',
-                                icon: 'no-circle', // Custom class for further styling
+                                icon: 'no-circle', 
                             },
                             didOpen: () => {
-                                // This will target the icon container (not the icon itself) if necessary
+                              
                                 const iconElement = document.querySelector('.swal2-icon.no-circle') as HTMLElement;
                                 if (iconElement) {
-                                    iconElement.style.borderColor = 'red'; // Set the border color of the icon
+                                    iconElement.style.borderColor = 'red'; 
                                 }
                             },
                         }).then((result) => {
                             if (result.isConfirmed) {
-                                window.location.reload(); // Reload the page after the user clicks "OK"
+                                window.location.reload();
                             }
                         });
                         setModal5(false);
                         const message = data.response.Message;
-                        // window.location.reload(); // Reload page upon successful rejection
+                      
                     } else {
                         const errorMessage = data.error;
                         alert(errorMessage);
                     }
-                }
+                
             }
         } catch (error) {
             // console.error('Error during rejection process:', error);
         }
     };
-
+const handleClear = async () => {
+        setModal5(false);
+        setInputValues({
+            fromdate: '',
+            todate: '',
+            bookingtype: '',
+            people_id: '',
+            Assessment_code: '',
+            Data: '',
+            Comment: '',
+            reference_no4: '',
+            admin_approver_reason: '',
+            // pickup_location2: string;
+            // pickup_datetime2: string;
+            spoc_name4: '',
+            prn_no3: '',
+            city3: '',
+            date4: '',
+            reason_cancel: '',
+            AssCode: '',
+            fromdate1: '',
+            todate1: '',
+            Data1: '',
+            people_id1: '',
+            spoc_id: '',
+            spoc_id1: '',
+        })
+    }
     // Flight pending
     useEffect(() => {
         // Ensure the data is sorted initially and when data updates
@@ -1314,6 +1380,72 @@ const Invoice: React.FC = () => {
     return (
         <div>
             <div className="panel">
+                  <div className="mb-5">
+                              <Transition appear show={modal5} as={Fragment}>
+                                  <Dialog as="div" open={modal5} onClose={() => setModal5(true)}>
+                                      <Transition.Child
+                                          as={Fragment}
+                                          enter="ease-out duration-300"
+                                          enterFrom="opacity-0"
+                                          enterTo="opacity-100"
+                                          leave="ease-in duration-200"
+                                          leaveFrom="opacity-100"
+                                          leaveTo="opacity-0"
+                                      >
+                                          <div className="fixed inset-0" />
+                                      </Transition.Child>
+              
+                                      <div className="fixed inset-0 z-[999] overflow-y-auto bg-[black]/60">
+                                          <div className="testste flex min-h-screen items-start justify-center px-4" style={{ width: '30%', margin: 'auto' }}>
+                                              <Transition.Child
+                                                  as={Fragment}
+                                                  enter="ease-out duration-300"
+                                                  enterFrom="opacity-0 scale-95"
+                                                  enterTo="opacity-100 scale-100"
+                                                  leave="ease-in duration-200"
+                                                  leaveFrom="opacity-100 scale-100"
+                                                  leaveTo="opacity-0 scale-95"
+                                              >
+                                                  <Dialog.Panel as="div" className="panel my-8 w-full max-w-lg overflow-hidden rounded-lg border-0 p-0 text-black dark:text-white-dark">
+                                                      <div className="flex items-center justify-between bg-[#fbfbfb] px-5 py-3 dark:bg-[#121c2c]">
+                                                          <div className="text-sm font-bold">Comment</div>
+                                                          <button type="button" className="text-white-dark hover:text-dark" style={{ color: 'red' }} onClick={handleClear}>
+                                                              <IconX />
+                                                          </button>
+                                                      </div>
+              
+                                                      <div className="p-5">
+                                                          <div className="flex sm:flex-row flex-col">
+                                                              <label htmlFor="horizontalAssessmentCode" className="mb-0 sm:w-1/2 sm:ltr:mr-2 rtl:ml-2">
+                                                                  Rejection Reason
+                                                              </label>
+                                                              <textarea
+                                                                  id="horizontalAssessmentCode"
+                                                                  // type="text"
+                                                                  placeholder="Enter rejection reason"
+                                                                  value={InputValues.Comment}
+                                                                  onChange={(e) => handleInputChange('Comment', e.target.value)}
+                                                                  className="textarea"
+                                                                  required
+                                                              />
+                                                          </div>
+              
+                                                          <div className="mt-8 flex items-center justify-end">
+                                                              <button type="button" className="btn btn-danger danger test2" onClick={handleClear}>
+                                                                  Close
+                                                              </button>
+                                                              <button type="submit" className="btn btn-primary  details-button test2 ltr:ml-4 rtl:mr-4" onClick={() => Reject()}>
+                                                                  Submit
+                                                              </button>
+                                                          </div>
+                                                      </div>
+                                                  </Dialog.Panel>
+                                              </Transition.Child>
+                                          </div>
+                                      </div>
+                                  </Dialog>
+                              </Transition>
+                          </div>
                 <Tab.Group>
                     <Tab.List className="mt-2 flex flex-wrap gap-1 justify-center border-b border-white-light dark:border-[#191e3a]">
                         <Tab as={Fragment}>
@@ -1405,6 +1537,9 @@ const Invoice: React.FC = () => {
                                     callFlightApiWithMonthYear(selectedMonth.index, currentDate.getFullYear());
                                 }}
                             >
+                            
+
+
                                 <Tab.List className="mt-3 flex gap-1 border-b border-white-light dark:border-[#191e3a]">
                                     {months.map((month: any) => (
                                         <Tab as={Fragment} key={month.index}>
@@ -1871,7 +2006,7 @@ const Invoice: React.FC = () => {
                                                                                             <span className="data">
                                                                                                 <button
                                                                                                     className="btn btn-danger datatable-icon danger"
-                                                                                                    onClick={() => handleReject(rowData)} // Pass rowData to handleReject
+                                                                                                    onClick={() => handleReject(rowData, "flight")} // Pass rowData to handleReject
                                                                                                 >
                                                                                                     Reject
                                                                                                 </button>
@@ -1883,7 +2018,7 @@ const Invoice: React.FC = () => {
                                                                                         <div>
                                                                                             <button
                                                                                                 className="btn btn-danger danger"
-                                                                                                onClick={() => handleReject(rowData)} // Pass rowData to handleReject
+                                                                                                onClick={() => handleReject(rowData, "flight")} // Pass rowData to handleReject
                                                                                             >
                                                                                                 Reject
                                                                                             </button>
@@ -3136,7 +3271,7 @@ const Invoice: React.FC = () => {
                                                                                             <span className="data">
                                                                                                 <button
                                                                                                     className="btn btn-danger datatable-icon danger"
-                                                                                                    onClick={() => handleReject(rowData)} // Pass rowData to handleReject
+                                                                                                    onClick={() => handleReject(rowData, "taxi")} // Pass rowData to handleReject
                                                                                                 >
                                                                                                     Reject
                                                                                                 </button>
@@ -3148,7 +3283,7 @@ const Invoice: React.FC = () => {
                                                                                         <div>
                                                                                             <button
                                                                                                 className="btn btn-danger danger"
-                                                                                                onClick={() => handleReject(rowData)} // Pass rowData to handleReject
+                                                                                                onClick={() => handleReject(rowData , "taxi")} // Pass rowData to handleReject
                                                                                             >
                                                                                                 Reject
                                                                                             </button>
@@ -4447,7 +4582,7 @@ const Invoice: React.FC = () => {
                                                                                             <span className="data">
                                                                                                 <button
                                                                                                     className="btn btn-danger datatable-icon danger"
-                                                                                                    onClick={() => handleReject(rowData)} // Pass rowData to handleReject
+                                                                                                    onClick={() => handleReject(rowData, "train")} // Pass rowData to handleReject
                                                                                                 >
                                                                                                     Reject
                                                                                                 </button>
@@ -4459,7 +4594,7 @@ const Invoice: React.FC = () => {
                                                                                         <div>
                                                                                             <button
                                                                                                 className="btn btn-danger danger"
-                                                                                                onClick={() => handleReject(rowData)} // Pass rowData to handleReject
+                                                                                                onClick={() => handleReject(rowData , "train")} // Pass rowData to handleReject
                                                                                             >
                                                                                                 Reject
                                                                                             </button>
@@ -5671,7 +5806,7 @@ const Invoice: React.FC = () => {
                                                                                             <span className="data">
                                                                                                 <button
                                                                                                     className="btn btn-danger datatable-icon danger"
-                                                                                                    onClick={() => handleReject(rowData)} // Pass rowData to handleReject
+                                                                                                    onClick={() => handleReject(rowData , "bus")} // Pass rowData to handleReject
                                                                                                 >
                                                                                                     Reject
                                                                                                 </button>
@@ -5683,7 +5818,7 @@ const Invoice: React.FC = () => {
                                                                                         <div>
                                                                                             <button
                                                                                                 className="btn btn-danger danger"
-                                                                                                onClick={() => handleReject(rowData)} // Pass rowData to handleReject
+                                                                                                onClick={() => handleReject(rowData,"bus")} // Pass rowData to handleReject
                                                                                             >
                                                                                                 Reject
                                                                                             </button>
@@ -6922,7 +7057,7 @@ const Invoice: React.FC = () => {
                                                                                             <span className="data">
                                                                                                 <button
                                                                                                     className="btn btn-danger datatable-icon danger"
-                                                                                                    onClick={() => handleReject(rowData)} // Pass rowData to handleReject
+                                                                                                    onClick={() => handleReject(rowData, "hotel")} // Pass rowData to handleReject
                                                                                                 >
                                                                                                     Reject
                                                                                                 </button>
@@ -6934,7 +7069,7 @@ const Invoice: React.FC = () => {
                                                                                         <div>
                                                                                             <button
                                                                                                 className="btn btn-danger danger"
-                                                                                                onClick={() => handleReject(rowData)} // Pass rowData to handleReject
+                                                                                                onClick={() => handleReject(rowData, "hotel")} // Pass rowData to handleReject
                                                                                             >
                                                                                                 Reject
                                                                                             </button>

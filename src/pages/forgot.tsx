@@ -90,7 +90,6 @@ const base_url = window.location.origin;
                 navigate('/login', { state: { Forgetpasswordmessage } });
             } 
             if(data.success === '0'){
-                console.log(data.error)
                 setError(data.error);
             }
 
@@ -158,7 +157,7 @@ const base_url = window.location.origin;
                                         {message2}
                                     </div>
                                 )}
-                                <div>{error}</div>
+                                <div className='error'>{error}</div>
                                 <button
                                     type="submit"
                                     className="btn btn-gradient !mt-6 w-full border-0 uppercase shadow-[0_10px_20px_-10px_rgba(199, 94, 255,1)]"

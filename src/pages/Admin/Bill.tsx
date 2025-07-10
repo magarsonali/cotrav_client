@@ -792,14 +792,14 @@ const Bills: React.FC = () => {
                                             },
                                             {
                                                 accessor: 'billing_period',
-                                                title: 'Billing Period ',
+                                                title: 'Service Period ',
                                                 sortable: true,
                                                 render: (row) => {
                                                     const isMobileView = window.innerWidth <= 768;
                                                     if (isMobileView) {
                                                         return (
                                                             <div className="table-row">
-                                                                <span className="label">Billing Period </span>
+                                                                <span className="label">Service Period </span>
                                                                 <span className="data">{formatDateRange(row.billing_period)}</span>
                                                             </div>
                                                         );
@@ -1049,14 +1049,14 @@ const Bills: React.FC = () => {
                                             },
                                             {
                                                 accessor: 'billing_period',
-                                                title: 'Billing Period ',
+                                                title: 'Service Period ',
                                                 sortable: true,
                                                 render: (row) => {
                                                     const isMobileView = window.innerWidth <= 768;
                                                     if (isMobileView) {
                                                         return (
                                                             <div className="table-row">
-                                                                <span className="label">Billing Period </span>
+                                                                <span className="label">Service Period </span>
                                                                 <span className="data">{formatDateRange(row.billing_period)}</span>
                                                             </div>
                                                         );
@@ -1403,14 +1403,14 @@ const Bills: React.FC = () => {
                                                     },
                                                     {
                                                         accessor: 'billing_period',
-                                                        title: 'Billing Period ',
+                                                        title: 'Service Period ',
                                                         sortable: true,
                                                         render: (row) => {
                                                             const isMobileView = window.innerWidth <= 768;
                                                             if (isMobileView) {
                                                                 return (
                                                                     <div className="table-row">
-                                                                        <span className="label">Billing Period  </span>
+                                                                        <span className="label">Service Period  </span>
                                                                         <span className="data">{formatDateRange(row.billing_period)}</span>
                                                                     </div>
                                                                 );
@@ -1822,14 +1822,14 @@ const Bills: React.FC = () => {
                                             },
                                             {
                                                 accessor: 'billing_period',
-                                                title: 'Billing Period',
+                                                title: 'Service Period',
                                                 sortable: true,
                                                 render: (row) => {
                                                     const isMobileView = window.innerWidth <= 768;
                                                     if (isMobileView) {
                                                         return (
                                                             <div className="table-row">
-                                                                <span className="label">Billing Period </span>
+                                                                <span className="label">Service Period </span>
                                                                 <span className="data">{formatDateRange(row.billing_period)}</span>
                                                             </div>
                                                         );
@@ -2240,14 +2240,14 @@ const Bills: React.FC = () => {
                                             },
                                             {
                                                 accessor: 'billing_period',
-                                                title: 'Billing Period',
+                                                title: 'Service Period',
                                                 sortable: true,
                                                 render: (row) => {
                                                     const isMobileView = window.innerWidth <= 768;
                                                     if (isMobileView) {
                                                         return (
                                                             <div className="table-row">
-                                                                <span className="label">Billing Period</span>
+                                                                <span className="label">Service Period</span>
                                                                 <span className="data">{formatDateRange(row.billing_period)}</span>
                                                             </div>
                                                         );
