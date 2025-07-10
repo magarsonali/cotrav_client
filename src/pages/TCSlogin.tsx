@@ -38,7 +38,7 @@ const TCSlogin = () => {
     const navigate = useNavigate();
     const [otp, setOtp] = useState('');
     const [showOtp, setShowOtp] = useState(false);
-    const [authMethod, setAuthMethod] = useState<'password' | 'otp'>('otp');
+    // const [authMethod, setAuthMethod] = useState<'password' | 'otp'>('otp');
 
     const [isOtpSent, setIsOtpSent] = useState(false);
     const [isChecked, setIsChecked] = useState(false);
@@ -52,6 +52,28 @@ const TCSlogin = () => {
     const [showMessage, setshowMessage] = useState(true);
     const [Successfulllogin, setsuccessfullogin] = useState('0');
     localStorage.setItem('userRole', '');
+    const [authMethod, setAuthMethod] = useState('otp');
+    const [prevMethod, setPrevMethod] = useState('otp');
+
+    // Reset login states on method switch
+    const handleAuthMethodChange = (method: 'otp' | 'password') => {
+        if (authMethod !== method) {
+            setAuthMethod(method);
+            setPrevMethod(method);
+            resetLoginStates(); // Clear old errors, loading, OTP state, etc.
+        }
+    };
+
+    const resetLoginStates = () => {
+        setShowOtp(false);
+        setShowRoleDropdown(false);
+        setOtp('');
+        setPassword('');
+        setEmail('');
+        setMessage('');
+        setError('');
+        // Any other state that should be cleared
+    };
 
     useEffect(() => {
         if (location.state?.Forgetpasswordmessage) {
@@ -172,6 +194,165 @@ const TCSlogin = () => {
 
 
     const handleLogin = async (event: any) => {
+        event.preventDefault();
+        // console.log(password)
+
+        if (!isChecked) {
+            setError('You must accept the terms and conditions.');
+            return;
+        }
+        // Get OS, browser, and version details
+        const userAgent = navigator.userAgent;
+        let os = 'Unknown OS';
+        let browser = 'Unknown Browser';
+        let version = 'Unknown Version';
+
+        // Detect OS
+        if (userAgent.includes('Windows')) os = 'Windows';
+        else if (userAgent.includes('Macintosh')) os = 'Mac';
+        else if (userAgent.includes('Linux')) os = 'Linux';
+        else if (userAgent.includes('Android')) os = 'Android';
+        else if (userAgent.includes('iPhone') || userAgent.includes('iPad')) os = 'iOS';
+
+        // Detect Browser
+        // Detect Browser
+        if (userAgent.includes('Edg/')) {
+            browser = 'Edge';
+            version = userAgent.match(/Edg\/([0-9.]+)/)?.[1] || 'Unknown Version';
+        } else if (userAgent.includes('Chrome')) {
+            browser = 'Chrome';
+            version = userAgent.match(/Chrome\/([0-9.]+)/)?.[1] || 'Unknown Version';
+        } else if (userAgent.includes('Firefox')) {
+            browser = 'Firefox';
+            version = userAgent.match(/Firefox\/([0-9.]+)/)?.[1] || 'Unknown Version';
+        } else if (userAgent.includes('Safari') && !userAgent.includes('Chrome')) {
+            browser = 'Safari';
+            version = userAgent.match(/Version\/([0-9.]+)/)?.[1] || 'Unknown Version';
+        } else if (userAgent.includes('MSIE') || userAgent.includes('Trident')) {
+            browser = 'Internet Explorer';
+            version = userAgent.match(/(MSIE\s|rv:)([0-9.]+)/)?.[2] || 'Unknown Version';
+        }
+
+        const osBrowserVersion = `${os}_${browser}_${version}`;
+        // console.log(osBrowserVersion);
+        if (authMethod == 'password') {
+            const response = await fetch(`${API_BASE_URL}/employee/employeeLogin`, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/x-www-form-urlencoded',
+                },
+                body: new URLSearchParams({
+                    email: email,
+                    os_browser_version: osBrowserVersion,
+                    password: password,
+                }).toString(),
+            });
+
+            const responseData = await response.json();
+            if (responseData.success === '1') {
+                const { Employee, SPOC, Approver1, Approver2, Admin } = responseData.response;
+                // Collect roles with available access tokens
+                const roles = [];
+                if (Employee?.access_token) roles.push({ name: 'Employee', data: Employee });
+                if (SPOC?.access_token) roles.push({ name: 'SPOC', data: SPOC });
+                if (Approver1?.access_token) roles.push({ name: 'Approver1', data: Approver1 });
+                if (Approver2?.access_token) roles.push({ name: 'Approver2', data: Approver2 });
+                if (Admin?.access_token) roles.push({ name: 'Admin', data: Admin });
+
+                if (roles.length > 1) {
+                    const defaultuser = 'user';
+                    localStorage.setItem('user', defaultuser); // Set default user role
+                    setAvailableRoles(roles);
+                    localStorage.setItem('availableRoles', JSON.stringify(roles));
+                    console.log(availableRoles);
+                    setShowRoleDropdown(true);
+                    setModal1(true);
+                } else if (roles.length === 1) {
+                    navigateToDashboard(roles[0].name, roles[0].data);
+                } else {
+                    setError('No valid role found');
+                }
+            } else {
+                setError(responseData.error);
+                // setSelectUser(true);
+                // console.log(responseData.error)
+            }
+        } else {
+            if (!emailValidated) {
+                const response = await fetch(`${API_BASE_URL}/employee/employeeLogin`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/x-www-form-urlencoded',
+                    },
+                    body: new URLSearchParams({
+                        email: email,
+                        os_browser_version: osBrowserVersion,
+                        password: password,
+                    }).toString(),
+                });
+
+                const responseData = await response.json();
+
+                if (responseData.success === '1') {
+                    // OTP sent successfully, store the validation code
+                    setValidationCode(responseData.response.validation_code);
+                    setEmailValidated(true);
+                    setStoredResponseData(responseData);
+                    const expirationTime = Date.now() + 3 * 60 * 1000; // OTP valid for 5 minutes
+                    setOtpExpiration(expirationTime);
+                    setResendOtpMessage(null);
+                    setShowOtp(true);
+                    setShowResendOtp(false);
+                    setMessage('OTP has been sent to registered email id.');
+                    setError('');
+                } else {
+                    setError(responseData.error);
+                    // setSelectUser(true);
+                    // console.log(responseData.error)
+                }
+
+            } else {
+                const currentTime = Date.now();
+
+                if (otpExpiration && currentTime > otpExpiration) {
+                    // OTP has expired
+                    setShowResendOtp(true);
+                    return;
+                }
+
+                if (validationCode?.toString().trim() === otp.trim() && storedResponseData) {
+                    setsuccessfullogin('1');
+                    const { Employee, SPOC, Approver1, Approver2, Admin } = storedResponseData.response;
+
+                    // Collect roles with available access tokens
+                    const roles = [];
+                    if (Employee?.access_token) roles.push({ name: 'Employee', data: Employee });
+                    if (SPOC?.access_token) roles.push({ name: 'SPOC', data: SPOC });
+                    if (Approver1?.access_token) roles.push({ name: 'Approver1', data: Approver1 });
+                    if (Approver2?.access_token) roles.push({ name: 'Approver2', data: Approver2 });
+                    if (Admin?.access_token) roles.push({ name: 'Admin', data: Admin });
+
+                    if (roles.length > 1) {
+                        const defaultuser = 'user';
+                        localStorage.setItem('user', defaultuser); // Set default user role
+                        setAvailableRoles(roles);
+                        localStorage.setItem('availableRoles', JSON.stringify(roles));
+                        // console.log(availableRoles);
+                        setShowRoleDropdown(true);
+                        setModal1(true);
+                    } else if (roles.length === 1) {
+                        navigateToDashboard(roles[0].name, roles[0].data);
+                    } else {
+                        setError('No valid role found');
+                    }
+                } else {
+                    setError('OTP incorrect');
+                }
+
+            }
+        }
+    };
+    const handlepasswordLogin = async (event: any) => {
         event.preventDefault();
         // console.log(password)
 
@@ -731,12 +912,12 @@ const TCSlogin = () => {
                                     </h1>
                                 )}
                                 <div className="flex my-2 gap-4">
-                                    <label className='flex items-center'>
+                                    {/* <label className='flex items-center'>
                                         <input
                                             type="radio"
                                             value="otp"
                                             checked={authMethod === 'otp'}
-                                            onChange={() => setAuthMethod('otp')}
+                                            onChange={() => { setAuthMethod('otp') }}
                                         />
                                         <span className="ml-2">Sign in with OTP</span>
                                     </label>
@@ -745,11 +926,28 @@ const TCSlogin = () => {
                                             type="radio"
                                             value="password"
                                             checked={authMethod === 'password'}
-                                            onChange={() => setAuthMethod('password')}
+                                            onChange={() => { setAuthMethod('password') }}
                                         />
                                         <span className="ml-2">Sign in with Password</span>
-                                    </label>
-
+                                    </label> */}
+  <label className='flex items-center'>
+    <input
+      type="radio"
+      value="otp"
+      checked={authMethod === 'otp'}
+      onChange={() => handleAuthMethodChange('otp')}
+    />
+    <span className="ml-2">Sign in with OTP</span>
+  </label>
+  <label className='flex items-center'>
+    <input
+      type="radio"
+      value="password"
+      checked={authMethod === 'password'}
+      onChange={() => handleAuthMethodChange('password')}
+    />
+    <span className="ml-2">Sign in with Password</span>
+  </label>
                                 </div>
 
                                 {!showOtp && !selectUser && !showRoleDropdown && <p className="text-base font-bold leading-normal text-white-dark ">{authMethod == "otp" ? 'Enter your Email' : 'Enter your Email & Password'}</p>}
@@ -880,7 +1078,7 @@ const TCSlogin = () => {
                                         Verify Email
                                     </button>
                                 ) : authMethod == 'password' ? (
-                                    <button type="submit" className="btn btn-gradient !mt-6 w-full border-0 uppercase shadow-[0_10px_20px_-10px_rgba(199, 94, 255,1)]" onClick={handleLogin}>
+                                    <button type="submit" className="btn btn-gradient !mt-6 w-full border-0 uppercase shadow-[0_10px_20px_-10px_rgba(199, 94, 255,1)]" onClick={handlepasswordLogin}>
                                         Verify Email
                                     </button>
                                 ) : (null)}

@@ -75,7 +75,7 @@ const base_url = window.location.origin;
             const formData = new URLSearchParams();
             formData.append('email', InputValues.username);
             formData.append('link',`${base_url}/ResetPassword`);
-            console.log(formData.toString())
+            // console.log(formData.toString())
             const response = await fetch(`${API_BASE_URL}/employee/forgotPasswordLink `, {
                 method: 'POST',
                 headers: {
@@ -86,23 +86,18 @@ const base_url = window.location.origin;
             const data = await response.json();
             console.log(data)
             if (response.ok && data.success === '1') {
-
                 const  Forgetpasswordmessage= 'Mail send successfully ';
-
-               
                 navigate('/login', { state: { Forgetpasswordmessage } });
             } 
+            if(data.success === '0'){
+                console.log(data.error)
+                setError(data.error);
+            }
 
         } catch (error) {
-            console.error('Error cancelling booking:', error);
+            // console.error('Error cancelling booking:', error);
         }
-
-
-
-
-
     };
-
     return (
         <div>
 
@@ -163,7 +158,7 @@ const base_url = window.location.origin;
                                         {message2}
                                     </div>
                                 )}
-
+                                <div>{error}</div>
                                 <button
                                     type="submit"
                                     className="btn btn-gradient !mt-6 w-full border-0 uppercase shadow-[0_10px_20px_-10px_rgba(199, 94, 255,1)]"
