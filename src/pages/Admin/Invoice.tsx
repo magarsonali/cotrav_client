@@ -177,15 +177,12 @@ const defaultMonthIndex = months.length - 1;
 
         document.documentElement.style.setProperty('--variable--body--hovercolor', themeColor.Body['Hover-color']);
     }
-  useEffect(() => {
-    if (months.length > 0) {
-        const selectedMonth = months[flightMonthIndex];
+    useEffect(() => {
+        const selectedMonth = months[selectedTabIndex]; // should be June initially
         if (selectedMonth) {
             callFlightApiWithMonthYear(selectedMonth.index, currentDate.getFullYear());
         }
-    }
-}, [months, flightMonthIndex]);
-
+    }, [months]);
 
     const callFlightApiWithMonthYear = async (month: number, year: number) => {
         const formattedMonth = String(month + 1).padStart(2, '0'); // month + 1 to get 1-based month
@@ -238,14 +235,11 @@ const defaultMonthIndex = months.length - 1;
     };
 
     useEffect(() => {
-    if (months.length > 0) {
-        const selectedMonth = months[taxiMonthIndex];
+        const selectedMonth = months[selectedTabIndex]; // should be June initially
         if (selectedMonth) {
             callTaxiApiWithMonthYear(selectedMonth.index, currentDate.getFullYear());
         }
-    }
-}, [months, taxiMonthIndex]);
-
+    }, [months]);
     const callTaxiApiWithMonthYear = async (month: number, year: number) => {
         try {
             setLoading(true); // Set loading state to true while fetching data
@@ -305,15 +299,12 @@ const defaultMonthIndex = months.length - 1;
             setLoading(false); // Ensure loading state is set to false in case of error
         }
     };
-useEffect(() => {
-    if (months.length > 0) {
-        const selectedMonth = months[trainMonthIndex];
+    useEffect(() => {
+        const selectedMonth = months[selectedTabIndex]; // should be June initially
         if (selectedMonth) {
             callTrainApiWithMonthYear(selectedMonth.index, currentDate.getFullYear());
         }
-    }
-}, [months, trainMonthIndex]);
-
+    }, [months]);
     const callTrainApiWithMonthYear = async (month: number, year: number) => {
         try {
             setLoading(true); // Set loading state to true while fetching data
@@ -374,15 +365,12 @@ useEffect(() => {
             setLoading(false); // Ensure loading state is set to false in case of error
         }
     };
-useEffect(() => {
-    if (months.length > 0) {
-        const selectedMonth = months[busMonthIndex];
+    useEffect(() => {
+        const selectedMonth = months[selectedTabIndex]; // should be June initially
         if (selectedMonth) {
             callBusApiWithMonthYear(selectedMonth.index, currentDate.getFullYear());
         }
-    }
-}, [months, busMonthIndex]);
-
+    }, [months]);
     const callBusApiWithMonthYear = async (month: number, year: number) => {
         try {
             setLoading(true); // Set loading state to true while fetching data
@@ -443,15 +431,12 @@ useEffect(() => {
             setLoading(false); // Ensure loading state is set to false in case of error
         }
     };
-useEffect(() => {
-    if (months.length > 0) {
-        const selectedMonth = months[hotelMonthIndex];
+    useEffect(() => {
+        const selectedMonth = months[selectedTabIndex]; // should be June initially
         if (selectedMonth) {
             callHotelApiWithMonthYear(selectedMonth.index, currentDate.getFullYear());
         }
-    }
-}, [months, hotelMonthIndex]);
-
+    }, [months]);
     const callHotelApiWithMonthYear = async (month: number, year: number) => {
         try {
             setLoading(true); // Set loading state to true while fetching data
@@ -1537,9 +1522,7 @@ const handleClear = async () => {
                                     callFlightApiWithMonthYear(selectedMonth.index, currentDate.getFullYear());
                                 }}
                             >
-                            
-
-
+                              
                                 <Tab.List className="mt-3 flex gap-1 border-b border-white-light dark:border-[#191e3a]">
                                     {months.map((month: any) => (
                                         <Tab as={Fragment} key={month.index}>

@@ -157,6 +157,7 @@ const ActiveUnassignBusDetail: React.FC = () => {
         document.documentElement.style.setProperty('--variable--body--maincolor', themeColor.Body["main color"]);
         document.documentElement.style.setProperty('--variable--body--text2', themeColor.Body["textColor2"]);
         document.documentElement.style.setProperty('--variable--body--hovercolor', themeColor.Body["Hover-color"]);
+        document.documentElement.style.setProperty('--variable--fontFamily', JSON.stringify(themeColor.Body["font_family"]));
     }
     // const bookingIds = id;
     // console.log(bookingIds);
@@ -832,7 +833,7 @@ const ActiveUnassignBusDetail: React.FC = () => {
         }
     }
     return (
-        <div className="panel">
+        <div className="panel Font-family">
             {Company.length > 0 && Company[0].status === '2' && renderNavigationButtons()}
             <div className='flex flex-wrap justify-center '>
                 {(Apierror == 'You are not authorized to view or manage this booking.' || Apierror == 'No Result Found') && (

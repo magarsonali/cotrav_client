@@ -106,6 +106,7 @@ const Header: React.FC = () => {
         const themeColor = JSON.parse(storedThemeColor);
         document.documentElement.style.setProperty('--variable--header--bgcolor', themeColor.header["Background-color"]);
         document.documentElement.style.setProperty('--variable--header--hovercolor', themeColor.header["hover-color"]);
+            document.documentElement.style.setProperty('--variable--fontFamily', JSON.stringify(themeColor.Body["font_family"]));
       }
     
       const themeColor = getComputedStyle(document.documentElement).getPropertyValue('--variable--header--bgcolor').trim();

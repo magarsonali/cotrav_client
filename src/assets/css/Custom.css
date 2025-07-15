@@ -10,6 +10,7 @@
     --variable--footer-maincolor: #785eff;
     --variable--footer-text1:#ffffff;
     --variable--footer--text2:#785eff;  
+    --variable--fontFamily: Nunito, sans-serif;
 }
 
 .header-theme {
@@ -24,6 +25,9 @@
     .myComponent {
         background-color: lightcoral;
     }
+}
+.Font-family{
+    font-family: var(--variable--fontFamily)!important;
 }
 
 .form-select {
@@ -57,16 +61,19 @@
 
     width: 50px;
     height: 50px;
+    font-family: var(--variable--fontFamily) !important;
 }
 
 .swal2-close {
     margin-bottom: 20px !important;
+    font-family: var(--variable--fontFamily) !important;
 }
 
 .swal2-popup,
 .swal2-toast,
 .swal2-title {
     font-size: 10px !important;
+    font-family: var(--variable--fontFamily) !important;
 }
 
 /* .swal2-popup2{
@@ -99,10 +106,12 @@
 
 .text-sm {
     color: black !important;
+    font-family: var(--variable--fontFamily) !important;
 }
 
 .text-font {
     font-size: 20px !important;
+    font-family: var(--variable--fontFamily) !important;
 }
 
 .pl {
@@ -165,6 +174,7 @@
 .swal2-icon.swal2-success svg {
     fill: red !important;
     stroke: red !important;
+    font-family: var(--variable--fontFamily) !important;
 }
 
 
@@ -199,11 +209,13 @@
 
 .swal2-title {
     font-size: large !important;
+    font-family: var(--variable--fontFamily) !important;
 }
 
 .swal2-confirm .swal2-styled {
     font-size: 11px !important;
     height: 20px !important;
+    font-family: var(--variable--fontFamily) !important;
 }
 
 .theme_color {
@@ -239,6 +251,7 @@ tr {
 
 .datatables table tbody tr td {
     font-size: 12px !important;
+    font-family: var(--variable--fontFamily) !important;
     /* border: 1px solid  !important; */
 }
 .select-input{
@@ -318,6 +331,7 @@ tr {
 
 .datatables .mantine-Text-root {
     font-size: 12px !important;
+    font-family: var(--variable--fontFamily) !important;
 }
 
 .cards-top-border {
@@ -335,6 +349,7 @@ tr {
     padding-top: 0px !important;
     padding-bottom: 0px !important;
     font-size: 10px !important;
+    font-family: var(--variable--fontFamily) !important;
     /* font-weight: bold !important; */
 }
 
@@ -349,6 +364,7 @@ tr {
 .btn-danger {
     height: 30px;
     font-size: 8px;
+    font-family: var(--variable--fontFamily) !important;
 }
 
 .display {
@@ -363,6 +379,7 @@ tr {
     height: 25px;
     /* float: right; */
     align-items: center;
+    font-family: var(--variable--fontFamily) !important;
 }
 
 
@@ -377,6 +394,7 @@ tr {
     height: 25px;
     /* float: right; */
     align-items: center;
+    font-family: var(--variable--fontFamily) !important;
 }
 
 
@@ -386,6 +404,7 @@ tr {
     font-size: 11px !important;
     --tw-shadow-color: none !important;
     border-color: none !important;
+    font-family: var(--variable--fontFamily) !important;
 }
 
 .btn-dark {
@@ -394,20 +413,24 @@ tr {
     font-size: 11px !important;
     --tw-shadow-color: none !important;
     border-color: none !important;
+    font-family: var(--variable--fontFamily) !important;
 }
 
 .btn-danger {
     height: 25px !important;
     font-size: 11px !important;
+    font-family: var(--variable--fontFamily) !important;
 }
 
 .btn-primary {
     height: 25px !important;
-    font-size: 11px !;
+    font-size: 11px !important;
+    font-family: var(--variable--fontFamily) !important;
 }
 
 .test2 {
     font-size: 10px;
+    font-family: var(--variable--fontFamily) !important;
 }
 
 
@@ -416,6 +439,7 @@ tr {
     height: 20%;
     /* border-radius: 7px; */
     font-size: 10px;
+    font-family: var(--variable--fontFamily) !important;
 
 }
 
@@ -449,10 +473,12 @@ tr {
 
 label {
     font-size: 10px;
+    font-family: var(--variable--fontFamily) !important;
 }
 
 .text-lg {
     font-size: 20px !important;
+    font-family: var(--variable--fontFamily) !important;
 }
 
 .gap {
@@ -462,6 +488,7 @@ label {
 .error {
     font-size: 10px !important;
     color: red !important;
+    font-family: var(--variable--fontFamily) !important;
 }
 
 .alert {
@@ -501,6 +528,7 @@ label {
     border: 1px solid #ced4da;
     border-radius: 0.25rem;
     transition: border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out;
+    font-family: var(--variable--fontFamily) !important;
 }
 
 /* Add this CSS in your styles file */
@@ -519,6 +547,7 @@ label {
     padding-bottom: 0px !important;
     font-size: 10px !important;
     border-radius: 0;
+    font-family: var(--variable--fontFamily) !important;
 
 }
 
@@ -528,6 +557,7 @@ label {
     padding-top: 0px !important;
     padding-bottom: 0px !important;
     font-size: 10px !important;
+    font-family: var(--variable--fontFamily) !important;
     border-radius: 0;
 
 }
@@ -537,6 +567,7 @@ label {
     height: 28px !important;
     font-size: 10px !important;
     padding: 0px !important;
+    font-family: var(--variable--fontFamily) !important;
 }
 
 
@@ -621,6 +652,7 @@ label {
     color: white !important;
     text-shadow: 2px 2px 4px black !important;
     font-size: 14px;
+    font-family: var(--variable--fontFamily) !important;
 }
 
 .footer-border {
@@ -688,6 +720,7 @@ label {
     text-decoration: none !important;
     list-style: none !important;
     font-size: medium;
+    font-family: var(--variable--fontFamily) !important;
 }
 
 .icon {
@@ -697,6 +730,7 @@ label {
 
 .footer_font {
     font-size: 14px !important;
+    font-family: var(--variable--fontFamily) !important;
 }
 
 .icon_effect:hover {
@@ -707,16 +741,19 @@ label {
     /* text-decoration: solid !important; */
     color: rgb(239, 239, 239) !important;
     font-size: 15px !important;
+    font-family: var(--variable--fontFamily) !important;
 }
 
 .footer_font_label {
     font-size: 20px !important;
+    font-family: var(--variable--fontFamily) !important;
 }
 
 .mantine-oqxib5,
 .mantine-11qimmr {
     color: black !important;
     font-size: 12px !important;
+    font-family: var(--variable--fontFamily) !important;
 
 }
 
@@ -813,6 +850,7 @@ label {
 
 .mail_text {
     font-size: 11px !important;
+    font-family: var(--variable--fontFamily) !important;
 }
 
 .userRole {
@@ -859,6 +897,7 @@ label {
     border-radius: 5px;
     cursor: pointer;
     transition: background-color 0.3s;
+    font-family: var(--variable--fontFamily) !important;
 }
 
 
@@ -874,6 +913,7 @@ label {
 
     .responsive-button {
         font-size: 10px;
+        font-family: var(--variable--fontFamily) !important;
     }
 
 
@@ -1025,6 +1065,7 @@ label {
     font-size: 14px;
     margin-right: 10px;
     text-align: center;
+    font-family: var(--variable--fontFamily) !important;
 }
 
 .timeline-arrow {
@@ -1038,6 +1079,7 @@ label {
 
 .timeline-text {
     font-size: 12px;
+    font-family: var(--variable--fontFamily) !important;
 }
 
 /* Media query for medium screens (768px and below) */
@@ -1068,10 +1110,12 @@ label {
         margin-right: 5px;
         /* Reduce margin */
         text-align: center;
+        font-family: var(--variable--fontFamily) !important;
     }
 
     .timeline-text {
         font-size: 10px;
+        font-family: var(--variable--fontFamily) !important;
         /* Adjust font size for text */
     }
 }
@@ -1100,11 +1144,13 @@ label {
         font-size: 10px;
         /* Smaller font size */
         text-align: center;
+        font-family: var(--variable--fontFamily) !important;
     }
 
     .timeline-text {
         font-size: 8px;
         /* Smaller text */
+        font-family: var(--variable--fontFamily) !important;
     }
 }
 
@@ -1137,10 +1183,12 @@ label {
 
 .css-1y7rh0y-MultiValueGeneric2 {
     font-size: 54% !important;
+    font-family: var(--variable--fontFamily) !important;
 }
 
 .css-1jqq78o-placeholder {
     font-size: 10px !important;
+    font-family: var(--variable--fontFamily) !important;
 }
 
 .css-w9q2zk-Input2 {
@@ -1149,6 +1197,7 @@ label {
 
 .restricted {
     font-size: 15px !important;
+    font-family: var(--variable--fontFamily) !important;
 }
 
 .form-select-form {
@@ -1164,6 +1213,7 @@ label {
     background-color: rgb(255 255 255 / var(--tw-bg-opacity));
     outline: 2px solid transparent !important;
     outline-offset: 2px !important;
+    font-family: var(--variable--fontFamily) !important;
 
 }
 
@@ -1220,18 +1270,24 @@ label {
 }
 .css-1nmdiq5-menu{
     font-size: 10px !important;
+    font-family: var(--variable--fontFamily) !important;
 }
 .css-14h4o58-menu{
     font-size:10px !important;
+    font-family: var(--variable--fontFamily) !important;
 }
 .css-feonkk-Input2 {
     font-size: 10px !important;
+    font-family: var(--variable--fontFamily) !important;
 }
 .css-1cfo1cf{
     font-size:10px !important;
+    font-family: var(--variable--fontFamily) !important;
 }
+
 .css-9jq23d{
     font-size: 10px !important;
+    font-family: var(--variable--fontFamily) !important;
 }
 .input-length{
     width: 90% !important;

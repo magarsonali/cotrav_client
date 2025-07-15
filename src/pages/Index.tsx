@@ -341,6 +341,7 @@ if (userAgent.includes('Edg/')) {
                 document.documentElement.style.setProperty('--variable--pie--shade3',JSON.stringify(roleData.colors.Pie_chart_color["shadeColor3"]));
                 document.documentElement.style.setProperty('--variable--pie--shade4',JSON.stringify(roleData.colors.Pie_chart_color["shadeColor4"]));
                 document.documentElement.style.setProperty('--variable--pie--shade5',JSON.stringify(roleData.colors.Pie_chart_color["shadeColor5"]));
+                document.documentElement.style.setProperty('--variable--fontFamily',JSON.stringify(roleData.colors.Pie_chart_color["font_family"]));
                
                 navigate('/Employee/Dashboard', { replace: true });
                 break;
@@ -404,6 +405,7 @@ if (userAgent.includes('Edg/')) {
                 document.documentElement.style.setProperty('--variable--pie-shade3',JSON.stringify(roleData.colors.Pie_chart_color["shadeColor3"]));
                 document.documentElement.style.setProperty('--variable--pie-shade4',JSON.stringify(roleData.colors.Pie_chart_color["shadeColor4"]));
                 document.documentElement.style.setProperty('--variable--pie-shade5',JSON.stringify(roleData.colors.Pie_chart_color["shadeColor5"]));
+                document.documentElement.style.setProperty('--variable--fontFamily',JSON.stringify(roleData.colors.Pie_chart_color["font_family"]));
                
                 navigate('/Spoc/Dashboard', { replace: true });
                 break;
@@ -445,6 +447,7 @@ if (userAgent.includes('Edg/')) {
                 document.documentElement.style.setProperty('--variable--pie-shade3',JSON.stringify(roleData.colors.Pie_chart_color["shadeColor3"]));
                 document.documentElement.style.setProperty('--variable--pie-shade4',JSON.stringify(roleData.colors.Pie_chart_color["shadeColor4"]));
                 document.documentElement.style.setProperty('--variable--pie-shade5',JSON.stringify(roleData.colors.Pie_chart_color["shadeColor5"]));
+                document.documentElement.style.setProperty('--variable--fontFamily',JSON.stringify(roleData.colors.Pie_chart_color["font_family"]));
                
                 navigate('/Approver1/Dashboard', { replace: true });
                 break;
@@ -486,6 +489,7 @@ if (userAgent.includes('Edg/')) {
                 document.documentElement.style.setProperty('--variable--pie-shade3',JSON.stringify(roleData.colors.Pie_chart_color["shadeColor3"]));
                 document.documentElement.style.setProperty('--variable--pie-shade4',JSON.stringify(roleData.colors.Pie_chart_color["shadeColor4"]));
                 document.documentElement.style.setProperty('--variable--pie-shade5',JSON.stringify(roleData.colors.Pie_chart_color["shadeColor5"]));
+                document.documentElement.style.setProperty('--variable--fontFamily',JSON.stringify(roleData.colors.Pie_chart_color["font_family"]));
                
                 navigate('/Approver2/Dashboard', { replace: true });
                 // console.log(roleData.website_logo)
@@ -532,6 +536,7 @@ if (userAgent.includes('Edg/')) {
                 document.documentElement.style.setProperty('--variable--pie-shade3',JSON.stringify(roleData.colors.Pie_chart_color["shadeColor3"]));
                 document.documentElement.style.setProperty('--variable--pie-shade4',JSON.stringify(roleData.colors.Pie_chart_color["shadeColor4"]));
                 document.documentElement.style.setProperty('--variable--pie-shade5',JSON.stringify(roleData.colors.Pie_chart_color["shadeColor5"]));
+                document.documentElement.style.setProperty('--variable--fontFamily',JSON.stringify(roleData.colors.Pie_chart_color["font_family"]));
                
                 
                 // console.log(roleData.website_logo)

@@ -44,6 +44,7 @@ const Footer = () => {
     const UserRole3 = localStorage.getItem('userRole') == 'approver1';
     const UserRole4 = localStorage.getItem('userRole') == 'approver2';
     const UserRole5 = localStorage.getItem('userRole') == 'employee';
+        const currentRole = localStorage.getItem('currentRole');
     const [escalationData, setEscalationData] = useState<any[]>([]);
     const privacy_policy =localStorage.getItem('privacy_policy');
     const faq =localStorage.getItem('faq');
@@ -53,6 +54,13 @@ const Footer = () => {
     const customer_care =localStorage.getItem('customer_care');
     const user = localStorage.getItem('userRole');
     const access_token = localStorage.getItem(`${user}_access_token`) || '';
+    const storedThemeColor=localStorage.getItem(`${currentRole}_colors`);
+    if (storedThemeColor) {
+        const themeColor = JSON.parse(storedThemeColor);
+        // document.documentElement.style.setProperty('--variable--header--bgcolor', themeColor.header["Background-color"]);
+        // document.documentElement.style.setProperty('--variable--header--hovercolor', themeColor.header["hover-color"]);
+            document.documentElement.style.setProperty('--variable--fontFamily', JSON.stringify(themeColor.Body["font_family"]));
+      }
     // console.log(access_token);
   const handleOpen = ()=>{
     fetchData();

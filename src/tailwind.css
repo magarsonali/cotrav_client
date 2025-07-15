@@ -147,14 +147,7 @@ hover:text-primary hover:before:!bg-primary ltr:before:mr-2 rtl:before:ml-2 dark
     .dark.horizontal .nav-item button div:first-child svg {
         @apply text-white/50;
     }
-    .test{
-        font-size: 13px;
-        /* font-style:bold !important; */
-    }
-.test3{
-    font-size: 12px;
-    font-weight: bold;
-}
+
     .horizontal-menu .nav-link {
         @apply flex items-center py-2.5 px-2 rounded-lg hover:bg-[#000]/[0.08] hover:text-black dark:hover:bg-[#181f32] dark:hover:text-white-dark xl:px-4;
     }
@@ -390,6 +383,7 @@ hover:text-primary hover:before:!bg-primary ltr:before:mr-2 rtl:before:ml-2 dark
         height: 28px;
         /* float: right; */
         align-items:center;
+        font-family: var(--variable--fontFamily) !important;
 
     }
     .form-inputs{
@@ -398,6 +392,7 @@ hover:text-primary hover:before:!bg-primary ltr:before:mr-2 rtl:before:ml-2 dark
         height: 30px;
         /* float: right; */
         align-items:center;
+        font-family: var(--variable--fontFamily) !important;
 
     }
     .textin{
@@ -409,6 +404,7 @@ hover:text-primary hover:before:!bg-primary ltr:before:mr-2 rtl:before:ml-2 dark
         width: 80%;
         height: 28px;
         /* float: right; */
+        font-family: var(--variable--fontFamily) !important;
         align-items:center;
 
     }
@@ -416,23 +412,28 @@ hover:text-primary hover:before:!bg-primary ltr:before:mr-2 rtl:before:ml-2 dark
         width:100%;
         height: 25px;
         font-size: 10px;
+        font-family: var(--variable--fontFamily) !important;
         
     }
     .btn-primary{
         height: 30px;
         font-size: 11px;
+        font-family: var(--variable--fontFamily) !important;
     }
     .test2{
         font-size: 10px;
+        font-family: var(--variable--fontFamily) !important;
 
     }
     
     
     label{
         font-size: 12px;
+        font-family: var(--variable--fontFamily) !important;
     }
     .label-font{
         font-size: 13px;
+        font-family: var(--variable--fontFamily) !important;
     }
     .form-input-lg,
     .form-textarea-lg,
@@ -451,6 +452,7 @@ hover:text-primary hover:before:!bg-primary ltr:before:mr-2 rtl:before:ml-2 dark
     .form-select-sm,
     .form-multiselect-sm{
         font-size: 13px;
+        font-family: var(--variable--fontFamily) !important;
         
     }
     label {
@@ -795,12 +797,14 @@ width:210px ! important;
 /* box-shadow: #AED6F1 important; */
 text-align-last:justify !important;
 align-content:justify  !important;
+font-family: var(--variable--fontFamily) !important;
 }
 /* .line-height{
     line-height: 1.8;
 } */
 .text{
     font-size: larger;
+    font-family: var(--variable--fontFamily) !important;
 }
 .h{
     height: 100px !important;

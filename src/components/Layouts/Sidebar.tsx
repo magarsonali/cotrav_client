@@ -32,7 +32,7 @@ import IconMenuPages from '../Icon/Menu/IconMenuPages';
 import IconMenuAuthentication from '../Icon/Menu/IconMenuAuthentication';
 import IconMenuDocumentation from '../Icon/Menu/IconMenuDocumentation';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faBus, faBusSimple, faCab, faCircleDollarToSlot, faCode, faHome, faScrewdriverWrench, faHotel, faMoneyBill, faPeopleGroup, faPlaneDeparture, faSubway, faTaxi, faTrain, faTrainSubway, faUser, faUserGroup, faIcicles, faInfoCircle } from '@fortawesome/free-solid-svg-icons';
+import { faBus, faBusSimple, faCab, faCircleDollarToSlot, faCode, faHome, faScrewdriverWrench, faHotel, faMoneyBill, faPeopleGroup, faPlaneDeparture, faSubway, faTaxi, faTrain, faTrainSubway, faUser, faUserGroup, faInfoCircle } from '@fortawesome/free-solid-svg-icons';
 import Dropdown from '../Dropdown';
 import IconLogout from '../Icon/IconLogout';
 import IconUser from '../Icon/IconUser';
@@ -82,6 +82,7 @@ const Sidebar = () => {
 
         document.documentElement.style.setProperty('--variable--header--bgcolor', themeColor.header["Background-color"]);
         document.documentElement.style.setProperty('--variable--header--hovercolor', themeColor.header["hover-color"]);
+            document.documentElement.style.setProperty('--variable--fontFamily', JSON.stringify(themeColor.Body["font_family"]));
     }
 
     const themeColor = getComputedStyle(document.documentElement).getPropertyValue('--variable--header--bgcolor').trim();
@@ -454,16 +455,16 @@ const Sidebar = () => {
                                                     </div>
                                                 </NavLink>
                                             </li>
-                                              {Admin_id=='13' &&(
-                                <li className={`menu nav-item relative ${location.pathname.startsWith('/Admin/invoice') ? 'active-nav-item' : ''}`} onClick={() => handleSelect('/Admin/invoice')}>
-                                    <NavLink to="/Admin/invoice" className="nav-link">
+                                            {Admin_id=='13' &&(
+                                <li className={`menu nav-item relative ${location.pathname.startsWith('/Admin/Invoice') ? 'active-nav-item' : ''}`} onClick={() => handleSelect('/Admin/Invoice')}>
+                                    <NavLink to="/Admin/Invoice" className="nav-link">
                                         <div className="flex items-center">
                                             <FontAwesomeIcon
                                                 icon={faInfoCircle}
                                                 style={{ width: '13px' }}
-                                                className={`nav-icon-color shrink-0 ${selected === '/Admin/invoice' ? 'active-icon-color' : ''}`}
+                                                className={`nav-icon-color shrink-0 ${selected === '/Admin/Invoice' ? 'active-icon-color' : ''}`}
                                             />
-                                            <span className={`px-1 test nav-color ${selected === '/Admin/invoice' ? 'active-text-color' : ''}`}>{t('Invoice')}</span>
+                                            <span className={`px-1 test nav-color ${selected === '/Admin/Invoice' ? 'active-text-color' : ''}`}>{t('Invoices')}</span>
                                         </div>
                                     </NavLink>
                                 </li>

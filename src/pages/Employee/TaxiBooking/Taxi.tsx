@@ -101,6 +101,7 @@ const Taxi: React.FC = () => {
         document.documentElement.style.setProperty('--variable--body--maincolor', themeColor.Body["main color"]);
         document.documentElement.style.setProperty('--variable--bosy-text1',themeColor.Body["textColor"])
         document.documentElement.style.setProperty('--variable--body--hovercolor', themeColor.Body["Hover-color"]);
+        document.documentElement.style.setProperty('--variable--fontFamily', JSON.stringify(themeColor.Body["font_family"]));
       }
     // const API_URL='http://demo.taxivaxi.com/mapi/v2_1';
     useEffect(() => {
