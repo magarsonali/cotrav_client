@@ -149,12 +149,15 @@ const AddBusBookings: React.FC = () => {
     const [modal2, setModal2] = useState(false);
     const isRtl = useSelector((state: IRootState) => state.themeConfig.rtlClass) === 'rtl' ? true : false;
     // console.log(group_id);
+        const defaultFont = 'Nunito, sans-serif';
+    const font_family = localStorage.getItem(`${currentRole}_fontfamily`) || defaultFont;
     const storedThemeColor = localStorage.getItem(`${currentRole}_colors`);
     if (storedThemeColor) {
         const themeColor = JSON.parse(storedThemeColor);
         document.documentElement.style.setProperty('--variable--body--maincolor', themeColor.Body["main color"]);
 
         document.documentElement.style.setProperty('--variable--body--hovercolor', themeColor.Body["Hover-color"]);
+        document.documentElement.style.setProperty('--variable--fontFamily',font_family);
     }
     useEffect(() => {
         const value = localStorage.getItem('has_single_employee');

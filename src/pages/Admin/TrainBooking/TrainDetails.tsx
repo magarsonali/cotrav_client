@@ -153,12 +153,15 @@ const ActiveUnassignTrainDetail: React.FC = () => {
     const has_auth_level = localStorage.getItem('admin_has_auth_level');
     const currentRole = localStorage.getItem('currentRole');
     const Admin_id = localStorage.getItem(`${currentRole}_admin_id`);
-    const storedThemeColor = localStorage.getItem(`${currentRole}_colors`);
+    const storedThemeColor=localStorage.getItem(`${currentRole}_colors`);
+    const defaultFont = 'Nunito, sans-serif';
+    const font_family = localStorage.getItem(`${currentRole}_fontfamily`) || defaultFont;
     if (storedThemeColor) {
         const themeColor = JSON.parse(storedThemeColor);
         document.documentElement.style.setProperty('--variable--body--maincolor', themeColor.Body["main color"]);
         document.documentElement.style.setProperty('--variable--body--text2', themeColor.Body["textColor2"]);
         document.documentElement.style.setProperty('--variable--body--hovercolor', themeColor.Body["Hover-color"]);
+        document.documentElement.style.setProperty('--variable--fontFamily',font_family);
     }
     // const bookingIds = id;
     // console.log(bookingIds);

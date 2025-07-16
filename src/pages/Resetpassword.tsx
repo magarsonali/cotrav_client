@@ -3,10 +3,15 @@ import IconUser from '../components/Icon/IconUser';
 import { Link, useLocation, useNavigate, useParams } from 'react-router-dom';
 import IconLock from '../components/Icon/IconLock';
 import { API_BASE_URL } from './API';
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import { faEye, faEyeSlash } from '@fortawesome/free-solid-svg-icons';
 
 function Resetpassword() {
     const [password, setPassword] = useState('');
     const [confirmpassword, setconfirmpassword] = useState('');
+    const [error, setError] = useState('');
+    const [showPassword, setShowPassword] = useState(false);
+    const [showconfirmpass ,setshowconfirmpass] = useState(false);
     const location = useLocation();
     const navigate = useNavigate();
     var paramsId = useParams();
@@ -14,8 +19,22 @@ function Resetpassword() {
     const url = window.location.href;
     const handlechange = async (event: any) => {
         event.preventDefault();
-
+        if (!password && !confirmpassword) {
+            setError('Please enter both the password.');
+            return;
+        } else if (!password) {
+            setError('Please enter the new password.');
+            return;
+        } else if (!confirmpassword) {
+            setError('Please enter the confirm password');
+            return;
+        }
+        if (password !== confirmpassword) {
+            setError("Passwords don't match.");
+            return;
+        }
         try {
+            setError('');
             const successMessage = `Password changed Successfully`;
             const formData = new URLSearchParams();
             formData.append('email', mail);
@@ -39,11 +58,13 @@ function Resetpassword() {
         } catch (error) {
             console.error('Error :', error);
         }
+    };
 
-
-
-
-
+    const Shownewpassword = () => {
+        setShowPassword((prevState) => !prevState);
+    };
+     const Showconfirmpassword = () => {
+        setshowconfirmpass((prevState) => !prevState);
     };
     // console.log(mail)
     return (
@@ -95,7 +116,7 @@ function Resetpassword() {
                                     <div className="relative text-white-dark">
                                         <input
                                             id="password"
-                                            type="password"
+                                            type={showPassword ? 'text' : 'password'}
                                             placeholder="Enter password"
                                             className="form-input-sm w-full h-full ps-10 placeholder:text-white-dark"
                                             value={password}
@@ -104,6 +125,9 @@ function Resetpassword() {
                                         <span className="absolute start-4 top-1/2 -translate-y-1/2">
                                             <IconLock fill={true} className='w-5 h-5' />
                                         </span>
+                                        <button type="button" className="absolute end-4 top-1/2 -translate-y-1/2" onClick={Shownewpassword}>
+                                                {showPassword ? <FontAwesomeIcon icon={faEye} style={{ width: '13px' }} /> : <FontAwesomeIcon icon={faEyeSlash} style={{ width: '13px' }} />}
+                                            </button>
                                     </div>
                                 </div>
                                 <div>
@@ -113,7 +137,7 @@ function Resetpassword() {
                                     <div className="relative text-white-dark">
                                         <input
                                             id="password"
-                                            type="password"
+                                            type={showconfirmpass ? 'text' : 'password'}
                                             placeholder="Enter password"
                                             className="form-input-sm w-full h-full ps-10 placeholder:text-white-dark"
                                             value={confirmpassword}
@@ -122,11 +146,12 @@ function Resetpassword() {
                                         <span className="absolute start-4 top-1/2 -translate-y-1/2">
                                             <IconLock fill={true} className='w-5 h-5' />
                                         </span>
+                                        <button type="button" className="absolute end-4 top-1/2 -translate-y-1/2" onClick={Showconfirmpassword}>
+                                                {showconfirmpass ? <FontAwesomeIcon icon={faEye} style={{ width: '13px' }} /> : <FontAwesomeIcon icon={faEyeSlash} style={{ width: '13px' }} />}
+                                            </button>
                                     </div>
                                 </div>
-                                {password !== confirmpassword &&(
-                                    <p className='error'>Both password didn't match</p>
-                                )}
+                                {error && <p className="error">{error}</p>}
                                 <button type="submit" className="btn btn-gradient !mt-6 w-full border-0 uppercase shadow-[0_10px_20px_-10px_rgba(199, 94, 255,1)]" onClick={handlechange} >
                                     Change Password
                                 </button>

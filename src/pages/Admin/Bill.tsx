@@ -63,13 +63,16 @@ const Bills: React.FC = () => {
     const [sortStatus, setSortStatus] = useState<DataTableSortStatus>({ columnAccessor: 'reference_no', direction: 'asc' });
     const access_token = localStorage.getItem('admin_access_token');
     const currentRole = localStorage.getItem('currentRole');
-    const storedThemeColor=localStorage.getItem(`${currentRole}_colors`);
+    const storedThemeColor = localStorage.getItem(`${currentRole}_colors`);
+    const defaultFont = 'Nunito, sans-serif';
+    const font_family = localStorage.getItem(`${currentRole}_fontfamily`) || defaultFont;
     if (storedThemeColor) {
         const themeColor = JSON.parse(storedThemeColor);
-        document.documentElement.style.setProperty('--variable--body--maincolor', themeColor.Body["main color"]);
-        document.documentElement.style.setProperty('--variable--body--text2', themeColor.Body["textColor2"]);
-        document.documentElement.style.setProperty('--variable--body--hovercolor', themeColor.Body["Hover-color"]);
-      }
+        document.documentElement.style.setProperty('--variable--body--maincolor', themeColor.Body['main color']);
+        document.documentElement.style.setProperty('--variable--body--text2', themeColor.Body['textColor2']);
+        document.documentElement.style.setProperty('--variable--body--hovercolor', themeColor.Body['Hover-color']);
+        document.documentElement.style.setProperty('--variable--fontFamily', font_family);
+    }
     const [InputValues, setInputValues] = useState<InputState>({
         Comment: '',
     });
@@ -176,7 +179,6 @@ const Bills: React.FC = () => {
                     body: formData.toString(),
                 });
 
-
                 const responseData = await response.json();
                 const data = responseData.response;
                 const assignedbookings = data.Bills;
@@ -279,8 +281,6 @@ const Bills: React.FC = () => {
                     body: formData.toString(),
                 });
 
-
-
                 const responseData = await response.json();
                 const data = responseData.response;
                 const bookings = data.Bills;
@@ -330,7 +330,6 @@ const Bills: React.FC = () => {
         setPage(1);
     }, [sortStatus]);
 
-
     useEffect(() => {
         // Fetch data from API
         fetchData3();
@@ -354,8 +353,6 @@ const Bills: React.FC = () => {
                     },
                     body: formData.toString(),
                 });
-
-
 
                 const responseData = await response.json();
                 const data = responseData.response;
@@ -406,7 +403,6 @@ const Bills: React.FC = () => {
         setPage(1);
     }, [sortStatus]);
 
-
     useEffect(() => {
         // Fetch data from API
         fetchData4();
@@ -430,8 +426,6 @@ const Bills: React.FC = () => {
                     },
                     body: formData.toString(),
                 });
-
-
 
                 const responseData = await response.json();
                 const data = responseData.response;
@@ -499,13 +493,13 @@ const Bills: React.FC = () => {
         const formatDate = (inputDate: any) => {
             const date = new Date(inputDate);
             const day = date.getDate();
-            const month = date.toLocaleString("default", { month: "short" });
+            const month = date.toLocaleString('default', { month: 'short' });
             const year = date.getFullYear();
             return `${day} ${month} ${year}`;
         };
 
         // Split the range into two dates
-        const [startDate, endDate] = dateRange.split(" - ");
+        const [startDate, endDate] = dateRange.split(' - ');
 
         // Format each date and join them with "to"
         return (
@@ -524,10 +518,10 @@ const Bills: React.FC = () => {
         setModal5(false);
         setInputValues({
             Comment: '',
-        })
+        });
     };
     const handleVerify = async (rowData: any) => {
-        const { id } = rowData;  // Direct destructuring of 'id'
+        const { id } = rowData; // Direct destructuring of 'id'
 
         try {
             if (access_token) {
@@ -580,7 +574,7 @@ const Bills: React.FC = () => {
                         });
                         setInputValues({
                             Comment: '',
-                        })
+                        });
                         // window.location.reload();
 
                         // Optionally, reload the page or update state to reflect changes
@@ -607,7 +601,6 @@ const Bills: React.FC = () => {
             });
         }
     };
-
 
     return (
         <div>
@@ -689,69 +682,78 @@ const Bills: React.FC = () => {
                             {({ selected }) => (
                                 <button
                                     className={`relative font-bold text-xs  px-4 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out 
-                                                        ${selected
-                                            ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
-                                            : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] tabs-border'
-                                        }`}
+                                                        ${
+                                                            selected
+                                                                ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
+                                                                : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] tabs-border'
+                                                        }`}
                                 >
                                     Bill Data For Verfication
                                     {selected && <span className="absolute bottom-0 left-0 w-full h-[3px] theme_color transition-all duration-300"></span>}
-                                    </button>
-                                )}
-                            </Tab>
+                                </button>
+                            )}
+                        </Tab>
                         <Tab as={Fragment}>
                             {({ selected }) => (
                                 <button
                                     className={`relative font-bold text-xs  px-4 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out 
-                                                        ${selected
-                                            ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
-                                            : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] tabs-border'
-                                        }`}    >
+                                                        ${
+                                                            selected
+                                                                ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
+                                                                : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] tabs-border'
+                                                        }`}
+                                >
                                     Verified Billing Data
                                     {selected && <span className="absolute bottom-0 left-0 w-full h-[3px] theme_color transition-all duration-300"></span>}
-                                    </button>
-                                )}
-                            </Tab>
+                                </button>
+                            )}
+                        </Tab>
 
                         <Tab as={Fragment}>
                             {({ selected }) => (
                                 <button
                                     className={`relative font-bold text-xs  px-4 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out 
-                                                        ${selected
-                                            ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
-                                            : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] tabs-border'
-                                        }`}  >
+                                                        ${
+                                                            selected
+                                                                ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
+                                                                : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] tabs-border'
+                                                        }`}
+                                >
                                     Unpaid Bills
                                     {selected && <span className="absolute bottom-0 left-0 w-full h-[3px] theme_color transition-all duration-300"></span>}
-                                    </button>
-                                )}
-                            </Tab>
+                                </button>
+                            )}
+                        </Tab>
                         <Tab as={Fragment}>
                             {({ selected }) => (
                                 <button
                                     className={`relative font-bold text-xs  px-4 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out 
-                                                        ${selected
-                                            ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
-                                            : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] tabs-border'
-                                        }`}  >
+                                                        ${
+                                                            selected
+                                                                ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
+                                                                : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] tabs-border'
+                                                        }`}
+                                >
                                     Partially Paid Bills
                                     {selected && <span className="absolute bottom-0 left-0 w-full h-[3px] theme_color transition-all duration-300"></span>}
-                                    </button>
-                                )}
-                            </Tab>
+                                </button>
+                            )}
+                        </Tab>
                         <Tab as={Fragment}>
                             {({ selected }) => (
                                 <button
                                     className={`relative font-bold text-xs  px-4 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out 
-                                                        ${selected
-                                            ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
-                                            : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] tabs-border'
-                                        }`} >
+                                                        ${
+                                                            selected
+                                                                ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
+                                                                : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] tabs-border'
+                                                        }`}
+                                >
                                     Paid Bills
                                     {selected && <span className="absolute bottom-0 left-0 w-full h-[3px] theme_color transition-all duration-300"></span>}
-                                    </button>
-                                )}
-                            </Tab>
+                                </button>
+                            )}
+                        </Tab>
                     </Tab.List>
                     <Tab.Panels>
                         <Tab.Panel>
@@ -766,9 +768,9 @@ const Bills: React.FC = () => {
                                 </div>
                             ) : (
                                 <div className="datatables pt-0 bg-white dark:bg-[#191e3a]">
-                                <DataTable
-                                    highlightOnHover
-                                    className="responsive-table whitespace-nowrap shadow-md table-striped table-hover table-bordered table-compact
+                                    <DataTable
+                                        highlightOnHover
+                                        className="responsive-table whitespace-nowrap shadow-md table-striped table-hover table-bordered table-compact
                                                border border-gray-300 dark:border-[#2c365d] rounded-sm overflow-hidden"
                                         records={unassignedRecordsData}
                                         columns={[
@@ -947,12 +949,13 @@ const Bills: React.FC = () => {
                                                         statusStyle = { color: 'orange' };
                                                     }
 
-
                                                     if (isMobileView) {
                                                         return (
                                                             <div className="table-row">
                                                                 <span className="label">Payment Status </span>
-                                                                <span className="data" style={statusStyle}>{statusLabel}</span>
+                                                                <span className="data" style={statusStyle}>
+                                                                    {statusLabel}
+                                                                </span>
                                                             </div>
                                                         );
                                                     } else {
@@ -960,7 +963,6 @@ const Bills: React.FC = () => {
                                                     }
                                                 },
                                             },
-
 
                                             {
                                                 accessor: 'Reject',
@@ -975,7 +977,7 @@ const Bills: React.FC = () => {
                                                                 <span className="data">
                                                                     <button
                                                                         className="btn btn-success datatable-icon danger"
-                                                                        onClick={() => handleReject(rowData)}  // Pass rowData to handleReject
+                                                                        onClick={() => handleReject(rowData)} // Pass rowData to handleReject
                                                                     >
                                                                         Verify
                                                                     </button>
@@ -1023,9 +1025,9 @@ const Bills: React.FC = () => {
                                 </div>
                             ) : (
                                 <div className="datatables pt-0 bg-white dark:bg-[#191e3a]">
-                                <DataTable
-                                    highlightOnHover
-                                    className="responsive-table whitespace-nowrap shadow-md table-striped table-hover table-bordered table-compact
+                                    <DataTable
+                                        highlightOnHover
+                                        className="responsive-table whitespace-nowrap shadow-md table-striped table-hover table-bordered table-compact
                                                border border-gray-300 dark:border-[#2c365d] rounded-sm overflow-hidden"
                                         records={assignedRecordsData}
                                         columns={[
@@ -1188,11 +1190,21 @@ const Bills: React.FC = () => {
                                                     const isMobileView = window.innerWidth <= 768;
                                                     const Verified = () => {
                                                         if (row.verified_by && Number(row.verified_by) !== 0) {
-                                                            return (<> {row.taxivaxi_verified_by} | {formatDate(row.taxivaxi_verified_at)}</>);
+                                                            return (
+                                                                <>
+                                                                    {' '}
+                                                                    {row.taxivaxi_verified_by} | {formatDate(row.taxivaxi_verified_at)}
+                                                                </>
+                                                            );
                                                         } else if (row.approver_id && Number(row.approver_id) !== 0) {
-                                                            return (<> {row.client_verified_by} | {formatDate(row.client_verified_at)}</>);
+                                                            return (
+                                                                <>
+                                                                    {' '}
+                                                                    {row.client_verified_by} | {formatDate(row.client_verified_at)}
+                                                                </>
+                                                            );
                                                         }
-                                                    }
+                                                    };
 
                                                     if (isMobileView) {
                                                         return (
@@ -1229,19 +1241,20 @@ const Bills: React.FC = () => {
                                                         statusStyle = { color: 'orange' };
                                                     }
 
-
                                                     if (isMobileView) {
                                                         return (
                                                             <div className="table-row">
                                                                 <span className="label">Payment Status </span>
-                                                                <span className="data" style={statusStyle}>{statusLabel}</span>
+                                                                <span className="data" style={statusStyle}>
+                                                                    {statusLabel}
+                                                                </span>
                                                             </div>
                                                         );
                                                     } else {
                                                         return <span style={statusStyle}>{statusLabel}</span>; // or return an empty string or a different JSX element
                                                     }
                                                 },
-                                            }
+                                            },
 
                                             // {
                                             //     accessor: 'bill_data',
@@ -1347,423 +1360,432 @@ const Bills: React.FC = () => {
                         </Tab.Panel>
                         <Tab.Panel>
                             <div>
-                                
-                                    <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5 mt-2">
-                                        <div className="ltr:ml-auto rtl:mr-auto">
-                                            <input type="text" className="form-input w-auto shadow" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
-                                        </div>
+                                <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5 mt-2">
+                                    <div className="ltr:ml-auto rtl:mr-auto">
+                                        <input type="text" className="form-input w-auto shadow" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
                                     </div>
-                                    {loading ? ( // Display loader if loading state is true
-                                        <div className="loader custom-loader item-center justify-center">
-                                            <IconLoader className="w-full h-12 animate-[spin_2s_linear_infinite] inline-block align-middle ltr:ml-2 rtl:mr-2 shrink-0" />
-                                        </div>
-                                    ) : (
-                                        <div className="datatables pt-0 bg-white dark:bg-[#191e3a]">
+                                </div>
+                                {loading ? ( // Display loader if loading state is true
+                                    <div className="loader custom-loader item-center justify-center">
+                                        <IconLoader className="w-full h-12 animate-[spin_2s_linear_infinite] inline-block align-middle ltr:ml-2 rtl:mr-2 shrink-0" />
+                                    </div>
+                                ) : (
+                                    <div className="datatables pt-0 bg-white dark:bg-[#191e3a]">
                                         <DataTable
                                             highlightOnHover
                                             className="responsive-table whitespace-nowrap shadow-md table-striped table-hover table-bordered table-compact
                                                        border border-gray-300 dark:border-[#2c365d] rounded-sm overflow-hidden"
-                                                records={archivedData}
-                                                columns={[
-                                                    {
-                                                        accessor: 'bill_reference_no',
-                                                        title: 'Bill Reference No',
-                                                        sortable: true,
-                                                        render: (row) => {
-                                                            const isMobileView = window.innerWidth <= 768;
-                                                            if (isMobileView) {
-                                                                return (
-                                                                    <div className="table-row">
-                                                                        <span className="label">Bill Reference No </span>
-                                                                        <span className="data">{row.bill_reference_no}</span>
-                                                                    </div>
-                                                                );
-                                                            } else {
-                                                                return row.bill_reference_no; // or return an empty string, or a different JSX element
-                                                            }
-                                                        },
+                                            records={archivedData}
+                                            columns={[
+                                                {
+                                                    accessor: 'bill_reference_no',
+                                                    title: 'Bill Reference No',
+                                                    sortable: true,
+                                                    render: (row) => {
+                                                        const isMobileView = window.innerWidth <= 768;
+                                                        if (isMobileView) {
+                                                            return (
+                                                                <div className="table-row">
+                                                                    <span className="label">Bill Reference No </span>
+                                                                    <span className="data">{row.bill_reference_no}</span>
+                                                                </div>
+                                                            );
+                                                        } else {
+                                                            return row.bill_reference_no; // or return an empty string, or a different JSX element
+                                                        }
                                                     },
-                                                    {
-                                                        accessor: 'tax_invoice_id',
-                                                        title: 'Tax Invoice Id',
-                                                        sortable: true,
-                                                        render: (row) => {
-                                                            const isMobileView = window.innerWidth <= 768;
-                                                            if (isMobileView) {
-                                                                return (
-                                                                    <div className="table-row">
-                                                                        <span className="label">Taxi Invoice Id </span>
-                                                                        <span className="data">{row.tax_invoice_id}</span>
-                                                                    </div>
-                                                                );
-                                                            } else {
-                                                                return row.tax_invoice_id; // or return an empty string, or a different JSX element
-                                                            }
-                                                        },
+                                                },
+                                                {
+                                                    accessor: 'tax_invoice_id',
+                                                    title: 'Tax Invoice Id',
+                                                    sortable: true,
+                                                    render: (row) => {
+                                                        const isMobileView = window.innerWidth <= 768;
+                                                        if (isMobileView) {
+                                                            return (
+                                                                <div className="table-row">
+                                                                    <span className="label">Taxi Invoice Id </span>
+                                                                    <span className="data">{row.tax_invoice_id}</span>
+                                                                </div>
+                                                            );
+                                                        } else {
+                                                            return row.tax_invoice_id; // or return an empty string, or a different JSX element
+                                                        }
                                                     },
-                                                    {
-                                                        accessor: 'billing_period',
-                                                        title: 'Service Period ',
-                                                        sortable: true,
-                                                        render: (row) => {
-                                                            const isMobileView = window.innerWidth <= 768;
-                                                            if (isMobileView) {
-                                                                return (
-                                                                    <div className="table-row">
-                                                                        <span className="label">Service Period  </span>
-                                                                        <span className="data">{formatDateRange(row.billing_period)}</span>
-                                                                    </div>
-                                                                );
-                                                            } else {
-                                                                return formatDateRange(row.billing_period); // or return an empty string, or a different JSX element
-                                                            }
-                                                        },
+                                                },
+                                                {
+                                                    accessor: 'billing_period',
+                                                    title: 'Service Period ',
+                                                    sortable: true,
+                                                    render: (row) => {
+                                                        const isMobileView = window.innerWidth <= 768;
+                                                        if (isMobileView) {
+                                                            return (
+                                                                <div className="table-row">
+                                                                    <span className="label">Service Period </span>
+                                                                    <span className="data">{formatDateRange(row.billing_period)}</span>
+                                                                </div>
+                                                            );
+                                                        } else {
+                                                            return formatDateRange(row.billing_period); // or return an empty string, or a different JSX element
+                                                        }
                                                     },
-                                                    {
-                                                        accessor: 'services_billed',
-                                                        title: 'Services Billed ',
-                                                        sortable: true,
-                                                        render: (row) => {
-                                                            const isMobileView = window.innerWidth <= 768;
-                                                            if (isMobileView) {
-                                                                return (
-                                                                    <div className="table-row">
-                                                                        <span className="label">Services Billed  </span>
-                                                                        <span className="data">{row.services_billed}</span>
-                                                                    </div>
-                                                                );
-                                                            } else {
-                                                                return row.services_billed; // or return an empty string, or a different JSX element
-                                                            }
-                                                        },
+                                                },
+                                                {
+                                                    accessor: 'services_billed',
+                                                    title: 'Services Billed ',
+                                                    sortable: true,
+                                                    render: (row) => {
+                                                        const isMobileView = window.innerWidth <= 768;
+                                                        if (isMobileView) {
+                                                            return (
+                                                                <div className="table-row">
+                                                                    <span className="label">Services Billed </span>
+                                                                    <span className="data">{row.services_billed}</span>
+                                                                </div>
+                                                            );
+                                                        } else {
+                                                            return row.services_billed; // or return an empty string, or a different JSX element
+                                                        }
                                                     },
-                                                    {
-                                                        accessor: 'reimbursement_amount',
-                                                        title: 'Reimbursement Amount',
-                                                        sortable: true,
-                                                        render: (row) => {
-                                                            const isMobileView = window.innerWidth <= 768;
-                                                            if (isMobileView) {
-                                                                return (
-                                                                    <div className="table-row">
-                                                                        <span className="label">Reimbursement Amount </span>
-                                                                        <span className="data">{row.reimbursement_amount}</span>
-                                                                    </div>
-                                                                );
-                                                            } else {
-                                                                return row.reimbursement_amount; // or return an empty string, or a different JSX element
-                                                            }
-                                                        },
+                                                },
+                                                {
+                                                    accessor: 'reimbursement_amount',
+                                                    title: 'Reimbursement Amount',
+                                                    sortable: true,
+                                                    render: (row) => {
+                                                        const isMobileView = window.innerWidth <= 768;
+                                                        if (isMobileView) {
+                                                            return (
+                                                                <div className="table-row">
+                                                                    <span className="label">Reimbursement Amount </span>
+                                                                    <span className="data">{row.reimbursement_amount}</span>
+                                                                </div>
+                                                            );
+                                                        } else {
+                                                            return row.reimbursement_amount; // or return an empty string, or a different JSX element
+                                                        }
                                                     },
-                                                    {
-                                                        accessor: 'basic_value',
-                                                        title: 'Base Taxable Amount',
-                                                        sortable: true,
-                                                        render: (row) => {
-                                                            const isMobileView = window.innerWidth <= 768;
-                                                            if (isMobileView) {
-                                                                return (
-                                                                    <div className="table-row">
-                                                                        <span className="label">Base Taxable Amount </span>
-                                                                        <span className="data">{row.basic_value}</span>
-                                                                    </div>
-                                                                );
-                                                            } else {
-                                                                return row.basic_value; // or return an empty string, or a different JSX element
-                                                            }
-                                                        },
+                                                },
+                                                {
+                                                    accessor: 'basic_value',
+                                                    title: 'Base Taxable Amount',
+                                                    sortable: true,
+                                                    render: (row) => {
+                                                        const isMobileView = window.innerWidth <= 768;
+                                                        if (isMobileView) {
+                                                            return (
+                                                                <div className="table-row">
+                                                                    <span className="label">Base Taxable Amount </span>
+                                                                    <span className="data">{row.basic_value}</span>
+                                                                </div>
+                                                            );
+                                                        } else {
+                                                            return row.basic_value; // or return an empty string, or a different JSX element
+                                                        }
                                                     },
+                                                },
 
-                                                    {
-                                                        accessor: 'gst',
-                                                        title: 'GST',
-                                                        sortable: true,
-                                                        render: (row) => {
-                                                            const isMobileView = window.innerWidth <= 768;
-                                                            if (isMobileView) {
-                                                                return (
-                                                                    <div className="table-row">
-                                                                        <span className="label">GST </span>
-                                                                        <span className="data">{row.gst}</span>
-                                                                    </div>
-                                                                );
-                                                            } else {
-                                                                return row.gst; // or return an empty string, or a different JSX element
-                                                            }
-                                                        },
+                                                {
+                                                    accessor: 'gst',
+                                                    title: 'GST',
+                                                    sortable: true,
+                                                    render: (row) => {
+                                                        const isMobileView = window.innerWidth <= 768;
+                                                        if (isMobileView) {
+                                                            return (
+                                                                <div className="table-row">
+                                                                    <span className="label">GST </span>
+                                                                    <span className="data">{row.gst}</span>
+                                                                </div>
+                                                            );
+                                                        } else {
+                                                            return row.gst; // or return an empty string, or a different JSX element
+                                                        }
                                                     },
-                                                    {
-                                                        accessor: 'bill_amount',
-                                                        title: 'Total Amount',
-                                                        sortable: true,
-                                                        render: (row) => {
-                                                            const isMobileView = window.innerWidth <= 768;
-                                                            if (isMobileView) {
-                                                                return (
-                                                                    <div className="table-row">
-                                                                        <span className="label">Total Amount </span>
-                                                                        <span className="data">{row.bill_amount}</span>
-                                                                    </div>
-                                                                );
-                                                            } else {
-                                                                return row.bill_amount; // or return an empty string, or a different JSX element
-                                                            }
-                                                        },
+                                                },
+                                                {
+                                                    accessor: 'bill_amount',
+                                                    title: 'Total Amount',
+                                                    sortable: true,
+                                                    render: (row) => {
+                                                        const isMobileView = window.innerWidth <= 768;
+                                                        if (isMobileView) {
+                                                            return (
+                                                                <div className="table-row">
+                                                                    <span className="label">Total Amount </span>
+                                                                    <span className="data">{row.bill_amount}</span>
+                                                                </div>
+                                                            );
+                                                        } else {
+                                                            return row.bill_amount; // or return an empty string, or a different JSX element
+                                                        }
                                                     },
-                                                    {
-                                                        accessor: 'bill_date',
-                                                        title: 'Bill Date ',
-                                                        sortable: true,
-                                                        render: (row) => {
-                                                            const isMobileView = window.innerWidth <= 768;
-                                                            if (isMobileView) {
-                                                                return (
-                                                                    <div className="table-row">
-                                                                        <span className="label">Bill date  </span>
-                                                                        <span className="data">{formatDate(row.bill_date)}</span>
-                                                                    </div>
-                                                                );
-                                                            } else {
-                                                                return formatDate(row.bill_date); // or return an empty string, or a different JSX element
-                                                            }
-                                                        },
+                                                },
+                                                {
+                                                    accessor: 'bill_date',
+                                                    title: 'Bill Date ',
+                                                    sortable: true,
+                                                    render: (row) => {
+                                                        const isMobileView = window.innerWidth <= 768;
+                                                        if (isMobileView) {
+                                                            return (
+                                                                <div className="table-row">
+                                                                    <span className="label">Bill date </span>
+                                                                    <span className="data">{formatDate(row.bill_date)}</span>
+                                                                </div>
+                                                            );
+                                                        } else {
+                                                            return formatDate(row.bill_date); // or return an empty string, or a different JSX element
+                                                        }
                                                     },
-                                                    {
-                                                        accessor: 'bill_data',
-                                                        title: 'Supporting Excel sheet',
-                                                        sortable: true,
-                                                        render: (rowData) => {
-                                                            const isMobileView = window.innerWidth <= 768;
-                                                            const Data = () =>
-                                                                rowData.bill_data ? (
-                                                                    <a href={rowData.bill_data} download style={{ color: 'blue' }}>
-                                                                        Download
-                                                                    </a>
-                                                                ) : null;
-                                                            if (isMobileView) {
-                                                                return (
-                                                                    <div className="table-row">
-                                                                        <span className="label">Supporting Excel sheet </span>
-                                                                        <span className="data">{Data()}</span>
-                                                                    </div>
-                                                                );
-                                                            } else {
-                                                                return Data(); // or return an empty string, or a different JSX element
-                                                            }
-                                                        },
+                                                },
+                                                {
+                                                    accessor: 'bill_data',
+                                                    title: 'Supporting Excel sheet',
+                                                    sortable: true,
+                                                    render: (rowData) => {
+                                                        const isMobileView = window.innerWidth <= 768;
+                                                        const Data = () =>
+                                                            rowData.bill_data ? (
+                                                                <a href={rowData.bill_data} download style={{ color: 'blue' }}>
+                                                                    Download
+                                                                </a>
+                                                            ) : null;
+                                                        if (isMobileView) {
+                                                            return (
+                                                                <div className="table-row">
+                                                                    <span className="label">Supporting Excel sheet </span>
+                                                                    <span className="data">{Data()}</span>
+                                                                </div>
+                                                            );
+                                                        } else {
+                                                            return Data(); // or return an empty string, or a different JSX element
+                                                        }
                                                     },
-                                                    {
-                                                        accessor: 'bill_copy',
-                                                        title: 'GST  E-Invoice',
-                                                        sortable: true,
-                                                        render: (rowData) => {
-                                                            const isMobileView = window.innerWidth <= 768;
-                                                            const GST = () =>
-                                                                rowData.bill_copy ? (
-                                                                    <a href={rowData.bill_copy} download target="_blank" style={{ color: 'blue' }}>
-                                                                        Download
-                                                                    </a>
-                                                                ) : null;
-                                                            if (isMobileView) {
-                                                                return (
-                                                                    <div className="table-row">
-                                                                        <span className="label">GST E-Invoice</span>
-                                                                        <span className="data">{GST()}</span>
-                                                                    </div>
-                                                                );
-                                                            } else {
-                                                                return GST(); // or return an empty string, or a different JSX element
-                                                            }
-                                                        },
+                                                },
+                                                {
+                                                    accessor: 'bill_copy',
+                                                    title: 'GST  E-Invoice',
+                                                    sortable: true,
+                                                    render: (rowData) => {
+                                                        const isMobileView = window.innerWidth <= 768;
+                                                        const GST = () =>
+                                                            rowData.bill_copy ? (
+                                                                <a href={rowData.bill_copy} download target="_blank" style={{ color: 'blue' }}>
+                                                                    Download
+                                                                </a>
+                                                            ) : null;
+                                                        if (isMobileView) {
+                                                            return (
+                                                                <div className="table-row">
+                                                                    <span className="label">GST E-Invoice</span>
+                                                                    <span className="data">{GST()}</span>
+                                                                </div>
+                                                            );
+                                                        } else {
+                                                            return GST(); // or return an empty string, or a different JSX element
+                                                        }
                                                     },
-                                                    {
-                                                        accessor: 'bill_voucher',
-                                                        title: 'Bill Voucher',
-                                                        sortable: true,
-                                                        render: (row) => {
-                                                            const isMobileView = window.innerWidth <= 768;
-                                                            const Voucher = () =>
-                                                                row.bill_voucher ? (
-                                                                    <a href={row.bill_voucher} download style={{ color: 'blue' }}>
-                                                                        Download
-                                                                    </a>
-                                                                ) : null;
-                                                            if (isMobileView) {
-                                                                return (
-                                                                    <div className="table-row">
-                                                                        <span className="label">Bill Voucher</span>
-                                                                        <span className="data">{Voucher()}</span>
-                                                                    </div>
-                                                                );
-                                                            } else {
-                                                                return Voucher(); // or return an empty string, or a different JSX element
-                                                            }
-                                                        },
+                                                },
+                                                {
+                                                    accessor: 'bill_voucher',
+                                                    title: 'Bill Voucher',
+                                                    sortable: true,
+                                                    render: (row) => {
+                                                        const isMobileView = window.innerWidth <= 768;
+                                                        const Voucher = () =>
+                                                            row.bill_voucher ? (
+                                                                <a href={row.bill_voucher} download style={{ color: 'blue' }}>
+                                                                    Download
+                                                                </a>
+                                                            ) : null;
+                                                        if (isMobileView) {
+                                                            return (
+                                                                <div className="table-row">
+                                                                    <span className="label">Bill Voucher</span>
+                                                                    <span className="data">{Voucher()}</span>
+                                                                </div>
+                                                            );
+                                                        } else {
+                                                            return Voucher(); // or return an empty string, or a different JSX element
+                                                        }
                                                     },
-                                                    {
-                                                        accessor: 'bill_amount3',
-                                                        title: 'Verified By | Time',
-                                                        sortable: true,
-                                                        render: (row) => {
-                                                            const isMobileView = window.innerWidth <= 768;
-                                                            const Verified = () => {
-                                                                if (row.verified_by && Number(row.verified_by) !== 0) {
-                                                                    return (<> {row.taxivaxi_verified_by} | {formatDate(row.taxivaxi_verified_at)}</>);
-                                                                } else if (row.approver_id && Number(row.approver_id) !== 0) {
-                                                                    return (<> {row.client_verified_by} | {formatDate(row.client_verified_at)}</>);
-                                                                }
+                                                },
+                                                {
+                                                    accessor: 'bill_amount3',
+                                                    title: 'Verified By | Time',
+                                                    sortable: true,
+                                                    render: (row) => {
+                                                        const isMobileView = window.innerWidth <= 768;
+                                                        const Verified = () => {
+                                                            if (row.verified_by && Number(row.verified_by) !== 0) {
+                                                                return (
+                                                                    <>
+                                                                        {' '}
+                                                                        {row.taxivaxi_verified_by} | {formatDate(row.taxivaxi_verified_at)}
+                                                                    </>
+                                                                );
+                                                            } else if (row.approver_id && Number(row.approver_id) !== 0) {
+                                                                return (
+                                                                    <>
+                                                                        {' '}
+                                                                        {row.client_verified_by} | {formatDate(row.client_verified_at)}
+                                                                    </>
+                                                                );
                                                             }
+                                                        };
 
-                                                            if (isMobileView) {
-                                                                return (
-                                                                    <div className="table-row">
-                                                                        <span className="label">Verified By | Time</span>
-                                                                        <span className="data">{Verified()}</span>
-                                                                    </div>
-                                                                );
-                                                            } else {
-                                                                return Verified(); // or return an empty string, or a different JSX element
-                                                            }
-                                                        },
+                                                        if (isMobileView) {
+                                                            return (
+                                                                <div className="table-row">
+                                                                    <span className="label">Verified By | Time</span>
+                                                                    <span className="data">{Verified()}</span>
+                                                                </div>
+                                                            );
+                                                        } else {
+                                                            return Verified(); // or return an empty string, or a different JSX element
+                                                        }
                                                     },
-                                                    {
-                                                        accessor: 'status',
-                                                        title: 'Payment Status',
-                                                        sortable: true,
-                                                        render: (row) => {
-                                                            const isMobileView = window.innerWidth <= 768;
-                                                            let statusLabel = '';
-                                                            let statusStyle = {};
-                                                            // Convert the status to a number (coercing if it's a string)
-                                                            const status = Number(row.payment_status);
+                                                },
+                                                {
+                                                    accessor: 'status',
+                                                    title: 'Payment Status',
+                                                    sortable: true,
+                                                    render: (row) => {
+                                                        const isMobileView = window.innerWidth <= 768;
+                                                        let statusLabel = '';
+                                                        let statusStyle = {};
+                                                        // Convert the status to a number (coercing if it's a string)
+                                                        const status = Number(row.payment_status);
 
-                                                            // Check the status and set the appropriate label
-                                                            if (status === 1) {
-                                                                statusLabel = 'PAID';
-                                                                statusStyle = { color: 'green' };
-                                                            } else if (status === 2) {
-                                                                statusLabel = 'PARTIAL';
-                                                                statusStyle = { color: 'blue' };
-                                                            } else {
-                                                                statusLabel = 'PENDING';
-                                                                statusStyle = { color: 'orange' };
-                                                            }
+                                                        // Check the status and set the appropriate label
+                                                        if (status === 1) {
+                                                            statusLabel = 'PAID';
+                                                            statusStyle = { color: 'green' };
+                                                        } else if (status === 2) {
+                                                            statusLabel = 'PARTIAL';
+                                                            statusStyle = { color: 'blue' };
+                                                        } else {
+                                                            statusLabel = 'PENDING';
+                                                            statusStyle = { color: 'orange' };
+                                                        }
 
-
-                                                            if (isMobileView) {
-                                                                return (
-                                                                    <div className="table-row">
-                                                                        <span className="label">Payment Status </span>
-                                                                        <span className="data" style={statusStyle}>{statusLabel}</span>
-                                                                    </div>
-                                                                );
-                                                            } else {
-                                                                return <span style={statusStyle}>{statusLabel}</span>; // or return an empty string or a different JSX element
-                                                            }
-                                                        },
+                                                        if (isMobileView) {
+                                                            return (
+                                                                <div className="table-row">
+                                                                    <span className="label">Payment Status </span>
+                                                                    <span className="data" style={statusStyle}>
+                                                                        {statusLabel}
+                                                                    </span>
+                                                                </div>
+                                                            );
+                                                        } else {
+                                                            return <span style={statusStyle}>{statusLabel}</span>; // or return an empty string or a different JSX element
+                                                        }
                                                     },
+                                                },
 
-                                                    // {
-                                                    //     accessor: 'bill_data',
-                                                    //     title: 'Bill Data',
-                                                    //     sortable: true,
-                                                    //      render: (rowData) => {
-                                                    //         const isMobileView = window.innerWidth <= 768;
-                                                    //         const data=() => (
-                                                    //             rowData.bill_data ? (
-                                                    //                 <a href={rowData.bill_data} download style={{color:'blue'}}>
-                                                    //                     Download
-                                                    //                 </a>
-                                                    //             ) : null
-                                                    //         )
-                                                    //         if (isMobileView) {
-                                                    //           return (
-                                                    //             <div className="table-row">
-                                                    //               <span className="label">Employee Email </span>
-                                                    //               <span className="data">{data()}</span>
-                                                    //             </div>
-                                                    //           );
-                                                    //         } else {
-                                                    //           return data(); // or return an empty string, or a different JSX element
-                                                    //         }
-                                                    //       },
-                                                    // },
-                                                    // {
-                                                    //     accessor: 'created_at',
-                                                    //     title: 'Payment Date',
-                                                    //     sortable: true,
-                                                    //     render: (row) => {
-                                                    //         const isMobileView = window.innerWidth <= 768;
-                                                    //         if (isMobileView) {
-                                                    //             return (
-                                                    //                 <div className="table-row">
-                                                    //                     <span className="label">Payment Date </span>
-                                                    //                     <span className="data">{formatDate(row.created_at)}</span>
-                                                    //                 </div>
-                                                    //             );
-                                                    //         } else {
-                                                    //             return row.created_at; // or return an empty string, or a different JSX element
-                                                    //         }
-                                                    //     },
-                                                    // },
-                                                    // {
-                                                    //     accessor: 'bill_amount4',
-                                                    //     title: 'Upload Payment Document',
-                                                    //     sortable: true,
-                                                    //     render: (row) => {
-                                                    //         const isMobileView = window.innerWidth <= 768;
-                                                    //         if (isMobileView) {
-                                                    //             return (
-                                                    //                 <div className="table-row">
-                                                    //                     <span className="label">Upload Payment Document</span>
-                                                    //                     <span className="data">{row.bill_amount4}</span>
-                                                    //                 </div>
-                                                    //             );
-                                                    //         } else {
-                                                    //             return row.bill_amount4; // or return an empty string, or a different JSX element
-                                                    //         }
-                                                    //     },
-                                                    // },
-                                                    // {
-                                                    //     accessor: 'bill_copy',
-                                                    //     title: 'Upload Payment Document,
-                                                    //     sortable: true,
-                                                    //     render: (rowData) => {
-                                                    //         const isMobileView = window.innerWidth <= 768;
-                                                    //         const billcopy=()=> (
-                                                    //         rowData.bill_copy ? (
-                                                    //             <a href={rowData.bill_copy} download style={{color:'blue'}}>
-                                                    //                 Download
-                                                    //             </a>
-                                                    //         ) : null
-                                                    //     )
-                                                    //         if (isMobileView) {
-                                                    //           return (
-                                                    //             <div className="table-row">
-                                                    //               <span className="label">Employee Email </span>
-                                                    //               <span className="data">{billcopy()}</span>
-                                                    //             </div>
-                                                    //           );
-                                                    //         } else {
-                                                    //           return billcopy(); // or return an empty string, or a different JSX element
-                                                    //         }
-                                                    //       },
-                                                    // },
-
-                                                ]}
-                                                totalRecords={archivedRecords.length}
-                                                recordsPerPage={pageSize}
-                                                page={page}
-                                                onPageChange={(p) => setPage(p)}
-                                                recordsPerPageOptions={PAGE_SIZES}
-                                                onRecordsPerPageChange={setPageSize}
-                                                sortStatus={sortStatus}
-                                                onSortStatusChange={setSortStatus}
-                                                minHeight={200}
-                                                paginationText={({ from, to, totalRecords }) => `Showing ${from} to ${to} of ${totalRecords} entries`}
-                                            />
-                                        </div>)}
-                                
+                                                // {
+                                                //     accessor: 'bill_data',
+                                                //     title: 'Bill Data',
+                                                //     sortable: true,
+                                                //      render: (rowData) => {
+                                                //         const isMobileView = window.innerWidth <= 768;
+                                                //         const data=() => (
+                                                //             rowData.bill_data ? (
+                                                //                 <a href={rowData.bill_data} download style={{color:'blue'}}>
+                                                //                     Download
+                                                //                 </a>
+                                                //             ) : null
+                                                //         )
+                                                //         if (isMobileView) {
+                                                //           return (
+                                                //             <div className="table-row">
+                                                //               <span className="label">Employee Email </span>
+                                                //               <span className="data">{data()}</span>
+                                                //             </div>
+                                                //           );
+                                                //         } else {
+                                                //           return data(); // or return an empty string, or a different JSX element
+                                                //         }
+                                                //       },
+                                                // },
+                                                // {
+                                                //     accessor: 'created_at',
+                                                //     title: 'Payment Date',
+                                                //     sortable: true,
+                                                //     render: (row) => {
+                                                //         const isMobileView = window.innerWidth <= 768;
+                                                //         if (isMobileView) {
+                                                //             return (
+                                                //                 <div className="table-row">
+                                                //                     <span className="label">Payment Date </span>
+                                                //                     <span className="data">{formatDate(row.created_at)}</span>
+                                                //                 </div>
+                                                //             );
+                                                //         } else {
+                                                //             return row.created_at; // or return an empty string, or a different JSX element
+                                                //         }
+                                                //     },
+                                                // },
+                                                // {
+                                                //     accessor: 'bill_amount4',
+                                                //     title: 'Upload Payment Document',
+                                                //     sortable: true,
+                                                //     render: (row) => {
+                                                //         const isMobileView = window.innerWidth <= 768;
+                                                //         if (isMobileView) {
+                                                //             return (
+                                                //                 <div className="table-row">
+                                                //                     <span className="label">Upload Payment Document</span>
+                                                //                     <span className="data">{row.bill_amount4}</span>
+                                                //                 </div>
+                                                //             );
+                                                //         } else {
+                                                //             return row.bill_amount4; // or return an empty string, or a different JSX element
+                                                //         }
+                                                //     },
+                                                // },
+                                                // {
+                                                //     accessor: 'bill_copy',
+                                                //     title: 'Upload Payment Document,
+                                                //     sortable: true,
+                                                //     render: (rowData) => {
+                                                //         const isMobileView = window.innerWidth <= 768;
+                                                //         const billcopy=()=> (
+                                                //         rowData.bill_copy ? (
+                                                //             <a href={rowData.bill_copy} download style={{color:'blue'}}>
+                                                //                 Download
+                                                //             </a>
+                                                //         ) : null
+                                                //     )
+                                                //         if (isMobileView) {
+                                                //           return (
+                                                //             <div className="table-row">
+                                                //               <span className="label">Employee Email </span>
+                                                //               <span className="data">{billcopy()}</span>
+                                                //             </div>
+                                                //           );
+                                                //         } else {
+                                                //           return billcopy(); // or return an empty string, or a different JSX element
+                                                //         }
+                                                //       },
+                                                // },
+                                            ]}
+                                            totalRecords={archivedRecords.length}
+                                            recordsPerPage={pageSize}
+                                            page={page}
+                                            onPageChange={(p) => setPage(p)}
+                                            recordsPerPageOptions={PAGE_SIZES}
+                                            onRecordsPerPageChange={setPageSize}
+                                            sortStatus={sortStatus}
+                                            onSortStatusChange={setSortStatus}
+                                            minHeight={200}
+                                            paginationText={({ from, to, totalRecords }) => `Showing ${from} to ${to} of ${totalRecords} entries`}
+                                        />
+                                    </div>
+                                )}
                             </div>
                         </Tab.Panel>
                         <Tab.Panel>
@@ -1778,9 +1800,9 @@ const Bills: React.FC = () => {
                                 </div>
                             ) : (
                                 <div className="datatables pt-0 bg-white dark:bg-[#191e3a]">
-                                <DataTable
-                                    highlightOnHover
-                                    className="responsive-table whitespace-nowrap shadow-md table-striped table-hover table-bordered table-compact
+                                    <DataTable
+                                        highlightOnHover
+                                        className="responsive-table whitespace-nowrap shadow-md table-striped table-hover table-bordered table-compact
                                                border border-gray-300 dark:border-[#2c365d] rounded-sm overflow-hidden"
                                         records={partialbillsRecordsData}
                                         columns={[
@@ -1811,7 +1833,7 @@ const Bills: React.FC = () => {
                                                     if (isMobileView) {
                                                         return (
                                                             <div className="table-row">
-                                                                <span className="label">Tax Invoice Id  </span>
+                                                                <span className="label">Tax Invoice Id </span>
                                                                 <span className="data">{row.tax_invoice_id}</span>
                                                             </div>
                                                         );
@@ -2027,11 +2049,21 @@ const Bills: React.FC = () => {
                                                     const isMobileView = window.innerWidth <= 768;
                                                     const Verified = () => {
                                                         if (row.verified_by && Number(row.verified_by) !== 0) {
-                                                            return (<> {row.taxivaxi_verified_by} | {formatDate(row.taxivaxi_verified_at)}</>);
+                                                            return (
+                                                                <>
+                                                                    {' '}
+                                                                    {row.taxivaxi_verified_by} | {formatDate(row.taxivaxi_verified_at)}
+                                                                </>
+                                                            );
                                                         } else if (row.approver_id && Number(row.approver_id) !== 0) {
-                                                            return (<> {row.client_verified_by} | {formatDate(row.client_verified_at)}</>);
+                                                            return (
+                                                                <>
+                                                                    {' '}
+                                                                    {row.client_verified_by} | {formatDate(row.client_verified_at)}
+                                                                </>
+                                                            );
                                                         }
-                                                    }
+                                                    };
 
                                                     if (isMobileView) {
                                                         return (
@@ -2068,19 +2100,20 @@ const Bills: React.FC = () => {
                                                         statusStyle = { color: 'orange' };
                                                     }
 
-
                                                     if (isMobileView) {
                                                         return (
                                                             <div className="table-row">
                                                                 <span className="label">Payment Status </span>
-                                                                <span className="data" style={statusStyle}>{statusLabel}</span>
+                                                                <span className="data" style={statusStyle}>
+                                                                    {statusLabel}
+                                                                </span>
                                                             </div>
                                                         );
                                                     } else {
                                                         return <span style={statusStyle}>{statusLabel}</span>; // or return an empty string or a different JSX element
                                                     }
                                                 },
-                                            }
+                                            },
 
                                             // {
                                             //     accessor: 'bill_data',
@@ -2196,9 +2229,9 @@ const Bills: React.FC = () => {
                                 </div>
                             ) : (
                                 <div className="datatables pt-0 bg-white dark:bg-[#191e3a]">
-                                <DataTable
-                                    highlightOnHover
-                                    className="responsive-table whitespace-nowrap shadow-md table-striped table-hover table-bordered table-compact
+                                    <DataTable
+                                        highlightOnHover
+                                        className="responsive-table whitespace-nowrap shadow-md table-striped table-hover table-bordered table-compact
                                                border border-gray-300 dark:border-[#2c365d] rounded-sm overflow-hidden"
                                         records={paidbillsRecordsData}
                                         columns={[
@@ -2229,7 +2262,7 @@ const Bills: React.FC = () => {
                                                     if (isMobileView) {
                                                         return (
                                                             <div className="table-row">
-                                                                <span className="label">Tax Invoice Id  </span>
+                                                                <span className="label">Tax Invoice Id </span>
                                                                 <span className="data">{row.tax_invoice_id}</span>
                                                             </div>
                                                         );
@@ -2463,11 +2496,21 @@ const Bills: React.FC = () => {
                                                     const isMobileView = window.innerWidth <= 768;
                                                     const Verified = () => {
                                                         if (row.verified_by && Number(row.verified_by) !== 0) {
-                                                            return (<> {row.taxivaxi_verified_by} | {formatDate(row.taxivaxi_verified_at)}</>);
+                                                            return (
+                                                                <>
+                                                                    {' '}
+                                                                    {row.taxivaxi_verified_by} | {formatDate(row.taxivaxi_verified_at)}
+                                                                </>
+                                                            );
                                                         } else if (row.approver_id && Number(row.approver_id) !== 0) {
-                                                            return (<> {row.client_verified_by} | {formatDate(row.client_verified_at)}</>);
+                                                            return (
+                                                                <>
+                                                                    {' '}
+                                                                    {row.client_verified_by} | {formatDate(row.client_verified_at)}
+                                                                </>
+                                                            );
                                                         }
-                                                    }
+                                                    };
                                                     if (isMobileView) {
                                                         return (
                                                             <div className="table-row">
@@ -2503,20 +2546,20 @@ const Bills: React.FC = () => {
                                                         statusStyle = { color: 'orange' };
                                                     }
 
-
                                                     if (isMobileView) {
                                                         return (
                                                             <div className="table-row">
                                                                 <span className="label">Payment Status </span>
-                                                                <span className="data" style={statusStyle}>{statusLabel}</span>
+                                                                <span className="data" style={statusStyle}>
+                                                                    {statusLabel}
+                                                                </span>
                                                             </div>
                                                         );
                                                     } else {
                                                         return <span style={statusStyle}>{statusLabel}</span>; // or return an empty string or a different JSX element
                                                     }
                                                 },
-                                            }
-
+                                            },
                                         ]}
                                         totalRecords={paidrecords.length}
                                         recordsPerPage={pageSize}

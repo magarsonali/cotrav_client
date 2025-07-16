@@ -62,12 +62,15 @@ const Flight: React.FC = () => {
   const { state } = location || {};
   const selectedIndex = state?.selectedIndex ?? 0;
   const [modal3,setmodal3]=useState(false);
+      const defaultFont = 'Nunito, sans-serif';
+    const font_family = localStorage.getItem(`${currentRole}_fontfamily`) || defaultFont;
   const storedThemeColor=localStorage.getItem(`${currentRole}_colors`);
   if (storedThemeColor) {
       const themeColor = JSON.parse(storedThemeColor);
       document.documentElement.style.setProperty('--variable--body--maincolor', themeColor.Body["main color"]);
   
       document.documentElement.style.setProperty('--variable--body--hovercolor', themeColor.Body["Hover-color"]);
+        document.documentElement.style.setProperty('--variable--fontFamily',font_family);
     }
   // console.log(is_flight)
   useEffect(() => {

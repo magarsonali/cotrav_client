@@ -150,12 +150,15 @@ const ActiveUnassignedTrainDetail: React.FC = () => {
     const [Apierror, setApierror] = useState('');
     const currentRole = localStorage.getItem('currentRole');
     const Admin_id = localStorage.getItem(`${currentRole}_admin_id`);
+        const defaultFont = 'Nunito, sans-serif';
+    const font_family = localStorage.getItem(`${currentRole}_fontfamily`) || defaultFont;
     const storedThemeColor = localStorage.getItem(`${currentRole}_colors`);
     if (storedThemeColor) {
         const themeColor = JSON.parse(storedThemeColor);
         document.documentElement.style.setProperty('--variable--body--maincolor', themeColor.Body["main color"]);
         document.documentElement.style.setProperty('--variable--body--text2', themeColor.Body["textColor2"]);
         document.documentElement.style.setProperty('--variable--body--hovercolor', themeColor.Body["Hover-color"]);
+        document.documentElement.style.setProperty('--variable--fontFamily',font_family);
     }
     const issues = (e: any) => {
         setIssueType(e);

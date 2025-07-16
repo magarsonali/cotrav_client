@@ -136,13 +136,16 @@ const ActiveUnassignedHotelDetail: React.FC = () => {
     const [referenceno, setreferenceno] = useState('');
     const currentRole = localStorage.getItem('currentRole');
     const has_auth_level = localStorage.getItem('has_auth_level_after_options') ?? 0;
-    const storedThemeColor = localStorage.getItem(`${currentRole}_colors`);
+    const storedThemeColor=localStorage.getItem(`${currentRole}_colors`);
+    const defaultFont = 'Nunito, sans-serif';
+    const font_family = localStorage.getItem(`${currentRole}_fontfamily`) || defaultFont;
     const Admin_id = localStorage.getItem(`${currentRole}_admin_id`);
     if (storedThemeColor) {
         const themeColor = JSON.parse(storedThemeColor);
         document.documentElement.style.setProperty('--variable--body--maincolor', themeColor.Body['main color']);
         document.documentElement.style.setProperty('--variable--body--text2', themeColor.Body['textColor2']);
-        document.documentElement.style.setProperty('--variable--body--hovercolor', themeColor.Body['Hover-color']);
+        document.documentElement.style.setProperty('--variable--body--hovercolor', themeColor.Body["Hover-color"]);
+        document.documentElement.style.setProperty('--variable--fontFamily',font_family);
     }
     useEffect(() => {
         const fetchData = async () => {

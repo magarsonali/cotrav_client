@@ -91,10 +91,9 @@ const Invoice: React.FC = () => {
   const monthNames = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 
 const currentDate = new Date();
-const currentMonth = currentDate.getMonth(); // 0-indexed: 0 = Jan, 5 = June
-const startMonth = 3; // April
+const currentMonth = currentDate.getMonth(); 
+const startMonth = 3; 
 
-// Memoized list of months from April to last completed month (e.g., if currentMonth is July, use up to June)
 const months = useMemo(() => {
     const list = [];
     for (let m = startMonth; m < currentMonth; m++) {
@@ -103,7 +102,6 @@ const months = useMemo(() => {
     return list;
 }, [currentMonth]);
 
-// Set default selected month index to the last item (e.g., June if available)
 const defaultMonthIndex = months.length - 1;
 
     const [flightMonthIndex, setFlightMonthIndex] = useState(defaultMonthIndex);
@@ -112,7 +110,7 @@ const defaultMonthIndex = months.length - 1;
     const [busMonthIndex, setBusMonthIndex] = useState(defaultMonthIndex);
     const [hotelMonthIndex, setHotelMonthIndex] = useState(defaultMonthIndex);
     const [selectedTabIndex, setSelectedTabIndex] = useState(0);
-    // Similarly for Bus & Hotel if needed
+    
 
     const isRtl = useSelector((state: IRootState) => state.themeConfig.rtlClass === 'rtl');
 
@@ -170,22 +168,22 @@ const defaultMonthIndex = months.length - 1;
 
     const currentRole = localStorage.getItem('currentRole');
     const has_admin_approve = localStorage.getItem(`${currentRole}_has_admin_approve`) || '';
-    const storedThemeColor = localStorage.getItem(`${currentRole}_colors`);
-    if (storedThemeColor) {
-        const themeColor = JSON.parse(storedThemeColor);
-        document.documentElement.style.setProperty('--variable--body--maincolor', themeColor.Body['main color']);
-
-        document.documentElement.style.setProperty('--variable--body--hovercolor', themeColor.Body['Hover-color']);
-    }
-  useEffect(() => {
-    if (months.length > 0) {
-        const selectedMonth = months[flightMonthIndex];
+     const storedThemeColor=localStorage.getItem(`${currentRole}_colors`);
+    const defaultFont = 'Nunito, sans-serif';
+    const font_family = localStorage.getItem(`${currentRole}_fontfamily`) || defaultFont;
+  if (storedThemeColor) {
+    const themeColor = JSON.parse(storedThemeColor);
+    document.documentElement.style.setProperty('--variable--body--maincolor', themeColor.Body["main color"]);
+    document.documentElement.style.setProperty('--variable--body--text2', themeColor.Body["textColor2"]);
+    document.documentElement.style.setProperty('--variable--body--hovercolor', themeColor.Body["Hover-color"]);
+        document.documentElement.style.setProperty('--variable--fontFamily',font_family);
+  }
+    useEffect(() => {
+        const selectedMonth = months[selectedTabIndex]; // should be June initially
         if (selectedMonth) {
             callFlightApiWithMonthYear(selectedMonth.index, currentDate.getFullYear());
         }
-    }
-}, [months, flightMonthIndex]);
-
+    }, [months]);
 
     const callFlightApiWithMonthYear = async (month: number, year: number) => {
         const formattedMonth = String(month + 1).padStart(2, '0'); // month + 1 to get 1-based month
@@ -238,14 +236,11 @@ const defaultMonthIndex = months.length - 1;
     };
 
     useEffect(() => {
-    if (months.length > 0) {
-        const selectedMonth = months[taxiMonthIndex];
+        const selectedMonth = months[selectedTabIndex]; // should be June initially
         if (selectedMonth) {
             callTaxiApiWithMonthYear(selectedMonth.index, currentDate.getFullYear());
         }
-    }
-}, [months, taxiMonthIndex]);
-
+    }, [months]);
     const callTaxiApiWithMonthYear = async (month: number, year: number) => {
         try {
             setLoading(true); // Set loading state to true while fetching data
@@ -305,15 +300,12 @@ const defaultMonthIndex = months.length - 1;
             setLoading(false); // Ensure loading state is set to false in case of error
         }
     };
-useEffect(() => {
-    if (months.length > 0) {
-        const selectedMonth = months[trainMonthIndex];
+    useEffect(() => {
+        const selectedMonth = months[selectedTabIndex]; // should be June initially
         if (selectedMonth) {
             callTrainApiWithMonthYear(selectedMonth.index, currentDate.getFullYear());
         }
-    }
-}, [months, trainMonthIndex]);
-
+    }, [months]);
     const callTrainApiWithMonthYear = async (month: number, year: number) => {
         try {
             setLoading(true); // Set loading state to true while fetching data
@@ -374,15 +366,12 @@ useEffect(() => {
             setLoading(false); // Ensure loading state is set to false in case of error
         }
     };
-useEffect(() => {
-    if (months.length > 0) {
-        const selectedMonth = months[busMonthIndex];
+    useEffect(() => {
+        const selectedMonth = months[selectedTabIndex]; // should be June initially
         if (selectedMonth) {
             callBusApiWithMonthYear(selectedMonth.index, currentDate.getFullYear());
         }
-    }
-}, [months, busMonthIndex]);
-
+    }, [months]);
     const callBusApiWithMonthYear = async (month: number, year: number) => {
         try {
             setLoading(true); // Set loading state to true while fetching data
@@ -443,15 +432,12 @@ useEffect(() => {
             setLoading(false); // Ensure loading state is set to false in case of error
         }
     };
-useEffect(() => {
-    if (months.length > 0) {
-        const selectedMonth = months[hotelMonthIndex];
+    useEffect(() => {
+        const selectedMonth = months[selectedTabIndex]; // should be June initially
         if (selectedMonth) {
             callHotelApiWithMonthYear(selectedMonth.index, currentDate.getFullYear());
         }
-    }
-}, [months, hotelMonthIndex]);
-
+    }, [months]);
     const callHotelApiWithMonthYear = async (month: number, year: number) => {
         try {
             setLoading(true); // Set loading state to true while fetching data
@@ -1537,9 +1523,7 @@ const handleClear = async () => {
                                     callFlightApiWithMonthYear(selectedMonth.index, currentDate.getFullYear());
                                 }}
                             >
-                            
-
-
+                              
                                 <Tab.List className="mt-3 flex gap-1 border-b border-white-light dark:border-[#191e3a]">
                                     {months.map((month: any) => (
                                         <Tab as={Fragment} key={month.index}>

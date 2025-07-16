@@ -102,10 +102,14 @@ const Header: React.FC = () => {
     const has_trip_booking_access= localStorage.getItem(`${currentRole}_has_trip_booking_access`)||'';
     const web_logo =localStorage.getItem(`${currentRole}_web_logo`);
     const storedThemeColor=localStorage.getItem(`${currentRole}_colors`);
+    const defaultFont = 'Nunito, sans-serif';
+    const font_family = localStorage.getItem(`${currentRole}_fontfamily`) || defaultFont;
+
     if (storedThemeColor) {
         const themeColor = JSON.parse(storedThemeColor);
         document.documentElement.style.setProperty('--variable--header--bgcolor', themeColor.header["Background-color"]);
         document.documentElement.style.setProperty('--variable--header--hovercolor', themeColor.header["hover-color"]);
+            document.documentElement.style.setProperty('--variable--fontFamily',font_family);
       }
     
       const themeColor = getComputedStyle(document.documentElement).getPropertyValue('--variable--header--bgcolor').trim();

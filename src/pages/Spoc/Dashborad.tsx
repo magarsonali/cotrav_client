@@ -29,17 +29,22 @@ const Dashboard: React.FC = () => {
     const [Card6, setCard6] = useState([]);
     const [loading, setLoading] = useState(true);
     const currentRole = localStorage.getItem('currentRole');
-    const storedThemeColor = localStorage.getItem(`${currentRole}_colors`);
+    const storedThemeColor=localStorage.getItem(`${currentRole}_colors`);
+    const defaultFont = 'Nunito, sans-serif';
+    const font_family = localStorage.getItem(`${currentRole}_fontfamily`) || defaultFont;
     if (storedThemeColor) {
         const themeColor = JSON.parse(storedThemeColor);
         document.documentElement.style.setProperty('--variable--body--maincolor', themeColor.Body["main color"]);
         document.documentElement.style.setProperty('--variable--body--text2', themeColor.Body["textColor2"]);
         document.documentElement.style.setProperty('--variable--body--hovercolor', themeColor.Body["Hover-color"]);
+        document.documentElement.style.setProperty('--variable--fontFamily',font_family);
         document.documentElement.style.setProperty('--variable--pie--shade1', themeColor.Pie_chart_color["shadeColor1"]);
         document.documentElement.style.setProperty('--variable--pie--shade2', themeColor.Pie_chart_color["shadeColor2"]);
         document.documentElement.style.setProperty('--variable--pie--shade3', themeColor.Pie_chart_color["shadeColor3"]);
         document.documentElement.style.setProperty('--variable--pie--shade4', themeColor.Pie_chart_color["shadeColor4"]);
         document.documentElement.style.setProperty('--variable--pie--shade5', themeColor.Pie_chart_color["shadeColor5"]);
+        
+        
 
     }
     const themecolor = getComputedStyle(document.documentElement).getPropertyValue('--variable--body--maincolor').trim();
@@ -48,6 +53,7 @@ const Dashboard: React.FC = () => {
     const shade3 = getComputedStyle(document.documentElement).getPropertyValue('--variable--pie--shade3').trim();
     const shade4 = getComputedStyle(document.documentElement).getPropertyValue('--variable--pie--shade4').trim();
     const shade5 = getComputedStyle(document.documentElement).getPropertyValue('--variable--pie--shade5').trim();
+    
 
 
     const [chartData, setChartData] = useState<{

@@ -44,20 +44,30 @@ const Footer = () => {
     const UserRole3 = localStorage.getItem('userRole') == 'approver1';
     const UserRole4 = localStorage.getItem('userRole') == 'approver2';
     const UserRole5 = localStorage.getItem('userRole') == 'employee';
+    const currentRole = localStorage.getItem('currentRole');
     const [escalationData, setEscalationData] = useState<any[]>([]);
-    const privacy_policy =localStorage.getItem('privacy_policy');
-    const faq =localStorage.getItem('faq');
-    const relationalship_manager =localStorage.getItem('relationalship_manager');
-    const terms_conditions =localStorage.getItem('terms_conditions');
-    const disclaimer =localStorage.getItem('disclaimer');
-    const customer_care =localStorage.getItem('customer_care');
+    const privacy_policy = localStorage.getItem('privacy_policy');
+    const faq = localStorage.getItem('faq');
+    const relationalship_manager = localStorage.getItem('relationalship_manager');
+    const terms_conditions = localStorage.getItem('terms_conditions');
+    const disclaimer = localStorage.getItem('disclaimer');
+    const customer_care = localStorage.getItem('customer_care');
     const user = localStorage.getItem('userRole');
     const access_token = localStorage.getItem(`${user}_access_token`) || '';
+    const storedThemeColor = localStorage.getItem(`${currentRole}_colors`);
+    const defaultFont = 'Nunito, sans-serif';
+    const font_family = localStorage.getItem(`${currentRole}_fontfamily`) || defaultFont;
+    if (storedThemeColor) {
+        const themeColor = JSON.parse(storedThemeColor);
+        // document.documentElement.style.setProperty('--variable--header--bgcolor', themeColor.header["Background-color"]);
+        // document.documentElement.style.setProperty('--variable--header--hovercolor', themeColor.header["hover-color"]);
+        document.documentElement.style.setProperty('--variable--fontFamily', font_family);
+    }
     // console.log(access_token);
-  const handleOpen = ()=>{
-    fetchData();
-    setModal1(true);
-  }  
+    const handleOpen = () => {
+        fetchData();
+        setModal1(true);
+    };
     const fetchData = async () => {
         try {
             if (access_token && user) {
@@ -103,12 +113,11 @@ const Footer = () => {
         }
     };
 
+    //Subdomain condition
 
-     //Subdomain condition
-
-     const Hostname = window.location.hostname;
-     const parts = Hostname.split('.');
-     const Host_Name = parts[0];
+    const Hostname = window.location.hostname;
+    const parts = Hostname.split('.');
+    const Host_Name = parts[0];
 
     return (
         <>
@@ -185,7 +194,7 @@ const Footer = () => {
                 </Transition>
             </div>
             <div className=" p-1  custom-footer">
-                {(defaultRoute === '/login' || defaultRoute == '/sign_up' || defaultRoute === '/' || defaultRoute === '/Escalation_Matrix') && (Host_Name === 'demo' || Host_Name ==="portal")&& (
+                {(defaultRoute === '/login' || defaultRoute == '/sign_up' || defaultRoute === '/' || defaultRoute === '/Escalation_Matrix') && (Host_Name === 'demo' || Host_Name === 'portal') && (
                     <div>
                         <div className=" p-2 table-background footer test w-full">
                             <div className="grid grid-cols-1 md:grid-cols-12 lg:grid-cols-12  ">
@@ -334,82 +343,78 @@ const Footer = () => {
                         </div>
                     </div>
                 )}
-                
+
                 <div className="text-center test pt-1">
                     {(UserRole1 || UserRole2 || UserRole3 || UserRole4 || UserRole5) && defaultRoute !== '/' && defaultRoute !== '/Escalation_Matrix' && (
-                       <>
-                       <div className="justify-center flex">
-                            <a href={`${customer_care}`} target={`${customer_care!='#' ? '_blank':'_self'}`} className="p-2 custom-hover">
-                                Customer Care
+                        <>
+                            <div className="justify-center flex">
+                                <a href={`${customer_care}`} target={`${customer_care != '#' ? '_blank' : '_self'}`} className="p-2 custom-hover">
+                                    Customer Care
+                                </a>
+                                <p className="p-2 pl-2 custom-hover cursor-pointer" onClick={handleOpen}>
+                                    Escalation Matrix
+                                </p>
+                                <a href={`${relationalship_manager}`} target={`${relationalship_manager != '#' ? '_blank' : '_self'}`} className="p-2 pl-2 custom-hover">
+                                    Relationship Manager
+                                </a>
+                                {Host_Name == 'demo' && (
+                                    <>
+                                        {UserRole1 && (
+                                            <a href="/assets/Manuals/Admin.pdf" title="ACCIDENTAL" target="_blank" className="p-2 pl-2 custom-hover ">
+                                                User Manual
+                                            </a>
+                                        )}
+                                        {UserRole2 && (
+                                            <a href="/assets/Manuals/spoc.pdf" title="ACCIDENTAL" target="_blank" className="p-2 pl-2 custom-hover">
+                                                User Manual
+                                            </a>
+                                        )}
+                                        {UserRole3 && (
+                                            <a href="/assets/Manuals/Approver.pdf" title="ACCIDENTAL" target="_blank" className="p-2 pl-2 custom-hover">
+                                                User Manual
+                                            </a>
+                                        )}
+                                        {UserRole4 && (
+                                            <a href="/assets/Manuals/Approver.pdf" title="ACCIDENTAL" target="_blank" className="p-2 pl-2 custom-hover">
+                                                User Manual
+                                            </a>
+                                        )}
+                                        {UserRole5 && (
+                                            <a href="/assets/Manuals/Employee.pdf" title="ACCIDENTAL" target="_blank" className="p-2 pl-2 custom-hover">
+                                                User Manual
+                                            </a>
+                                        )}
+                                    </>
+                                )}
+                                {/* <a href="#" target="blank" className="p-2 pl-2 custom-hover"> Refer & Feedback</a> */}
+                            </div>
+                            <a href={`${disclaimer}`} target={`${disclaimer != '#' ? '_blank' : '_self'}`} className="p-2 link custom-hover-test">
+                                Disclaimer
                             </a>
-                            <p className="p-2 pl-2 custom-hover cursor-pointer" onClick={handleOpen}>
-                                Escalation Matrix
-                            </p>
-                            <a href={`${relationalship_manager}`} target={`${relationalship_manager!='#' ? '_blank':'_self'}`} className="p-2 pl-2 custom-hover">
-                                Relationship Manager
+                            |
+                            <a href={`${terms_conditions}`} target={`${terms_conditions != '#' ? '_blank' : '_self'}`} className="p-2 pl-2 link custom-hover-test">
+                                Terms And Conditions
                             </a>
-                            {Host_Name == 'demo' && (
-                                <>
-                            {UserRole1 && (
-                                <a href="/assets/Manuals/Admin.pdf" title="ACCIDENTAL" target="_blank" className="p-2 pl-2 custom-hover ">
-                                    User Manual
-                                </a>
-                            )}
-                            {UserRole2 && (
-                                <a href="/assets/Manuals/spoc.pdf" title="ACCIDENTAL" target="_blank" className="p-2 pl-2 custom-hover">
-                                    User Manual
-                                </a>
-                            )}
-                            {UserRole3 && (
-                                <a href="/assets/Manuals/Approver.pdf" title="ACCIDENTAL" target="_blank" className="p-2 pl-2 custom-hover">
-                                    User Manual
-                                </a>
-                            )}
-                            {UserRole4 && (
-                                <a href="/assets/Manuals/Approver.pdf" title="ACCIDENTAL" target="_blank" className="p-2 pl-2 custom-hover">
-                                    User Manual
-                                </a>
-                            )}
-                            {UserRole5 && (
-                                <a href="/assets/Manuals/Employee.pdf" title="ACCIDENTAL" target="_blank" className="p-2 pl-2 custom-hover">
-                                    User Manual
-                                </a>
-                            )}
-                            </>
-                            )}
-                            {/* <a href="#" target="blank" className="p-2 pl-2 custom-hover"> Refer & Feedback</a> */}
-                        </div>
-                   
-                    <a href={`${disclaimer}`} target={`${disclaimer!='#'? '_blank':'_self'}`} className="p-2 link custom-hover-test">
-                        Disclaimer
-                    </a>
-                    |
-                    <a href={`${terms_conditions}`} target={`${terms_conditions!="#" ? '_blank':'_self'}`} className="p-2 pl-2 link custom-hover-test">
-                        Terms And Conditions
-                    </a>
-                    |
-                    <a href={`${privacy_policy}`} target={`${privacy_policy!='#' ? '_blank':'_self'}`} className="p-2 pl-2 link custom-hover-test">
-                        Privacy Policy
-                    </a>
-                    |
-                    <a href={`${faq}`} target={`${faq!="#" ? '_blank':'_self'}`} className="p-2 pl-2 link custom-hover-test">
-                        FAQ
-                    </a>
-                    </>
+                            |
+                            <a href={`${privacy_policy}`} target={`${privacy_policy != '#' ? '_blank' : '_self'}`} className="p-2 pl-2 link custom-hover-test">
+                                Privacy Policy
+                            </a>
+                            |
+                            <a href={`${faq}`} target={`${faq != '#' ? '_blank' : '_self'}`} className="p-2 pl-2 link custom-hover-test">
+                                FAQ
+                            </a>
+                        </>
                     )}
                 </div>
-                
-                {Host_Name == 'innovatiview' || Host_Name =='demoinnovatiview' ?(
-                <div className="dark:text-white-dark text-center ">© {new Date().getFullYear()}. Innovatiview India Limited All rights reserved.</div>
-            ): Host_Name == 'getitrent'?(
-                  <div className="dark:text-white-dark text-center ">© {new Date().getFullYear()}. Get It Rent India Limited All rights reserved.</div>
-            ):
-            (
-                <div className="dark:text-white-dark text-center ">© {new Date().getFullYear()}. BAI Infosolution Private Limited All rights reserved.</div>
-            )}
+
+                {Host_Name == 'innovatiview' || Host_Name == 'demoinnovatiview' ? (
+                    <div className="dark:text-white-dark text-center ">© {new Date().getFullYear()}. Innovatiview India Limited All rights reserved.</div>
+                ) : Host_Name == 'getitrent' ? (
+                    <div className="dark:text-white-dark text-center ">© {new Date().getFullYear()}. Get It Rent India Limited All rights reserved.</div>
+                ) : (
+                    <div className="dark:text-white-dark text-center ">© {new Date().getFullYear()}. BAI Infosolution Private Limited All rights reserved.</div>
+                )}
             </div>
-            
-            
         </>
     );
 };
