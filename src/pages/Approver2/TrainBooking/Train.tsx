@@ -88,13 +88,15 @@ const Train: React.FC = () => {
     const access_token = localStorage.getItem('approver2_access_token');
     const [one, setOne] = useState([]);
     const currentRole = localStorage.getItem('currentRole');
-    const storedThemeColor = localStorage.getItem(`${currentRole}_colors`);
+    const storedThemeColor=localStorage.getItem(`${currentRole}_colors`);
+    const defaultFont = 'Nunito, sans-serif';
+    const font_family = localStorage.getItem(`${currentRole}_fontfamily`) || defaultFont;
     if (storedThemeColor) {
         // Parse the string into an object
         const themeColor = JSON.parse(storedThemeColor);
         document.documentElement.style.setProperty('--variable--body--maincolor', themeColor.Body["main color"]);
         document.documentElement.style.setProperty('--variable--body--hovercolor', themeColor.Body["Hover-color"]);
-        document.documentElement.style.setProperty('--variable--fontFamily', JSON.stringify(themeColor.Body["font_family"]));
+        document.documentElement.style.setProperty('--variable--fontFamily',font_family);
     }
     const formatDate = (dateString: string) => {
         const date = new Date(dateString);

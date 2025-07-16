@@ -143,13 +143,15 @@ const AddTaxiBookings: React.FC = () => {
     const [has_auth_level2, setHasAuthLevel_2] = useState<boolean | null>(null);
     const [has_assessment_codes, setHasAsessementCodes] = useState<boolean | null>(null);
     const has_project_code = localStorage.getItem(`${currentRole}_has_project_code`) || '';
-    const storedThemeColor = localStorage.getItem(`${currentRole}_colors`);
+    const storedThemeColor=localStorage.getItem(`${currentRole}_colors`);
+    const defaultFont = 'Nunito, sans-serif';
+    const font_family = localStorage.getItem(`${currentRole}_fontfamily`) || defaultFont;
     if (storedThemeColor) {
         const themeColor = JSON.parse(storedThemeColor);
         document.documentElement.style.setProperty('--variable--body--maincolor', themeColor.Body["main color"]);
         document.documentElement.style.setProperty('--variable--body--text2', themeColor.Body["textColor2"]);
         document.documentElement.style.setProperty('--variable--body--hovercolor', themeColor.Body["Hover-color"]);
-        document.documentElement.style.setProperty('--variable--fontFamily', JSON.stringify(themeColor.Body["font_family"]));
+        document.documentElement.style.setProperty('--variable--fontFamily',font_family);
     }
     useEffect(() => {
         if (currentRole) {

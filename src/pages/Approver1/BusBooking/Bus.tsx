@@ -80,12 +80,14 @@ const Bus: React.FC = () => {
     const [search, setSearch] = useState('');
     const currentRole = localStorage.getItem('currentRole');
     const storedThemeColor=localStorage.getItem(`${currentRole}_colors`);
+    const defaultFont = 'Nunito, sans-serif';
+    const font_family = localStorage.getItem(`${currentRole}_fontfamily`) || defaultFont;
     if (storedThemeColor) {
         // Parse the string into an object
         const themeColor = JSON.parse(storedThemeColor);
          document.documentElement.style.setProperty('--variable--body--maincolor', themeColor.Body["main color"]);
         document.documentElement.style.setProperty('--variable--body--hovercolor', themeColor.Body["Hover-color"]);
-        document.documentElement.style.setProperty('--variable--fontFamily', JSON.stringify(themeColor.Body["font_family"]));
+        document.documentElement.style.setProperty('--variable--fontFamily',font_family);
       }
     const [sortStatus, setSortStatus] = useState<DataTableSortStatus>({ columnAccessor: 'booking_datetime', direction: 'desc' });
     const [JourneysortStatus, setJourneySortStatus] = useState<DataTableSortStatus>({ columnAccessor: 'date_of_journey', direction: 'asc' });

@@ -325,6 +325,7 @@ if (userAgent.includes('Edg/')) {
                 localStorage.setItem('customer_care',roleData.customer_care);
                 localStorage.setItem('employee_web_logo',roleData.website_logo);
                 localStorage.setItem('employee_colors',JSON.stringify(roleData.colors));
+                localStorage.setItem('employee_font_family',JSON.stringify(roleData.font_family));
                 document.documentElement.style.setProperty('--variable-header-bgcolor',JSON.stringify(roleData.colors.header["Background-color"]));
                 document.documentElement.style.setProperty('--variable--header--hovercolor', JSON.stringify(roleData.colors.header["hover-color"]));
                 document.documentElement.style.setProperty('--variable--body--maincolor',roleData.colors.Body["main color"]);
@@ -389,6 +390,7 @@ if (userAgent.includes('Edg/')) {
                 localStorage.setItem('disclaimer',roleData.disclaimer);
                 localStorage.setItem('customer_care',roleData.customer_care);
                 localStorage.setItem('spoc_colors',JSON.stringify(roleData.colors));
+                localStorage.setItem('spoc_font_family',JSON.stringify(roleData.font_family));
                
                 document.documentElement.style.setProperty('--variable-header-bgcolor',JSON.stringify(roleData.colors.header["Background-color"]));
                 document.documentElement.style.setProperty('--variable--header--hovercolor', JSON.stringify(roleData.colors.header["hover-color"]));
@@ -431,6 +433,7 @@ if (userAgent.includes('Edg/')) {
                 localStorage.setItem('disclaimer',roleData.disclaimer);
                 localStorage.setItem('customer_care',roleData.customer_care);
                 localStorage.setItem('approver1_colors',JSON.stringify(roleData.colors));
+                localStorage.setItem('approver1_font_family',JSON.stringify(roleData.font_family));
                
                 document.documentElement.style.setProperty('--variable-header-bgcolor',JSON.stringify(roleData.colors.header["Background-color"]));
                 document.documentElement.style.setProperty('--variable--header--hovercolor', JSON.stringify(roleData.colors.header["hover-color"]));
@@ -473,6 +476,7 @@ if (userAgent.includes('Edg/')) {
                 localStorage.setItem('disclaimer',roleData.disclaimer);
                 localStorage.setItem('customer_care',roleData.customer_care);
                 localStorage.setItem('approver2_colors',JSON.stringify(roleData.colors));
+                localStorage.setItem('approver2_font_family',JSON.stringify(roleData.font_family));
                
                 document.documentElement.style.setProperty('--variable-header-bgcolor',JSON.stringify(roleData.colors.header["Background-color"]));
                 document.documentElement.style.setProperty('--variable--header--hovercolor', JSON.stringify(roleData.colors.header["hover-color"]));
@@ -519,8 +523,10 @@ if (userAgent.includes('Edg/')) {
                 localStorage.setItem('admin_has_reporting_manager',roleData.has_reporting_manager);
                 localStorage.setItem('admin_web_logo',roleData.website_logo);
                 localStorage.setItem('admin_has_admin_approve',roleData.has_admin_approve);
+                localStorage.setItem('admin_font_family',roleData.font_family);
                 localStorage.setItem('admin_colors',JSON.stringify(roleData.colors));
-               
+                console.log('hello');
+               console.log(roleData.font_family)
                 document.documentElement.style.setProperty('--variable-header-bgcolor',JSON.stringify(roleData.colors.header["Background-color"]));
                 document.documentElement.style.setProperty('--variable--header--hovercolor', JSON.stringify(roleData.colors.header["hover-color"]));
                 document.documentElement.style.setProperty('--variable--body--maincolor', JSON.stringify(roleData.colors.Body["main color"]));

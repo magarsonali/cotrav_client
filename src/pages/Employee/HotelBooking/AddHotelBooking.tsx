@@ -139,6 +139,8 @@ const AddHotelBookings: React.FC = () => {
     const employee_is_radio = localStorage.getItem('employee_is_radio') == '1';
     const employee_is_train = localStorage.getItem('employee_is_train') == '1';
     const company_name = localStorage.getItem(`${currentRole}_company_name`) || '';
+        const defaultFont = 'Nunito, sans-serif';
+    const font_family = localStorage.getItem(`${currentRole}_fontfamily`) || defaultFont;
     // console.log(currentRole);
     const [modal2, setModal2] = useState(false);
     const storedThemeColor = localStorage.getItem(`${currentRole}_colors`);
@@ -147,7 +149,7 @@ const AddHotelBookings: React.FC = () => {
         document.documentElement.style.setProperty('--variable--body--maincolor', themeColor.Body["main color"]);
 
         document.documentElement.style.setProperty('--variable--body--hovercolor', themeColor.Body["Hover-color"]);
-        document.documentElement.style.setProperty('--variable--fontFamily', JSON.stringify(themeColor.Body["font_family"]));
+        document.documentElement.style.setProperty('--variable--fontFamily',font_family);
     }
 
     const {

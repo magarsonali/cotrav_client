@@ -66,33 +66,35 @@ const dashborad: React.FC = () => {
     }, [dispatch]);
 
     const [loading, setLoading] = useState(true); // State to track loading\
-    
+
     const access_token = localStorage.getItem('admin_access_token');
     const Admin_id = localStorage.getItem('admin_admin_id') == '1';
     const isDark = useSelector((state: IRootState) => state.themeConfig.theme === 'dark' || state.themeConfig.isDarkMode);
     const isRtl = useSelector((state: IRootState) => state.themeConfig.rtlClass) === 'rtl' ? true : false;
     const currentRole = localStorage.getItem('currentRole');
-    const storedThemeColor=localStorage.getItem(`${currentRole}_colors`);
+    const storedThemeColor = localStorage.getItem(`${currentRole}_colors`);
+    const defaultFont = 'Nunito, sans-serif';
+    const font_family = localStorage.getItem(`${currentRole}_fontfamily`) || defaultFont;
+
     if (storedThemeColor) {
         const themeColor = JSON.parse(storedThemeColor);
-        document.documentElement.style.setProperty('--variable--body--maincolor', themeColor.Body["main color"]);
-        document.documentElement.style.setProperty('--variable--body--text2',themeColor.Body["textColor2"]);
-        document.documentElement.style.setProperty('--variable--body--hovercolor', themeColor.Body["Hover-color"]);
-        document.documentElement.style.setProperty('--variable--fontFamily', JSON.stringify(themeColor.Body["font_family"]));
-        document.documentElement.style.setProperty('--variable--pie--shade1',themeColor.Pie_chart_color["shadeColor1"]);
-        document.documentElement.style.setProperty('--variable--pie--shade2',themeColor.Pie_chart_color["shadeColor2"]);
-        document.documentElement.style.setProperty('--variable--pie--shade3',themeColor.Pie_chart_color["shadeColor3"]);
-        document.documentElement.style.setProperty('--variable--pie--shade4',themeColor.Pie_chart_color["shadeColor4"]);
-        document.documentElement.style.setProperty('--variable--pie--shade5',themeColor.Pie_chart_color["shadeColor5"]);
-
-      }
-    const themecolor =getComputedStyle(document.documentElement).getPropertyValue('--variable--body--maincolor').trim();
+        document.documentElement.style.setProperty('--variable--body--maincolor', themeColor.Body['main color']);
+        document.documentElement.style.setProperty('--variable--body--text2', themeColor.Body['textColor2']);
+        document.documentElement.style.setProperty('--variable--body--hovercolor', themeColor.Body['Hover-color']);
+        document.documentElement.style.setProperty('--variable--fontFamily', font_family);
+        document.documentElement.style.setProperty('--variable--pie--shade1', themeColor.Pie_chart_color['shadeColor1']);
+        document.documentElement.style.setProperty('--variable--pie--shade2', themeColor.Pie_chart_color['shadeColor2']);
+        document.documentElement.style.setProperty('--variable--pie--shade3', themeColor.Pie_chart_color['shadeColor3']);
+        document.documentElement.style.setProperty('--variable--pie--shade4', themeColor.Pie_chart_color['shadeColor4']);
+        document.documentElement.style.setProperty('--variable--pie--shade5', themeColor.Pie_chart_color['shadeColor5']);
+    }
+    const themecolor = getComputedStyle(document.documentElement).getPropertyValue('--variable--body--maincolor').trim();
     const shade1 = getComputedStyle(document.documentElement).getPropertyValue('--variable--pie--shade1').trim();
     const shade2 = getComputedStyle(document.documentElement).getPropertyValue('--variable--pie--shade2').trim();
     const shade3 = getComputedStyle(document.documentElement).getPropertyValue('--variable--pie--shade3').trim();
     const shade4 = getComputedStyle(document.documentElement).getPropertyValue('--variable--pie--shade4').trim();
     const shade5 = getComputedStyle(document.documentElement).getPropertyValue('--variable--pie--shade5').trim();
-    
+
     const currentYear = new Date().getFullYear();
     const [inputValues, setInputValues] = useState({
         year: currentYear.toString(),
@@ -553,133 +555,122 @@ const dashborad: React.FC = () => {
                 const HotelVolume = data.response.MonthlyBookingDetails[3];
                 const FlightVolume = data.response.MonthlyBookingDetails[4];
 
-              
-                    const categories2 = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+                const categories2 = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 
-                    const seriesData2 = [
-                        {
-                            name: 'Taxi',
-                            data: Object.values(taxiVolume).map((value: any) => parseInt(value)),
-                           
-                        },
-                        {
-                            name: 'Bus',
-                            data: Object.values(BusVolume).map((value: any) => parseInt(value)),
-                            
-                        },
-                        {
-                            name: 'Train',
-                            data: Object.values(TrainVolume).map((value: any) => parseInt(value)),
-                            
-                        },
-                        {
-                            name: 'Hotel',
-                            data: Object.values(HotelVolume).map((value: any) => parseInt(value)),
-                           
-                        },
-                        {
-                            name: 'Flight',
-                            data: Object.values(FlightVolume).map((value: any) => parseInt(value)),
-                            
-                        },
-                    ];
+                const seriesData2 = [
+                    {
+                        name: 'Taxi',
+                        data: Object.values(taxiVolume).map((value: any) => parseInt(value)),
+                    },
+                    {
+                        name: 'Bus',
+                        data: Object.values(BusVolume).map((value: any) => parseInt(value)),
+                    },
+                    {
+                        name: 'Train',
+                        data: Object.values(TrainVolume).map((value: any) => parseInt(value)),
+                    },
+                    {
+                        name: 'Hotel',
+                        data: Object.values(HotelVolume).map((value: any) => parseInt(value)),
+                    },
+                    {
+                        name: 'Flight',
+                        data: Object.values(FlightVolume).map((value: any) => parseInt(value)),
+                    },
+                ];
 
-                    const chartData2 = {
-                        options: {
-                            chart: {
-                                type: 'bar',
-                            },
-                            xaxis: {
-                                categories: categories2,
-                            },
-                            dataLabels: {
-                                enabled: false,
-                            },
+                const chartData2 = {
+                    options: {
+                        chart: {
+                            type: 'bar',
                         },
-                        series: seriesData2,
-                    };
+                        xaxis: {
+                            categories: categories2,
+                        },
+                        dataLabels: {
+                            enabled: false,
+                        },
+                    },
+                    series: seriesData2,
+                };
 
-                    setChartData2(chartData2);
-                
+                setChartData2(chartData2);
 
                 const Booking = data.response.bookingAmount[0];
-             
-                    const filteredBooking = {
-                        taxiSubTotalAmount: Booking.taxiSubTotalAmount,
-                        busSubTotalAmount: Booking.busSubTotalAmount,
-                        trainSubTotalAmount: Booking.trainSubTotalAmount,
-                        hotelSubTotalAmount: Booking.hotelSubTotalAmount,
-                        flightSubTotalAmount: Booking.flightSubTotalAmount,
-                    };
 
-                    // const categories = Object.keys(filteredBooking);
-                    const values2 = Object.values(filteredBooking).map((value: any) => parseInt(value));
-                    const pieChartColors = [shade1, shade2, shade3, shade4, shade5];
-                    const pieData = {
-                        options: {
-                            chart: {
-                                height: 350, // Add the height property
-                                type: 'pie',
-                            },
-                            labels: ['Taxi', 'Bus', 'Train', 'Hotel', 'Flight'],
-                            colors: pieChartColors,
-                            responsive: [
-                                {
-                                    breakpoint: 480,
-                                    options: {
-                                        chart: {
-                                            width: 350,
-                                        },
+                const filteredBooking = {
+                    taxiSubTotalAmount: Booking.taxiSubTotalAmount,
+                    busSubTotalAmount: Booking.busSubTotalAmount,
+                    trainSubTotalAmount: Booking.trainSubTotalAmount,
+                    hotelSubTotalAmount: Booking.hotelSubTotalAmount,
+                    flightSubTotalAmount: Booking.flightSubTotalAmount,
+                };
+
+                // const categories = Object.keys(filteredBooking);
+                const values2 = Object.values(filteredBooking).map((value: any) => parseInt(value));
+                const pieChartColors = [shade1, shade2, shade3, shade4, shade5];
+                const pieData = {
+                    options: {
+                        chart: {
+                            height: 350, // Add the height property
+                            type: 'pie',
+                        },
+                        labels: ['Taxi', 'Bus', 'Train', 'Hotel', 'Flight'],
+                        colors: pieChartColors,
+                        responsive: [
+                            {
+                                breakpoint: 480,
+                                options: {
+                                    chart: {
+                                        width: 350,
                                     },
                                 },
-                            ],
-                            stroke: {
-                                show: false,
                             },
-                            legend: {
-                                show: true, // Hide the legend
-                                position:'bottom',
-
-                                
-                            },
+                        ],
+                        stroke: {
+                            show: false,
                         },
-                        series: values2,
-                    };
+                        legend: {
+                            show: true, // Hide the legend
+                            position: 'bottom',
+                        },
+                    },
+                    series: values2,
+                };
 
-                    setPieData(pieData);
-                
+                setPieData(pieData);
 
                 const monthly = data.response.MonthlyBookingDetails[5];
                 // console.log(monthly);
                 // console.log(data.response.MonthlyBookingDetails);
-               
-                    const categories3 = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 
-                    const seriesData = [
-                        {
-                            name: 'Room Night',
-                            data: Object.values(monthly).map((value: any) => parseInt(value)),
-                            color: shade1,
+                const categories3 = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+
+                const seriesData = [
+                    {
+                        name: 'Room Night',
+                        data: Object.values(monthly).map((value: any) => parseInt(value)),
+                        color: shade1,
+                    },
+                ];
+
+                const chartData = {
+                    options: {
+                        chart: {
+                            type: 'bar',
                         },
-                    ];
-
-                    const chartData = {
-                        options: {
-                            chart: {
-                                type: 'bar',
-                            },
-                            xaxis: {
-                                categories: categories3,
-                            },
-                            dataLabels: {
-                                enabled: false,
-                            },
+                        xaxis: {
+                            categories: categories3,
                         },
-                        series: seriesData,
-                    };
+                        dataLabels: {
+                            enabled: false,
+                        },
+                    },
+                    series: seriesData,
+                };
 
-                    setChartData(chartData);
-                
+                setChartData(chartData);
 
                 const stateRoutes: { state_name: string; hotel_booking_count: string }[] = data.response.stateRoutes;
 
@@ -694,7 +685,7 @@ const dashborad: React.FC = () => {
                                 type: 'pie',
                             },
                             labels: categories4,
-                            colors:pieChartColors,
+                            colors: pieChartColors,
                             responsive: [
                                 {
                                     breakpoint: 480,
@@ -802,7 +793,7 @@ const dashborad: React.FC = () => {
                                 type: 'pie',
                             },
                             labels: categories7,
-                            colors:pieChartColors,
+                            colors: pieChartColors,
                             responsive: [
                                 {
                                     breakpoint: 480,
@@ -867,55 +858,53 @@ const dashborad: React.FC = () => {
                 const HotelDays = data.response.MonthlyBookingDetails[9];
                 const FlightDays = data.response.MonthlyBookingDetails[10];
                 // console.log(data.response.MonthlyBookingDetails);
-               
-                    const categories9 = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-                    
 
-                    const seriesData3 = [
-                        {
-                            name: 'Taxi',
-                            data: Object.values(taxiDays).map((value: any) => parseInt(value)),
-                            // color: '#644ed4',
-                        },
-                        {
-                            name: 'Bus',
-                            data: Object.values(BusDays).map((value: any) => parseInt(value)),
-                            // color: '#bcafff',
-                        },
-                        {
-                            name: 'Train',
-                            data: Object.values(TrainDays).map((value: any) => parseInt(value)),
-                            // color: '#785eff',
-                        },
-                        {
-                            name: 'Hotel',
-                            data: Object.values(HotelDays).map((value: any) => parseInt(value)),
-                            // color: '#a594ff',
-                        },
-                        {
-                            name: 'Flight',
-                            data: Object.values(FlightDays).map((value: any) => parseInt(value)),
-                            // color: '#8f79ff',
-                        },
-                    ];
+                const categories9 = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 
-                    const chartData3 = {
-                        options: {
-                            chart: {
-                                type: 'bar',
-                            },
-                            xaxis: {
-                                categories: categories9,
-                            },
-                            dataLabels: {
-                                enabled: false,
-                            },
-                        },
-                        series: seriesData3,
-                    };
+                const seriesData3 = [
+                    {
+                        name: 'Taxi',
+                        data: Object.values(taxiDays).map((value: any) => parseInt(value)),
+                        // color: '#644ed4',
+                    },
+                    {
+                        name: 'Bus',
+                        data: Object.values(BusDays).map((value: any) => parseInt(value)),
+                        // color: '#bcafff',
+                    },
+                    {
+                        name: 'Train',
+                        data: Object.values(TrainDays).map((value: any) => parseInt(value)),
+                        // color: '#785eff',
+                    },
+                    {
+                        name: 'Hotel',
+                        data: Object.values(HotelDays).map((value: any) => parseInt(value)),
+                        // color: '#a594ff',
+                    },
+                    {
+                        name: 'Flight',
+                        data: Object.values(FlightDays).map((value: any) => parseInt(value)),
+                        // color: '#8f79ff',
+                    },
+                ];
 
-                    setChartData3(chartData3);
-                
+                const chartData3 = {
+                    options: {
+                        chart: {
+                            type: 'bar',
+                        },
+                        xaxis: {
+                            categories: categories9,
+                        },
+                        dataLabels: {
+                            enabled: false,
+                        },
+                    },
+                    series: seriesData3,
+                };
+
+                setChartData3(chartData3);
 
                 const totalAssBookingAmount: { assessment_code: string; total_ass_bookings_amount: string }[] = data.response.totalAssBookingAmount;
                 if (totalAssBookingAmount && totalAssBookingAmount.length > 0) {
@@ -1099,74 +1088,73 @@ const dashborad: React.FC = () => {
 
     return (
         <div>
-            
-                <div className="panel">
-                    <div className="grid grid lg:grid-cols-4 sm:grid-cols-4 md:grid-cols- ">
-                        <div className="mb-5 flex items-center justify-center width-adjustment">
-                            <div className="h-full w-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none p-5">
-                                <div className="flex justify-between mb-5">
-                                    <h6 className="text-black font-semibold text-sm text-base dark:text-white-light flex tems-center justify-center">Total Active Users</h6>
-                                    <span className="text-lg font-bold color-text">{card}</span>
-                                </div>
-                            </div>
-                        </div>
-                        <div className="mb-5 flex items-center justify-center width-adjustment">
-                            <div className="h-full w-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none p-5">
-                                <div className="flex justify-between mb-5">
-                                    <h6 className="text-black font-semibold text-sm text-base dark:text-white-light flex tems-center justify-center">Total Bookings Done</h6>
-                                    <span className="text-lg font-bold color-text">{card2}</span>
-                                </div>
-                            </div>
-                        </div>
-                        <div className="mb-5 flex items-center justify-center width-adjustment">
-                            <div className="h-full w-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none p-5">
-                                <div className="flex justify-between mb-5">
-                                    <h6 className="text-black font-semibold text-sm text-base dark:text-white-light flex tems-center justify-center">Upcoming Trips</h6>
-                                    <span className="text-lg font-bold color-text">{card3}</span>
-                                </div>
-                            </div>
-                        </div>
-                        <div className="mb-5 flex items-center justify-center width-adjustment">
-                            <div className="h-full w-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none p-5">
-                                <div className="flex justify-between mb-5">
-                                    <h6 className="text-black font-semibold text-sm text-base dark:text-white-light flex tems-center justify-center">Bookings - Pending</h6>
-                                    <span className="text-lg font-bold color-text">{card4}</span>
-                                </div>
+            <div className="panel">
+                <div className="grid grid lg:grid-cols-4 sm:grid-cols-4 md:grid-cols- ">
+                    <div className="mb-5 flex items-center justify-center width-adjustment">
+                        <div className="h-full w-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none p-5">
+                            <div className="flex justify-between mb-5">
+                                <h6 className="text-black font-semibold text-sm text-base dark:text-white-light flex tems-center justify-center">Total Active Users</h6>
+                                <span className="text-lg font-bold color-text">{card}</span>
                             </div>
                         </div>
                     </div>
-
-                    <div>
-                        <h5 className="text-lg text-center mb-2"> {inputValues.year && `Booking Analytics (FY ${inputValues.year}-${parseInt(inputValues.year) + 1})`}</h5>
-                        <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5 mt-6 w-full">
-                            <div className="ltr:ml-auto rtl:mr-auto w-20">
-                                <select
-                                    id="year"
-                                    className="form-select text-white-dark"
-                                    value={inputValues.year}
-                                    // {...register('busPriority_1', { required: ' Select Bus Priority' })}
-                                    onChange={(e) => handleInputChange('year', e.target.value)}
-                                    // onBlur={() => handleInputBlur('year')}
-                                    required
-                                >
-                                    <option value="2025">2025</option>
-                                    <option value="2024">2024</option>
-                                    <option value="2023">2023</option>
-                                    <option value="2022">2022</option>
-                                    <option value="2021">2021</option>
-                                    <option value="2020">2020</option>
-
-                                    {/* <option value="2024">2024</option> */}
-                                </select>
+                    <div className="mb-5 flex items-center justify-center width-adjustment">
+                        <div className="h-full w-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none p-5">
+                            <div className="flex justify-between mb-5">
+                                <h6 className="text-black font-semibold text-sm text-base dark:text-white-light flex tems-center justify-center">Total Bookings Done</h6>
+                                <span className="text-lg font-bold color-text">{card2}</span>
                             </div>
                         </div>
-                        {/* <span className="badge bg-primary/10 text-primary py-1.5 dark:bg-primary dark:text-white">IN PROGRESS</span> */}
                     </div>
-                    {loading ? ( // Display loader if loading state is true
-            <div className="loader custom-loader item-center justify-center">
-                <IconLoader className="w-full h-12 animate-[spin_2s_linear_infinite] inline-block align-middle ltr:ml-2 rtl:mr-2 shrink-0" />
-            </div>
-        ) : (
+                    <div className="mb-5 flex items-center justify-center width-adjustment">
+                        <div className="h-full w-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none p-5">
+                            <div className="flex justify-between mb-5">
+                                <h6 className="text-black font-semibold text-sm text-base dark:text-white-light flex tems-center justify-center">Upcoming Trips</h6>
+                                <span className="text-lg font-bold color-text">{card3}</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div className="mb-5 flex items-center justify-center width-adjustment">
+                        <div className="h-full w-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none p-5">
+                            <div className="flex justify-between mb-5">
+                                <h6 className="text-black font-semibold text-sm text-base dark:text-white-light flex tems-center justify-center">Bookings - Pending</h6>
+                                <span className="text-lg font-bold color-text">{card4}</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div>
+                    <h5 className="text-lg text-center mb-2"> {inputValues.year && `Booking Analytics (FY ${inputValues.year}-${parseInt(inputValues.year) + 1})`}</h5>
+                    <div className="flex md:items-center md:flex-row flex-col mb-5 gap-5 mt-6 w-full">
+                        <div className="ltr:ml-auto rtl:mr-auto w-20">
+                            <select
+                                id="year"
+                                className="form-select text-white-dark"
+                                value={inputValues.year}
+                                // {...register('busPriority_1', { required: ' Select Bus Priority' })}
+                                onChange={(e) => handleInputChange('year', e.target.value)}
+                                // onBlur={() => handleInputBlur('year')}
+                                required
+                            >
+                                <option value="2025">2025</option>
+                                <option value="2024">2024</option>
+                                <option value="2023">2023</option>
+                                <option value="2022">2022</option>
+                                <option value="2021">2021</option>
+                                <option value="2020">2020</option>
+
+                                {/* <option value="2024">2024</option> */}
+                            </select>
+                        </div>
+                    </div>
+                    {/* <span className="badge bg-primary/10 text-primary py-1.5 dark:bg-primary dark:text-white">IN PROGRESS</span> */}
+                </div>
+                {loading ? ( // Display loader if loading state is true
+                    <div className="loader custom-loader item-center justify-center">
+                        <IconLoader className="w-full h-12 animate-[spin_2s_linear_infinite] inline-block align-middle ltr:ml-2 rtl:mr-2 shrink-0" />
+                    </div>
+                ) : (
                     <div className="grid grid lg:grid-cols-2 md:grid-cols-2 justify-center">
                         <div className="mb-5 flex items-center justify-center width-adjustment">
                             <div className="w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none">
@@ -1188,7 +1176,6 @@ const dashborad: React.FC = () => {
                                             },
                                             colors: barChartColors,
                                         }}
-                                        
                                         series={chartData2.series}
                                         type="bar"
                                         // width="auto"
@@ -1203,7 +1190,7 @@ const dashborad: React.FC = () => {
                                 <h6 className="font-bold mt-2 text-xs text-center">Breakup Of Booking Amount</h6>
                                 {/* <ReactApexChart series={pieChart.series} options={pieChart.options} className="rounded-lg bg-white dark:bg-black overflow-hidden" type="pie" height={350} /> */}
                                 {pieData && pieData.series.length > 0 ? (
-                                    <ReactApexChart key="pieData"  options={{ ...pieData.options, chart: { ...pieData.options.chart, type: 'pie' } }} series={pieData.series} type="pie" height="250" />
+                                    <ReactApexChart key="pieData" options={{ ...pieData.options, chart: { ...pieData.options.chart, type: 'pie' } }} series={pieData.series} type="pie" height="250" />
                                 ) : (
                                     <p className="text-center get-text-middle" style={{ height: '250px' }}>
                                         No data found
@@ -1211,19 +1198,20 @@ const dashborad: React.FC = () => {
                                 )}
                             </div>
                         </div>
-                    </div> )}
-                    {loading ? ( // Display loader if loading state is true
-            <div className="loader custom-loader item-center justify-center">
-                <IconLoader className="w-full h-12 animate-[spin_2s_linear_infinite] inline-block align-middle ltr:ml-2 rtl:mr-2 shrink-0" />
-            </div>
-        ) : (
+                    </div>
+                )}
+                {loading ? ( // Display loader if loading state is true
+                    <div className="loader custom-loader item-center justify-center">
+                        <IconLoader className="w-full h-12 animate-[spin_2s_linear_infinite] inline-block align-middle ltr:ml-2 rtl:mr-2 shrink-0" />
+                    </div>
+                ) : (
                     <div className="grid grid lg:grid-cols-3 md:grid-cols-3  sm:grid-cols-3 justify-center">
                         <div className="mb-5 flex items-center justify-center width-adjustment">
                             <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none">
                                 <h6 className="font-bold mt-2 text-xs text-center">
                                     {inputValues.year && `Number of Room Nights Per Month (FY ${inputValues.year}-${parseInt(inputValues.year) + 1})`}
                                 </h6>
-                               
+
                                 {chartData && (
                                     <ReactApexChart
                                         options={{
@@ -1236,7 +1224,7 @@ const dashborad: React.FC = () => {
                                             dataLabels: {
                                                 enabled: false,
                                             },
-                                            colors:barChartColors,
+                                            colors: barChartColors,
                                         }}
                                         series={chartData.series}
                                         type="bar"
@@ -1250,8 +1238,14 @@ const dashborad: React.FC = () => {
                             <div className="w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none">
                                 <h6 className="font-bold mt-2 text-xs text-center">State-Wise Hotel Booking</h6>
 
-                                {pieData2 && pieData2.series.length>0 ? (
-                                    <ReactApexChart key="pieData2"  options={{ ...pieData2.options, chart: { ...pieData2.options.chart, type: 'pie' } }} series={pieData2.series} type="pie" height="250" />
+                                {pieData2 && pieData2.series.length > 0 ? (
+                                    <ReactApexChart
+                                        key="pieData2"
+                                        options={{ ...pieData2.options, chart: { ...pieData2.options.chart, type: 'pie' } }}
+                                        series={pieData2.series}
+                                        type="pie"
+                                        height="250"
+                                    />
                                 ) : (
                                     <p className="text-center get-text-middle" style={{ height: '250px' }}>
                                         No data found
@@ -1262,9 +1256,15 @@ const dashborad: React.FC = () => {
                         <div className="mb-5 flex items-center justify-center width-adjustment">
                             <div className="w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none">
                                 <h6 className="font-bold mt-2 text-xs text-center">State-Wise Taxi Booking</h6>
-                               
+
                                 {pieData3 && pieData3.series.length > 0 ? (
-                                    <ReactApexChart key="pieData3" options={{ ...pieData3.options, chart: { ...pieData3.options.chart, type: 'pie' } }} series={pieData3.series} type="pie" height="250" />
+                                    <ReactApexChart
+                                        key="pieData3"
+                                        options={{ ...pieData3.options, chart: { ...pieData3.options.chart, type: 'pie' } }}
+                                        series={pieData3.series}
+                                        type="pie"
+                                        height="250"
+                                    />
                                 ) : (
                                     <p className="text-center get-text-middle" style={{ height: '250px' }}>
                                         No data found
@@ -1272,19 +1272,26 @@ const dashborad: React.FC = () => {
                                 )}
                             </div>
                         </div>
-                    </div>  )}
-                    {loading ? ( // Display loader if loading state is true
-            <div className="loader custom-loader item-center justify-center">
-                <IconLoader className="w-full h-12 animate-[spin_2s_linear_infinite] inline-block align-middle ltr:ml-2 rtl:mr-2 shrink-0" />
-            </div>
-        ) : (
+                    </div>
+                )}
+                {loading ? ( // Display loader if loading state is true
+                    <div className="loader custom-loader item-center justify-center">
+                        <IconLoader className="w-full h-12 animate-[spin_2s_linear_infinite] inline-block align-middle ltr:ml-2 rtl:mr-2 shrink-0" />
+                    </div>
+                ) : (
                     <div className="grid grid lg:grid-cols-3 md:grid-cols-3  sm:grid-cols-3 justify-center">
                         <div className="mb-5 flex items-center justify-center width-adjustment">
                             <div className="w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none">
                                 <h6 className="font-bold mt-2 text-xs ml-2">Route-Wise Flight Booking</h6>
-                              
+
                                 {pieData4 && pieData4.series.length > 0 ? (
-                                    <ReactApexChart key="pieData4"  options={{ ...pieData4.options, chart: { ...pieData4.options.chart, type: 'pie' } }} series={pieData4.series} type="pie" height="250" />
+                                    <ReactApexChart
+                                        key="pieData4"
+                                        options={{ ...pieData4.options, chart: { ...pieData4.options.chart, type: 'pie' } }}
+                                        series={pieData4.series}
+                                        type="pie"
+                                        height="250"
+                                    />
                                 ) : (
                                     <p className="text-center get-text-middle" style={{ height: '250px' }}>
                                         No data found
@@ -1295,9 +1302,15 @@ const dashborad: React.FC = () => {
                         <div className="mb-5 flex items-center justify-center width-adjustment">
                             <div className="w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none">
                                 <h6 className="font-bold mt-2 text-xs ml-2">Route-Wise Bus Booking</h6>
-                               
+
                                 {pieData5 && pieData5.series.length > 0 ? (
-                                    <ReactApexChart key="pieData5"  options={{ ...pieData5.options, chart: { ...pieData5.options.chart, type: 'pie' } }} series={pieData5.series} type="pie" height="250" />
+                                    <ReactApexChart
+                                        key="pieData5"
+                                        options={{ ...pieData5.options, chart: { ...pieData5.options.chart, type: 'pie' } }}
+                                        series={pieData5.series}
+                                        type="pie"
+                                        height="250"
+                                    />
                                 ) : (
                                     <p className="text-center get-text-middle" style={{ height: '250px' }}>
                                         No data found
@@ -1308,9 +1321,15 @@ const dashborad: React.FC = () => {
                         <div className="mb-5 flex items-center justify-center width-adjustment">
                             <div className="w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none">
                                 <h6 className="font-bold mt-2 text-xs ml-2 ">Route-Wise Train Booking</h6>
-                               
+
                                 {pieData6 && pieData6.series.length > 0 ? (
-                                    <ReactApexChart key="pieData6"  options={{ ...pieData6.options, chart: { ...pieData6.options.chart, type: 'pie' } }} series={pieData6.series} type="pie" height="250" />
+                                    <ReactApexChart
+                                        key="pieData6"
+                                        options={{ ...pieData6.options, chart: { ...pieData6.options.chart, type: 'pie' } }}
+                                        series={pieData6.series}
+                                        type="pie"
+                                        height="250"
+                                    />
                                 ) : (
                                     <p className="text-center get-text-middle" style={{ height: '250px' }}>
                                         No data found
@@ -1318,140 +1337,142 @@ const dashborad: React.FC = () => {
                                 )}
                             </div>
                         </div>
-                    </div>  )}
-                    
-                    {loading ? ( // Display loader if loading state is true
-            <div className="loader custom-loader item-center justify-center">
-                <IconLoader className="w-full h-12 animate-[spin_2s_linear_infinite] inline-block align-middle ltr:ml-2 rtl:mr-2 shrink-0" />
-            </div>
-        ) : (
-            
-            
+                    </div>
+                )}
+
+                {loading ? ( // Display loader if loading state is true
+                    <div className="loader custom-loader item-center justify-center">
+                        <IconLoader className="w-full h-12 animate-[spin_2s_linear_infinite] inline-block align-middle ltr:ml-2 rtl:mr-2 shrink-0" />
+                    </div>
+                ) : (
                     <div className="grid grid lg:grid-cols-2 md:grid-cols-2  sm:grid-cols-2 justify-center">
                         {Admin_id && (
-                        <div className="mb-5 flex items-center justify-center width-adjustment">
-                            <div className="w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none">
-                                <h6 className="font-bold mt-2 text-xs text-center">
-                                    {inputValues.year && `Number of days between booking and actual check-in/Departure Date (FY ${inputValues.year}-${parseInt(inputValues.year) + 1})`}
-                                </h6>
-                                
-                                {chartData3 && (
-                                    <ReactApexChart
-                                        options={{
-                                            chart: {
-                                                type: 'bar', // Set the chart type to 'bar'
-                                            },
-                                            xaxis: {
-                                                categories: chartData3.options.xaxis.categories,
-                                            },
-                                            dataLabels: {
-                                                enabled: false,
-                                            },
-                                            colors : barChartColors,
-                                        }}
-                                        series={chartData3.series}
-                                        
-                                        type="bar"
-                                        // width="auto"
-                                        height="250"
-                                    />
-                                )}
+                            <div className="mb-5 flex items-center justify-center width-adjustment">
+                                <div className="w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none">
+                                    <h6 className="font-bold mt-2 text-xs text-center">
+                                        {inputValues.year && `Number of days between booking and actual check-in/Departure Date (FY ${inputValues.year}-${parseInt(inputValues.year) + 1})`}
+                                    </h6>
+
+                                    {chartData3 && (
+                                        <ReactApexChart
+                                            options={{
+                                                chart: {
+                                                    type: 'bar', // Set the chart type to 'bar'
+                                                },
+                                                xaxis: {
+                                                    categories: chartData3.options.xaxis.categories,
+                                                },
+                                                dataLabels: {
+                                                    enabled: false,
+                                                },
+                                                colors: barChartColors,
+                                            }}
+                                            series={chartData3.series}
+                                            type="bar"
+                                            // width="auto"
+                                            height="250"
+                                        />
+                                    )}
+                                </div>
                             </div>
-                        </div>
                         )}
                         {Admin_id && (
-
-                        <div className="mb-5 flex items-center justify-center width-adjustment">
-                        <div className="h-full w-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none">
-                            <h6 className="font-bold mt-2 text-xs text-center">Assessment Wise Booking Amount</h6>
-                            {pieData7 && pieData7.series.length > 0 && pieData7.series.some((value) => value > 0) ? (
-                            <ReactApexChart
-                            key="pieData7" 
-                                options={{ ...pieData7.options, chart: { ...pieData7.options.chart, type: 'pie' } }}
-                                series={pieData7.series}
-                                type="pie"
-                                height="250"
-                            />
-                            ) : (
-                            <p className="text-center get-text-middle" style={{ height: '250px' }}>
-                                No data available
-                            </p>
-                            )}
-                        </div>
-                        </div>
+                            <div className="mb-5 flex items-center justify-center width-adjustment">
+                                <div className="h-full w-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none">
+                                    <h6 className="font-bold mt-2 text-xs text-center">Assessment Wise Booking Amount</h6>
+                                    {pieData7 && pieData7.series.length > 0 && pieData7.series.some((value) => value > 0) ? (
+                                        <ReactApexChart
+                                            key="pieData7"
+                                            options={{ ...pieData7.options, chart: { ...pieData7.options.chart, type: 'pie' } }}
+                                            series={pieData7.series}
+                                            type="pie"
+                                            height="250"
+                                        />
+                                    ) : (
+                                        <p className="text-center get-text-middle" style={{ height: '250px' }}>
+                                            No data available
+                                        </p>
+                                    )}
+                                </div>
+                            </div>
                         )}
-
-
-                    </div>  )}
-                    {loading ? ( // Display loader if loading state is true
-            <div className="loader custom-loader item-center justify-center">
-                <IconLoader className="w-full h-12 animate-[spin_2s_linear_infinite] inline-block align-middle ltr:ml-2 rtl:mr-2 shrink-0" />
-            </div>
-        ) : (
-          
+                    </div>
+                )}
+                {loading ? ( // Display loader if loading state is true
+                    <div className="loader custom-loader item-center justify-center">
+                        <IconLoader className="w-full h-12 animate-[spin_2s_linear_infinite] inline-block align-middle ltr:ml-2 rtl:mr-2 shrink-0" />
+                    </div>
+                ) : (
                     <div className="grid grid lg:grid-cols-3 md:grid-cols-3  sm:grid-cols-3 justify-center">
                         {Admin_id && (
-                        <div className="mb-5 flex items-center justify-center width-adjustment">
-                            <div className="h-full w-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none">
-                                <h6 className="font-bold mt-2 text-xs ml-2">Assessment Wise Total Bus Booking Amount</h6>
+                            <div className="mb-5 flex items-center justify-center width-adjustment">
+                                <div className="h-full w-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none">
+                                    <h6 className="font-bold mt-2 text-xs ml-2">Assessment Wise Total Bus Booking Amount</h6>
 
-                                {(pieData8 && pieData8.series.length > 0) || !!pieData8 ? (
-                                    <ReactApexChart key="pieData8" options={{ ...pieData8.options, chart: { ...pieData8.options.chart, type: 'pie' } }} series={pieData8.series} type="pie" height="250" />
-                                ) : (
-                                    <p className="text-center get-text-middle" style={{ height: '250px' }}>
-                                        No data available
-                                    </p>
-                                )}
+                                    {(pieData8 && pieData8.series.length > 0) || !!pieData8 ? (
+                                        <ReactApexChart
+                                            key="pieData8"
+                                            options={{ ...pieData8.options, chart: { ...pieData8.options.chart, type: 'pie' } }}
+                                            series={pieData8.series}
+                                            type="pie"
+                                            height="250"
+                                        />
+                                    ) : (
+                                        <p className="text-center get-text-middle" style={{ height: '250px' }}>
+                                            No data available
+                                        </p>
+                                    )}
+                                </div>
                             </div>
-                        </div>
                         )}
                         {Admin_id && (
-                        <div className="mb-5 flex items-center justify-center width-adjustment">
-                            <div className="h-full w-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none">
-                                <h6 className="font-bold mt-2 text-xs ml-2">Assessment Wise Total Train Booking Amount</h6>
-                              
-                                {!!pieData9 && pieData9.series.length > 0 ?  (
-                                    <ReactApexChart
-                                    key="pieData9" 
-                                        options={{ ...pieData9.options, chart: { ...pieData9.options.chart, type: 'pie' } }}
-                                        series={pieData9.series}
-                                        type="pie"
-                                        // width="auto"
-                                        height="250"
-                                    />
-                                ) : (
-                                    <p className="text-center get-text-middle" style={{ height: '250px' }}>
-                                        No data available
-                                    </p>
-                                )}
+                            <div className="mb-5 flex items-center justify-center width-adjustment">
+                                <div className="h-full w-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none">
+                                    <h6 className="font-bold mt-2 text-xs ml-2">Assessment Wise Total Train Booking Amount</h6>
+
+                                    {!!pieData9 && pieData9.series.length > 0 ? (
+                                        <ReactApexChart
+                                            key="pieData9"
+                                            options={{ ...pieData9.options, chart: { ...pieData9.options.chart, type: 'pie' } }}
+                                            series={pieData9.series}
+                                            type="pie"
+                                            // width="auto"
+                                            height="250"
+                                        />
+                                    ) : (
+                                        <p className="text-center get-text-middle" style={{ height: '250px' }}>
+                                            No data available
+                                        </p>
+                                    )}
+                                </div>
                             </div>
-                        </div>
-                        )} 
-                        {Admin_id && (
-                        <div className="mb-5 flex items-center justify-center width-adjustment">
-                            <div className="h-full w-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none">
-                                <h6 className="font-bold mt-2 text-xs ml-2">Assesment wise Total Hotel Booking Amount</h6>
-                               
-                                {pieData10 && pieData10.series.length > 0 ? (
-                                    <ReactApexChart
-                                    key="pieData10" 
-                                        options={{ ...pieData10.options, chart: { ...pieData10.options.chart, type: 'pie' } }}
-                                        series={pieData10.series}
-                                        type="pie"
-                                        // width="100"
-                                        height="250"
-                                    />
-                                ) : (
-                                    <p className="text-center get-text-middle" style={{ height: '250px' }}>
-                                        No data available
-                                    </p>
-                                )}
-                            </div>
-                        </div>
                         )}
-                    </div>  )}
-                            
-                    {/* {loading ? ( // Display loader if loading state is true
+                        {Admin_id && (
+                            <div className="mb-5 flex items-center justify-center width-adjustment">
+                                <div className="h-full w-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none">
+                                    <h6 className="font-bold mt-2 text-xs ml-2">Assesment wise Total Hotel Booking Amount</h6>
+
+                                    {pieData10 && pieData10.series.length > 0 ? (
+                                        <ReactApexChart
+                                            key="pieData10"
+                                            options={{ ...pieData10.options, chart: { ...pieData10.options.chart, type: 'pie' } }}
+                                            series={pieData10.series}
+                                            type="pie"
+                                            // width="100"
+                                            height="250"
+                                        />
+                                    ) : (
+                                        <p className="text-center get-text-middle" style={{ height: '250px' }}>
+                                            No data available
+                                        </p>
+                                    )}
+                                </div>
+                            </div>
+                        )}
+                    </div>
+                )}
+
+                {/* {loading ? ( // Display loader if loading state is true
             <div className="loader custom-loader item-center justify-center">
                 <IconLoader className="w-full h-12 animate-[spin_2s_linear_infinite] inline-block align-middle ltr:ml-2 rtl:mr-2 shrink-0" />
             </div>
@@ -1846,8 +1867,7 @@ const dashborad: React.FC = () => {
                             </div>
                         </div>
                     </div>   */}
-                </div>
-            
+            </div>
         </div>
     );
 };

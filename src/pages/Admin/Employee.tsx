@@ -117,13 +117,14 @@ const Employee: React.FC = () => {
     const has_reporting_manager = localStorage.getItem(`${currentRole}_has_reporting_manager`) || "";
     const admin_id = localStorage.getItem(`${currentRole}_admin_id`) || "";
     const storedThemeColor = localStorage.getItem(`${currentRole}_colors`);
-    
+        const defaultFont = 'Nunito, sans-serif';
+    const font_family = localStorage.getItem(`${currentRole}_fontfamily`) || defaultFont;
     if (storedThemeColor) {
         const themeColor = JSON.parse(storedThemeColor);
         document.documentElement.style.setProperty('--variable--body--maincolor', themeColor.Body["main color"]);
         document.documentElement.style.setProperty('--variable--body--text2', themeColor.Body["textColor2"]);
         document.documentElement.style.setProperty('--variable--body--hovercolor', themeColor.Body["Hover-color"]);
-        document.documentElement.style.setProperty('--variable--fontFamily', JSON.stringify(themeColor.Body["font_family"]));
+        document.documentElement.style.setProperty('--variable--fontFamily',font_family);
     }
     const [inputValues, setInputValues] = useState<InputState>({
         people_name: '',

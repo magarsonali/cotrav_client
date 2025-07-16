@@ -192,7 +192,6 @@ const TCSlogin = () => {
         }
     }, [otpExpiration]);
 
-
     const handleLogin = async (event: any) => {
         event.preventDefault();
         // console.log(password)
@@ -310,7 +309,6 @@ const TCSlogin = () => {
                     // setSelectUser(true);
                     // console.log(responseData.error)
                 }
-
             } else {
                 const currentTime = Date.now();
 
@@ -348,7 +346,6 @@ const TCSlogin = () => {
                 } else {
                     setError('OTP incorrect');
                 }
-
             }
         }
     };
@@ -469,7 +466,6 @@ const TCSlogin = () => {
                     // setSelectUser(true);
                     // console.log(responseData.error)
                 }
-
             } else {
                 const currentTime = Date.now();
 
@@ -507,7 +503,6 @@ const TCSlogin = () => {
                 } else {
                     setError('OTP incorrect');
                 }
-
             }
         }
     };
@@ -518,7 +513,11 @@ const TCSlogin = () => {
     };
     // console.log(validationCode);
     const navigateToDashboard = (roleName: string, roleData: any) => {
+            const defaultFont = 'Nunito, sans-serif';
+                const selectedFont = roleData.font_family && roleData.font_family.trim() !== '' ? roleData.font_family : defaultFont;
+
         switch (roleName) {
+            
             case 'Employee':
                 localStorage.setItem('selectedRoute', '/Employee/Dashboard');
                 localStorage.setItem('access_token', roleData.access_token);
@@ -571,23 +570,25 @@ const TCSlogin = () => {
                 localStorage.setItem('customer_care', roleData.customer_care);
                 localStorage.setItem('employee_web_logo', roleData.website_logo);
                 localStorage.setItem('employee_colors', JSON.stringify(roleData.colors));
-                document.documentElement.style.setProperty('--variable-header-bgcolor', JSON.stringify(roleData.colors.header["Background-color"]));
-                document.documentElement.style.setProperty('--variable--header--hovercolor', JSON.stringify(roleData.colors.header["hover-color"]));
-                document.documentElement.style.setProperty('--variable--body--maincolor', roleData.colors.Body["main color"]);
-                document.documentElement.style.setProperty('--variable--body--hovercolor', JSON.stringify(roleData.colors.Body["Hover-color"]));
-                document.documentElement.style.setProperty('--variable--body--text1', JSON.stringify(roleData.colors.Body["textColor"]));
-                document.documentElement.style.setProperty('--variable--body--text2', JSON.stringify(roleData.colors.Body["textColor2"]));
-                document.documentElement.style.setProperty('--variable--header--text2', JSON.stringify(roleData.colors.Body["textColor2"]));
-                document.documentElement.style.setProperty('--variable--header--hovercolor', JSON.stringify(roleData.colors.header["hover-color"]));
-                document.documentElement.style.setProperty('--variable--footer-maincolor', JSON.stringify(roleData.colors.footerContent["mainColor"]));
-                document.documentElement.style.setProperty('--variable--footer-text', JSON.stringify(roleData.colors.footerContent["textColor"]));
-                document.documentElement.style.setProperty('--variable--footer-text2', JSON.stringify(roleData.colors.footerContent["textColor2"]));
-                document.documentElement.style.setProperty('--variable--pie--shade1', JSON.stringify(roleData.colors.Pie_chart_color["shadeColor1"]));
-                document.documentElement.style.setProperty('--variable--pie--shade2', JSON.stringify(roleData.colors.Pie_chart_color["shadeColor2"]));
-                document.documentElement.style.setProperty('--variable--pie--shade3', JSON.stringify(roleData.colors.Pie_chart_color["shadeColor3"]));
-                document.documentElement.style.setProperty('--variable--pie--shade4', JSON.stringify(roleData.colors.Pie_chart_color["shadeColor4"]));
-                document.documentElement.style.setProperty('--variable--pie--shade5', JSON.stringify(roleData.colors.Pie_chart_color["shadeColor5"]));
-                document.documentElement.style.setProperty('--variable--fontFamily',JSON.stringify(roleData.colors.Pie_chart_color["font_family"]));
+                localStorage.setItem('employee_fontfamily', selectedFont);
+                document.documentElement.style.setProperty('--variable-header-bgcolor', JSON.stringify(roleData.colors.header['Background-color']));
+                document.documentElement.style.setProperty('--variable--header--hovercolor', JSON.stringify(roleData.colors.header['hover-color']));
+                document.documentElement.style.setProperty('--variable--body--maincolor', roleData.colors.Body['main color']);
+                document.documentElement.style.setProperty('--variable--body--hovercolor', JSON.stringify(roleData.colors.Body['Hover-color']));
+                document.documentElement.style.setProperty('--variable--body--text1', JSON.stringify(roleData.colors.Body['textColor']));
+                document.documentElement.style.setProperty('--variable--body--text2', JSON.stringify(roleData.colors.Body['textColor2']));
+                document.documentElement.style.setProperty('--variable--header--text2', JSON.stringify(roleData.colors.Body['textColor2']));
+                document.documentElement.style.setProperty('--variable--header--hovercolor', JSON.stringify(roleData.colors.header['hover-color']));
+                document.documentElement.style.setProperty('--variable--footer-maincolor', JSON.stringify(roleData.colors.footerContent['mainColor']));
+                document.documentElement.style.setProperty('--variable--footer-text', JSON.stringify(roleData.colors.footerContent['textColor']));
+                document.documentElement.style.setProperty('--variable--footer-text2', JSON.stringify(roleData.colors.footerContent['textColor2']));
+                document.documentElement.style.setProperty('--variable--pie--shade1', JSON.stringify(roleData.colors.Pie_chart_color['shadeColor1']));
+                document.documentElement.style.setProperty('--variable--pie--shade2', JSON.stringify(roleData.colors.Pie_chart_color['shadeColor2']));
+                document.documentElement.style.setProperty('--variable--pie--shade3', JSON.stringify(roleData.colors.Pie_chart_color['shadeColor3']));
+                document.documentElement.style.setProperty('--variable--pie--shade4', JSON.stringify(roleData.colors.Pie_chart_color['shadeColor4']));
+                document.documentElement.style.setProperty('--variable--pie--shade5', JSON.stringify(roleData.colors.Pie_chart_color['shadeColor5']));
+                // document.documentElement.style.setProperty('--variable--fontFamily', roleData.font_family);
+                document.documentElement.style.setProperty('--variable--fontFamily', selectedFont);
 
                 navigate('/Employee/Dashboard', { replace: true });
                 break;
@@ -635,23 +636,24 @@ const TCSlogin = () => {
                 localStorage.setItem('disclaimer', roleData.disclaimer);
                 localStorage.setItem('customer_care', roleData.customer_care);
                 localStorage.setItem('spoc_colors', JSON.stringify(roleData.colors));
-
-                document.documentElement.style.setProperty('--variable-header-bgcolor', JSON.stringify(roleData.colors.header["Background-color"]));
-                document.documentElement.style.setProperty('--variable--header--hovercolor', JSON.stringify(roleData.colors.header["hover-color"]));
-                document.documentElement.style.setProperty('--variable--body--maincolor', JSON.stringify(roleData.colors.Body["main color"]));
-                document.documentElement.style.setProperty('--variable--body--hovercolor', JSON.stringify(roleData.colors.Body["Hover-color"]));
-                document.documentElement.style.setProperty('--variable--body--text1', JSON.stringify(roleData.colors.Body["textColor"]));
-                document.documentElement.style.setProperty('--variable--header--text2', JSON.stringify(roleData.colors.Body["textColor2"]));
-                document.documentElement.style.setProperty('--variable--header--hovercolor', JSON.stringify(roleData.colors.header["hover-color"]));
-                document.documentElement.style.setProperty('--variable--footer-maincolor', JSON.stringify(roleData.colors.footerContent["mainColor"]));
-                document.documentElement.style.setProperty('--variable--footer-text', JSON.stringify(roleData.colors.footerContent["textColor"]));
-                document.documentElement.style.setProperty('--variable--footer-text2', JSON.stringify(roleData.colors.footerContent["textColor2"]));
-                document.documentElement.style.setProperty('--variable--pie-shade1', JSON.stringify(roleData.colors.Pie_chart_color["shadeColor1"]));
-                document.documentElement.style.setProperty('--variable--pie-shade2', JSON.stringify(roleData.colors.Pie_chart_color["shadeColor2"]));
-                document.documentElement.style.setProperty('--variable--pie-shade3', JSON.stringify(roleData.colors.Pie_chart_color["shadeColor3"]));
-                document.documentElement.style.setProperty('--variable--pie-shade4', JSON.stringify(roleData.colors.Pie_chart_color["shadeColor4"]));
-                document.documentElement.style.setProperty('--variable--pie-shade5', JSON.stringify(roleData.colors.Pie_chart_color["shadeColor5"]));
-                document.documentElement.style.setProperty('--variable--fontFamily',JSON.stringify(roleData.colors.Pie_chart_color["font_family"]));
+                localStorage.setItem('spoc_fontfamily', selectedFont);
+                document.documentElement.style.setProperty('--variable-header-bgcolor', JSON.stringify(roleData.colors.header['Background-color']));
+                document.documentElement.style.setProperty('--variable--header--hovercolor', JSON.stringify(roleData.colors.header['hover-color']));
+                document.documentElement.style.setProperty('--variable--body--maincolor', JSON.stringify(roleData.colors.Body['main color']));
+                document.documentElement.style.setProperty('--variable--body--hovercolor', JSON.stringify(roleData.colors.Body['Hover-color']));
+                document.documentElement.style.setProperty('--variable--body--text1', JSON.stringify(roleData.colors.Body['textColor']));
+                document.documentElement.style.setProperty('--variable--header--text2', JSON.stringify(roleData.colors.Body['textColor2']));
+                document.documentElement.style.setProperty('--variable--header--hovercolor', JSON.stringify(roleData.colors.header['hover-color']));
+                document.documentElement.style.setProperty('--variable--footer-maincolor', JSON.stringify(roleData.colors.footerContent['mainColor']));
+                document.documentElement.style.setProperty('--variable--footer-text', JSON.stringify(roleData.colors.footerContent['textColor']));
+                document.documentElement.style.setProperty('--variable--footer-text2', JSON.stringify(roleData.colors.footerContent['textColor2']));
+                document.documentElement.style.setProperty('--variable--pie-shade1', JSON.stringify(roleData.colors.Pie_chart_color['shadeColor1']));
+                document.documentElement.style.setProperty('--variable--pie-shade2', JSON.stringify(roleData.colors.Pie_chart_color['shadeColor2']));
+                document.documentElement.style.setProperty('--variable--pie-shade3', JSON.stringify(roleData.colors.Pie_chart_color['shadeColor3']));
+                document.documentElement.style.setProperty('--variable--pie-shade4', JSON.stringify(roleData.colors.Pie_chart_color['shadeColor4']));
+                document.documentElement.style.setProperty('--variable--pie-shade5', JSON.stringify(roleData.colors.Pie_chart_color['shadeColor5']));
+                // document.documentElement.style.setProperty('--variable--fontFamily', roleData.font_family);
+                document.documentElement.style.setProperty('--variable--fontFamily', selectedFont);
 
                 navigate('/Spoc/Dashboard', { replace: true });
                 break;
@@ -677,23 +679,24 @@ const TCSlogin = () => {
                 localStorage.setItem('disclaimer', roleData.disclaimer);
                 localStorage.setItem('customer_care', roleData.customer_care);
                 localStorage.setItem('approver1_colors', JSON.stringify(roleData.colors));
-
-                document.documentElement.style.setProperty('--variable-header-bgcolor', JSON.stringify(roleData.colors.header["Background-color"]));
-                document.documentElement.style.setProperty('--variable--header--hovercolor', JSON.stringify(roleData.colors.header["hover-color"]));
-                document.documentElement.style.setProperty('--variable--body--maincolor', JSON.stringify(roleData.colors.Body["main color"]));
-                document.documentElement.style.setProperty('--variable--body--hovercolor', JSON.stringify(roleData.colors.Body["Hover-color"]));
-                document.documentElement.style.setProperty('--variable--body--text1', JSON.stringify(roleData.colors.Body["textColor"]));
-                document.documentElement.style.setProperty('--variable--header--text2', JSON.stringify(roleData.colors.Body["textColor2"]));
-                document.documentElement.style.setProperty('--variable--header--hovercolor', JSON.stringify(roleData.colors.header["hover-color"]));
-                document.documentElement.style.setProperty('--variable--footer-maincolor', JSON.stringify(roleData.colors.footerContent["mainColor"]));
-                document.documentElement.style.setProperty('--variable--footer-text', JSON.stringify(roleData.colors.footerContent["textColor"]));
-                document.documentElement.style.setProperty('--variable--footer-text2', JSON.stringify(roleData.colors.footerContent["textColor2"]));
-                document.documentElement.style.setProperty('--variable--pie-shade1', JSON.stringify(roleData.colors.Pie_chart_color["shadeColor1"]));
-                document.documentElement.style.setProperty('--variable--pie-shade2', JSON.stringify(roleData.colors.Pie_chart_color["shadeColor2"]));
-                document.documentElement.style.setProperty('--variable--pie-shade3', JSON.stringify(roleData.colors.Pie_chart_color["shadeColor3"]));
-                document.documentElement.style.setProperty('--variable--pie-shade4', JSON.stringify(roleData.colors.Pie_chart_color["shadeColor4"]));
-                document.documentElement.style.setProperty('--variable--pie-shade5', JSON.stringify(roleData.colors.Pie_chart_color["shadeColor5"]));
-                document.documentElement.style.setProperty('--variable--fontFamily',JSON.stringify(roleData.colors.Pie_chart_color["font_family"]));
+                localStorage.setItem('approver1_fontfamily', selectedFont);
+                document.documentElement.style.setProperty('--variable-header-bgcolor', JSON.stringify(roleData.colors.header['Background-color']));
+                document.documentElement.style.setProperty('--variable--header--hovercolor', JSON.stringify(roleData.colors.header['hover-color']));
+                document.documentElement.style.setProperty('--variable--body--maincolor', JSON.stringify(roleData.colors.Body['main color']));
+                document.documentElement.style.setProperty('--variable--body--hovercolor', JSON.stringify(roleData.colors.Body['Hover-color']));
+                document.documentElement.style.setProperty('--variable--body--text1', JSON.stringify(roleData.colors.Body['textColor']));
+                document.documentElement.style.setProperty('--variable--header--text2', JSON.stringify(roleData.colors.Body['textColor2']));
+                document.documentElement.style.setProperty('--variable--header--hovercolor', JSON.stringify(roleData.colors.header['hover-color']));
+                document.documentElement.style.setProperty('--variable--footer-maincolor', JSON.stringify(roleData.colors.footerContent['mainColor']));
+                document.documentElement.style.setProperty('--variable--footer-text', JSON.stringify(roleData.colors.footerContent['textColor']));
+                document.documentElement.style.setProperty('--variable--footer-text2', JSON.stringify(roleData.colors.footerContent['textColor2']));
+                document.documentElement.style.setProperty('--variable--pie-shade1', JSON.stringify(roleData.colors.Pie_chart_color['shadeColor1']));
+                document.documentElement.style.setProperty('--variable--pie-shade2', JSON.stringify(roleData.colors.Pie_chart_color['shadeColor2']));
+                document.documentElement.style.setProperty('--variable--pie-shade3', JSON.stringify(roleData.colors.Pie_chart_color['shadeColor3']));
+                document.documentElement.style.setProperty('--variable--pie-shade4', JSON.stringify(roleData.colors.Pie_chart_color['shadeColor4']));
+                document.documentElement.style.setProperty('--variable--pie-shade5', JSON.stringify(roleData.colors.Pie_chart_color['shadeColor5']));
+                // document.documentElement.style.setProperty('--variable--fontFamily', roleData.font_family);
+                document.documentElement.style.setProperty('--variable--fontFamily', selectedFont);
 
                 navigate('/Approver1/Dashboard', { replace: true });
                 break;
@@ -719,23 +722,24 @@ const TCSlogin = () => {
                 localStorage.setItem('disclaimer', roleData.disclaimer);
                 localStorage.setItem('customer_care', roleData.customer_care);
                 localStorage.setItem('approver2_colors', JSON.stringify(roleData.colors));
-
-                document.documentElement.style.setProperty('--variable-header-bgcolor', JSON.stringify(roleData.colors.header["Background-color"]));
-                document.documentElement.style.setProperty('--variable--header--hovercolor', JSON.stringify(roleData.colors.header["hover-color"]));
-                document.documentElement.style.setProperty('--variable--body--maincolor', JSON.stringify(roleData.colors.Body["main color"]));
-                document.documentElement.style.setProperty('--variable--body--hovercolor', JSON.stringify(roleData.colors.Body["Hover-color"]));
-                document.documentElement.style.setProperty('--variable--body--text1', JSON.stringify(roleData.colors.Body["textColor"]));
-                document.documentElement.style.setProperty('--variable--header--text2', JSON.stringify(roleData.colors.Body["textColor2"]));
-                document.documentElement.style.setProperty('--variable--header--hovercolor', JSON.stringify(roleData.colors.header["hover-color"]));
-                document.documentElement.style.setProperty('--variable--footer-maincolor', JSON.stringify(roleData.colors.footerContent["mainColor"]));
-                document.documentElement.style.setProperty('--variable--footer-text', JSON.stringify(roleData.colors.footerContent["textColor"]));
-                document.documentElement.style.setProperty('--variable--footer-text2', JSON.stringify(roleData.colors.footerContent["textColor2"]));
-                document.documentElement.style.setProperty('--variable--pie-shade1', JSON.stringify(roleData.colors.Pie_chart_color["shadeColor1"]));
-                document.documentElement.style.setProperty('--variable--pie-shade2', JSON.stringify(roleData.colors.Pie_chart_color["shadeColor2"]));
-                document.documentElement.style.setProperty('--variable--pie-shade3', JSON.stringify(roleData.colors.Pie_chart_color["shadeColor3"]));
-                document.documentElement.style.setProperty('--variable--pie-shade4', JSON.stringify(roleData.colors.Pie_chart_color["shadeColor4"]));
-                document.documentElement.style.setProperty('--variable--pie-shade5', JSON.stringify(roleData.colors.Pie_chart_color["shadeColor5"]));
-                document.documentElement.style.setProperty('--variable--fontFamily',JSON.stringify(roleData.colors.Pie_chart_color["font_family"]));
+                localStorage.setItem('approver2_fontfamily', selectedFont);
+                document.documentElement.style.setProperty('--variable-header-bgcolor', JSON.stringify(roleData.colors.header['Background-color']));
+                document.documentElement.style.setProperty('--variable--header--hovercolor', JSON.stringify(roleData.colors.header['hover-color']));
+                document.documentElement.style.setProperty('--variable--body--maincolor', JSON.stringify(roleData.colors.Body['main color']));
+                document.documentElement.style.setProperty('--variable--body--hovercolor', JSON.stringify(roleData.colors.Body['Hover-color']));
+                document.documentElement.style.setProperty('--variable--body--text1', JSON.stringify(roleData.colors.Body['textColor']));
+                document.documentElement.style.setProperty('--variable--header--text2', JSON.stringify(roleData.colors.Body['textColor2']));
+                document.documentElement.style.setProperty('--variable--header--hovercolor', JSON.stringify(roleData.colors.header['hover-color']));
+                document.documentElement.style.setProperty('--variable--footer-maincolor', JSON.stringify(roleData.colors.footerContent['mainColor']));
+                document.documentElement.style.setProperty('--variable--footer-text', JSON.stringify(roleData.colors.footerContent['textColor']));
+                document.documentElement.style.setProperty('--variable--footer-text2', JSON.stringify(roleData.colors.footerContent['textColor2']));
+                document.documentElement.style.setProperty('--variable--pie-shade1', JSON.stringify(roleData.colors.Pie_chart_color['shadeColor1']));
+                document.documentElement.style.setProperty('--variable--pie-shade2', JSON.stringify(roleData.colors.Pie_chart_color['shadeColor2']));
+                document.documentElement.style.setProperty('--variable--pie-shade3', JSON.stringify(roleData.colors.Pie_chart_color['shadeColor3']));
+                document.documentElement.style.setProperty('--variable--pie-shade4', JSON.stringify(roleData.colors.Pie_chart_color['shadeColor4']));
+                document.documentElement.style.setProperty('--variable--pie-shade5', JSON.stringify(roleData.colors.Pie_chart_color['shadeColor5']));
+                // document.documentElement.style.setProperty('--variable--fontFamily', roleData.font_family);
+                document.documentElement.style.setProperty('--variable--fontFamily', selectedFont);
 
                 navigate('/Approver2/Dashboard', { replace: true });
                 // console.log(roleData.website_logo)
@@ -766,24 +770,25 @@ const TCSlogin = () => {
                 localStorage.setItem('admin_web_logo', roleData.website_logo);
                 localStorage.setItem('admin_has_admin_approve', roleData.has_admin_approve);
                 localStorage.setItem('admin_colors', JSON.stringify(roleData.colors));
+                localStorage.setItem('admin_fontfamily', selectedFont);
 
-                document.documentElement.style.setProperty('--variable-header-bgcolor', JSON.stringify(roleData.colors.header["Background-color"]));
-                document.documentElement.style.setProperty('--variable--header--hovercolor', JSON.stringify(roleData.colors.header["hover-color"]));
-                document.documentElement.style.setProperty('--variable--body--maincolor', JSON.stringify(roleData.colors.Body["main color"]));
-                document.documentElement.style.setProperty('--variable--body--hovercolor', JSON.stringify(roleData.colors.Body["Hover-color"]));
-                document.documentElement.style.setProperty('--variable--body--text1', JSON.stringify(roleData.colors.Body["textColor"]));
-                document.documentElement.style.setProperty('--variable--header--text2', JSON.stringify(roleData.colors.Body["textColor2"]));
-                document.documentElement.style.setProperty('--variable--header--hovercolor', JSON.stringify(roleData.colors.header["hover-color"]));
-                document.documentElement.style.setProperty('--variable--footer-maincolor', JSON.stringify(roleData.colors.footerContent["mainColor"]));
-                document.documentElement.style.setProperty('--variable--footer-text', JSON.stringify(roleData.colors.footerContent["textColor"]));
-                document.documentElement.style.setProperty('--variable--footer-text2', JSON.stringify(roleData.colors.footerContent["textColor2"]));
-                document.documentElement.style.setProperty('--variable--pie-shade1', JSON.stringify(roleData.colors.Pie_chart_color["shadeColor1"]));
-                document.documentElement.style.setProperty('--variable--pie-shade2', JSON.stringify(roleData.colors.Pie_chart_color["shadeColor2"]));
-                document.documentElement.style.setProperty('--variable--pie-shade3', JSON.stringify(roleData.colors.Pie_chart_color["shadeColor3"]));
-                document.documentElement.style.setProperty('--variable--pie-shade4', JSON.stringify(roleData.colors.Pie_chart_color["shadeColor4"]));
-                document.documentElement.style.setProperty('--variable--pie-shade5', JSON.stringify(roleData.colors.Pie_chart_color["shadeColor5"]));
-                document.documentElement.style.setProperty('--variable--fontFamily',JSON.stringify(roleData.colors.Pie_chart_color["font_family"]));
-
+                document.documentElement.style.setProperty('--variable-header-bgcolor', JSON.stringify(roleData.colors.header['Background-color']));
+                document.documentElement.style.setProperty('--variable--header--hovercolor', JSON.stringify(roleData.colors.header['hover-color']));
+                document.documentElement.style.setProperty('--variable--body--maincolor', JSON.stringify(roleData.colors.Body['main color']));
+                document.documentElement.style.setProperty('--variable--body--hovercolor', JSON.stringify(roleData.colors.Body['Hover-color']));
+                document.documentElement.style.setProperty('--variable--body--text1', JSON.stringify(roleData.colors.Body['textColor']));
+                document.documentElement.style.setProperty('--variable--header--text2', JSON.stringify(roleData.colors.Body['textColor2']));
+                document.documentElement.style.setProperty('--variable--header--hovercolor', JSON.stringify(roleData.colors.header['hover-color']));
+                document.documentElement.style.setProperty('--variable--footer-maincolor', JSON.stringify(roleData.colors.footerContent['mainColor']));
+                document.documentElement.style.setProperty('--variable--footer-text', JSON.stringify(roleData.colors.footerContent['textColor']));
+                document.documentElement.style.setProperty('--variable--footer-text2', JSON.stringify(roleData.colors.footerContent['textColor2']));
+                document.documentElement.style.setProperty('--variable--pie-shade1', JSON.stringify(roleData.colors.Pie_chart_color['shadeColor1']));
+                document.documentElement.style.setProperty('--variable--pie-shade2', JSON.stringify(roleData.colors.Pie_chart_color['shadeColor2']));
+                document.documentElement.style.setProperty('--variable--pie-shade3', JSON.stringify(roleData.colors.Pie_chart_color['shadeColor3']));
+                document.documentElement.style.setProperty('--variable--pie-shade4', JSON.stringify(roleData.colors.Pie_chart_color['shadeColor4']));
+                document.documentElement.style.setProperty('--variable--pie-shade5', JSON.stringify(roleData.colors.Pie_chart_color['shadeColor5']));
+                // document.documentElement.style.setProperty('--variable--fontFamily', roleData.font_family);
+                document.documentElement.style.setProperty('--variable--fontFamily', selectedFont);
 
                 // console.log(roleData.website_logo)
 
@@ -793,7 +798,6 @@ const TCSlogin = () => {
                 setError('Invalid role selected');
         }
     };
-
 
     const hideOtp = async (event: any) => {
         setSelectUser(true);
@@ -857,11 +861,11 @@ const TCSlogin = () => {
 
         Swal.fire({
             title: 'Are you sure?',
-            text: "Do you really want to exit?",
+            text: 'Do you really want to exit?',
             // icon: 'warning',
-            showCancelButton: true,  // Shows the "No" button
-            confirmButtonColor: '#785eff',  // Color for "Yes" button
-            cancelButtonColor: '#d33',  // Color for "No" button
+            showCancelButton: true, // Shows the "No" button
+            confirmButtonColor: '#785eff', // Color for "Yes" button
+            cancelButtonColor: '#d33', // Color for "No" button
             confirmButtonText: 'Yes, exit!',
             cancelButtonText: 'No, stay',
             customClass: 'sweet-alerts',
@@ -869,10 +873,9 @@ const TCSlogin = () => {
             if (result.isConfirmed) {
                 // User clicked "Yes"
                 localStorage.clear();
-                window.location.reload();  // Reloads the page
+                window.location.reload(); // Reloads the page
             } else {
                 // User clicked "No" or dismissed the alert
-
             }
         });
     };
@@ -935,32 +938,20 @@ const TCSlogin = () => {
                                         />
                                         <span className="ml-2">Sign in with Password</span>
                                     </label> */}
-  <label className='flex items-center'>
-    <input
-      type="radio"
-      value="otp"
-      checked={authMethod === 'otp'}
-      onChange={() => handleAuthMethodChange('otp')}
-    />
-    <span className="ml-2">Sign in with OTP</span>
-  </label>
-  <label className='flex items-center'>
-    <input
-      type="radio"
-      value="password"
-      checked={authMethod === 'password'}
-      onChange={() => handleAuthMethodChange('password')}
-    />
-    <span className="ml-2">Sign in with Password</span>
-  </label>
+                                    <label className="flex items-center">
+                                        <input type="radio" value="otp" checked={authMethod === 'otp'} onChange={() => handleAuthMethodChange('otp')} />
+                                        <span className="ml-2">Sign in with OTP</span>
+                                    </label>
+                                    <label className="flex items-center">
+                                        <input type="radio" value="password" checked={authMethod === 'password'} onChange={() => handleAuthMethodChange('password')} />
+                                        <span className="ml-2">Sign in with Password</span>
+                                    </label>
                                 </div>
 
-                                {!showOtp && !selectUser && !showRoleDropdown && <p className="text-base font-bold leading-normal text-white-dark ">{authMethod == "otp" ? 'Enter your Email' : 'Enter your Email & Password'}</p>}
-                                {Successfulllogin == '0' && (
-                                    <>
-                                        {showOtp && <p className="text-base font-bold leading-normal text-white-dark ">Enter your OTP</p>}
-                                    </>
+                                {!showOtp && !selectUser && !showRoleDropdown && (
+                                    <p className="text-base font-bold leading-normal text-white-dark ">{authMethod == 'otp' ? 'Enter your Email' : 'Enter your Email & Password'}</p>
                                 )}
+                                {Successfulllogin == '0' && <>{showOtp && <p className="text-base font-bold leading-normal text-white-dark ">Enter your OTP</p>}</>}
                                 {showRoleDropdown && !showOtp && <p className="text-base font-bold leading-normal text-white-dark ">Please Select The Role </p>}
                             </div>
                             <form className="space-y-5 dark:text-white">
@@ -1001,7 +992,7 @@ const TCSlogin = () => {
                                                     onChange={(e) => setPassword(e.target.value)}
                                                 />
                                                 <span className="absolute start-4 top-1/2 -translate-y-1/2">
-                                                    <IconLock fill={true} className='w-5 h-5' />
+                                                    <IconLock fill={true} className="w-5 h-5" />
                                                 </span>
                                             </div>
                                         </div>
@@ -1052,7 +1043,6 @@ const TCSlogin = () => {
                                                 )}
                                             </div>
                                         )}
-
                                     </div>
                                 )}
 
@@ -1086,11 +1076,11 @@ const TCSlogin = () => {
                                     <button type="submit" className="btn btn-gradient !mt-6 w-full border-0 uppercase shadow-[0_10px_20px_-10px_rgba(199, 94, 255,1)]" onClick={handlepasswordLogin}>
                                         Verify Email
                                     </button>
-                                ) : (null)}
+                                ) : null}
 
-                                <div className="mb-5" >
+                                <div className="mb-5">
                                     <Transition appear show={modal1} as={Fragment}>
-                                        <Dialog as="div" open={modal1} onClose={() => { }} >
+                                        <Dialog as="div" open={modal1} onClose={() => {}}>
                                             <Transition.Child
                                                 as={Fragment}
                                                 enter="ease-out duration-300"
@@ -1103,7 +1093,7 @@ const TCSlogin = () => {
                                                 <div className="fixed inset-0" />
                                             </Transition.Child>
                                             <div className="fixed inset-0 z-[999] overflow-y-auto bg-[black]/60">
-                                                <div className="testste flex min-h-screen items-start justify-center px-4" style={{ width: "30%", margin: "auto" }}>
+                                                <div className="testste flex min-h-screen items-start justify-center px-4" style={{ width: '30%', margin: 'auto' }}>
                                                     <Transition.Child
                                                         as={Fragment}
                                                         enter="ease-out duration-330"
@@ -1126,7 +1116,7 @@ const TCSlogin = () => {
                                                                         key={index}
                                                                         onClick={() => handleRoleSelection(role)}
                                                                         className="flex items-center justify-center px-2 py-2 btn-success button_color text-white transition-all"
-                                                                        style={{ flexGrow: 0, minWidth: "30%" }}
+                                                                        style={{ flexGrow: 0, minWidth: '30%' }}
                                                                     >
                                                                         {role.name}
                                                                     </button>
@@ -1136,16 +1126,12 @@ const TCSlogin = () => {
                                                     </Transition.Child>
                                                 </div>
                                             </div>
-
-
-
                                         </Dialog>
                                     </Transition>
                                 </div>
 
-
                                 {authMethod == 'otp' && showOtp && !showRoleDropdown && (
-                                    <button type="submit" className="btn btn-gradient !mt-6 w-full border-0 uppercase shadow-[0_10px_20px_-10px_rgba(199, 94, 255,1)]" onClick={handleLogin} >
+                                    <button type="submit" className="btn btn-gradient !mt-6 w-full border-0 uppercase shadow-[0_10px_20px_-10px_rgba(199, 94, 255,1)]" onClick={handleLogin}>
                                         Verify OTP
                                     </button>
                                 )}

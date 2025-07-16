@@ -112,14 +112,17 @@ const Profile: React.FC = () => {
     const UserRole5 = localStorage.getItem('access_token'); // employee token
     const Designation = localStorage.getItem('designation');
     const Band = localStorage.getItem('band');
-    const storedThemeColor = localStorage.getItem(`${currentRole}_colors`);
-    if (storedThemeColor) {
-        const themeColor = JSON.parse(storedThemeColor);
-        document.documentElement.style.setProperty('--variable--body--maincolor', themeColor.Body["main color"]);
-        document.documentElement.style.setProperty('--variable--body--text2', themeColor.Body["textColor2"]);
-        document.documentElement.style.setProperty('--variable--body--hovercolor', themeColor.Body["Hover-color"]);
-        document.documentElement.style.setProperty('--variable--fontFamily', JSON.stringify(themeColor.Body["font_family"]));
-    }
+    ;
+  const storedThemeColor=localStorage.getItem(`${currentRole}_colors`);
+    const defaultFont = 'Nunito, sans-serif';
+    const font_family = localStorage.getItem(`${currentRole}_fontfamily`) || defaultFont;
+  if (storedThemeColor) {
+    const themeColor = JSON.parse(storedThemeColor);
+    document.documentElement.style.setProperty('--variable--body--maincolor', themeColor.Body["main color"]);
+    document.documentElement.style.setProperty('--variable--body--text2', themeColor.Body["textColor2"]);
+    document.documentElement.style.setProperty('--variable--body--hovercolor', themeColor.Body["Hover-color"]);
+        document.documentElement.style.setProperty('--variable--fontFamily',font_family);
+  }
 
     const handleSubmit = async (event: any) => {
         event.preventDefault();

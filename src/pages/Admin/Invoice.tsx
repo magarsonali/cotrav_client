@@ -91,10 +91,9 @@ const Invoice: React.FC = () => {
   const monthNames = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 
 const currentDate = new Date();
-const currentMonth = currentDate.getMonth(); // 0-indexed: 0 = Jan, 5 = June
-const startMonth = 3; // April
+const currentMonth = currentDate.getMonth(); 
+const startMonth = 3; 
 
-// Memoized list of months from April to last completed month (e.g., if currentMonth is July, use up to June)
 const months = useMemo(() => {
     const list = [];
     for (let m = startMonth; m < currentMonth; m++) {
@@ -103,7 +102,6 @@ const months = useMemo(() => {
     return list;
 }, [currentMonth]);
 
-// Set default selected month index to the last item (e.g., June if available)
 const defaultMonthIndex = months.length - 1;
 
     const [flightMonthIndex, setFlightMonthIndex] = useState(defaultMonthIndex);
@@ -112,7 +110,7 @@ const defaultMonthIndex = months.length - 1;
     const [busMonthIndex, setBusMonthIndex] = useState(defaultMonthIndex);
     const [hotelMonthIndex, setHotelMonthIndex] = useState(defaultMonthIndex);
     const [selectedTabIndex, setSelectedTabIndex] = useState(0);
-    // Similarly for Bus & Hotel if needed
+    
 
     const isRtl = useSelector((state: IRootState) => state.themeConfig.rtlClass === 'rtl');
 
@@ -170,13 +168,16 @@ const defaultMonthIndex = months.length - 1;
 
     const currentRole = localStorage.getItem('currentRole');
     const has_admin_approve = localStorage.getItem(`${currentRole}_has_admin_approve`) || '';
-    const storedThemeColor = localStorage.getItem(`${currentRole}_colors`);
-    if (storedThemeColor) {
-        const themeColor = JSON.parse(storedThemeColor);
-        document.documentElement.style.setProperty('--variable--body--maincolor', themeColor.Body['main color']);
-
-        document.documentElement.style.setProperty('--variable--body--hovercolor', themeColor.Body['Hover-color']);
-    }
+     const storedThemeColor=localStorage.getItem(`${currentRole}_colors`);
+    const defaultFont = 'Nunito, sans-serif';
+    const font_family = localStorage.getItem(`${currentRole}_fontfamily`) || defaultFont;
+  if (storedThemeColor) {
+    const themeColor = JSON.parse(storedThemeColor);
+    document.documentElement.style.setProperty('--variable--body--maincolor', themeColor.Body["main color"]);
+    document.documentElement.style.setProperty('--variable--body--text2', themeColor.Body["textColor2"]);
+    document.documentElement.style.setProperty('--variable--body--hovercolor', themeColor.Body["Hover-color"]);
+        document.documentElement.style.setProperty('--variable--fontFamily',font_family);
+  }
     useEffect(() => {
         const selectedMonth = months[selectedTabIndex]; // should be June initially
         if (selectedMonth) {

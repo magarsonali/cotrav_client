@@ -61,6 +61,8 @@ const Train: React.FC = () => {
   const is_train = localStorage.getItem(`${currentRole}_is_train`);
   const { state } = location || {};
   const [modal3, setmodal3] = useState(false);
+      const defaultFont = 'Nunito, sans-serif';
+    const font_family = localStorage.getItem(`${currentRole}_fontfamily`) || defaultFont;
   // console.log(employee_admin_id)
   const storedThemeColor=localStorage.getItem(`${currentRole}_colors`);
   if (storedThemeColor) {
@@ -68,7 +70,7 @@ const Train: React.FC = () => {
       document.documentElement.style.setProperty('--variable--body--maincolor', themeColor.Body["main color"]);
   
       document.documentElement.style.setProperty('--variable--body--hovercolor', themeColor.Body["Hover-color"]);
-        document.documentElement.style.setProperty('--variable--fontFamily', JSON.stringify(themeColor.Body["font_family"]));
+        document.documentElement.style.setProperty('--variable--fontFamily',font_family);
     }
   const selectedIndex = state?.selectedIndex ?? 0;
   useEffect(() => {

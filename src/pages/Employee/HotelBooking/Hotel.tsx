@@ -64,12 +64,14 @@ const Hotel: React.FC = () => {
     const selectedIndex = state?.selectedIndex ?? 0;
     const [modal3, setmodal3] = useState(false);
     const storedThemeColor = localStorage.getItem(`${currentRole}_colors`);
+        const defaultFont = 'Nunito, sans-serif';
+    const font_family = localStorage.getItem(`${currentRole}_fontfamily`) || defaultFont;
     if (storedThemeColor) {
         const themeColor = JSON.parse(storedThemeColor);
         document.documentElement.style.setProperty('--variable--body--maincolor', themeColor.Body["main color"]);
 
         document.documentElement.style.setProperty('--variable--body--hovercolor', themeColor.Body["Hover-color"]);
-        document.documentElement.style.setProperty('--variable--fontFamily', JSON.stringify(themeColor.Body["font_family"]));
+        document.documentElement.style.setProperty('--variable--fontFamily',font_family);
     }
     useEffect(() => {
         if (location.state && location.state.message) {
