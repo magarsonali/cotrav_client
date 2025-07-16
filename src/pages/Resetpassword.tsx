@@ -37,10 +37,9 @@ function Resetpassword() {
             setError('');
             const successMessage = `Password changed Successfully`;
             const formData = new URLSearchParams();
-            formData.append('email', mail);
+            formData.append('link', mail);
             formData.append('password', password);
             formData.append('confirm_password', confirmpassword);
-            console.log(formData.toString())
             const response = await fetch(`${API_BASE_URL}/employee/changePassword`, {
                 method: 'POST',
                 headers: {
@@ -57,6 +56,7 @@ function Resetpassword() {
 
         } catch (error) {
             console.error('Error :', error);
+           
         }
     };
 
