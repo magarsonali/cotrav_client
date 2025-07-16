@@ -131,6 +131,7 @@ const Header: React.FC = () => {
         // Clear all items from session storage
         setNotifications([]);
         localStorage.clear();
+        document.documentElement.style.setProperty('--variable--fontFamily', 'Nunito, sans-serif');
     };
     const handleAlert = () => {
         // event.preventDefault();
