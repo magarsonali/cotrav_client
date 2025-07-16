@@ -11,7 +11,7 @@ function Resetpassword() {
     const [confirmpassword, setconfirmpassword] = useState('');
     const [error, setError] = useState('');
     const [showPassword, setShowPassword] = useState(false);
-    const [showconfirmpass ,setshowconfirmpass] = useState(false);
+    const [showconfirmpass, setshowconfirmpass] = useState(false);
     const location = useLocation();
     const navigate = useNavigate();
     var paramsId = useParams();
@@ -53,17 +53,20 @@ function Resetpassword() {
                 const Passwordchangemessage = ' Password changed successfully ';
                 navigate('/login', { state: { Passwordchangemessage } });
             }
+            if (data.success === '0') {
+                setError(data.error)
+            }
 
         } catch (error) {
             console.error('Error :', error);
-           
+
         }
     };
 
     const Shownewpassword = () => {
         setShowPassword((prevState) => !prevState);
     };
-     const Showconfirmpassword = () => {
+    const Showconfirmpassword = () => {
         setshowconfirmpass((prevState) => !prevState);
     };
     // console.log(mail)
@@ -126,8 +129,8 @@ function Resetpassword() {
                                             <IconLock fill={true} className='w-5 h-5' />
                                         </span>
                                         <button type="button" className="absolute end-4 top-1/2 -translate-y-1/2" onClick={Shownewpassword}>
-                                                {showPassword ? <FontAwesomeIcon icon={faEye} style={{ width: '13px' }} /> : <FontAwesomeIcon icon={faEyeSlash} style={{ width: '13px' }} />}
-                                            </button>
+                                            {showPassword ? <FontAwesomeIcon icon={faEye} style={{ width: '13px' }} /> : <FontAwesomeIcon icon={faEyeSlash} style={{ width: '13px' }} />}
+                                        </button>
                                     </div>
                                 </div>
                                 <div>
@@ -147,8 +150,8 @@ function Resetpassword() {
                                             <IconLock fill={true} className='w-5 h-5' />
                                         </span>
                                         <button type="button" className="absolute end-4 top-1/2 -translate-y-1/2" onClick={Showconfirmpassword}>
-                                                {showconfirmpass ? <FontAwesomeIcon icon={faEye} style={{ width: '13px' }} /> : <FontAwesomeIcon icon={faEyeSlash} style={{ width: '13px' }} />}
-                                            </button>
+                                            {showconfirmpass ? <FontAwesomeIcon icon={faEye} style={{ width: '13px' }} /> : <FontAwesomeIcon icon={faEyeSlash} style={{ width: '13px' }} />}
+                                        </button>
                                     </div>
                                 </div>
                                 {error && <p className="error">{error}</p>}
