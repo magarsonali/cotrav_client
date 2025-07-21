@@ -371,24 +371,25 @@ const AddTaxiBookings: React.FC = () => {
     const [selectedpackagename2, setselectedpackagename2] = useState('');
 
     const handleselected = (e: any) => {
-        const selectedId = e.target.value;
-        setSelectedPackage(selectedId);
-        const selectedPackage = packages.find((pkg) => pkg.id === selectedId);
+  const selectedId = e.target.value;
 
-        // Set the package name if a valid package is selected
-        setselectedpackagename1(selectedPackage ? selectedPackage.package_name : '');
-        setInputValues((prevValues) => ({
-            ...prevValues,
-            selectedPackage: selectedId,
-        }));
+  // ✅ update state consistently
+  const selectedPkg = packages.find((pkg) => pkg.id === selectedId);
+  setselectedpackagename1(selectedPkg ? selectedPkg.package_name : '');
 
-        if (reqerrors.selectedPackage) {
-            setReqErrors((prevErrors) => ({
-                ...prevErrors,
-                selectedPackage: '',
-            }));
-        }
-    };
+  setInputValues((prev) => ({
+    ...prev,
+    selectedPackage: selectedId,
+  }));
+
+  if (reqerrors.selectedPackage) {
+    setReqErrors((prev) => ({
+      ...prev,
+      selectedPackage: '',
+    }));
+  }
+};
+
     const handleselected2 = (e: any) => {
         const selectedId2 = e.target.value;
         setSelectedPackage2(selectedId2);
@@ -852,7 +853,7 @@ const AddTaxiBookings: React.FC = () => {
                 const is_cotrav_taxivaxi = '1';
                 // const user_type  ='userRole';
                 const hasSingleEmployee = '1';
-                const user_type = 'Employee';
+                const user_type = 'Employee (online)';
                 const formData = new URLSearchParams();
                 formData.append('access_token', access_token);
                 formData.append('has_single_employee', hasSingleEmployee);
@@ -940,7 +941,7 @@ const AddTaxiBookings: React.FC = () => {
 
                 const tour_type = '2';
 
-                const user_type = 'Employee';
+                const user_type = 'Employee (online)';
                 const send_sms = '1';
                 const send_email = '1';
                 const hasSingleEmployee = '1';
@@ -1037,7 +1038,7 @@ const AddTaxiBookings: React.FC = () => {
                 const send_email = '1';
                 const days = '0';
                 const is_cotrav_taxivaxi = '1';
-                const user_type = 'Employee';
+                const user_type = 'Employee (online)';
                 const formData = new URLSearchParams();
                 formData.append('has_single_employee', '1');
                 formData.append('access_token', access_token);
@@ -1148,58 +1149,107 @@ const AddTaxiBookings: React.FC = () => {
         }
     };
     const [Pickupcity1, setpickupcity1] = useState('');
-    const [Pickupcity2, setpickupcity2] = useState('');
-    const [Pickupcity3, setpickupcity3] = useState('');
-    const handlePickupChange = (selectedOption: SingleValue<codeOption>, fieldName: string) => {
-        if (selectedOption) {
-            setInputValues({ ...inputValues, pickupCity: selectedOption.value });
-            setpickupcity1(selectedOption ? selectedOption.label : '');
-        } else {
-            // Handle the case when the selection is cleared
-            setInputValues({ ...inputValues, pickupCity: '' });
-        }
-        if (selectedOption) {
-            clearErrors(fieldName);
-            setReqErrors((prevErrors) => ({
-                ...prevErrors,
-                [fieldName]: '',
-            }));
-        }
-    };
+const [Pickupcity2, setpickupcity2] = useState('');
+const [Pickupcity3, setpickupcity3] = useState('');
 
-    const handlePickupChange1 = (selectedOption: SingleValue<codeOption>, fieldName: string) => {
-        if (selectedOption) {
-            setInputValues({ ...inputValues, pickupCity2: selectedOption.value });
-            setpickupcity2(selectedOption ? selectedOption.label : '');
-        } else {
-            // Handle the case when the selection is cleared
-            setInputValues({ ...inputValues, pickupCity2: '' });
-        }
-        if (selectedOption) {
-            clearErrors(fieldName);
-            setReqErrors((prevErrors) => ({
-                ...prevErrors,
-                [fieldName]: '',
-            }));
-        }
-    };
-    const handlePickupChange3 = (selectedOption: SingleValue<codeOption>, fieldName: string) => {
-        if (selectedOption) {
-            setInputValues({ ...inputValues, pickupCity3: selectedOption.value });
-            setpickupcity3(selectedOption ? selectedOption.label : '');
-        } else {
-            // Handle the case when the selection is cleared
-            setInputValues({ ...inputValues, pickupCity3: '' });
-        }
-        if (selectedOption) {
-            clearErrors(fieldName);
-            setReqErrors((prevErrors) => ({
-                ...prevErrors,
-                [fieldName]: '',
-            }));
-        }
-    };
+const handlePickupChange = (selectedOption: SingleValue<codeOption>, fieldName: string) => {
+    if (selectedOption) {
+        setInputValues({ 
+            ...inputValues, 
+            pickupCity: selectedOption.value,
+            taxiType: '',  // Reset taxiType when city changes
+            selectedPackage: ''  // Reset package when city changes
+        });
+        setpickupcity1(selectedOption ? selectedOption.label : '');
+        setSelectedTaxiName('');  // Clear taxi name display
+        setselectedpackagename1('');  // Clear package name display
+        setPackage([]);  // Clear package options
+    } else {
+        setInputValues({ 
+            ...inputValues, 
+            pickupCity: '',
+            taxiType: '',
+            selectedPackage: ''
+        });
+        setpickupcity1('');
+        setSelectedTaxiName('');
+        setselectedpackagename1('');
+        setPackage([]);
+    }
+    if (selectedOption) {
+        clearErrors(fieldName);
+        setReqErrors((prevErrors) => ({
+            ...prevErrors,
+            [fieldName]: '',
+            taxiType: '',  // Clear taxiType error
+            selectedPackage: ''  // Clear package error
+        }));
+    }
+};
 
+const handlePickupChange1 = (selectedOption: SingleValue<codeOption>, fieldName: string) => {
+    if (selectedOption) {
+        setInputValues({ 
+            ...inputValues, 
+            pickupCity2: selectedOption.value,
+            taxiType2: '',  // Reset taxiType2 when city changes
+            selectedPackage2: ''  // Reset package2 when city changes
+        });
+        setpickupcity2(selectedOption ? selectedOption.label : '');
+        setSelectedTaxiName1('');  // Clear taxi name display
+        // Add similar reset for package name display if exists
+        setPackage2([]);  // Clear package2 options
+    } else {
+        setInputValues({ 
+            ...inputValues, 
+            pickupCity2: '',
+            taxiType2: '',
+            selectedPackage2: ''
+        });
+        setpickupcity2('');
+        setSelectedTaxiName1('');
+        setPackage2([]);
+    }
+    if (selectedOption) {
+        clearErrors(fieldName);
+        setReqErrors((prevErrors) => ({
+            ...prevErrors,
+            [fieldName]: '',
+            taxiType2: '',  // Clear taxiType2 error
+            selectedPackage2: ''  // Clear package2 error
+        }));
+    }
+};
+
+const handlePickupChange3 = (selectedOption: SingleValue<codeOption>, fieldName: string) => {
+    if (selectedOption) {
+        setInputValues({ 
+            ...inputValues, 
+            pickupCity3: selectedOption.value,
+            taxiType3: '',  // Reset taxiType3 when city changes
+            selectedPackage3: ''  // Reset package3 when city changes
+        });
+        setpickupcity3(selectedOption ? selectedOption.label : '');
+        // Add similar resets for taxi name and package if exists
+    } else {
+        setInputValues({ 
+            ...inputValues, 
+            pickupCity3: '',
+            taxiType3: '',
+            selectedPackage3: ''
+        });
+        setpickupcity3('');
+    }
+    if (selectedOption) {
+        clearErrors(fieldName);
+        setReqErrors((prevErrors) => ({
+            ...prevErrors,
+            [fieldName]: '',
+            taxiType3: '',  // Clear taxiType3 error
+            selectedPackage3: ''  // Clear package3 error
+        }));
+    }
+};
     useEffect(() => {
         fetchCode();
     }, []);
@@ -1407,153 +1457,127 @@ const AddTaxiBookings: React.FC = () => {
     };
     const [selectedTaxiName, setSelectedTaxiName] = useState('');
     const [selectedTaxiName1, setSelectedTaxiName1] = useState('');
-    const handleInputChange = async (fieldName: keyof InputState, value: any) => {
-        // console.log(`Updating ${name} to ${value}`); // Debugging log
-        setInputValues((prevValues) => ({ ...prevValues, [fieldName]: value }));
-        if (fieldName === 'taxiType') {
-            const selectedTaxi = taxiType.find((taxi) => taxi.id === value);
-            setSelectedTaxiName(selectedTaxi ? selectedTaxi.name : '');
+const handleInputChange = async (fieldName: keyof InputState, value: any) => {
+    // 1. Update the changed field
+    setInputValues((prev) => ({ ...prev, [fieldName]: value }));
+
+    // 2. Handle taxi type name updates
+    if (fieldName === 'taxiType') {
+        const selectedTaxi = taxiType.find((taxi) => taxi.id === value);
+        setSelectedTaxiName(selectedTaxi ? selectedTaxi.name : '');
+    }
+    if (fieldName === 'taxiType2') {
+        const selectedTaxi = taxiType.find((taxi) => taxi.id === value);
+        setSelectedTaxiName1(selectedTaxi ? selectedTaxi.name : '');
+    }
+
+    // 3. Handle phone number formatting
+    if (fieldName === 'people_contact') {
+        const numericValue = value.replace(/\D/g, '');
+        if (numericValue.length <= 10) {
+            setInputValues((prev) => ({ ...prev, [fieldName]: numericValue }));
         }
-        if (fieldName === 'taxiType2') {
-            const selectedTaxi = taxiType.find((taxi) => taxi.id === value);
-            setSelectedTaxiName1(selectedTaxi ? selectedTaxi.name : '');
-        }
-        if (fieldName === 'people_contact') {
-            const numericValue = value.replace(/\D/g, '');
-            if (numericValue.length <= 10) {
-                setInputValues({
-                    ...inputValues,
-                    [fieldName]: numericValue,
-                });
-            }
-        } else {
-            setInputValues({
-                ...inputValues,
-                [fieldName]: value,
-            });
-        }
-        setReqErrors({
-            ...reqerrors,
-            [fieldName]: '',
-        });
+    }
 
-        // Fetch data when pickupCity or taxiType changes
-        try {
-            if (fieldName === 'pickupCity' || fieldName === 'taxiType') {
-                const newPickupCity = fieldName === 'pickupCity' ? value : inputValues.pickupCity;
-                const newTaxiType = fieldName === 'taxiType' ? value : inputValues.taxiType;
-                if (newPickupCity && newTaxiType) {
-                    if (access_token && admin_id) {
-                        const user_type = 'employee';
+    // 4. Clear any error for this field
+    setReqErrors((prev) => ({ ...prev, [fieldName]: '' }));
 
-                        const tour_type = '1';
-                        const formData = new URLSearchParams();
-                        formData.append('city_id', newPickupCity);
-                        formData.append('taxi_type_id', newTaxiType);
-                        formData.append('tour_type', tour_type);
-                        formData.append('admin_id', admin_id);
-                        formData.append('user_type', user_type);
-                        formData.append('access_token', access_token);
+    // 5. Reset taxiType & selectedPackage when pickupCity changes
+    if (fieldName === 'pickupCity') {
+        setInputValues((prev) => ({
+            ...prev,
+            taxiType: '', // Reset taxi type
+            selectedPackage: '', // Reset selected package
+        }));
+        setSelectedTaxiName(''); // Clear taxi name display
+        setselectedpackagename1(''); // Clear package name display
+        setPackage([]); // Clear package options
+    }
 
-                        console.log('Form Data:', formData.toString());
+    // 6. Reset taxiType2 & related fields when pickupCity2 changes
+    if (fieldName === 'pickupCity2') {
+        setInputValues((prev) => ({
+            ...prev,
+            taxiType2: '', // Reset taxi type 2
+            selectedPackage2: '', // Reset selected package 2 (if exists)
+        }));
+        setSelectedTaxiName1(''); // Clear taxi name display for taxiType2
+        setPackage2([]); // Clear package2 options
+    }
 
-                        const response = await fetch(`${API_BASE_URL}/employee/getRateByCityAndTaxi`, {
-                            method: 'POST',
-                            headers: {
-                                'Content-Type': 'application/x-www-form-urlencoded',
-                            },
-                            body: formData.toString(),
-                        });
+    // 7. Fetch packages when pickupCity or taxiType changes
+    try {
+        if (fieldName === 'pickupCity' || fieldName === 'taxiType') {
+            const newPickupCity = fieldName === 'pickupCity' ? value : inputValues.pickupCity;
+            const newTaxiType = fieldName === 'taxiType' ? value : inputValues.taxiType;
 
-                        const data = await response.json();
-                        // console.log(data);
+            if (newPickupCity && newTaxiType) {
+                if (access_token && admin_id) {
+                    const formData = new URLSearchParams();
+                    formData.append('city_id', newPickupCity);
+                    formData.append('taxi_type_id', newTaxiType);
+                    formData.append('tour_type', '1');
+                    formData.append('admin_id', admin_id);
+                    formData.append('user_type', 'employee');
+                    formData.append('access_token', access_token);
 
-                        if (data.success === '1') {
-                            const data2 = data.response.Pkages;
-                            // console.log(data2);
+                    const response = await fetch(`${API_BASE_URL}/employee/getRateByCityAndTaxi`, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                        body: formData.toString(),
+                    });
 
-                            const data3 = data2[0].package_name;
-                            // console.log(dara);
-                            setSuggestedPackage(data3);
-                            // console.log(data3);
-                            setPackage(data2);
-                        } else {
-                            setPackage([]);
-                            await showAlert(1); // Call showAlert function to display the alert
-                            // setPackage('false');
-                        }
+                    const data = await response.json();
 
-                        // console.log(inputValues.pickupCity);
-                        // console.log(inputValues.taxiType);
-                        if (!response.ok) {
-                            throw new Error('Failed to fetch data from API');
-                        }
-
-                        // Update state or do something with the response data if needed
+                    if (data.success === '1') {
+                        const packageList = data.response.Pkages;
+                        setSuggestedPackage(packageList[0]?.package_name || '');
+                        setPackage(packageList);
                     } else {
-                        console.error('Access token is not defined');
+                        setPackage([]);
+                        await showAlert(1);
                     }
                 }
             }
-        } catch (error) {
-            console.error('Error fetching:', error);
         }
 
-        try {
-            if (fieldName === 'pickupCity2' || fieldName === 'taxiType2') {
-                const newPickupCity = fieldName === 'pickupCity2' ? value : inputValues.pickupCity2;
-                const newTaxiType = fieldName === 'taxiType2' ? value : inputValues.taxiType2;
+        // 8. Fetch packages when pickupCity2 or taxiType2 changes
+        if (fieldName === 'pickupCity2' || fieldName === 'taxiType2') {
+            const newPickupCity2 = fieldName === 'pickupCity2' ? value : inputValues.pickupCity2;
+            const newTaxiType2 = fieldName === 'taxiType2' ? value : inputValues.taxiType2;
 
-                // Check if both pickupCity2 and taxiType2 are selected
-                if (newPickupCity && newTaxiType) {
-                    if (access_token && admin_id && user_type) {
-                        const tour_type = '2';
-                        const formData = new URLSearchParams();
-                        formData.append('city_id', newPickupCity);
-                        formData.append('taxi_type_id', newTaxiType);
-                        formData.append('tour_type', tour_type);
-                        formData.append('admin_id', admin_id);
-                        formData.append('user_type', user_type);
-                        formData.append('access_token', access_token);
+            if (newPickupCity2 && newTaxiType2) {
+                if (access_token && admin_id && user_type) {
+                    const formData = new URLSearchParams();
+                    formData.append('city_id', newPickupCity2);
+                    formData.append('taxi_type_id', newTaxiType2);
+                    formData.append('tour_type', '2');
+                    formData.append('admin_id', admin_id);
+                    formData.append('user_type', user_type);
+                    formData.append('access_token', access_token);
 
-                        // console.log(formData.toString());
+                    const response = await fetch(`${API_BASE_URL}/employee/getRateByCityAndTaxi`, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                        body: formData.toString(),
+                    });
 
-                        const response = await fetch(`${API_BASE_URL}/employee/getRateByCityAndTaxi`, {
-                            method: 'POST',
-                            headers: {
-                                'Content-Type': 'application/x-www-form-urlencoded',
-                            },
-                            body: formData.toString(),
-                        });
+                    const data = await response.json();
 
-                        const data = await response.json();
-                        // console.log(data);
-
-                        if (data.success === '1') {
-                            const data2 = data.response.Pkages;
-                            setPackage2(data2);
-                        } else {
-                            setPackage2([]);
-                            await showAlert(1); // Call showAlert function to display the alert
-                        }
-
-                        if (!response.ok) {
-                            throw new Error('Failed to fetch data from API');
-                        }
-
-                        // Update state or do something with the response data if needed
+                    if (data.success === '1') {
+                        const packageList = data.response.Pkages;
+                        setPackage2(packageList);
                     } else {
-                        console.error('Access token is not defined');
+                        setPackage2([]);
+                        await showAlert(1);
                     }
-                } else {
-                    // console.log('Please select both pickupCity2 and taxiType2');
-                    // Handle case where one or both fields are not selected
                 }
             }
-        } catch (error) {
-            console.error('Error fetching:', error);
         }
-    };
+    } catch (error) {
+        console.error('Error fetching:', error);
+    }
+};
 
     const getCurrentDateTime = () => {
         return new Date().toISOString(); // Assuming you want the current date and time in ISO format
@@ -2828,14 +2852,20 @@ const AddTaxiBookings: React.FC = () => {
                                                         Select Package<span className='text-red-500'>*</span>
                                                     </label>
                                                     <div className="sm:flex-row flex-col center w-full">
-                                                        <select id="ctnSelect1" className="form-select text-white-dark" onChange={handleselected}>
-                                                            <option value="">--Select--</option>
-                                                            {packages.map((pkg) => (
-                                                                <option key={pkg.id} value={pkg.id}>
-                                                                    {pkg.package_name}
-                                                                </option>
-                                                            ))}
-                                                        </select>
+                                                    <select
+  id="ctnSelect1"
+  className="form-select text-white-dark"
+  value={inputValues.selectedPackage}
+  onChange={handleselected}
+>
+  <option value="">--Select--</option>
+  {packages.map((pkg) => (
+    <option key={pkg.id} value={pkg.id}>
+      {pkg.package_name}
+    </option>
+  ))}
+</select>
+
                                                         {reqerrors.selectedPackage && <div className="error sm:pl-[calc(-1%+0.5rem)] pl-0 ">{reqerrors.selectedPackage}</div>}
                                                     </div>
                                                 </div>

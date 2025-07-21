@@ -232,7 +232,7 @@ const AddTaxiBookings: React.FC = () => {
     const fetchCode = async () => {
         try {
             if (access_token && admin_id && user_type) {
-                // const user_type = 'spoc';
+                // const user_type = 'Spoc (online)';
                 // const admin_id='admin_id';
                 // const show_all_assessment_codes='1';
                 const formData = new URLSearchParams();
@@ -572,7 +572,7 @@ const AddTaxiBookings: React.FC = () => {
                     const send_sms = '1';
                     const send_email = '1';
                     const is_cotrav_taxivaxi = '1';
-                    const user_type = 'Spoc';
+                    const user_type = 'Spoc (online)';
                     const formData = new URLSearchParams();
                     // if (FromCity === ToCity) {
                     //     Swal.fire({
@@ -736,7 +736,7 @@ const AddTaxiBookings: React.FC = () => {
                     const send_sms = '1';
                     const send_email = '1';
                     const is_cotrav_taxivaxi = '1';
-                    const user_type = 'Spoc';
+                    const user_type = 'Spoc (online)';
                     const formData = new URLSearchParams();
 
                     const departureDate = inputValues.departure_date.split(' ')[0];

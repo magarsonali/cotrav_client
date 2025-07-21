@@ -37,7 +37,7 @@ interface PackageData {
     taxivaxi_comment: string;
     booking_type: string;
     is_invoice: string | Number;
-    journey_id:string;
+    journey_id: string;
     user_cancel_date: string;
     spoc_cancel_reason: string;
     tour_type_name: string;
@@ -99,10 +99,10 @@ interface PackageData {
     rejected_date: string;
 }
 interface TravelPolicy {
-    people_name:string;
-    taxi_eligibility_tier:string;
-    taxi_city_names:string;
-    taxi_budget:string;
+    people_name: string;
+    taxi_eligibility_tier: string;
+    taxi_city_names: string;
+    taxi_budget: string;
 }
 const Detail: React.FC = () => {
     useAuth();
@@ -126,16 +126,16 @@ const Detail: React.FC = () => {
     const [Apierror, setApierror] = useState('');
     const [referenceno, setreferenceno] = useState('');
     const currentRole = localStorage.getItem('currentRole');
-    const storedThemeColor=localStorage.getItem(`${currentRole}_colors`);
+    const storedThemeColor = localStorage.getItem(`${currentRole}_colors`);
     const defaultFont = 'Nunito, sans-serif';
     const font_family = localStorage.getItem(`${currentRole}_fontfamily`) || defaultFont;
     const Admin_id = localStorage.getItem(`${currentRole}_admin_id`);
     if (storedThemeColor) {
         const themeColor = JSON.parse(storedThemeColor);
-        document.documentElement.style.setProperty('--variable--body--maincolor', themeColor.Body["main color"]);
-        document.documentElement.style.setProperty('--variable--body--text2', themeColor.Body["textColor2"]);
-        document.documentElement.style.setProperty('--variable--body--hovercolor', themeColor.Body["Hover-color"]);
-        document.documentElement.style.setProperty('--variable--fontFamily',font_family);
+        document.documentElement.style.setProperty('--variable--body--maincolor', themeColor.Body['main color']);
+        document.documentElement.style.setProperty('--variable--body--text2', themeColor.Body['textColor2']);
+        document.documentElement.style.setProperty('--variable--body--hovercolor', themeColor.Body['Hover-color']);
+        document.documentElement.style.setProperty('--variable--fontFamily', font_family);
     }
     // const [loading, setloading] = useState(true);
     const issues = (e: any) => {
@@ -179,7 +179,7 @@ const Detail: React.FC = () => {
                     const responseData = await response.json();
                     if (responseData.success == '0') {
                         setApierror(responseData.error);
-                        console.log(responseData.error)
+                        console.log(responseData.error);
                     }
                     // console.log(responseData);
                     const data = responseData.response.BookingDetail;
@@ -390,7 +390,6 @@ const Detail: React.FC = () => {
 
                     const data = await response.json();
                     if (response.ok && data.success === '1') {
-
                         window.location.reload();
 
                         // navigate('/Spoc/Bus');
@@ -484,10 +483,8 @@ const Detail: React.FC = () => {
                                 const iconElement = document.querySelector('.swal2-icon.no-circle') as HTMLElement;
                                 if (iconElement) {
                                     iconElement.style.borderColor = 'red'; // Set the border color of the icon
-
                                 }
                             },
-
                         }).then((result) => {
                             if (result.isConfirmed) {
                                 window.location.reload(); // Reload the page after the user clicks "OK"
@@ -521,21 +518,22 @@ const Detail: React.FC = () => {
         const isJourneyDateValid = journeyDate >= currentDate;
         return (
             isJourneyDateValid && (
-                <div className='flex justify-center gap-2'>
+                <div className="flex justify-center gap-2">
                     {Data && (
                         <>
-                            {Data.booking_status == 'Pending for Approval' && Data.journey_id == '0'&& (
+                            {Data.booking_status == 'Pending for Approval' && Data.journey_id == '0' && (
                                 <>
-                                    <button type='submit' className='btn btn-outline-success' onClick={Approve}>
+                                    <button type="submit" className="btn btn-outline-success" onClick={Approve}>
                                         Approve
-                                    </button><button type='submit' className='btn btn-outline-danger' onClick={() => setModal1(true)}>
+                                    </button>
+                                    <button type="submit" className="btn btn-outline-danger" onClick={() => setModal1(true)}>
                                         Reject
                                     </button>
                                 </>
                             )}
-                            {Data.booking_status == 'Approved' && Data.status_auth_taxivaxi == '0' && Data.journey_id == '0'&& (
+                            {Data.booking_status == 'Approved' && Data.status_auth_taxivaxi == '0' && Data.journey_id == '0' && (
                                 <>
-                                    <button type='submit' className='btn btn-outline-danger' onClick={() => setModal1(true)}>
+                                    <button type="submit" className="btn btn-outline-danger" onClick={() => setModal1(true)}>
                                         Reject
                                     </button>
                                 </>
@@ -548,7 +546,6 @@ const Detail: React.FC = () => {
                      </>
                     )} */}
                         </>
-
                     )}
                 </div>
             )
@@ -561,17 +558,16 @@ const Detail: React.FC = () => {
             comment: '',
             issue_type: '',
             rating: '',
-        })
-    }
+        });
+    };
     const Apierrorpage = () => {
         navigate(`/Approver_1/Taxi`);
-    }
+    };
     const [copied, setcopied] = useState(false);
     const copyToClipboard = () => {
-        const employeeNames = passengerData.map(passengerData => `${passengerData.people_name}(${passengerData.people_cid})`).join(", ");
+        const employeeNames = passengerData.map((passengerData) => `${passengerData.people_name}(${passengerData.people_cid})`).join(', ');
 
-        let details =
-            `Booking ID :${Data?.reference_no}
+        let details = `Booking ID :${Data?.reference_no}
         Booking Status : ${Data?.booking_status}
         Pickup Location: ${Data?.pickup_location}
         Drop Location:${Data?.drop_location || 'NA'}
@@ -589,25 +585,21 @@ const Detail: React.FC = () => {
         `;
         }
 
-
-
-
         if (navigator.clipboard) {
-            navigator.clipboard.writeText(details.trim())
-            setcopied(true)
+            navigator.clipboard.writeText(details.trim());
+            setcopied(true);
             setTimeout(() => {
                 setcopied(false);
             }, 2000);
-
         } else {
             // Fallback method for older browsers
-            const textArea = document.createElement("textarea");
+            const textArea = document.createElement('textarea');
             textArea.value = details.trim();
             document.body.appendChild(textArea);
             textArea.select();
-            document.execCommand("copy");
+            document.execCommand('copy');
             document.body.removeChild(textArea);
-            setcopied(true)
+            setcopied(true);
             setTimeout(() => {
                 setcopied(false);
             }, 2000);
@@ -633,12 +625,12 @@ const Detail: React.FC = () => {
                 const Data = responseData.response.Policies;
                 setPolicyData(Data);
                 //   console.log(Data);
-            } catch { }
+            } catch {}
         };
         if (paramId) {
             TravelPolicy();
         }
-    }, [paramId])
+    }, [paramId]);
     return (
         <div className="panel">
             <div className="mb-1">
@@ -657,7 +649,7 @@ const Detail: React.FC = () => {
                         </Transition.Child>
 
                         <div className="fixed inset-0 z-[999] overflow-y-auto bg-[black]/60">
-                            <div className="testste flex min-h-screen items-start justify-center px-4" style={{ width: "30%", margin: "auto" }}>
+                            <div className="testste flex min-h-screen items-start justify-center px-4" style={{ width: '30%', margin: 'auto' }}>
                                 <Transition.Child
                                     as={Fragment}
                                     enter="ease-out duration-300"
@@ -667,28 +659,17 @@ const Detail: React.FC = () => {
                                     leaveFrom="opacity-100 scale-100"
                                     leaveTo="opacity-0 scale-95"
                                 >
-                                    <Dialog.Panel
-                                        as="div"
-                                        className="panel my-8 w-full max-w-lg overflow-hidden rounded-lg border-0 p-0 text-black dark:text-white-dark"
-                                    >
+                                    <Dialog.Panel as="div" className="panel my-8 w-full max-w-lg overflow-hidden rounded-lg border-0 p-0 text-black dark:text-white-dark">
                                         <div className="flex items-center justify-between bg-[#fbfbfb] px-5 py-3 dark:bg-[#121c2c]">
                                             <div className="text-sm font-bold">Reason</div>
-                                            <button
-                                                type="button"
-                                                className="text-white-dark hover:text-dark"
-                                                style={{ color: 'red' }}
-                                                onClick={() => handleClear()}
-                                            >
+                                            <button type="button" className="text-white-dark hover:text-dark" style={{ color: 'red' }} onClick={() => handleClear()}>
                                                 <IconX />
                                             </button>
                                         </div>
 
                                         <div className="p-5">
                                             <div className="flex sm:flex-row flex-col">
-                                                <label
-                                                    htmlFor="horizontalAssessmentCode"
-                                                    className="mb-0 sm:w-1/2 sm:ltr:mr-2 rtl:ml-2"
-                                                >
+                                                <label htmlFor="horizontalAssessmentCode" className="mb-0 sm:w-1/2 sm:ltr:mr-2 rtl:ml-2">
                                                     Rejection Reason
                                                 </label>
                                                 <textarea
@@ -703,18 +684,10 @@ const Detail: React.FC = () => {
                                             </div>
 
                                             <div className="mt-8 flex items-center justify-end">
-                                                <button
-                                                    type="button"
-                                                    className="btn btn-danger test2"
-                                                    onClick={() => handleClear()}
-                                                >
+                                                <button type="button" className="btn btn-danger test2" onClick={() => handleClear()}>
                                                     Close
                                                 </button>
-                                                <button
-                                                    type="submit"
-                                                    className="btn btn-primary test2 ltr:ml-4 rtl:mr-4"
-                                                    onClick={() => Reject()}
-                                                >
+                                                <button type="submit" className="btn btn-primary test2 ltr:ml-4 rtl:mr-4" onClick={() => Reject()}>
                                                     Submit
                                                 </button>
                                             </div>
@@ -727,31 +700,33 @@ const Detail: React.FC = () => {
                 </Transition>
             </div>
 
-
             {renderNavigationButtons()}
 
             <div>
-
                 <div className="">
                     {(Apierror == 'You are not authorized to view or manage this booking.' || Apierror == 'No Result Found') && (
-                        <div className='p-2'>
+                        <div className="p-2">
                             <div>
                                 <img src="/assets/images/Access Denied-05.png" alt="File not available" className="w-full h-full" />
                             </div>
 
-                            <div className='flex justify-center'>
-                                <button className='btn btn-success button_color justify-center' onClick={() => Apierrorpage()} > GO BACK</button>
+                            <div className="flex justify-center">
+                                <button className="btn btn-success button_color justify-center" onClick={() => Apierrorpage()}>
+                                    {' '}
+                                    GO BACK
+                                </button>
                             </div>
                         </div>
                     )}
 
                     {Data && (
-
                         <div>
                             <div className="">
-                                <div className='ml-6'>
-                                    <button onClick={copyToClipboard} className='btn button_color test2  btn-success'>Copy To Clipboard</button>
-                                    <div className='pl-7'>{copied && (<span className='text-green-500 text-xs'>Copied !</span>)}</div>
+                                <div className="ml-6">
+                                    <button onClick={copyToClipboard} className="btn button_color test2  btn-success">
+                                        Copy To Clipboard
+                                    </button>
+                                    <div className="pl-7">{copied && <span className="text-green-500 text-xs">Copied !</span>}</div>
                                 </div>
                             </div>
                             {Data.status == 'Cancelled By TaxiVaxi' && (
@@ -779,7 +754,9 @@ const Detail: React.FC = () => {
                                                                 <tr>
                                                                     <td className="mb-5 mr-5 table-cell title">Approval Date | Time</td>
                                                                     <td className="mb-5 mr-5 table-cell">
-                                                                        {Data.approved_date === '0000-00-00 00:00:00' || Data.approved_date === 'NA' || Data.approved_date === null ? 'NA' : formatDate(Data.approved_date)}
+                                                                        {Data.approved_date === '0000-00-00 00:00:00' || Data.approved_date === 'NA' || Data.approved_date === null
+                                                                            ? 'NA'
+                                                                            : formatDate(Data.approved_date)}
                                                                     </td>
                                                                 </tr>
                                                                 <tr>
@@ -796,7 +773,7 @@ const Detail: React.FC = () => {
                                                                     <td className="mb-5 mr-5 table-cell title">Usage Type</td>
                                                                     <td className="mb-5 mr-5 table-cell">{Data.tour_type_name}</td>
                                                                 </tr>
-                                                                {(Package === 'Outstation') && (
+                                                                {Package === 'Outstation' && (
                                                                     <tr>
                                                                         <td className="mb-5 mr-5 table-cell title">No. Of Days</td>
                                                                         <td className="mb-5 mr-5 table-cell">{Data.days}</td>
@@ -836,24 +813,40 @@ const Detail: React.FC = () => {
                                                                 </tr>
                                                                 <tr>
                                                                     <td className="mb-5 mr-5 table-cell title">Booking Raised By</td>
-                                                                    <td className="mb-5 mr-5 table-cell">{Data.created_type || 'NA'}</td>
+                                                                    <td className="mb-5 mr-5 table-cell">
+                                                                        {(() => {
+                                                                            const type = Data.created_type;
+
+                                                                            if (!type || type === 'NA' || type === '') {
+                                                                                return 'NA';
+                                                                            }
+
+                                                                            const lowerType = type.toLowerCase();
+
+                                                                            if (lowerType === 'taxivaxi') {
+                                                                                return 'Cotrav (offline)';
+                                                                            } else if (lowerType === 'employee') {
+                                                                                return 'Employee (online)';
+                                                                            } else if (lowerType === 'spoc') {
+                                                                                return 'Spoc (online)';
+                                                                            } else {
+                                                                                return type.charAt(0).toUpperCase() + type.slice(1); // Capitalize first letter
+                                                                            }
+                                                                        })()}
+                                                                    </td>
                                                                 </tr>
                                                                 {has_assessment_codes ? (
                                                                     <tr>
                                                                         <td className="mb-5 mr-5 table-cell title">Assessment Code</td>
                                                                         <td className="mb-5 mr-5 table-cell">
-                                                                            {Data.ass_code === null || Data.ass_code === 'NA' || Data.ass_code === ''
-                                                                                ? 'NA'
-                                                                                : Data.ass_code}
+                                                                            {Data.ass_code === null || Data.ass_code === 'NA' || Data.ass_code === '' ? 'NA' : Data.ass_code}
                                                                         </td>
                                                                     </tr>
                                                                 ) : (
                                                                     <tr>
                                                                         <td className="mb-5 mr-5 table-cell title">Project Code</td>
                                                                         <td className="mb-5 mr-5 table-cell">
-                                                                            {Data.ass_code === null || Data.ass_code === 'NA' || Data.ass_code === ''
-                                                                                ? 'NA'
-                                                                                : Data.ass_code}
+                                                                            {Data.ass_code === null || Data.ass_code === 'NA' || Data.ass_code === '' ? 'NA' : Data.ass_code}
                                                                         </td>
                                                                     </tr>
                                                                 )}
@@ -918,35 +911,36 @@ const Detail: React.FC = () => {
                                                 </div>
                                             </div>
                                         </div>
-                                        {Data.created_type =='Spoc' || Data.created_type=='spoc' &&(
-                                        <div className="py-4 px-6  md:py-6 md:px-5 lg:py-4 lg:px-5">
-                                            <div className=" w-full bg-white card_shadow  rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
-                                                <div className="py-7 px-6 cards-top-border">
-                                                    <h5 className="theme text-[#3b3f5c] text-sm  mb-4 dark:text-white-light">SPOC DETAILS</h5>
-                                                    <div className="overflow-x-auto whitespace-nowrap table-bordered table-striped">
-                                                        <table className="w-full table-auto table-striped">
-                                                            {Data && (
-                                                                <tbody>
-                                                                    <tr>
-                                                                        <td className="mb-5 mr-5 table-cell title">Name</td>
-                                                                        <td className="mb-5 mr-5 table-cell">{Data.user_name}</td>
-                                                                    </tr>
-                                                                    <tr>
-                                                                        <td className="mb-5 mr-5 table-cell title">Contact</td>
-                                                                        <td className="mb-5 mr-5 table-cell">{Data.user_contact}</td>
-                                                                    </tr>
-                                                                    <tr>
-                                                                        <td className="mb-5 mr-5 table-cell title">Email</td>
-                                                                        <td className="mb-5 mr-5 table-cell">{Data.user_email}</td>
-                                                                    </tr>
-                                                                </tbody>
-                                                            )}
-                                                        </table>
+                                        {Data.created_type == 'Spoc' ||
+                                            (Data.created_type == 'spoc' && (
+                                                <div className="py-4 px-6  md:py-6 md:px-5 lg:py-4 lg:px-5">
+                                                    <div className=" w-full bg-white card_shadow  rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
+                                                        <div className="py-7 px-6 cards-top-border">
+                                                            <h5 className="theme text-[#3b3f5c] text-sm  mb-4 dark:text-white-light">SPOC DETAILS</h5>
+                                                            <div className="overflow-x-auto whitespace-nowrap table-bordered table-striped">
+                                                                <table className="w-full table-auto table-striped">
+                                                                    {Data && (
+                                                                        <tbody>
+                                                                            <tr>
+                                                                                <td className="mb-5 mr-5 table-cell title">Name</td>
+                                                                                <td className="mb-5 mr-5 table-cell">{Data.user_name}</td>
+                                                                            </tr>
+                                                                            <tr>
+                                                                                <td className="mb-5 mr-5 table-cell title">Contact</td>
+                                                                                <td className="mb-5 mr-5 table-cell">{Data.user_contact}</td>
+                                                                            </tr>
+                                                                            <tr>
+                                                                                <td className="mb-5 mr-5 table-cell title">Email</td>
+                                                                                <td className="mb-5 mr-5 table-cell">{Data.user_email}</td>
+                                                                            </tr>
+                                                                        </tbody>
+                                                                    )}
+                                                                </table>
+                                                            </div>
+                                                        </div>
                                                     </div>
                                                 </div>
-                                            </div>
-                                        </div>
-                                        )}
+                                            ))}
                                         <div className="py-4 px-6  md:py-6 md:px-5 lg:py-4 lg:px-5">
                                             <div className=" w-full bg-white card_shadow  rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
                                                 <div className="py-7 px-6 cards-top-border">
@@ -1005,7 +999,6 @@ const Detail: React.FC = () => {
                                                                                 <td className="mb-5 mr-5 table-cell title">Designation</td>
                                                                                 <td className="mb-5 mr-5 table-cell">{passenger.desigantion || 'NA'}</td>
                                                                             </tr>
-                                                                          
                                                                         </React.Fragment>
                                                                     ))}
                                                                 </tbody>
@@ -1044,7 +1037,9 @@ const Detail: React.FC = () => {
                                                                     <tr>
                                                                         <td className="mb-5 mr-5 table-cell title">Approval Date | Time</td>
                                                                         <td className="mb-5 mr-5 table-cell">
-                                                                            {Data.approved_date === '0000-00-00 00:00:00' || Data.approved_date === 'NA' || Data.approved_date === null ? 'NA' : formatDate(Data.approved_date)}
+                                                                            {Data.approved_date === '0000-00-00 00:00:00' || Data.approved_date === 'NA' || Data.approved_date === null
+                                                                                ? 'NA'
+                                                                                : formatDate(Data.approved_date)}
                                                                         </td>
                                                                     </tr>
                                                                 )}
@@ -1053,13 +1048,16 @@ const Detail: React.FC = () => {
                                                                     <td className={`mb-5 mr-5 table-cell title ${getStatusClass(Data.booking_status)}`}>{Data.booking_status}</td>
                                                                 </tr>
                                                                 {Data.booking_status == 'Cancelled By SPOC' && (
-                                                                    <><tr>
-                                                                        <td className="mb-5 mr-5 table-cell title">Cancellation Reason </td>
-                                                                        <td className="mb-5 mr-5 table-cell title text-red-500">{Data.spoc_cancel_reason}</td>
-                                                                    </tr><tr>
+                                                                    <>
+                                                                        <tr>
+                                                                            <td className="mb-5 mr-5 table-cell title">Cancellation Reason </td>
+                                                                            <td className="mb-5 mr-5 table-cell title text-red-500">{Data.spoc_cancel_reason}</td>
+                                                                        </tr>
+                                                                        <tr>
                                                                             <td className="mb-5 mr-5 table-cell title">Cancellation Date | Time </td>
                                                                             <td className="mb-5 mr-5 table-cell">{formatDate(Data.user_cancel_date)}</td>
-                                                                        </tr></>
+                                                                        </tr>
+                                                                    </>
                                                                 )}
                                                                 {Data.booking_status == 'Cancelled By Employee' && (
                                                                     <>
@@ -1074,28 +1072,34 @@ const Detail: React.FC = () => {
                                                                     </>
                                                                 )}
                                                                 {Data.booking_status == 'Rejected By Approver' && (
-                                                                    <><tr>
-                                                                        <td className="mb-5 mr-5 table-cell title">Rejection Reason </td>
-                                                                        <td className="mb-5 mr-5 table-cell title text-red-500">{Data.cancel_reason}</td>
-                                                                    </tr><tr>
+                                                                    <>
+                                                                        <tr>
+                                                                            <td className="mb-5 mr-5 table-cell title">Rejection Reason </td>
+                                                                            <td className="mb-5 mr-5 table-cell title text-red-500">{Data.cancel_reason}</td>
+                                                                        </tr>
+                                                                        <tr>
                                                                             <td className="mb-5 mr-5 table-cell title">Rejection Date | Time </td>
                                                                             <td className="mb-5 mr-5 table-cell">{formatDate(Data.rejected_date)}</td>
-                                                                        </tr></>
+                                                                        </tr>
+                                                                    </>
                                                                 )}
                                                                 {Data.booking_status == 'Rejected By Vendor' && (
-                                                                    <><tr>
-                                                                        <td className="mb-5 mr-5 table-cell title">Rejection Reason </td>
-                                                                        <td className="mb-5 mr-5 table-cell title text-red-500">{Data.cancel_reason}</td>
-                                                                    </tr><tr>
+                                                                    <>
+                                                                        <tr>
+                                                                            <td className="mb-5 mr-5 table-cell title">Rejection Reason </td>
+                                                                            <td className="mb-5 mr-5 table-cell title text-red-500">{Data.cancel_reason}</td>
+                                                                        </tr>
+                                                                        <tr>
                                                                             <td className="mb-5 mr-5 table-cell title">Rejection Date | Time </td>
                                                                             <td className="mb-5 mr-5 table-cell">{formatDate(Data.rejected_date)}</td>
-                                                                        </tr></>
+                                                                        </tr>
+                                                                    </>
                                                                 )}
                                                                 <tr>
                                                                     <td className="mb-5 mr-5 table-cell title">Usage Type</td>
                                                                     <td className="mb-5 mr-5 table-cell">{Data.tour_type_name}</td>
                                                                 </tr>
-                                                                {(Package === 'Outstation') && (
+                                                                {Package === 'Outstation' && (
                                                                     <tr>
                                                                         <td className="mb-5 mr-5 table-cell title">No. Of Days</td>
                                                                         <td className="mb-5 mr-5 table-cell">{Data.days}</td>
@@ -1135,24 +1139,40 @@ const Detail: React.FC = () => {
                                                                 </tr>
                                                                 <tr>
                                                                     <td className="mb-5 mr-5 table-cell title">Booking Raised By</td>
-                                                                    <td className="mb-5 mr-5 table-cell">{Data.created_type || 'NA'}</td>
+                                                                    <td className="mb-5 mr-5 table-cell">
+                                                                        {(() => {
+                                                                            const type = Data.created_type;
+
+                                                                            if (!type || type === 'NA' || type === '') {
+                                                                                return 'NA';
+                                                                            }
+
+                                                                            const lowerType = type.toLowerCase();
+
+                                                                            if (lowerType === 'taxivaxi') {
+                                                                                return 'Cotrav (offline)';
+                                                                            } else if (lowerType === 'employee') {
+                                                                                return 'Employee (online)';
+                                                                            } else if (lowerType === 'spoc') {
+                                                                                return 'Spoc (online)';
+                                                                            } else {
+                                                                                return type.charAt(0).toUpperCase() + type.slice(1); // Capitalize first letter
+                                                                            }
+                                                                        })()}
+                                                                    </td>
                                                                 </tr>
                                                                 {has_assessment_codes ? (
                                                                     <tr>
                                                                         <td className="mb-5 mr-5 table-cell title">Assessment Code</td>
                                                                         <td className="mb-5 mr-5 table-cell">
-                                                                            {Data.ass_code === null || Data.ass_code === 'NA' || Data.ass_code === ''
-                                                                                ? 'NA'
-                                                                                : Data.ass_code}
+                                                                            {Data.ass_code === null || Data.ass_code === 'NA' || Data.ass_code === '' ? 'NA' : Data.ass_code}
                                                                         </td>
                                                                     </tr>
                                                                 ) : (
                                                                     <tr>
                                                                         <td className="mb-5 mr-5 table-cell title">Project Code</td>
                                                                         <td className="mb-5 mr-5 table-cell">
-                                                                            {Data.ass_code === null || Data.ass_code === 'NA' || Data.ass_code === ''
-                                                                                ? 'NA'
-                                                                                : Data.ass_code}
+                                                                            {Data.ass_code === null || Data.ass_code === 'NA' || Data.ass_code === '' ? 'NA' : Data.ass_code}
                                                                         </td>
                                                                     </tr>
                                                                 )}
@@ -1167,7 +1187,6 @@ const Detail: React.FC = () => {
                                                                         <td className="mb-5 mr-5 table-cell">{Data.reason_booking}</td>
                                                                     </tr>
                                                                 )}
-
                                                             </tbody>
                                                         </table>
                                                     </div>
@@ -1179,35 +1198,36 @@ const Detail: React.FC = () => {
                                     {/* // <div className=" grid-rows-2"> */}
 
                                     <div>
-                                    {Data.created_type =='Spoc' || Data.created_type=='spoc' &&(
-                                        <div className="py-4 px-6  md:py-6 md:px-5 lg:py-4 lg:px-5">
-                                            <div className=" w-full bg-white card_shadow  rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
-                                                <div className="py-7 px-6 cards-top-border">
-                                                    <h5 className="theme text-[#3b3f5c] text-sm  mb-4 dark:text-white-light">SPOC DETAILS</h5>
-                                                    <div className="overflow-x-auto whitespace-nowrap table-bordered table-striped">
-                                                        <table className="w-full table-auto table-striped">
-                                                            {Data && (
-                                                                <tbody>
-                                                                    <tr>
-                                                                        <td className="mb-5 mr-5 table-cell title">Name</td>
-                                                                        <td className="mb-5 mr-5 table-cell">{Data.user_name}</td>
-                                                                    </tr>
-                                                                    <tr>
-                                                                        <td className="mb-5 mr-5 table-cell title">Contact</td>
-                                                                        <td className="mb-5 mr-5 table-cell">{Data.user_contact}</td>
-                                                                    </tr>
-                                                                    <tr>
-                                                                        <td className="mb-5 mr-5 table-cell title">Email</td>
-                                                                        <td className="mb-5 mr-5 table-cell">{Data.user_email}</td>
-                                                                    </tr>
-                                                                </tbody>
-                                                            )}
-                                                        </table>
+                                        {Data.created_type == 'Spoc' ||
+                                            (Data.created_type == 'spoc' && (
+                                                <div className="py-4 px-6  md:py-6 md:px-5 lg:py-4 lg:px-5">
+                                                    <div className=" w-full bg-white card_shadow  rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
+                                                        <div className="py-7 px-6 cards-top-border">
+                                                            <h5 className="theme text-[#3b3f5c] text-sm  mb-4 dark:text-white-light">SPOC DETAILS</h5>
+                                                            <div className="overflow-x-auto whitespace-nowrap table-bordered table-striped">
+                                                                <table className="w-full table-auto table-striped">
+                                                                    {Data && (
+                                                                        <tbody>
+                                                                            <tr>
+                                                                                <td className="mb-5 mr-5 table-cell title">Name</td>
+                                                                                <td className="mb-5 mr-5 table-cell">{Data.user_name}</td>
+                                                                            </tr>
+                                                                            <tr>
+                                                                                <td className="mb-5 mr-5 table-cell title">Contact</td>
+                                                                                <td className="mb-5 mr-5 table-cell">{Data.user_contact}</td>
+                                                                            </tr>
+                                                                            <tr>
+                                                                                <td className="mb-5 mr-5 table-cell title">Email</td>
+                                                                                <td className="mb-5 mr-5 table-cell">{Data.user_email}</td>
+                                                                            </tr>
+                                                                        </tbody>
+                                                                    )}
+                                                                </table>
+                                                            </div>
+                                                        </div>
                                                     </div>
                                                 </div>
-                                            </div>
-                                        </div>
-                                    )}
+                                            ))}
                                         <div className="py-4 px-6  md:py-6 md:px-5 lg:py-4 lg:px-5 ">
                                             <div className=" w-full bg-white card_shadow  rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
                                                 <div className="py-7 px-6 cards-top-border">
@@ -1229,15 +1249,15 @@ const Detail: React.FC = () => {
                                                                             </tr>
                                                                             <tr>
                                                                                 <td className="mb-5 mr-5 table-cell title">Tier</td>
-                                                                                <td className="mb-5 mr-5 table-cell">{policy.taxi_eligibility_tier|| 'NA'}</td>
+                                                                                <td className="mb-5 mr-5 table-cell">{policy.taxi_eligibility_tier || 'NA'}</td>
                                                                             </tr>
                                                                             <tr>
                                                                                 <td className="mb-5 mr-5 table-cell title">City</td>
-                                                                                <td className="mb-5 mr-5 table-cell">{policy.taxi_city_names|| 'NA'}</td>
+                                                                                <td className="mb-5 mr-5 table-cell">{policy.taxi_city_names || 'NA'}</td>
                                                                             </tr>
                                                                             <tr>
                                                                                 <td className="mb-5 mr-5 table-cell title">Budget</td>
-                                                                                <td className="mb-5 mr-5 table-cell">{policy.taxi_budget|| 'NA'}</td>
+                                                                                <td className="mb-5 mr-5 table-cell">{policy.taxi_budget || 'NA'}</td>
                                                                             </tr>
                                                                         </tbody>
                                                                     </React.Fragment>
@@ -1247,12 +1267,13 @@ const Detail: React.FC = () => {
                                                             <table>
                                                                 <tbody>
                                                                     <tr>
-                                                                        <td colSpan={2} className="mb-5 mr-5 table-cell title"><center>Not covered under any travel policy</center></td>
+                                                                        <td colSpan={2} className="mb-5 mr-5 table-cell title">
+                                                                            <center>Not covered under any travel policy</center>
+                                                                        </td>
                                                                     </tr>
                                                                 </tbody>
                                                             </table>
                                                         )}
-
                                                     </div>
                                                 </div>
                                             </div>
@@ -1295,7 +1316,6 @@ const Detail: React.FC = () => {
                                                                                 <td className="mb-5 mr-5 table-cell title">Designation</td>
                                                                                 <td className="mb-5 mr-5 table-cell">{passenger.desigantion || 'NA'}</td>
                                                                             </tr>
-                                                                            
                                                                         </React.Fragment>
                                                                     ))}
                                                                 </tbody>
@@ -1330,7 +1350,9 @@ const Detail: React.FC = () => {
                                                                 <tr>
                                                                     <td className="mb-5 mr-5 table-cell title">Approval Date | Time</td>
                                                                     <td className="mb-5 mr-5 table-cell">
-                                                                        {Data.approved_date === '0000-00-00 00:00:00' || Data.approved_date === 'NA' || Data.approved_date === null ? 'NA' : formatDate(Data.approved_date)}
+                                                                        {Data.approved_date === '0000-00-00 00:00:00' || Data.approved_date === 'NA' || Data.approved_date === null
+                                                                            ? 'NA'
+                                                                            : formatDate(Data.approved_date)}
                                                                     </td>
                                                                 </tr>
                                                                 <tr>
@@ -1348,7 +1370,7 @@ const Detail: React.FC = () => {
                                                                     <td className="mb-5 mr-5 table-cell title">Usage Type</td>
                                                                     <td className="mb-5 mr-5 table-cell">{Data.tour_type_name}</td>
                                                                 </tr>
-                                                                {(Package === 'Outstation') && (
+                                                                {Package === 'Outstation' && (
                                                                     <tr>
                                                                         <td className="mb-5 mr-5 table-cell title">No. Of Days</td>
                                                                         <td className="mb-5 mr-5 table-cell">{Data.days}</td>
@@ -1388,24 +1410,40 @@ const Detail: React.FC = () => {
                                                                 </tr>
                                                                 <tr>
                                                                     <td className="mb-5 mr-5 table-cell title">Booking Raised By</td>
-                                                                    <td className="mb-5 mr-5 table-cell">{Data.created_type || 'NA'}</td>
+                                                                    <td className="mb-5 mr-5 table-cell">
+                                                                        {(() => {
+                                                                            const type = Data.created_type;
+
+                                                                            if (!type || type === 'NA' || type === '') {
+                                                                                return 'NA';
+                                                                            }
+
+                                                                            const lowerType = type.toLowerCase();
+
+                                                                            if (lowerType === 'taxivaxi') {
+                                                                                return 'Cotrav (offline)';
+                                                                            } else if (lowerType === 'employee') {
+                                                                                return 'Employee (online)';
+                                                                            } else if (lowerType === 'spoc') {
+                                                                                return 'Spoc (online)';
+                                                                            } else {
+                                                                                return type.charAt(0).toUpperCase() + type.slice(1); // Capitalize first letter
+                                                                            }
+                                                                        })()}
+                                                                    </td>
                                                                 </tr>
                                                                 {has_assessment_codes ? (
                                                                     <tr>
                                                                         <td className="mb-5 mr-5 table-cell title">Assessment Code</td>
                                                                         <td className="mb-5 mr-5 table-cell">
-                                                                            {Data.ass_code === null || Data.ass_code === 'NA' || Data.ass_code === ''
-                                                                                ? 'NA'
-                                                                                : Data.ass_code}
+                                                                            {Data.ass_code === null || Data.ass_code === 'NA' || Data.ass_code === '' ? 'NA' : Data.ass_code}
                                                                         </td>
                                                                     </tr>
                                                                 ) : (
                                                                     <tr>
                                                                         <td className="mb-5 mr-5 table-cell title">Project Code</td>
                                                                         <td className="mb-5 mr-5 table-cell">
-                                                                            {Data.ass_code === null || Data.ass_code === 'NA' || Data.ass_code === ''
-                                                                                ? 'NA'
-                                                                                : Data.ass_code}
+                                                                            {Data.ass_code === null || Data.ass_code === 'NA' || Data.ass_code === '' ? 'NA' : Data.ass_code}
                                                                         </td>
                                                                     </tr>
                                                                 )}
@@ -1431,36 +1469,37 @@ const Detail: React.FC = () => {
                                     {/* // <div className=" grid-rows-2"> */}
 
                                     <div>
-                                    {Data.created_type =='Spoc' || Data.created_type=='spoc' &&(
-                                        <div className="py-4 px-6  md:py-6 md:px-5 lg:py-4 lg:px-5">
-                                            <div className=" w-full bg-white card_shadow  rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
-                                                <div className="py-7 px-6 cards-top-border">
-                                                    <h5 className="theme text-[#3b3f5c] text-sm  mb-4 dark:text-white-light">SPOC DETAILS</h5>
-                                                    <div className="overflow-x-auto whitespace-nowrap table-bordered table-striped">
-                                                        <table className="w-full table-auto table-striped">
-                                                            {Data && (
-                                                                <tbody>
-                                                                    <tr>
-                                                                        <td className="mb-5 mr-5 table-cell title">Name</td>
-                                                                        <td className="mb-5 mr-5 table-cell">{Data.user_name}</td>
-                                                                    </tr>
-                                                                    <tr>
-                                                                        <td className="mb-5 mr-5 table-cell title">Contact</td>
-                                                                        <td className="mb-5 mr-5 table-cell">{Data.user_contact}</td>
-                                                                    </tr>
-                                                                    <tr>
-                                                                        <td className="mb-5 mr-5 table-cell title">Email</td>
-                                                                        <td className="mb-5 mr-5 table-cell">{Data.user_email}</td>
-                                                                    </tr>
-                                                                </tbody>
-                                                            )}
-                                                        </table>
+                                        {Data.created_type == 'Spoc' ||
+                                            (Data.created_type == 'spoc' && (
+                                                <div className="py-4 px-6  md:py-6 md:px-5 lg:py-4 lg:px-5">
+                                                    <div className=" w-full bg-white card_shadow  rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
+                                                        <div className="py-7 px-6 cards-top-border">
+                                                            <h5 className="theme text-[#3b3f5c] text-sm  mb-4 dark:text-white-light">SPOC DETAILS</h5>
+                                                            <div className="overflow-x-auto whitespace-nowrap table-bordered table-striped">
+                                                                <table className="w-full table-auto table-striped">
+                                                                    {Data && (
+                                                                        <tbody>
+                                                                            <tr>
+                                                                                <td className="mb-5 mr-5 table-cell title">Name</td>
+                                                                                <td className="mb-5 mr-5 table-cell">{Data.user_name}</td>
+                                                                            </tr>
+                                                                            <tr>
+                                                                                <td className="mb-5 mr-5 table-cell title">Contact</td>
+                                                                                <td className="mb-5 mr-5 table-cell">{Data.user_contact}</td>
+                                                                            </tr>
+                                                                            <tr>
+                                                                                <td className="mb-5 mr-5 table-cell title">Email</td>
+                                                                                <td className="mb-5 mr-5 table-cell">{Data.user_email}</td>
+                                                                            </tr>
+                                                                        </tbody>
+                                                                    )}
+                                                                </table>
+                                                            </div>
+                                                        </div>
                                                     </div>
                                                 </div>
-                                            </div>
-                                        </div>
-                                    )}
-                                            <div className="py-4 px-6  md:py-6 md:px-5 lg:py-4 lg:px-5 ">
+                                            ))}
+                                        <div className="py-4 px-6  md:py-6 md:px-5 lg:py-4 lg:px-5 ">
                                             <div className=" w-full bg-white card_shadow  rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
                                                 <div className="py-7 px-6 cards-top-border">
                                                     <h5 className="theme text-[#3b3f5c] text-sm  mb-4 dark:text-white-light">TRAVEL POLICY</h5>
@@ -1481,15 +1520,15 @@ const Detail: React.FC = () => {
                                                                             </tr>
                                                                             <tr>
                                                                                 <td className="mb-5 mr-5 table-cell title">Tier</td>
-                                                                                <td className="mb-5 mr-5 table-cell">{policy.taxi_eligibility_tier|| 'NA'}</td>
+                                                                                <td className="mb-5 mr-5 table-cell">{policy.taxi_eligibility_tier || 'NA'}</td>
                                                                             </tr>
                                                                             <tr>
                                                                                 <td className="mb-5 mr-5 table-cell title">City</td>
-                                                                                <td className="mb-5 mr-5 table-cell">{policy.taxi_city_names|| 'NA'}</td>
+                                                                                <td className="mb-5 mr-5 table-cell">{policy.taxi_city_names || 'NA'}</td>
                                                                             </tr>
                                                                             <tr>
                                                                                 <td className="mb-5 mr-5 table-cell title">Budget</td>
-                                                                                <td className="mb-5 mr-5 table-cell">{policy.taxi_budget|| 'NA'}</td>
+                                                                                <td className="mb-5 mr-5 table-cell">{policy.taxi_budget || 'NA'}</td>
                                                                             </tr>
                                                                         </tbody>
                                                                     </React.Fragment>
@@ -1499,12 +1538,13 @@ const Detail: React.FC = () => {
                                                             <table>
                                                                 <tbody>
                                                                     <tr>
-                                                                        <td colSpan={2} className="mb-5 mr-5 table-cell title"><center>Not covered under any travel policy</center></td>
+                                                                        <td colSpan={2} className="mb-5 mr-5 table-cell title">
+                                                                            <center>Not covered under any travel policy</center>
+                                                                        </td>
                                                                     </tr>
                                                                 </tbody>
                                                             </table>
                                                         )}
-
                                                     </div>
                                                 </div>
                                             </div>
@@ -1548,7 +1588,6 @@ const Detail: React.FC = () => {
                                                                                 <td className="mb-5 mr-5 table-cell title">Designation</td>
                                                                                 <td className="mb-5 mr-5 table-cell">{passenger.desigantion || 'NA'}</td>
                                                                             </tr>
-                                                                          
                                                                         </React.Fragment>
                                                                     ))}
                                                                 </tbody>
@@ -1583,7 +1622,9 @@ const Detail: React.FC = () => {
                                                                 <tr>
                                                                     <td className="mb-5 mr-5 table-cell title">Approval Date | Time</td>
                                                                     <td className="mb-5 mr-5 table-cell">
-                                                                        {Data.approved_date === '0000-00-00 00:00:00' || Data.approved_date === 'NA' || Data.approved_date === null ? 'NA' : formatDate(Data.approved_date)}
+                                                                        {Data.approved_date === '0000-00-00 00:00:00' || Data.approved_date === 'NA' || Data.approved_date === null
+                                                                            ? 'NA'
+                                                                            : formatDate(Data.approved_date)}
                                                                     </td>
                                                                 </tr>
                                                                 <tr>
@@ -1628,24 +1669,40 @@ const Detail: React.FC = () => {
                                                                 </tr>
                                                                 <tr>
                                                                     <td className="mb-5 mr-5 table-cell title">Booking Raised By</td>
-                                                                    <td className="mb-5 mr-5 table-cell">{Data.created_type || 'NA'}</td>
+                                                                    <td className="mb-5 mr-5 table-cell">
+                                                                        {(() => {
+                                                                            const type = Data.created_type;
+
+                                                                            if (!type || type === 'NA' || type === '') {
+                                                                                return 'NA';
+                                                                            }
+
+                                                                            const lowerType = type.toLowerCase();
+
+                                                                            if (lowerType === 'taxivaxi') {
+                                                                                return 'Cotrav (offline)';
+                                                                            } else if (lowerType === 'employee') {
+                                                                                return 'Employee (online)';
+                                                                            } else if (lowerType === 'spoc') {
+                                                                                return 'Spoc (online)';
+                                                                            } else {
+                                                                                return type.charAt(0).toUpperCase() + type.slice(1); // Capitalize first letter
+                                                                            }
+                                                                        })()}
+                                                                    </td>
                                                                 </tr>
                                                                 {has_assessment_codes ? (
                                                                     <tr>
                                                                         <td className="mb-5 mr-5 table-cell title">Assessment Code</td>
                                                                         <td className="mb-5 mr-5 table-cell">
-                                                                            {Data.ass_code === null || Data.ass_code === 'NA' || Data.ass_code === ''
-                                                                                ? 'NA'
-                                                                                : Data.ass_code}
+                                                                            {Data.ass_code === null || Data.ass_code === 'NA' || Data.ass_code === '' ? 'NA' : Data.ass_code}
                                                                         </td>
                                                                     </tr>
                                                                 ) : (
                                                                     <tr>
                                                                         <td className="mb-5 mr-5 table-cell title">Project Code</td>
                                                                         <td className="mb-5 mr-5 table-cell">
-                                                                            {Data.ass_code === null || Data.ass_code === 'NA' || Data.ass_code === ''
-                                                                                ? 'NA'
-                                                                                : Data.ass_code}
+                                                                            {Data.ass_code === null || Data.ass_code === 'NA' || Data.ass_code === '' ? 'NA' : Data.ass_code}
                                                                         </td>
                                                                     </tr>
                                                                 )}
@@ -1671,35 +1728,36 @@ const Detail: React.FC = () => {
                                     {/* // <div className=" grid-rows-2"> */}
 
                                     <div>
-                                    {Data.created_type =='Spoc' || Data.created_type=='spoc' &&(
-                                        <div className="py-4 px-6  md:py-6 md:px-5 lg:py-4 lg:px-5">
-                                            <div className=" w-full bg-white card_shadow  rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
-                                                <div className="py-7 px-6 cards-top-border">
-                                                    <h5 className="theme text-[#3b3f5c] text-sm  mb-4 dark:text-white-light">SPOC DETAILS</h5>
-                                                    <div className="overflow-x-auto whitespace-nowrap table-bordered table-striped">
-                                                        <table className="w-full table-auto table-striped">
-                                                            {Data && (
-                                                                <tbody>
-                                                                    <tr>
-                                                                        <td className="mb-5 mr-5 table-cell title">Name</td>
-                                                                        <td className="mb-5 mr-5 table-cell">{Data.user_name}</td>
-                                                                    </tr>
-                                                                    <tr>
-                                                                        <td className="mb-5 mr-5 table-cell title">Contact</td>
-                                                                        <td className="mb-5 mr-5 table-cell">{Data.user_contact}</td>
-                                                                    </tr>
-                                                                    <tr>
-                                                                        <td className="mb-5 mr-5 table-cell title">Email</td>
-                                                                        <td className="mb-5 mr-5 table-cell">{Data.user_email}</td>
-                                                                    </tr>
-                                                                </tbody>
-                                                            )}
-                                                        </table>
+                                        {Data.created_type == 'Spoc' ||
+                                            (Data.created_type == 'spoc' && (
+                                                <div className="py-4 px-6  md:py-6 md:px-5 lg:py-4 lg:px-5">
+                                                    <div className=" w-full bg-white card_shadow  rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
+                                                        <div className="py-7 px-6 cards-top-border">
+                                                            <h5 className="theme text-[#3b3f5c] text-sm  mb-4 dark:text-white-light">SPOC DETAILS</h5>
+                                                            <div className="overflow-x-auto whitespace-nowrap table-bordered table-striped">
+                                                                <table className="w-full table-auto table-striped">
+                                                                    {Data && (
+                                                                        <tbody>
+                                                                            <tr>
+                                                                                <td className="mb-5 mr-5 table-cell title">Name</td>
+                                                                                <td className="mb-5 mr-5 table-cell">{Data.user_name}</td>
+                                                                            </tr>
+                                                                            <tr>
+                                                                                <td className="mb-5 mr-5 table-cell title">Contact</td>
+                                                                                <td className="mb-5 mr-5 table-cell">{Data.user_contact}</td>
+                                                                            </tr>
+                                                                            <tr>
+                                                                                <td className="mb-5 mr-5 table-cell title">Email</td>
+                                                                                <td className="mb-5 mr-5 table-cell">{Data.user_email}</td>
+                                                                            </tr>
+                                                                        </tbody>
+                                                                    )}
+                                                                </table>
+                                                            </div>
+                                                        </div>
                                                     </div>
                                                 </div>
-                                            </div>
-                                        </div>
-                                    )}
+                                            ))}
                                         <div className="py-4 px-6  md:py-6 md:px-5 lg:py-4 lg:px-5 ">
                                             <div className=" w-full bg-white card_shadow  rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
                                                 <div className="py-7 px-6 cards-top-border">
@@ -1721,15 +1779,15 @@ const Detail: React.FC = () => {
                                                                             </tr>
                                                                             <tr>
                                                                                 <td className="mb-5 mr-5 table-cell title">Tier</td>
-                                                                                <td className="mb-5 mr-5 table-cell">{policy.taxi_eligibility_tier|| 'NA'}</td>
+                                                                                <td className="mb-5 mr-5 table-cell">{policy.taxi_eligibility_tier || 'NA'}</td>
                                                                             </tr>
                                                                             <tr>
                                                                                 <td className="mb-5 mr-5 table-cell title">City</td>
-                                                                                <td className="mb-5 mr-5 table-cell">{policy.taxi_city_names|| 'NA'}</td>
+                                                                                <td className="mb-5 mr-5 table-cell">{policy.taxi_city_names || 'NA'}</td>
                                                                             </tr>
                                                                             <tr>
                                                                                 <td className="mb-5 mr-5 table-cell title">Budget</td>
-                                                                                <td className="mb-5 mr-5 table-cell">{policy.taxi_budget|| 'NA'}</td>
+                                                                                <td className="mb-5 mr-5 table-cell">{policy.taxi_budget || 'NA'}</td>
                                                                             </tr>
                                                                         </tbody>
                                                                     </React.Fragment>
@@ -1739,12 +1797,13 @@ const Detail: React.FC = () => {
                                                             <table>
                                                                 <tbody>
                                                                     <tr>
-                                                                        <td colSpan={2} className="mb-5 mr-5 table-cell title"><center>Not covered under any travel policy</center></td>
+                                                                        <td colSpan={2} className="mb-5 mr-5 table-cell title">
+                                                                            <center>Not covered under any travel policy</center>
+                                                                        </td>
                                                                     </tr>
                                                                 </tbody>
                                                             </table>
                                                         )}
-
                                                     </div>
                                                 </div>
                                             </div>
@@ -1787,7 +1846,6 @@ const Detail: React.FC = () => {
                                                                                 <td className="mb-5 mr-5 table-cell title">Designation</td>
                                                                                 <td className="mb-5 mr-5 table-cell">{passenger.desigantion || 'NA'}</td>
                                                                             </tr>
-                                                                           
                                                                         </React.Fragment>
                                                                     ))}
                                                                 </tbody>
@@ -1820,7 +1878,12 @@ const Detail: React.FC = () => {
                                                                 </tr>
                                                                 <tr>
                                                                     <td className="mb-5 mr-5 table-cell title">Approval Date | Time</td>
-                                                                    <td className="mb-5 mr-5 table-cell"> {Data.approved_date === '0000-00-00 00:00:00' || Data.approved_date === 'NA' || Data.approved_date === null ? 'NA' : formatDate(Data.approved_date)}</td>
+                                                                    <td className="mb-5 mr-5 table-cell">
+                                                                        {' '}
+                                                                        {Data.approved_date === '0000-00-00 00:00:00' || Data.approved_date === 'NA' || Data.approved_date === null
+                                                                            ? 'NA'
+                                                                            : formatDate(Data.approved_date)}
+                                                                    </td>
                                                                 </tr>
                                                                 <tr>
                                                                     <td className="mb-5 mr-5 table-cell title">Booking Status</td>
@@ -1836,7 +1899,7 @@ const Detail: React.FC = () => {
                                                                     <td className="mb-5 mr-5 table-cell title">Usage Type</td>
                                                                     <td className="mb-5 mr-5 table-cell">{Data.tour_type_name} </td>
                                                                 </tr>
-                                                                {(Package === 'Outstation') && (
+                                                                {Package === 'Outstation' && (
                                                                     <tr>
                                                                         <td className="mb-5 mr-5 table-cell title">No. Of Days</td>
                                                                         <td className="mb-5 mr-5 table-cell">{Data.days}</td>
@@ -1878,24 +1941,40 @@ const Detail: React.FC = () => {
                                                                 </tr>
                                                                 <tr>
                                                                     <td className="mb-5 mr-5 table-cell title">Booking Raised By</td>
-                                                                    <td className="mb-5 mr-5 table-cell">{Data.created_type || 'NA'}</td>
+                                                                    <td className="mb-5 mr-5 table-cell">
+                                                                        {(() => {
+                                                                            const type = Data.created_type;
+
+                                                                            if (!type || type === 'NA' || type === '') {
+                                                                                return 'NA';
+                                                                            }
+
+                                                                            const lowerType = type.toLowerCase();
+
+                                                                            if (lowerType === 'taxivaxi') {
+                                                                                return 'Cotrav (offline)';
+                                                                            } else if (lowerType === 'employee') {
+                                                                                return 'Employee (online)';
+                                                                            } else if (lowerType === 'spoc') {
+                                                                                return 'Spoc (online)';
+                                                                            } else {
+                                                                                return type.charAt(0).toUpperCase() + type.slice(1); // Capitalize first letter
+                                                                            }
+                                                                        })()}
+                                                                    </td>
                                                                 </tr>
                                                                 {has_assessment_codes ? (
                                                                     <tr>
                                                                         <td className="mb-5 mr-5 table-cell title">Assessment Code</td>
                                                                         <td className="mb-5 mr-5 table-cell">
-                                                                            {Data.ass_code === null || Data.ass_code === 'NA' || Data.ass_code === ''
-                                                                                ? 'NA'
-                                                                                : Data.ass_code}
+                                                                            {Data.ass_code === null || Data.ass_code === 'NA' || Data.ass_code === '' ? 'NA' : Data.ass_code}
                                                                         </td>
                                                                     </tr>
                                                                 ) : (
                                                                     <tr>
                                                                         <td className="mb-5 mr-5 table-cell title">Project Code</td>
                                                                         <td className="mb-5 mr-5 table-cell">
-                                                                            {Data.ass_code === null || Data.ass_code === 'NA' || Data.ass_code === ''
-                                                                                ? 'NA'
-                                                                                : Data.ass_code}
+                                                                            {Data.ass_code === null || Data.ass_code === 'NA' || Data.ass_code === '' ? 'NA' : Data.ass_code}
                                                                         </td>
                                                                     </tr>
                                                                 )}
@@ -1916,35 +1995,36 @@ const Detail: React.FC = () => {
                                                 </div>
                                             </div>
                                         </div>
-                                        {Data.created_type =='Spoc' || Data.created_type=='spoc' &&(
-                                        <div className="py-4 px-6  md:py-6 md:px-5 lg:py-4 lg:px-5">
-                                            <div className=" w-full bg-white card_shadow  rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
-                                                <div className="py-7 px-6 cards-top-border">
-                                                    <h5 className="theme text-[#3b3f5c] text-sm  mb-4 dark:text-white-light">SPOC DETAILS</h5>
-                                                    <div className="overflow-x-auto whitespace-nowrap table-bordered table-striped">
-                                                        <table className="w-full table-auto table-striped">
-                                                            {Data && (
-                                                                <tbody>
-                                                                    <tr>
-                                                                        <td className="mb-5 mr-5 table-cell title">Name</td>
-                                                                        <td className="mb-5 mr-5 table-cell">{Data.user_name}</td>
-                                                                    </tr>
-                                                                    <tr>
-                                                                        <td className="mb-5 mr-5 table-cell title">Contact</td>
-                                                                        <td className="mb-5 mr-5 table-cell">{Data.user_contact}</td>
-                                                                    </tr>
-                                                                    <tr>
-                                                                        <td className="mb-5 mr-5 table-cell title">Email</td>
-                                                                        <td className="mb-5 mr-5 table-cell">{Data.user_email}</td>
-                                                                    </tr>
-                                                                </tbody>
-                                                            )}
-                                                        </table>
+                                        {Data.created_type == 'Spoc' ||
+                                            (Data.created_type == 'spoc' && (
+                                                <div className="py-4 px-6  md:py-6 md:px-5 lg:py-4 lg:px-5">
+                                                    <div className=" w-full bg-white card_shadow  rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
+                                                        <div className="py-7 px-6 cards-top-border">
+                                                            <h5 className="theme text-[#3b3f5c] text-sm  mb-4 dark:text-white-light">SPOC DETAILS</h5>
+                                                            <div className="overflow-x-auto whitespace-nowrap table-bordered table-striped">
+                                                                <table className="w-full table-auto table-striped">
+                                                                    {Data && (
+                                                                        <tbody>
+                                                                            <tr>
+                                                                                <td className="mb-5 mr-5 table-cell title">Name</td>
+                                                                                <td className="mb-5 mr-5 table-cell">{Data.user_name}</td>
+                                                                            </tr>
+                                                                            <tr>
+                                                                                <td className="mb-5 mr-5 table-cell title">Contact</td>
+                                                                                <td className="mb-5 mr-5 table-cell">{Data.user_contact}</td>
+                                                                            </tr>
+                                                                            <tr>
+                                                                                <td className="mb-5 mr-5 table-cell title">Email</td>
+                                                                                <td className="mb-5 mr-5 table-cell">{Data.user_email}</td>
+                                                                            </tr>
+                                                                        </tbody>
+                                                                    )}
+                                                                </table>
+                                                            </div>
+                                                        </div>
                                                     </div>
                                                 </div>
-                                            </div>
-                                        </div>
-                                        )}
+                                            ))}
                                     </div>
                                     <div>
                                         <div className=" lg:grid-rows-3">
@@ -1983,24 +2063,24 @@ const Detail: React.FC = () => {
                                                                                 <td className="mb-5 mr-5 table-cell">{Data.hours_done}</td>
                                                                             </tr>
                                                                             <tr>
-                                                                                <td className="mb-5 mr-5 table-cell title"> Extra Hours  </td>
+                                                                                <td className="mb-5 mr-5 table-cell title"> Extra Hours </td>
                                                                                 <td className="mb-5 mr-5 table-cell">{Data.extra_hours}</td>
                                                                             </tr>
                                                                             <tr>
-                                                                                <td className="mb-5 mr-5 table-cell title"> Pickup Time  </td>
+                                                                                <td className="mb-5 mr-5 table-cell title"> Pickup Time </td>
                                                                                 <td className="mb-5 mr-5 table-cell">
                                                                                     {formatDate2(Data.pickup_date)} | {Data.pickup_time}
                                                                                 </td>
                                                                             </tr>
                                                                             <tr>
-                                                                                <td className="mb-5 mr-5 table-cell title"> Drop Time  </td>
+                                                                                <td className="mb-5 mr-5 table-cell title"> Drop Time </td>
                                                                                 <td className="mb-5 mr-5 table-cell">
                                                                                     {formatDate2(Data.drop_date)} | {Data.drop_time}
                                                                                 </td>
                                                                             </tr>
-                                                                            
+
                                                                             <tr>
-                                                                                <td className="mb-5 mr-5 table-cell title"> Duty Slip  </td>
+                                                                                <td className="mb-5 mr-5 table-cell title"> Duty Slip </td>
                                                                                 <td className="mb-5 mr-5 table-cell title">
                                                                                     {Data.duty_slip ? (
                                                                                         <a href={Data.duty_slip} target="blank" style={{ color: 'blue' }}>
@@ -2013,7 +2093,7 @@ const Detail: React.FC = () => {
                                                                                 </td>
                                                                             </tr>
                                                                             <tr>
-                                                                                <td className="mb-5 mr-5 table-cell title"> Invoice Status  </td>
+                                                                                <td className="mb-5 mr-5 table-cell title"> Invoice Status </td>
                                                                                 <td className="mb-5 mr-5 table-cell">{Data.invoice_status_str}</td>
                                                                             </tr>
                                                                         </tbody>
@@ -2022,8 +2102,7 @@ const Detail: React.FC = () => {
                                                             </div>
                                                         </div>
                                                     </div>
-
-                                                  </div>
+                                                </div>
                                             )}
                                             {Data.invoice_status_str == 'Pending Admin Approval' && (
                                                 <div>
@@ -2060,12 +2139,12 @@ const Detail: React.FC = () => {
                                                                                 <td className="mb-5 mr-5 table-cell">{Data.hours_done}</td>
                                                                             </tr>
                                                                             <tr>
-                                                                                <td className="mb-5 mr-5 table-cell title"> Extra Hours  </td>
+                                                                                <td className="mb-5 mr-5 table-cell title"> Extra Hours </td>
                                                                                 <td className="mb-5 mr-5 table-cell">{Data.extra_hours}</td>
                                                                             </tr>
-                                                                    
+
                                                                             <tr>
-                                                                                <td className="mb-5 mr-5 table-cell title"> Duty Slip  </td>
+                                                                                <td className="mb-5 mr-5 table-cell title"> Duty Slip </td>
                                                                                 <td className="mb-5 mr-5 table-cell title ">
                                                                                     {Data.duty_slip ? (
                                                                                         <a href={Data.duty_slip} target="blank" style={{ color: 'blue' }}>
@@ -2078,7 +2157,7 @@ const Detail: React.FC = () => {
                                                                                 </td>
                                                                             </tr>
                                                                             <tr>
-                                                                                <td className="mb-5 mr-5 table-cell title"> Invoice Status  </td>
+                                                                                <td className="mb-5 mr-5 table-cell title"> Invoice Status </td>
                                                                                 <td className="mb-5 mr-5 table-cell">{Data.invoice_status_str}</td>
                                                                             </tr>
                                                                         </tbody>
@@ -2087,7 +2166,6 @@ const Detail: React.FC = () => {
                                                             </div>
                                                         </div>
                                                     </div>
-                                                
                                                 </div>
                                             )}
                                             {/* <div className="grid grid-rows-7"> */}
@@ -2126,14 +2204,14 @@ const Detail: React.FC = () => {
                                                                                 <td className="mb-5 mr-5 table-cell title">Hours Done </td>
                                                                                 <td className="mb-5 mr-5 table-cell">{Data.hours_done}</td>
                                                                             </tr>
-                                                                 
+
                                                                             <tr>
                                                                                 <td className="mb-5 mr-5 table-cell">Invoice Amount</td>
                                                                                 <td className="mb-5 mr-5 table-cell">{Data.sub_total}</td>
                                                                             </tr>
-                                                                           
+
                                                                             <tr>
-                                                                                <td className="mb-5 mr-5 table-cell title"> Duty Slip  </td>
+                                                                                <td className="mb-5 mr-5 table-cell title"> Duty Slip </td>
                                                                                 <td className="mb-5 mr-5 table-cell title">
                                                                                     {Data.duty_slip ? (
                                                                                         <a href={Data.duty_slip} target="blank" style={{ color: 'blue' }}>
@@ -2146,7 +2224,7 @@ const Detail: React.FC = () => {
                                                                                 </td>
                                                                             </tr>
                                                                             <tr>
-                                                                                <td className="mb-5 mr-5 table-cell title"> Invoice Status  </td>
+                                                                                <td className="mb-5 mr-5 table-cell title"> Invoice Status </td>
                                                                                 <td className="mb-5 mr-5 table-cell">{Data.invoice_status_str}</td>
                                                                             </tr>
                                                                         </tbody>
@@ -2155,7 +2233,6 @@ const Detail: React.FC = () => {
                                                             </div>
                                                         </div>
                                                     </div>
-                                                  
                                                 </>
                                             )}
                                             {Data.invoice_status_str == 'Comment By Client' && (
@@ -2191,7 +2268,7 @@ const Detail: React.FC = () => {
                                                                             <td className="mb-5 mr-5 table-cell">No Email Attatchment</td>
                                                                         </tr>
                                                                         <tr>
-                                                                            <td className="mb-5 mr-5 table-cell title"> Duty Slip  </td>
+                                                                            <td className="mb-5 mr-5 table-cell title"> Duty Slip </td>
                                                                             <td className="mb-5 mr-5 table-cell title">
                                                                                 {Data.duty_slip ? (
                                                                                     <a href={Data.duty_slip} target="blank" style={{ color: 'blue' }}>
@@ -2204,7 +2281,7 @@ const Detail: React.FC = () => {
                                                                             </td>
                                                                         </tr>
                                                                         <tr>
-                                                                            <td className="mb-5 mr-5 table-cell title"> Invoice Status  </td>
+                                                                            <td className="mb-5 mr-5 table-cell title"> Invoice Status </td>
                                                                             <td className="mb-5 mr-5 table-cell">{Data.invoice_status_str}</td>
                                                                         </tr>
                                                                     </tbody>
@@ -2247,7 +2324,7 @@ const Detail: React.FC = () => {
                                                                             <td className="mb-5 mr-5 table-cell">No Email Attatchment</td>
                                                                         </tr>
                                                                         <tr>
-                                                                            <td className="mb-5 mr-5 table-cell title"> Duty Slip  </td>
+                                                                            <td className="mb-5 mr-5 table-cell title"> Duty Slip </td>
                                                                             <td className="mb-5 mr-5 table-cell title">
                                                                                 {Data.duty_slip ? (
                                                                                     <a href={Data.duty_slip} target="blank" style={{ color: 'blue' }}>
@@ -2260,7 +2337,7 @@ const Detail: React.FC = () => {
                                                                             </td>
                                                                         </tr>
                                                                         <tr>
-                                                                            <td className="mb-5 mr-5 table-cell title"> Invoice Status  </td>
+                                                                            <td className="mb-5 mr-5 table-cell title"> Invoice Status </td>
                                                                             <td className="mb-5 mr-5 table-cell">{Data.invoice_status_str}</td>
                                                                         </tr>
                                                                         <tr>
@@ -2311,7 +2388,7 @@ const Detail: React.FC = () => {
                                                                             <td className="mb-5 mr-5 table-cell">No Email Attatchment</td>
                                                                         </tr>
                                                                         <tr>
-                                                                            <td className="mb-5 mr-5 table-cell title"> Duty Slip  </td>
+                                                                            <td className="mb-5 mr-5 table-cell title"> Duty Slip </td>
                                                                             <td className="mb-5 mr-5 table-cell title">
                                                                                 {Data.duty_slip ? (
                                                                                     <a href={Data.duty_slip} target="blank" style={{ color: 'blue' }}>
@@ -2324,7 +2401,7 @@ const Detail: React.FC = () => {
                                                                             </td>
                                                                         </tr>
                                                                         <tr>
-                                                                            <td className="mb-5 mr-5 table-cell title"> Invoice Status  </td>
+                                                                            <td className="mb-5 mr-5 table-cell title"> Invoice Status </td>
                                                                             <td className="mb-5 mr-5 table-cell">{Data.invoice_status_str}</td>
                                                                         </tr>
                                                                         <tr>
@@ -2436,7 +2513,6 @@ const Detail: React.FC = () => {
                                                                             <td className="mb-5 mr-5 table-cell title">Designation</td>
                                                                             <td className="mb-5 mr-5 table-cell">{passenger.desigantion || 'NA'}</td>
                                                                         </tr>
-                                                                      
                                                                     </React.Fragment>
                                                                 ))}
                                                             </tbody>
@@ -2454,7 +2530,6 @@ const Detail: React.FC = () => {
                         <>
                             {Data.status == 'Assigned' && Data.is_invoice == 0 && (
                                 <div>
-
                                     <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-3">
                                         <div>
                                             <div className="py-4 px-6  md:py-6 md:px-5 lg:py-4 lg:px-5">
@@ -2479,7 +2554,9 @@ const Detail: React.FC = () => {
                                                                     <tr>
                                                                         <td className="mb-5 mr-5 table-cell title">Approval Date | Time</td>
                                                                         <td className="mb-5 mr-5 table-cell">
-                                                                            {Data.approved_date === '0000-00-00 00:00:00' || Data.approved_date === 'NA' || Data.approved_date === null ? 'NA' : formatDate(Data.approved_date)}
+                                                                            {Data.approved_date === '0000-00-00 00:00:00' || Data.approved_date === 'NA' || Data.approved_date === null
+                                                                                ? 'NA'
+                                                                                : formatDate(Data.approved_date)}
                                                                         </td>
                                                                     </tr>
                                                                     <tr>
@@ -2524,51 +2601,65 @@ const Detail: React.FC = () => {
                                                                     </tr>
                                                                     <tr>
                                                                         <td className="mb-5 mr-5 table-cell title">Booking Raised By</td>
-                                                                        <td className="mb-5 mr-5 table-cell">{Data.created_type || 'NA'}</td>
+                                                                        <td className="mb-5 mr-5 table-cell">
+                                                                            {(() => {
+                                                                                const type = Data.created_type;
+
+                                                                                if (!type || type === 'NA' || type === '') {
+                                                                                    return 'NA';
+                                                                                }
+
+                                                                                const lowerType = type.toLowerCase();
+
+                                                                                if (lowerType === 'taxivaxi') {
+                                                                                    return 'Cotrav (offline)';
+                                                                                } else if (lowerType === 'employee') {
+                                                                                    return 'Employee (online)';
+                                                                                } else if (lowerType === 'spoc') {
+                                                                                    return 'Spoc (online)';
+                                                                                } else {
+                                                                                    return type.charAt(0).toUpperCase() + type.slice(1); // Capitalize first letter
+                                                                                }
+                                                                            })()}
+                                                                        </td>
                                                                     </tr>
                                                                     {has_assessment_codes ? (
                                                                         <tr>
                                                                             <td className="mb-5 mr-5 table-cell title">Assessment Code</td>
                                                                             <td className="mb-5 mr-5 table-cell">
-                                                                                {Data.ass_code === null || Data.ass_code === 'NA' || Data.ass_code === ''
-                                                                                    ? 'NA'
-                                                                                    : Data.ass_code}
+                                                                                {Data.ass_code === null || Data.ass_code === 'NA' || Data.ass_code === '' ? 'NA' : Data.ass_code}
                                                                             </td>
                                                                         </tr>
                                                                     ) : (
                                                                         <tr>
                                                                             <td className="mb-5 mr-5 table-cell title">Project Code</td>
                                                                             <td className="mb-5 mr-5 table-cell">
-                                                                                {Data.ass_code === null || Data.ass_code === 'NA' || Data.ass_code === ''
-                                                                                    ? 'NA'
-                                                                                    : Data.ass_code}
+                                                                                {Data.ass_code === null || Data.ass_code === 'NA' || Data.ass_code === '' ? 'NA' : Data.ass_code}
                                                                             </td>
                                                                         </tr>
                                                                     )}
-                                                                   {Admin_id == '13' ? (
-                                                                            <tr>
-                                                                                <td className="mb-5 mr-5 table-cell title">Remark</td>
-                                                                                <td className="mb-5 mr-5 table-cell">{Data.reason_booking}</td>
-                                                                            </tr>
-                                                                        ) : (
-                                                                            <tr>
-                                                                                <td className="mb-5 mr-5 table-cell title">Booking Reason</td>
-                                                                                <td className="mb-5 mr-5 table-cell">{Data.reason_booking}</td>
-                                                                            </tr>
-                                                                        )}
+                                                                    {Admin_id == '13' ? (
+                                                                        <tr>
+                                                                            <td className="mb-5 mr-5 table-cell title">Remark</td>
+                                                                            <td className="mb-5 mr-5 table-cell">{Data.reason_booking}</td>
+                                                                        </tr>
+                                                                    ) : (
+                                                                        <tr>
+                                                                            <td className="mb-5 mr-5 table-cell title">Booking Reason</td>
+                                                                            <td className="mb-5 mr-5 table-cell">{Data.reason_booking}</td>
+                                                                        </tr>
+                                                                    )}
                                                                 </tbody>
                                                             </table>
                                                         </div>
                                                     </div>
                                                 </div>
                                             </div>
-                                   
                                         </div>
 
                                         {/* // <div className=" grid-rows-2"> */}
 
                                         <div>
-
                                             <div className="py-4 px-6  md:py-6 md:px-5 lg:py-4 lg:px-5">
                                                 <div className=" w-full bg-white card_shadow  rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
                                                     <div className="py-7 px-6 cards-top-border">
@@ -2604,35 +2695,36 @@ const Detail: React.FC = () => {
                                                     </div>
                                                 </div>
                                             </div>
-                                            {Data.created_type =='Spoc' || Data.created_type=='spoc' &&(
-                                            <div className="py-4 px-6  md:py-6 md:px-5 lg:py-4 lg:px-5">
-                                                <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
-                                                    <div className="py-7 px-6 cards-top-border">
-                                                        <h5 className="theme text-[#3b3f5c] text-sm  mb-4 dark:text-white-light">SPOC DETAILS</h5>
-                                                        <div className="overflow-x-auto whitespace-nowrap table-bordered table-striped">
-                                                            <table className="w-full table-auto table-striped">
-                                                                {Data && (
-                                                                    <tbody>
-                                                                        <tr>
-                                                                            <td className="mb-5 mr-5 table-cell title">Name </td>
-                                                                            <td className="mb-5 mr-5 table-cell">{Data.user_name}</td>
-                                                                        </tr>
-                                                                        <tr>
-                                                                            <td className="mb-5 mr-5 table-cell title">Contact </td>
-                                                                            <td className="mb-5 mr-5 table-cell">{Data.user_contact}</td>
-                                                                        </tr>
-                                                                        <tr>
-                                                                            <td className="mb-5 mr-5 table-cell title">Email </td>
-                                                                            <td className="mb-5 mr-5 table-cell">{Data.user_email}</td>
-                                                                        </tr>
-                                                                    </tbody>
-                                                                )}
-                                                            </table>
+                                            {Data.created_type == 'Spoc' ||
+                                                (Data.created_type == 'spoc' && (
+                                                    <div className="py-4 px-6  md:py-6 md:px-5 lg:py-4 lg:px-5">
+                                                        <div className=" w-full h-full bg-white shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-white-light dark:border-[#1b2e4b] dark:bg-[#191e3a] dark:shadow-none ">
+                                                            <div className="py-7 px-6 cards-top-border">
+                                                                <h5 className="theme text-[#3b3f5c] text-sm  mb-4 dark:text-white-light">SPOC DETAILS</h5>
+                                                                <div className="overflow-x-auto whitespace-nowrap table-bordered table-striped">
+                                                                    <table className="w-full table-auto table-striped">
+                                                                        {Data && (
+                                                                            <tbody>
+                                                                                <tr>
+                                                                                    <td className="mb-5 mr-5 table-cell title">Name </td>
+                                                                                    <td className="mb-5 mr-5 table-cell">{Data.user_name}</td>
+                                                                                </tr>
+                                                                                <tr>
+                                                                                    <td className="mb-5 mr-5 table-cell title">Contact </td>
+                                                                                    <td className="mb-5 mr-5 table-cell">{Data.user_contact}</td>
+                                                                                </tr>
+                                                                                <tr>
+                                                                                    <td className="mb-5 mr-5 table-cell title">Email </td>
+                                                                                    <td className="mb-5 mr-5 table-cell">{Data.user_email}</td>
+                                                                                </tr>
+                                                                            </tbody>
+                                                                        )}
+                                                                    </table>
+                                                                </div>
+                                                            </div>
                                                         </div>
                                                     </div>
-                                                </div>
-                                            </div>
-                                            )}
+                                                ))}
                                         </div>
 
                                         <div>
@@ -2671,7 +2763,6 @@ const Detail: React.FC = () => {
                                                                                     <td className="mb-5 mr-5 table-cell title">Designation</td>
                                                                                     <td className="mb-5 mr-5 table-cell">{passenger.desigantion || 'NA'}</td>
                                                                                 </tr>
-                                                                              
                                                                             </React.Fragment>
                                                                         ))}
                                                                     </tbody>
@@ -2683,10 +2774,10 @@ const Detail: React.FC = () => {
                                             )}
                                         </div>
                                     </div>
-
                                 </div>
                             )}
-                        </>)}
+                        </>
+                    )}
                 </div>
             </div>
         </div>

@@ -79,7 +79,7 @@ const Bus: React.FC = () => {
     const [modal3, setmodal3] = useState(false);
     const selectedIndex = state?.selectedIndex ?? 0;
     const defaultFont = 'Nunito, sans-serif';
-    const font_family = localStorage.getItem(`${currentRole}_fontfamily`) || defaultFont;;
+    const font_family = localStorage.getItem(`${currentRole}_fontfamily`) || defaultFont;
     // console.log(is_bus)
     const storedThemeColor = localStorage.getItem(`${currentRole}_colors`);
     if (storedThemeColor) {
@@ -916,22 +916,38 @@ const Bus: React.FC = () => {
                                                         },
                                                         {
                                                             accessor: 'created_type',
-                                                            title: 'Raised by	',
+                                                            title: 'Raised by',
                                                             sortable: true,
                                                             render: (row) => {
-                                                                const isMobileView = window.innerWidth <= 768; // adjust the breakpoint value as needed
+                                                                const isMobileView = window.innerWidth <= 768;
+                                                                let value = row.created_type || 'NA';
+
+                                                                if (typeof value === 'string') {
+                                                                    const lowerValue = value.toLowerCase();
+                                                                    if (lowerValue === 'taxivaxi') {
+                                                                        value = 'Cotrav (offline)';
+                                                                    } else if (lowerValue === 'employee') {
+                                                                        value = 'Employee (online)';
+                                                                    } else if (lowerValue === 'spoc') {
+                                                                        value = 'Spoc (online)';
+                                                                    } else {
+                                                                        value = capitalizeFirstLetter(value); // fallback with formatting
+                                                                    }
+                                                                }
+
                                                                 if (isMobileView) {
                                                                     return (
                                                                         <div className="table-row">
-                                                                            <span className="label">Rasied by</span>
-                                                                            <span className="data">{capitalizeFirstLetter(capitalizeFirstLetter(row.created_type || 'NA'))}</span>
+                                                                            <span className="label">Raised by</span>
+                                                                            <span className="data">{value}</span>
                                                                         </div>
                                                                     );
                                                                 } else {
-                                                                    return capitalizeFirstLetter(row.created_type || 'NA'); // or return an empty string, or a different JSX element
+                                                                    return value;
                                                                 }
                                                             },
                                                         },
+
                                                         {
                                                             accessor: 'spoc_details.spoc_name',
                                                             title: 'Spoc Name',
@@ -1227,22 +1243,38 @@ const Bus: React.FC = () => {
                                                         },
                                                         {
                                                             accessor: 'created_type',
-                                                            title: 'Raised by	',
+                                                            title: 'Raised by',
                                                             sortable: true,
                                                             render: (row) => {
-                                                                const isMobileView = window.innerWidth <= 768; // adjust the breakpoint value as needed
+                                                                const isMobileView = window.innerWidth <= 768;
+                                                                let value = row.created_type || 'NA';
+
+                                                                if (typeof value === 'string') {
+                                                                    const lowerValue = value.toLowerCase();
+                                                                    if (lowerValue === 'taxivaxi') {
+                                                                        value = 'Cotrav (offline)';
+                                                                    } else if (lowerValue === 'employee') {
+                                                                        value = 'Employee (online)';
+                                                                    } else if (lowerValue === 'spoc') {
+                                                                        value = 'Spoc (online)';
+                                                                    } else {
+                                                                        value = capitalizeFirstLetter(value); // fallback with formatting
+                                                                    }
+                                                                }
+
                                                                 if (isMobileView) {
                                                                     return (
                                                                         <div className="table-row">
-                                                                            <span className="label">Rasied by</span>
-                                                                            <span className="data">{capitalizeFirstLetter(row.created_type || 'NA')}</span>
+                                                                            <span className="label">Raised by</span>
+                                                                            <span className="data">{value}</span>
                                                                         </div>
                                                                     );
                                                                 } else {
-                                                                    return capitalizeFirstLetter(row.created_type || 'NA'); // or return an empty string, or a different JSX element
+                                                                    return value;
                                                                 }
                                                             },
                                                         },
+
                                                         {
                                                             accessor: 'spoc_details.spoc_name',
                                                             title: 'Spoc Name',
@@ -1574,19 +1606,34 @@ const Bus: React.FC = () => {
                                                         },
                                                         {
                                                             accessor: 'created_type',
-                                                            title: 'Raised by	',
+                                                            title: 'Raised by',
                                                             sortable: true,
                                                             render: (row) => {
-                                                                const isMobileView = window.innerWidth <= 768; // adjust the breakpoint value as needed
+                                                                const isMobileView = window.innerWidth <= 768;
+                                                                let value = row.created_type || 'NA';
+
+                                                                if (typeof value === 'string') {
+                                                                    const lowerValue = value.toLowerCase();
+                                                                    if (lowerValue === 'taxivaxi') {
+                                                                        value = 'Cotrav (offline)';
+                                                                    } else if (lowerValue === 'employee') {
+                                                                        value = 'Employee (online)';
+                                                                    } else if (lowerValue === 'spoc') {
+                                                                        value = 'Spoc (online)';
+                                                                    } else {
+                                                                        value = capitalizeFirstLetter(value); // fallback with formatting
+                                                                    }
+                                                                }
+
                                                                 if (isMobileView) {
                                                                     return (
                                                                         <div className="table-row">
-                                                                            <span className="label">Rasied by</span>
-                                                                            <span className="data">{capitalizeFirstLetter(row.created_type || 'NA')}</span>
+                                                                            <span className="label">Raised by</span>
+                                                                            <span className="data">{value}</span>
                                                                         </div>
                                                                     );
                                                                 } else {
-                                                                    return capitalizeFirstLetter(row.created_type || 'NA'); // or return an empty string, or a different JSX element
+                                                                    return value;
                                                                 }
                                                             },
                                                         },
@@ -1888,22 +1935,38 @@ const Bus: React.FC = () => {
                                                         },
                                                         {
                                                             accessor: 'created_type',
-                                                            title: 'Raised by	',
+                                                            title: 'Raised by',
                                                             sortable: true,
                                                             render: (row) => {
-                                                                const isMobileView = window.innerWidth <= 768; // adjust the breakpoint value as needed
+                                                                const isMobileView = window.innerWidth <= 768;
+                                                                let value = row.created_type || 'NA';
+
+                                                                if (typeof value === 'string') {
+                                                                    const lowerValue = value.toLowerCase();
+                                                                    if (lowerValue === 'taxivaxi') {
+                                                                        value = 'Cotrav (offline)';
+                                                                    } else if (lowerValue === 'employee') {
+                                                                        value = 'Employee (online)';
+                                                                    } else if (lowerValue === 'spoc') {
+                                                                        value = 'Spoc (online)';
+                                                                    } else {
+                                                                        value = capitalizeFirstLetter(value); // fallback with formatting
+                                                                    }
+                                                                }
+
                                                                 if (isMobileView) {
                                                                     return (
                                                                         <div className="table-row">
-                                                                            <span className="label">Rasied by</span>
-                                                                            <span className="data">{capitalizeFirstLetter(row.created_type || 'NA')}</span>
+                                                                            <span className="label">Raised by</span>
+                                                                            <span className="data">{value}</span>
                                                                         </div>
                                                                     );
                                                                 } else {
-                                                                    return capitalizeFirstLetter(row.created_type || 'NA'); // or return an empty string, or a different JSX element
+                                                                    return value;
                                                                 }
                                                             },
                                                         },
+
                                                         {
                                                             accessor: 'spoc_details.spoc_name',
                                                             title: 'Spoc Name',

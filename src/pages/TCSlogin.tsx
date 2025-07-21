@@ -173,6 +173,8 @@ const TCSlogin = () => {
     const [showRoleDropdown, setShowRoleDropdown] = useState(false);
     const [selectedRole, setSelectedRole] = useState<Role | null>(null);
     const [Themecolors, setThemeColors] = useState<Record<string, any> | null>(null);
+    const [isSendingOtp, setIsSendingOtp] = useState(false);
+
     useEffect(() => {
         if (otpExpiration) {
             const interval = setInterval(() => {
@@ -190,79 +192,86 @@ const TCSlogin = () => {
             return () => clearInterval(interval); // Clean up interval on component unmount
         }
     }, [otpExpiration]);
-  const handleLogin = async (event: any) => {
+    const handleLogin = async (event: any) => {
         event.preventDefault();
 
         if (!isChecked) {
             setError('You must accept the terms and conditions.');
             return;
         }
-         // Get OS, browser, and version details
-    const userAgent = navigator.userAgent;
-    let os = 'Unknown OS';
-    let browser = 'Unknown Browser';
-    let version = 'Unknown Version';
+        // Get OS, browser, and version details
+        const userAgent = navigator.userAgent;
+        let os = 'Unknown OS';
+        let browser = 'Unknown Browser';
+        let version = 'Unknown Version';
 
-    // Detect OS
-    if (userAgent.includes('Windows')) os = 'Windows';
-    else if (userAgent.includes('Macintosh')) os = 'Mac';
-    else if (userAgent.includes('Linux')) os = 'Linux';
-    else if (userAgent.includes('Android')) os = 'Android';
-    else if (userAgent.includes('iPhone') || userAgent.includes('iPad')) os = 'iOS';
+        // Detect OS
+        if (userAgent.includes('Windows')) os = 'Windows';
+        else if (userAgent.includes('Macintosh')) os = 'Mac';
+        else if (userAgent.includes('Linux')) os = 'Linux';
+        else if (userAgent.includes('Android')) os = 'Android';
+        else if (userAgent.includes('iPhone') || userAgent.includes('iPad')) os = 'iOS';
 
-    // Detect Browser
-    // Detect Browser
-if (userAgent.includes('Edg/')) {
-    browser = 'Edge';
-    version = userAgent.match(/Edg\/([0-9.]+)/)?.[1] || 'Unknown Version';
-} else if (userAgent.includes('Chrome')) {
-    browser = 'Chrome';
-    version = userAgent.match(/Chrome\/([0-9.]+)/)?.[1] || 'Unknown Version';
-} else if (userAgent.includes('Firefox')) {
-    browser = 'Firefox';
-    version = userAgent.match(/Firefox\/([0-9.]+)/)?.[1] || 'Unknown Version';
-} else if (userAgent.includes('Safari') && !userAgent.includes('Chrome')) {
-    browser = 'Safari';
-    version = userAgent.match(/Version\/([0-9.]+)/)?.[1] || 'Unknown Version';
-} else if (userAgent.includes('MSIE') || userAgent.includes('Trident')) {
-    browser = 'Internet Explorer';
-    version = userAgent.match(/(MSIE\s|rv:)([0-9.]+)/)?.[2] || 'Unknown Version';
-}
+        // Detect Browser
+        // Detect Browser
+        if (userAgent.includes('Edg/')) {
+            browser = 'Edge';
+            version = userAgent.match(/Edg\/([0-9.]+)/)?.[1] || 'Unknown Version';
+        } else if (userAgent.includes('Chrome')) {
+            browser = 'Chrome';
+            version = userAgent.match(/Chrome\/([0-9.]+)/)?.[1] || 'Unknown Version';
+        } else if (userAgent.includes('Firefox')) {
+            browser = 'Firefox';
+            version = userAgent.match(/Firefox\/([0-9.]+)/)?.[1] || 'Unknown Version';
+        } else if (userAgent.includes('Safari') && !userAgent.includes('Chrome')) {
+            browser = 'Safari';
+            version = userAgent.match(/Version\/([0-9.]+)/)?.[1] || 'Unknown Version';
+        } else if (userAgent.includes('MSIE') || userAgent.includes('Trident')) {
+            browser = 'Internet Explorer';
+            version = userAgent.match(/(MSIE\s|rv:)([0-9.]+)/)?.[2] || 'Unknown Version';
+        }
 
-    const osBrowserVersion = `${os}_${browser}_${version}`;
-    // console.log(osBrowserVersion);
+        const osBrowserVersion = `${os}_${browser}_${version}`;
+        // console.log(osBrowserVersion);
 
         if (!emailValidated) {
             // Email Verification (Sending OTP)
-            const response = await fetch(`${API_BASE_URL}/employee/employeeLogin`, {
-                method: 'POST',
-                headers: {
-                    'Content-Type': 'application/x-www-form-urlencoded',
-                },
-                body: new URLSearchParams({
-                    email: email,
-                    os_browser_version : osBrowserVersion,
-                }).toString(),
-            });
+        
+            setIsSendingOtp(true); // Start loader
+        
 
-            const responseData = await response.json();
-            
-            if (responseData.success === '1') {
-                // OTP sent successfully, store the validation code
-                setValidationCode(responseData.response.validation_code);
-                setEmailValidated(true);
-                setStoredResponseData(responseData);
-                const expirationTime = Date.now() + 3 * 60 * 1000; // OTP valid for 5 minutes
-                setOtpExpiration(expirationTime);
-                setResendOtpMessage(null);
-                setShowOtp(true);
-                setShowResendOtp(false);
-                setMessage('OTP has been sent to registered email id.');
-                setError('');
-            } else {
-                setError(responseData.error);
-                // setSelectUser(true);
-                // console.log(responseData.error)
+            try {
+                const response = await fetch(`${API_BASE_URL}/employee/employeeLogin`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                    body: new URLSearchParams({
+                        email: email,
+                        os_browser_version: osBrowserVersion,
+                    }).toString(),
+                });
+
+                const responseData = await response.json();
+                // console.log('API response received:', responseData);
+
+                if (responseData.success === '1') {
+                    setValidationCode(responseData.response.validation_code);
+                    setEmailValidated(true);
+                    setStoredResponseData(responseData);
+                    setOtpExpiration(Date.now() + 3 * 60 * 1000);
+                    setResendOtpMessage(null);
+                    setShowOtp(true);
+                    setShowResendOtp(false);
+                    setMessage('OTP has been sent to registered email id.');
+                    setError('');
+                } else {
+                    setError(responseData.error);
+                }
+            } catch (error) {
+                // console.error('Error sending OTP:', error);
+                setError('Something went wrong while sending OTP.');
+            } finally {
+                // console.log('Stopping loader');
+                setIsSendingOtp(false); // Stop loader
             }
         } else {
             const currentTime = Date.now();
@@ -457,12 +466,12 @@ if (userAgent.includes('Edg/')) {
     // };
     const handlepasswordLogin = async (event: any) => {
         event.preventDefault();
-        if(!email || email.trim() === ''){
-            setError('Enter the Email ID.')
+        if (!email || email.trim() === '') {
+            setError('Enter the Email ID.');
             return;
         }
         if (password.trim() === '' || !password) {
-            setError('Enter the password.')
+            setError('Enter the password.');
             return;
         }
         if (!isChecked) {
@@ -505,7 +514,6 @@ if (userAgent.includes('Edg/')) {
         const osBrowserVersion = `${os}_${browser}_${version}`;
         // console.log(osBrowserVersion);
         if (authMethod == 'password') {
-
             const response = await fetch(`${API_BASE_URL}/employee/employeeLogin`, {
                 method: 'POST',
                 headers: {
@@ -631,7 +639,6 @@ if (userAgent.includes('Edg/')) {
         const selectedFont = roleData.font_family && roleData.font_family.trim() !== '' ? roleData.font_family : defaultFont;
 
         switch (roleName) {
-
             case 'Employee':
                 localStorage.setItem('selectedRoute', '/Employee/Dashboard');
                 localStorage.setItem('access_token', roleData.access_token);
@@ -1028,22 +1035,22 @@ if (userAgent.includes('Edg/')) {
                                 </div>
                             )}
                             <div className="mb-6">
-                                {Successfulllogin == '0' && !showRoleDropdown&& (
+                                {Successfulllogin == '0' && !showRoleDropdown && (
                                     <h1 className="text-3xl font-extrabold uppercase !leading-snug  md:text-4xl" style={{ color: '#785eff' }}>
                                         Sign in
                                     </h1>
                                 )}
                                 {Successfulllogin == '0' && !showRoleDropdown && (
-                                <div className="flex my-2 gap-4">
-                                    <label className="flex items-center">
-                                        <input type="radio" value="otp" checked={authMethod === 'otp'} onChange={() => handleAuthMethodChange('otp')} />
-                                        <span className="ml-2">Sign in with OTP</span>
-                                    </label>
-                                    <label className="flex items-center">
-                                        <input type="radio" value="password" checked={authMethod === 'password'} onChange={() => handleAuthMethodChange('password')} />
-                                        <span className="ml-2">Sign in with Password</span>
-                                    </label>
-                                </div>
+                                    <div className="flex my-2 gap-4">
+                                        <label className="flex items-center">
+                                            <input type="radio" value="otp" checked={authMethod === 'otp'} onChange={() => handleAuthMethodChange('otp')} />
+                                            <span className="ml-2">Sign in with OTP</span>
+                                        </label>
+                                        <label className="flex items-center">
+                                            <input type="radio" value="password" checked={authMethod === 'password'} onChange={() => handleAuthMethodChange('password')} />
+                                            <span className="ml-2">Sign in with Password</span>
+                                        </label>
+                                    </div>
                                 )}
                                 {!showOtp && !selectUser && !showRoleDropdown && (
                                     <p className="text-base font-bold leading-normal text-white-dark ">{authMethod == 'otp' ? 'Enter your Email' : 'Enter your Email & Password'}</p>
@@ -1051,7 +1058,7 @@ if (userAgent.includes('Edg/')) {
                                 {Successfulllogin == '0' && <>{showOtp && <p className="text-base font-bold leading-normal text-white-dark ">Enter your OTP</p>}</>}
                                 {/* {showRoleDropdown && !showOtp && <p className="text-base font-bold leading-normal text-white-dark ">Please Select The Role </p>} */}
                             </div>
-                            
+
                             <form className="space-y-5 dark:text-white">
                                 {/* Email Input Section */}
                                 {!showOtp && !showRoleDropdown && (
@@ -1169,9 +1176,33 @@ if (userAgent.includes('Edg/')) {
                                     </div>
                                 )}
 
-                                {!showOtp && !showRoleDropdown && authMethod == 'otp' ? (
+                                {/* {!showOtp && !showRoleDropdown && authMethod == 'otp' ? (
                                     <button type="submit" className="btn btn-gradient !mt-6 w-full border-0 uppercase shadow-[0_10px_20px_-10px_rgba(199, 94, 255,1)]" onClick={handleLogin}>
                                         Verify Email
+                                    </button>
+                                ) : authMethod == 'password' && !showRoleDropdown ? (
+                                    <button type="submit" className="btn btn-gradient !mt-6 w-full border-0 uppercase shadow-[0_10px_20px_-10px_rgba(199, 94, 255,1)]" onClick={handlepasswordLogin}>
+                                        Sign In
+                                    </button>
+                                ) : null} */}
+                                {!showOtp && !showRoleDropdown && authMethod == 'otp' ? (
+                                    <button
+                                        type="submit"
+                                        className="btn btn-gradient !mt-6 w-full border-0 uppercase shadow-[0_10px_20px_-10px_rgba(199, 94, 255,1)]"
+                                        onClick={handleLogin}
+                                        disabled={isSendingOtp} // Disable button while loading
+                                    >
+                                        {isSendingOtp ? (
+                                            <span className="flex items-center justify-center gap-2">
+                                                <svg className="animate-spin h-4 w-4 text-white" viewBox="0 0 24 24" fill="none">
+                                                    <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
+                                                    <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8H4z"></path>
+                                                </svg>
+                                                Sending OTP...
+                                            </span>
+                                        ) : (
+                                            'Verify Email'
+                                        )}
                                     </button>
                                 ) : authMethod == 'password' && !showRoleDropdown ? (
                                     <button type="submit" className="btn btn-gradient !mt-6 w-full border-0 uppercase shadow-[0_10px_20px_-10px_rgba(199, 94, 255,1)]" onClick={handlepasswordLogin}>
@@ -1181,7 +1212,7 @@ if (userAgent.includes('Edg/')) {
 
                                 <div className="mb-5">
                                     <Transition appear show={modal1} as={Fragment}>
-                                        <Dialog as="div" open={modal1} onClose={() => { }}>
+                                        <Dialog as="div" open={modal1} onClose={() => {}}>
                                             <Transition.Child
                                                 as={Fragment}
                                                 enter="ease-out duration-300"
@@ -1259,7 +1290,7 @@ if (userAgent.includes('Edg/')) {
                                         </a>
                                     </div>
                                 )}
-                                {role && !selectUser  && (
+                                {role && !selectUser && (
                                     <div className="text-center mt-4">
                                         <a href="#" onClick={hideOtp} className="text-primary underline transition hover:text-black dark:hover:text-white">
                                             Select Role
@@ -1267,7 +1298,6 @@ if (userAgent.includes('Edg/')) {
                                     </div>
                                 )}
                             </form>
-                           
                         </div>
                     </div>
                 </div>

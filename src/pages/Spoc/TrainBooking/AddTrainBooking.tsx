@@ -659,7 +659,7 @@ const AddTrainBookings: React.FC = () => {
                 if (access_token && admin_id && subgroup_id && group_id && user_type) {
                     const send_sms = '1';
                     const send_email = '1';
-                    const user_type = 'Spoc';
+                    const user_type = 'Spoc (online)';
                     const is_cotrav_taxivaxi = '1';
                     const formData = new URLSearchParams();
 
@@ -759,7 +759,7 @@ const AddTrainBookings: React.FC = () => {
                     const send_sms = '1';
                     const is_cotrav_taxivaxi = '1';
                     const send_email = '1';
-                    const user_type = 'Spoc';
+                    const user_type = 'Spoc (online)';
                     formData.append('access_token', access_token);
 
                     formData.append('has_single_employee', hasSingleEmployee.toString());

@@ -76,9 +76,9 @@ interface FareDetail {
     currency: string;
     class: string;
 }
-interface TravelPolicy{
-    flight_budget:string;
-    people_name:string;
+interface TravelPolicy {
+    flight_budget: string;
+    people_name: string;
 }
 const Flight: React.FC = () => {
     useAuth();
@@ -125,10 +125,10 @@ const Flight: React.FC = () => {
     const [search, setSearch] = useState('');
     const [sortStatus, setSortStatus] = useState<DataTableSortStatus>({ columnAccessor: 'booking_datetime', direction: 'desc' });
     const [JourneysortStatus, setJourneySortStatus] = useState<DataTableSortStatus>({ columnAccessor: 'departure_date', direction: 'asc' });
-    const access_token = localStorage.getItem('approver1_access_token')||"";
+    const access_token = localStorage.getItem('approver1_access_token') || '';
     const [modal1, setModal1] = useState(false);
     const currentRole = localStorage.getItem('currentRole');
-    const storedThemeColor=localStorage.getItem(`${currentRole}_colors`);
+    const storedThemeColor = localStorage.getItem(`${currentRole}_colors`);
     const defaultFont = 'Nunito, sans-serif';
     const font_family = localStorage.getItem(`${currentRole}_fontfamily`) || defaultFont;
     if (storedThemeColor) {
@@ -137,7 +137,7 @@ const Flight: React.FC = () => {
         document.documentElement.style.setProperty('--variable--body--maincolor', themeColor.Body['main color']);
         document.documentElement.style.setProperty('--variable--body--hovercolor', themeColor.Body['Hover-color']);
         // document.documentElement.style.setProperty('--variable--body--hovercolor', themeColor.Body["Hover-color"]);
-        document.documentElement.style.setProperty('--variable--fontFamily',font_family);
+        document.documentElement.style.setProperty('--variable--fontFamily', font_family);
     }
     const formatDate = (dateString: string) => {
         const date = new Date(dateString);
@@ -913,34 +913,29 @@ const Flight: React.FC = () => {
         }
     };
 
-      //Travel Policy
-   const TravelPolicy = async (rowData: RowData) => {
-    try {
-        const formData = new URLSearchParams();
-        const id =rowData.id;
-        // console.log(id);
-        formData.append('booking_id', id);
-        // console.log(formData.toString())
-        const response = await fetch(`${API_BASE_URL}/policies/getFlightAllBudgetPolicyByBooking`, {
-            method: 'POST',
-            headers: {
-                'Content-Type': 'application/x-www-form-urlencoded',
-            },
-            body: formData.toString(),
-        });
+    //Travel Policy
+    const TravelPolicy = async (rowData: RowData) => {
+        try {
+            const formData = new URLSearchParams();
+            const id = rowData.id;
+            // console.log(id);
+            formData.append('booking_id', id);
+            // console.log(formData.toString())
+            const response = await fetch(`${API_BASE_URL}/policies/getFlightAllBudgetPolicyByBooking`, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/x-www-form-urlencoded',
+                },
+                body: formData.toString(),
+            });
 
-        const responseData = await response.json();
-        const Data = responseData.response.Policies;
-        // console.log(Data);
-        setEmployeePolicy(Data);
-        // handleAccept(rowData, Data)
-        
-    } catch {
-
-    }
-}
-
-
+            const responseData = await response.json();
+            const Data = responseData.response.Policies;
+            // console.log(Data);
+            setEmployeePolicy(Data);
+            // handleAccept(rowData, Data)
+        } catch {}
+    };
 
     //Accept Bookings
     const [acceptIds, setAcceptIds] = useState<string[]>([]);
@@ -949,12 +944,11 @@ const Flight: React.FC = () => {
     // Function to handle acceptance request
     const handleAccept = async (rowData: RowData) => {
         try {
-         
             // console.log(Data)
             if (access_token) {
                 const reference_no = rowData.reference_no;
                 const id = rowData.id;
-                
+
                 const formData = new URLSearchParams();
                 const send_sms = '1';
                 const send_email = '1';
@@ -964,48 +958,48 @@ const Flight: React.FC = () => {
                 formData.append('send_email', send_email);
                 // console.log(formData.toString());
                 // Show confirmation dialog
-            //    const rasied_by = rowData.created_type;
-            //     const Travelpolicy = rasied_by == "Employee" ?
-            //     `
-            //     <span style="color: green;">Are you sure you want to approve this flight booking?</span><br/><span style="color:blue;">Booking ID: ${reference_no}</span>
-                
-            //     <table style="width:100%; border-collapse: collapse; border: 1px solid #ccc;margin-top:2px;">
-            //             <thead>
-            //             <tr style="background-color: #f2f2f2;">
-            //                 <th style="border: 1px solid #ddd; padding: 2px;">Sr No.</th>
-            //                 <th style="border: 1px solid #ddd; padding: 2px;">Name</th>
-            //                 <th style="border: 1px solid #ddd; padding: 2px;">Budget</th>
-            //                 <th style="border: 1px solid #ddd; padding: 2px;">Class Allowed</th>
-            //                 <th style="border: 1px solid #ddd; padding: 2px;">Flight Type</th>
-            //             </tr>
-            //             </thead>
-            //             <tbody>
-            //             ${Data
-            //                 .map(
-            //                 (item:any ,index :any) => `
-            //                 <tr style="color:black;">
-            //                 <td style="border: 1px solid #ddd; padding: 2px;font-size :10px;">${index+1}</td>
-            //                 <td style="border: 1px solid #ddd; padding: 2px;font-size :10px;">${item.people_name}</td>
-            //                 <td style="border: 1px solid #ddd; padding: 2px;font-size :10px;">${item.flight_budget}</td>
-            //                 <td style="border: 1px solid #ddd; padding: 2px;font-size :10px;">${item.class_name}</td>
-            //                 <td style="border: 1px solid #ddd; padding: 2px;font-size :10px;">${item.flight_trip_type}</td>
-            //                 </tr>
-            //             `
-            //                 )
-            //                 .join("")}
-            //             </tbody>
-            //     </table>
-            //     `:` <span style="color: green;">Are you sure you want to approve this flight booking?</span><br/><span style="color:blue;">Booking ID: ${reference_no}</span>`;
+                //    const rasied_by = rowData.created_type;
+                //     const Travelpolicy = rasied_by == "Employee" ?
+                //     `
+                //     <span style="color: green;">Are you sure you want to approve this flight booking?</span><br/><span style="color:blue;">Booking ID: ${reference_no}</span>
+
+                //     <table style="width:100%; border-collapse: collapse; border: 1px solid #ccc;margin-top:2px;">
+                //             <thead>
+                //             <tr style="background-color: #f2f2f2;">
+                //                 <th style="border: 1px solid #ddd; padding: 2px;">Sr No.</th>
+                //                 <th style="border: 1px solid #ddd; padding: 2px;">Name</th>
+                //                 <th style="border: 1px solid #ddd; padding: 2px;">Budget</th>
+                //                 <th style="border: 1px solid #ddd; padding: 2px;">Class Allowed</th>
+                //                 <th style="border: 1px solid #ddd; padding: 2px;">Flight Type</th>
+                //             </tr>
+                //             </thead>
+                //             <tbody>
+                //             ${Data
+                //                 .map(
+                //                 (item:any ,index :any) => `
+                //                 <tr style="color:black;">
+                //                 <td style="border: 1px solid #ddd; padding: 2px;font-size :10px;">${index+1}</td>
+                //                 <td style="border: 1px solid #ddd; padding: 2px;font-size :10px;">${item.people_name}</td>
+                //                 <td style="border: 1px solid #ddd; padding: 2px;font-size :10px;">${item.flight_budget}</td>
+                //                 <td style="border: 1px solid #ddd; padding: 2px;font-size :10px;">${item.class_name}</td>
+                //                 <td style="border: 1px solid #ddd; padding: 2px;font-size :10px;">${item.flight_trip_type}</td>
+                //                 </tr>
+                //             `
+                //                 )
+                //                 .join("")}
+                //             </tbody>
+                //     </table>
+                //     `:` <span style="color: green;">Are you sure you want to approve this flight booking?</span><br/><span style="color:blue;">Booking ID: ${reference_no}</span>`;
                 const confirmation = await Swal.fire({
                     title: 'Approve Booking',
                     // text: 'Are you sure you want to approve this taxi booking?',
-                    html:  `<span style="color: green;">Are you sure you want to approve this flight booking?</span><br/><span style="color:blue;">Booking ID: ${reference_no}</span>`,
+                    html: `<span style="color: green;">Are you sure you want to approve this flight booking?</span><br/><span style="color:blue;">Booking ID: ${reference_no}</span>`,
                     showCancelButton: true,
                     confirmButtonColor: '#008000',
                     cancelButtonColor: '#3085d6',
                     confirmButtonText: 'Yes!',
                     customClass: 'sweet-alerts',
-                    // width: "450px", 
+                    // width: "450px",
                 });
 
                 if (confirmation.isConfirmed) {
@@ -1080,16 +1074,25 @@ const Flight: React.FC = () => {
         const isApproved = rowData.status_company === 'Approved';
         const isJourney = rowData.journey_id;
         if (isJourney !== '0') {
-            return <div className='text-green-500' style={{fontSize:'11px'}}>Approve from Trip Bookings</div>;
-          }
+            return (
+                <div className="text-green-500" style={{ fontSize: '11px' }}>
+                    Approve from Trip Bookings
+                </div>
+            );
+        }
         if (isHidden || isApproved) {
             return null; // Render nothing if ID is in hiddenIds or status_company is 'approved'
         }
-       
+
         return isAccepted ? (
             <p style={{ color: 'blue' }}>Approved</p>
         ) : (
-            <button className="btn btn-success datatable-icon success" onClick={() =>{handleAccept(rowData)}}>
+            <button
+                className="btn btn-success datatable-icon success"
+                onClick={() => {
+                    handleAccept(rowData);
+                }}
+            >
                 Approve
             </button>
         );
@@ -1652,7 +1655,6 @@ const Flight: React.FC = () => {
                     </Dialog>
                 </Transition>
             </div>
-            
 
             <div className="panel">
                 {/* <h5 className="font-semibold text-xs dark:text-white-light">Taxi</h5> */}
@@ -1820,35 +1822,51 @@ const Flight: React.FC = () => {
                                                         },
                                                         {
                                                             accessor: 'created_type',
-                                                            title: 'Raised by ',
+                                                            title: 'Raised by',
                                                             sortable: true,
                                                             render: (row) => {
-                                                                const isMobileView = window.innerWidth <= 768; // adjust the breakpoint value as needed
+                                                                const isMobileView = window.innerWidth <= 768;
+                                                                let value = row.created_type || 'NA';
+
+                                                                if (typeof value === 'string') {
+                                                                    const lowerValue = value.toLowerCase();
+                                                                    if (lowerValue === 'taxivaxi') {
+                                                                        value = 'Cotrav (offline)';
+                                                                    } else if (lowerValue === 'employee') {
+                                                                        value = 'Employee (online)';
+                                                                    } else if (lowerValue === 'spoc') {
+                                                                        value = 'Spoc (online)';
+                                                                    } else {
+                                                                        value = capitalizeFirstLetter(value); // fallback with formatting
+                                                                    }
+                                                                }
+
                                                                 if (isMobileView) {
                                                                     return (
                                                                         <div className="table-row">
-                                                                            <span className="label">Rasied by</span>
-                                                                            <span className="data">{capitalizeFirstLetter(row.created_type) || 'NA' || 'NA'}</span>
+                                                                            <span className="label">Raised by</span>
+                                                                            <span className="data">{value}</span>
                                                                         </div>
                                                                     );
                                                                 } else {
-                                                                    return capitalizeFirstLetter(row.created_type) || 'NA' || 'NA'; // or return an empty string, or a different JSX element
+                                                                    return value;
                                                                 }
                                                             },
                                                         },
+
                                                         {
                                                             accessor: 'user_name',
                                                             title: 'Spoc Name',
                                                             sortable: true,
                                                             render: (row) => {
                                                                 const isMobileView = window.innerWidth <= 768;
-                                                                const spocname = ()=>{
-                                                                    if(row.created_type =='spoc' || row.created_type =="Spoc"){
-                                                                     return <span>{row.user_name}</span>
-                                                                    }else{
-                                                                     return <span>NA</span>
+                                                                const spocname = () => {
+                                                                    if (row.created_type == 'spoc' || row.created_type == 'Spoc') {
+                                                                        return <span>{row.user_name}</span>;
+                                                                    } else {
+                                                                        return <span>NA</span>;
                                                                     }
-                                                                   }
+                                                                };
                                                                 if (isMobileView) {
                                                                     return (
                                                                         <div className="table-row">
@@ -2033,7 +2051,7 @@ const Flight: React.FC = () => {
                                                             sortable: false,
                                                             render: (rowData) => {
                                                                 const isMobileView = window.innerWidth <= 768;
-                                                            
+
                                                                 if (has_auth_level === '1') {
                                                                     return isMobileView ? (
                                                                         <div className="table-row">
@@ -2085,14 +2103,18 @@ const Flight: React.FC = () => {
                                                                     const id = rowData.id;
                                                                     const isCancelled = cancelledIds.includes(id);
                                                                     const { status_taxivaxi } = rowData;
-                                                                    const {journey_id} =rowData
+                                                                    const { journey_id } = rowData;
                                                                     // Ensure the Reject button is hidden based on the conditions
                                                                     if (status_taxivaxi === 'Accepted' || approver1_admin_id == '1') {
                                                                         return null; // Hide the Reject button
                                                                     }
                                                                     if (journey_id !== '0') {
-                                                                        return <div className='text-red-500' style={{fontSize:'11px'}}>Reject from Trip Bookings</div>;
-                                                                      }
+                                                                        return (
+                                                                            <div className="text-red-500" style={{ fontSize: '11px' }}>
+                                                                                Reject from Trip Bookings
+                                                                            </div>
+                                                                        );
+                                                                    }
                                                                     return isCancelled ? (
                                                                         <p style={{ color: 'red' }}>Rejected</p>
                                                                     ) : (
@@ -2212,19 +2234,34 @@ const Flight: React.FC = () => {
                                                         },
                                                         {
                                                             accessor: 'created_type',
-                                                            title: 'Raised by ',
+                                                            title: 'Raised by',
                                                             sortable: true,
                                                             render: (row) => {
-                                                                const isMobileView = window.innerWidth <= 768; // adjust the breakpoint value as needed
+                                                                const isMobileView = window.innerWidth <= 768;
+                                                                let value = row.created_type || 'NA';
+
+                                                                if (typeof value === 'string') {
+                                                                    const lowerValue = value.toLowerCase();
+                                                                    if (lowerValue === 'taxivaxi') {
+                                                                        value = 'Cotrav (offline)';
+                                                                    } else if (lowerValue === 'employee') {
+                                                                        value = 'Employee (online)';
+                                                                    } else if (lowerValue === 'spoc') {
+                                                                        value = 'Spoc (online)';
+                                                                    } else {
+                                                                        value = capitalizeFirstLetter(value); // fallback with formatting
+                                                                    }
+                                                                }
+
                                                                 if (isMobileView) {
                                                                     return (
                                                                         <div className="table-row">
-                                                                            <span className="label">Rasied by</span>
-                                                                            <span className="data">{capitalizeFirstLetter(row.created_type) || 'NA' || 'NA'}</span>
+                                                                            <span className="label">Raised by</span>
+                                                                            <span className="data">{value}</span>
                                                                         </div>
                                                                     );
                                                                 } else {
-                                                                    return capitalizeFirstLetter(row.created_type) || 'NA' || 'NA'; // or return an empty string, or a different JSX element
+                                                                    return value;
                                                                 }
                                                             },
                                                         },
@@ -2235,13 +2272,13 @@ const Flight: React.FC = () => {
                                                             sortable: true,
                                                             render: (row) => {
                                                                 const isMobileView = window.innerWidth <= 768;
-                                                                const spocname = ()=>{
-                                                                    if(row.created_type =='spoc' || row.created_type =="Spoc"){
-                                                                     return <span>{row.user_name}</span>
-                                                                    }else{
-                                                                     return <span>NA</span>
+                                                                const spocname = () => {
+                                                                    if (row.created_type == 'spoc' || row.created_type == 'Spoc') {
+                                                                        return <span>{row.user_name}</span>;
+                                                                    } else {
+                                                                        return <span>NA</span>;
                                                                     }
-                                                                   }
+                                                                };
                                                                 if (isMobileView) {
                                                                     return (
                                                                         <div className="table-row">
@@ -2452,35 +2489,51 @@ const Flight: React.FC = () => {
                                                         },
                                                         {
                                                             accessor: 'created_type',
-                                                            title: 'Raised by ',
+                                                            title: 'Raised by',
                                                             sortable: true,
                                                             render: (row) => {
-                                                                const isMobileView = window.innerWidth <= 768; // adjust the breakpoint value as needed
+                                                                const isMobileView = window.innerWidth <= 768;
+                                                                let value = row.created_type || 'NA';
+
+                                                                if (typeof value === 'string') {
+                                                                    const lowerValue = value.toLowerCase();
+                                                                    if (lowerValue === 'taxivaxi') {
+                                                                        value = 'Cotrav (offline)';
+                                                                    } else if (lowerValue === 'employee') {
+                                                                        value = 'Employee (online)';
+                                                                    } else if (lowerValue === 'spoc') {
+                                                                        value = 'Spoc (online)';
+                                                                    } else {
+                                                                        value = capitalizeFirstLetter(value); // fallback with formatting
+                                                                    }
+                                                                }
+
                                                                 if (isMobileView) {
                                                                     return (
                                                                         <div className="table-row">
-                                                                            <span className="label">Rasied by</span>
-                                                                            <span className="data">{capitalizeFirstLetter(row.created_type) || 'NA' || 'NA'}</span>
+                                                                            <span className="label">Raised by</span>
+                                                                            <span className="data">{value}</span>
                                                                         </div>
                                                                     );
                                                                 } else {
-                                                                    return capitalizeFirstLetter(row.created_type) || 'NA' || 'NA'; // or return an empty string, or a different JSX element
+                                                                    return value;
                                                                 }
                                                             },
                                                         },
+
                                                         {
                                                             accessor: 'user_name',
                                                             title: 'Spoc Name',
                                                             sortable: true,
                                                             render: (row) => {
                                                                 const isMobileView = window.innerWidth <= 768;
-                                                                const spocname = ()=>{
-                                                                    if(row.created_type =='spoc' || row.created_type =="Spoc"){
-                                                                     return <span>{row.user_name}</span>
-                                                                    }else{
-                                                                     return <span>NA</span>
+                                                                const spocname = () => {
+                                                                    if (row.created_type == 'spoc' || row.created_type == 'Spoc') {
+                                                                        return <span>{row.user_name}</span>;
+                                                                    } else {
+                                                                        return <span>NA</span>;
                                                                     }
-                                                                   }
+                                                                };
                                                                 if (isMobileView) {
                                                                     return (
                                                                         <div className="table-row">
@@ -2765,35 +2818,51 @@ const Flight: React.FC = () => {
                                                         },
                                                         {
                                                             accessor: 'created_type',
-                                                            title: 'Raised by ',
+                                                            title: 'Raised by',
                                                             sortable: true,
                                                             render: (row) => {
-                                                                const isMobileView = window.innerWidth <= 768; // adjust the breakpoint value as needed
+                                                                const isMobileView = window.innerWidth <= 768;
+                                                                let value = row.created_type || 'NA';
+
+                                                                if (typeof value === 'string') {
+                                                                    const lowerValue = value.toLowerCase();
+                                                                    if (lowerValue === 'taxivaxi') {
+                                                                        value = 'Cotrav (offline)';
+                                                                    } else if (lowerValue === 'employee') {
+                                                                        value = 'Employee (online)';
+                                                                    } else if (lowerValue === 'spoc') {
+                                                                        value = 'Spoc (online)';
+                                                                    } else {
+                                                                        value = capitalizeFirstLetter(value); // fallback with formatting
+                                                                    }
+                                                                }
+
                                                                 if (isMobileView) {
                                                                     return (
                                                                         <div className="table-row">
-                                                                            <span className="label">Rasied by</span>
-                                                                            <span className="data">{capitalizeFirstLetter(row.created_type) || 'NA' || 'NA'}</span>
+                                                                            <span className="label">Raised by</span>
+                                                                            <span className="data">{value}</span>
                                                                         </div>
                                                                     );
                                                                 } else {
-                                                                    return capitalizeFirstLetter(row.created_type) || 'NA' || 'NA'; // or return an empty string, or a different JSX element
+                                                                    return value;
                                                                 }
                                                             },
                                                         },
+
                                                         {
                                                             accessor: 'user_name',
                                                             title: 'Spoc Name',
                                                             sortable: true,
                                                             render: (row) => {
                                                                 const isMobileView = window.innerWidth <= 768;
-                                                                const spocname = ()=>{
-                                                                    if(row.created_type =='spoc' || row.created_type =="Spoc"){
-                                                                     return <span>{row.user_name}</span>
-                                                                    }else{
-                                                                     return <span>NA</span>
+                                                                const spocname = () => {
+                                                                    if (row.created_type == 'spoc' || row.created_type == 'Spoc') {
+                                                                        return <span>{row.user_name}</span>;
+                                                                    } else {
+                                                                        return <span>NA</span>;
                                                                     }
-                                                                   }
+                                                                };
                                                                 if (isMobileView) {
                                                                     return (
                                                                         <div className="table-row">
@@ -3210,35 +3279,51 @@ const Flight: React.FC = () => {
                                                         },
                                                         {
                                                             accessor: 'created_type',
-                                                            title: 'Raised by ',
+                                                            title: 'Raised by',
                                                             sortable: true,
                                                             render: (row) => {
-                                                                const isMobileView = window.innerWidth <= 768; // adjust the breakpoint value as needed
+                                                                const isMobileView = window.innerWidth <= 768;
+                                                                let value = row.created_type || 'NA';
+
+                                                                if (typeof value === 'string') {
+                                                                    const lowerValue = value.toLowerCase();
+                                                                    if (lowerValue === 'taxivaxi') {
+                                                                        value = 'Cotrav (offline)';
+                                                                    } else if (lowerValue === 'employee') {
+                                                                        value = 'Employee (online)';
+                                                                    } else if (lowerValue === 'spoc') {
+                                                                        value = 'Spoc (online)';
+                                                                    } else {
+                                                                        value = capitalizeFirstLetter(value); // fallback with formatting
+                                                                    }
+                                                                }
+
                                                                 if (isMobileView) {
                                                                     return (
                                                                         <div className="table-row">
-                                                                            <span className="label">Rasied by</span>
-                                                                            <span className="data">{capitalizeFirstLetter(row.created_type) || 'NA' || 'NA'}</span>
+                                                                            <span className="label">Raised by</span>
+                                                                            <span className="data">{value}</span>
                                                                         </div>
                                                                     );
                                                                 } else {
-                                                                    return capitalizeFirstLetter(row.created_type) || 'NA' || 'NA'; // or return an empty string, or a different JSX element
+                                                                    return value;
                                                                 }
                                                             },
                                                         },
+
                                                         {
                                                             accessor: 'user_name',
                                                             title: 'Spoc Name',
                                                             sortable: true,
                                                             render: (row) => {
                                                                 const isMobileView = window.innerWidth <= 768;
-                                                                const spocname = ()=>{
-                                                                    if(row.created_type =='spoc' || row.created_type =="Spoc"){
-                                                                     return <span>{row.user_name}</span>
-                                                                    }else{
-                                                                     return <span>NA</span>
+                                                                const spocname = () => {
+                                                                    if (row.created_type == 'spoc' || row.created_type == 'Spoc') {
+                                                                        return <span>{row.user_name}</span>;
+                                                                    } else {
+                                                                        return <span>NA</span>;
                                                                     }
-                                                                   }
+                                                                };
                                                                 if (isMobileView) {
                                                                     return (
                                                                         <div className="table-row">
@@ -3485,35 +3570,51 @@ const Flight: React.FC = () => {
                                                         },
                                                         {
                                                             accessor: 'created_type',
-                                                            title: 'Raised by ',
+                                                            title: 'Raised by',
                                                             sortable: true,
                                                             render: (row) => {
-                                                                const isMobileView = window.innerWidth <= 768; // adjust the breakpoint value as needed
+                                                                const isMobileView = window.innerWidth <= 768;
+                                                                let value = row.created_type || 'NA';
+
+                                                                if (typeof value === 'string') {
+                                                                    const lowerValue = value.toLowerCase();
+                                                                    if (lowerValue === 'taxivaxi') {
+                                                                        value = 'Cotrav (offline)';
+                                                                    } else if (lowerValue === 'employee') {
+                                                                        value = 'Employee (online)';
+                                                                    } else if (lowerValue === 'spoc') {
+                                                                        value = 'Spoc (online)';
+                                                                    } else {
+                                                                        value = capitalizeFirstLetter(value); // fallback with formatting
+                                                                    }
+                                                                }
+
                                                                 if (isMobileView) {
                                                                     return (
                                                                         <div className="table-row">
-                                                                            <span className="label">Rasied by</span>
-                                                                            <span className="data">{capitalizeFirstLetter(row.created_type) || 'NA' || 'NA'}</span>
+                                                                            <span className="label">Raised by</span>
+                                                                            <span className="data">{value}</span>
                                                                         </div>
                                                                     );
                                                                 } else {
-                                                                    return capitalizeFirstLetter(row.created_type) || 'NA' || 'NA'; // or return an empty string, or a different JSX element
+                                                                    return value;
                                                                 }
                                                             },
                                                         },
+
                                                         {
                                                             accessor: 'user_name',
                                                             title: 'Spoc Name',
                                                             sortable: true,
                                                             render: (row) => {
                                                                 const isMobileView = window.innerWidth <= 768;
-                                                                const spocname = ()=>{
-                                                                    if(row.created_type =='spoc' || row.created_type =="Spoc"){
-                                                                     return <span>{row.user_name}</span>
-                                                                    }else{
-                                                                     return <span>NA</span>
+                                                                const spocname = () => {
+                                                                    if (row.created_type == 'spoc' || row.created_type == 'Spoc') {
+                                                                        return <span>{row.user_name}</span>;
+                                                                    } else {
+                                                                        return <span>NA</span>;
                                                                     }
-                                                                   }
+                                                                };
                                                                 if (isMobileView) {
                                                                     return (
                                                                         <div className="table-row">
@@ -3808,35 +3909,51 @@ const Flight: React.FC = () => {
                                                         },
                                                         {
                                                             accessor: 'created_type',
-                                                            title: 'Raised by ',
+                                                            title: 'Raised by',
                                                             sortable: true,
                                                             render: (row) => {
-                                                                const isMobileView = window.innerWidth <= 768; // adjust the breakpoint value as needed
+                                                                const isMobileView = window.innerWidth <= 768;
+                                                                let value = row.created_type || 'NA';
+
+                                                                if (typeof value === 'string') {
+                                                                    const lowerValue = value.toLowerCase();
+                                                                    if (lowerValue === 'taxivaxi') {
+                                                                        value = 'Cotrav (offline)';
+                                                                    } else if (lowerValue === 'employee') {
+                                                                        value = 'Employee (online)';
+                                                                    } else if (lowerValue === 'spoc') {
+                                                                        value = 'Spoc (online)';
+                                                                    } else {
+                                                                        value = capitalizeFirstLetter(value); // fallback with formatting
+                                                                    }
+                                                                }
+
                                                                 if (isMobileView) {
                                                                     return (
                                                                         <div className="table-row">
-                                                                            <span className="label">Rasied by</span>
-                                                                            <span className="data">{capitalizeFirstLetter(row.created_type) || 'NA' || 'NA'}</span>
+                                                                            <span className="label">Raised by</span>
+                                                                            <span className="data">{value}</span>
                                                                         </div>
                                                                     );
                                                                 } else {
-                                                                    return capitalizeFirstLetter(row.created_type) || 'NA' || 'NA'; // or return an empty string, or a different JSX element
+                                                                    return value;
                                                                 }
                                                             },
                                                         },
+
                                                         {
                                                             accessor: 'user_name',
                                                             title: 'Spoc Name',
                                                             sortable: true,
                                                             render: (row) => {
                                                                 const isMobileView = window.innerWidth <= 768;
-                                                                const spocname = ()=>{
-                                                                    if(row.created_type =='spoc' || row.created_type =="Spoc"){
-                                                                     return <span>{row.user_name}</span>
-                                                                    }else{
-                                                                     return <span>NA</span>
+                                                                const spocname = () => {
+                                                                    if (row.created_type == 'spoc' || row.created_type == 'Spoc') {
+                                                                        return <span>{row.user_name}</span>;
+                                                                    } else {
+                                                                        return <span>NA</span>;
                                                                     }
-                                                                   }
+                                                                };
                                                                 if (isMobileView) {
                                                                     return (
                                                                         <div className="table-row">
@@ -3982,7 +4099,7 @@ const Flight: React.FC = () => {
                                                             sortable: true,
                                                             render: (row) => {
                                                                 const isMobileView = window.innerWidth <= 768;
-                                                                const  displayValue = row.spoc_accept_time ? formatDate(row.spoc_accept_time) : 'NA';
+                                                                const displayValue = row.spoc_accept_time ? formatDate(row.spoc_accept_time) : 'NA';
                                                                 if (isMobileView) {
                                                                     return (
                                                                         <div className="table-row">
@@ -4001,7 +4118,7 @@ const Flight: React.FC = () => {
                                                             sortable: true,
                                                             render: (row) => {
                                                                 const isMobileView = window.innerWidth <= 768;
-                                                                 const  displayValue = row.admin_accept_time ? formatDate(row.admin_accept_time) : 'NA';
+                                                                const displayValue = row.admin_accept_time ? formatDate(row.admin_accept_time) : 'NA';
                                                                 if (isMobileView) {
                                                                     return (
                                                                         <div className="table-row">
@@ -4119,35 +4236,51 @@ const Flight: React.FC = () => {
                                                         },
                                                         {
                                                             accessor: 'created_type',
-                                                            title: 'Raised by ',
+                                                            title: 'Raised by',
                                                             sortable: true,
                                                             render: (row) => {
-                                                                const isMobileView = window.innerWidth <= 768; // adjust the breakpoint value as needed
+                                                                const isMobileView = window.innerWidth <= 768;
+                                                                let value = row.created_type || 'NA';
+
+                                                                if (typeof value === 'string') {
+                                                                    const lowerValue = value.toLowerCase();
+                                                                    if (lowerValue === 'taxivaxi') {
+                                                                        value = 'Cotrav (offline)';
+                                                                    } else if (lowerValue === 'employee') {
+                                                                        value = 'Employee (online)';
+                                                                    } else if (lowerValue === 'spoc') {
+                                                                        value = 'Spoc (online)';
+                                                                    } else {
+                                                                        value = capitalizeFirstLetter(value); // fallback with formatting
+                                                                    }
+                                                                }
+
                                                                 if (isMobileView) {
                                                                     return (
                                                                         <div className="table-row">
-                                                                            <span className="label">Rasied by</span>
-                                                                            <span className="data">{capitalizeFirstLetter(row.created_type) || 'NA' || 'NA'}</span>
+                                                                            <span className="label">Raised by</span>
+                                                                            <span className="data">{value}</span>
                                                                         </div>
                                                                     );
                                                                 } else {
-                                                                    return capitalizeFirstLetter(row.created_type) || 'NA' || 'NA'; // or return an empty string, or a different JSX element
+                                                                    return value;
                                                                 }
                                                             },
                                                         },
+
                                                         {
                                                             accessor: 'user_name',
                                                             title: 'Spoc Name',
                                                             sortable: true,
                                                             render: (row) => {
                                                                 const isMobileView = window.innerWidth <= 768;
-                                                                const spocname = ()=>{
-                                                                    if(row.created_type =='spoc' || row.created_type =="Spoc"){
-                                                                     return <span>{row.user_name}</span>
-                                                                    }else{
-                                                                     return <span>NA</span>
+                                                                const spocname = () => {
+                                                                    if (row.created_type == 'spoc' || row.created_type == 'Spoc') {
+                                                                        return <span>{row.user_name}</span>;
+                                                                    } else {
+                                                                        return <span>NA</span>;
                                                                     }
-                                                                   }
+                                                                };
                                                                 if (isMobileView) {
                                                                     return (
                                                                         <div className="table-row">
@@ -4449,22 +4582,38 @@ const Flight: React.FC = () => {
                                                         },
                                                         {
                                                             accessor: 'created_type',
-                                                            title: 'Raised by ',
+                                                            title: 'Raised by',
                                                             sortable: true,
                                                             render: (row) => {
-                                                                const isMobileView = window.innerWidth <= 768; // adjust the breakpoint value as needed
+                                                                const isMobileView = window.innerWidth <= 768;
+                                                                let value = row.created_type || 'NA';
+
+                                                                if (typeof value === 'string') {
+                                                                    const lowerValue = value.toLowerCase();
+                                                                    if (lowerValue === 'taxivaxi') {
+                                                                        value = 'Cotrav (offline)';
+                                                                    } else if (lowerValue === 'employee') {
+                                                                        value = 'Employee (online)';
+                                                                    } else if (lowerValue === 'spoc') {
+                                                                        value = 'Spoc (online)';
+                                                                    } else {
+                                                                        value = capitalizeFirstLetter(value); // fallback with formatting
+                                                                    }
+                                                                }
+
                                                                 if (isMobileView) {
                                                                     return (
                                                                         <div className="table-row">
-                                                                            <span className="label">Rasied by</span>
-                                                                            <span className="data">{capitalizeFirstLetter(row.created_type) || 'NA' || 'NA'}</span>
+                                                                            <span className="label">Raised by</span>
+                                                                            <span className="data">{value}</span>
                                                                         </div>
                                                                     );
                                                                 } else {
-                                                                    return capitalizeFirstLetter(row.created_type) || 'NA' || 'NA'; // or return an empty string, or a different JSX element
+                                                                    return value;
                                                                 }
                                                             },
                                                         },
+
                                                         // render: (rowData) => `${rowData.bill_reference_no} | ${rowData.bill_date}` },
 
                                                         {
@@ -4473,13 +4622,13 @@ const Flight: React.FC = () => {
                                                             sortable: true,
                                                             render: (row) => {
                                                                 const isMobileView = window.innerWidth <= 768;
-                                                                const spocname = ()=>{
-                                                                    if(row.created_type =='spoc' || row.created_type =="Spoc"){
-                                                                     return <span>{row.user_name}</span>
-                                                                    }else{
-                                                                     return <span>NA</span>
+                                                                const spocname = () => {
+                                                                    if (row.created_type == 'spoc' || row.created_type == 'Spoc') {
+                                                                        return <span>{row.user_name}</span>;
+                                                                    } else {
+                                                                        return <span>NA</span>;
                                                                     }
-                                                                   }
+                                                                };
                                                                 if (isMobileView) {
                                                                     return (
                                                                         <div className="table-row">
@@ -4727,22 +4876,38 @@ const Flight: React.FC = () => {
                                                         },
                                                         {
                                                             accessor: 'created_type',
-                                                            title: 'Raised by ',
+                                                            title: 'Raised by',
                                                             sortable: true,
                                                             render: (row) => {
-                                                                const isMobileView = window.innerWidth <= 768; // adjust the breakpoint value as needed
+                                                                const isMobileView = window.innerWidth <= 768;
+                                                                let value = row.created_type || 'NA';
+
+                                                                if (typeof value === 'string') {
+                                                                    const lowerValue = value.toLowerCase();
+                                                                    if (lowerValue === 'taxivaxi') {
+                                                                        value = 'Cotrav (offline)';
+                                                                    } else if (lowerValue === 'employee') {
+                                                                        value = 'Employee (online)';
+                                                                    } else if (lowerValue === 'spoc') {
+                                                                        value = 'Spoc (online)';
+                                                                    } else {
+                                                                        value = capitalizeFirstLetter(value); // fallback with formatting
+                                                                    }
+                                                                }
+
                                                                 if (isMobileView) {
                                                                     return (
                                                                         <div className="table-row">
-                                                                            <span className="label">Rasied by</span>
-                                                                            <span className="data">{capitalizeFirstLetter(row.created_type) || 'NA' || 'NA'}</span>
+                                                                            <span className="label">Raised by</span>
+                                                                            <span className="data">{value}</span>
                                                                         </div>
                                                                     );
                                                                 } else {
-                                                                    return capitalizeFirstLetter(row.created_type) || 'NA' || 'NA'; // or return an empty string, or a different JSX element
+                                                                    return value;
                                                                 }
                                                             },
                                                         },
+
                                                         // render: (rowData) => `${rowData.bill_reference_no} | ${rowData.bill_date}` },
 
                                                         {
@@ -4751,13 +4916,13 @@ const Flight: React.FC = () => {
                                                             sortable: true,
                                                             render: (row) => {
                                                                 const isMobileView = window.innerWidth <= 768;
-                                                                const spocname = ()=>{
-                                                                    if(row.created_type =='spoc' || row.created_type =="Spoc"){
-                                                                     return <span>{row.user_name}</span>
-                                                                    }else{
-                                                                     return <span>NA</span>
+                                                                const spocname = () => {
+                                                                    if (row.created_type == 'spoc' || row.created_type == 'Spoc') {
+                                                                        return <span>{row.user_name}</span>;
+                                                                    } else {
+                                                                        return <span>NA</span>;
                                                                     }
-                                                                   }
+                                                                };
                                                                 if (isMobileView) {
                                                                     return (
                                                                         <div className="table-row">

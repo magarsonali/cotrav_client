@@ -723,7 +723,7 @@ const AddHotelBookings: React.FC = () => {
                     const send_sms = '1';
                     const send_email = '1';
                     const is_cotrav_taxivaxi = '1';
-                    const user_type = 'Spoc';
+                    const user_type = 'Spoc (online)';
                     // const token ='f1f3402b6adbcf051f458ade9733abbd';
 
                     // const user_type  ='userRole';
@@ -813,7 +813,7 @@ const AddHotelBookings: React.FC = () => {
                     const send_email = '1';
                     const is_cotrav_taxivaxi = '1';
                     // const user_type  ='userRole';
-                    const user_type = 'Spoc';
+                    const user_type = 'Spoc (online)';
                     const formData = new URLSearchParams();
                     formData.append('access_token', access_token);
                     formData.append('has_single_employee', hasSingleEmployee.toString());
@@ -900,7 +900,7 @@ const AddHotelBookings: React.FC = () => {
                     const send_sms = '1';
                     const send_email = '1';
                     const is_cotrav_taxivaxi = '1';
-                    const user_type = 'Spoc';
+                    const user_type = 'Spoc (online)';
                     formData.append('access_token', access_token);
                     formData.append('has_single_employee', hasSingleEmployee.toString());
                     formData.append('admin_id', admin_id);

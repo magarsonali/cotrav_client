@@ -395,7 +395,7 @@ const AddTaxiBookings: React.FC = () => {
             if (access_token && admin_id && subgroup_id && group_id && user_type) {
                 // const token ='f1f3402b6adbcf051f458ade9733abbd';
 
-                const user_type = 'Employee';
+                const user_type = 'Employee (online)';
                 const send_sms = '1';
                 const send_email = '1';
                 const is_cotrav_taxivaxi = '1';

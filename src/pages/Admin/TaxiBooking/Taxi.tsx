@@ -143,15 +143,15 @@ const Taxi: React.FC = () => {
     const [invoiceStatus, setInvoiceStatus] = useState('');
     const currentRole = localStorage.getItem('currentRole');
     const has_admin_approve = localStorage.getItem(`${currentRole}_has_admin_approve`) || '';
-    const storedThemeColor=localStorage.getItem(`${currentRole}_colors`);
+    const storedThemeColor = localStorage.getItem(`${currentRole}_colors`);
     const defaultFont = 'Nunito, sans-serif';
     const font_family = localStorage.getItem(`${currentRole}_fontfamily`) || defaultFont;
     if (storedThemeColor) {
         const themeColor = JSON.parse(storedThemeColor);
-        document.documentElement.style.setProperty('--variable--body--maincolor', themeColor.Body["main color"]);
+        document.documentElement.style.setProperty('--variable--body--maincolor', themeColor.Body['main color']);
 
-        document.documentElement.style.setProperty('--variable--body--hovercolor', themeColor.Body["Hover-color"]);
-        document.documentElement.style.setProperty('--variable--fontFamily',font_family);
+        document.documentElement.style.setProperty('--variable--body--hovercolor', themeColor.Body['Hover-color']);
+        document.documentElement.style.setProperty('--variable--fontFamily', font_family);
     }
     const [InputValues, setInputValues] = useState<InputState>({
         id: '',
@@ -174,7 +174,7 @@ const Taxi: React.FC = () => {
         fromdate1: '',
         todate1: '',
         Data1: '',
-        people_id1: ''
+        people_id1: '',
     });
 
     const [minDate, setMinDate] = useState<string>('');
@@ -226,7 +226,7 @@ const Taxi: React.FC = () => {
                 formData.append('access_token', access_token);
                 formData.append('is_invoice', is_invoice);
                 formData.append('invoice_status', invoiceStatus);
-                formData.append('ass_code', InputValues.AssCode)
+                formData.append('ass_code', InputValues.AssCode);
                 formData.append('from_date', InputValues.fromdate1);
                 formData.append('to_date', InputValues.todate1);
                 formData.append('date_type', InputValues.Data1);
@@ -303,8 +303,8 @@ const Taxi: React.FC = () => {
             Data1: '',
             people_id1: '',
             spoc_id: '',
-            spoc_id1: ''
-        })
+            spoc_id1: '',
+        });
     };
 
     const Reporting = async () => {
@@ -393,8 +393,8 @@ const Taxi: React.FC = () => {
             Data1: '',
             people_id1: '',
             spoc_id: '',
-            spoc_id1: ''
-        })
+            spoc_id1: '',
+        });
     };
 
     const handleSearch = () => {
@@ -617,7 +617,6 @@ const Taxi: React.FC = () => {
         }
     };
 
-
     useEffect(() => {
         fetchbooking();
     }, []);
@@ -652,9 +651,7 @@ const Taxi: React.FC = () => {
 
     useEffect(() => {
         // Ensure the data is sorted initially and when data updates
-        const sortedData = [...unassignedRecords].sort((a, b) =>
-            new Date(b.pickup_datetime).getTime() - new Date(a.pickup_datetime).getTime()
-        );
+        const sortedData = [...unassignedRecords].sort((a, b) => new Date(b.pickup_datetime).getTime() - new Date(a.pickup_datetime).getTime());
         setUnAssignedRecordsData(sortedData.slice(0, pageSize));
     }, [unassignedRecords]);
 
@@ -672,11 +669,7 @@ const Taxi: React.FC = () => {
     }, [page, pageSize, unassignedRecords, JourneysortStatus]);
 
     useEffect(() => {
-        const filteredData = unassignedRecords.filter((item) =>
-            Object.values(item).some((value) =>
-                value?.toString().toLowerCase().includes(search.toLowerCase())
-            )
-        );
+        const filteredData = unassignedRecords.filter((item) => Object.values(item).some((value) => value?.toString().toLowerCase().includes(search.toLowerCase())));
 
         const sortedData = [...filteredData].sort((a, b) =>
             JourneysortStatus.direction === 'asc'
@@ -692,9 +685,7 @@ const Taxi: React.FC = () => {
 
     useEffect(() => {
         // Ensure the data is sorted initially and when data updates
-        const sortedData = [...assignedRecords].sort((a, b) =>
-            new Date(b.pickup_datetime).getTime() - new Date(a.pickup_datetime).getTime()
-        );
+        const sortedData = [...assignedRecords].sort((a, b) => new Date(b.pickup_datetime).getTime() - new Date(a.pickup_datetime).getTime());
         setAssignedRecordsData(sortedData.slice(0, pageSize));
     }, [assignedRecords]);
 
@@ -712,11 +703,7 @@ const Taxi: React.FC = () => {
     }, [page, pageSize, assignedRecords, JourneysortStatus]);
 
     useEffect(() => {
-        const filteredData = assignedRecords.filter((item) =>
-            Object.values(item).some((value) =>
-                value?.toString().toLowerCase().includes(search.toLowerCase())
-            )
-        );
+        const filteredData = assignedRecords.filter((item) => Object.values(item).some((value) => value?.toString().toLowerCase().includes(search.toLowerCase())));
 
         const sortedData = [...filteredData].sort((a, b) =>
             JourneysortStatus.direction === 'asc'
@@ -731,9 +718,7 @@ const Taxi: React.FC = () => {
     //Archived
     useEffect(() => {
         // Ensure the data is sorted initially and when data updates
-        const sortedData = [...archivedRecords].sort((a, b) =>
-            new Date(b.booking_date).getTime() - new Date(a.booking_date).getTime()
-        );
+        const sortedData = [...archivedRecords].sort((a, b) => new Date(b.booking_date).getTime() - new Date(a.booking_date).getTime());
         setArchivedRecordsData(sortedData.slice(0, pageSize));
     }, [archivedRecords]);
 
@@ -751,11 +736,7 @@ const Taxi: React.FC = () => {
     }, [page, pageSize, archivedRecords, sortStatus]);
 
     useEffect(() => {
-        const filteredData = archivedRecords.filter((item) =>
-            Object.values(item).some((value) =>
-                value?.toString().toLowerCase().includes(search.toLowerCase())
-            )
-        );
+        const filteredData = archivedRecords.filter((item) => Object.values(item).some((value) => value?.toString().toLowerCase().includes(search.toLowerCase())));
 
         const sortedData = [...filteredData].sort((a, b) =>
             sortStatus.direction === 'asc'
@@ -770,9 +751,7 @@ const Taxi: React.FC = () => {
     //Reject
     useEffect(() => {
         // Ensure the data is sorted initially and when data updates
-        const sortedData = [...rejectedRecords].sort((a, b) =>
-            new Date(b.booking_date).getTime() - new Date(a.booking_date).getTime()
-        );
+        const sortedData = [...rejectedRecords].sort((a, b) => new Date(b.booking_date).getTime() - new Date(a.booking_date).getTime());
         setRejectedRecordsData(sortedData.slice(0, pageSize));
     }, [rejectedRecords]);
 
@@ -790,11 +769,7 @@ const Taxi: React.FC = () => {
     }, [page, pageSize, rejectedRecords, sortStatus]);
 
     useEffect(() => {
-        const filteredData = rejectedRecords.filter((item) =>
-            Object.values(item).some((value) =>
-                value?.toString().toLowerCase().includes(search.toLowerCase())
-            )
-        );
+        const filteredData = rejectedRecords.filter((item) => Object.values(item).some((value) => value?.toString().toLowerCase().includes(search.toLowerCase())));
 
         const sortedData = [...filteredData].sort((a, b) =>
             sortStatus.direction === 'asc'
@@ -809,9 +784,7 @@ const Taxi: React.FC = () => {
     //unbilled
     useEffect(() => {
         // Ensure the data is sorted initially and when data updates
-        const sortedData = [...unbilledRecords].sort((a, b) =>
-            new Date(b.booking_date).getTime() - new Date(a.booking_date).getTime()
-        );
+        const sortedData = [...unbilledRecords].sort((a, b) => new Date(b.booking_date).getTime() - new Date(a.booking_date).getTime());
         setUnbilledRecordsData(sortedData.slice(0, pageSize));
     }, [unbilledRecords]);
 
@@ -829,11 +802,7 @@ const Taxi: React.FC = () => {
     }, [page, pageSize, unbilledRecords, sortStatus]);
 
     useEffect(() => {
-        const filteredData = unbilledRecords.filter((item) =>
-            Object.values(item).some((value) =>
-                value?.toString().toLowerCase().includes(search.toLowerCase())
-            )
-        );
+        const filteredData = unbilledRecords.filter((item) => Object.values(item).some((value) => value?.toString().toLowerCase().includes(search.toLowerCase())));
 
         const sortedData = [...filteredData].sort((a, b) =>
             sortStatus.direction === 'asc'
@@ -847,9 +816,7 @@ const Taxi: React.FC = () => {
     //pending
     useEffect(() => {
         // Ensure the data is sorted initially and when data updates
-        const sortedData = [...pendingRecords].sort((a, b) =>
-            new Date(b.booking_date).getTime() - new Date(a.booking_date).getTime()
-        );
+        const sortedData = [...pendingRecords].sort((a, b) => new Date(b.booking_date).getTime() - new Date(a.booking_date).getTime());
         setPendingRecordsData(sortedData.slice(0, pageSize));
     }, [pendingRecords]);
 
@@ -867,11 +834,7 @@ const Taxi: React.FC = () => {
     }, [page, pageSize, pendingRecords, sortStatus]);
 
     useEffect(() => {
-        const filteredData = pendingRecords.filter((item) =>
-            Object.values(item).some((value) =>
-                value?.toString().toLowerCase().includes(search.toLowerCase())
-            )
-        );
+        const filteredData = pendingRecords.filter((item) => Object.values(item).some((value) => value?.toString().toLowerCase().includes(search.toLowerCase())));
 
         const sortedData = [...filteredData].sort((a, b) =>
             sortStatus.direction === 'asc'
@@ -886,9 +849,7 @@ const Taxi: React.FC = () => {
     //clared for billing
     useEffect(() => {
         // Ensure the data is sorted initially and when data updates
-        const sortedData = [...clearedRecords].sort((a, b) =>
-            new Date(b.booking_date).getTime() - new Date(a.booking_date).getTime()
-        );
+        const sortedData = [...clearedRecords].sort((a, b) => new Date(b.booking_date).getTime() - new Date(a.booking_date).getTime());
         setClearedRecordsData(sortedData.slice(0, pageSize));
     }, [clearedRecords]);
 
@@ -906,11 +867,7 @@ const Taxi: React.FC = () => {
     }, [page, pageSize, clearedRecords, sortStatus]);
 
     useEffect(() => {
-        const filteredData = clearedRecords.filter((item) =>
-            Object.values(item).some((value) =>
-                value?.toString().toLowerCase().includes(search.toLowerCase())
-            )
-        );
+        const filteredData = clearedRecords.filter((item) => Object.values(item).some((value) => value?.toString().toLowerCase().includes(search.toLowerCase())));
 
         const sortedData = [...filteredData].sort((a, b) =>
             sortStatus.direction === 'asc'
@@ -925,9 +882,7 @@ const Taxi: React.FC = () => {
     //correaction
     useEffect(() => {
         // Ensure the data is sorted initially and when data updates
-        const sortedData = [...correactionRecords].sort((a, b) =>
-            new Date(b.booking_date).getTime() - new Date(a.booking_date).getTime()
-        );
+        const sortedData = [...correactionRecords].sort((a, b) => new Date(b.booking_date).getTime() - new Date(a.booking_date).getTime());
         setCorreactionRecordsData(sortedData.slice(0, pageSize));
     }, [correactionRecords]);
 
@@ -945,11 +900,7 @@ const Taxi: React.FC = () => {
     }, [page, pageSize, correactionRecords, sortStatus]);
 
     useEffect(() => {
-        const filteredData = correactionRecords.filter((item) =>
-            Object.values(item).some((value) =>
-                value?.toString().toLowerCase().includes(search.toLowerCase())
-            )
-        );
+        const filteredData = correactionRecords.filter((item) => Object.values(item).some((value) => value?.toString().toLowerCase().includes(search.toLowerCase())));
 
         const sortedData = [...filteredData].sort((a, b) =>
             sortStatus.direction === 'asc'
@@ -964,9 +915,7 @@ const Taxi: React.FC = () => {
     //Unpaid
     useEffect(() => {
         // Ensure the data is sorted initially and when data updates
-        const sortedData = [...unpaidRecords].sort((a, b) =>
-            new Date(b.booking_date).getTime() - new Date(a.booking_date).getTime()
-        );
+        const sortedData = [...unpaidRecords].sort((a, b) => new Date(b.booking_date).getTime() - new Date(a.booking_date).getTime());
         setUnpaidRecords(sortedData.slice(0, pageSize));
     }, [unpaidRecords]);
 
@@ -984,11 +933,7 @@ const Taxi: React.FC = () => {
     }, [page, pageSize, unpaidRecords, sortStatus]);
 
     useEffect(() => {
-        const filteredData = unpaidRecords.filter((item) =>
-            Object.values(item).some((value) =>
-                value?.toString().toLowerCase().includes(search.toLowerCase())
-            )
-        );
+        const filteredData = unpaidRecords.filter((item) => Object.values(item).some((value) => value?.toString().toLowerCase().includes(search.toLowerCase())));
 
         const sortedData = [...filteredData].sort((a, b) =>
             sortStatus.direction === 'asc'
@@ -1003,9 +948,7 @@ const Taxi: React.FC = () => {
     //paid
     useEffect(() => {
         // Ensure the data is sorted initially and when data updates
-        const sortedData = [...paidRecords].sort((a, b) =>
-            new Date(b.booking_date).getTime() - new Date(a.booking_date).getTime()
-        );
+        const sortedData = [...paidRecords].sort((a, b) => new Date(b.booking_date).getTime() - new Date(a.booking_date).getTime());
         setPaidRecordsData(sortedData.slice(0, pageSize));
     }, [paidRecords]);
 
@@ -1023,11 +966,7 @@ const Taxi: React.FC = () => {
     }, [page, pageSize, paidRecords, sortStatus]);
 
     useEffect(() => {
-        const filteredData = paidRecords.filter((item) =>
-            Object.values(item).some((value) =>
-                value?.toString().toLowerCase().includes(search.toLowerCase())
-            )
-        );
+        const filteredData = paidRecords.filter((item) => Object.values(item).some((value) => value?.toString().toLowerCase().includes(search.toLowerCase())));
 
         const sortedData = [...filteredData].sort((a, b) =>
             sortStatus.direction === 'asc'
@@ -1275,7 +1214,7 @@ const Taxi: React.FC = () => {
         }
     }, []);
 
-    const [assessment, setAssessment] = useState<any[]>([]);;
+    const [assessment, setAssessment] = useState<any[]>([]);
     useEffect(() => {
         AssessmentCode();
     }, []);
@@ -1407,7 +1346,7 @@ const Taxi: React.FC = () => {
     const handleapprove = (rowData: RowData) => {
         setBookingId(rowData);
         setModal4(true);
-    }
+    };
     const Approve = async (rowData: RowData) => {
         const { reference_no: referenceNo, id: bookingid } = rowData;
         if (!InputValues.admin_approver_reason.trim()) {
@@ -1520,7 +1459,6 @@ const Taxi: React.FC = () => {
                     customClass: 'sweet-alerts',
                 });
 
-
                 if (confirmation.isConfirmed) {
                     // Proceed with cancellation
 
@@ -1588,7 +1526,7 @@ const Taxi: React.FC = () => {
         setModal2(false);
         setModal3(false);
         setModal4(false);
-        setCancelPreview(false)
+        setCancelPreview(false);
         setInputValues({
             id: '',
             spoc_id: '',
@@ -1610,7 +1548,7 @@ const Taxi: React.FC = () => {
             fromdate1: '',
             todate1: '',
             Data1: '',
-            people_id1: ''
+            people_id1: '',
         });
     };
     const handleDownload = (value: any) => {
@@ -1621,44 +1559,39 @@ const Taxi: React.FC = () => {
     const capitalizeFirstLetter = (text: string | null | undefined) => {
         if (!text) return 'NA'; // Handle null/undefined cases
         return text.charAt(0).toUpperCase() + text.slice(1);
-    }
+    };
     const replaceBrTag = (text: any) => {
-        if (!text) return ""; // Return empty string if text is null or undefined
+        if (!text) return ''; // Return empty string if text is null or undefined
         return String(text).replace(/,/g, '<br/>');
     };
     const parseFeedback = (feedbackString: string): Feedback[] => {
         if (!feedbackString) return [];
-        return feedbackString.split(",").map((entry) => {
-            const match = entry.match(/(.*) \((\d+)\)/);
-            return match ? { name: match[1].trim(), rating: parseInt(match[2]) } : null;
-        }).filter(Boolean) as Feedback[];
+        return feedbackString
+            .split(',')
+            .map((entry) => {
+                const match = entry.match(/(.*) \((\d+)\)/);
+                return match ? { name: match[1].trim(), rating: parseInt(match[2]) } : null;
+            })
+            .filter(Boolean) as Feedback[];
     };
     const RatingWithFeedback: React.FC<RatingWithFeedbackProps> = ({ value, feedbacks }) => {
         const [opened, setOpened] = useState(false);
 
         return (
-            <Popover
-                opened={opened}
-                onClose={() => setOpened(false)}
-                position="left"
-                withArrow
-                shadow="md"
-            >
+            <Popover opened={opened} onClose={() => setOpened(false)} position="left" withArrow shadow="md">
                 <Popover.Target>
-                    <div
-                        className="cursor-pointer"
-                        onMouseEnter={() => setOpened(true)}
-                        onMouseLeave={() => setOpened(false)}
-                    >
+                    <div className="cursor-pointer" onMouseEnter={() => setOpened(true)} onMouseLeave={() => setOpened(false)}>
                         <Rating fractions={2} value={value} readOnly size="xs" />
                     </div>
                 </Popover.Target>
-                <Popover.Dropdown >
+                <Popover.Dropdown>
                     {feedbacks.length > 0 ? (
                         feedbacks.map((feedback, index) => (
                             <Text key={index} size="xs">
                                 <div className="inline-block">
-                                    {capitalizeFirstLetter(feedback.name)} &nbsp;:&nbsp;<FaStar color='#FFD700' />&nbsp;{feedback.rating}
+                                    {capitalizeFirstLetter(feedback.name)} &nbsp;:&nbsp;
+                                    <FaStar color="#FFD700" />
+                                    &nbsp;{feedback.rating}
                                 </div>
                             </Text>
                         ))
@@ -1708,7 +1641,7 @@ const Taxi: React.FC = () => {
                                         <div className="p-5">
                                             <div className="flex sm:flex-row flex-col">
                                                 <label htmlFor="horizontalAssessmentCode" className="mb-0 sm:w-1/2 sm:ltr:mr-2 rtl:ml-2">
-                                                    Reason<span className='text-red-500'>*</span>
+                                                    Reason<span className="text-red-500">*</span>
                                                 </label>
                                                 <textarea
                                                     id="horizontalAssessmentCode"
@@ -1725,11 +1658,15 @@ const Taxi: React.FC = () => {
                                                 <button type="button" className="btn btn-danger danger test2" onClick={() => handleClear()}>
                                                     Cancel
                                                 </button>
-                                                <button type="submit" className="btn btn-success success test2 ltr:ml-4 rtl:mr-4" onClick={() => {
-                                                    if (BookingId) {
-                                                        Approve(BookingId);
-                                                    }
-                                                }}>
+                                                <button
+                                                    type="submit"
+                                                    className="btn btn-success success test2 ltr:ml-4 rtl:mr-4"
+                                                    onClick={() => {
+                                                        if (BookingId) {
+                                                            Approve(BookingId);
+                                                        }
+                                                    }}
+                                                >
                                                     Approve
                                                 </button>
                                             </div>
@@ -1895,7 +1832,7 @@ const Taxi: React.FC = () => {
                                                         options={EmployeeOptions} // Use `options` for react-select
                                                         onChange={(selectedOption: any) => handleInputChange('id', selectedOption ? selectedOption.value : InputValues.id)}
                                                         isClearable // For react-select, use `isClearable`
-                                                    // required
+                                                        // required
                                                     />
                                                 </div>
                                                 <div className="flex flex-row items-center w-full gap-6 sm:gap-4  ">
@@ -1908,9 +1845,9 @@ const Taxi: React.FC = () => {
                                                         options={spocOptions}
                                                         onChange={(selectedOption: any) => handleInputChange('spoc_id', selectedOption?.value || InputValues.spoc_id)}
                                                         // value={spocOptions.find((option) => option.value.toString() === InputValues.spoc_name)}
-                                                        menuPlacement='auto'
+                                                        menuPlacement="auto"
                                                         isClearable
-                                                    // required
+                                                        // required
                                                     />
                                                 </div>
 
@@ -1922,12 +1859,12 @@ const Taxi: React.FC = () => {
                                                         id="horizontalCode_desc"
                                                         type="text"
                                                         className="form-input"
-                                                        placeholder='Enter Project code'
+                                                        placeholder="Enter Project code"
                                                         value={InputValues.Assessment_code}
                                                         onChange={(e) => handleInputChange('Assessment_code', e.target.value)}
-                                                        autoComplete='off'
-                                                    // min={minDate}
-                                                    // required
+                                                        autoComplete="off"
+                                                        // min={minDate}
+                                                        // required
                                                     />
                                                     {/* <Select
                                                             id="horizontalSpocid"
@@ -1938,9 +1875,6 @@ const Taxi: React.FC = () => {
                                                             // required
                                                         /> */}
                                                 </div>
-
-
-
 
                                                 {error && <div className="text-red-500">{error}</div>}
                                                 <div className="mt-8 flex items-center justify-end">
@@ -1997,7 +1931,7 @@ const Taxi: React.FC = () => {
                                             </button>
                                         </div>
                                         <div className="p-5 pt-0">
-                                            <div className='mb-2 space-y-5 ml-2 item-center '>
+                                            <div className="mb-2 space-y-5 ml-2 item-center ">
                                                 <h1 style={{ fontSize: '11px', color: 'blue' }}>Please search using one parameter</h1>
                                             </div>
                                             <form className="space-y-5 ml-2 item-center ">
@@ -2049,7 +1983,6 @@ const Taxi: React.FC = () => {
                                                     />
                                                 </div>
 
-
                                                 <div className="flex sm:flex-row flex-col">
                                                     <label htmlFor="horizontalPassword" className="mb-0 sm:w-1/4 sm:ltr:mr-2 rtl:ml-2">
                                                         Select Spoc
@@ -2080,7 +2013,7 @@ const Taxi: React.FC = () => {
             </div>
             <div className="mb-5">
                 <Transition appear show={Cancelpreview} as={Fragment}>
-                    <Dialog as="div" open={Cancelpreview} onClose={() => { }}>
+                    <Dialog as="div" open={Cancelpreview} onClose={() => {}}>
                         <Transition.Child
                             as={Fragment}
                             enter="ease-out duration-300"
@@ -2094,7 +2027,7 @@ const Taxi: React.FC = () => {
                         </Transition.Child>
 
                         <div className="fixed inset-0 z-[999] overflow-y-auto bg-[black]/60">
-                            <div className="testste flex min-h-screen items-start justify-center px-4" style={{ width: "50%", margin: "auto" }}>
+                            <div className="testste flex min-h-screen items-start justify-center px-4" style={{ width: '50%', margin: 'auto' }}>
                                 <Transition.Child
                                     as={Fragment}
                                     enter="ease-out duration-300"
@@ -2104,10 +2037,7 @@ const Taxi: React.FC = () => {
                                     leaveFrom="opacity-100 scale-100"
                                     leaveTo="opacity-0 scale-95"
                                 >
-                                    <Dialog.Panel
-                                        as="div"
-                                        className="panel my-8 w-full max-w-md overflow-hidden rounded-lg border-0 p-0 text-black dark:text-white-dark"
-                                    >
+                                    <Dialog.Panel as="div" className="panel my-8 w-full max-w-md overflow-hidden rounded-lg border-0 p-0 text-black dark:text-white-dark">
                                         <div className="flex items-center justify-between bg-[#fbfbfb] px-5 py-3 dark:bg-[#121c2c]">
                                             <div className="text-sm font-bold">Reason</div>
                                             <button type="button" className="text-white-dark hover:text-dark" style={{ color: 'red' }} onClick={() => handleClear()}>
@@ -2118,7 +2048,7 @@ const Taxi: React.FC = () => {
                                         <div className="p-5">
                                             <div className="flex sm:flex-row flex-col">
                                                 <label htmlFor="horizontalAssessmentCode" className="mb-0 sm:w-1/2 sm:ltr:mr-2 rtl:ml-2">
-                                                    Rejection Reason<span className='text-red-500'>*</span>
+                                                    Rejection Reason<span className="text-red-500">*</span>
                                                 </label>
                                                 <textarea
                                                     id="horizontalAssessmentCode"
@@ -2140,8 +2070,6 @@ const Taxi: React.FC = () => {
                                                 </button>
                                             </div>
                                         </div>
-
-
                                     </Dialog.Panel>
                                 </Transition.Child>
                             </div>
@@ -2237,7 +2165,7 @@ const Taxi: React.FC = () => {
                                                         options={EmployeeOptions} // Use `options` for react-select
                                                         onChange={(selectedOption: any) => handleInputChange('people_id1', selectedOption ? selectedOption.value : InputValues.people_id1)}
                                                         isClearable // For react-select, use `isClearable`
-                                                    // required
+                                                        // required
                                                     />
                                                 </div>
                                                 <div className="flex flex-row items-center w-full gap-6 sm:gap-4 ">
@@ -2250,9 +2178,9 @@ const Taxi: React.FC = () => {
                                                         options={spocOptions}
                                                         onChange={(selectedOption: any) => handleInputChange('spoc_id1', selectedOption?.value || InputValues.spoc_id1)}
                                                         // value={spocOptions.find((option) => option.value.toString() === inputValues.spoc_name)}
-                                                        menuPlacement='auto'
+                                                        menuPlacement="auto"
                                                         isClearable
-                                                    // required
+                                                        // required
                                                     />
                                                 </div>
 
@@ -2262,16 +2190,13 @@ const Taxi: React.FC = () => {
                                                     </label>
                                                     <input
                                                         id="ctnSelect1"
-                                                        type='text'
+                                                        type="text"
                                                         className="form-input text-white-dark"
-                                                        placeholder='Enter Assessment Code'
+                                                        placeholder="Enter Assessment Code"
                                                         value={InputValues.AssCode}
                                                         onChange={(e) => handleInputChange('AssCode', e.target.value)}
-
                                                     />
                                                 </div>
-
-
 
                                                 {error && <div className="text-red-500">{error}</div>}
                                                 <div className="mt-8 flex items-center justify-end">
@@ -2308,21 +2233,13 @@ const Taxi: React.FC = () => {
                             >
                                 Download&nbsp;Invoice&nbsp;Report
                             </button>
-
                         ) : (
-                            <button
-                                className="btn btn-success test2 button_color custom-size-btn"
-                                onClick={() => setModal1(true)}
-                            >
+                            <button className="btn btn-success test2 button_color custom-size-btn" onClick={() => setModal1(true)}>
                                 Download&nbsp;Booking&nbsp;Report
                             </button>
                         )}
 
-
-                        <button
-                            className="btn btn-dark test2 btn-sm custom-size-btn"
-                            onClick={() => setModal2(true)}
-                        >
+                        <button className="btn btn-dark test2 btn-sm custom-size-btn" onClick={() => setModal2(true)}>
                             Advance Search
                         </button>
                     </div>
@@ -2333,11 +2250,14 @@ const Taxi: React.FC = () => {
                             {({ selected }) => (
                                 <button
                                     className={`relative font-bold   px-4 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out 
-                                                        ${selected
-                                            ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
-                                            : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] tabs-border'
-                                        }`}
-                                    onClick={() => { handleDownload('1') }}
+                                                        ${
+                                                            selected
+                                                                ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
+                                                                : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] tabs-border'
+                                                        }`}
+                                    onClick={() => {
+                                        handleDownload('1');
+                                    }}
                                 >
                                     Taxi Bookings
                                 </button>
@@ -2347,11 +2267,14 @@ const Taxi: React.FC = () => {
                             {({ selected }) => (
                                 <button
                                     className={`relative font-bold   px-4 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out 
-                                                        ${selected
-                                            ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
-                                            : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] tabs-border'
-                                        }`}
-                                    onClick={() => { handleDownload('2') }}
+                                                        ${
+                                                            selected
+                                                                ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
+                                                                : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] tabs-border'
+                                                        }`}
+                                    onClick={() => {
+                                        handleDownload('2');
+                                    }}
                                 >
                                     Taxi Invoices
                                 </button>
@@ -2366,10 +2289,11 @@ const Taxi: React.FC = () => {
                                         {({ selected }) => (
                                             <button
                                                 className={`relative font-bold text-xs  px-4 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out 
-                                                        ${selected
-                                                        ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
-                                                        : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] tabs-border'
-                                                    }`}
+                                                        ${
+                                                            selected
+                                                                ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
+                                                                : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] tabs-border'
+                                                        }`}
                                             >
                                                 Active Bookings: Unassigned
                                             </button>
@@ -2379,10 +2303,11 @@ const Taxi: React.FC = () => {
                                         {({ selected }) => (
                                             <button
                                                 className={`relative font-bold text-xs  px-4 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out 
-                                                        ${selected
-                                                        ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
-                                                        : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] tabs-border'
-                                                    }`}
+                                                        ${
+                                                            selected
+                                                                ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
+                                                                : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] tabs-border'
+                                                        }`}
                                             >
                                                 Active Bookings: Assigned
                                             </button>
@@ -2392,10 +2317,11 @@ const Taxi: React.FC = () => {
                                         {({ selected }) => (
                                             <button
                                                 className={`relative font-bold text-xs  px-4 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out 
-                                                        ${selected
-                                                        ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
-                                                        : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] tabs-border'
-                                                    }`}
+                                                        ${
+                                                            selected
+                                                                ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
+                                                                : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] tabs-border'
+                                                        }`}
                                             >
                                                 Archived Bookings
                                             </button>
@@ -2405,10 +2331,11 @@ const Taxi: React.FC = () => {
                                         {({ selected }) => (
                                             <button
                                                 className={`relative font-bold text-xs  px-4 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out 
-                                                        ${selected
-                                                        ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
-                                                        : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] tabs-border'
-                                                    }`}
+                                                        ${
+                                                            selected
+                                                                ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
+                                                                : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] tabs-border'
+                                                        }`}
                                             >
                                                 Cancelled / Rejected Bookings
                                             </button>
@@ -2450,17 +2377,23 @@ const Taxi: React.FC = () => {
                                                                     return (
                                                                         <div className="table-row">
                                                                             <span className="label">Booking ID </span>
-                                                                            <span className="data "> {' '}
+                                                                            <span className="data ">
+                                                                                {' '}
                                                                                 <a className=" cursor-pointer hover:underline  color-text" onClick={() => handleClick(rowData)}>
                                                                                     {rowData.reference_no}
-                                                                                </a></span>
+                                                                                </a>
+                                                                            </span>
                                                                         </div>
                                                                     );
                                                                 } else {
-                                                                    return <span className="data "> {' '}
-                                                                        <a className=" cursor-pointer hover:underline  color-text" onClick={() => handleClick(rowData)}>
-                                                                            {rowData.reference_no}
-                                                                        </a></span>; // or return an empty string, or a different JSX element
+                                                                    return (
+                                                                        <span className="data ">
+                                                                            {' '}
+                                                                            <a className=" cursor-pointer hover:underline  color-text" onClick={() => handleClick(rowData)}>
+                                                                                {rowData.reference_no}
+                                                                            </a>
+                                                                        </span>
+                                                                    ); // or return an empty string, or a different JSX element
                                                                 }
                                                             },
                                                         },
@@ -2473,11 +2406,16 @@ const Taxi: React.FC = () => {
                                                                 const isMobileView = window.innerWidth <= 768;
                                                                 const Tourtype = () => {
                                                                     if (row.tour_type === 'Local') {
-                                                                        return <span>{row.tour_type} <br /><>({row.rate_name})</></span>;
+                                                                        return (
+                                                                            <span>
+                                                                                {row.tour_type} <br />
+                                                                                <>({row.rate_name})</>
+                                                                            </span>
+                                                                        );
                                                                     } else {
                                                                         return row.tour_type;
                                                                     }
-                                                                }
+                                                                };
                                                                 if (isMobileView) {
                                                                     return (
                                                                         <div className="table-row">
@@ -2492,19 +2430,34 @@ const Taxi: React.FC = () => {
                                                         },
                                                         {
                                                             accessor: 'created_type',
-                                                            title: 'Raised by	',
+                                                            title: 'Raised by',
                                                             sortable: true,
                                                             render: (row) => {
-                                                                const isMobileView = window.innerWidth <= 768; // adjust the breakpoint value as needed
+                                                                const isMobileView = window.innerWidth <= 768;
+                                                                let value = row.created_type || 'NA';
+
+                                                                if (typeof value === 'string') {
+                                                                    const lowerValue = value.toLowerCase();
+                                                                    if (lowerValue === 'taxivaxi') {
+                                                                        value = 'Cotrav (offline)';
+                                                                    } else if (lowerValue === 'employee') {
+                                                                        value = 'Employee (online)';
+                                                                    } else if (lowerValue === 'spoc') {
+                                                                        value = 'Spoc (online)';
+                                                                    } else {
+                                                                        value = capitalizeFirstLetter(value); // fallback with formatting
+                                                                    }
+                                                                }
+
                                                                 if (isMobileView) {
                                                                     return (
                                                                         <div className="table-row">
-                                                                            <span className="label">Rasied by</span>
-                                                                            <span className="data">{capitalizeFirstLetter(row.created_type) || 'NA'}</span>
+                                                                            <span className="label">Raised by</span>
+                                                                            <span className="data">{value}</span>
                                                                         </div>
                                                                     );
                                                                 } else {
-                                                                    return capitalizeFirstLetter(row.created_type) || 'NA'; // or return an empty string, or a different JSX element
+                                                                    return value;
                                                                 }
                                                             },
                                                         },
@@ -2516,12 +2469,12 @@ const Taxi: React.FC = () => {
                                                             render: (row) => {
                                                                 const isMobileView = window.innerWidth <= 768;
                                                                 const spocname = () => {
-                                                                    if (row.created_type == 'spoc' || row.created_type == "Spoc") {
-                                                                        return <span>{row.user_name}</span>
+                                                                    if (row.created_type == 'spoc' || row.created_type == 'Spoc') {
+                                                                        return <span>{row.user_name}</span>;
                                                                     } else {
-                                                                        return <span>NA</span>
+                                                                        return <span>NA</span>;
                                                                     }
-                                                                }
+                                                                };
                                                                 if (isMobileView) {
                                                                     return (
                                                                         <div className="table-row">
@@ -2633,22 +2586,35 @@ const Taxi: React.FC = () => {
                                                                 const isMobileView = window.innerWidth <= 768;
                                                                 const ClientStatus = () => {
                                                                     if (row.status_company === 'Approved') {
-                                                                        return <><span style={{ color: 'green' }}>Approved </span><p>({row.approved_date === '0000-00-00 00:00:00' || row.approved_date === 'NA' || row.approved_date === null ? 'NA' : formatDate(row.approved_date)})</p></>;
+                                                                        return (
+                                                                            <>
+                                                                                <span style={{ color: 'green' }}>Approved </span>
+                                                                                <p>
+                                                                                    (
+                                                                                    {row.approved_date === '0000-00-00 00:00:00' || row.approved_date === 'NA' || row.approved_date === null
+                                                                                        ? 'NA'
+                                                                                        : formatDate(row.approved_date)}
+                                                                                    )
+                                                                                </p>
+                                                                            </>
+                                                                        );
                                                                     } else {
-                                                                        return <><span style={{ color: 'orange' }}>{row.status_company} </span></>;
+                                                                        return (
+                                                                            <>
+                                                                                <span style={{ color: 'orange' }}>{row.status_company} </span>
+                                                                            </>
+                                                                        );
                                                                     }
-                                                                }
+                                                                };
                                                                 if (isMobileView) {
                                                                     return (
                                                                         <div className="table-row">
                                                                             <span className="label">Cilent Approval Status </span>
-                                                                            <span className="data" >
-                                                                                {ClientStatus()}
-                                                                            </span>
+                                                                            <span className="data">{ClientStatus()}</span>
                                                                         </div>
                                                                     );
                                                                 } else {
-                                                                    return <span >{ClientStatus()}</span>; // or return an empty string, or a different JSX element
+                                                                    return <span>{ClientStatus()}</span>; // or return an empty string, or a different JSX element
                                                                 }
                                                             },
                                                         },
@@ -2660,99 +2626,123 @@ const Taxi: React.FC = () => {
                                                                 const isMobileView = window.innerWidth <= 768; // adjust the breakpoint value as needed
                                                                 const CotravStatus = () => {
                                                                     if (rowData.status_taxivaxi == 'Accepted') {
-                                                                        return <><span style={{ color: 'blue' }}>{rowData.status_taxivaxi} </span><p>({rowData.tv_accept_reject_date === '0000-00-00 00:00:00' || rowData.tv_accept_reject_date === 'NA' || rowData.tv_accept_reject_date === null ? 'NA' : formatDate(rowData.tv_accept_reject_date)})</p></>;
+                                                                        return (
+                                                                            <>
+                                                                                <span style={{ color: 'blue' }}>{rowData.status_taxivaxi} </span>
+                                                                                <p>
+                                                                                    (
+                                                                                    {rowData.tv_accept_reject_date === '0000-00-00 00:00:00' ||
+                                                                                    rowData.tv_accept_reject_date === 'NA' ||
+                                                                                    rowData.tv_accept_reject_date === null
+                                                                                        ? 'NA'
+                                                                                        : formatDate(rowData.tv_accept_reject_date)}
+                                                                                    )
+                                                                                </p>
+                                                                            </>
+                                                                        );
                                                                     } else {
-                                                                        return <><span style={{ color: 'orange' }}>{rowData.status_taxivaxi} </span></>;
+                                                                        return (
+                                                                            <>
+                                                                                <span style={{ color: 'orange' }}>{rowData.status_taxivaxi} </span>
+                                                                            </>
+                                                                        );
                                                                     }
-                                                                }
+                                                                };
                                                                 if (isMobileView) {
                                                                     return (
                                                                         <div className="table-row">
                                                                             <span className="label">Vendor Status </span>
-                                                                            <span className="data">
-                                                                                {CotravStatus()}
-                                                                            </span>
+                                                                            <span className="data">{CotravStatus()}</span>
                                                                         </div>
                                                                     );
                                                                 } else {
-                                                                    return <span >{CotravStatus()}</span>; // or return an empty string, or a different JSX element
+                                                                    return <span>{CotravStatus()}</span>; // or return an empty string, or a different JSX element
                                                                 }
                                                             },
                                                         },
-                                                        ...(has_admin_approve == "1"
+                                                        ...(has_admin_approve == '1'
                                                             ? [
-                                                                {
-                                                                    accessor: 'Approve',
-                                                                    title: 'Approve On Behalf of Approver',
-                                                                    sortable: false,
-                                                                    render: (rowData: any) => {
-                                                                        const isMobileView = window.innerWidth <= 768;
-                                                                        const approvebutton = (rowData: RowData) => {
-                                                                            const isJourney = rowData.journey_id;
-                                                                            if (isJourney !== '0') {
-                                                                                return <div className='text-green-500' style={{ fontSize: '11px' }}>Approve from Trip Bookings</div>;
-                                                                            }
-                                                                            if (rowData.status_company == 'Pending | Approver' && isJourney == '0') {
-                                                                                return <button className="btn btn-success datatable-icon success" onClick={() => handleapprove(rowData)} > Approve </button>
-                                                                            }
-                                                                        }
-                                                                        if (isMobileView) {
-                                                                            return (
-                                                                                <div className="table-row">
-                                                                                    <span className="label">Approve On Behalf of Approver</span>
-                                                                                    <span className="data ">
-                                                                                        {approvebutton(rowData)}
-                                                                                    </span>
-                                                                                </div>
-                                                                            );
-                                                                        } else {
-                                                                            return (
-                                                                                <div>
-                                                                                    <center>
-                                                                                        {approvebutton(rowData)}
-                                                                                    </center>
-                                                                                </div>
-                                                                            );
-                                                                        }
-                                                                    },
-                                                                },
-                                                                {
-                                                                    accessor: 'Reject_booking',
-                                                                    title: 'Reject On Behalf of Approver',
-                                                                    sortable: false,
-                                                                    render: (rowData: any) => {
-                                                                        const isMobileView = window.innerWidth <= 768;
-                                                                        const Rejectbooking = () => {
-                                                                            const id = rowData.id;
-                                                                            const isCancelled = cancelledIds.includes(id);
-                                                                            const { journey_id } = rowData;
-                                                                            if (journey_id !== '0') {
-                                                                                return <div className='text-red-500' style={{ fontSize: '11px' }}>Reject from Trip Bookings</div>;
-                                                                            }
-                                                                            if (rowData.status_taxivaxi === 'Accepted') {
-                                                                                return null; // Hide the Cancel button
-                                                                            }
-                                                                            return isCancelled ? (
-                                                                                <p style={{ color: 'red' }}>Rejected</p>
-                                                                            ) : (
-                                                                                <button className="btn btn-danger datatable-icon danger" onClick={() => handleAdminReject(rowData)}>
-                                                                                    Reject
-                                                                                </button>
-                                                                            );
-                                                                        };
-                                                                        if (isMobileView) {
-                                                                            return (
-                                                                                <div className="table-row">
-                                                                                    <span className="label">Reject On Behalf of Approver</span>
-                                                                                    <span className="data">{Rejectbooking()}</span>
-                                                                                </div>
-                                                                            );
-                                                                        } else {
-                                                                            return Rejectbooking(); // or return an empty string, or a different JSX element
-                                                                        }
-                                                                    },
-                                                                },
-                                                            ]
+                                                                  {
+                                                                      accessor: 'Approve',
+                                                                      title: 'Approve On Behalf of Approver',
+                                                                      sortable: false,
+                                                                      render: (rowData: any) => {
+                                                                          const isMobileView = window.innerWidth <= 768;
+                                                                          const approvebutton = (rowData: RowData) => {
+                                                                              const isJourney = rowData.journey_id;
+                                                                              if (isJourney !== '0') {
+                                                                                  return (
+                                                                                      <div className="text-green-500" style={{ fontSize: '11px' }}>
+                                                                                          Approve from Trip Bookings
+                                                                                      </div>
+                                                                                  );
+                                                                              }
+                                                                              if (rowData.status_company == 'Pending | Approver' && isJourney == '0') {
+                                                                                  return (
+                                                                                      <button className="btn btn-success datatable-icon success" onClick={() => handleapprove(rowData)}>
+                                                                                          {' '}
+                                                                                          Approve{' '}
+                                                                                      </button>
+                                                                                  );
+                                                                              }
+                                                                          };
+                                                                          if (isMobileView) {
+                                                                              return (
+                                                                                  <div className="table-row">
+                                                                                      <span className="label">Approve On Behalf of Approver</span>
+                                                                                      <span className="data ">{approvebutton(rowData)}</span>
+                                                                                  </div>
+                                                                              );
+                                                                          } else {
+                                                                              return (
+                                                                                  <div>
+                                                                                      <center>{approvebutton(rowData)}</center>
+                                                                                  </div>
+                                                                              );
+                                                                          }
+                                                                      },
+                                                                  },
+                                                                  {
+                                                                      accessor: 'Reject_booking',
+                                                                      title: 'Reject On Behalf of Approver',
+                                                                      sortable: false,
+                                                                      render: (rowData: any) => {
+                                                                          const isMobileView = window.innerWidth <= 768;
+                                                                          const Rejectbooking = () => {
+                                                                              const id = rowData.id;
+                                                                              const isCancelled = cancelledIds.includes(id);
+                                                                              const { journey_id } = rowData;
+                                                                              if (journey_id !== '0') {
+                                                                                  return (
+                                                                                      <div className="text-red-500" style={{ fontSize: '11px' }}>
+                                                                                          Reject from Trip Bookings
+                                                                                      </div>
+                                                                                  );
+                                                                              }
+                                                                              if (rowData.status_taxivaxi === 'Accepted') {
+                                                                                  return null; // Hide the Cancel button
+                                                                              }
+                                                                              return isCancelled ? (
+                                                                                  <p style={{ color: 'red' }}>Rejected</p>
+                                                                              ) : (
+                                                                                  <button className="btn btn-danger datatable-icon danger" onClick={() => handleAdminReject(rowData)}>
+                                                                                      Reject
+                                                                                  </button>
+                                                                              );
+                                                                          };
+                                                                          if (isMobileView) {
+                                                                              return (
+                                                                                  <div className="table-row">
+                                                                                      <span className="label">Reject On Behalf of Approver</span>
+                                                                                      <span className="data">{Rejectbooking()}</span>
+                                                                                  </div>
+                                                                              );
+                                                                          } else {
+                                                                              return Rejectbooking(); // or return an empty string, or a different JSX element
+                                                                          }
+                                                                      },
+                                                                  },
+                                                              ]
                                                             : []),
                                                         {
                                                             accessor: 'actions',
@@ -2834,17 +2824,23 @@ const Taxi: React.FC = () => {
                                                                     return (
                                                                         <div className="table-row">
                                                                             <span className="label">Booking ID </span>
-                                                                            <span className="data "> {' '}
+                                                                            <span className="data ">
+                                                                                {' '}
                                                                                 <a className=" cursor-pointer hover:underline  color-text" onClick={() => handleClick(rowData)}>
                                                                                     {rowData.reference_no}
-                                                                                </a></span>
+                                                                                </a>
+                                                                            </span>
                                                                         </div>
                                                                     );
                                                                 } else {
-                                                                    return <span className="data "> {' '}
-                                                                        <a className=" cursor-pointer hover:underline  color-text" onClick={() => handleClick(rowData)}>
-                                                                            {rowData.reference_no}
-                                                                        </a></span>; // or return an empty string, or a different JSX element
+                                                                    return (
+                                                                        <span className="data ">
+                                                                            {' '}
+                                                                            <a className=" cursor-pointer hover:underline  color-text" onClick={() => handleClick(rowData)}>
+                                                                                {rowData.reference_no}
+                                                                            </a>
+                                                                        </span>
+                                                                    ); // or return an empty string, or a different JSX element
                                                                 }
                                                             },
                                                         },
@@ -2857,11 +2853,16 @@ const Taxi: React.FC = () => {
                                                                 const isMobileView = window.innerWidth <= 768;
                                                                 const Tourtype = () => {
                                                                     if (row.tour_type === 'Local') {
-                                                                        return <span>{row.tour_type} <br /><>({row.rate_name})</></span>;
+                                                                        return (
+                                                                            <span>
+                                                                                {row.tour_type} <br />
+                                                                                <>({row.rate_name})</>
+                                                                            </span>
+                                                                        );
                                                                     } else {
                                                                         return row.tour_type;
                                                                     }
-                                                                }
+                                                                };
                                                                 if (isMobileView) {
                                                                     return (
                                                                         <div className="table-row">
@@ -2876,22 +2877,38 @@ const Taxi: React.FC = () => {
                                                         },
                                                         {
                                                             accessor: 'created_type',
-                                                            title: 'Raised by	',
+                                                            title: 'Raised by',
                                                             sortable: true,
                                                             render: (row) => {
-                                                                const isMobileView = window.innerWidth <= 768; // adjust the breakpoint value as needed
+                                                                const isMobileView = window.innerWidth <= 768;
+                                                                let value = row.created_type || 'NA';
+
+                                                                if (typeof value === 'string') {
+                                                                    const lowerValue = value.toLowerCase();
+                                                                    if (lowerValue === 'taxivaxi') {
+                                                                        value = 'Cotrav (offline)';
+                                                                    } else if (lowerValue === 'employee') {
+                                                                        value = 'Employee (online)';
+                                                                    } else if (lowerValue === 'spoc') {
+                                                                        value = 'Spoc (online)';
+                                                                    } else {
+                                                                        value = capitalizeFirstLetter(value); // fallback with formatting
+                                                                    }
+                                                                }
+
                                                                 if (isMobileView) {
                                                                     return (
                                                                         <div className="table-row">
-                                                                            <span className="label">Rasied by</span>
-                                                                            <span className="data">{capitalizeFirstLetter(row.created_type) || 'NA'}</span>
+                                                                            <span className="label">Raised by</span>
+                                                                            <span className="data">{value}</span>
                                                                         </div>
                                                                     );
                                                                 } else {
-                                                                    return capitalizeFirstLetter(row.created_type) || 'NA'; // or return an empty string, or a different JSX element
+                                                                    return value;
                                                                 }
                                                             },
                                                         },
+
                                                         {
                                                             accessor: 'user_name',
                                                             title: 'Spoc Name',
@@ -2899,12 +2916,12 @@ const Taxi: React.FC = () => {
                                                             render: (row) => {
                                                                 const isMobileView = window.innerWidth <= 768;
                                                                 const spocname = () => {
-                                                                    if (row.created_type == 'spoc' || row.created_type == "Spoc") {
-                                                                        return <span>{row.user_name}</span>
+                                                                    if (row.created_type == 'spoc' || row.created_type == 'Spoc') {
+                                                                        return <span>{row.user_name}</span>;
                                                                     } else {
-                                                                        return <span>NA</span>
+                                                                        return <span>NA</span>;
                                                                     }
-                                                                }
+                                                                };
                                                                 if (isMobileView) {
                                                                     return (
                                                                         <div className="table-row">
@@ -3126,17 +3143,23 @@ const Taxi: React.FC = () => {
                                                                     return (
                                                                         <div className="table-row">
                                                                             <span className="label">Booking ID </span>
-                                                                            <span className="data "> {' '}
+                                                                            <span className="data ">
+                                                                                {' '}
                                                                                 <a className=" cursor-pointer hover:underline  color-text" onClick={() => handleClick(rowData)}>
                                                                                     {rowData.reference_no}
-                                                                                </a></span>
+                                                                                </a>
+                                                                            </span>
                                                                         </div>
                                                                     );
                                                                 } else {
-                                                                    return <span className="data "> {' '}
-                                                                        <a className=" cursor-pointer hover:underline  color-text" onClick={() => handleClick(rowData)}>
-                                                                            {rowData.reference_no}
-                                                                        </a></span>; // or return an empty string, or a different JSX element
+                                                                    return (
+                                                                        <span className="data ">
+                                                                            {' '}
+                                                                            <a className=" cursor-pointer hover:underline  color-text" onClick={() => handleClick(rowData)}>
+                                                                                {rowData.reference_no}
+                                                                            </a>
+                                                                        </span>
+                                                                    ); // or return an empty string, or a different JSX element
                                                                 }
                                                             },
                                                         },
@@ -3148,11 +3171,16 @@ const Taxi: React.FC = () => {
                                                                 const isMobileView = window.innerWidth <= 768;
                                                                 const Tourtype = () => {
                                                                     if (row.tour_type === 'Local') {
-                                                                        return <span>{row.tour_type} <br /><>({row.rate_name})</></span>;
+                                                                        return (
+                                                                            <span>
+                                                                                {row.tour_type} <br />
+                                                                                <>({row.rate_name})</>
+                                                                            </span>
+                                                                        );
                                                                     } else {
                                                                         return row.tour_type;
                                                                     }
-                                                                }
+                                                                };
                                                                 if (isMobileView) {
                                                                     return (
                                                                         <div className="table-row">
@@ -3167,22 +3195,38 @@ const Taxi: React.FC = () => {
                                                         },
                                                         {
                                                             accessor: 'created_type',
-                                                            title: 'Raised by	',
+                                                            title: 'Raised by',
                                                             sortable: true,
                                                             render: (row) => {
-                                                                const isMobileView = window.innerWidth <= 768; // adjust the breakpoint value as needed
+                                                                const isMobileView = window.innerWidth <= 768;
+                                                                let value = row.created_type || 'NA';
+
+                                                                if (typeof value === 'string') {
+                                                                    const lowerValue = value.toLowerCase();
+                                                                    if (lowerValue === 'taxivaxi') {
+                                                                        value = 'Cotrav (offline)';
+                                                                    } else if (lowerValue === 'employee') {
+                                                                        value = 'Employee (online)';
+                                                                    } else if (lowerValue === 'spoc') {
+                                                                        value = 'Spoc (online)';
+                                                                    } else {
+                                                                        value = capitalizeFirstLetter(value); // fallback with formatting
+                                                                    }
+                                                                }
+
                                                                 if (isMobileView) {
                                                                     return (
                                                                         <div className="table-row">
-                                                                            <span className="label">Rasied by</span>
-                                                                            <span className="data">{capitalizeFirstLetter(row.created_type) || 'NA'}</span>
+                                                                            <span className="label">Raised by</span>
+                                                                            <span className="data">{value}</span>
                                                                         </div>
                                                                     );
                                                                 } else {
-                                                                    return capitalizeFirstLetter(row.created_type) || 'NA'; // or return an empty string, or a different JSX element
+                                                                    return value;
                                                                 }
                                                             },
                                                         },
+
                                                         {
                                                             accessor: 'user_name',
                                                             title: 'Spoc Name',
@@ -3190,12 +3234,12 @@ const Taxi: React.FC = () => {
                                                             render: (row) => {
                                                                 const isMobileView = window.innerWidth <= 768;
                                                                 const spocname = () => {
-                                                                    if (row.created_type == 'spoc' || row.created_type == "Spoc") {
-                                                                        return <span>{row.user_name}</span>
+                                                                    if (row.created_type == 'spoc' || row.created_type == 'Spoc') {
+                                                                        return <span>{row.user_name}</span>;
                                                                     } else {
-                                                                        return <span>NA</span>
+                                                                        return <span>NA</span>;
                                                                     }
-                                                                }
+                                                                };
                                                                 if (isMobileView) {
                                                                     return (
                                                                         <div className="table-row">
@@ -3307,22 +3351,35 @@ const Taxi: React.FC = () => {
                                                                 const isMobileView = window.innerWidth <= 768;
                                                                 const ClientStatus = () => {
                                                                     if (row.status_company === 'Approved') {
-                                                                        return <><span style={{ color: 'green' }}>Approved </span><p>({row.approved_date === '0000-00-00 00:00:00' || row.approved_date === 'NA' || row.approved_date === null ? 'NA' : formatDate(row.approved_date)})</p></>;
+                                                                        return (
+                                                                            <>
+                                                                                <span style={{ color: 'green' }}>Approved </span>
+                                                                                <p>
+                                                                                    (
+                                                                                    {row.approved_date === '0000-00-00 00:00:00' || row.approved_date === 'NA' || row.approved_date === null
+                                                                                        ? 'NA'
+                                                                                        : formatDate(row.approved_date)}
+                                                                                    )
+                                                                                </p>
+                                                                            </>
+                                                                        );
                                                                     } else {
-                                                                        return <><span style={{ color: 'orange' }}>{row.status_company} </span></>;
+                                                                        return (
+                                                                            <>
+                                                                                <span style={{ color: 'orange' }}>{row.status_company} </span>
+                                                                            </>
+                                                                        );
                                                                     }
-                                                                }
+                                                                };
                                                                 if (isMobileView) {
                                                                     return (
                                                                         <div className="table-row">
                                                                             <span className="label">Cilent Approval Status </span>
-                                                                            <span className="data">
-                                                                                {ClientStatus()}
-                                                                            </span>
+                                                                            <span className="data">{ClientStatus()}</span>
                                                                         </div>
                                                                     );
                                                                 } else {
-                                                                    return <span >{ClientStatus()}</span>; // or return an empty string, or a different JSX element
+                                                                    return <span>{ClientStatus()}</span>; // or return an empty string, or a different JSX element
                                                                 }
                                                             },
                                                         },
@@ -3334,24 +3391,50 @@ const Taxi: React.FC = () => {
                                                                 const isMobileView = window.innerWidth <= 768;
                                                                 const CotravStatus = () => {
                                                                     if (rowData.status_taxivaxi == 'Accepted') {
-                                                                        return <><span style={{ color: 'blue' }}>{rowData.status_taxivaxi} </span><p>({rowData.tv_accept_reject_date === '0000-00-00 00:00:00' || rowData.tv_accept_reject_date === 'NA' || rowData.tv_accept_reject_date === null ? 'NA' : formatDate(rowData.tv_accept_reject_date)})</p></>;
+                                                                        return (
+                                                                            <>
+                                                                                <span style={{ color: 'blue' }}>{rowData.status_taxivaxi} </span>
+                                                                                <p>
+                                                                                    (
+                                                                                    {rowData.tv_accept_reject_date === '0000-00-00 00:00:00' ||
+                                                                                    rowData.tv_accept_reject_date === 'NA' ||
+                                                                                    rowData.tv_accept_reject_date === null
+                                                                                        ? 'NA'
+                                                                                        : formatDate(rowData.tv_accept_reject_date)}
+                                                                                    )
+                                                                                </p>
+                                                                            </>
+                                                                        );
                                                                     } else if (rowData.status_taxivaxi === 'Assigned') {
-                                                                        return <><span style={{ color: 'green' }}>{rowData.status_taxivaxi} </span><p>({rowData.assign_date === '0000-00-00 00:00:00' || rowData.assign_date === 'NA' || rowData.assign_date === null ? 'NA' : formatDate(rowData.assign_date)})</p></>;
+                                                                        return (
+                                                                            <>
+                                                                                <span style={{ color: 'green' }}>{rowData.status_taxivaxi} </span>
+                                                                                <p>
+                                                                                    (
+                                                                                    {rowData.assign_date === '0000-00-00 00:00:00' || rowData.assign_date === 'NA' || rowData.assign_date === null
+                                                                                        ? 'NA'
+                                                                                        : formatDate(rowData.assign_date)}
+                                                                                    )
+                                                                                </p>
+                                                                            </>
+                                                                        );
                                                                     } else {
-                                                                        return <><span style={{ color: 'orange' }}>{rowData.status_taxivaxi} </span></>;
+                                                                        return (
+                                                                            <>
+                                                                                <span style={{ color: 'orange' }}>{rowData.status_taxivaxi} </span>
+                                                                            </>
+                                                                        );
                                                                     }
-                                                                }
+                                                                };
                                                                 if (isMobileView) {
                                                                     return (
                                                                         <div className="table-row">
                                                                             <span className="label">Vendor Status </span>
-                                                                            <span className="data" >
-                                                                                {CotravStatus()}
-                                                                            </span>
+                                                                            <span className="data">{CotravStatus()}</span>
                                                                         </div>
                                                                     );
                                                                 } else {
-                                                                    return <span >{CotravStatus()}</span>; // or return an empty string, or a different JSX element
+                                                                    return <span>{CotravStatus()}</span>; // or return an empty string, or a different JSX element
                                                                 }
                                                             },
                                                         },
@@ -3430,11 +3513,16 @@ const Taxi: React.FC = () => {
                                                                 const Userrating = () => {
                                                                     const { average_rating } = rowData;
                                                                     if (average_rating == null) {
-                                                                        return <>No Rating</>
+                                                                        return <>No Rating</>;
                                                                     } else {
-                                                                        return <RatingWithFeedback value={Number(rowData.average_rating) || 0} feedbacks={parseFeedback(rowData.userf_name_with_ratings)} />
+                                                                        return (
+                                                                            <RatingWithFeedback
+                                                                                value={Number(rowData.average_rating) || 0}
+                                                                                feedbacks={parseFeedback(rowData.userf_name_with_ratings)}
+                                                                            />
+                                                                        );
                                                                     }
-                                                                }
+                                                                };
                                                                 if (isMobileView) {
                                                                     return (
                                                                         <div className="table-row">
@@ -3446,7 +3534,6 @@ const Taxi: React.FC = () => {
                                                                     return Userrating(); // or return an empty string, or a different JSX element
                                                                 }
                                                             },
-
                                                         },
                                                     ]}
                                                     totalRecords={archivedRecords.length}
@@ -3497,17 +3584,23 @@ const Taxi: React.FC = () => {
                                                                     return (
                                                                         <div className="table-row">
                                                                             <span className="label">Booking ID </span>
-                                                                            <span className="data "> {' '}
+                                                                            <span className="data ">
+                                                                                {' '}
                                                                                 <a className=" cursor-pointer hover:underline  color-text" onClick={() => handleClick(rowData)}>
                                                                                     {rowData.reference_no}
-                                                                                </a></span>
+                                                                                </a>
+                                                                            </span>
                                                                         </div>
                                                                     );
                                                                 } else {
-                                                                    return <span className="data "> {' '}
-                                                                        <a className=" cursor-pointer hover:underline  color-text" onClick={() => handleClick(rowData)}>
-                                                                            {rowData.reference_no}
-                                                                        </a></span>; // or return an empty string, or a different JSX element
+                                                                    return (
+                                                                        <span className="data ">
+                                                                            {' '}
+                                                                            <a className=" cursor-pointer hover:underline  color-text" onClick={() => handleClick(rowData)}>
+                                                                                {rowData.reference_no}
+                                                                            </a>
+                                                                        </span>
+                                                                    ); // or return an empty string, or a different JSX element
                                                                 }
                                                             },
                                                         },
@@ -3519,11 +3612,16 @@ const Taxi: React.FC = () => {
                                                                 const isMobileView = window.innerWidth <= 768;
                                                                 const Tourtype = () => {
                                                                     if (row.tour_type === 'Local') {
-                                                                        return <span>{row.tour_type} <br /><>({row.rate_name})</></span>;
+                                                                        return (
+                                                                            <span>
+                                                                                {row.tour_type} <br />
+                                                                                <>({row.rate_name})</>
+                                                                            </span>
+                                                                        );
                                                                     } else {
                                                                         return row.tour_type;
                                                                     }
-                                                                }
+                                                                };
                                                                 if (isMobileView) {
                                                                     return (
                                                                         <div className="table-row">
@@ -3538,22 +3636,38 @@ const Taxi: React.FC = () => {
                                                         },
                                                         {
                                                             accessor: 'created_type',
-                                                            title: 'Raised by	',
+                                                            title: 'Raised by',
                                                             sortable: true,
                                                             render: (row) => {
-                                                                const isMobileView = window.innerWidth <= 768; // adjust the breakpoint value as needed
+                                                                const isMobileView = window.innerWidth <= 768;
+                                                                let value = row.created_type || 'NA';
+
+                                                                if (typeof value === 'string') {
+                                                                    const lowerValue = value.toLowerCase();
+                                                                    if (lowerValue === 'taxivaxi') {
+                                                                        value = 'Cotrav (offline)';
+                                                                    } else if (lowerValue === 'employee') {
+                                                                        value = 'Employee (online)';
+                                                                    } else if (lowerValue === 'spoc') {
+                                                                        value = 'Spoc (online)';
+                                                                    } else {
+                                                                        value = capitalizeFirstLetter(value); // fallback with formatting
+                                                                    }
+                                                                }
+
                                                                 if (isMobileView) {
                                                                     return (
                                                                         <div className="table-row">
-                                                                            <span className="label">Rasied by</span>
-                                                                            <span className="data">{capitalizeFirstLetter(row.created_type) || 'NA'}</span>
+                                                                            <span className="label">Raised by</span>
+                                                                            <span className="data">{value}</span>
                                                                         </div>
                                                                     );
                                                                 } else {
-                                                                    return capitalizeFirstLetter(row.created_type) || 'NA'; // or return an empty string, or a different JSX element
+                                                                    return value;
                                                                 }
                                                             },
                                                         },
+
                                                         {
                                                             accessor: 'user_name',
                                                             title: 'Spoc Name',
@@ -3561,12 +3675,12 @@ const Taxi: React.FC = () => {
                                                             render: (row) => {
                                                                 const isMobileView = window.innerWidth <= 768;
                                                                 const spocname = () => {
-                                                                    if (row.created_type == 'spoc' || row.created_type == "Spoc") {
-                                                                        return <span>{row.user_name}</span>
+                                                                    if (row.created_type == 'spoc' || row.created_type == 'Spoc') {
+                                                                        return <span>{row.user_name}</span>;
                                                                     } else {
-                                                                        return <span>NA</span>
+                                                                        return <span>NA</span>;
                                                                     }
-                                                                }
+                                                                };
                                                                 if (isMobileView) {
                                                                     return (
                                                                         <div className="table-row">
@@ -3678,27 +3792,57 @@ const Taxi: React.FC = () => {
                                                                 const isMobileView = window.innerWidth <= 768;
                                                                 const ClientStatus = () => {
                                                                     if (row.status_company === 'Approved') {
-                                                                        return <><span style={{ color: 'green' }}>Approved </span><p> ({row.approved_date === '0000-00-00 00:00:00' || row.approved_date === 'NA' || row.approved_date === null ? 'NA' : formatDate(row.approved_date)})</p></>;
-                                                                    }
-                                                                    else if (row.status_company === 'Rejected | Approver') {
-                                                                        return <><span style={{ color: 'red' }}>{row.status_company} </span><p>( {row.rejected_date === '0000-00-00 00:00:00' || row.rejected_date === 'NA' || row.rejected_date === null ? 'NA' : formatDate(row.rejected_date)})</p></>;
+                                                                        return (
+                                                                            <>
+                                                                                <span style={{ color: 'green' }}>Approved </span>
+                                                                                <p>
+                                                                                    {' '}
+                                                                                    (
+                                                                                    {row.approved_date === '0000-00-00 00:00:00' || row.approved_date === 'NA' || row.approved_date === null
+                                                                                        ? 'NA'
+                                                                                        : formatDate(row.approved_date)}
+                                                                                    )
+                                                                                </p>
+                                                                            </>
+                                                                        );
+                                                                    } else if (row.status_company === 'Rejected | Approver') {
+                                                                        return (
+                                                                            <>
+                                                                                <span style={{ color: 'red' }}>{row.status_company} </span>
+                                                                                <p>
+                                                                                    ({' '}
+                                                                                    {row.rejected_date === '0000-00-00 00:00:00' || row.rejected_date === 'NA' || row.rejected_date === null
+                                                                                        ? 'NA'
+                                                                                        : formatDate(row.rejected_date)}
+                                                                                    )
+                                                                                </p>
+                                                                            </>
+                                                                        );
                                                                     } else if (row.status_company === 'Cancelled | SPOC') {
-                                                                        return <><span style={{ color: 'red' }}>{row.status_company} </span><p>({formatDate(row.user_cancel_date)})</p></>;
+                                                                        return (
+                                                                            <>
+                                                                                <span style={{ color: 'red' }}>{row.status_company} </span>
+                                                                                <p>({formatDate(row.user_cancel_date)})</p>
+                                                                            </>
+                                                                        );
                                                                     } else if (row.status_company === 'Cancelled | Employee') {
-                                                                        return <><span style={{ color: 'red' }}>{row.status_company} </span><p>({formatDate(row.employee_cancel_date)})</p></>;
+                                                                        return (
+                                                                            <>
+                                                                                <span style={{ color: 'red' }}>{row.status_company} </span>
+                                                                                <p>({formatDate(row.employee_cancel_date)})</p>
+                                                                            </>
+                                                                        );
                                                                     }
-                                                                }
+                                                                };
                                                                 if (isMobileView) {
                                                                     return (
                                                                         <div className="table-row">
                                                                             <span className="label">Cilent Approval Status </span>
-                                                                            <span className="data" >
-                                                                                {ClientStatus()}
-                                                                            </span>
+                                                                            <span className="data">{ClientStatus()}</span>
                                                                         </div>
                                                                     );
                                                                 } else {
-                                                                    return <span >{ClientStatus()}</span>; // or return an empty string, or a different JSX element
+                                                                    return <span>{ClientStatus()}</span>; // or return an empty string, or a different JSX element
                                                                 }
                                                             },
                                                         },
@@ -3710,22 +3854,35 @@ const Taxi: React.FC = () => {
                                                                 const isMobileView = window.innerWidth <= 768;
                                                                 const CotravStatus = () => {
                                                                     if (rowData.status_taxivaxi == 'Rejected') {
-                                                                        return <><span style={{ color: 'red' }}>{rowData.status_taxivaxi} </span><p>( {rowData.rejected_date === '0000-00-00 00:00:00' || rowData.rejected_date === 'NA' || rowData.rejected_date === null ? 'NA' : formatDate(rowData.rejected_date)})</p></>;
+                                                                        return (
+                                                                            <>
+                                                                                <span style={{ color: 'red' }}>{rowData.status_taxivaxi} </span>
+                                                                                <p>
+                                                                                    ({' '}
+                                                                                    {rowData.rejected_date === '0000-00-00 00:00:00' || rowData.rejected_date === 'NA' || rowData.rejected_date === null
+                                                                                        ? 'NA'
+                                                                                        : formatDate(rowData.rejected_date)}
+                                                                                    )
+                                                                                </p>
+                                                                            </>
+                                                                        );
                                                                     } else {
-                                                                        return <><span style={{ color: 'orange' }}>{rowData.status_taxivaxi} </span></>;
+                                                                        return (
+                                                                            <>
+                                                                                <span style={{ color: 'orange' }}>{rowData.status_taxivaxi} </span>
+                                                                            </>
+                                                                        );
                                                                     }
-                                                                }
+                                                                };
                                                                 if (isMobileView) {
                                                                     return (
                                                                         <div className="table-row">
                                                                             <span className="label">Vendor Status </span>
-                                                                            <span className="data" >
-                                                                                {CotravStatus()}
-                                                                            </span>
+                                                                            <span className="data">{CotravStatus()}</span>
                                                                         </div>
                                                                     );
                                                                 } else {
-                                                                    return <span >{CotravStatus()}</span>; // or return an empty string, or a different JSX element
+                                                                    return <span>{CotravStatus()}</span>; // or return an empty string, or a different JSX element
                                                                 }
                                                             },
                                                         },
@@ -3789,10 +3946,11 @@ const Taxi: React.FC = () => {
                                         {({ selected }) => (
                                             <button
                                                 className={`relative font-bold text-xs  px-2 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out 
-                                                        ${selected
-                                                        ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
-                                                        : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] tabs-border'
-                                                    }`}
+                                                        ${
+                                                            selected
+                                                                ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
+                                                                : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] tabs-border'
+                                                        }`}
                                                 onClick={() => handleTabClick('1')}
                                             >
                                                 Unbilled | Pending SPOC Approval
@@ -3804,10 +3962,11 @@ const Taxi: React.FC = () => {
                                         {({ selected }) => (
                                             <button
                                                 className={`relative font-bold text-xs  px-2 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out 
-                                                        ${selected
-                                                        ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
-                                                        : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] tabs-border'
-                                                    }`}
+                                                        ${
+                                                            selected
+                                                                ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
+                                                                : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] tabs-border'
+                                                        }`}
                                                 onClick={() => handleTabClick('2')}
                                             >
                                                 Unbilled | Pending Admin Approval
@@ -3819,10 +3978,11 @@ const Taxi: React.FC = () => {
                                         {({ selected }) => (
                                             <button
                                                 className={`relative font-bold text-xs  px-2 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out 
-                                                        ${selected
-                                                        ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
-                                                        : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] tabs-border'
-                                                    }`}
+                                                        ${
+                                                            selected
+                                                                ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
+                                                                : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] tabs-border'
+                                                        }`}
                                                 onClick={() => handleTabClick('6')}
                                             >
                                                 Unbilled | Cleared For Billing
@@ -3834,10 +3994,11 @@ const Taxi: React.FC = () => {
                                         {({ selected }) => (
                                             <button
                                                 className={`relative font-bold text-xs  px-2 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out 
-                                                        ${selected
-                                                        ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
-                                                        : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] tabs-border'
-                                                    }`}
+                                                        ${
+                                                            selected
+                                                                ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
+                                                                : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] tabs-border'
+                                                        }`}
                                                 onClick={() => handleTabClick('3')}
                                             >
                                                 Pending | Under Correction / Comments
@@ -3849,10 +4010,11 @@ const Taxi: React.FC = () => {
                                         {({ selected }) => (
                                             <button
                                                 className={`relative font-bold text-xs  px-2 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out 
-                                                        ${selected
-                                                        ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
-                                                        : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] tabs-border'
-                                                    }`}
+                                                        ${
+                                                            selected
+                                                                ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
+                                                                : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] tabs-border'
+                                                        }`}
                                                 onClick={() => handleTabClick('4')}
                                             >
                                                 Billed | Unpaid
@@ -3864,10 +4026,11 @@ const Taxi: React.FC = () => {
                                         {({ selected }) => (
                                             <button
                                                 className={`relative font-bold text-xs  px-2 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out 
-                                                        ${selected
-                                                        ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
-                                                        : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] tabs-border'
-                                                    }`}
+                                                        ${
+                                                            selected
+                                                                ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
+                                                                : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] tabs-border'
+                                                        }`}
                                                 onClick={() => handleTabClick('5')}
                                             >
                                                 Billed | Paid
@@ -3915,17 +4078,23 @@ const Taxi: React.FC = () => {
                                                                     return (
                                                                         <div className="table-row">
                                                                             <span className="label">Booking ID </span>
-                                                                            <span className="data "> {' '}
+                                                                            <span className="data ">
+                                                                                {' '}
                                                                                 <a className=" cursor-pointer hover:underline  color-text" onClick={() => handleClick(rowData)}>
                                                                                     {rowData.reference_no}
-                                                                                </a></span>
+                                                                                </a>
+                                                                            </span>
                                                                         </div>
                                                                     );
                                                                 } else {
-                                                                    return <span className="data "> {' '}
-                                                                        <a className=" cursor-pointer hover:underline  color-text" onClick={() => handleClick(rowData)}>
-                                                                            {rowData.reference_no}
-                                                                        </a></span>; // or return an empty string, or a different JSX element
+                                                                    return (
+                                                                        <span className="data ">
+                                                                            {' '}
+                                                                            <a className=" cursor-pointer hover:underline  color-text" onClick={() => handleClick(rowData)}>
+                                                                                {rowData.reference_no}
+                                                                            </a>
+                                                                        </span>
+                                                                    ); // or return an empty string, or a different JSX element
                                                                 }
                                                             },
                                                         },
@@ -3937,11 +4106,16 @@ const Taxi: React.FC = () => {
                                                                 const isMobileView = window.innerWidth <= 768;
                                                                 const Tourtype = () => {
                                                                     if (row.tour_type === 'Local') {
-                                                                        return <span>{row.tour_type} <br /><>({row.rate_name})</></span>;
+                                                                        return (
+                                                                            <span>
+                                                                                {row.tour_type} <br />
+                                                                                <>({row.rate_name})</>
+                                                                            </span>
+                                                                        );
                                                                     } else {
                                                                         return row.tour_type;
                                                                     }
-                                                                }
+                                                                };
                                                                 if (isMobileView) {
                                                                     return (
                                                                         <div className="table-row">
@@ -3956,22 +4130,38 @@ const Taxi: React.FC = () => {
                                                         },
                                                         {
                                                             accessor: 'created_type',
-                                                            title: 'Raised by	',
+                                                            title: 'Raised by',
                                                             sortable: true,
                                                             render: (row) => {
-                                                                const isMobileView = window.innerWidth <= 768; // adjust the breakpoint value as needed
+                                                                const isMobileView = window.innerWidth <= 768;
+                                                                let value = row.created_type || 'NA';
+
+                                                                if (typeof value === 'string') {
+                                                                    const lowerValue = value.toLowerCase();
+                                                                    if (lowerValue === 'taxivaxi') {
+                                                                        value = 'Cotrav (offline)';
+                                                                    } else if (lowerValue === 'employee') {
+                                                                        value = 'Employee (online)';
+                                                                    } else if (lowerValue === 'spoc') {
+                                                                        value = 'Spoc (online)';
+                                                                    } else {
+                                                                        value = capitalizeFirstLetter(value); // fallback with formatting
+                                                                    }
+                                                                }
+
                                                                 if (isMobileView) {
                                                                     return (
                                                                         <div className="table-row">
-                                                                            <span className="label">Rasied by</span>
-                                                                            <span className="data">{capitalizeFirstLetter(row.created_type) || 'NA'}</span>
+                                                                            <span className="label">Raised by</span>
+                                                                            <span className="data">{value}</span>
                                                                         </div>
                                                                     );
                                                                 } else {
-                                                                    return capitalizeFirstLetter(row.created_type) || 'NA'; // or return an empty string, or a different JSX element
+                                                                    return value;
                                                                 }
                                                             },
                                                         },
+
                                                         {
                                                             accessor: 'user_name',
                                                             title: 'Spoc  Name	',
@@ -3979,12 +4169,12 @@ const Taxi: React.FC = () => {
                                                             render: (row) => {
                                                                 const isMobileView = window.innerWidth <= 768;
                                                                 const spocname = () => {
-                                                                    if (row.created_type == 'spoc' || row.created_type == "Spoc") {
-                                                                        return <span>{row.user_name}</span>
+                                                                    if (row.created_type == 'spoc' || row.created_type == 'Spoc') {
+                                                                        return <span>{row.user_name}</span>;
                                                                     } else {
-                                                                        return <span>NA</span>
+                                                                        return <span>NA</span>;
                                                                     }
-                                                                }
+                                                                };
                                                                 if (isMobileView) {
                                                                     return (
                                                                         <div className="table-row">
@@ -4120,7 +4310,7 @@ const Taxi: React.FC = () => {
                                                                         </div>
                                                                     );
                                                                 } else {
-                                                                    return <p className='align-right'>{row.sub_total}</p>; // or return an empty string, or a different JSX element
+                                                                    return <p className="align-right">{row.sub_total}</p>; // or return an empty string, or a different JSX element
                                                                 }
                                                             },
                                                         },
@@ -4169,11 +4359,16 @@ const Taxi: React.FC = () => {
                                                                 const Userrating = () => {
                                                                     const { average_rating } = rowData;
                                                                     if (average_rating == null) {
-                                                                        return <>No Rating</>
+                                                                        return <>No Rating</>;
                                                                     } else {
-                                                                        return <RatingWithFeedback value={Number(rowData.average_rating) || 0} feedbacks={parseFeedback(rowData.userf_name_with_ratings)} />
+                                                                        return (
+                                                                            <RatingWithFeedback
+                                                                                value={Number(rowData.average_rating) || 0}
+                                                                                feedbacks={parseFeedback(rowData.userf_name_with_ratings)}
+                                                                            />
+                                                                        );
                                                                     }
-                                                                }
+                                                                };
                                                                 if (isMobileView) {
                                                                     return (
                                                                         <div className="table-row">
@@ -4185,7 +4380,6 @@ const Taxi: React.FC = () => {
                                                                     return Userrating(); // or return an empty string, or a different JSX element
                                                                 }
                                                             },
-
                                                         },
                                                     ]}
                                                     totalRecords={unbilledRecords.length}
@@ -4240,17 +4434,23 @@ const Taxi: React.FC = () => {
                                                                     return (
                                                                         <div className="table-row">
                                                                             <span className="label">Booking ID </span>
-                                                                            <span className="data "> {' '}
+                                                                            <span className="data ">
+                                                                                {' '}
                                                                                 <a className=" cursor-pointer hover:underline  color-text" onClick={() => handleClick(rowData)}>
                                                                                     {rowData.reference_no}
-                                                                                </a></span>
+                                                                                </a>
+                                                                            </span>
                                                                         </div>
                                                                     );
                                                                 } else {
-                                                                    return <span className="data "> {' '}
-                                                                        <a className=" cursor-pointer hover:underline  color-text" onClick={() => handleClick(rowData)}>
-                                                                            {rowData.reference_no}
-                                                                        </a></span>; // or return an empty string, or a different JSX element
+                                                                    return (
+                                                                        <span className="data ">
+                                                                            {' '}
+                                                                            <a className=" cursor-pointer hover:underline  color-text" onClick={() => handleClick(rowData)}>
+                                                                                {rowData.reference_no}
+                                                                            </a>
+                                                                        </span>
+                                                                    ); // or return an empty string, or a different JSX element
                                                                 }
                                                             },
                                                         },
@@ -4277,11 +4477,16 @@ const Taxi: React.FC = () => {
                                                                 const isMobileView = window.innerWidth <= 768;
                                                                 const Tourtype = () => {
                                                                     if (row.tour_type === 'Local') {
-                                                                        return <span>{row.tour_type} <br /><>({row.rate_name})</></span>;
+                                                                        return (
+                                                                            <span>
+                                                                                {row.tour_type} <br />
+                                                                                <>({row.rate_name})</>
+                                                                            </span>
+                                                                        );
                                                                     } else {
                                                                         return row.tour_type;
                                                                     }
-                                                                }
+                                                                };
                                                                 if (isMobileView) {
                                                                     return (
                                                                         <div className="table-row">
@@ -4296,22 +4501,38 @@ const Taxi: React.FC = () => {
                                                         },
                                                         {
                                                             accessor: 'created_type',
-                                                            title: 'Raised by	',
+                                                            title: 'Raised by',
                                                             sortable: true,
                                                             render: (row) => {
-                                                                const isMobileView = window.innerWidth <= 768; // adjust the breakpoint value as needed
+                                                                const isMobileView = window.innerWidth <= 768;
+                                                                let value = row.created_type || 'NA';
+
+                                                                if (typeof value === 'string') {
+                                                                    const lowerValue = value.toLowerCase();
+                                                                    if (lowerValue === 'taxivaxi') {
+                                                                        value = 'Cotrav (offline)';
+                                                                    } else if (lowerValue === 'employee') {
+                                                                        value = 'Employee (online)';
+                                                                    } else if (lowerValue === 'spoc') {
+                                                                        value = 'Spoc (online)';
+                                                                    } else {
+                                                                        value = capitalizeFirstLetter(value); // fallback with formatting
+                                                                    }
+                                                                }
+
                                                                 if (isMobileView) {
                                                                     return (
                                                                         <div className="table-row">
-                                                                            <span className="label">Rasied by</span>
-                                                                            <span className="data">{capitalizeFirstLetter(row.created_type) || 'NA'}</span>
+                                                                            <span className="label">Raised by</span>
+                                                                            <span className="data">{value}</span>
                                                                         </div>
                                                                     );
                                                                 } else {
-                                                                    return capitalizeFirstLetter(row.created_type) || 'NA'; // or return an empty string, or a different JSX element
+                                                                    return value;
                                                                 }
                                                             },
                                                         },
+
                                                         {
                                                             accessor: 'user_name',
                                                             title: 'Spoc Name',
@@ -4319,12 +4540,12 @@ const Taxi: React.FC = () => {
                                                             render: (row) => {
                                                                 const isMobileView = window.innerWidth <= 768;
                                                                 const spocname = () => {
-                                                                    if (row.created_type == 'spoc' || row.created_type == "Spoc") {
-                                                                        return <span>{row.user_name}</span>
+                                                                    if (row.created_type == 'spoc' || row.created_type == 'Spoc') {
+                                                                        return <span>{row.user_name}</span>;
                                                                     } else {
-                                                                        return <span>NA</span>
+                                                                        return <span>NA</span>;
                                                                     }
-                                                                }
+                                                                };
                                                                 if (isMobileView) {
                                                                     return (
                                                                         <div className="table-row">
@@ -4460,7 +4681,7 @@ const Taxi: React.FC = () => {
                                                                         </div>
                                                                     );
                                                                 } else {
-                                                                    return <p className='align-right'>{row.sub_total}</p>; // or return an empty string, or a different JSX element
+                                                                    return <p className="align-right">{row.sub_total}</p>; // or return an empty string, or a different JSX element
                                                                 }
                                                             },
                                                         },
@@ -4627,11 +4848,16 @@ const Taxi: React.FC = () => {
                                                                 const Userrating = () => {
                                                                     const { average_rating } = rowData;
                                                                     if (average_rating == null) {
-                                                                        return <>No Rating</>
+                                                                        return <>No Rating</>;
                                                                     } else {
-                                                                        return <RatingWithFeedback value={Number(rowData.average_rating) || 0} feedbacks={parseFeedback(rowData.userf_name_with_ratings)} />
+                                                                        return (
+                                                                            <RatingWithFeedback
+                                                                                value={Number(rowData.average_rating) || 0}
+                                                                                feedbacks={parseFeedback(rowData.userf_name_with_ratings)}
+                                                                            />
+                                                                        );
                                                                     }
-                                                                }
+                                                                };
                                                                 if (isMobileView) {
                                                                     return (
                                                                         <div className="table-row">
@@ -4643,7 +4869,6 @@ const Taxi: React.FC = () => {
                                                                     return Userrating(); // or return an empty string, or a different JSX element
                                                                 }
                                                             },
-
                                                         },
                                                     ]}
                                                     totalRecords={pendingRecords.length}
@@ -4698,17 +4923,23 @@ const Taxi: React.FC = () => {
                                                                     return (
                                                                         <div className="table-row">
                                                                             <span className="label">Booking ID </span>
-                                                                            <span className="data "> {' '}
+                                                                            <span className="data ">
+                                                                                {' '}
                                                                                 <a className=" cursor-pointer hover:underline  color-text" onClick={() => handleClick(rowData)}>
                                                                                     {rowData.reference_no}
-                                                                                </a></span>
+                                                                                </a>
+                                                                            </span>
                                                                         </div>
                                                                     );
                                                                 } else {
-                                                                    return <span className="data "> {' '}
-                                                                        <a className=" cursor-pointer hover:underline  color-text" onClick={() => handleClick(rowData)}>
-                                                                            {rowData.reference_no}
-                                                                        </a></span>; // or return an empty string, or a different JSX element
+                                                                    return (
+                                                                        <span className="data ">
+                                                                            {' '}
+                                                                            <a className=" cursor-pointer hover:underline  color-text" onClick={() => handleClick(rowData)}>
+                                                                                {rowData.reference_no}
+                                                                            </a>
+                                                                        </span>
+                                                                    ); // or return an empty string, or a different JSX element
                                                                 }
                                                             },
                                                         },
@@ -4720,11 +4951,16 @@ const Taxi: React.FC = () => {
                                                                 const isMobileView = window.innerWidth <= 768;
                                                                 const Tourtype = () => {
                                                                     if (row.tour_type === 'Local') {
-                                                                        return <span>{row.tour_type} <br /><>({row.rate_name})</></span>;
+                                                                        return (
+                                                                            <span>
+                                                                                {row.tour_type} <br />
+                                                                                <>({row.rate_name})</>
+                                                                            </span>
+                                                                        );
                                                                     } else {
                                                                         return row.tour_type;
                                                                     }
-                                                                }
+                                                                };
                                                                 if (isMobileView) {
                                                                     return (
                                                                         <div className="table-row">
@@ -4739,22 +4975,38 @@ const Taxi: React.FC = () => {
                                                         },
                                                         {
                                                             accessor: 'created_type',
-                                                            title: 'Raised by	',
+                                                            title: 'Raised by',
                                                             sortable: true,
                                                             render: (row) => {
-                                                                const isMobileView = window.innerWidth <= 768; // adjust the breakpoint value as needed
+                                                                const isMobileView = window.innerWidth <= 768;
+                                                                let value = row.created_type || 'NA';
+
+                                                                if (typeof value === 'string') {
+                                                                    const lowerValue = value.toLowerCase();
+                                                                    if (lowerValue === 'taxivaxi') {
+                                                                        value = 'Cotrav (offline)';
+                                                                    } else if (lowerValue === 'employee') {
+                                                                        value = 'Employee (online)';
+                                                                    } else if (lowerValue === 'spoc') {
+                                                                        value = 'Spoc (online)';
+                                                                    } else {
+                                                                        value = capitalizeFirstLetter(value); // fallback with formatting
+                                                                    }
+                                                                }
+
                                                                 if (isMobileView) {
                                                                     return (
                                                                         <div className="table-row">
-                                                                            <span className="label">Rasied by</span>
-                                                                            <span className="data">{capitalizeFirstLetter(row.created_type) || 'NA'}</span>
+                                                                            <span className="label">Raised by</span>
+                                                                            <span className="data">{value}</span>
                                                                         </div>
                                                                     );
                                                                 } else {
-                                                                    return capitalizeFirstLetter(row.created_type) || 'NA'; // or return an empty string, or a different JSX element
+                                                                    return value;
                                                                 }
                                                             },
                                                         },
+
                                                         {
                                                             accessor: 'user_name',
                                                             title: 'Spoc Name	',
@@ -4762,12 +5014,12 @@ const Taxi: React.FC = () => {
                                                             render: (row) => {
                                                                 const isMobileView = window.innerWidth <= 768;
                                                                 const spocname = () => {
-                                                                    if (row.created_type == 'spoc' || row.created_type == "Spoc") {
-                                                                        return <span>{row.user_name}</span>
+                                                                    if (row.created_type == 'spoc' || row.created_type == 'Spoc') {
+                                                                        return <span>{row.user_name}</span>;
                                                                     } else {
-                                                                        return <span>NA</span>
+                                                                        return <span>NA</span>;
                                                                     }
-                                                                }
+                                                                };
                                                                 if (isMobileView) {
                                                                     return (
                                                                         <div className="table-row">
@@ -4886,7 +5138,7 @@ const Taxi: React.FC = () => {
                                                                         </div>
                                                                     );
                                                                 } else {
-                                                                    return <p className='align-right'>{row.sub_total}</p>; // or return an empty string, or a different JSX element
+                                                                    return <p className="align-right">{row.sub_total}</p>; // or return an empty string, or a different JSX element
                                                                 }
                                                             },
                                                         },
@@ -4972,11 +5224,16 @@ const Taxi: React.FC = () => {
                                                                 const Userrating = () => {
                                                                     const { average_rating } = rowData;
                                                                     if (average_rating == null) {
-                                                                        return <>No Rating</>
+                                                                        return <>No Rating</>;
                                                                     } else {
-                                                                        return <RatingWithFeedback value={Number(rowData.average_rating) || 0} feedbacks={parseFeedback(rowData.userf_name_with_ratings)} />
+                                                                        return (
+                                                                            <RatingWithFeedback
+                                                                                value={Number(rowData.average_rating) || 0}
+                                                                                feedbacks={parseFeedback(rowData.userf_name_with_ratings)}
+                                                                            />
+                                                                        );
                                                                     }
-                                                                }
+                                                                };
                                                                 if (isMobileView) {
                                                                     return (
                                                                         <div className="table-row">
@@ -4988,7 +5245,6 @@ const Taxi: React.FC = () => {
                                                                     return Userrating(); // or return an empty string, or a different JSX element
                                                                 }
                                                             },
-
                                                         },
                                                     ]}
                                                     totalRecords={clearedRecords.length}
@@ -5043,17 +5299,23 @@ const Taxi: React.FC = () => {
                                                                     return (
                                                                         <div className="table-row">
                                                                             <span className="label">Booking ID </span>
-                                                                            <span className="data "> {' '}
+                                                                            <span className="data ">
+                                                                                {' '}
                                                                                 <a className=" cursor-pointer hover:underline  color-text" onClick={() => handleClick(rowData)}>
                                                                                     {rowData.reference_no}
-                                                                                </a></span>
+                                                                                </a>
+                                                                            </span>
                                                                         </div>
                                                                     );
                                                                 } else {
-                                                                    return <span className="data "> {' '}
-                                                                        <a className=" cursor-pointer hover:underline  color-text" onClick={() => handleClick(rowData)}>
-                                                                            {rowData.reference_no}
-                                                                        </a></span>; // or return an empty string, or a different JSX element
+                                                                    return (
+                                                                        <span className="data ">
+                                                                            {' '}
+                                                                            <a className=" cursor-pointer hover:underline  color-text" onClick={() => handleClick(rowData)}>
+                                                                                {rowData.reference_no}
+                                                                            </a>
+                                                                        </span>
+                                                                    ); // or return an empty string, or a different JSX element
                                                                 }
                                                             },
                                                         },
@@ -5080,11 +5342,16 @@ const Taxi: React.FC = () => {
                                                                 const isMobileView = window.innerWidth <= 768;
                                                                 const Tourtype = () => {
                                                                     if (row.tour_type === 'Local') {
-                                                                        return <span>{row.tour_type} <br /><>({row.rate_name})</></span>;
+                                                                        return (
+                                                                            <span>
+                                                                                {row.tour_type} <br />
+                                                                                <>({row.rate_name})</>
+                                                                            </span>
+                                                                        );
                                                                     } else {
                                                                         return row.tour_type;
                                                                     }
-                                                                }
+                                                                };
                                                                 if (isMobileView) {
                                                                     return (
                                                                         <div className="table-row">
@@ -5099,22 +5366,38 @@ const Taxi: React.FC = () => {
                                                         },
                                                         {
                                                             accessor: 'created_type',
-                                                            title: 'Raised by	',
+                                                            title: 'Raised by',
                                                             sortable: true,
                                                             render: (row) => {
-                                                                const isMobileView = window.innerWidth <= 768; // adjust the breakpoint value as needed
+                                                                const isMobileView = window.innerWidth <= 768;
+                                                                let value = row.created_type || 'NA';
+
+                                                                if (typeof value === 'string') {
+                                                                    const lowerValue = value.toLowerCase();
+                                                                    if (lowerValue === 'taxivaxi') {
+                                                                        value = 'Cotrav (offline)';
+                                                                    } else if (lowerValue === 'employee') {
+                                                                        value = 'Employee (online)';
+                                                                    } else if (lowerValue === 'spoc') {
+                                                                        value = 'Spoc (online)';
+                                                                    } else {
+                                                                        value = capitalizeFirstLetter(value); // fallback with formatting
+                                                                    }
+                                                                }
+
                                                                 if (isMobileView) {
                                                                     return (
                                                                         <div className="table-row">
-                                                                            <span className="label">Rasied by</span>
-                                                                            <span className="data">{capitalizeFirstLetter(row.created_type) || 'NA'}</span>
+                                                                            <span className="label">Raised by</span>
+                                                                            <span className="data">{value}</span>
                                                                         </div>
                                                                     );
                                                                 } else {
-                                                                    return capitalizeFirstLetter(row.created_type) || 'NA'; // or return an empty string, or a different JSX element
+                                                                    return value;
                                                                 }
                                                             },
                                                         },
+
                                                         {
                                                             accessor: 'user_name',
                                                             title: 'Spoc Name',
@@ -5122,16 +5405,16 @@ const Taxi: React.FC = () => {
                                                             render: (row) => {
                                                                 const isMobileView = window.innerWidth <= 768;
                                                                 const spocname = () => {
-                                                                    if (row.created_type == 'spoc' || row.created_type == "Spoc") {
-                                                                        return <span>{row.user_name}</span>
+                                                                    if (row.created_type == 'spoc' || row.created_type == 'Spoc') {
+                                                                        return <span>{row.user_name}</span>;
                                                                     } else {
-                                                                        return <span>NA</span>
+                                                                        return <span>NA</span>;
                                                                     }
-                                                                }
+                                                                };
                                                                 if (isMobileView) {
                                                                     return (
                                                                         <div className="table-row">
-                                                                            <span className="label">Spoc Name  </span>
+                                                                            <span className="label">Spoc Name </span>
                                                                             <span className="data">{spocname()}</span>
                                                                         </div>
                                                                     );
@@ -5245,7 +5528,7 @@ const Taxi: React.FC = () => {
                                                                         </div>
                                                                     );
                                                                 } else {
-                                                                    return <p className='align-right'>{row.sub_total}</p>; // or return an empty string, or a different JSX element
+                                                                    return <p className="align-right">{row.sub_total}</p>; // or return an empty string, or a different JSX element
                                                                 }
                                                             },
                                                         },
@@ -5329,11 +5612,16 @@ const Taxi: React.FC = () => {
                                                                 const Userrating = () => {
                                                                     const { average_rating } = rowData;
                                                                     if (average_rating == null) {
-                                                                        return <>No Rating</>
+                                                                        return <>No Rating</>;
                                                                     } else {
-                                                                        return <RatingWithFeedback value={Number(rowData.average_rating) || 0} feedbacks={parseFeedback(rowData.userf_name_with_ratings)} />
+                                                                        return (
+                                                                            <RatingWithFeedback
+                                                                                value={Number(rowData.average_rating) || 0}
+                                                                                feedbacks={parseFeedback(rowData.userf_name_with_ratings)}
+                                                                            />
+                                                                        );
                                                                     }
-                                                                }
+                                                                };
                                                                 if (isMobileView) {
                                                                     return (
                                                                         <div className="table-row">
@@ -5345,7 +5633,6 @@ const Taxi: React.FC = () => {
                                                                     return Userrating(); // or return an empty string, or a different JSX element
                                                                 }
                                                             },
-
                                                         },
                                                     ]}
                                                     totalRecords={correactionRecords.length}
@@ -5400,17 +5687,23 @@ const Taxi: React.FC = () => {
                                                                     return (
                                                                         <div className="table-row">
                                                                             <span className="label">Booking ID </span>
-                                                                            <span className="data "> {' '}
+                                                                            <span className="data ">
+                                                                                {' '}
                                                                                 <a className=" cursor-pointer hover:underline  color-text" onClick={() => handleClick(rowData)}>
                                                                                     {rowData.reference_no}
-                                                                                </a></span>
+                                                                                </a>
+                                                                            </span>
                                                                         </div>
                                                                     );
                                                                 } else {
-                                                                    return <span className="data "> {' '}
-                                                                        <a className=" cursor-pointer hover:underline  color-text" onClick={() => handleClick(rowData)}>
-                                                                            {rowData.reference_no}
-                                                                        </a></span>; // or return an empty string, or a different JSX element
+                                                                    return (
+                                                                        <span className="data ">
+                                                                            {' '}
+                                                                            <a className=" cursor-pointer hover:underline  color-text" onClick={() => handleClick(rowData)}>
+                                                                                {rowData.reference_no}
+                                                                            </a>
+                                                                        </span>
+                                                                    ); // or return an empty string, or a different JSX element
                                                                 }
                                                             },
                                                         },
@@ -5426,7 +5719,9 @@ const Taxi: React.FC = () => {
                                                                             <span className="label">Bill ID | Date </span>
                                                                             <span className="data">
                                                                                 {rowData.bill_reference_no}|<br />
-                                                                                {rowData.bill_date === '0000-00-00 00:00:00' || rowData.bill_date === 'NA' || rowData.bill_date === null ? 'NA' : formatDate(rowData.bill_date)}
+                                                                                {rowData.bill_date === '0000-00-00 00:00:00' || rowData.bill_date === 'NA' || rowData.bill_date === null
+                                                                                    ? 'NA'
+                                                                                    : formatDate(rowData.bill_date)}
                                                                             </span>
                                                                         </div>
                                                                     );
@@ -5434,7 +5729,9 @@ const Taxi: React.FC = () => {
                                                                     return (
                                                                         <span>
                                                                             {rowData.bill_reference_no}|<br />
-                                                                            {rowData.bill_date === '0000-00-00 00:00:00' || rowData.bill_date === 'NA' || rowData.bill_date === null ? 'NA' : formatDate(rowData.bill_date)}
+                                                                            {rowData.bill_date === '0000-00-00 00:00:00' || rowData.bill_date === 'NA' || rowData.bill_date === null
+                                                                                ? 'NA'
+                                                                                : formatDate(rowData.bill_date)}
                                                                         </span>
                                                                     ); // or return an empty string, or a different JSX element
                                                                 }
@@ -5448,11 +5745,16 @@ const Taxi: React.FC = () => {
                                                                 const isMobileView = window.innerWidth <= 768;
                                                                 const Tourtype = () => {
                                                                     if (row.tour_type === 'Local') {
-                                                                        return <span>{row.tour_type} <br /><>({row.rate_name})</></span>;
+                                                                        return (
+                                                                            <span>
+                                                                                {row.tour_type} <br />
+                                                                                <>({row.rate_name})</>
+                                                                            </span>
+                                                                        );
                                                                     } else {
                                                                         return row.tour_type;
                                                                     }
-                                                                }
+                                                                };
                                                                 if (isMobileView) {
                                                                     return (
                                                                         <div className="table-row">
@@ -5467,22 +5769,38 @@ const Taxi: React.FC = () => {
                                                         },
                                                         {
                                                             accessor: 'created_type',
-                                                            title: 'Raised by	',
+                                                            title: 'Raised by',
                                                             sortable: true,
                                                             render: (row) => {
-                                                                const isMobileView = window.innerWidth <= 768; // adjust the breakpoint value as needed
+                                                                const isMobileView = window.innerWidth <= 768;
+                                                                let value = row.created_type || 'NA';
+
+                                                                if (typeof value === 'string') {
+                                                                    const lowerValue = value.toLowerCase();
+                                                                    if (lowerValue === 'taxivaxi') {
+                                                                        value = 'Cotrav (offline)';
+                                                                    } else if (lowerValue === 'employee') {
+                                                                        value = 'Employee (online)';
+                                                                    } else if (lowerValue === 'spoc') {
+                                                                        value = 'Spoc (online)';
+                                                                    } else {
+                                                                        value = capitalizeFirstLetter(value); // fallback with formatting
+                                                                    }
+                                                                }
+
                                                                 if (isMobileView) {
                                                                     return (
                                                                         <div className="table-row">
-                                                                            <span className="label">Rasied by</span>
-                                                                            <span className="data">{capitalizeFirstLetter(row.created_type) || 'NA'}</span>
+                                                                            <span className="label">Raised by</span>
+                                                                            <span className="data">{value}</span>
                                                                         </div>
                                                                     );
                                                                 } else {
-                                                                    return capitalizeFirstLetter(row.created_type) || 'NA'; // or return an empty string, or a different JSX element
+                                                                    return value;
                                                                 }
                                                             },
                                                         },
+
                                                         {
                                                             accessor: 'user_name',
                                                             title: 'Spoc Name',
@@ -5490,12 +5808,12 @@ const Taxi: React.FC = () => {
                                                             render: (row) => {
                                                                 const isMobileView = window.innerWidth <= 768;
                                                                 const spocname = () => {
-                                                                    if (row.created_type == 'spoc' || row.created_type == "Spoc") {
-                                                                        return <span>{row.user_name}</span>
+                                                                    if (row.created_type == 'spoc' || row.created_type == 'Spoc') {
+                                                                        return <span>{row.user_name}</span>;
                                                                     } else {
-                                                                        return <span>NA</span>
+                                                                        return <span>NA</span>;
                                                                     }
-                                                                }
+                                                                };
                                                                 if (isMobileView) {
                                                                     return (
                                                                         <div className="table-row">
@@ -5595,7 +5913,7 @@ const Taxi: React.FC = () => {
                                                                         </div>
                                                                     );
                                                                 } else {
-                                                                    return <p className='align-right'>{row.sub_total}</p>; // or return an empty string, or a different JSX element
+                                                                    return <p className="align-right">{row.sub_total}</p>; // or return an empty string, or a different JSX element
                                                                 }
                                                             },
                                                         },
@@ -5643,11 +5961,16 @@ const Taxi: React.FC = () => {
                                                                 const Userrating = () => {
                                                                     const { average_rating } = rowData;
                                                                     if (average_rating == null) {
-                                                                        return <>No Rating</>
+                                                                        return <>No Rating</>;
                                                                     } else {
-                                                                        return <RatingWithFeedback value={Number(rowData.average_rating) || 0} feedbacks={parseFeedback(rowData.userf_name_with_ratings)} />
+                                                                        return (
+                                                                            <RatingWithFeedback
+                                                                                value={Number(rowData.average_rating) || 0}
+                                                                                feedbacks={parseFeedback(rowData.userf_name_with_ratings)}
+                                                                            />
+                                                                        );
                                                                     }
-                                                                }
+                                                                };
                                                                 if (isMobileView) {
                                                                     return (
                                                                         <div className="table-row">
@@ -5659,7 +5982,6 @@ const Taxi: React.FC = () => {
                                                                     return Userrating(); // or return an empty string, or a different JSX element
                                                                 }
                                                             },
-
                                                         },
                                                     ]}
                                                     totalRecords={unpaidRecords.length}
@@ -5714,17 +6036,23 @@ const Taxi: React.FC = () => {
                                                                     return (
                                                                         <div className="table-row">
                                                                             <span className="label">Booking ID </span>
-                                                                            <span className="data "> {' '}
+                                                                            <span className="data ">
+                                                                                {' '}
                                                                                 <a className=" cursor-pointer hover:underline  color-text" onClick={() => handleClick(rowData)}>
                                                                                     {rowData.reference_no}
-                                                                                </a></span>
+                                                                                </a>
+                                                                            </span>
                                                                         </div>
                                                                     );
                                                                 } else {
-                                                                    return <span className="data "> {' '}
-                                                                        <a className=" cursor-pointer hover:underline  color-text" onClick={() => handleClick(rowData)}>
-                                                                            {rowData.reference_no}
-                                                                        </a></span>; // or return an empty string, or a different JSX element
+                                                                    return (
+                                                                        <span className="data ">
+                                                                            {' '}
+                                                                            <a className=" cursor-pointer hover:underline  color-text" onClick={() => handleClick(rowData)}>
+                                                                                {rowData.reference_no}
+                                                                            </a>
+                                                                        </span>
+                                                                    ); // or return an empty string, or a different JSX element
                                                                 }
                                                             },
                                                         },
@@ -5740,7 +6068,9 @@ const Taxi: React.FC = () => {
                                                                             <span className="label">Bill ID | Date </span>
                                                                             <span className="data">
                                                                                 {rowData.bill_reference_no}|<br />
-                                                                                {rowData.bill_date === '0000-00-00 00:00:00' || rowData.bill_date === 'NA' || rowData.bill_date === null ? 'NA' : formatDate(rowData.bill_date)}
+                                                                                {rowData.bill_date === '0000-00-00 00:00:00' || rowData.bill_date === 'NA' || rowData.bill_date === null
+                                                                                    ? 'NA'
+                                                                                    : formatDate(rowData.bill_date)}
                                                                             </span>
                                                                         </div>
                                                                     );
@@ -5748,7 +6078,9 @@ const Taxi: React.FC = () => {
                                                                     return (
                                                                         <span>
                                                                             {rowData.bill_reference_no}|<br />
-                                                                            {rowData.bill_date === '0000-00-00 00:00:00' || rowData.bill_date === 'NA' || rowData.bill_date === null ? 'NA' : formatDate(rowData.bill_date)}
+                                                                            {rowData.bill_date === '0000-00-00 00:00:00' || rowData.bill_date === 'NA' || rowData.bill_date === null
+                                                                                ? 'NA'
+                                                                                : formatDate(rowData.bill_date)}
                                                                         </span>
                                                                     ); // or return an empty string, or a different JSX element
                                                                 }
@@ -5762,11 +6094,16 @@ const Taxi: React.FC = () => {
                                                                 const isMobileView = window.innerWidth <= 768;
                                                                 const Tourtype = () => {
                                                                     if (row.tour_type === 'Local') {
-                                                                        return <span>{row.tour_type} <br /><>({row.rate_name})</></span>;
+                                                                        return (
+                                                                            <span>
+                                                                                {row.tour_type} <br />
+                                                                                <>({row.rate_name})</>
+                                                                            </span>
+                                                                        );
                                                                     } else {
                                                                         return row.tour_type;
                                                                     }
-                                                                }
+                                                                };
                                                                 if (isMobileView) {
                                                                     return (
                                                                         <div className="table-row">
@@ -5781,22 +6118,38 @@ const Taxi: React.FC = () => {
                                                         },
                                                         {
                                                             accessor: 'created_type',
-                                                            title: 'Raised by	',
+                                                            title: 'Raised by',
                                                             sortable: true,
                                                             render: (row) => {
-                                                                const isMobileView = window.innerWidth <= 768; // adjust the breakpoint value as needed
+                                                                const isMobileView = window.innerWidth <= 768;
+                                                                let value = row.created_type || 'NA';
+
+                                                                if (typeof value === 'string') {
+                                                                    const lowerValue = value.toLowerCase();
+                                                                    if (lowerValue === 'taxivaxi') {
+                                                                        value = 'Cotrav (offline)';
+                                                                    } else if (lowerValue === 'employee') {
+                                                                        value = 'Employee (online)';
+                                                                    } else if (lowerValue === 'spoc') {
+                                                                        value = 'Spoc (online)';
+                                                                    } else {
+                                                                        value = capitalizeFirstLetter(value); // fallback with formatting
+                                                                    }
+                                                                }
+
                                                                 if (isMobileView) {
                                                                     return (
                                                                         <div className="table-row">
-                                                                            <span className="label">Rasied by</span>
-                                                                            <span className="data">{capitalizeFirstLetter(row.created_type) || 'NA'}</span>
+                                                                            <span className="label">Raised by</span>
+                                                                            <span className="data">{value}</span>
                                                                         </div>
                                                                     );
                                                                 } else {
-                                                                    return capitalizeFirstLetter(row.created_type) || 'NA'; // or return an empty string, or a different JSX element
+                                                                    return value;
                                                                 }
                                                             },
                                                         },
+
                                                         {
                                                             accessor: 'user_name',
                                                             title: 'Spoc Name	',
@@ -5804,12 +6157,12 @@ const Taxi: React.FC = () => {
                                                             render: (row) => {
                                                                 const isMobileView = window.innerWidth <= 768;
                                                                 const spocname = () => {
-                                                                    if (row.created_type == 'spoc' || row.created_type == "Spoc") {
-                                                                        return <span>{row.user_name}</span>
+                                                                    if (row.created_type == 'spoc' || row.created_type == 'Spoc') {
+                                                                        return <span>{row.user_name}</span>;
                                                                     } else {
-                                                                        return <span>NA</span>
+                                                                        return <span>NA</span>;
                                                                     }
-                                                                }
+                                                                };
                                                                 if (isMobileView) {
                                                                     return (
                                                                         <div className="table-row">
@@ -5909,7 +6262,7 @@ const Taxi: React.FC = () => {
                                                                         </div>
                                                                     );
                                                                 } else {
-                                                                    return <p className='align-right'>{row.sub_total}</p>; // or return an empty string, or a different JSX element
+                                                                    return <p className="align-right">{row.sub_total}</p>; // or return an empty string, or a different JSX element
                                                                 }
                                                             },
                                                         },
@@ -5975,11 +6328,16 @@ const Taxi: React.FC = () => {
                                                                 const Userrating = () => {
                                                                     const { average_rating } = rowData;
                                                                     if (average_rating == null) {
-                                                                        return <>No Rating</>
+                                                                        return <>No Rating</>;
                                                                     } else {
-                                                                        return <RatingWithFeedback value={Number(rowData.average_rating) || 0} feedbacks={parseFeedback(rowData.userf_name_with_ratings)} />
+                                                                        return (
+                                                                            <RatingWithFeedback
+                                                                                value={Number(rowData.average_rating) || 0}
+                                                                                feedbacks={parseFeedback(rowData.userf_name_with_ratings)}
+                                                                            />
+                                                                        );
                                                                     }
-                                                                }
+                                                                };
                                                                 if (isMobileView) {
                                                                     return (
                                                                         <div className="table-row">
@@ -5991,7 +6349,6 @@ const Taxi: React.FC = () => {
                                                                     return Userrating(); // or return an empty string, or a different JSX element
                                                                 }
                                                             },
-
                                                         },
                                                     ]}
                                                     totalRecords={paidRecords.length}

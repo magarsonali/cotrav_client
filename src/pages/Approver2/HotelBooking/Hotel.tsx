@@ -101,16 +101,16 @@ const Hotel: React.FC = () => {
 
     const [modal1, setModal1] = useState(false);
     const currentRole = localStorage.getItem('currentRole');
-    const storedThemeColor=localStorage.getItem(`${currentRole}_colors`);
+    const storedThemeColor = localStorage.getItem(`${currentRole}_colors`);
     const defaultFont = 'Nunito, sans-serif';
     const font_family = localStorage.getItem(`${currentRole}_fontfamily`) || defaultFont;
     if (storedThemeColor) {
         // Parse the string into an object
         const themeColor = JSON.parse(storedThemeColor);
-         document.documentElement.style.setProperty('--variable--body--maincolor', themeColor.Body["main color"]);
-        document.documentElement.style.setProperty('--variable--body--hovercolor', themeColor.Body["Hover-color"]);
-        document.documentElement.style.setProperty('--variable--fontFamily',font_family);
-      }
+        document.documentElement.style.setProperty('--variable--body--maincolor', themeColor.Body['main color']);
+        document.documentElement.style.setProperty('--variable--body--hovercolor', themeColor.Body['Hover-color']);
+        document.documentElement.style.setProperty('--variable--fontFamily', font_family);
+    }
     const [InputValues, setInputValues] = useState<InputState>({
         fromdate: '',
         todate: '',
@@ -358,65 +358,55 @@ const Hotel: React.FC = () => {
             console.error('Error fetching data');
         }
     };
-//Datatable sorting Function
-const sortData = (data: any[], column: string, direction: "asc" | "desc") => {
-    return [...data].sort((a, b) => {
-      const valueA = a[column];
-      const valueB = b[column];
-  
-      if (!valueA || !valueB) return 0;
-  
-      // Check if the value is a date
-      if (column.includes("date") || column.includes("datetime")) {
-        return direction === "asc"
-          ? new Date(valueA).getTime() - new Date(valueB).getTime()
-          : new Date(valueB).getTime() - new Date(valueA).getTime();
-      }
-  
-      // Check if the value is a number
-      if (!isNaN(Number(valueA)) && !isNaN(Number(valueB))) {
-        return direction === "asc"
-          ? Number(valueA) - Number(valueB)
-          : Number(valueB) - Number(valueA);
-      }
-  
-      // Default: String sorting (case-insensitive)
-      return direction === "asc"
-        ? valueA.toString().localeCompare(valueB.toString())
-        : valueB.toString().localeCompare(valueA.toString());
-    });
-  };
-  
- //Unassigned
- useEffect(() => {
-    const sortColumn = sortStatus.columnAccessor || "arrival_datetime";
-    const sortedData = sortData(unassignedRecords, sortColumn, JourneysortStatus.direction);
-    setUnassignedRecordsData(sortedData.slice(0, pageSize));
-  }, [unassignedRecords, JourneysortStatus, pageSize]);
-  
-  useEffect(() => {
-    const from = (page - 1) * pageSize;
-    const to = from + pageSize;
-  
-    const sortColumn = JourneysortStatus.columnAccessor || "arrival_datetime";
-    const sortedData = sortData(unassignedRecords, sortColumn, JourneysortStatus.direction);
-  
-    setUnassignedRecordsData(sortedData.slice(from, to));
-  }, [page, pageSize, unassignedRecords, JourneysortStatus]);
-  
-  useEffect(() => {
-    const filteredData = unassignedRecords.filter((item) =>
-      Object.values(item).some((value) =>
-        value?.toString().toLowerCase().includes(search.toLowerCase())
-      )
-    );
-  
-    const sortColumn = JourneysortStatus.columnAccessor || "arrival_datetime";
-    const sortedData = sortData(filteredData, sortColumn, JourneysortStatus.direction);
-  
-    setUnassignedRecordsData(sortedData.slice(0, pageSize));
-    setPage(1);
-  }, [search, unassignedRecords, JourneysortStatus]);
+    //Datatable sorting Function
+    const sortData = (data: any[], column: string, direction: 'asc' | 'desc') => {
+        return [...data].sort((a, b) => {
+            const valueA = a[column];
+            const valueB = b[column];
+
+            if (!valueA || !valueB) return 0;
+
+            // Check if the value is a date
+            if (column.includes('date') || column.includes('datetime')) {
+                return direction === 'asc' ? new Date(valueA).getTime() - new Date(valueB).getTime() : new Date(valueB).getTime() - new Date(valueA).getTime();
+            }
+
+            // Check if the value is a number
+            if (!isNaN(Number(valueA)) && !isNaN(Number(valueB))) {
+                return direction === 'asc' ? Number(valueA) - Number(valueB) : Number(valueB) - Number(valueA);
+            }
+
+            // Default: String sorting (case-insensitive)
+            return direction === 'asc' ? valueA.toString().localeCompare(valueB.toString()) : valueB.toString().localeCompare(valueA.toString());
+        });
+    };
+
+    //Unassigned
+    useEffect(() => {
+        const sortColumn = sortStatus.columnAccessor || 'arrival_datetime';
+        const sortedData = sortData(unassignedRecords, sortColumn, JourneysortStatus.direction);
+        setUnassignedRecordsData(sortedData.slice(0, pageSize));
+    }, [unassignedRecords, JourneysortStatus, pageSize]);
+
+    useEffect(() => {
+        const from = (page - 1) * pageSize;
+        const to = from + pageSize;
+
+        const sortColumn = JourneysortStatus.columnAccessor || 'arrival_datetime';
+        const sortedData = sortData(unassignedRecords, sortColumn, JourneysortStatus.direction);
+
+        setUnassignedRecordsData(sortedData.slice(from, to));
+    }, [page, pageSize, unassignedRecords, JourneysortStatus]);
+
+    useEffect(() => {
+        const filteredData = unassignedRecords.filter((item) => Object.values(item).some((value) => value?.toString().toLowerCase().includes(search.toLowerCase())));
+
+        const sortColumn = JourneysortStatus.columnAccessor || 'arrival_datetime';
+        const sortedData = sortData(filteredData, sortColumn, JourneysortStatus.direction);
+
+        setUnassignedRecordsData(sortedData.slice(0, pageSize));
+        setPage(1);
+    }, [search, unassignedRecords, JourneysortStatus]);
     const handleActionClick1 = (rowData: RowData) => {
         // Navigate to home page with data
         navigate(`/Approver_2/Hotel/view/${rowData.id}`, { state: { rowData } });
@@ -467,36 +457,32 @@ const sortData = (data: any[], column: string, direction: "asc" | "desc") => {
         }
     };
 
-     //Assigned
-     useEffect(() => {
-        const sortColumn = sortStatus.columnAccessor || "arrival_datetime";
+    //Assigned
+    useEffect(() => {
+        const sortColumn = sortStatus.columnAccessor || 'arrival_datetime';
         const sortedData = sortData(assignedRecords, sortColumn, JourneysortStatus.direction);
         setAssignedRecordsData(sortedData.slice(0, pageSize));
-      }, [assignedRecords, JourneysortStatus, pageSize]);
-      
-      useEffect(() => {
+    }, [assignedRecords, JourneysortStatus, pageSize]);
+
+    useEffect(() => {
         const from = (page - 1) * pageSize;
         const to = from + pageSize;
-      
-        const sortColumn = JourneysortStatus.columnAccessor || "arrival_datetime";
+
+        const sortColumn = JourneysortStatus.columnAccessor || 'arrival_datetime';
         const sortedData = sortData(assignedRecords, sortColumn, JourneysortStatus.direction);
-      
+
         setAssignedRecordsData(sortedData.slice(from, to));
-      }, [page, pageSize, assignedRecords, JourneysortStatus]);
-      
-      useEffect(() => {
-        const filteredData = assignedRecords.filter((item) =>
-          Object.values(item).some((value) =>
-            value?.toString().toLowerCase().includes(search.toLowerCase())
-          )
-        );
-      
-        const sortColumn = JourneysortStatus.columnAccessor || "arrival_datetime";
+    }, [page, pageSize, assignedRecords, JourneysortStatus]);
+
+    useEffect(() => {
+        const filteredData = assignedRecords.filter((item) => Object.values(item).some((value) => value?.toString().toLowerCase().includes(search.toLowerCase())));
+
+        const sortColumn = JourneysortStatus.columnAccessor || 'arrival_datetime';
         const sortedData = sortData(filteredData, sortColumn, JourneysortStatus.direction);
-      
+
         setAssignedRecordsData(sortedData.slice(0, pageSize));
         setPage(1);
-      }, [search, assignedRecords, JourneysortStatus]);
+    }, [search, assignedRecords, JourneysortStatus]);
     const handleActionClick = (rowData: RowData) => {
         // Navigate to home page with data
         navigate(`/Approver_2/Hotel/view/${rowData.id}`, { state: { rowData } });
@@ -547,37 +533,32 @@ const sortData = (data: any[], column: string, direction: "asc" | "desc") => {
         }
     };
 
-   //Archived
-   useEffect(() => {
-    const sortColumn = sortStatus.columnAccessor || "booking_date";
-    const sortedData = sortData(archivedRecords, sortColumn, sortStatus.direction);
-    setArchivedRecordsData(sortedData.slice(0, pageSize));
-  }, [archivedRecords, sortStatus, pageSize]);
-  
-  useEffect(() => {
-    const from = (page - 1) * pageSize;
-    const to = from + pageSize;
-  
-    const sortColumn = sortStatus.columnAccessor || "booking_date";
-    const sortedData = sortData(archivedRecords, sortColumn, sortStatus.direction);
-  
-    setArchivedRecordsData(sortedData.slice(from, to));
-  }, [page, pageSize, archivedRecords, sortStatus]);
-  
-  useEffect(() => {
-    const filteredData = archivedRecords.filter((item) =>
-      Object.values(item).some((value) =>
-        value?.toString().toLowerCase().includes(search.toLowerCase())
-      )
-    );
-  
-    const sortColumn = sortStatus.columnAccessor || "booking_date";
-    const sortedData = sortData(filteredData, sortColumn, sortStatus.direction);
-  
-    setArchivedRecordsData(sortedData.slice(0, pageSize));
-    setPage(1);
-  }, [search, archivedRecords, sortStatus]);
-  
+    //Archived
+    useEffect(() => {
+        const sortColumn = sortStatus.columnAccessor || 'booking_date';
+        const sortedData = sortData(archivedRecords, sortColumn, sortStatus.direction);
+        setArchivedRecordsData(sortedData.slice(0, pageSize));
+    }, [archivedRecords, sortStatus, pageSize]);
+
+    useEffect(() => {
+        const from = (page - 1) * pageSize;
+        const to = from + pageSize;
+
+        const sortColumn = sortStatus.columnAccessor || 'booking_date';
+        const sortedData = sortData(archivedRecords, sortColumn, sortStatus.direction);
+
+        setArchivedRecordsData(sortedData.slice(from, to));
+    }, [page, pageSize, archivedRecords, sortStatus]);
+
+    useEffect(() => {
+        const filteredData = archivedRecords.filter((item) => Object.values(item).some((value) => value?.toString().toLowerCase().includes(search.toLowerCase())));
+
+        const sortColumn = sortStatus.columnAccessor || 'booking_date';
+        const sortedData = sortData(filteredData, sortColumn, sortStatus.direction);
+
+        setArchivedRecordsData(sortedData.slice(0, pageSize));
+        setPage(1);
+    }, [search, archivedRecords, sortStatus]);
 
     const handleActionClick2 = (rowData: RowData) => {
         // Navigate to home page with data
@@ -629,36 +610,32 @@ const sortData = (data: any[], column: string, direction: "asc" | "desc") => {
         }
     };
 
-     //Cancelled
-     useEffect(() => {
-        const sortColumn = sortStatus.columnAccessor || "booking_date";
+    //Cancelled
+    useEffect(() => {
+        const sortColumn = sortStatus.columnAccessor || 'booking_date';
         const sortedData = sortData(cancelledRecords, sortColumn, sortStatus.direction);
         setCancelledRecordsData(sortedData.slice(0, pageSize));
-      }, [cancelledRecords, sortStatus, pageSize]);
-      
-      useEffect(() => {
+    }, [cancelledRecords, sortStatus, pageSize]);
+
+    useEffect(() => {
         const from = (page - 1) * pageSize;
         const to = from + pageSize;
-      
-        const sortColumn = sortStatus.columnAccessor || "booking_date";
+
+        const sortColumn = sortStatus.columnAccessor || 'booking_date';
         const sortedData = sortData(cancelledRecords, sortColumn, sortStatus.direction);
-      
+
         setCancelledRecordsData(sortedData.slice(from, to));
-      }, [page, pageSize, cancelledRecords, sortStatus]);
-      
-      useEffect(() => {
-        const filteredData = cancelledRecords.filter((item) =>
-          Object.values(item).some((value) =>
-            value?.toString().toLowerCase().includes(search.toLowerCase())
-          )
-        );
-      
-        const sortColumn = sortStatus.columnAccessor || "booking_date";
+    }, [page, pageSize, cancelledRecords, sortStatus]);
+
+    useEffect(() => {
+        const filteredData = cancelledRecords.filter((item) => Object.values(item).some((value) => value?.toString().toLowerCase().includes(search.toLowerCase())));
+
+        const sortColumn = sortStatus.columnAccessor || 'booking_date';
         const sortedData = sortData(filteredData, sortColumn, sortStatus.direction);
-      
+
         setCancelledRecordsData(sortedData.slice(0, pageSize));
         setPage(1);
-      }, [search, cancelledRecords, sortStatus]);
+    }, [search, cancelledRecords, sortStatus]);
     const handleActionClick3 = (rowData: RowData) => {
         // Navigate to home page with data
         navigate(`/Approver_2/Hotel/view/${rowData.id}`, { state: { rowData } });
@@ -708,37 +685,33 @@ const sortData = (data: any[], column: string, direction: "asc" | "desc") => {
         }
     };
 
-    //Spocapproval   
-  useEffect(() => {
-    const sortColumn = sortStatus.columnAccessor || "booking_date";
-    const sortedData = sortData(spocapproRecords, sortColumn, sortStatus.direction);
-    setSpocapproRecordsData(sortedData.slice(0, pageSize));
-  }, [spocapproRecords, sortStatus, pageSize]);
-  
-  useEffect(() => {
-    const from = (page - 1) * pageSize;
-    const to = from + pageSize;
-  
-    const sortColumn = sortStatus.columnAccessor || "booking_date";
-    const sortedData = sortData(spocapproRecords, sortColumn, sortStatus.direction);
-  
-    setSpocapproRecordsData(sortedData.slice(from, to));
-  }, [page, pageSize, spocapproRecords, sortStatus]);
-  
-  useEffect(() => {
-    const filteredData = spocapproRecords.filter((item) =>
-      Object.values(item).some((value) =>
-        value?.toString().toLowerCase().includes(search.toLowerCase())
-      )
-    );
-  
-    const sortColumn = sortStatus.columnAccessor || "booking_date";
-    const sortedData = sortData(filteredData, sortColumn, sortStatus.direction);
-  
-    setSpocapproRecordsData(sortedData.slice(0, pageSize));
-    setPage(1);
-  }, [search, spocapproRecords, sortStatus]);
-  
+    //Spocapproval
+    useEffect(() => {
+        const sortColumn = sortStatus.columnAccessor || 'booking_date';
+        const sortedData = sortData(spocapproRecords, sortColumn, sortStatus.direction);
+        setSpocapproRecordsData(sortedData.slice(0, pageSize));
+    }, [spocapproRecords, sortStatus, pageSize]);
+
+    useEffect(() => {
+        const from = (page - 1) * pageSize;
+        const to = from + pageSize;
+
+        const sortColumn = sortStatus.columnAccessor || 'booking_date';
+        const sortedData = sortData(spocapproRecords, sortColumn, sortStatus.direction);
+
+        setSpocapproRecordsData(sortedData.slice(from, to));
+    }, [page, pageSize, spocapproRecords, sortStatus]);
+
+    useEffect(() => {
+        const filteredData = spocapproRecords.filter((item) => Object.values(item).some((value) => value?.toString().toLowerCase().includes(search.toLowerCase())));
+
+        const sortColumn = sortStatus.columnAccessor || 'booking_date';
+        const sortedData = sortData(filteredData, sortColumn, sortStatus.direction);
+
+        setSpocapproRecordsData(sortedData.slice(0, pageSize));
+        setPage(1);
+    }, [search, spocapproRecords, sortStatus]);
+
     const handleActionClick4 = (rowData: RowData) => {
         // Navigate to home page with data
         navigate(`/Approver_2/Hotel/view/${rowData.id}`, { state: { rowData } });
@@ -787,36 +760,32 @@ const sortData = (data: any[], column: string, direction: "asc" | "desc") => {
             console.error('Error fetching data');
         }
     };
-   //admin   
-   useEffect(() => {
-    const sortColumn = sortStatus.columnAccessor || "booking_date";
-    const sortedData = sortData(adminapproRecords, sortColumn, sortStatus.direction);
-    setAdminapproRecordsData(sortedData.slice(0, pageSize));
-  }, [adminapproRecords, sortStatus, pageSize]);
-  
-  useEffect(() => {
-    const from = (page - 1) * pageSize;
-    const to = from + pageSize;
-  
-    const sortColumn = sortStatus.columnAccessor || "booking_date";
-    const sortedData = sortData(adminapproRecords, sortColumn, sortStatus.direction);
-  
-    setAdminapproRecordsData(sortedData.slice(from, to));
-  }, [page, pageSize, adminapproRecords, sortStatus]);
-  
-  useEffect(() => {
-    const filteredData = adminapproRecords.filter((item) =>
-      Object.values(item).some((value) =>
-        value?.toString().toLowerCase().includes(search.toLowerCase())
-      )
-    );
-  
-    const sortColumn = sortStatus.columnAccessor || "booking_date";
-    const sortedData = sortData(filteredData, sortColumn, sortStatus.direction);
-  
-    setAdminapproRecordsData(sortedData.slice(0, pageSize));
-    setPage(1);
-  }, [search, adminapproRecords, sortStatus]);
+    //admin
+    useEffect(() => {
+        const sortColumn = sortStatus.columnAccessor || 'booking_date';
+        const sortedData = sortData(adminapproRecords, sortColumn, sortStatus.direction);
+        setAdminapproRecordsData(sortedData.slice(0, pageSize));
+    }, [adminapproRecords, sortStatus, pageSize]);
+
+    useEffect(() => {
+        const from = (page - 1) * pageSize;
+        const to = from + pageSize;
+
+        const sortColumn = sortStatus.columnAccessor || 'booking_date';
+        const sortedData = sortData(adminapproRecords, sortColumn, sortStatus.direction);
+
+        setAdminapproRecordsData(sortedData.slice(from, to));
+    }, [page, pageSize, adminapproRecords, sortStatus]);
+
+    useEffect(() => {
+        const filteredData = adminapproRecords.filter((item) => Object.values(item).some((value) => value?.toString().toLowerCase().includes(search.toLowerCase())));
+
+        const sortColumn = sortStatus.columnAccessor || 'booking_date';
+        const sortedData = sortData(filteredData, sortColumn, sortStatus.direction);
+
+        setAdminapproRecordsData(sortedData.slice(0, pageSize));
+        setPage(1);
+    }, [search, adminapproRecords, sortStatus]);
 
     const handleActionClick5 = (rowData: RowData) => {
         // Navigate to home page with data
@@ -867,36 +836,32 @@ const sortData = (data: any[], column: string, direction: "asc" | "desc") => {
             console.error('Error fetching data');
         }
     };
-   //Unbilled   
-   useEffect(() => {
-    const sortColumn = sortStatus.columnAccessor || "booking_date";
-    const sortedData = sortData(unbilledRecords, sortColumn, sortStatus.direction);
-    setUnbilledRecordsData(sortedData.slice(0, pageSize));
-  }, [unbilledRecords, sortStatus, pageSize]);
-  
-  useEffect(() => {
-    const from = (page - 1) * pageSize;
-    const to = from + pageSize;
-  
-    const sortColumn = sortStatus.columnAccessor || "booking_date";
-    const sortedData = sortData(unbilledRecords, sortColumn, sortStatus.direction);
-  
-    setUnbilledRecordsData(sortedData.slice(from, to));
-  }, [page, pageSize, unbilledRecords, sortStatus]);
-  
-  useEffect(() => {
-    const filteredData = unbilledRecords.filter((item) =>
-      Object.values(item).some((value) =>
-        value?.toString().toLowerCase().includes(search.toLowerCase())
-      )
-    );
-  
-    const sortColumn = sortStatus.columnAccessor || "booking_date";
-    const sortedData = sortData(filteredData, sortColumn, sortStatus.direction);
-  
-    setUnbilledRecordsData(sortedData.slice(0, pageSize));
-    setPage(1);
-  }, [search, unbilledRecords, sortStatus]);
+    //Unbilled
+    useEffect(() => {
+        const sortColumn = sortStatus.columnAccessor || 'booking_date';
+        const sortedData = sortData(unbilledRecords, sortColumn, sortStatus.direction);
+        setUnbilledRecordsData(sortedData.slice(0, pageSize));
+    }, [unbilledRecords, sortStatus, pageSize]);
+
+    useEffect(() => {
+        const from = (page - 1) * pageSize;
+        const to = from + pageSize;
+
+        const sortColumn = sortStatus.columnAccessor || 'booking_date';
+        const sortedData = sortData(unbilledRecords, sortColumn, sortStatus.direction);
+
+        setUnbilledRecordsData(sortedData.slice(from, to));
+    }, [page, pageSize, unbilledRecords, sortStatus]);
+
+    useEffect(() => {
+        const filteredData = unbilledRecords.filter((item) => Object.values(item).some((value) => value?.toString().toLowerCase().includes(search.toLowerCase())));
+
+        const sortColumn = sortStatus.columnAccessor || 'booking_date';
+        const sortedData = sortData(filteredData, sortColumn, sortStatus.direction);
+
+        setUnbilledRecordsData(sortedData.slice(0, pageSize));
+        setPage(1);
+    }, [search, unbilledRecords, sortStatus]);
 
     const handleActionClick6 = (rowData: RowData) => {
         // Navigate to home page with data
@@ -947,36 +912,32 @@ const sortData = (data: any[], column: string, direction: "asc" | "desc") => {
             console.error('Error fetching data');
         }
     };
-  //pending
-  useEffect(() => {
-    const sortColumn = sortStatus.columnAccessor || "booking_date";
-    const sortedData = sortData(pendingRecords, sortColumn, sortStatus.direction);
-    setPendingRecordsData(sortedData.slice(0, pageSize));
-  }, [pendingRecords, sortStatus, pageSize]);
-  
-  useEffect(() => {
-    const from = (page - 1) * pageSize;
-    const to = from + pageSize;
-  
-    const sortColumn = sortStatus.columnAccessor || "booking_date";
-    const sortedData = sortData(pendingRecords, sortColumn, sortStatus.direction);
-  
-    setPendingRecordsData(sortedData.slice(from, to));
-  }, [page, pageSize, pendingRecords, sortStatus]);
-  
-  useEffect(() => {
-    const filteredData = pendingRecords.filter((item) =>
-      Object.values(item).some((value) =>
-        value?.toString().toLowerCase().includes(search.toLowerCase())
-      )
-    );
-  
-    const sortColumn = sortStatus.columnAccessor || "booking_date";
-    const sortedData = sortData(filteredData, sortColumn, sortStatus.direction);
-  
-    setPendingRecordsData(sortedData.slice(0, pageSize));
-    setPage(1);
-  }, [search, pendingRecords, sortStatus]);
+    //pending
+    useEffect(() => {
+        const sortColumn = sortStatus.columnAccessor || 'booking_date';
+        const sortedData = sortData(pendingRecords, sortColumn, sortStatus.direction);
+        setPendingRecordsData(sortedData.slice(0, pageSize));
+    }, [pendingRecords, sortStatus, pageSize]);
+
+    useEffect(() => {
+        const from = (page - 1) * pageSize;
+        const to = from + pageSize;
+
+        const sortColumn = sortStatus.columnAccessor || 'booking_date';
+        const sortedData = sortData(pendingRecords, sortColumn, sortStatus.direction);
+
+        setPendingRecordsData(sortedData.slice(from, to));
+    }, [page, pageSize, pendingRecords, sortStatus]);
+
+    useEffect(() => {
+        const filteredData = pendingRecords.filter((item) => Object.values(item).some((value) => value?.toString().toLowerCase().includes(search.toLowerCase())));
+
+        const sortColumn = sortStatus.columnAccessor || 'booking_date';
+        const sortedData = sortData(filteredData, sortColumn, sortStatus.direction);
+
+        setPendingRecordsData(sortedData.slice(0, pageSize));
+        setPage(1);
+    }, [search, pendingRecords, sortStatus]);
 
     const handleActionClick7 = (rowData: RowData) => {
         // Navigate to home page with data
@@ -1028,37 +989,32 @@ const sortData = (data: any[], column: string, direction: "asc" | "desc") => {
         }
     };
 
-   //billunpiad
-   useEffect(() => {
-    const sortColumn = sortStatus.columnAccessor || "booking_date";
-    const sortedData = sortData(billunpaidRecords, sortColumn, sortStatus.direction);
-    setBillunpaidRecordsData(sortedData.slice(0, pageSize));
-  }, [billunpaidRecords, sortStatus, pageSize]);
-  
-  useEffect(() => {
-    const from = (page - 1) * pageSize;
-    const to = from + pageSize;
-  
-    const sortColumn = sortStatus.columnAccessor || "booking_date";
-    const sortedData = sortData(billunpaidRecords, sortColumn, sortStatus.direction);
-  
-    setBillunpaidRecordsData(sortedData.slice(from, to));
-  }, [page, pageSize, billunpaidRecords, sortStatus]);
-  
-  useEffect(() => {
-    const filteredData = billunpaidRecords.filter((item) =>
-      Object.values(item).some((value) =>
-        value?.toString().toLowerCase().includes(search.toLowerCase())
-      )
-    );
-  
-    const sortColumn = sortStatus.columnAccessor || "booking_date";
-    const sortedData = sortData(filteredData, sortColumn, sortStatus.direction);
-  
-    setBillunpaidRecordsData(sortedData.slice(0, pageSize));
-    setPage(1);
-  }, [search, billunpaidRecords, sortStatus]);
-  
+    //billunpiad
+    useEffect(() => {
+        const sortColumn = sortStatus.columnAccessor || 'booking_date';
+        const sortedData = sortData(billunpaidRecords, sortColumn, sortStatus.direction);
+        setBillunpaidRecordsData(sortedData.slice(0, pageSize));
+    }, [billunpaidRecords, sortStatus, pageSize]);
+
+    useEffect(() => {
+        const from = (page - 1) * pageSize;
+        const to = from + pageSize;
+
+        const sortColumn = sortStatus.columnAccessor || 'booking_date';
+        const sortedData = sortData(billunpaidRecords, sortColumn, sortStatus.direction);
+
+        setBillunpaidRecordsData(sortedData.slice(from, to));
+    }, [page, pageSize, billunpaidRecords, sortStatus]);
+
+    useEffect(() => {
+        const filteredData = billunpaidRecords.filter((item) => Object.values(item).some((value) => value?.toString().toLowerCase().includes(search.toLowerCase())));
+
+        const sortColumn = sortStatus.columnAccessor || 'booking_date';
+        const sortedData = sortData(filteredData, sortColumn, sortStatus.direction);
+
+        setBillunpaidRecordsData(sortedData.slice(0, pageSize));
+        setPage(1);
+    }, [search, billunpaidRecords, sortStatus]);
 
     const handleActionClick8 = (rowData: RowData) => {
         // Navigate to home page with data
@@ -1109,37 +1065,33 @@ const sortData = (data: any[], column: string, direction: "asc" | "desc") => {
             console.error('Error fetching data');
         }
     };
-   
+
     //Billpaid
     useEffect(() => {
-        const sortColumn = sortStatus.columnAccessor || "booking_date";
+        const sortColumn = sortStatus.columnAccessor || 'booking_date';
         const sortedData = sortData(billpaidRecords, sortColumn, sortStatus.direction);
         setBillpaidRecordsData(sortedData.slice(0, pageSize));
-      }, [billpaidRecords, sortStatus, pageSize]);
-      
-      useEffect(() => {
+    }, [billpaidRecords, sortStatus, pageSize]);
+
+    useEffect(() => {
         const from = (page - 1) * pageSize;
         const to = from + pageSize;
-      
-        const sortColumn = sortStatus.columnAccessor || "booking_date";
+
+        const sortColumn = sortStatus.columnAccessor || 'booking_date';
         const sortedData = sortData(billpaidRecords, sortColumn, sortStatus.direction);
-      
+
         setBillpaidRecordsData(sortedData.slice(from, to));
-      }, [page, pageSize, billpaidRecords, sortStatus]);
-      
-      useEffect(() => {
-        const filteredData = billpaidRecords.filter((item) =>
-          Object.values(item).some((value) =>
-            value?.toString().toLowerCase().includes(search.toLowerCase())
-          )
-        );
-      
-        const sortColumn = sortStatus.columnAccessor || "booking_date";
+    }, [page, pageSize, billpaidRecords, sortStatus]);
+
+    useEffect(() => {
+        const filteredData = billpaidRecords.filter((item) => Object.values(item).some((value) => value?.toString().toLowerCase().includes(search.toLowerCase())));
+
+        const sortColumn = sortStatus.columnAccessor || 'booking_date';
         const sortedData = sortData(filteredData, sortColumn, sortStatus.direction);
-      
+
         setBillpaidRecordsData(sortedData.slice(0, pageSize));
         setPage(1);
-      }, [search, billpaidRecords, sortStatus]);
+    }, [search, billpaidRecords, sortStatus]);
     const handleActionClick9 = (rowData: RowData) => {
         // Navigate to home page with data
         navigate(`/Approver_2/Hotel/view/${rowData.id}`, { state: { rowData } });
@@ -1287,7 +1239,6 @@ const sortData = (data: any[], column: string, direction: "asc" | "desc") => {
 
                 if (confirmation.isConfirmed) {
                     // Immediately show "Accepted"
-                 
 
                     setAcceptIds((prevIds) => [...prevIds, id]);
 
@@ -1352,8 +1303,12 @@ const sortData = (data: any[], column: string, direction: "asc" | "desc") => {
         const isApproved = rowData.status_company === 'Approved';
         const isJourney = rowData.journey_id;
         if (isJourney !== '0') {
-            return <div className='text-green-500' style={{fontSize:'11px'}}>Approve from Trip Bookings</div>;
-          }
+            return (
+                <div className="text-green-500" style={{ fontSize: '11px' }}>
+                    Approve from Trip Bookings
+                </div>
+            );
+        }
         if (isHidden || isApproved) {
             return null; // Render nothing if ID is in hiddenIds or status_company is 'approved'
         }
@@ -1366,166 +1321,166 @@ const sortData = (data: any[], column: string, direction: "asc" | "desc") => {
             </button>
         );
     };
-     const renderActionButton = (rowData: any) => {
-            if (rowData.if_hotel_sbt_option_avaiilable === '1') {
-                return (
-                    <button
-                        className="btn btn-success"
-                        onClick={() => {
-                            handleDetailsButtonClick(rowData);
-                        }}
-                    >
-                        Approve
-                    </button>
-                );
+    const renderActionButton = (rowData: any) => {
+        if (rowData.if_hotel_sbt_option_avaiilable === '1') {
+            return (
+                <button
+                    className="btn btn-success"
+                    onClick={() => {
+                        handleDetailsButtonClick(rowData);
+                    }}
+                >
+                    Approve
+                </button>
+            );
+        }
+        //  else if (rowData.is_approved === '1') {
+        //     return (
+        //         <button
+        //             className="btn btn-primary details-button"
+        //             onClick={() => {
+        //                 handleDetailsButtonClick(rowData);
+        //             }}
+        //         >
+        //             Reselect Flight Details
+        //         </button>
+        //     );
+        // }
+        else {
+            return null;
+        }
+    };
+
+    const [modal6, setModal6] = useState(false);
+    const [hotelOptions, setHotelOptions] = useState<HotelOption[]>([]);
+
+    const handleDetailsButtonClick = async (rowData: any) => {
+        try {
+            if (access_token && currentRole) {
+                const booking_id = rowData.id;
+                const formData = new URLSearchParams();
+                formData.append('user_type ', currentRole);
+                formData.append('access_token', access_token);
+                formData.append('booking_id', booking_id);
+
+                console.log(formData.toString());
+                const response = await fetch(`${API_BASE_URL}/hotels/showHotelOptionsToApprover`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/x-www-form-urlencoded',
+                    },
+                    body: formData.toString(),
+                });
+
+                if (!response.ok) {
+                    throw new Error('Network response was not ok');
+                }
+
+                const responseData = await response.json();
+                const data = responseData.result;
+                setHotelOptions(data);
+                // setFlightOptions(data);
+                setModal6(true);
             }
-            //  else if (rowData.is_approved === '1') {
-            //     return (
-            //         <button
-            //             className="btn btn-primary details-button"
-            //             onClick={() => {
-            //                 handleDetailsButtonClick(rowData);
-            //             }}
-            //         >
-            //             Reselect Flight Details
-            //         </button>
-            //     );
-            // }
-            else {
-                return null;
+        } catch (error) {
+            // console.error('Error fetching data:', error);
+        }
+    };
+    const [selectedHotels, setSelectedHotels] = useState<string[]>([]);
+
+    const handleCheckboxChange = (e: React.ChangeEvent<HTMLInputElement>, hotelId: string) => {
+        const { checked } = e.target;
+
+        setSelectedHotels((prev) => {
+            if (checked) {
+                if (prev.length >= 2) {
+                    Swal.fire({
+                        icon: 'warning',
+                        title: 'Limit Reached',
+                        text: 'You can only select up to 2 hotels.',
+                    });
+                    return prev; // Prevent adding more than 2 hotels
+                }
+                return [...prev, hotelId]; // Add new selection
+            } else {
+                return prev.filter((id) => id !== hotelId); // Remove if unchecked
             }
-        };
-    
-        const [modal6, setModal6] = useState(false);
-        const [hotelOptions, setHotelOptions] = useState<HotelOption[]>([]);
-    
-        const handleDetailsButtonClick = async (rowData: any) => {
-            try {
-                if (access_token && currentRole) {
-                    const booking_id = rowData.id;
-                    const formData = new URLSearchParams();
-                    formData.append('user_type ', currentRole);
-                    formData.append('access_token', access_token);
-                    formData.append('booking_id', booking_id);
-    
-                    console.log(formData.toString());
-                    const response = await fetch(`${API_BASE_URL}/hotels/showHotelOptionsToApprover`, {
+        });
+    };
+
+    const handleApproveHotelSBT = async (selectedHotels: any) => {
+        try {
+            if (!selectedHotels.length) {
+                Swal.fire({
+                    icon: 'warning',
+                    title: 'No Hotels Selected',
+                    text: 'Please select hotels before approving.',
+                });
+                return;
+            }
+
+            if (access_token) {
+                const id = JSON.stringify(selectedHotels);
+
+                const formData = new URLSearchParams();
+                formData.append('access_token', access_token);
+                formData.append('option_ids', id);
+
+                console.log('Form Data:', formData.toString());
+
+                const confirmation = await Swal.fire({
+                    title: 'Approve Options',
+                    html: `<span style="color: green;">Are you sure you want to approve these hotel options?</span>`,
+                    showCancelButton: true,
+                    confirmButtonColor: '#008000',
+                    cancelButtonColor: '#3085d6',
+                    confirmButtonText: 'Yes!',
+                    customClass: 'sweet-alerts',
+                });
+
+                if (confirmation.isConfirmed) {
+                    Swal.fire({
+                        title: 'Options Approved',
+                        html: `<span style="color: green;">The options have been successfully approved</span>`,
+                        icon: 'success',
+                        customClass: 'sweet-alerts',
+                    });
+
+                    setAcceptIds((prevIds) => [...prevIds, ...selectedHotels]); // Update approved IDs
+
+                    // Proceed with approval request
+                    const response = await fetch(`${API_BASE_URL}/hotels/hotelSbtOptionsApproved`, {
                         method: 'POST',
                         headers: {
                             'Content-Type': 'application/x-www-form-urlencoded',
                         },
                         body: formData.toString(),
                     });
-    
-                    if (!response.ok) {
-                        throw new Error('Network response was not ok');
-                    }
-    
-                    const responseData = await response.json();
-                    const data = responseData.result;
-                    setHotelOptions(data);
-                    // setFlightOptions(data);
-                    setModal6(true);
-                }
-            } catch (error) {
-                // console.error('Error fetching data:', error);
-            }
-        };
-        const [selectedHotels, setSelectedHotels] = useState<string[]>([]);
-    
-        const handleCheckboxChange = (e: React.ChangeEvent<HTMLInputElement>, hotelId: string) => {
-            const { checked } = e.target;
-    
-            setSelectedHotels((prev) => {
-                if (checked) {
-                    if (prev.length >= 2) {
+
+                    const data = await response.json();
+                    console.log(data);
+
+                    if (response.ok && data.success === '1') {
+                        setModal6(false);
+                        setSelectedHotels([]); // **Clear previously selected hotels**
+                    } else {
                         Swal.fire({
-                            icon: 'warning',
-                            title: 'Limit Reached',
-                            text: 'You can only select up to 2 hotels.',
-                        });
-                        return prev; // Prevent adding more than 2 hotels
-                    }
-                    return [...prev, hotelId]; // Add new selection
-                } else {
-                    return prev.filter((id) => id !== hotelId); // Remove if unchecked
-                }
-            });
-        };
-    
-        const handleApproveHotelSBT = async (selectedHotels: any) => {
-            try {
-                if (!selectedHotels.length) {
-                    Swal.fire({
-                        icon: 'warning',
-                        title: 'No Hotels Selected',
-                        text: 'Please select hotels before approving.',
-                    });
-                    return;
-                }
-    
-                if (access_token) {
-                    const id = JSON.stringify(selectedHotels);
-    
-                    const formData = new URLSearchParams();
-                    formData.append('access_token', access_token);
-                    formData.append('option_ids', id);
-    
-                    console.log('Form Data:', formData.toString());
-    
-                    const confirmation = await Swal.fire({
-                        title: 'Approve Options',
-                        html: `<span style="color: green;">Are you sure you want to approve these hotel options?</span>`,
-                        showCancelButton: true,
-                        confirmButtonColor: '#008000',
-                        cancelButtonColor: '#3085d6',
-                        confirmButtonText: 'Yes!',
-                        customClass: 'sweet-alerts',
-                    });
-    
-                    if (confirmation.isConfirmed) {
-                        Swal.fire({
-                            title: 'Options Approved',
-                            html: `<span style="color: green;">The options have been successfully approved</span>`,
-                            icon: 'success',
+                            title: 'Something Went Wrong',
+                            text: 'Please try again later.',
+                            icon: 'error',
                             customClass: 'sweet-alerts',
                         });
-    
-                        setAcceptIds((prevIds) => [...prevIds, ...selectedHotels]); // Update approved IDs
-    
-                        // Proceed with approval request
-                        const response = await fetch(`${API_BASE_URL}/hotels/hotelSbtOptionsApproved`, {
-                            method: 'POST',
-                            headers: {
-                                'Content-Type': 'application/x-www-form-urlencoded',
-                            },
-                            body: formData.toString(),
-                        });
-    
-                        const data = await response.json();
-                        console.log(data);
-    
-                        if (response.ok && data.success === '1') {
-                            setModal6(false);
-                            setSelectedHotels([]); // **Clear previously selected hotels**
-                        } else {
-                            Swal.fire({
-                                title: 'Something Went Wrong',
-                                text: 'Please try again later.',
-                                icon: 'error',
-                                customClass: 'sweet-alerts',
-                            });
-                        }
                     }
                 }
-            } catch (error) {
-                Swal.fire({
-                    title: 'Error',
-                    text: 'An error occurred while processing your request. Please try again later.',
-                    icon: 'error',
-                });
             }
-        };
+        } catch (error) {
+            Swal.fire({
+                title: 'Error',
+                text: 'An error occurred while processing your request. Please try again later.',
+                icon: 'error',
+            });
+        }
+    };
     useEffect(() => {
         // Retrieve hidden IDs from local storage on initial load
         const storedHiddenIds = localStorage.getItem('hiddenIds');
@@ -1603,14 +1558,14 @@ const sortData = (data: any[], column: string, direction: "asc" | "desc") => {
     const capitalizeFirstLetter = (text: string | null | undefined) => {
         if (!text) return 'NA'; // Handle null/undefined cases
         return text.charAt(0).toUpperCase() + text.slice(1);
-    }
+    };
     const replaceBrTag = (text: any) => {
-        if (!text) return ""; // Return empty string if text is null or undefined
+        if (!text) return ''; // Return empty string if text is null or undefined
         return String(text).replace(/,/g, '<br/>');
     };
     return (
         <div>
-   <div className="mb-5">
+            <div className="mb-5">
                 <Transition appear show={modal6} as={Fragment}>
                     <Dialog as="div" open={modal6} onClose={() => setModal6(true)}>
                         <Transition.Child
@@ -1942,13 +1897,14 @@ const sortData = (data: any[], column: string, direction: "asc" | "desc") => {
                 {/* <h5 className="font-semibold text-xs dark:text-white-light">Taxi</h5> */}
                 <Tab.Group>
                     <Tab.List className="mt-3 flex flex-wrap justify-center border-b border-white-light dark:border-[#191e3a]">
-                    <Tab as={Fragment}>
-                                            {({ selected }) => (
-                                                <button
-                                                    className={`relative font-bold   px-4 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out 
-                                                        ${selected
-                                                            ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
-                                                            : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] tabs-border'
+                        <Tab as={Fragment}>
+                            {({ selected }) => (
+                                <button
+                                    className={`relative font-bold   px-4 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out 
+                                                        ${
+                                                            selected
+                                                                ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
+                                                                : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] tabs-border'
                                                         }`}
                                 >
                                     Hotel Bookings
@@ -1956,12 +1912,13 @@ const sortData = (data: any[], column: string, direction: "asc" | "desc") => {
                             )}
                         </Tab>
                         <Tab as={Fragment}>
-                                            {({ selected }) => (
-                                                <button
-                                                    className={`relative font-bold  px-4 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out 
-                                                        ${selected
-                                                            ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
-                                                            : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] tabs-border'
+                            {({ selected }) => (
+                                <button
+                                    className={`relative font-bold  px-4 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out 
+                                                        ${
+                                                            selected
+                                                                ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
+                                                                : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] tabs-border'
                                                         }`}
                                 >
                                     Hotel Invoices
@@ -1973,62 +1930,66 @@ const sortData = (data: any[], column: string, direction: "asc" | "desc") => {
                         <Tab.Panel>
                             <Tab.Group>
                                 <Tab.List className="mt-3 flex gap-1 border-b border-white-light dark:border-[#191e3a]">
-                                <Tab as={Fragment}>
-                                            {({ selected }) => (
-                                                <button
-                                                    className={`relative font-bold text-xs  px-4 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out 
-                                                        ${selected
-                                                            ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
-                                                            : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] tabs-border'
+                                    <Tab as={Fragment}>
+                                        {({ selected }) => (
+                                            <button
+                                                className={`relative font-bold text-xs  px-4 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out 
+                                                        ${
+                                                            selected
+                                                                ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
+                                                                : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] tabs-border'
                                                         }`}
                                             >
                                                 Active Bookings: Unassigned
                                                 {selected && <span className="absolute bottom-0 left-0 w-full h-[3px] theme_color transition-all duration-300"></span>}
-                                    </button>
-                                )}
-                            </Tab>
-                            <Tab as={Fragment}>
-                                            {({ selected }) => (
-                                                <button
-                                                    className={`relative font-bold text-xs  px-4 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out 
-                                                        ${selected
-                                                            ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
-                                                            : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] tabs-border'
+                                            </button>
+                                        )}
+                                    </Tab>
+                                    <Tab as={Fragment}>
+                                        {({ selected }) => (
+                                            <button
+                                                className={`relative font-bold text-xs  px-4 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out 
+                                                        ${
+                                                            selected
+                                                                ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
+                                                                : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] tabs-border'
                                                         }`}
                                             >
                                                 Active Bookings: Assigned
                                                 {selected && <span className="absolute bottom-0 left-0 w-full h-[3px] theme_color transition-all duration-300"></span>}
-                                    </button>
-                                )}
-                            </Tab>
-                            <Tab as={Fragment}>
-                                            {({ selected }) => (
-                                                <button
-                                                    className={`relative font-bold text-xs  px-4 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out 
-                                                        ${selected
-                                                            ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
-                                                            : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] tabs-border'
+                                            </button>
+                                        )}
+                                    </Tab>
+                                    <Tab as={Fragment}>
+                                        {({ selected }) => (
+                                            <button
+                                                className={`relative font-bold text-xs  px-4 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out 
+                                                        ${
+                                                            selected
+                                                                ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
+                                                                : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] tabs-border'
                                                         }`}
                                             >
                                                 Archived Bookings
                                                 {selected && <span className="absolute bottom-0 left-0 w-full h-[3px] theme_color transition-all duration-300"></span>}
-                                    </button>
-                                )}
-                            </Tab>
+                                            </button>
+                                        )}
+                                    </Tab>
                                     <Tab as={Fragment}>
-                                            {({ selected }) => (
-                                                <button
-                                                    className={`relative font-bold text-xs  px-4 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out 
-                                                        ${selected
-                                                            ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
-                                                            : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] tabs-border'
+                                        {({ selected }) => (
+                                            <button
+                                                className={`relative font-bold text-xs  px-4 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out 
+                                                        ${
+                                                            selected
+                                                                ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
+                                                                : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] tabs-border'
                                                         }`}
                                             >
                                                 Cancelled / Rejected Bookings
                                                 {selected && <span className="absolute bottom-0 left-0 w-full h-[3px] theme_color transition-all duration-300"></span>}
-                                    </button>
-                                )}
-                            </Tab>
+                                            </button>
+                                        )}
+                                    </Tab>
                                 </Tab.List>
                                 <Tab.Panels>
                                     <Tab.Panel>
@@ -2040,7 +2001,13 @@ const sortData = (data: any[], column: string, direction: "asc" | "desc") => {
                                                         </button>
                                                     </div> */}
 
-                                                <input type="text" className="form-input w-full shadow search-width" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
+                                                <input
+                                                    type="text"
+                                                    className="form-input w-full shadow search-width"
+                                                    placeholder="Search..."
+                                                    value={search}
+                                                    onChange={(e) => setSearch(e.target.value)}
+                                                />
                                             </div>
                                         </div>
                                         {loading ? ( // Display loader if loading state is true
@@ -2049,9 +2016,9 @@ const sortData = (data: any[], column: string, direction: "asc" | "desc") => {
                                             </div>
                                         ) : (
                                             <div className="datatables pt-0 bg-white dark:bg-[#191e3a]">
-                                            <DataTable
-                                                highlightOnHover
-                                                className="responsive-table whitespace-nowrap shadow-md table-striped table-hover table-bordered table-compact
+                                                <DataTable
+                                                    highlightOnHover
+                                                    className="responsive-table whitespace-nowrap shadow-md table-striped table-hover table-bordered table-compact
                                                            border border-gray-300 dark:border-[#2c365d] rounded-sm overflow-hidden"
                                                     records={unassignedrecordsData}
                                                     columns={[
@@ -2065,36 +2032,57 @@ const sortData = (data: any[], column: string, direction: "asc" | "desc") => {
                                                                     return (
                                                                         <div className="table-row">
                                                                             <span className="label">Booking ID </span>
-                                                                            <span className="data "> {' '}
+                                                                            <span className="data ">
+                                                                                {' '}
                                                                                 <a className=" cursor-pointer hover:underline color-text" onClick={() => handleActionClick(rowData)}>
                                                                                     {rowData.reference_no}
-                                                                                </a></span>
+                                                                                </a>
+                                                                            </span>
                                                                         </div>
                                                                     );
                                                                 } else {
-                                                                    return <span className="data "> {' '}
-                                                                        <a className=" cursor-pointer hover:underline color-text" onClick={() => handleActionClick(rowData)}>
-                                                                            {rowData.reference_no}
-                                                                        </a></span>; // or return an empty string, or a different JSX element
+                                                                    return (
+                                                                        <span className="data ">
+                                                                            {' '}
+                                                                            <a className=" cursor-pointer hover:underline color-text" onClick={() => handleActionClick(rowData)}>
+                                                                                {rowData.reference_no}
+                                                                            </a>
+                                                                        </span>
+                                                                    ); // or return an empty string, or a different JSX element
                                                                 }
                                                             },
                                                         },
 
                                                         {
                                                             accessor: 'created_type',
-                                                            title: 'Raised by ',
+                                                            title: 'Raised by',
                                                             sortable: true,
                                                             render: (row) => {
-                                                                const isMobileView = window.innerWidth <= 768; // adjust the breakpoint value as needed
+                                                                const isMobileView = window.innerWidth <= 768;
+                                                                let value = row.created_type || 'NA';
+
+                                                                if (typeof value === 'string') {
+                                                                    const lowerValue = value.toLowerCase();
+                                                                    if (lowerValue === 'taxivaxi') {
+                                                                        value = 'Cotrav (offline)';
+                                                                    } else if (lowerValue === 'employee') {
+                                                                        value = 'Employee (online)';
+                                                                    } else if (lowerValue === 'spoc') {
+                                                                        value = 'Spoc (online)';
+                                                                    } else {
+                                                                        value = capitalizeFirstLetter(value); // fallback with formatting
+                                                                    }
+                                                                }
+
                                                                 if (isMobileView) {
                                                                     return (
                                                                         <div className="table-row">
-                                                                            <span className="label">Rasied by</span>
-                                                                            <span className="data">{capitalizeFirstLetter(row.created_type) || 'NA'}</span>
+                                                                            <span className="label">Raised by</span>
+                                                                            <span className="data">{value}</span>
                                                                         </div>
                                                                     );
                                                                 } else {
-                                                                    return capitalizeFirstLetter(row.created_type) || 'NA'; // or return an empty string, or a different JSX element
+                                                                    return value;
                                                                 }
                                                             },
                                                         },
@@ -2105,13 +2093,13 @@ const sortData = (data: any[], column: string, direction: "asc" | "desc") => {
                                                             sortable: true,
                                                             render: (row) => {
                                                                 const isMobileView = window.innerWidth <= 768;
-                                                                const spocname = ()=>{
-                                                                    if(row.created_type =='spoc' || row.created_type =="Spoc"){
-                                                                     return <span>{row.user_name}</span>
-                                                                    }else{
-                                                                     return <span>NA</span>
+                                                                const spocname = () => {
+                                                                    if (row.created_type == 'spoc' || row.created_type == 'Spoc') {
+                                                                        return <span>{row.user_name}</span>;
+                                                                    } else {
+                                                                        return <span>NA</span>;
                                                                     }
-                                                                   }
+                                                                };
                                                                 if (isMobileView) {
                                                                     return (
                                                                         <div className="table-row">
@@ -2125,21 +2113,24 @@ const sortData = (data: any[], column: string, direction: "asc" | "desc") => {
                                                             },
                                                         },
                                                         {
-                                                            accessor: 'passenger_details', title: 'Guest(s)', sortable: true, render: (row) => {
-                                                              const isMobileView = window.innerWidth <= 768;
-                                                              const passengerDetails = replaceBrTag(row.passenger_details);
-                                                              if (isMobileView) {
-                                                                return (
-                                                                  <div className="table-row">
-                                                                    <span className="label">Guest(s)</span>
-                                                                    <span className="data" dangerouslySetInnerHTML={{ __html: passengerDetails }}></span>
-                                                                  </div>
-                                                                );
-                                                              } else {
-                                                                return <span dangerouslySetInnerHTML={{ __html: passengerDetails }}></span>; // or return an empty string, or a different JSX element
-                                                              }
+                                                            accessor: 'passenger_details',
+                                                            title: 'Guest(s)',
+                                                            sortable: true,
+                                                            render: (row) => {
+                                                                const isMobileView = window.innerWidth <= 768;
+                                                                const passengerDetails = replaceBrTag(row.passenger_details);
+                                                                if (isMobileView) {
+                                                                    return (
+                                                                        <div className="table-row">
+                                                                            <span className="label">Guest(s)</span>
+                                                                            <span className="data" dangerouslySetInnerHTML={{ __html: passengerDetails }}></span>
+                                                                        </div>
+                                                                    );
+                                                                } else {
+                                                                    return <span dangerouslySetInnerHTML={{ __html: passengerDetails }}></span>; // or return an empty string, or a different JSX element
+                                                                }
                                                             },
-                                                          },
+                                                        },
                                                         {
                                                             accessor: 'city',
                                                             title: 'Location',
@@ -2251,22 +2242,29 @@ const sortData = (data: any[], column: string, direction: "asc" | "desc") => {
                                                                 const isMobileView = window.innerWidth <= 768;
                                                                 const ClientStatus = () => {
                                                                     if (row.status_company === 'Approved') {
-                                                                        return <><span style={{ color: 'green' }}>Approved </span><p>({formatDate(row.auth_accept_time)})</p></>;
+                                                                        return (
+                                                                            <>
+                                                                                <span style={{ color: 'green' }}>Approved </span>
+                                                                                <p>({formatDate(row.auth_accept_time)})</p>
+                                                                            </>
+                                                                        );
                                                                     } else {
-                                                                        return <><span style={{ color: 'orange' }}>{row.status_company} </span></>;
+                                                                        return (
+                                                                            <>
+                                                                                <span style={{ color: 'orange' }}>{row.status_company} </span>
+                                                                            </>
+                                                                        );
                                                                     }
-                                                                }
+                                                                };
                                                                 if (isMobileView) {
                                                                     return (
                                                                         <div className="table-row">
                                                                             <span className="label">Client Approval Status </span>
-                                                                            <span className="data" >
-                                                                                {ClientStatus()}
-                                                                            </span>
+                                                                            <span className="data">{ClientStatus()}</span>
                                                                         </div>
                                                                     );
                                                                 } else {
-                                                                    return <span >{ClientStatus()}</span>; // or return an empty string, or a different JSX element
+                                                                    return <span>{ClientStatus()}</span>; // or return an empty string, or a different JSX element
                                                                 }
                                                             },
                                                         },
@@ -2278,22 +2276,29 @@ const sortData = (data: any[], column: string, direction: "asc" | "desc") => {
                                                                 const isMobileView = window.innerWidth <= 768;
                                                                 const CotravStatus = () => {
                                                                     if (rowData.status_taxivaxi == 'Accepted') {
-                                                                        return <><span style={{ color: 'blue' }}>{rowData.status_taxivaxi} </span><p>({formatDate(rowData.taxivaxi_accept_time)})</p></>;
+                                                                        return (
+                                                                            <>
+                                                                                <span style={{ color: 'blue' }}>{rowData.status_taxivaxi} </span>
+                                                                                <p>({formatDate(rowData.taxivaxi_accept_time)})</p>
+                                                                            </>
+                                                                        );
                                                                     } else {
-                                                                        return <><span style={{ color: 'orange' }}>{rowData.status_taxivaxi} </span></>;
+                                                                        return (
+                                                                            <>
+                                                                                <span style={{ color: 'orange' }}>{rowData.status_taxivaxi} </span>
+                                                                            </>
+                                                                        );
                                                                     }
-                                                                }
+                                                                };
                                                                 if (isMobileView) {
                                                                     return (
                                                                         <div className="table-row">
                                                                             <span className="label">Vendor Status </span>
-                                                                            <span className="data" >
-                                                                                {CotravStatus()}
-                                                                            </span>
+                                                                            <span className="data">{CotravStatus()}</span>
                                                                         </div>
                                                                     );
                                                                 } else {
-                                                                    return <span >{CotravStatus()}</span>; // or return an empty string, or a different JSX element
+                                                                    return <span>{CotravStatus()}</span>; // or return an empty string, or a different JSX element
                                                                 }
                                                             },
                                                         },
@@ -2353,12 +2358,16 @@ const sortData = (data: any[], column: string, direction: "asc" | "desc") => {
                                                                     const isCancelled = cancelledIds.includes(id);
                                                                     const { status_taxivaxi } = rowData;
                                                                     const { status_company } = rowData;
-                                                                    const {journey_id} =rowData
+                                                                    const { journey_id } = rowData;
                                                                     if (status_taxivaxi === 'Accepted') {
-                                                                      return null; // Hide the Cancel button
+                                                                        return null; // Hide the Cancel button
                                                                     }
                                                                     if (journey_id !== '0') {
-                                                                      return <div className='text-red-500' style={{fontSize:'11px'}}>Reject from Trip Bookings</div>;
+                                                                        return (
+                                                                            <div className="text-red-500" style={{ fontSize: '11px' }}>
+                                                                                Reject from Trip Bookings
+                                                                            </div>
+                                                                        );
                                                                     }
                                                                     return isCancelled ? (
                                                                         <p style={{ color: 'red' }}>Rejected</p>
@@ -2430,7 +2439,13 @@ const sortData = (data: any[], column: string, direction: "asc" | "desc") => {
                                                         </button>
                                                     </div> */}
 
-                                                <input type="text" className="form-input w-full shadow search-width" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
+                                                <input
+                                                    type="text"
+                                                    className="form-input w-full shadow search-width"
+                                                    placeholder="Search..."
+                                                    value={search}
+                                                    onChange={(e) => setSearch(e.target.value)}
+                                                />
                                             </div>
                                         </div>
                                         {loading ? ( // Display loader if loading state is true
@@ -2439,9 +2454,9 @@ const sortData = (data: any[], column: string, direction: "asc" | "desc") => {
                                             </div>
                                         ) : (
                                             <div className="datatables pt-0 bg-white dark:bg-[#191e3a]">
-                                            <DataTable
-                                                highlightOnHover
-                                                className="responsive-table whitespace-nowrap shadow-md table-striped table-hover table-bordered table-compact
+                                                <DataTable
+                                                    highlightOnHover
+                                                    className="responsive-table whitespace-nowrap shadow-md table-striped table-hover table-bordered table-compact
                                                            border border-gray-300 dark:border-[#2c365d] rounded-sm overflow-hidden"
                                                     records={assignedrecordsData}
                                                     columns={[
@@ -2455,35 +2470,56 @@ const sortData = (data: any[], column: string, direction: "asc" | "desc") => {
                                                                     return (
                                                                         <div className="table-row">
                                                                             <span className="label">Booking ID </span>
-                                                                            <span className="data "> {' '}
+                                                                            <span className="data ">
+                                                                                {' '}
                                                                                 <a className=" cursor-pointer hover:underline color-text" onClick={() => handleActionClick(rowData)}>
                                                                                     {rowData.reference_no}
-                                                                                </a></span>
+                                                                                </a>
+                                                                            </span>
                                                                         </div>
                                                                     );
                                                                 } else {
-                                                                    return <span className="data "> {' '}
-                                                                        <a className=" cursor-pointer hover:underline color-text" onClick={() => handleActionClick(rowData)}>
-                                                                            {rowData.reference_no}
-                                                                        </a></span>; // or return an empty string, or a different JSX element
+                                                                    return (
+                                                                        <span className="data ">
+                                                                            {' '}
+                                                                            <a className=" cursor-pointer hover:underline color-text" onClick={() => handleActionClick(rowData)}>
+                                                                                {rowData.reference_no}
+                                                                            </a>
+                                                                        </span>
+                                                                    ); // or return an empty string, or a different JSX element
                                                                 }
                                                             },
                                                         },
                                                         {
                                                             accessor: 'created_type',
-                                                            title: 'Raised by ',
+                                                            title: 'Raised by',
                                                             sortable: true,
                                                             render: (row) => {
-                                                                const isMobileView = window.innerWidth <= 768; // adjust the breakpoint value as needed
+                                                                const isMobileView = window.innerWidth <= 768;
+                                                                let value = row.created_type || 'NA';
+
+                                                                if (typeof value === 'string') {
+                                                                    const lowerValue = value.toLowerCase();
+                                                                    if (lowerValue === 'taxivaxi') {
+                                                                        value = 'Cotrav (offline)';
+                                                                    } else if (lowerValue === 'employee') {
+                                                                        value = 'Employee (online)';
+                                                                    } else if (lowerValue === 'spoc') {
+                                                                        value = 'Spoc (online)';
+                                                                    } else {
+                                                                        value = capitalizeFirstLetter(value); // fallback with formatting
+                                                                    }
+                                                                }
+
                                                                 if (isMobileView) {
                                                                     return (
                                                                         <div className="table-row">
-                                                                            <span className="label">Rasied by</span>
-                                                                            <span className="data">{capitalizeFirstLetter(row.created_type) || 'NA'}</span>
+                                                                            <span className="label">Raised by</span>
+                                                                            <span className="data">{value}</span>
                                                                         </div>
                                                                     );
                                                                 } else {
-                                                                    return capitalizeFirstLetter(row.created_type) || 'NA'; // or return an empty string, or a different JSX element
+                                                                    return value;
                                                                 }
                                                             },
                                                         },
@@ -2494,13 +2530,13 @@ const sortData = (data: any[], column: string, direction: "asc" | "desc") => {
                                                             sortable: true,
                                                             render: (row) => {
                                                                 const isMobileView = window.innerWidth <= 768;
-                                                                const spocname = ()=>{
-                                                                    if(row.created_type =='spoc' || row.created_type =="Spoc"){
-                                                                     return <span>{row.user_name}</span>
-                                                                    }else{
-                                                                     return <span>NA</span>
+                                                                const spocname = () => {
+                                                                    if (row.created_type == 'spoc' || row.created_type == 'Spoc') {
+                                                                        return <span>{row.user_name}</span>;
+                                                                    } else {
+                                                                        return <span>NA</span>;
                                                                     }
-                                                                   }
+                                                                };
                                                                 if (isMobileView) {
                                                                     return (
                                                                         <div className="table-row">
@@ -2514,21 +2550,24 @@ const sortData = (data: any[], column: string, direction: "asc" | "desc") => {
                                                             },
                                                         },
                                                         {
-                                                            accessor: 'passenger_details', title: 'Guest(s)', sortable: true, render: (row) => {
-                                                              const isMobileView = window.innerWidth <= 768;
-                                                              const passengerDetails = replaceBrTag(row.passenger_details);
-                                                              if (isMobileView) {
-                                                                return (
-                                                                  <div className="table-row">
-                                                                    <span className="label">Guest(s)</span>
-                                                                    <span className="data" dangerouslySetInnerHTML={{ __html: passengerDetails }}></span>
-                                                                  </div>
-                                                                );
-                                                              } else {
-                                                                return <span dangerouslySetInnerHTML={{ __html: passengerDetails }}></span>; // or return an empty string, or a different JSX element
-                                                              }
+                                                            accessor: 'passenger_details',
+                                                            title: 'Guest(s)',
+                                                            sortable: true,
+                                                            render: (row) => {
+                                                                const isMobileView = window.innerWidth <= 768;
+                                                                const passengerDetails = replaceBrTag(row.passenger_details);
+                                                                if (isMobileView) {
+                                                                    return (
+                                                                        <div className="table-row">
+                                                                            <span className="label">Guest(s)</span>
+                                                                            <span className="data" dangerouslySetInnerHTML={{ __html: passengerDetails }}></span>
+                                                                        </div>
+                                                                    );
+                                                                } else {
+                                                                    return <span dangerouslySetInnerHTML={{ __html: passengerDetails }}></span>; // or return an empty string, or a different JSX element
+                                                                }
                                                             },
-                                                          },
+                                                        },
                                                         {
                                                             accessor: 'city',
                                                             title: 'Location',
@@ -2688,7 +2727,13 @@ const sortData = (data: any[], column: string, direction: "asc" | "desc") => {
                                                         </button>
                                                     </div> */}
 
-                                                <input type="text" className="form-input w-full shadow search-width" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
+                                                <input
+                                                    type="text"
+                                                    className="form-input w-full shadow search-width"
+                                                    placeholder="Search..."
+                                                    value={search}
+                                                    onChange={(e) => setSearch(e.target.value)}
+                                                />
                                             </div>
                                         </div>
                                         {loading ? ( // Display loader if loading state is true
@@ -2697,9 +2742,9 @@ const sortData = (data: any[], column: string, direction: "asc" | "desc") => {
                                             </div>
                                         ) : (
                                             <div className="datatables pt-0 bg-white dark:bg-[#191e3a]">
-                                            <DataTable
-                                                highlightOnHover
-                                                className="responsive-table whitespace-nowrap shadow-md table-striped table-hover table-bordered table-compact
+                                                <DataTable
+                                                    highlightOnHover
+                                                    className="responsive-table whitespace-nowrap shadow-md table-striped table-hover table-bordered table-compact
                                                            border border-gray-300 dark:border-[#2c365d] rounded-sm overflow-hidden"
                                                     records={archivedrecordsData}
                                                     columns={[
@@ -2713,35 +2758,56 @@ const sortData = (data: any[], column: string, direction: "asc" | "desc") => {
                                                                     return (
                                                                         <div className="table-row">
                                                                             <span className="label">Booking ID </span>
-                                                                            <span className="data "> {' '}
+                                                                            <span className="data ">
+                                                                                {' '}
                                                                                 <a className=" cursor-pointer hover:underline color-text" onClick={() => handleActionClick(rowData)}>
                                                                                     {rowData.reference_no}
-                                                                                </a></span>
+                                                                                </a>
+                                                                            </span>
                                                                         </div>
                                                                     );
                                                                 } else {
-                                                                    return <span className="data "> {' '}
-                                                                        <a className=" cursor-pointer hover:underline color-text" onClick={() => handleActionClick(rowData)}>
-                                                                            {rowData.reference_no}
-                                                                        </a></span>; // or return an empty string, or a different JSX element
+                                                                    return (
+                                                                        <span className="data ">
+                                                                            {' '}
+                                                                            <a className=" cursor-pointer hover:underline color-text" onClick={() => handleActionClick(rowData)}>
+                                                                                {rowData.reference_no}
+                                                                            </a>
+                                                                        </span>
+                                                                    ); // or return an empty string, or a different JSX element
                                                                 }
                                                             },
                                                         },
                                                         {
                                                             accessor: 'created_type',
-                                                            title: 'Raised by ',
+                                                            title: 'Raised by',
                                                             sortable: true,
                                                             render: (row) => {
-                                                                const isMobileView = window.innerWidth <= 768; // adjust the breakpoint value as needed
+                                                                const isMobileView = window.innerWidth <= 768;
+                                                                let value = row.created_type || 'NA';
+
+                                                                if (typeof value === 'string') {
+                                                                    const lowerValue = value.toLowerCase();
+                                                                    if (lowerValue === 'taxivaxi') {
+                                                                        value = 'Cotrav (offline)';
+                                                                    } else if (lowerValue === 'employee') {
+                                                                        value = 'Employee (online)';
+                                                                    } else if (lowerValue === 'spoc') {
+                                                                        value = 'Spoc (online)';
+                                                                    } else {
+                                                                        value = capitalizeFirstLetter(value); // fallback with formatting
+                                                                    }
+                                                                }
+
                                                                 if (isMobileView) {
                                                                     return (
                                                                         <div className="table-row">
-                                                                            <span className="label">Rasied by</span>
-                                                                            <span className="data">{capitalizeFirstLetter(row.created_type) || 'NA'}</span>
+                                                                            <span className="label">Raised by</span>
+                                                                            <span className="data">{value}</span>
                                                                         </div>
                                                                     );
                                                                 } else {
-                                                                    return capitalizeFirstLetter(row.created_type) || 'NA'; // or return an empty string, or a different JSX element
+                                                                    return value;
                                                                 }
                                                             },
                                                         },
@@ -2752,13 +2818,13 @@ const sortData = (data: any[], column: string, direction: "asc" | "desc") => {
                                                             sortable: true,
                                                             render: (row) => {
                                                                 const isMobileView = window.innerWidth <= 768;
-                                                                const spocname = ()=>{
-                                                                    if(row.created_type =='spoc' || row.created_type =="Spoc"){
-                                                                     return <span>{row.user_name}</span>
-                                                                    }else{
-                                                                     return <span>NA</span>
+                                                                const spocname = () => {
+                                                                    if (row.created_type == 'spoc' || row.created_type == 'Spoc') {
+                                                                        return <span>{row.user_name}</span>;
+                                                                    } else {
+                                                                        return <span>NA</span>;
                                                                     }
-                                                                   }
+                                                                };
                                                                 if (isMobileView) {
                                                                     return (
                                                                         <div className="table-row">
@@ -2772,21 +2838,24 @@ const sortData = (data: any[], column: string, direction: "asc" | "desc") => {
                                                             },
                                                         },
                                                         {
-                                                            accessor: 'passenger_details', title: 'Guest(s)', sortable: true, render: (row) => {
-                                                              const isMobileView = window.innerWidth <= 768;
-                                                              const passengerDetails = replaceBrTag(row.passenger_details);
-                                                              if (isMobileView) {
-                                                                return (
-                                                                  <div className="table-row">
-                                                                    <span className="label">Guest(s)</span>
-                                                                    <span className="data" dangerouslySetInnerHTML={{ __html: passengerDetails }}></span>
-                                                                  </div>
-                                                                );
-                                                              } else {
-                                                                return <span dangerouslySetInnerHTML={{ __html: passengerDetails }}></span>; // or return an empty string, or a different JSX element
-                                                              }
+                                                            accessor: 'passenger_details',
+                                                            title: 'Guest(s)',
+                                                            sortable: true,
+                                                            render: (row) => {
+                                                                const isMobileView = window.innerWidth <= 768;
+                                                                const passengerDetails = replaceBrTag(row.passenger_details);
+                                                                if (isMobileView) {
+                                                                    return (
+                                                                        <div className="table-row">
+                                                                            <span className="label">Guest(s)</span>
+                                                                            <span className="data" dangerouslySetInnerHTML={{ __html: passengerDetails }}></span>
+                                                                        </div>
+                                                                    );
+                                                                } else {
+                                                                    return <span dangerouslySetInnerHTML={{ __html: passengerDetails }}></span>; // or return an empty string, or a different JSX element
+                                                                }
                                                             },
-                                                          },
+                                                        },
                                                         {
                                                             accessor: 'city',
                                                             title: 'Location',
@@ -2898,22 +2967,29 @@ const sortData = (data: any[], column: string, direction: "asc" | "desc") => {
                                                                 const isMobileView = window.innerWidth <= 768;
                                                                 const ClientStatus = () => {
                                                                     if (row.status_company === 'Approved') {
-                                                                        return <><span style={{ color: 'green' }}>Approved </span><p>({formatDate(row.auth_accept_time)})</p></>;
+                                                                        return (
+                                                                            <>
+                                                                                <span style={{ color: 'green' }}>Approved </span>
+                                                                                <p>({formatDate(row.auth_accept_time)})</p>
+                                                                            </>
+                                                                        );
                                                                     } else {
-                                                                        return <><span style={{ color: 'orange' }}>{row.status_company} </span></>;
+                                                                        return (
+                                                                            <>
+                                                                                <span style={{ color: 'orange' }}>{row.status_company} </span>
+                                                                            </>
+                                                                        );
                                                                     }
-                                                                }
+                                                                };
                                                                 if (isMobileView) {
                                                                     return (
                                                                         <div className="table-row">
                                                                             <span className="label">Client Approval Status </span>
-                                                                            <span className="data">
-                                                                                {ClientStatus()}
-                                                                            </span>
+                                                                            <span className="data">{ClientStatus()}</span>
                                                                         </div>
                                                                     );
                                                                 } else {
-                                                                    return <span >{ClientStatus()}</span>; // or return an empty string, or a different JSX element
+                                                                    return <span>{ClientStatus()}</span>; // or return an empty string, or a different JSX element
                                                                 }
                                                             },
                                                         },
@@ -2925,24 +3001,36 @@ const sortData = (data: any[], column: string, direction: "asc" | "desc") => {
                                                                 const isMobileView = window.innerWidth <= 768;
                                                                 const CotravStatus = () => {
                                                                     if (rowData.status_taxivaxi == 'Accepted') {
-                                                                        return <><span style={{ color: 'blue' }}>{rowData.status_taxivaxi} </span><p>({formatDate(rowData.taxivaxi_accept_time)})</p></>;
+                                                                        return (
+                                                                            <>
+                                                                                <span style={{ color: 'blue' }}>{rowData.status_taxivaxi} </span>
+                                                                                <p>({formatDate(rowData.taxivaxi_accept_time)})</p>
+                                                                            </>
+                                                                        );
                                                                     } else if (rowData.status_taxivaxi === 'Assigned') {
-                                                                        return <><span style={{ color: 'green' }}>{rowData.status_taxivaxi} </span><p>({formatDate(rowData.taxivaxi_assign_time)})</p></>;
+                                                                        return (
+                                                                            <>
+                                                                                <span style={{ color: 'green' }}>{rowData.status_taxivaxi} </span>
+                                                                                <p>({formatDate(rowData.taxivaxi_assign_time)})</p>
+                                                                            </>
+                                                                        );
                                                                     } else {
-                                                                        return <><span style={{ color: 'orange' }}>{rowData.status_taxivaxi} </span></>;
+                                                                        return (
+                                                                            <>
+                                                                                <span style={{ color: 'orange' }}>{rowData.status_taxivaxi} </span>
+                                                                            </>
+                                                                        );
                                                                     }
-                                                                }
+                                                                };
                                                                 if (isMobileView) {
                                                                     return (
                                                                         <div className="table-row">
                                                                             <span className="label">Vendor Status </span>
-                                                                            <span className="data" >
-                                                                                {CotravStatus()}
-                                                                            </span>
+                                                                            <span className="data">{CotravStatus()}</span>
                                                                         </div>
                                                                     );
                                                                 } else {
-                                                                    return <span >{CotravStatus()}</span>; // or return an empty string, or a different JSX element
+                                                                    return <span>{CotravStatus()}</span>; // or return an empty string, or a different JSX element
                                                                 }
                                                             },
                                                         },
@@ -2996,7 +3084,13 @@ const sortData = (data: any[], column: string, direction: "asc" | "desc") => {
                                                         </button>
                                                     </div> */}
 
-                                                <input type="text" className="form-input w-full shadow search-width" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
+                                                <input
+                                                    type="text"
+                                                    className="form-input w-full shadow search-width"
+                                                    placeholder="Search..."
+                                                    value={search}
+                                                    onChange={(e) => setSearch(e.target.value)}
+                                                />
                                             </div>
                                         </div>
                                         {loading ? ( // Display loader if loading state is true
@@ -3005,9 +3099,9 @@ const sortData = (data: any[], column: string, direction: "asc" | "desc") => {
                                             </div>
                                         ) : (
                                             <div className="datatables pt-0 bg-white dark:bg-[#191e3a]">
-                                            <DataTable
-                                                highlightOnHover
-                                                className="responsive-table whitespace-nowrap shadow-md table-striped table-hover table-bordered table-compact
+                                                <DataTable
+                                                    highlightOnHover
+                                                    className="responsive-table whitespace-nowrap shadow-md table-striped table-hover table-bordered table-compact
                                                            border border-gray-300 dark:border-[#2c365d] rounded-sm overflow-hidden"
                                                     records={cancelledrecordsData}
                                                     columns={[
@@ -3021,35 +3115,56 @@ const sortData = (data: any[], column: string, direction: "asc" | "desc") => {
                                                                     return (
                                                                         <div className="table-row">
                                                                             <span className="label">Booking ID </span>
-                                                                            <span className="data "> {' '}
+                                                                            <span className="data ">
+                                                                                {' '}
                                                                                 <a className=" cursor-pointer hover:underline color-text" onClick={() => handleActionClick(rowData)}>
                                                                                     {rowData.reference_no}
-                                                                                </a></span>
+                                                                                </a>
+                                                                            </span>
                                                                         </div>
                                                                     );
                                                                 } else {
-                                                                    return <span className="data "> {' '}
-                                                                        <a className=" cursor-pointer hover:underline color-text" onClick={() => handleActionClick(rowData)}>
-                                                                            {rowData.reference_no}
-                                                                        </a></span>; // or return an empty string, or a different JSX element
+                                                                    return (
+                                                                        <span className="data ">
+                                                                            {' '}
+                                                                            <a className=" cursor-pointer hover:underline color-text" onClick={() => handleActionClick(rowData)}>
+                                                                                {rowData.reference_no}
+                                                                            </a>
+                                                                        </span>
+                                                                    ); // or return an empty string, or a different JSX element
                                                                 }
                                                             },
                                                         },
                                                         {
                                                             accessor: 'created_type',
-                                                            title: 'Raised by ',
+                                                            title: 'Raised by',
                                                             sortable: true,
                                                             render: (row) => {
-                                                                const isMobileView = window.innerWidth <= 768; // adjust the breakpoint value as needed
+                                                                const isMobileView = window.innerWidth <= 768;
+                                                                let value = row.created_type || 'NA';
+
+                                                                if (typeof value === 'string') {
+                                                                    const lowerValue = value.toLowerCase();
+                                                                    if (lowerValue === 'taxivaxi') {
+                                                                        value = 'Cotrav (offline)';
+                                                                    } else if (lowerValue === 'employee') {
+                                                                        value = 'Employee (online)';
+                                                                    } else if (lowerValue === 'spoc') {
+                                                                        value = 'Spoc (online)';
+                                                                    } else {
+                                                                        value = capitalizeFirstLetter(value); // fallback with formatting
+                                                                    }
+                                                                }
+
                                                                 if (isMobileView) {
                                                                     return (
                                                                         <div className="table-row">
-                                                                            <span className="label">Rasied by</span>
-                                                                            <span className="data">{capitalizeFirstLetter(row.created_type) || 'NA'}</span>
+                                                                            <span className="label">Raised by</span>
+                                                                            <span className="data">{value}</span>
                                                                         </div>
                                                                     );
                                                                 } else {
-                                                                    return capitalizeFirstLetter(row.created_type) || 'NA'; // or return an empty string, or a different JSX element
+                                                                    return value;
                                                                 }
                                                             },
                                                         },
@@ -3060,13 +3175,13 @@ const sortData = (data: any[], column: string, direction: "asc" | "desc") => {
                                                             sortable: true,
                                                             render: (row) => {
                                                                 const isMobileView = window.innerWidth <= 768;
-                                                                const spocname = ()=>{
-                                                                    if(row.created_type =='spoc' || row.created_type =="Spoc"){
-                                                                     return <span>{row.user_name}</span>
-                                                                    }else{
-                                                                     return <span>NA</span>
+                                                                const spocname = () => {
+                                                                    if (row.created_type == 'spoc' || row.created_type == 'Spoc') {
+                                                                        return <span>{row.user_name}</span>;
+                                                                    } else {
+                                                                        return <span>NA</span>;
                                                                     }
-                                                                   }
+                                                                };
                                                                 if (isMobileView) {
                                                                     return (
                                                                         <div className="table-row">
@@ -3080,21 +3195,24 @@ const sortData = (data: any[], column: string, direction: "asc" | "desc") => {
                                                             },
                                                         },
                                                         {
-                                                            accessor: 'passenger_details', title: 'Guest(s)', sortable: true, render: (row) => {
-                                                              const isMobileView = window.innerWidth <= 768;
-                                                              const passengerDetails = replaceBrTag(row.passenger_details);
-                                                              if (isMobileView) {
-                                                                return (
-                                                                  <div className="table-row">
-                                                                    <span className="label">Guest(s)</span>
-                                                                    <span className="data" dangerouslySetInnerHTML={{ __html: passengerDetails }}></span>
-                                                                  </div>
-                                                                );
-                                                              } else {
-                                                                return <span dangerouslySetInnerHTML={{ __html: passengerDetails }}></span>; // or return an empty string, or a different JSX element
-                                                              }
+                                                            accessor: 'passenger_details',
+                                                            title: 'Guest(s)',
+                                                            sortable: true,
+                                                            render: (row) => {
+                                                                const isMobileView = window.innerWidth <= 768;
+                                                                const passengerDetails = replaceBrTag(row.passenger_details);
+                                                                if (isMobileView) {
+                                                                    return (
+                                                                        <div className="table-row">
+                                                                            <span className="label">Guest(s)</span>
+                                                                            <span className="data" dangerouslySetInnerHTML={{ __html: passengerDetails }}></span>
+                                                                        </div>
+                                                                    );
+                                                                } else {
+                                                                    return <span dangerouslySetInnerHTML={{ __html: passengerDetails }}></span>; // or return an empty string, or a different JSX element
+                                                                }
                                                             },
-                                                          },
+                                                        },
                                                         {
                                                             accessor: 'city',
                                                             title: 'Location',
@@ -3206,27 +3324,44 @@ const sortData = (data: any[], column: string, direction: "asc" | "desc") => {
                                                                 const isMobileView = window.innerWidth <= 768;
                                                                 const ClientStatus = () => {
                                                                     if (row.status_company === 'Approved') {
-                                                                        return <><span style={{ color: 'green' }}>Approved </span><p>({formatDate(row.auth_accept_time)})</p></>;
-                                                                    }
-                                                                    else if (row.status_company === 'Rejected | Approver') {
-                                                                        return <><span style={{ color: 'red' }}>{row.status_company} </span><p>({formatDate(row.auth_reject_time)})</p></>;
+                                                                        return (
+                                                                            <>
+                                                                                <span style={{ color: 'green' }}>Approved </span>
+                                                                                <p>({formatDate(row.auth_accept_time)})</p>
+                                                                            </>
+                                                                        );
+                                                                    } else if (row.status_company === 'Rejected | Approver') {
+                                                                        return (
+                                                                            <>
+                                                                                <span style={{ color: 'red' }}>{row.status_company} </span>
+                                                                                <p>({formatDate(row.auth_reject_time)})</p>
+                                                                            </>
+                                                                        );
                                                                     } else if (row.status_company === 'Cancelled | SPOC') {
-                                                                        return <><span style={{ color: 'red' }}>{row.status_company} </span><p>({formatDate(row.spoc_cancel_date)})</p></>;
-                                                                    }else if (row.status_company === 'Cancelled | Employee') {
-                                                                        return <><span style={{ color: 'red' }}>{row.status_company} </span><p>({formatDate(row.employee_cancel_date)})</p></>;
-                                                                      }
-                                                                }
+                                                                        return (
+                                                                            <>
+                                                                                <span style={{ color: 'red' }}>{row.status_company} </span>
+                                                                                <p>({formatDate(row.spoc_cancel_date)})</p>
+                                                                            </>
+                                                                        );
+                                                                    } else if (row.status_company === 'Cancelled | Employee') {
+                                                                        return (
+                                                                            <>
+                                                                                <span style={{ color: 'red' }}>{row.status_company} </span>
+                                                                                <p>({formatDate(row.employee_cancel_date)})</p>
+                                                                            </>
+                                                                        );
+                                                                    }
+                                                                };
                                                                 if (isMobileView) {
                                                                     return (
                                                                         <div className="table-row">
                                                                             <span className="label">Client Approval Status </span>
-                                                                            <span className="data" >
-                                                                                {ClientStatus()}
-                                                                            </span>
+                                                                            <span className="data">{ClientStatus()}</span>
                                                                         </div>
                                                                     );
                                                                 } else {
-                                                                    return <span >{ClientStatus()}</span>; // or return an empty string, or a different JSX element
+                                                                    return <span>{ClientStatus()}</span>; // or return an empty string, or a different JSX element
                                                                 }
                                                             },
                                                         },
@@ -3238,22 +3373,29 @@ const sortData = (data: any[], column: string, direction: "asc" | "desc") => {
                                                                 const isMobileView = window.innerWidth <= 768;
                                                                 const CotravStatus = () => {
                                                                     if (rowData.status_taxivaxi == 'Rejected') {
-                                                                        return <><span style={{ color: 'red' }}>{rowData.status_taxivaxi} </span><p>({formatDate(rowData.taxivaxi_reject_time)})</p></>;
+                                                                        return (
+                                                                            <>
+                                                                                <span style={{ color: 'red' }}>{rowData.status_taxivaxi} </span>
+                                                                                <p>({formatDate(rowData.taxivaxi_reject_time)})</p>
+                                                                            </>
+                                                                        );
                                                                     } else {
-                                                                        return <><span style={{ color: 'orange' }}>{rowData.status_taxivaxi} </span></>;
+                                                                        return (
+                                                                            <>
+                                                                                <span style={{ color: 'orange' }}>{rowData.status_taxivaxi} </span>
+                                                                            </>
+                                                                        );
                                                                     }
-                                                                }
+                                                                };
                                                                 if (isMobileView) {
                                                                     return (
                                                                         <div className="table-row">
                                                                             <span className="label">Vendor Status </span>
-                                                                            <span className="data">
-                                                                                {CotravStatus()}
-                                                                            </span>
+                                                                            <span className="data">{CotravStatus()}</span>
                                                                         </div>
                                                                     );
                                                                 } else {
-                                                                    return <span >{CotravStatus()}</span>; // or return an empty string, or a different JSX element
+                                                                    return <span>{CotravStatus()}</span>; // or return an empty string, or a different JSX element
                                                                 }
                                                             },
                                                         },
@@ -3304,96 +3446,102 @@ const sortData = (data: any[], column: string, direction: "asc" | "desc") => {
                         <Tab.Panel>
                             <Tab.Group>
                                 <Tab.List className="mt-3 flex lg:gap-1 gap-0 border-b border-white-light dark:border-[#191e3a]">
-                                <Tab as={Fragment}>
-                                            {({ selected }) => (
-                                                <button
-                                                    className={`relative font-bold text-xs  px-2 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out 
-                                                        ${selected
-                                                            ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
-                                                            : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] tabs-border'
+                                    <Tab as={Fragment}>
+                                        {({ selected }) => (
+                                            <button
+                                                className={`relative font-bold text-xs  px-2 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out 
+                                                        ${
+                                                            selected
+                                                                ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
+                                                                : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] tabs-border'
                                                         }`}
                                                 onClick={() => handleTabClick('1')}
                                             >
                                                 Unbilled | Pending SPOC Approval
                                                 {selected && <span className="absolute bottom-0 left-0 w-full h-[3px] theme_color transition-all duration-300"></span>}
-                                    </button>
-                                )}
-                            </Tab>
+                                            </button>
+                                        )}
+                                    </Tab>
                                     <Tab as={Fragment}>
-                                            {({ selected }) => (
-                                                <button
-                                                    className={`relative font-bold text-xs  px-2 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out 
-                                                        ${selected
-                                                            ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
-                                                            : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] tabs-border'
+                                        {({ selected }) => (
+                                            <button
+                                                className={`relative font-bold text-xs  px-2 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out 
+                                                        ${
+                                                            selected
+                                                                ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
+                                                                : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] tabs-border'
                                                         }`}
                                                 onClick={() => handleTabClick('2')}
                                             >
                                                 Unbilled | Pending Admin Approval
                                                 {selected && <span className="absolute bottom-0 left-0 w-full h-[3px] theme_color transition-all duration-300"></span>}
-                                    </button>
-                                )}
-                            </Tab>
+                                            </button>
+                                        )}
+                                    </Tab>
                                     <Tab as={Fragment}>
-                                            {({ selected }) => (
-                                                <button
-                                                    className={`relative font-bold text-xs  px-2 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out 
-                                                        ${selected
-                                                            ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
-                                                            : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] tabs-border'
+                                        {({ selected }) => (
+                                            <button
+                                                className={`relative font-bold text-xs  px-2 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out 
+                                                        ${
+                                                            selected
+                                                                ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
+                                                                : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] tabs-border'
                                                         }`}
                                                 onClick={() => handleTabClick('6')}
                                             >
                                                 Unbilled | Cleared For Billing
                                                 {selected && <span className="absolute bottom-0 left-0 w-full h-[3px] theme_color transition-all duration-300"></span>}
-                                    </button>
-                                )}
-                            </Tab>
+                                            </button>
+                                        )}
+                                    </Tab>
                                     <Tab as={Fragment}>
-                                            {({ selected }) => (
-                                                <button
-                                                    className={`relative font-bold text-xs  px-2 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out 
-                                                        ${selected
-                                                            ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
-                                                            : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] tabs-border'
+                                        {({ selected }) => (
+                                            <button
+                                                className={`relative font-bold text-xs  px-2 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out 
+                                                        ${
+                                                            selected
+                                                                ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
+                                                                : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] tabs-border'
                                                         }`}
                                                 onClick={() => handleTabClick('3')}
                                             >
                                                 Pending | Under Correction / Comments
                                                 {selected && <span className="absolute bottom-0 left-0 w-full h-[3px] theme_color transition-all duration-300"></span>}
-                                    </button>
-                                )}
-                            </Tab>
+                                            </button>
+                                        )}
+                                    </Tab>
                                     <Tab as={Fragment}>
-                                            {({ selected }) => (
-                                                <button
-                                                    className={`relative font-bold text-xs  px-2 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out 
-                                                        ${selected
-                                                            ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
-                                                            : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] tabs-border'
+                                        {({ selected }) => (
+                                            <button
+                                                className={`relative font-bold text-xs  px-2 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out 
+                                                        ${
+                                                            selected
+                                                                ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
+                                                                : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] tabs-border'
                                                         }`}
                                                 onClick={() => handleTabClick('4')}
                                             >
                                                 Billed | Unpaid
                                                 {selected && <span className="absolute bottom-0 left-0 w-full h-[3px] theme_color transition-all duration-300"></span>}
-                                    </button>
-                                )}
-                            </Tab>
+                                            </button>
+                                        )}
+                                    </Tab>
                                     <Tab as={Fragment}>
-                                            {({ selected }) => (
-                                                <button
-                                                    className={`relative font-bold text-xs  px-2 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out 
-                                                        ${selected
-                                                            ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
-                                                            : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] tabs-border'
+                                        {({ selected }) => (
+                                            <button
+                                                className={`relative font-bold text-xs  px-2 py-2 lg:p-3.5 lg:py-2 transition-all duration-300 ease-in-out 
+                                                        ${
+                                                            selected
+                                                                ? 'tabs-color text-white shadow-md border-b-2 border-white dark:border-b-black'
+                                                                : 'border-b-2 border-transparent text-black dark:hover:text-white bg-gray-200 dark:hover:bg-[#191e3a] tabs-border'
                                                         }`}
                                                 onClick={() => handleTabClick('5')}
                                             >
                                                 Billed | Paid
                                                 {selected && <span className="absolute bottom-0 left-0 w-full h-[3px] theme_color transition-all duration-300"></span>}
-                                    </button>
-                                )}
-                            </Tab>
+                                            </button>
+                                        )}
+                                    </Tab>
                                 </Tab.List>
                                 <Tab.Panels>
                                     <Tab.Panel>
@@ -3405,7 +3553,13 @@ const sortData = (data: any[], column: string, direction: "asc" | "desc") => {
                                                         </button>
                                                     </div> */}
 
-                                                <input type="text" className="form-input w-full shadow search-width" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
+                                                <input
+                                                    type="text"
+                                                    className="form-input w-full shadow search-width"
+                                                    placeholder="Search..."
+                                                    value={search}
+                                                    onChange={(e) => setSearch(e.target.value)}
+                                                />
                                             </div>
                                         </div>
                                         {loading ? ( // Display loader if loading state is true
@@ -3414,9 +3568,9 @@ const sortData = (data: any[], column: string, direction: "asc" | "desc") => {
                                             </div>
                                         ) : (
                                             <div className="datatables pt-0 bg-white dark:bg-[#191e3a]">
-                                            <DataTable
-                                                highlightOnHover
-                                                className="responsive-table whitespace-nowrap shadow-md table-striped table-hover table-bordered table-compact
+                                                <DataTable
+                                                    highlightOnHover
+                                                    className="responsive-table whitespace-nowrap shadow-md table-striped table-hover table-bordered table-compact
                                                            border border-gray-300 dark:border-[#2c365d] rounded-sm overflow-hidden"
                                                     records={spocapprorecordsData}
                                                     columns={[
@@ -3430,35 +3584,56 @@ const sortData = (data: any[], column: string, direction: "asc" | "desc") => {
                                                                     return (
                                                                         <div className="table-row">
                                                                             <span className="label">Booking ID </span>
-                                                                            <span className="data "> {' '}
+                                                                            <span className="data ">
+                                                                                {' '}
                                                                                 <a className=" cursor-pointer hover:underline color-text" onClick={() => handleActionClick(rowData)}>
                                                                                     {rowData.reference_no}
-                                                                                </a></span>
+                                                                                </a>
+                                                                            </span>
                                                                         </div>
                                                                     );
                                                                 } else {
-                                                                    return <span className="data "> {' '}
-                                                                        <a className=" cursor-pointer hover:underline color-text" onClick={() => handleActionClick(rowData)}>
-                                                                            {rowData.reference_no}
-                                                                        </a></span>; // or return an empty string, or a different JSX element
+                                                                    return (
+                                                                        <span className="data ">
+                                                                            {' '}
+                                                                            <a className=" cursor-pointer hover:underline color-text" onClick={() => handleActionClick(rowData)}>
+                                                                                {rowData.reference_no}
+                                                                            </a>
+                                                                        </span>
+                                                                    ); // or return an empty string, or a different JSX element
                                                                 }
                                                             },
                                                         },
                                                         {
                                                             accessor: 'created_type',
-                                                            title: 'Raised by ',
+                                                            title: 'Raised by',
                                                             sortable: true,
                                                             render: (row) => {
-                                                                const isMobileView = window.innerWidth <= 768; // adjust the breakpoint value as needed
+                                                                const isMobileView = window.innerWidth <= 768;
+                                                                let value = row.created_type || 'NA';
+
+                                                                if (typeof value === 'string') {
+                                                                    const lowerValue = value.toLowerCase();
+                                                                    if (lowerValue === 'taxivaxi') {
+                                                                        value = 'Cotrav (offline)';
+                                                                    } else if (lowerValue === 'employee') {
+                                                                        value = 'Employee (online)';
+                                                                    } else if (lowerValue === 'spoc') {
+                                                                        value = 'Spoc (online)';
+                                                                    } else {
+                                                                        value = capitalizeFirstLetter(value); // fallback with formatting
+                                                                    }
+                                                                }
+
                                                                 if (isMobileView) {
                                                                     return (
                                                                         <div className="table-row">
-                                                                            <span className="label">Rasied by</span>
-                                                                            <span className="data">{capitalizeFirstLetter(row.created_type) || 'NA'}</span>
+                                                                            <span className="label">Raised by</span>
+                                                                            <span className="data">{value}</span>
                                                                         </div>
                                                                     );
                                                                 } else {
-                                                                    return capitalizeFirstLetter(row.created_type) || 'NA'; // or return an empty string, or a different JSX element
+                                                                    return value;
                                                                 }
                                                             },
                                                         },
@@ -3469,13 +3644,13 @@ const sortData = (data: any[], column: string, direction: "asc" | "desc") => {
                                                             sortable: true,
                                                             render: (row) => {
                                                                 const isMobileView = window.innerWidth <= 768;
-                                                                const spocname = ()=>{
-                                                                    if(row.created_type =='spoc' || row.created_type =="Spoc"){
-                                                                     return <span>{row.user_name}</span>
-                                                                    }else{
-                                                                     return <span>NA</span>
+                                                                const spocname = () => {
+                                                                    if (row.created_type == 'spoc' || row.created_type == 'Spoc') {
+                                                                        return <span>{row.user_name}</span>;
+                                                                    } else {
+                                                                        return <span>NA</span>;
                                                                     }
-                                                                   }
+                                                                };
                                                                 if (isMobileView) {
                                                                     return (
                                                                         <div className="table-row">
@@ -3489,21 +3664,24 @@ const sortData = (data: any[], column: string, direction: "asc" | "desc") => {
                                                             },
                                                         },
                                                         {
-                                                            accessor: 'passenger_details', title: 'Guest(s)', sortable: true, render: (row) => {
-                                                              const isMobileView = window.innerWidth <= 768;
-                                                              const passengerDetails = replaceBrTag(row.passenger_details);
-                                                              if (isMobileView) {
-                                                                return (
-                                                                  <div className="table-row">
-                                                                    <span className="label">Guest(s)</span>
-                                                                    <span className="data" dangerouslySetInnerHTML={{ __html: passengerDetails }}></span>
-                                                                  </div>
-                                                                );
-                                                              } else {
-                                                                return <span dangerouslySetInnerHTML={{ __html: passengerDetails }}></span>; // or return an empty string, or a different JSX element
-                                                              }
+                                                            accessor: 'passenger_details',
+                                                            title: 'Guest(s)',
+                                                            sortable: true,
+                                                            render: (row) => {
+                                                                const isMobileView = window.innerWidth <= 768;
+                                                                const passengerDetails = replaceBrTag(row.passenger_details);
+                                                                if (isMobileView) {
+                                                                    return (
+                                                                        <div className="table-row">
+                                                                            <span className="label">Guest(s)</span>
+                                                                            <span className="data" dangerouslySetInnerHTML={{ __html: passengerDetails }}></span>
+                                                                        </div>
+                                                                    );
+                                                                } else {
+                                                                    return <span dangerouslySetInnerHTML={{ __html: passengerDetails }}></span>; // or return an empty string, or a different JSX element
+                                                                }
                                                             },
-                                                          },
+                                                        },
                                                         {
                                                             accessor: 'city',
                                                             title: 'Location',
@@ -3681,7 +3859,13 @@ const sortData = (data: any[], column: string, direction: "asc" | "desc") => {
                                                         </button>
                                                     </div> */}
 
-                                                <input type="text" className="form-input w-full shadow search-width" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
+                                                <input
+                                                    type="text"
+                                                    className="form-input w-full shadow search-width"
+                                                    placeholder="Search..."
+                                                    value={search}
+                                                    onChange={(e) => setSearch(e.target.value)}
+                                                />
                                             </div>
                                         </div>
                                         {loading ? ( // Display loader if loading state is true
@@ -3690,9 +3874,9 @@ const sortData = (data: any[], column: string, direction: "asc" | "desc") => {
                                             </div>
                                         ) : (
                                             <div className="datatables pt-0 bg-white dark:bg-[#191e3a]">
-                                            <DataTable
-                                                highlightOnHover
-                                                className="responsive-table whitespace-nowrap shadow-md table-striped table-hover table-bordered table-compact
+                                                <DataTable
+                                                    highlightOnHover
+                                                    className="responsive-table whitespace-nowrap shadow-md table-striped table-hover table-bordered table-compact
                                                            border border-gray-300 dark:border-[#2c365d] rounded-sm overflow-hidden"
                                                     records={adminapprorecordsData}
                                                     columns={[
@@ -3706,35 +3890,56 @@ const sortData = (data: any[], column: string, direction: "asc" | "desc") => {
                                                                     return (
                                                                         <div className="table-row">
                                                                             <span className="label">Booking ID </span>
-                                                                            <span className="data "> {' '}
+                                                                            <span className="data ">
+                                                                                {' '}
                                                                                 <a className=" cursor-pointer hover:underline color-text" onClick={() => handleActionClick(rowData)}>
                                                                                     {rowData.reference_no}
-                                                                                </a></span>
+                                                                                </a>
+                                                                            </span>
                                                                         </div>
                                                                     );
                                                                 } else {
-                                                                    return <span className="data "> {' '}
-                                                                        <a className=" cursor-pointer hover:underline color-text" onClick={() => handleActionClick(rowData)}>
-                                                                            {rowData.reference_no}
-                                                                        </a></span>; // or return an empty string, or a different JSX element
+                                                                    return (
+                                                                        <span className="data ">
+                                                                            {' '}
+                                                                            <a className=" cursor-pointer hover:underline color-text" onClick={() => handleActionClick(rowData)}>
+                                                                                {rowData.reference_no}
+                                                                            </a>
+                                                                        </span>
+                                                                    ); // or return an empty string, or a different JSX element
                                                                 }
                                                             },
                                                         },
                                                         {
                                                             accessor: 'created_type',
-                                                            title: 'Raised by ',
+                                                            title: 'Raised by',
                                                             sortable: true,
                                                             render: (row) => {
-                                                                const isMobileView = window.innerWidth <= 768; // adjust the breakpoint value as needed
+                                                                const isMobileView = window.innerWidth <= 768;
+                                                                let value = row.created_type || 'NA';
+
+                                                                if (typeof value === 'string') {
+                                                                    const lowerValue = value.toLowerCase();
+                                                                    if (lowerValue === 'taxivaxi') {
+                                                                        value = 'Cotrav (offline)';
+                                                                    } else if (lowerValue === 'employee') {
+                                                                        value = 'Employee (online)';
+                                                                    } else if (lowerValue === 'spoc') {
+                                                                        value = 'Spoc (online)';
+                                                                    } else {
+                                                                        value = capitalizeFirstLetter(value); // fallback with formatting
+                                                                    }
+                                                                }
+
                                                                 if (isMobileView) {
                                                                     return (
                                                                         <div className="table-row">
-                                                                            <span className="label">Rasied by</span>
-                                                                            <span className="data">{capitalizeFirstLetter(row.created_type) || 'NA'}</span>
+                                                                            <span className="label">Raised by</span>
+                                                                            <span className="data">{value}</span>
                                                                         </div>
                                                                     );
                                                                 } else {
-                                                                    return capitalizeFirstLetter(row.created_type) || 'NA'; // or return an empty string, or a different JSX element
+                                                                    return value;
                                                                 }
                                                             },
                                                         },
@@ -3745,13 +3950,13 @@ const sortData = (data: any[], column: string, direction: "asc" | "desc") => {
                                                             sortable: true,
                                                             render: (row) => {
                                                                 const isMobileView = window.innerWidth <= 768;
-                                                                const spocname = ()=>{
-                                                                    if(row.created_type =='spoc' || row.created_type =="Spoc"){
-                                                                     return <span>{row.user_name}</span>
-                                                                    }else{
-                                                                     return <span>NA</span>
+                                                                const spocname = () => {
+                                                                    if (row.created_type == 'spoc' || row.created_type == 'Spoc') {
+                                                                        return <span>{row.user_name}</span>;
+                                                                    } else {
+                                                                        return <span>NA</span>;
                                                                     }
-                                                                   }
+                                                                };
                                                                 if (isMobileView) {
                                                                     return (
                                                                         <div className="table-row">
@@ -3765,21 +3970,24 @@ const sortData = (data: any[], column: string, direction: "asc" | "desc") => {
                                                             },
                                                         },
                                                         {
-                                                            accessor: 'passenger_details', title: 'Guest(s)', sortable: true, render: (row) => {
-                                                              const isMobileView = window.innerWidth <= 768;
-                                                              const passengerDetails = replaceBrTag(row.passenger_details);
-                                                              if (isMobileView) {
-                                                                return (
-                                                                  <div className="table-row">
-                                                                    <span className="label">Guest(s)</span>
-                                                                    <span className="data" dangerouslySetInnerHTML={{ __html: passengerDetails }}></span>
-                                                                  </div>
-                                                                );
-                                                              } else {
-                                                                return <span dangerouslySetInnerHTML={{ __html: passengerDetails }}></span>; // or return an empty string, or a different JSX element
-                                                              }
+                                                            accessor: 'passenger_details',
+                                                            title: 'Guest(s)',
+                                                            sortable: true,
+                                                            render: (row) => {
+                                                                const isMobileView = window.innerWidth <= 768;
+                                                                const passengerDetails = replaceBrTag(row.passenger_details);
+                                                                if (isMobileView) {
+                                                                    return (
+                                                                        <div className="table-row">
+                                                                            <span className="label">Guest(s)</span>
+                                                                            <span className="data" dangerouslySetInnerHTML={{ __html: passengerDetails }}></span>
+                                                                        </div>
+                                                                    );
+                                                                } else {
+                                                                    return <span dangerouslySetInnerHTML={{ __html: passengerDetails }}></span>; // or return an empty string, or a different JSX element
+                                                                }
                                                             },
-                                                          },
+                                                        },
                                                         {
                                                             accessor: 'city',
                                                             title: 'Location',
@@ -3974,7 +4182,13 @@ const sortData = (data: any[], column: string, direction: "asc" | "desc") => {
                                                         </button>
                                                     </div> */}
 
-                                                <input type="text" className="form-input w-full shadow search-width" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
+                                                <input
+                                                    type="text"
+                                                    className="form-input w-full shadow search-width"
+                                                    placeholder="Search..."
+                                                    value={search}
+                                                    onChange={(e) => setSearch(e.target.value)}
+                                                />
                                             </div>
                                         </div>
                                         {loading ? ( // Display loader if loading state is true
@@ -3983,9 +4197,9 @@ const sortData = (data: any[], column: string, direction: "asc" | "desc") => {
                                             </div>
                                         ) : (
                                             <div className="datatables pt-0 bg-white dark:bg-[#191e3a]">
-                                            <DataTable
-                                                highlightOnHover
-                                                className="responsive-table whitespace-nowrap shadow-md table-striped table-hover table-bordered table-compact
+                                                <DataTable
+                                                    highlightOnHover
+                                                    className="responsive-table whitespace-nowrap shadow-md table-striped table-hover table-bordered table-compact
                                                            border border-gray-300 dark:border-[#2c365d] rounded-sm overflow-hidden"
                                                     records={unbilledrecordsData}
                                                     columns={[
@@ -3999,35 +4213,56 @@ const sortData = (data: any[], column: string, direction: "asc" | "desc") => {
                                                                     return (
                                                                         <div className="table-row">
                                                                             <span className="label">Booking ID </span>
-                                                                            <span className="data "> {' '}
+                                                                            <span className="data ">
+                                                                                {' '}
                                                                                 <a className=" cursor-pointer hover:underline color-text" onClick={() => handleActionClick(rowData)}>
                                                                                     {rowData.reference_no}
-                                                                                </a></span>
+                                                                                </a>
+                                                                            </span>
                                                                         </div>
                                                                     );
                                                                 } else {
-                                                                    return <span className="data "> {' '}
-                                                                        <a className=" cursor-pointer hover:underline color-text" onClick={() => handleActionClick(rowData)}>
-                                                                            {rowData.reference_no}
-                                                                        </a></span>; // or return an empty string, or a different JSX element
+                                                                    return (
+                                                                        <span className="data ">
+                                                                            {' '}
+                                                                            <a className=" cursor-pointer hover:underline color-text" onClick={() => handleActionClick(rowData)}>
+                                                                                {rowData.reference_no}
+                                                                            </a>
+                                                                        </span>
+                                                                    ); // or return an empty string, or a different JSX element
                                                                 }
                                                             },
                                                         },
                                                         {
                                                             accessor: 'created_type',
-                                                            title: 'Raised by ',
+                                                            title: 'Raised by',
                                                             sortable: true,
                                                             render: (row) => {
-                                                                const isMobileView = window.innerWidth <= 768; // adjust the breakpoint value as needed
+                                                                const isMobileView = window.innerWidth <= 768;
+                                                                let value = row.created_type || 'NA';
+
+                                                                if (typeof value === 'string') {
+                                                                    const lowerValue = value.toLowerCase();
+                                                                    if (lowerValue === 'taxivaxi') {
+                                                                        value = 'Cotrav (offline)';
+                                                                    } else if (lowerValue === 'employee') {
+                                                                        value = 'Employee (online)';
+                                                                    } else if (lowerValue === 'spoc') {
+                                                                        value = 'Spoc (online)';
+                                                                    } else {
+                                                                        value = capitalizeFirstLetter(value); // fallback with formatting
+                                                                    }
+                                                                }
+
                                                                 if (isMobileView) {
                                                                     return (
                                                                         <div className="table-row">
-                                                                            <span className="label">Rasied by</span>
-                                                                            <span className="data">{capitalizeFirstLetter(row.created_type) || 'NA'}</span>
+                                                                            <span className="label">Raised by</span>
+                                                                            <span className="data">{value}</span>
                                                                         </div>
                                                                     );
                                                                 } else {
-                                                                    return capitalizeFirstLetter(row.created_type) || 'NA'; // or return an empty string, or a different JSX element
+                                                                    return value;
                                                                 }
                                                             },
                                                         },
@@ -4038,13 +4273,13 @@ const sortData = (data: any[], column: string, direction: "asc" | "desc") => {
                                                             sortable: true,
                                                             render: (row) => {
                                                                 const isMobileView = window.innerWidth <= 768;
-                                                                const spocname = ()=>{
-                                                                    if(row.created_type =='spoc' || row.created_type =="Spoc"){
-                                                                     return <span>{row.user_name}</span>
-                                                                    }else{
-                                                                     return <span>NA</span>
+                                                                const spocname = () => {
+                                                                    if (row.created_type == 'spoc' || row.created_type == 'Spoc') {
+                                                                        return <span>{row.user_name}</span>;
+                                                                    } else {
+                                                                        return <span>NA</span>;
                                                                     }
-                                                                   }
+                                                                };
                                                                 if (isMobileView) {
                                                                     return (
                                                                         <div className="table-row">
@@ -4058,21 +4293,24 @@ const sortData = (data: any[], column: string, direction: "asc" | "desc") => {
                                                             },
                                                         },
                                                         {
-                                                            accessor: 'passenger_details', title: 'Guest(s)', sortable: true, render: (row) => {
-                                                              const isMobileView = window.innerWidth <= 768;
-                                                              const passengerDetails = replaceBrTag(row.passenger_details);
-                                                              if (isMobileView) {
-                                                                return (
-                                                                  <div className="table-row">
-                                                                    <span className="label">Guest(s)</span>
-                                                                    <span className="data" dangerouslySetInnerHTML={{ __html: passengerDetails }}></span>
-                                                                  </div>
-                                                                );
-                                                              } else {
-                                                                return <span dangerouslySetInnerHTML={{ __html: passengerDetails }}></span>; // or return an empty string, or a different JSX element
-                                                              }
+                                                            accessor: 'passenger_details',
+                                                            title: 'Guest(s)',
+                                                            sortable: true,
+                                                            render: (row) => {
+                                                                const isMobileView = window.innerWidth <= 768;
+                                                                const passengerDetails = replaceBrTag(row.passenger_details);
+                                                                if (isMobileView) {
+                                                                    return (
+                                                                        <div className="table-row">
+                                                                            <span className="label">Guest(s)</span>
+                                                                            <span className="data" dangerouslySetInnerHTML={{ __html: passengerDetails }}></span>
+                                                                        </div>
+                                                                    );
+                                                                } else {
+                                                                    return <span dangerouslySetInnerHTML={{ __html: passengerDetails }}></span>; // or return an empty string, or a different JSX element
+                                                                }
                                                             },
-                                                          },
+                                                        },
                                                         {
                                                             accessor: 'city',
                                                             title: 'Location',
@@ -4286,7 +4524,13 @@ const sortData = (data: any[], column: string, direction: "asc" | "desc") => {
                                                         </button>
                                                     </div> */}
 
-                                                <input type="text" className="form-input w-full shadow search-width" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
+                                                <input
+                                                    type="text"
+                                                    className="form-input w-full shadow search-width"
+                                                    placeholder="Search..."
+                                                    value={search}
+                                                    onChange={(e) => setSearch(e.target.value)}
+                                                />
                                             </div>
                                         </div>
                                         {loading ? ( // Display loader if loading state is true
@@ -4295,9 +4539,9 @@ const sortData = (data: any[], column: string, direction: "asc" | "desc") => {
                                             </div>
                                         ) : (
                                             <div className="datatables pt-0 bg-white dark:bg-[#191e3a]">
-                                            <DataTable
-                                                highlightOnHover
-                                                className="responsive-table whitespace-nowrap shadow-md table-striped table-hover table-bordered table-compact
+                                                <DataTable
+                                                    highlightOnHover
+                                                    className="responsive-table whitespace-nowrap shadow-md table-striped table-hover table-bordered table-compact
                                                            border border-gray-300 dark:border-[#2c365d] rounded-sm overflow-hidden"
                                                     records={pendingrecordsData}
                                                     columns={[
@@ -4311,35 +4555,56 @@ const sortData = (data: any[], column: string, direction: "asc" | "desc") => {
                                                                     return (
                                                                         <div className="table-row">
                                                                             <span className="label">Booking ID </span>
-                                                                            <span className="data "> {' '}
+                                                                            <span className="data ">
+                                                                                {' '}
                                                                                 <a className=" cursor-pointer hover:underline color-text" onClick={() => handleActionClick(rowData)}>
                                                                                     {rowData.reference_no}
-                                                                                </a></span>
+                                                                                </a>
+                                                                            </span>
                                                                         </div>
                                                                     );
                                                                 } else {
-                                                                    return <span className="data "> {' '}
-                                                                        <a className=" cursor-pointer hover:underline color-text" onClick={() => handleActionClick(rowData)}>
-                                                                            {rowData.reference_no}
-                                                                        </a></span>; // or return an empty string, or a different JSX element
+                                                                    return (
+                                                                        <span className="data ">
+                                                                            {' '}
+                                                                            <a className=" cursor-pointer hover:underline color-text" onClick={() => handleActionClick(rowData)}>
+                                                                                {rowData.reference_no}
+                                                                            </a>
+                                                                        </span>
+                                                                    ); // or return an empty string, or a different JSX element
                                                                 }
                                                             },
                                                         },
                                                         {
                                                             accessor: 'created_type',
-                                                            title: 'Raised by ',
+                                                            title: 'Raised by',
                                                             sortable: true,
                                                             render: (row) => {
-                                                                const isMobileView = window.innerWidth <= 768; // adjust the breakpoint value as needed
+                                                                const isMobileView = window.innerWidth <= 768;
+                                                                let value = row.created_type || 'NA';
+
+                                                                if (typeof value === 'string') {
+                                                                    const lowerValue = value.toLowerCase();
+                                                                    if (lowerValue === 'taxivaxi') {
+                                                                        value = 'Cotrav (offline)';
+                                                                    } else if (lowerValue === 'employee') {
+                                                                        value = 'Employee (online)';
+                                                                    } else if (lowerValue === 'spoc') {
+                                                                        value = 'Spoc (online)';
+                                                                    } else {
+                                                                        value = capitalizeFirstLetter(value); // fallback with formatting
+                                                                    }
+                                                                }
+
                                                                 if (isMobileView) {
                                                                     return (
                                                                         <div className="table-row">
-                                                                            <span className="label">Rasied by</span>
-                                                                            <span className="data">{capitalizeFirstLetter(row.created_type) || 'NA'}</span>
+                                                                            <span className="label">Raised by</span>
+                                                                            <span className="data">{value}</span>
                                                                         </div>
                                                                     );
                                                                 } else {
-                                                                    return capitalizeFirstLetter(row.created_type) || 'NA'; // or return an empty string, or a different JSX element
+                                                                    return value;
                                                                 }
                                                             },
                                                         },
@@ -4350,13 +4615,13 @@ const sortData = (data: any[], column: string, direction: "asc" | "desc") => {
                                                             sortable: true,
                                                             render: (row) => {
                                                                 const isMobileView = window.innerWidth <= 768;
-                                                                const spocname = ()=>{
-                                                                    if(row.created_type =='spoc' || row.created_type =="Spoc"){
-                                                                     return <span>{row.user_name}</span>
-                                                                    }else{
-                                                                     return <span>NA</span>
+                                                                const spocname = () => {
+                                                                    if (row.created_type == 'spoc' || row.created_type == 'Spoc') {
+                                                                        return <span>{row.user_name}</span>;
+                                                                    } else {
+                                                                        return <span>NA</span>;
                                                                     }
-                                                                   }
+                                                                };
                                                                 if (isMobileView) {
                                                                     return (
                                                                         <div className="table-row">
@@ -4370,21 +4635,24 @@ const sortData = (data: any[], column: string, direction: "asc" | "desc") => {
                                                             },
                                                         },
                                                         {
-                                                            accessor: 'passenger_details', title: 'Guest(s)', sortable: true, render: (row) => {
-                                                              const isMobileView = window.innerWidth <= 768;
-                                                              const passengerDetails = replaceBrTag(row.passenger_details);
-                                                              if (isMobileView) {
-                                                                return (
-                                                                  <div className="table-row">
-                                                                    <span className="label">Guest(s)</span>
-                                                                    <span className="data" dangerouslySetInnerHTML={{ __html: passengerDetails }}></span>
-                                                                  </div>
-                                                                );
-                                                              } else {
-                                                                return <span dangerouslySetInnerHTML={{ __html: passengerDetails }}></span>; // or return an empty string, or a different JSX element
-                                                              }
+                                                            accessor: 'passenger_details',
+                                                            title: 'Guest(s)',
+                                                            sortable: true,
+                                                            render: (row) => {
+                                                                const isMobileView = window.innerWidth <= 768;
+                                                                const passengerDetails = replaceBrTag(row.passenger_details);
+                                                                if (isMobileView) {
+                                                                    return (
+                                                                        <div className="table-row">
+                                                                            <span className="label">Guest(s)</span>
+                                                                            <span className="data" dangerouslySetInnerHTML={{ __html: passengerDetails }}></span>
+                                                                        </div>
+                                                                    );
+                                                                } else {
+                                                                    return <span dangerouslySetInnerHTML={{ __html: passengerDetails }}></span>; // or return an empty string, or a different JSX element
+                                                                }
                                                             },
-                                                          },
+                                                        },
                                                         {
                                                             accessor: 'city',
                                                             title: 'Location',
@@ -4597,7 +4865,13 @@ const sortData = (data: any[], column: string, direction: "asc" | "desc") => {
                                                         </button>
                                                     </div> */}
 
-                                                <input type="text" className="form-input w-full shadow search-width" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
+                                                <input
+                                                    type="text"
+                                                    className="form-input w-full shadow search-width"
+                                                    placeholder="Search..."
+                                                    value={search}
+                                                    onChange={(e) => setSearch(e.target.value)}
+                                                />
                                             </div>
                                         </div>
                                         {loading ? ( // Display loader if loading state is true
@@ -4606,9 +4880,9 @@ const sortData = (data: any[], column: string, direction: "asc" | "desc") => {
                                             </div>
                                         ) : (
                                             <div className="datatables pt-0 bg-white dark:bg-[#191e3a]">
-                                            <DataTable
-                                                highlightOnHover
-                                                className="responsive-table whitespace-nowrap shadow-md table-striped table-hover table-bordered table-compact
+                                                <DataTable
+                                                    highlightOnHover
+                                                    className="responsive-table whitespace-nowrap shadow-md table-striped table-hover table-bordered table-compact
                                                            border border-gray-300 dark:border-[#2c365d] rounded-sm overflow-hidden"
                                                     records={billunpaidrecordsData}
                                                     columns={[
@@ -4622,17 +4896,23 @@ const sortData = (data: any[], column: string, direction: "asc" | "desc") => {
                                                                     return (
                                                                         <div className="table-row">
                                                                             <span className="label">Booking ID </span>
-                                                                            <span className="data "> {' '}
+                                                                            <span className="data ">
+                                                                                {' '}
                                                                                 <a className=" cursor-pointer hover:underline color-text" onClick={() => handleActionClick(rowData)}>
                                                                                     {rowData.reference_no}
-                                                                                </a></span>
+                                                                                </a>
+                                                                            </span>
                                                                         </div>
                                                                     );
                                                                 } else {
-                                                                    return <span className="data "> {' '}
-                                                                        <a className=" cursor-pointer hover:underline color-text" onClick={() => handleActionClick(rowData)}>
-                                                                            {rowData.reference_no}
-                                                                        </a></span>; // or return an empty string, or a different JSX element
+                                                                    return (
+                                                                        <span className="data ">
+                                                                            {' '}
+                                                                            <a className=" cursor-pointer hover:underline color-text" onClick={() => handleActionClick(rowData)}>
+                                                                                {rowData.reference_no}
+                                                                            </a>
+                                                                        </span>
+                                                                    ); // or return an empty string, or a different JSX element
                                                                 }
                                                             },
                                                         },
@@ -4662,19 +4942,34 @@ const sortData = (data: any[], column: string, direction: "asc" | "desc") => {
                                                         },
                                                         {
                                                             accessor: 'created_type',
-                                                            title: 'Raised by ',
+                                                            title: 'Raised by',
                                                             sortable: true,
                                                             render: (row) => {
-                                                                const isMobileView = window.innerWidth <= 768; // adjust the breakpoint value as needed
+                                                                const isMobileView = window.innerWidth <= 768;
+                                                                let value = row.created_type || 'NA';
+
+                                                                if (typeof value === 'string') {
+                                                                    const lowerValue = value.toLowerCase();
+                                                                    if (lowerValue === 'taxivaxi') {
+                                                                        value = 'Cotrav (offline)';
+                                                                    } else if (lowerValue === 'employee') {
+                                                                        value = 'Employee (online)';
+                                                                    } else if (lowerValue === 'spoc') {
+                                                                        value = 'Spoc (online)';
+                                                                    } else {
+                                                                        value = capitalizeFirstLetter(value); // fallback with formatting
+                                                                    }
+                                                                }
+
                                                                 if (isMobileView) {
                                                                     return (
                                                                         <div className="table-row">
-                                                                            <span className="label">Rasied by</span>
-                                                                            <span className="data">{capitalizeFirstLetter(row.created_type) || 'NA'}</span>
+                                                                            <span className="label">Raised by</span>
+                                                                            <span className="data">{value}</span>
                                                                         </div>
                                                                     );
                                                                 } else {
-                                                                    return capitalizeFirstLetter(row.created_type) || 'NA'; // or return an empty string, or a different JSX element
+                                                                    return value;
                                                                 }
                                                             },
                                                         },
@@ -4685,13 +4980,13 @@ const sortData = (data: any[], column: string, direction: "asc" | "desc") => {
                                                             sortable: true,
                                                             render: (row) => {
                                                                 const isMobileView = window.innerWidth <= 768;
-                                                                const spocname = ()=>{
-                                                                    if(row.created_type =='spoc' || row.created_type =="Spoc"){
-                                                                     return <span>{row.user_name}</span>
-                                                                    }else{
-                                                                     return <span>NA</span>
+                                                                const spocname = () => {
+                                                                    if (row.created_type == 'spoc' || row.created_type == 'Spoc') {
+                                                                        return <span>{row.user_name}</span>;
+                                                                    } else {
+                                                                        return <span>NA</span>;
                                                                     }
-                                                                   }
+                                                                };
                                                                 if (isMobileView) {
                                                                     return (
                                                                         <div className="table-row">
@@ -4705,21 +5000,24 @@ const sortData = (data: any[], column: string, direction: "asc" | "desc") => {
                                                             },
                                                         },
                                                         {
-                                                            accessor: 'passenger_details', title: 'Guest(s)', sortable: true, render: (row) => {
-                                                              const isMobileView = window.innerWidth <= 768;
-                                                              const passengerDetails = replaceBrTag(row.passenger_details);
-                                                              if (isMobileView) {
-                                                                return (
-                                                                  <div className="table-row">
-                                                                    <span className="label">Guest(s)</span>
-                                                                    <span className="data" dangerouslySetInnerHTML={{ __html: passengerDetails }}></span>
-                                                                  </div>
-                                                                );
-                                                              } else {
-                                                                return <span dangerouslySetInnerHTML={{ __html: passengerDetails }}></span>; // or return an empty string, or a different JSX element
-                                                              }
+                                                            accessor: 'passenger_details',
+                                                            title: 'Guest(s)',
+                                                            sortable: true,
+                                                            render: (row) => {
+                                                                const isMobileView = window.innerWidth <= 768;
+                                                                const passengerDetails = replaceBrTag(row.passenger_details);
+                                                                if (isMobileView) {
+                                                                    return (
+                                                                        <div className="table-row">
+                                                                            <span className="label">Guest(s)</span>
+                                                                            <span className="data" dangerouslySetInnerHTML={{ __html: passengerDetails }}></span>
+                                                                        </div>
+                                                                    );
+                                                                } else {
+                                                                    return <span dangerouslySetInnerHTML={{ __html: passengerDetails }}></span>; // or return an empty string, or a different JSX element
+                                                                }
                                                             },
-                                                          },
+                                                        },
                                                         {
                                                             accessor: 'city',
                                                             title: 'Location',
@@ -4862,7 +5160,13 @@ const sortData = (data: any[], column: string, direction: "asc" | "desc") => {
                                                         </button>
                                                     </div> */}
 
-                                                <input type="text" className="form-input w-full shadow search-width" placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
+                                                <input
+                                                    type="text"
+                                                    className="form-input w-full shadow search-width"
+                                                    placeholder="Search..."
+                                                    value={search}
+                                                    onChange={(e) => setSearch(e.target.value)}
+                                                />
                                             </div>
                                         </div>
                                         {loading ? ( // Display loader if loading state is true
@@ -4871,9 +5175,9 @@ const sortData = (data: any[], column: string, direction: "asc" | "desc") => {
                                             </div>
                                         ) : (
                                             <div className="datatables pt-0 bg-white dark:bg-[#191e3a]">
-                                            <DataTable
-                                                highlightOnHover
-                                                className="responsive-table whitespace-nowrap shadow-md table-striped table-hover table-bordered table-compact
+                                                <DataTable
+                                                    highlightOnHover
+                                                    className="responsive-table whitespace-nowrap shadow-md table-striped table-hover table-bordered table-compact
                                                            border border-gray-300 dark:border-[#2c365d] rounded-sm overflow-hidden"
                                                     records={billpaidrecordsData}
                                                     columns={[
@@ -4887,17 +5191,23 @@ const sortData = (data: any[], column: string, direction: "asc" | "desc") => {
                                                                     return (
                                                                         <div className="table-row">
                                                                             <span className="label">Booking ID </span>
-                                                                            <span className="data "> {' '}
+                                                                            <span className="data ">
+                                                                                {' '}
                                                                                 <a className=" cursor-pointer hover:underline color-text" onClick={() => handleActionClick(rowData)}>
                                                                                     {rowData.reference_no}
-                                                                                </a></span>
+                                                                                </a>
+                                                                            </span>
                                                                         </div>
                                                                     );
                                                                 } else {
-                                                                    return <span className="data "> {' '}
-                                                                        <a className=" cursor-pointer hover:underline color-text" onClick={() => handleActionClick(rowData)}>
-                                                                            {rowData.reference_no}
-                                                                        </a></span>; // or return an empty string, or a different JSX element
+                                                                    return (
+                                                                        <span className="data ">
+                                                                            {' '}
+                                                                            <a className=" cursor-pointer hover:underline color-text" onClick={() => handleActionClick(rowData)}>
+                                                                                {rowData.reference_no}
+                                                                            </a>
+                                                                        </span>
+                                                                    ); // or return an empty string, or a different JSX element
                                                                 }
                                                             },
                                                         },
@@ -4927,19 +5237,34 @@ const sortData = (data: any[], column: string, direction: "asc" | "desc") => {
                                                         },
                                                         {
                                                             accessor: 'created_type',
-                                                            title: 'Raised by ',
+                                                            title: 'Raised by',
                                                             sortable: true,
                                                             render: (row) => {
-                                                                const isMobileView = window.innerWidth <= 768; // adjust the breakpoint value as needed
+                                                                const isMobileView = window.innerWidth <= 768;
+                                                                let value = row.created_type || 'NA';
+
+                                                                if (typeof value === 'string') {
+                                                                    const lowerValue = value.toLowerCase();
+                                                                    if (lowerValue === 'taxivaxi') {
+                                                                        value = 'Cotrav (offline)';
+                                                                    } else if (lowerValue === 'employee') {
+                                                                        value = 'Employee (online)';
+                                                                    } else if (lowerValue === 'spoc') {
+                                                                        value = 'Spoc (online)';
+                                                                    } else {
+                                                                        value = capitalizeFirstLetter(value); // fallback with formatting
+                                                                    }
+                                                                }
+
                                                                 if (isMobileView) {
                                                                     return (
                                                                         <div className="table-row">
-                                                                            <span className="label">Rasied by</span>
-                                                                            <span className="data">{capitalizeFirstLetter(row.created_type) || 'NA'}</span>
+                                                                            <span className="label">Raised by</span>
+                                                                            <span className="data">{value}</span>
                                                                         </div>
                                                                     );
                                                                 } else {
-                                                                    return capitalizeFirstLetter(row.created_type) || 'NA'; // or return an empty string, or a different JSX element
+                                                                    return value;
                                                                 }
                                                             },
                                                         },
@@ -4950,13 +5275,13 @@ const sortData = (data: any[], column: string, direction: "asc" | "desc") => {
                                                             sortable: true,
                                                             render: (row) => {
                                                                 const isMobileView = window.innerWidth <= 768;
-                                                                const spocname = ()=>{
-                                                                    if(row.created_type =='spoc' || row.created_type =="Spoc"){
-                                                                     return <span>{row.user_name}</span>
-                                                                    }else{
-                                                                     return <span>NA</span>
+                                                                const spocname = () => {
+                                                                    if (row.created_type == 'spoc' || row.created_type == 'Spoc') {
+                                                                        return <span>{row.user_name}</span>;
+                                                                    } else {
+                                                                        return <span>NA</span>;
                                                                     }
-                                                                   }
+                                                                };
                                                                 if (isMobileView) {
                                                                     return (
                                                                         <div className="table-row">
@@ -4970,21 +5295,24 @@ const sortData = (data: any[], column: string, direction: "asc" | "desc") => {
                                                             },
                                                         },
                                                         {
-                                                            accessor: 'passenger_details', title: 'Guest(s)', sortable: true, render: (row) => {
-                                                              const isMobileView = window.innerWidth <= 768;
-                                                              const passengerDetails = replaceBrTag(row.passenger_details);
-                                                              if (isMobileView) {
-                                                                return (
-                                                                  <div className="table-row">
-                                                                    <span className="label">Guest(s)</span>
-                                                                    <span className="data" dangerouslySetInnerHTML={{ __html: passengerDetails }}></span>
-                                                                  </div>
-                                                                );
-                                                              } else {
-                                                                return <span dangerouslySetInnerHTML={{ __html: passengerDetails }}></span>; // or return an empty string, or a different JSX element
-                                                              }
+                                                            accessor: 'passenger_details',
+                                                            title: 'Guest(s)',
+                                                            sortable: true,
+                                                            render: (row) => {
+                                                                const isMobileView = window.innerWidth <= 768;
+                                                                const passengerDetails = replaceBrTag(row.passenger_details);
+                                                                if (isMobileView) {
+                                                                    return (
+                                                                        <div className="table-row">
+                                                                            <span className="label">Guest(s)</span>
+                                                                            <span className="data" dangerouslySetInnerHTML={{ __html: passengerDetails }}></span>
+                                                                        </div>
+                                                                    );
+                                                                } else {
+                                                                    return <span dangerouslySetInnerHTML={{ __html: passengerDetails }}></span>; // or return an empty string, or a different JSX element
+                                                                }
                                                             },
-                                                          },
+                                                        },
                                                         {
                                                             accessor: 'city',
                                                             title: 'Location',

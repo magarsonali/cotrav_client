@@ -655,7 +655,7 @@ const AddHotelBookings: React.FC = () => {
                     const send_sms = '1';
                     const send_email = '1';
                     // const token ='f1f3402b6adbcf051f458ade9733abbd';
-                    const user_type = 'Employee';
+                    const user_type = 'Employee (online)';
                     const is_cotrav_taxivaxi = '1';
 
                     const formData = new URLSearchParams();
@@ -728,7 +728,7 @@ const AddHotelBookings: React.FC = () => {
                     const send_sms = '1';
                     const send_email = '1';
                     const is_cotrav_taxivaxi = '1';
-                    const user_type = 'Employee';
+                    const user_type = 'Employee (online)';
                     const formData = new URLSearchParams();
                     formData.append('access_token', access_token);
                     formData.append('has_single_employee', '1');
