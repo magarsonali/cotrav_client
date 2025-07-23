@@ -75,8 +75,8 @@ interface RatingWithFeedbackProps {
     feedbacks: Feedback[];
 }
 type SelectedData = {
-  rowData: RowData;
-  type: string;
+    rowData: RowData;
+    type: string;
 };
 
 const Invoice: React.FC = () => {
@@ -88,21 +88,21 @@ const Invoice: React.FC = () => {
         dispatch(setPageTitle('Invoice'));
     }, [dispatch]);
 
-  const monthNames = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+    const monthNames = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 
-const currentDate = new Date();
-const currentMonth = currentDate.getMonth(); 
-const startMonth = 3; 
+    const currentDate = new Date();
+    const currentMonth = currentDate.getMonth();
+    const startMonth = 3;
 
-const months = useMemo(() => {
-    const list = [];
-    for (let m = startMonth; m < currentMonth; m++) {
-        list.push({ name: monthNames[m], index: m });
-    }
-    return list;
-}, [currentMonth]);
+    const months = useMemo(() => {
+        const list = [];
+        for (let m = startMonth; m < currentMonth; m++) {
+            list.push({ name: monthNames[m], index: m });
+        }
+        return list;
+    }, [currentMonth]);
 
-const defaultMonthIndex = months.length - 1;
+    const defaultMonthIndex = months.length - 1;
 
     const [flightMonthIndex, setFlightMonthIndex] = useState(defaultMonthIndex);
     const [taxiMonthIndex, setTaxiMonthIndex] = useState(defaultMonthIndex);
@@ -110,7 +110,6 @@ const defaultMonthIndex = months.length - 1;
     const [busMonthIndex, setBusMonthIndex] = useState(defaultMonthIndex);
     const [hotelMonthIndex, setHotelMonthIndex] = useState(defaultMonthIndex);
     const [selectedTabIndex, setSelectedTabIndex] = useState(0);
-    
 
     const isRtl = useSelector((state: IRootState) => state.themeConfig.rtlClass === 'rtl');
 
@@ -168,19 +167,19 @@ const defaultMonthIndex = months.length - 1;
 
     const currentRole = localStorage.getItem('currentRole');
     const has_admin_approve = localStorage.getItem(`${currentRole}_has_admin_approve`) || '';
-     const storedThemeColor=localStorage.getItem(`${currentRole}_colors`);
+    const storedThemeColor = localStorage.getItem(`${currentRole}_colors`);
     const defaultFont = 'Nunito, sans-serif';
     const font_family = localStorage.getItem(`${currentRole}_fontfamily`) || defaultFont;
-  if (storedThemeColor) {
-    const themeColor = JSON.parse(storedThemeColor);
-    document.documentElement.style.setProperty('--variable--body--maincolor', themeColor.Body["main color"]);
-    document.documentElement.style.setProperty('--variable--body--text2', themeColor.Body["textColor2"]);
-    document.documentElement.style.setProperty('--variable--body--hovercolor', themeColor.Body["Hover-color"]);
-        document.documentElement.style.setProperty('--variable--fontFamily',font_family);
-  }
+    if (storedThemeColor) {
+        const themeColor = JSON.parse(storedThemeColor);
+        document.documentElement.style.setProperty('--variable--body--maincolor', themeColor.Body['main color']);
+        document.documentElement.style.setProperty('--variable--body--text2', themeColor.Body['textColor2']);
+        document.documentElement.style.setProperty('--variable--body--hovercolor', themeColor.Body['Hover-color']);
+        document.documentElement.style.setProperty('--variable--fontFamily', font_family);
+    }
     useEffect(() => {
-        const selectedMonth = months[selectedTabIndex]; // should be June initially
-        if (selectedMonth) {
+        if (months.length > 0) {
+            const selectedMonth = months[defaultMonthIndex]; // ← index = 5
             callFlightApiWithMonthYear(selectedMonth.index, currentDate.getFullYear());
         }
     }, [months]);
@@ -188,6 +187,7 @@ const defaultMonthIndex = months.length - 1;
     const callFlightApiWithMonthYear = async (month: number, year: number) => {
         const formattedMonth = String(month + 1).padStart(2, '0'); // month + 1 to get 1-based month
         const formattedYear = year.toString();
+        // console.log(formattedMonth);
 
         if (access_token) {
             const formData = new URLSearchParams();
@@ -209,22 +209,30 @@ const defaultMonthIndex = months.length - 1;
                 const responseData = await response.json();
                 const data = responseData.response;
 
-                const pendingBookings = data.Bookings.filter((booking: any) => booking.booking_type === 'pending_admin_approval');
-                if (Array.isArray(pendingBookings)) {
+                if (responseData.success === '1' && Array.isArray(data.Bookings)) {
+                    const pendingBookings = data.Bookings.filter((booking: any) => booking.booking_type === 'pending_admin_approval');
                     setfilghtPendingRecords(pendingBookings);
                     setfilghtPendingRecordsData(pendingBookings.slice(0, pageSize));
+                } else {
+                    setfilghtPendingRecords([]); // Reset state when no data found
+                    setfilghtPendingRecordsData([]);
                 }
 
-                const clearBookings = data.Bookings.filter((booking: any) => booking.booking_type === 'cleared_for_billing');
-                if (Array.isArray(clearBookings)) {
+                if (responseData.success === '1' && Array.isArray(data.Bookings)) {
+                    const clearBookings = data.Bookings.filter((booking: any) => booking.booking_type === 'cleared_for_billing');
                     setFightClearedRecords(clearBookings);
                     setFightClearedRecordsData(clearBookings.slice(0, pageSize));
+                } else {
+                    setFightClearedRecords([]); // Reset state when no data found
+                    setFightClearedRecordsData([]);
                 }
-
-                const Bookings = data.Bookings.filter((booking: any) => booking.booking_type === 'pending_correction');
-                if (Array.isArray(Bookings)) {
+                if (responseData.success === '1' && Array.isArray(data.Bookings)) {
+                    const Bookings = data.Bookings.filter((booking: any) => booking.booking_type === 'pending_correction');
                     setflightCorreactionRecords(Bookings);
                     setflightCorreactionRecordsData(Bookings.slice(0, pageSize));
+                } else {
+                    setflightCorreactionRecords([]); // Reset state when no data found
+                    setflightCorreactionRecordsData([]);
                 }
 
                 setLoading(false);
@@ -236,16 +244,18 @@ const defaultMonthIndex = months.length - 1;
     };
 
     useEffect(() => {
-        const selectedMonth = months[selectedTabIndex]; // should be June initially
-        if (selectedMonth) {
+        if (months.length > 0) {
+            const selectedMonth = months[defaultMonthIndex]; // ← index = 5
             callTaxiApiWithMonthYear(selectedMonth.index, currentDate.getFullYear());
         }
     }, [months]);
+
     const callTaxiApiWithMonthYear = async (month: number, year: number) => {
         try {
             setLoading(true); // Set loading state to true while fetching data
             const formattedMonth = String(month + 1).padStart(2, '0'); // month + 1 to get 1-based month
             const formattedYear = year.toString();
+            // console.log(formattedMonth);
 
             if (access_token) {
                 const formData = new URLSearchParams();
@@ -263,34 +273,34 @@ const defaultMonthIndex = months.length - 1;
                 const responseData = await response.json();
                 const data = responseData.response;
 
-                const pendingBookings = data.Bookings.filter((booking: any) => booking.booking_type === 'pending_admin_approval');
-
-                if (Array.isArray(pendingBookings)) {
+                if (responseData.success === '1' && Array.isArray(data.Bookings)) {
+                    const pendingBookings = data.Bookings.filter((booking: any) => booking.booking_type === 'pending_admin_approval');
                     settaxiPendingRecords(pendingBookings);
                     settaxiPendingRecordsData(pendingBookings.slice(0, pageSize));
-                    // const bookingIds = pendingBookings.map((booking: any) => booking.id);
-                    // console.log(bookingIds); // Logs the array of booking IDs
                 } else {
-                    // console.error('Error: Response data is not an array');
+                    settaxiPendingRecords([]); // Reset state when no data found
+                    settaxiPendingRecordsData([]);
+                    console.warn('No pending bookings found or invalid response:', responseData.error);
                 }
 
-                const clearBookings = data.Bookings.filter((booking: any) => booking.booking_type === 'cleared_for_billing');
-
-                // console.log(pendingBookings);
-                if (Array.isArray(clearBookings)) {
+                if (responseData.success === '1' && Array.isArray(data.Bookings)) {
+                    const clearBookings = data.Bookings.filter((booking: any) => booking.booking_type === 'cleared_for_billing');
                     setTaxiClearedRecords(clearBookings);
                     settaxiClearedRecordsData(clearBookings.slice(0, pageSize));
                 } else {
-                    // console.error('Error: Response data is not an array');
+                    setTaxiClearedRecords([]); // Reset state when no data found
+                    settaxiClearedRecordsData([]);
+                    console.warn('No cleared bookings found or invalid response:', responseData.error);
                 }
-                const correctionBookings = data.Bookings.filter((booking: any) => booking.booking_type === 'pending_correction');
 
-                // console.log(correctionBookings);
-                if (Array.isArray(correctionBookings)) {
+                if (responseData.success === '1' && Array.isArray(data.Bookings)) {
+                    const correctionBookings = data.Bookings.filter((booking: any) => booking.booking_type === 'pending_correction');
                     settaxiCorreactionRecords(correctionBookings);
                     settaxiCorreactionRecordsData(correctionBookings.slice(0, pageSize));
                 } else {
-                    // console.error('Error: Response data is not an array');
+                    settaxiCorreactionRecords([]); // Reset state when no data found
+                    settaxiCorreactionRecordsData([]);
+                    console.warn('No cleared bookings found or invalid response:', responseData.error);
                 }
 
                 setLoading(false); // Set loading state to false when data fetching is complete
@@ -301,11 +311,12 @@ const defaultMonthIndex = months.length - 1;
         }
     };
     useEffect(() => {
-        const selectedMonth = months[selectedTabIndex]; // should be June initially
-        if (selectedMonth) {
+        if (months.length > 0) {
+            const selectedMonth = months[defaultMonthIndex]; // ← index = 5
             callTrainApiWithMonthYear(selectedMonth.index, currentDate.getFullYear());
         }
     }, [months]);
+
     const callTrainApiWithMonthYear = async (month: number, year: number) => {
         try {
             setLoading(true); // Set loading state to true while fetching data
@@ -329,34 +340,32 @@ const defaultMonthIndex = months.length - 1;
                 const responseData = await response.json();
                 const data = responseData.response;
 
-                const pendingBookings = data.Bookings.filter((booking: any) => booking.booking_type === 'pending_admin_approval');
-
-                // console.log(pendingBookings);
-                if (Array.isArray(pendingBookings)) {
+                if (responseData.success === '1' && Array.isArray(data.Bookings)) {
+                    const pendingBookings = data.Bookings.filter((booking: any) => booking.booking_type === 'pending_admin_approval');
                     setTrainPendingRecords(pendingBookings);
                     setTrainPendingRecordsData(pendingBookings.slice(0, pageSize));
                 } else {
-                    // console.error('Error: Response data is not an array');
+                    setTrainPendingRecords([]); // Reset state when no data found
+                    setTrainPendingRecordsData([]);
+                    console.warn('No cleared bookings found or invalid response:', responseData.error);
                 }
 
-                const clearBookings = data.Bookings.filter((booking: any) => booking.booking_type === 'cleared_for_billing');
-
-                // console.log(clearBookings);
-                if (Array.isArray(clearBookings)) {
-                    setTrainClearedRecords(clearBookings);
-                    setTrainClearedRecordsData(clearBookings.slice(0, pageSize));
+                if (responseData.success === '1' && Array.isArray(data.Bookings)) {
+                    const clearedBookings = data.Bookings.filter((booking: any) => booking.booking_type === 'cleared_for_billing');
+                    setTrainClearedRecords(clearedBookings);
+                    setTrainClearedRecordsData(clearedBookings.slice(0, pageSize));
                 } else {
-                    // console.error('Error: Response data is not an array');
+                    setTrainClearedRecords([]); // Reset state when no data found
+                    setTrainClearedRecordsData([]);
                 }
 
-                const Bookings = data.Bookings.filter((booking: any) => booking.booking_type === 'pending_correction');
-
-                // console.log(Bookings);
-                if (Array.isArray(Bookings)) {
-                    settrainCorreactionRecords(Bookings);
-                    setTrainCorreactionRecordsData(Bookings.slice(0, pageSize));
+                if (responseData.success === '1' && Array.isArray(data.Bookings)) {
+                    const pendingBookings = data.Bookings.filter((booking: any) => booking.booking_type === 'pending_correction');
+                    settrainCorreactionRecords(pendingBookings);
+                    setTrainCorreactionRecordsData(pendingBookings.slice(0, pageSize));
                 } else {
-                    // console.error('Error: Response data is not an array');
+                    settrainCorreactionRecords([]); // Reset state when no data found
+                    setTrainCorreactionRecordsData([]);
                 }
 
                 setLoading(false); // Set loading state to false when data fetching is complete
@@ -367,11 +376,12 @@ const defaultMonthIndex = months.length - 1;
         }
     };
     useEffect(() => {
-        const selectedMonth = months[selectedTabIndex]; // should be June initially
-        if (selectedMonth) {
+        if (months.length > 0) {
+            const selectedMonth = months[defaultMonthIndex]; // ← index = 5
             callBusApiWithMonthYear(selectedMonth.index, currentDate.getFullYear());
         }
     }, [months]);
+
     const callBusApiWithMonthYear = async (month: number, year: number) => {
         try {
             setLoading(true); // Set loading state to true while fetching data
@@ -395,34 +405,31 @@ const defaultMonthIndex = months.length - 1;
                 const responseData = await response.json();
                 const data = responseData.response;
 
-                const pendingBookings = data.Bookings.filter((booking: any) => booking.booking_type === 'pending_admin_approval');
-
-                // console.log(pendingBookings);
-                if (Array.isArray(pendingBookings)) {
+                if (responseData.success === '1' && Array.isArray(data.Bookings)) {
+                    const pendingBookings = data.Bookings.filter((booking: any) => booking.booking_type === 'pending_admin_approval');
                     setbusPendingRecords(pendingBookings);
                     setbusPendingRecordsData(pendingBookings.slice(0, pageSize));
                 } else {
-                    // console.error('Error: Response data is not an array');
+                    setbusPendingRecords([]); // Reset state when no data found
+                    setbusPendingRecordsData([]);
                 }
 
-                const clearBookings = data.Bookings.filter((booking: any) => booking.booking_type === 'cleared_for_billing');
-
-                // console.log(clearBookings);
-                if (Array.isArray(clearBookings)) {
+                if (responseData.success === '1' && Array.isArray(data.Bookings)) {
+                    const clearBookings = data.Bookings.filter((booking: any) => booking.booking_type === 'cleared_for_billing');
                     setbusClearedRecords(clearBookings);
                     setbusClearedRecordsData(clearBookings.slice(0, pageSize));
                 } else {
-                    // console.error('Error: Response data is not an array');
+                    setbusClearedRecords([]); // Reset state when no data found
+                    setbusClearedRecordsData([]);
                 }
 
-                const Bookings = data.Bookings.filter((booking: any) => booking.booking_type === 'pending_correction');
-
-                // console.log(Bookings);
-                if (Array.isArray(Bookings)) {
+                if (responseData.success === '1' && Array.isArray(data.Bookings)) {
+                    const Bookings = data.Bookings.filter((booking: any) => booking.booking_type === 'pending_correction');
                     setbusCorreactionRecords(Bookings);
                     setbusCorreactionRecordsData(Bookings.slice(0, pageSize));
                 } else {
-                    // console.error('Error: Response data is not an array');
+                    setbusCorreactionRecords([]); // Reset state when no data found
+                    setbusCorreactionRecordsData([]);
                 }
 
                 setLoading(false); // Set loading state to false when data fetching is complete
@@ -433,11 +440,12 @@ const defaultMonthIndex = months.length - 1;
         }
     };
     useEffect(() => {
-        const selectedMonth = months[selectedTabIndex]; // should be June initially
-        if (selectedMonth) {
+        if (months.length > 0) {
+            const selectedMonth = months[defaultMonthIndex]; // ← index = 5
             callHotelApiWithMonthYear(selectedMonth.index, currentDate.getFullYear());
         }
     }, [months]);
+
     const callHotelApiWithMonthYear = async (month: number, year: number) => {
         try {
             setLoading(true); // Set loading state to true while fetching data
@@ -460,35 +468,34 @@ const defaultMonthIndex = months.length - 1;
                 });
                 const responseData = await response.json();
                 const data = responseData.response;
-
-                const pendingBookings = data.Bookings.filter((booking: any) => booking.booking_type === 'pending_admin_approval');
-
-                // console.log(pendingBookings);
-                if (Array.isArray(pendingBookings)) {
+                if (responseData.success === '1' && Array.isArray(data.Bookings)) {
+                    const pendingBookings = data.Bookings.filter((booking: any) => booking.booking_type === 'pending_admin_approval');
                     sethotelPendingRecords(pendingBookings);
                     sethotelPendingRecordsData(pendingBookings.slice(0, pageSize));
                 } else {
-                    // console.error('Error: Response data is not an array');
+                    sethotelPendingRecords([]); // Reset state when no data found
+                    sethotelPendingRecordsData([]);
+                    console.warn('No cleared bookings found or invalid response:', responseData.error);
                 }
 
-                const clearBookings = data.Bookings.filter((booking: any) => booking.booking_type === 'cleared_for_billing');
-
-                // console.log(clearBookings);
-                if (Array.isArray(clearBookings)) {
+                if (responseData.success === '1' && Array.isArray(data.Bookings)) {
+                    const clearBookings = data.Bookings.filter((booking: any) => booking.booking_type === 'cleared_for_billing');
                     sethotelClearedRecords(clearBookings);
                     sethotelClearedRecordsData(clearBookings.slice(0, pageSize));
                 } else {
-                    // console.error('Error: Response data is not an array');
+                    sethotelClearedRecords([]); // Reset state when no data found
+                    sethotelClearedRecordsData([]);
+                    console.warn('No cleared bookings found or invalid response:', responseData.error);
                 }
 
-                const Bookings = data.Bookings.filter((booking: any) => booking.booking_type === 'pending_correction');
-
-                // console.log(Bookings);
-                if (Array.isArray(Bookings)) {
+                if (responseData.success === '1' && Array.isArray(data.Bookings)) {
+                    const Bookings = data.Bookings.filter((booking: any) => booking.booking_type === 'pending_correction');
                     sethotelCorreactionRecords(Bookings);
                     sethotelCorreactionRecordsData(Bookings.slice(0, pageSize));
                 } else {
-                    // console.error('Error: Response data is not an array');
+                    sethotelCorreactionRecords([]); // Reset state when no data found
+                    sethotelCorreactionRecordsData([]);
+                    // console.warn('No cleared bookings found or invalid response:', responseData.error);
                 }
 
                 setLoading(false); // Set loading state to false when data fetching is complete
@@ -544,55 +551,52 @@ const defaultMonthIndex = months.length - 1;
                     customClass: 'sweet-alerts',
                 });
 
-                
+                if (!confirmation.isConfirmed) return;
 
-                    if (!confirmation.isConfirmed) return;
+                let endpoint = '';
+                if (type === 'flight') {
+                    endpoint = `${API_BASE_URL}/flights/adminClearFlightInvoice`;
+                } else if (type === 'taxi') {
+                    endpoint = `${API_BASE_URL}/taxi/adminClearInvoice`;
+                } else if (type === 'train') {
+                    endpoint = `${API_BASE_URL}/trains/adminClearTrainInvoice`;
+                } else if (type === 'bus') {
+                    endpoint = `${API_BASE_URL}/bus/adminClearBusInvoice`;
+                } else if (type === 'hotel') {
+                    endpoint = `${API_BASE_URL}/hotels/adminClearHotelInvoice`;
+                } else {
+                    Swal.fire('Error!', 'Invalid booking type.', 'error');
+                    return;
+                }
 
-                    let endpoint = '';
-                    if (type === 'flight') {
-                        endpoint = `${API_BASE_URL}/flights/adminClearFlightInvoice`;
-                    } else if (type === 'taxi') {
-                        endpoint = `${API_BASE_URL}/taxi/adminClearInvoice`;
-                    } else if (type === 'train') {
-                        endpoint = `${API_BASE_URL}/trains/adminClearTrainInvoice`;
-                    } else if (type === 'bus') {
-                        endpoint = `${API_BASE_URL}/bus/adminClearBusInvoice`;
-                    } else if (type === 'hotel') {
-                        endpoint = `${API_BASE_URL}/hotels/adminClearHotelInvoice`;
-                    } else {
-                        Swal.fire('Error!', 'Invalid booking type.', 'error');
-                        return;
-                    }
+                const response = await fetch(endpoint, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/x-www-form-urlencoded',
+                    },
+                    body: formData.toString(),
+                });
 
-                    const response = await fetch(endpoint, {
-                        method: 'POST',
-                        headers: {
-                            'Content-Type': 'application/x-www-form-urlencoded',
-                        },
-                        body: formData.toString(),
+                const data = await response.json();
+
+                if (response.ok && data.success === '1') {
+                    Swal.fire({
+                        title: 'Booking Accepted',
+                        html: `<span style="color: green;">The booking has been successfully accepted</span><br/><span style="color:blue;">Booking ID: ${referenceNo}</span>`,
+                        icon: 'success',
+                        customClass: 'sweet-alerts',
                     });
 
-                    const data = await response.json();
+                    // Mark as approved in UI
+                    setVisibleButtons((prevState) => ({
+                        ...prevState,
+                        [referenceNo]: true,
+                    }));
 
-                    if (response.ok && data.success === '1') {
-                        Swal.fire({
-                            title: 'Booking Accepted',
-                            html: `<span style="color: green;">The booking has been successfully accepted</span><br/><span style="color:blue;">Booking ID: ${referenceNo}</span>`,
-                            icon: 'success',
-                            customClass: 'sweet-alerts',
-                        });
-
-                        // Mark as approved in UI
-                        setVisibleButtons((prevState) => ({
-                            ...prevState,
-                            [referenceNo]: true,
-                        }));
-
-                        // Optionally, update comments or other UI elements
-                    } else {
-                        Swal.fire('Error!', 'There was an error approving the booking.', 'error');
-                    }
-                
+                    // Optionally, update comments or other UI elements
+                } else {
+                    Swal.fire('Error!', 'There was an error approving the booking.', 'error');
+                }
             }
         } catch (error) {
             // console.error('Error fetching additional data:', error);
@@ -600,20 +604,19 @@ const defaultMonthIndex = months.length - 1;
     };
     const handleInputChange = (field: string, value: any) => {
         setInputValues((prevValues) => ({ ...prevValues, [field]: value }));
-
     };
     const [modal5, setModal5] = useState(false);
     const [selectedRowData, setSelectedRowData] = useState<SelectedData | null>(null);
-    const handleReject = (rowData: RowData , type: string) => {
+    const handleReject = (rowData: RowData, type: string) => {
         setSelectedRowData({ rowData, type });
         setModal5(true); // Open the modal
     };
 
     const Reject = async () => {
-       if (!selectedRowData) return;
+        if (!selectedRowData) return;
 
-  const { rowData, type } = selectedRowData;
-  const { reference_no: referenceNo, invoice_id: invoiceId } = rowData;
+        const { rowData, type } = selectedRowData;
+        const { reference_no: referenceNo, invoice_id: invoiceId } = rowData;
         try {
             if (access_token) {
                 const formData = new URLSearchParams();
@@ -633,70 +636,66 @@ const defaultMonthIndex = months.length - 1;
                     customClass: 'sweet-alerts',
                 });
 
-              
                 if (!confirmation.isConfirmed) return;
 
-                    let endpoint = '';
-                    if (type === 'flight') {
-                        endpoint = `${API_BASE_URL}/flights/adminCommentFlightInvoice`;
-                    } else if (type === 'taxi') {
-                        endpoint = `${API_BASE_URL}/taxi/adminCommentInvoice`;
-                    } else if (type === 'train') {
-                        endpoint = `${API_BASE_URL}/trains/adminCommentTrainInvoice`;
-                    } else if (type === 'bus') {
-                        endpoint = `${API_BASE_URL}/bus/adminCommentBusInvoice`;
-                    } else if (type === 'hotel') {
-                        endpoint = `${API_BASE_URL}/hotels/adminCommentHotelInvoice`;
-                    } else {
-                        Swal.fire('Error!', 'Invalid booking type.', 'error');
-                        return;
-                    }
+                let endpoint = '';
+                if (type === 'flight') {
+                    endpoint = `${API_BASE_URL}/flights/adminCommentFlightInvoice`;
+                } else if (type === 'taxi') {
+                    endpoint = `${API_BASE_URL}/taxi/adminCommentInvoice`;
+                } else if (type === 'train') {
+                    endpoint = `${API_BASE_URL}/trains/adminCommentTrainInvoice`;
+                } else if (type === 'bus') {
+                    endpoint = `${API_BASE_URL}/bus/adminCommentBusInvoice`;
+                } else if (type === 'hotel') {
+                    endpoint = `${API_BASE_URL}/hotels/adminCommentHotelInvoice`;
+                } else {
+                    Swal.fire('Error!', 'Invalid booking type.', 'error');
+                    return;
+                }
 
-                    const response = await fetch(endpoint, {
-                        method: 'POST',
-                        headers: {
-                            'Content-Type': 'application/x-www-form-urlencoded',
+                const response = await fetch(endpoint, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/x-www-form-urlencoded',
+                    },
+                    body: formData.toString(),
+                });
+
+                const data = await response.json();
+
+                if (response.ok && data.success === '1') {
+                    Swal.fire({
+                        title: 'Booking Rejected',
+                        html: `<span style="color: red;">The booking has been successfully rejected</span><br/><strong>Booking ID: ${referenceNo}</strong>`,
+                        iconHtml: '<i class="fa fa-check" style="font-size: 2rem; color: red;"></i>',
+                        customClass: {
+                            popup: 'sweet-alerts',
+                            icon: 'no-circle',
                         },
-                        body: formData.toString(),
-                    });
-
-                    const data = await response.json();
-
-                    if (response.ok && data.success === '1') {
-                        Swal.fire({
-                            title: 'Booking Rejected',
-                            html: `<span style="color: red;">The booking has been successfully rejected</span><br/><strong>Booking ID: ${referenceNo}</strong>`,
-                            iconHtml: '<i class="fa fa-check" style="font-size: 2rem; color: red;"></i>', 
-                            customClass: {
-                                popup: 'sweet-alerts',
-                                icon: 'no-circle', 
-                            },
-                            didOpen: () => {
-                              
-                                const iconElement = document.querySelector('.swal2-icon.no-circle') as HTMLElement;
-                                if (iconElement) {
-                                    iconElement.style.borderColor = 'red'; 
-                                }
-                            },
-                        }).then((result) => {
-                            if (result.isConfirmed) {
-                                window.location.reload();
+                        didOpen: () => {
+                            const iconElement = document.querySelector('.swal2-icon.no-circle') as HTMLElement;
+                            if (iconElement) {
+                                iconElement.style.borderColor = 'red';
                             }
-                        });
-                        setModal5(false);
-                        const message = data.response.Message;
-                      
-                    } else {
-                        const errorMessage = data.error;
-                        alert(errorMessage);
-                    }
-                
+                        },
+                    }).then((result) => {
+                        if (result.isConfirmed) {
+                            window.location.reload();
+                        }
+                    });
+                    setModal5(false);
+                    const message = data.response.Message;
+                } else {
+                    const errorMessage = data.error;
+                    alert(errorMessage);
+                }
             }
         } catch (error) {
             // console.error('Error during rejection process:', error);
         }
     };
-const handleClear = async () => {
+    const handleClear = async () => {
         setModal5(false);
         setInputValues({
             fromdate: '',
@@ -722,8 +721,8 @@ const handleClear = async () => {
             people_id1: '',
             spoc_id: '',
             spoc_id1: '',
-        })
-    }
+        });
+    };
     // Flight pending
     useEffect(() => {
         // Ensure the data is sorted initially and when data updates
@@ -1366,72 +1365,72 @@ const handleClear = async () => {
     return (
         <div>
             <div className="panel">
-                  <div className="mb-5">
-                              <Transition appear show={modal5} as={Fragment}>
-                                  <Dialog as="div" open={modal5} onClose={() => setModal5(true)}>
-                                      <Transition.Child
-                                          as={Fragment}
-                                          enter="ease-out duration-300"
-                                          enterFrom="opacity-0"
-                                          enterTo="opacity-100"
-                                          leave="ease-in duration-200"
-                                          leaveFrom="opacity-100"
-                                          leaveTo="opacity-0"
-                                      >
-                                          <div className="fixed inset-0" />
-                                      </Transition.Child>
-              
-                                      <div className="fixed inset-0 z-[999] overflow-y-auto bg-[black]/60">
-                                          <div className="testste flex min-h-screen items-start justify-center px-4" style={{ width: '30%', margin: 'auto' }}>
-                                              <Transition.Child
-                                                  as={Fragment}
-                                                  enter="ease-out duration-300"
-                                                  enterFrom="opacity-0 scale-95"
-                                                  enterTo="opacity-100 scale-100"
-                                                  leave="ease-in duration-200"
-                                                  leaveFrom="opacity-100 scale-100"
-                                                  leaveTo="opacity-0 scale-95"
-                                              >
-                                                  <Dialog.Panel as="div" className="panel my-8 w-full max-w-lg overflow-hidden rounded-lg border-0 p-0 text-black dark:text-white-dark">
-                                                      <div className="flex items-center justify-between bg-[#fbfbfb] px-5 py-3 dark:bg-[#121c2c]">
-                                                          <div className="text-sm font-bold">Comment</div>
-                                                          <button type="button" className="text-white-dark hover:text-dark" style={{ color: 'red' }} onClick={handleClear}>
-                                                              <IconX />
-                                                          </button>
-                                                      </div>
-              
-                                                      <div className="p-5">
-                                                          <div className="flex sm:flex-row flex-col">
-                                                              <label htmlFor="horizontalAssessmentCode" className="mb-0 sm:w-1/2 sm:ltr:mr-2 rtl:ml-2">
-                                                                  Rejection Reason
-                                                              </label>
-                                                              <textarea
-                                                                  id="horizontalAssessmentCode"
-                                                                  // type="text"
-                                                                  placeholder="Enter rejection reason"
-                                                                  value={InputValues.Comment}
-                                                                  onChange={(e) => handleInputChange('Comment', e.target.value)}
-                                                                  className="textarea"
-                                                                  required
-                                                              />
-                                                          </div>
-              
-                                                          <div className="mt-8 flex items-center justify-end">
-                                                              <button type="button" className="btn btn-danger danger test2" onClick={handleClear}>
-                                                                  Close
-                                                              </button>
-                                                              <button type="submit" className="btn btn-primary  details-button test2 ltr:ml-4 rtl:mr-4" onClick={() => Reject()}>
-                                                                  Submit
-                                                              </button>
-                                                          </div>
-                                                      </div>
-                                                  </Dialog.Panel>
-                                              </Transition.Child>
-                                          </div>
-                                      </div>
-                                  </Dialog>
-                              </Transition>
-                          </div>
+                <div className="mb-5">
+                    <Transition appear show={modal5} as={Fragment}>
+                        <Dialog as="div" open={modal5} onClose={() => setModal5(true)}>
+                            <Transition.Child
+                                as={Fragment}
+                                enter="ease-out duration-300"
+                                enterFrom="opacity-0"
+                                enterTo="opacity-100"
+                                leave="ease-in duration-200"
+                                leaveFrom="opacity-100"
+                                leaveTo="opacity-0"
+                            >
+                                <div className="fixed inset-0" />
+                            </Transition.Child>
+
+                            <div className="fixed inset-0 z-[999] overflow-y-auto bg-[black]/60">
+                                <div className="testste flex min-h-screen items-start justify-center px-4" style={{ width: '30%', margin: 'auto' }}>
+                                    <Transition.Child
+                                        as={Fragment}
+                                        enter="ease-out duration-300"
+                                        enterFrom="opacity-0 scale-95"
+                                        enterTo="opacity-100 scale-100"
+                                        leave="ease-in duration-200"
+                                        leaveFrom="opacity-100 scale-100"
+                                        leaveTo="opacity-0 scale-95"
+                                    >
+                                        <Dialog.Panel as="div" className="panel my-8 w-full max-w-lg overflow-hidden rounded-lg border-0 p-0 text-black dark:text-white-dark">
+                                            <div className="flex items-center justify-between bg-[#fbfbfb] px-5 py-3 dark:bg-[#121c2c]">
+                                                <div className="text-sm font-bold">Comment</div>
+                                                <button type="button" className="text-white-dark hover:text-dark" style={{ color: 'red' }} onClick={handleClear}>
+                                                    <IconX />
+                                                </button>
+                                            </div>
+
+                                            <div className="p-5">
+                                                <div className="flex sm:flex-row flex-col">
+                                                    <label htmlFor="horizontalAssessmentCode" className="mb-0 sm:w-1/2 sm:ltr:mr-2 rtl:ml-2">
+                                                        Rejection Reason
+                                                    </label>
+                                                    <textarea
+                                                        id="horizontalAssessmentCode"
+                                                        // type="text"
+                                                        placeholder="Enter rejection reason"
+                                                        value={InputValues.Comment}
+                                                        onChange={(e) => handleInputChange('Comment', e.target.value)}
+                                                        className="textarea"
+                                                        required
+                                                    />
+                                                </div>
+
+                                                <div className="mt-8 flex items-center justify-end">
+                                                    <button type="button" className="btn btn-danger danger test2" onClick={handleClear}>
+                                                        Close
+                                                    </button>
+                                                    <button type="submit" className="btn btn-primary  details-button test2 ltr:ml-4 rtl:mr-4" onClick={() => Reject()}>
+                                                        Submit
+                                                    </button>
+                                                </div>
+                                            </div>
+                                        </Dialog.Panel>
+                                    </Transition.Child>
+                                </div>
+                            </div>
+                        </Dialog>
+                    </Transition>
+                </div>
                 <Tab.Group>
                     <Tab.List className="mt-2 flex flex-wrap gap-1 justify-center border-b border-white-light dark:border-[#191e3a]">
                         <Tab as={Fragment}>
@@ -1523,7 +1522,6 @@ const handleClear = async () => {
                                     callFlightApiWithMonthYear(selectedMonth.index, currentDate.getFullYear());
                                 }}
                             >
-                              
                                 <Tab.List className="mt-3 flex gap-1 border-b border-white-light dark:border-[#191e3a]">
                                     {months.map((month: any) => (
                                         <Tab as={Fragment} key={month.index}>
@@ -1663,38 +1661,38 @@ const handleClear = async () => {
                                                                             },
                                                                         },
                                                                         {
-                                                            accessor: 'created_type',
-                                                            title: 'Raised by',
-                                                            sortable: true,
-                                                            render: (row) => {
-                                                                const isMobileView = window.innerWidth <= 768;
-                                                                let value = row.created_type || 'NA';
+                                                                            accessor: 'created_type',
+                                                                            title: 'Raised by',
+                                                                            sortable: true,
+                                                                            render: (row) => {
+                                                                                const isMobileView = window.innerWidth <= 768;
+                                                                                let value = row.created_type || 'NA';
 
-                                                                if (typeof value === 'string') {
-                                                                    const lowerValue = value.toLowerCase();
-                                                                    if (lowerValue === 'taxivaxi') {
-                                                                        value = 'Cotrav (offline)';
-                                                                    } else if (lowerValue === 'employee') {
-                                                                        value = 'Employee (online)';
-                                                                    } else if (lowerValue === 'spoc') {
-                                                                        value = 'Spoc (online)';
-                                                                    } else {
-                                                                        value = capitalizeFirstLetter(value); // fallback with formatting
-                                                                    }
-                                                                }
+                                                                                if (typeof value === 'string') {
+                                                                                    const lowerValue = value.toLowerCase();
+                                                                                    if (lowerValue === 'taxivaxi') {
+                                                                                        value = 'Cotrav (offline)';
+                                                                                    } else if (lowerValue === 'employee') {
+                                                                                        value = 'Employee (online)';
+                                                                                    } else if (lowerValue === 'spoc') {
+                                                                                        value = 'Spoc (online)';
+                                                                                    } else {
+                                                                                        value = capitalizeFirstLetter(value); // fallback with formatting
+                                                                                    }
+                                                                                }
 
-                                                                if (isMobileView) {
-                                                                    return (
-                                                                        <div className="table-row">
-                                                                            <span className="label">Raised by</span>
-                                                                            <span className="data">{value}</span>
-                                                                        </div>
-                                                                    );
-                                                                } else {
-                                                                    return value;
-                                                                }
-                                                            },
-                                                        },
+                                                                                if (isMobileView) {
+                                                                                    return (
+                                                                                        <div className="table-row">
+                                                                                            <span className="label">Raised by</span>
+                                                                                            <span className="data">{value}</span>
+                                                                                        </div>
+                                                                                    );
+                                                                                } else {
+                                                                                    return value;
+                                                                                }
+                                                                            },
+                                                                        },
                                                                         // {
                                                                         //     accessor: 'ass_code',
                                                                         //     title: 'Assessment Code',
@@ -2005,7 +2003,7 @@ const handleClear = async () => {
                                                                                             <span className="data">
                                                                                                 <button
                                                                                                     className="btn btn-danger datatable-icon danger"
-                                                                                                    onClick={() => handleReject(rowData, "flight")} // Pass rowData to handleReject
+                                                                                                    onClick={() => handleReject(rowData, 'flight')} // Pass rowData to handleReject
                                                                                                 >
                                                                                                     Reject
                                                                                                 </button>
@@ -2017,7 +2015,7 @@ const handleClear = async () => {
                                                                                         <div>
                                                                                             <button
                                                                                                 className="btn btn-danger danger"
-                                                                                                onClick={() => handleReject(rowData, "flight")} // Pass rowData to handleReject
+                                                                                                onClick={() => handleReject(rowData, 'flight')} // Pass rowData to handleReject
                                                                                             >
                                                                                                 Reject
                                                                                             </button>
@@ -2172,38 +2170,38 @@ const handleClear = async () => {
                                                                             },
                                                                         },
                                                                         {
-                                                            accessor: 'created_type',
-                                                            title: 'Raised by',
-                                                            sortable: true,
-                                                            render: (row) => {
-                                                                const isMobileView = window.innerWidth <= 768;
-                                                                let value = row.created_type || 'NA';
+                                                                            accessor: 'created_type',
+                                                                            title: 'Raised by',
+                                                                            sortable: true,
+                                                                            render: (row) => {
+                                                                                const isMobileView = window.innerWidth <= 768;
+                                                                                let value = row.created_type || 'NA';
 
-                                                                if (typeof value === 'string') {
-                                                                    const lowerValue = value.toLowerCase();
-                                                                    if (lowerValue === 'taxivaxi') {
-                                                                        value = 'Cotrav (offline)';
-                                                                    } else if (lowerValue === 'employee') {
-                                                                        value = 'Employee (online)';
-                                                                    } else if (lowerValue === 'spoc') {
-                                                                        value = 'Spoc (online)';
-                                                                    } else {
-                                                                        value = capitalizeFirstLetter(value); // fallback with formatting
-                                                                    }
-                                                                }
+                                                                                if (typeof value === 'string') {
+                                                                                    const lowerValue = value.toLowerCase();
+                                                                                    if (lowerValue === 'taxivaxi') {
+                                                                                        value = 'Cotrav (offline)';
+                                                                                    } else if (lowerValue === 'employee') {
+                                                                                        value = 'Employee (online)';
+                                                                                    } else if (lowerValue === 'spoc') {
+                                                                                        value = 'Spoc (online)';
+                                                                                    } else {
+                                                                                        value = capitalizeFirstLetter(value); // fallback with formatting
+                                                                                    }
+                                                                                }
 
-                                                                if (isMobileView) {
-                                                                    return (
-                                                                        <div className="table-row">
-                                                                            <span className="label">Raised by</span>
-                                                                            <span className="data">{value}</span>
-                                                                        </div>
-                                                                    );
-                                                                } else {
-                                                                    return value;
-                                                                }
-                                                            },
-                                                        },
+                                                                                if (isMobileView) {
+                                                                                    return (
+                                                                                        <div className="table-row">
+                                                                                            <span className="label">Raised by</span>
+                                                                                            <span className="data">{value}</span>
+                                                                                        </div>
+                                                                                    );
+                                                                                } else {
+                                                                                    return value;
+                                                                                }
+                                                                            },
+                                                                        },
 
                                                                         // { accessor: 'ass_code', title: 'Assessment Code', sortable: true },
                                                                         {
@@ -2534,38 +2532,38 @@ const handleClear = async () => {
                                                                             },
                                                                         },
                                                                         {
-                                                            accessor: 'created_type',
-                                                            title: 'Raised by',
-                                                            sortable: true,
-                                                            render: (row) => {
-                                                                const isMobileView = window.innerWidth <= 768;
-                                                                let value = row.created_type || 'NA';
+                                                                            accessor: 'created_type',
+                                                                            title: 'Raised by',
+                                                                            sortable: true,
+                                                                            render: (row) => {
+                                                                                const isMobileView = window.innerWidth <= 768;
+                                                                                let value = row.created_type || 'NA';
 
-                                                                if (typeof value === 'string') {
-                                                                    const lowerValue = value.toLowerCase();
-                                                                    if (lowerValue === 'taxivaxi') {
-                                                                        value = 'Cotrav (offline)';
-                                                                    } else if (lowerValue === 'employee') {
-                                                                        value = 'Employee (online)';
-                                                                    } else if (lowerValue === 'spoc') {
-                                                                        value = 'Spoc (online)';
-                                                                    } else {
-                                                                        value = capitalizeFirstLetter(value); // fallback with formatting
-                                                                    }
-                                                                }
+                                                                                if (typeof value === 'string') {
+                                                                                    const lowerValue = value.toLowerCase();
+                                                                                    if (lowerValue === 'taxivaxi') {
+                                                                                        value = 'Cotrav (offline)';
+                                                                                    } else if (lowerValue === 'employee') {
+                                                                                        value = 'Employee (online)';
+                                                                                    } else if (lowerValue === 'spoc') {
+                                                                                        value = 'Spoc (online)';
+                                                                                    } else {
+                                                                                        value = capitalizeFirstLetter(value); // fallback with formatting
+                                                                                    }
+                                                                                }
 
-                                                                if (isMobileView) {
-                                                                    return (
-                                                                        <div className="table-row">
-                                                                            <span className="label">Raised by</span>
-                                                                            <span className="data">{value}</span>
-                                                                        </div>
-                                                                    );
-                                                                } else {
-                                                                    return value;
-                                                                }
-                                                            },
-                                                        },
+                                                                                if (isMobileView) {
+                                                                                    return (
+                                                                                        <div className="table-row">
+                                                                                            <span className="label">Raised by</span>
+                                                                                            <span className="data">{value}</span>
+                                                                                        </div>
+                                                                                    );
+                                                                                } else {
+                                                                                    return value;
+                                                                                }
+                                                                            },
+                                                                        },
 
                                                                         // { accessor: 'ass_code', title: 'Assessment Code', sortable: true },
                                                                         {
@@ -3034,38 +3032,38 @@ const handleClear = async () => {
                                                                             },
                                                                         },
                                                                         {
-                                                            accessor: 'created_type',
-                                                            title: 'Raised by',
-                                                            sortable: true,
-                                                            render: (row) => {
-                                                                const isMobileView = window.innerWidth <= 768;
-                                                                let value = row.created_type || 'NA';
+                                                                            accessor: 'created_type',
+                                                                            title: 'Raised by',
+                                                                            sortable: true,
+                                                                            render: (row) => {
+                                                                                const isMobileView = window.innerWidth <= 768;
+                                                                                let value = row.created_type || 'NA';
 
-                                                                if (typeof value === 'string') {
-                                                                    const lowerValue = value.toLowerCase();
-                                                                    if (lowerValue === 'taxivaxi') {
-                                                                        value = 'Cotrav (offline)';
-                                                                    } else if (lowerValue === 'employee') {
-                                                                        value = 'Employee (online)';
-                                                                    } else if (lowerValue === 'spoc') {
-                                                                        value = 'Spoc (online)';
-                                                                    } else {
-                                                                        value = capitalizeFirstLetter(value); // fallback with formatting
-                                                                    }
-                                                                }
+                                                                                if (typeof value === 'string') {
+                                                                                    const lowerValue = value.toLowerCase();
+                                                                                    if (lowerValue === 'taxivaxi') {
+                                                                                        value = 'Cotrav (offline)';
+                                                                                    } else if (lowerValue === 'employee') {
+                                                                                        value = 'Employee (online)';
+                                                                                    } else if (lowerValue === 'spoc') {
+                                                                                        value = 'Spoc (online)';
+                                                                                    } else {
+                                                                                        value = capitalizeFirstLetter(value); // fallback with formatting
+                                                                                    }
+                                                                                }
 
-                                                                if (isMobileView) {
-                                                                    return (
-                                                                        <div className="table-row">
-                                                                            <span className="label">Raised by</span>
-                                                                            <span className="data">{value}</span>
-                                                                        </div>
-                                                                    );
-                                                                } else {
-                                                                    return value;
-                                                                }
-                                                            },
-                                                        },
+                                                                                if (isMobileView) {
+                                                                                    return (
+                                                                                        <div className="table-row">
+                                                                                            <span className="label">Raised by</span>
+                                                                                            <span className="data">{value}</span>
+                                                                                        </div>
+                                                                                    );
+                                                                                } else {
+                                                                                    return value;
+                                                                                }
+                                                                            },
+                                                                        },
                                                                         {
                                                                             accessor: 'user_name',
                                                                             title: 'Spoc Name',
@@ -3315,7 +3313,7 @@ const handleClear = async () => {
                                                                                             <span className="data">
                                                                                                 <button
                                                                                                     className="btn btn-danger datatable-icon danger"
-                                                                                                    onClick={() => handleReject(rowData, "taxi")} // Pass rowData to handleReject
+                                                                                                    onClick={() => handleReject(rowData, 'taxi')} // Pass rowData to handleReject
                                                                                                 >
                                                                                                     Reject
                                                                                                 </button>
@@ -3327,7 +3325,7 @@ const handleClear = async () => {
                                                                                         <div>
                                                                                             <button
                                                                                                 className="btn btn-danger danger"
-                                                                                                onClick={() => handleReject(rowData , "taxi")} // Pass rowData to handleReject
+                                                                                                onClick={() => handleReject(rowData, 'taxi')} // Pass rowData to handleReject
                                                                                             >
                                                                                                 Reject
                                                                                             </button>
@@ -3513,38 +3511,38 @@ const handleClear = async () => {
                                                                             },
                                                                         },
                                                                         {
-                                                            accessor: 'created_type',
-                                                            title: 'Raised by',
-                                                            sortable: true,
-                                                            render: (row) => {
-                                                                const isMobileView = window.innerWidth <= 768;
-                                                                let value = row.created_type || 'NA';
+                                                                            accessor: 'created_type',
+                                                                            title: 'Raised by',
+                                                                            sortable: true,
+                                                                            render: (row) => {
+                                                                                const isMobileView = window.innerWidth <= 768;
+                                                                                let value = row.created_type || 'NA';
 
-                                                                if (typeof value === 'string') {
-                                                                    const lowerValue = value.toLowerCase();
-                                                                    if (lowerValue === 'taxivaxi') {
-                                                                        value = 'Cotrav (offline)';
-                                                                    } else if (lowerValue === 'employee') {
-                                                                        value = 'Employee (online)';
-                                                                    } else if (lowerValue === 'spoc') {
-                                                                        value = 'Spoc (online)';
-                                                                    } else {
-                                                                        value = capitalizeFirstLetter(value); // fallback with formatting
-                                                                    }
-                                                                }
+                                                                                if (typeof value === 'string') {
+                                                                                    const lowerValue = value.toLowerCase();
+                                                                                    if (lowerValue === 'taxivaxi') {
+                                                                                        value = 'Cotrav (offline)';
+                                                                                    } else if (lowerValue === 'employee') {
+                                                                                        value = 'Employee (online)';
+                                                                                    } else if (lowerValue === 'spoc') {
+                                                                                        value = 'Spoc (online)';
+                                                                                    } else {
+                                                                                        value = capitalizeFirstLetter(value); // fallback with formatting
+                                                                                    }
+                                                                                }
 
-                                                                if (isMobileView) {
-                                                                    return (
-                                                                        <div className="table-row">
-                                                                            <span className="label">Raised by</span>
-                                                                            <span className="data">{value}</span>
-                                                                        </div>
-                                                                    );
-                                                                } else {
-                                                                    return value;
-                                                                }
-                                                            },
-                                                        },
+                                                                                if (isMobileView) {
+                                                                                    return (
+                                                                                        <div className="table-row">
+                                                                                            <span className="label">Raised by</span>
+                                                                                            <span className="data">{value}</span>
+                                                                                        </div>
+                                                                                    );
+                                                                                } else {
+                                                                                    return value;
+                                                                                }
+                                                                            },
+                                                                        },
                                                                         {
                                                                             accessor: 'user_name',
                                                                             title: 'Spoc Name	',
@@ -3909,38 +3907,38 @@ const handleClear = async () => {
                                                                             },
                                                                         },
                                                                         {
-                                                            accessor: 'created_type',
-                                                            title: 'Raised by',
-                                                            sortable: true,
-                                                            render: (row) => {
-                                                                const isMobileView = window.innerWidth <= 768;
-                                                                let value = row.created_type || 'NA';
+                                                                            accessor: 'created_type',
+                                                                            title: 'Raised by',
+                                                                            sortable: true,
+                                                                            render: (row) => {
+                                                                                const isMobileView = window.innerWidth <= 768;
+                                                                                let value = row.created_type || 'NA';
 
-                                                                if (typeof value === 'string') {
-                                                                    const lowerValue = value.toLowerCase();
-                                                                    if (lowerValue === 'taxivaxi') {
-                                                                        value = 'Cotrav (offline)';
-                                                                    } else if (lowerValue === 'employee') {
-                                                                        value = 'Employee (online)';
-                                                                    } else if (lowerValue === 'spoc') {
-                                                                        value = 'Spoc (online)';
-                                                                    } else {
-                                                                        value = capitalizeFirstLetter(value); // fallback with formatting
-                                                                    }
-                                                                }
+                                                                                if (typeof value === 'string') {
+                                                                                    const lowerValue = value.toLowerCase();
+                                                                                    if (lowerValue === 'taxivaxi') {
+                                                                                        value = 'Cotrav (offline)';
+                                                                                    } else if (lowerValue === 'employee') {
+                                                                                        value = 'Employee (online)';
+                                                                                    } else if (lowerValue === 'spoc') {
+                                                                                        value = 'Spoc (online)';
+                                                                                    } else {
+                                                                                        value = capitalizeFirstLetter(value); // fallback with formatting
+                                                                                    }
+                                                                                }
 
-                                                                if (isMobileView) {
-                                                                    return (
-                                                                        <div className="table-row">
-                                                                            <span className="label">Raised by</span>
-                                                                            <span className="data">{value}</span>
-                                                                        </div>
-                                                                    );
-                                                                } else {
-                                                                    return value;
-                                                                }
-                                                            },
-                                                        },
+                                                                                if (isMobileView) {
+                                                                                    return (
+                                                                                        <div className="table-row">
+                                                                                            <span className="label">Raised by</span>
+                                                                                            <span className="data">{value}</span>
+                                                                                        </div>
+                                                                                    );
+                                                                                } else {
+                                                                                    return value;
+                                                                                }
+                                                                            },
+                                                                        },
                                                                         {
                                                                             accessor: 'user_name',
                                                                             title: 'Spoc Name',
@@ -4349,38 +4347,38 @@ const handleClear = async () => {
                                                                             },
                                                                         },
                                                                         {
-                                                            accessor: 'created_type',
-                                                            title: 'Raised by',
-                                                            sortable: true,
-                                                            render: (row) => {
-                                                                const isMobileView = window.innerWidth <= 768;
-                                                                let value = row.created_type || 'NA';
+                                                                            accessor: 'created_type',
+                                                                            title: 'Raised by',
+                                                                            sortable: true,
+                                                                            render: (row) => {
+                                                                                const isMobileView = window.innerWidth <= 768;
+                                                                                let value = row.created_type || 'NA';
 
-                                                                if (typeof value === 'string') {
-                                                                    const lowerValue = value.toLowerCase();
-                                                                    if (lowerValue === 'taxivaxi') {
-                                                                        value = 'Cotrav (offline)';
-                                                                    } else if (lowerValue === 'employee') {
-                                                                        value = 'Employee (online)';
-                                                                    } else if (lowerValue === 'spoc') {
-                                                                        value = 'Spoc (online)';
-                                                                    } else {
-                                                                        value = capitalizeFirstLetter(value); // fallback with formatting
-                                                                    }
-                                                                }
+                                                                                if (typeof value === 'string') {
+                                                                                    const lowerValue = value.toLowerCase();
+                                                                                    if (lowerValue === 'taxivaxi') {
+                                                                                        value = 'Cotrav (offline)';
+                                                                                    } else if (lowerValue === 'employee') {
+                                                                                        value = 'Employee (online)';
+                                                                                    } else if (lowerValue === 'spoc') {
+                                                                                        value = 'Spoc (online)';
+                                                                                    } else {
+                                                                                        value = capitalizeFirstLetter(value); // fallback with formatting
+                                                                                    }
+                                                                                }
 
-                                                                if (isMobileView) {
-                                                                    return (
-                                                                        <div className="table-row">
-                                                                            <span className="label">Raised by</span>
-                                                                            <span className="data">{value}</span>
-                                                                        </div>
-                                                                    );
-                                                                } else {
-                                                                    return value;
-                                                                }
-                                                            },
-                                                        },
+                                                                                if (isMobileView) {
+                                                                                    return (
+                                                                                        <div className="table-row">
+                                                                                            <span className="label">Raised by</span>
+                                                                                            <span className="data">{value}</span>
+                                                                                        </div>
+                                                                                    );
+                                                                                } else {
+                                                                                    return value;
+                                                                                }
+                                                                            },
+                                                                        },
                                                                         // { accessor: 'assessment_code', title: 'Assessment Code', sortable: true , render: (row) => {
                                                                         //     const isMobileView = window.innerWidth <= 768;
                                                                         //     if (isMobileView) {
@@ -4671,7 +4669,7 @@ const handleClear = async () => {
                                                                                             <span className="data">
                                                                                                 <button
                                                                                                     className="btn btn-danger datatable-icon danger"
-                                                                                                    onClick={() => handleReject(rowData, "train")} // Pass rowData to handleReject
+                                                                                                    onClick={() => handleReject(rowData, 'train')} // Pass rowData to handleReject
                                                                                                 >
                                                                                                     Reject
                                                                                                 </button>
@@ -4683,7 +4681,7 @@ const handleClear = async () => {
                                                                                         <div>
                                                                                             <button
                                                                                                 className="btn btn-danger danger"
-                                                                                                onClick={() => handleReject(rowData , "train")} // Pass rowData to handleReject
+                                                                                                onClick={() => handleReject(rowData, 'train')} // Pass rowData to handleReject
                                                                                             >
                                                                                                 Reject
                                                                                             </button>
@@ -4840,38 +4838,38 @@ const handleClear = async () => {
                                                                             },
                                                                         },
                                                                         {
-                                                            accessor: 'created_type',
-                                                            title: 'Raised by',
-                                                            sortable: true,
-                                                            render: (row) => {
-                                                                const isMobileView = window.innerWidth <= 768;
-                                                                let value = row.created_type || 'NA';
+                                                                            accessor: 'created_type',
+                                                                            title: 'Raised by',
+                                                                            sortable: true,
+                                                                            render: (row) => {
+                                                                                const isMobileView = window.innerWidth <= 768;
+                                                                                let value = row.created_type || 'NA';
 
-                                                                if (typeof value === 'string') {
-                                                                    const lowerValue = value.toLowerCase();
-                                                                    if (lowerValue === 'taxivaxi') {
-                                                                        value = 'Cotrav (offline)';
-                                                                    } else if (lowerValue === 'employee') {
-                                                                        value = 'Employee (online)';
-                                                                    } else if (lowerValue === 'spoc') {
-                                                                        value = 'Spoc (online)';
-                                                                    } else {
-                                                                        value = capitalizeFirstLetter(value); // fallback with formatting
-                                                                    }
-                                                                }
+                                                                                if (typeof value === 'string') {
+                                                                                    const lowerValue = value.toLowerCase();
+                                                                                    if (lowerValue === 'taxivaxi') {
+                                                                                        value = 'Cotrav (offline)';
+                                                                                    } else if (lowerValue === 'employee') {
+                                                                                        value = 'Employee (online)';
+                                                                                    } else if (lowerValue === 'spoc') {
+                                                                                        value = 'Spoc (online)';
+                                                                                    } else {
+                                                                                        value = capitalizeFirstLetter(value); // fallback with formatting
+                                                                                    }
+                                                                                }
 
-                                                                if (isMobileView) {
-                                                                    return (
-                                                                        <div className="table-row">
-                                                                            <span className="label">Raised by</span>
-                                                                            <span className="data">{value}</span>
-                                                                        </div>
-                                                                    );
-                                                                } else {
-                                                                    return value;
-                                                                }
-                                                            },
-                                                        },
+                                                                                if (isMobileView) {
+                                                                                    return (
+                                                                                        <div className="table-row">
+                                                                                            <span className="label">Raised by</span>
+                                                                                            <span className="data">{value}</span>
+                                                                                        </div>
+                                                                                    );
+                                                                                } else {
+                                                                                    return value;
+                                                                                }
+                                                                            },
+                                                                        },
                                                                         // { accessor: 'tour_type', title: 'Usage Type	', sortable: true },
                                                                         {
                                                                             accessor: 'user_name',
@@ -5209,38 +5207,38 @@ const handleClear = async () => {
                                                                             },
                                                                         },
                                                                         {
-                                                            accessor: 'created_type',
-                                                            title: 'Raised by',
-                                                            sortable: true,
-                                                            render: (row) => {
-                                                                const isMobileView = window.innerWidth <= 768;
-                                                                let value = row.created_type || 'NA';
+                                                                            accessor: 'created_type',
+                                                                            title: 'Raised by',
+                                                                            sortable: true,
+                                                                            render: (row) => {
+                                                                                const isMobileView = window.innerWidth <= 768;
+                                                                                let value = row.created_type || 'NA';
 
-                                                                if (typeof value === 'string') {
-                                                                    const lowerValue = value.toLowerCase();
-                                                                    if (lowerValue === 'taxivaxi') {
-                                                                        value = 'Cotrav (offline)';
-                                                                    } else if (lowerValue === 'employee') {
-                                                                        value = 'Employee (online)';
-                                                                    } else if (lowerValue === 'spoc') {
-                                                                        value = 'Spoc (online)';
-                                                                    } else {
-                                                                        value = capitalizeFirstLetter(value); // fallback with formatting
-                                                                    }
-                                                                }
+                                                                                if (typeof value === 'string') {
+                                                                                    const lowerValue = value.toLowerCase();
+                                                                                    if (lowerValue === 'taxivaxi') {
+                                                                                        value = 'Cotrav (offline)';
+                                                                                    } else if (lowerValue === 'employee') {
+                                                                                        value = 'Employee (online)';
+                                                                                    } else if (lowerValue === 'spoc') {
+                                                                                        value = 'Spoc (online)';
+                                                                                    } else {
+                                                                                        value = capitalizeFirstLetter(value); // fallback with formatting
+                                                                                    }
+                                                                                }
 
-                                                                if (isMobileView) {
-                                                                    return (
-                                                                        <div className="table-row">
-                                                                            <span className="label">Raised by</span>
-                                                                            <span className="data">{value}</span>
-                                                                        </div>
-                                                                    );
-                                                                } else {
-                                                                    return value;
-                                                                }
-                                                            },
-                                                        },
+                                                                                if (isMobileView) {
+                                                                                    return (
+                                                                                        <div className="table-row">
+                                                                                            <span className="label">Raised by</span>
+                                                                                            <span className="data">{value}</span>
+                                                                                        </div>
+                                                                                    );
+                                                                                } else {
+                                                                                    return value;
+                                                                                }
+                                                                            },
+                                                                        },
                                                                         // { accessor: 'user_name', title: 'Assessment Code', sortable: true },
                                                                         // { accessor: 'tour_type', title: 'Usage Type	', sortable: true },
                                                                         {
@@ -5652,38 +5650,38 @@ const handleClear = async () => {
                                                                             },
                                                                         },
                                                                         {
-                                                            accessor: 'created_type',
-                                                            title: 'Raised by',
-                                                            sortable: true,
-                                                            render: (row) => {
-                                                                const isMobileView = window.innerWidth <= 768;
-                                                                let value = row.created_type || 'NA';
+                                                                            accessor: 'created_type',
+                                                                            title: 'Raised by',
+                                                                            sortable: true,
+                                                                            render: (row) => {
+                                                                                const isMobileView = window.innerWidth <= 768;
+                                                                                let value = row.created_type || 'NA';
 
-                                                                if (typeof value === 'string') {
-                                                                    const lowerValue = value.toLowerCase();
-                                                                    if (lowerValue === 'taxivaxi') {
-                                                                        value = 'Cotrav (offline)';
-                                                                    } else if (lowerValue === 'employee') {
-                                                                        value = 'Employee (online)';
-                                                                    } else if (lowerValue === 'spoc') {
-                                                                        value = 'Spoc (online)';
-                                                                    } else {
-                                                                        value = capitalizeFirstLetter(value); // fallback with formatting
-                                                                    }
-                                                                }
+                                                                                if (typeof value === 'string') {
+                                                                                    const lowerValue = value.toLowerCase();
+                                                                                    if (lowerValue === 'taxivaxi') {
+                                                                                        value = 'Cotrav (offline)';
+                                                                                    } else if (lowerValue === 'employee') {
+                                                                                        value = 'Employee (online)';
+                                                                                    } else if (lowerValue === 'spoc') {
+                                                                                        value = 'Spoc (online)';
+                                                                                    } else {
+                                                                                        value = capitalizeFirstLetter(value); // fallback with formatting
+                                                                                    }
+                                                                                }
 
-                                                                if (isMobileView) {
-                                                                    return (
-                                                                        <div className="table-row">
-                                                                            <span className="label">Raised by</span>
-                                                                            <span className="data">{value}</span>
-                                                                        </div>
-                                                                    );
-                                                                } else {
-                                                                    return value;
-                                                                }
-                                                            },
-                                                        },
+                                                                                if (isMobileView) {
+                                                                                    return (
+                                                                                        <div className="table-row">
+                                                                                            <span className="label">Raised by</span>
+                                                                                            <span className="data">{value}</span>
+                                                                                        </div>
+                                                                                    );
+                                                                                } else {
+                                                                                    return value;
+                                                                                }
+                                                                            },
+                                                                        },
                                                                         // {
                                                                         //     accessor: 'assessment_code',
                                                                         //     title: 'Assessment Code',
@@ -5940,7 +5938,7 @@ const handleClear = async () => {
                                                                                             <span className="data">
                                                                                                 <button
                                                                                                     className="btn btn-danger datatable-icon danger"
-                                                                                                    onClick={() => handleReject(rowData , "bus")} // Pass rowData to handleReject
+                                                                                                    onClick={() => handleReject(rowData, 'bus')} // Pass rowData to handleReject
                                                                                                 >
                                                                                                     Reject
                                                                                                 </button>
@@ -5952,7 +5950,7 @@ const handleClear = async () => {
                                                                                         <div>
                                                                                             <button
                                                                                                 className="btn btn-danger danger"
-                                                                                                onClick={() => handleReject(rowData,"bus")} // Pass rowData to handleReject
+                                                                                                onClick={() => handleReject(rowData, 'bus')} // Pass rowData to handleReject
                                                                                             >
                                                                                                 Reject
                                                                                             </button>
@@ -6107,38 +6105,38 @@ const handleClear = async () => {
                                                                             },
                                                                         },
                                                                         {
-                                                            accessor: 'created_type',
-                                                            title: 'Raised by',
-                                                            sortable: true,
-                                                            render: (row) => {
-                                                                const isMobileView = window.innerWidth <= 768;
-                                                                let value = row.created_type || 'NA';
+                                                                            accessor: 'created_type',
+                                                                            title: 'Raised by',
+                                                                            sortable: true,
+                                                                            render: (row) => {
+                                                                                const isMobileView = window.innerWidth <= 768;
+                                                                                let value = row.created_type || 'NA';
 
-                                                                if (typeof value === 'string') {
-                                                                    const lowerValue = value.toLowerCase();
-                                                                    if (lowerValue === 'taxivaxi') {
-                                                                        value = 'Cotrav (offline)';
-                                                                    } else if (lowerValue === 'employee') {
-                                                                        value = 'Employee (online)';
-                                                                    } else if (lowerValue === 'spoc') {
-                                                                        value = 'Spoc (online)';
-                                                                    } else {
-                                                                        value = capitalizeFirstLetter(value); // fallback with formatting
-                                                                    }
-                                                                }
+                                                                                if (typeof value === 'string') {
+                                                                                    const lowerValue = value.toLowerCase();
+                                                                                    if (lowerValue === 'taxivaxi') {
+                                                                                        value = 'Cotrav (offline)';
+                                                                                    } else if (lowerValue === 'employee') {
+                                                                                        value = 'Employee (online)';
+                                                                                    } else if (lowerValue === 'spoc') {
+                                                                                        value = 'Spoc (online)';
+                                                                                    } else {
+                                                                                        value = capitalizeFirstLetter(value); // fallback with formatting
+                                                                                    }
+                                                                                }
 
-                                                                if (isMobileView) {
-                                                                    return (
-                                                                        <div className="table-row">
-                                                                            <span className="label">Raised by</span>
-                                                                            <span className="data">{value}</span>
-                                                                        </div>
-                                                                    );
-                                                                } else {
-                                                                    return value;
-                                                                }
-                                                            },
-                                                        },
+                                                                                if (isMobileView) {
+                                                                                    return (
+                                                                                        <div className="table-row">
+                                                                                            <span className="label">Raised by</span>
+                                                                                            <span className="data">{value}</span>
+                                                                                        </div>
+                                                                                    );
+                                                                                } else {
+                                                                                    return value;
+                                                                                }
+                                                                            },
+                                                                        },
                                                                         {
                                                                             accessor: 'user_name',
                                                                             title: 'Spoc Name	',
@@ -6496,38 +6494,38 @@ const handleClear = async () => {
                                                                             },
                                                                         },
                                                                         {
-                                                            accessor: 'created_type',
-                                                            title: 'Raised by',
-                                                            sortable: true,
-                                                            render: (row) => {
-                                                                const isMobileView = window.innerWidth <= 768;
-                                                                let value = row.created_type || 'NA';
+                                                                            accessor: 'created_type',
+                                                                            title: 'Raised by',
+                                                                            sortable: true,
+                                                                            render: (row) => {
+                                                                                const isMobileView = window.innerWidth <= 768;
+                                                                                let value = row.created_type || 'NA';
 
-                                                                if (typeof value === 'string') {
-                                                                    const lowerValue = value.toLowerCase();
-                                                                    if (lowerValue === 'taxivaxi') {
-                                                                        value = 'Cotrav (offline)';
-                                                                    } else if (lowerValue === 'employee') {
-                                                                        value = 'Employee (online)';
-                                                                    } else if (lowerValue === 'spoc') {
-                                                                        value = 'Spoc (online)';
-                                                                    } else {
-                                                                        value = capitalizeFirstLetter(value); // fallback with formatting
-                                                                    }
-                                                                }
+                                                                                if (typeof value === 'string') {
+                                                                                    const lowerValue = value.toLowerCase();
+                                                                                    if (lowerValue === 'taxivaxi') {
+                                                                                        value = 'Cotrav (offline)';
+                                                                                    } else if (lowerValue === 'employee') {
+                                                                                        value = 'Employee (online)';
+                                                                                    } else if (lowerValue === 'spoc') {
+                                                                                        value = 'Spoc (online)';
+                                                                                    } else {
+                                                                                        value = capitalizeFirstLetter(value); // fallback with formatting
+                                                                                    }
+                                                                                }
 
-                                                                if (isMobileView) {
-                                                                    return (
-                                                                        <div className="table-row">
-                                                                            <span className="label">Raised by</span>
-                                                                            <span className="data">{value}</span>
-                                                                        </div>
-                                                                    );
-                                                                } else {
-                                                                    return value;
-                                                                }
-                                                            },
-                                                        },
+                                                                                if (isMobileView) {
+                                                                                    return (
+                                                                                        <div className="table-row">
+                                                                                            <span className="label">Raised by</span>
+                                                                                            <span className="data">{value}</span>
+                                                                                        </div>
+                                                                                    );
+                                                                                } else {
+                                                                                    return value;
+                                                                                }
+                                                                            },
+                                                                        },
                                                                         // { accessor: 'user_name', title: 'Assessment Code', sortable: true },
                                                                         // { accessor: 'tour_type', title: 'Usage Type	', sortable: true },
                                                                         {
@@ -6915,38 +6913,38 @@ const handleClear = async () => {
                                                                             },
                                                                         },
                                                                         {
-                                                            accessor: 'created_type',
-                                                            title: 'Raised by',
-                                                            sortable: true,
-                                                            render: (row) => {
-                                                                const isMobileView = window.innerWidth <= 768;
-                                                                let value = row.created_type || 'NA';
+                                                                            accessor: 'created_type',
+                                                                            title: 'Raised by',
+                                                                            sortable: true,
+                                                                            render: (row) => {
+                                                                                const isMobileView = window.innerWidth <= 768;
+                                                                                let value = row.created_type || 'NA';
 
-                                                                if (typeof value === 'string') {
-                                                                    const lowerValue = value.toLowerCase();
-                                                                    if (lowerValue === 'taxivaxi') {
-                                                                        value = 'Cotrav (offline)';
-                                                                    } else if (lowerValue === 'employee') {
-                                                                        value = 'Employee (online)';
-                                                                    } else if (lowerValue === 'spoc') {
-                                                                        value = 'Spoc (online)';
-                                                                    } else {
-                                                                        value = capitalizeFirstLetter(value); // fallback with formatting
-                                                                    }
-                                                                }
+                                                                                if (typeof value === 'string') {
+                                                                                    const lowerValue = value.toLowerCase();
+                                                                                    if (lowerValue === 'taxivaxi') {
+                                                                                        value = 'Cotrav (offline)';
+                                                                                    } else if (lowerValue === 'employee') {
+                                                                                        value = 'Employee (online)';
+                                                                                    } else if (lowerValue === 'spoc') {
+                                                                                        value = 'Spoc (online)';
+                                                                                    } else {
+                                                                                        value = capitalizeFirstLetter(value); // fallback with formatting
+                                                                                    }
+                                                                                }
 
-                                                                if (isMobileView) {
-                                                                    return (
-                                                                        <div className="table-row">
-                                                                            <span className="label">Raised by</span>
-                                                                            <span className="data">{value}</span>
-                                                                        </div>
-                                                                    );
-                                                                } else {
-                                                                    return value;
-                                                                }
-                                                            },
-                                                        },
+                                                                                if (isMobileView) {
+                                                                                    return (
+                                                                                        <div className="table-row">
+                                                                                            <span className="label">Raised by</span>
+                                                                                            <span className="data">{value}</span>
+                                                                                        </div>
+                                                                                    );
+                                                                                } else {
+                                                                                    return value;
+                                                                                }
+                                                                            },
+                                                                        },
                                                                         {
                                                                             accessor: 'user_name',
                                                                             title: 'Spoc Name',
@@ -7236,7 +7234,7 @@ const handleClear = async () => {
                                                                                             <span className="data">
                                                                                                 <button
                                                                                                     className="btn btn-danger datatable-icon danger"
-                                                                                                    onClick={() => handleReject(rowData, "hotel")} // Pass rowData to handleReject
+                                                                                                    onClick={() => handleReject(rowData, 'hotel')} // Pass rowData to handleReject
                                                                                                 >
                                                                                                     Reject
                                                                                                 </button>
@@ -7248,7 +7246,7 @@ const handleClear = async () => {
                                                                                         <div>
                                                                                             <button
                                                                                                 className="btn btn-danger danger"
-                                                                                                onClick={() => handleReject(rowData, "hotel")} // Pass rowData to handleReject
+                                                                                                onClick={() => handleReject(rowData, 'hotel')} // Pass rowData to handleReject
                                                                                             >
                                                                                                 Reject
                                                                                             </button>
@@ -7394,38 +7392,38 @@ const handleClear = async () => {
                                                                             },
                                                                         },
                                                                         {
-                                                            accessor: 'created_type',
-                                                            title: 'Raised by',
-                                                            sortable: true,
-                                                            render: (row) => {
-                                                                const isMobileView = window.innerWidth <= 768;
-                                                                let value = row.created_type || 'NA';
+                                                                            accessor: 'created_type',
+                                                                            title: 'Raised by',
+                                                                            sortable: true,
+                                                                            render: (row) => {
+                                                                                const isMobileView = window.innerWidth <= 768;
+                                                                                let value = row.created_type || 'NA';
 
-                                                                if (typeof value === 'string') {
-                                                                    const lowerValue = value.toLowerCase();
-                                                                    if (lowerValue === 'taxivaxi') {
-                                                                        value = 'Cotrav (offline)';
-                                                                    } else if (lowerValue === 'employee') {
-                                                                        value = 'Employee (online)';
-                                                                    } else if (lowerValue === 'spoc') {
-                                                                        value = 'Spoc (online)';
-                                                                    } else {
-                                                                        value = capitalizeFirstLetter(value); // fallback with formatting
-                                                                    }
-                                                                }
+                                                                                if (typeof value === 'string') {
+                                                                                    const lowerValue = value.toLowerCase();
+                                                                                    if (lowerValue === 'taxivaxi') {
+                                                                                        value = 'Cotrav (offline)';
+                                                                                    } else if (lowerValue === 'employee') {
+                                                                                        value = 'Employee (online)';
+                                                                                    } else if (lowerValue === 'spoc') {
+                                                                                        value = 'Spoc (online)';
+                                                                                    } else {
+                                                                                        value = capitalizeFirstLetter(value); // fallback with formatting
+                                                                                    }
+                                                                                }
 
-                                                                if (isMobileView) {
-                                                                    return (
-                                                                        <div className="table-row">
-                                                                            <span className="label">Raised by</span>
-                                                                            <span className="data">{value}</span>
-                                                                        </div>
-                                                                    );
-                                                                } else {
-                                                                    return value;
-                                                                }
-                                                            },
-                                                        },
+                                                                                if (isMobileView) {
+                                                                                    return (
+                                                                                        <div className="table-row">
+                                                                                            <span className="label">Raised by</span>
+                                                                                            <span className="data">{value}</span>
+                                                                                        </div>
+                                                                                    );
+                                                                                } else {
+                                                                                    return value;
+                                                                                }
+                                                                            },
+                                                                        },
                                                                         {
                                                                             accessor: 'user_name',
                                                                             title: 'Spoc Name',
@@ -7756,38 +7754,38 @@ const handleClear = async () => {
                                                                             },
                                                                         },
                                                                         {
-                                                            accessor: 'created_type',
-                                                            title: 'Raised by',
-                                                            sortable: true,
-                                                            render: (row) => {
-                                                                const isMobileView = window.innerWidth <= 768;
-                                                                let value = row.created_type || 'NA';
+                                                                            accessor: 'created_type',
+                                                                            title: 'Raised by',
+                                                                            sortable: true,
+                                                                            render: (row) => {
+                                                                                const isMobileView = window.innerWidth <= 768;
+                                                                                let value = row.created_type || 'NA';
 
-                                                                if (typeof value === 'string') {
-                                                                    const lowerValue = value.toLowerCase();
-                                                                    if (lowerValue === 'taxivaxi') {
-                                                                        value = 'Cotrav (offline)';
-                                                                    } else if (lowerValue === 'employee') {
-                                                                        value = 'Employee (online)';
-                                                                    } else if (lowerValue === 'spoc') {
-                                                                        value = 'Spoc (online)';
-                                                                    } else {
-                                                                        value = capitalizeFirstLetter(value); // fallback with formatting
-                                                                    }
-                                                                }
+                                                                                if (typeof value === 'string') {
+                                                                                    const lowerValue = value.toLowerCase();
+                                                                                    if (lowerValue === 'taxivaxi') {
+                                                                                        value = 'Cotrav (offline)';
+                                                                                    } else if (lowerValue === 'employee') {
+                                                                                        value = 'Employee (online)';
+                                                                                    } else if (lowerValue === 'spoc') {
+                                                                                        value = 'Spoc (online)';
+                                                                                    } else {
+                                                                                        value = capitalizeFirstLetter(value); // fallback with formatting
+                                                                                    }
+                                                                                }
 
-                                                                if (isMobileView) {
-                                                                    return (
-                                                                        <div className="table-row">
-                                                                            <span className="label">Raised by</span>
-                                                                            <span className="data">{value}</span>
-                                                                        </div>
-                                                                    );
-                                                                } else {
-                                                                    return value;
-                                                                }
-                                                            },
-                                                        },
+                                                                                if (isMobileView) {
+                                                                                    return (
+                                                                                        <div className="table-row">
+                                                                                            <span className="label">Raised by</span>
+                                                                                            <span className="data">{value}</span>
+                                                                                        </div>
+                                                                                    );
+                                                                                } else {
+                                                                                    return value;
+                                                                                }
+                                                                            },
+                                                                        },
                                                                         // { accessor: 'ass_code', title: 'Assessment Code', sortable: true , render: (row) => {
                                                                         //     const isMobileView = window.innerWidth <= 768;
                                                                         //     if (isMobileView) {
