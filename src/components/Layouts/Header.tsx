@@ -836,7 +836,7 @@ const Header: React.FC = () => {
                                         </div>
                                     </NavLink>
                                 </li>
-                                {/* {Admin_id &&(
+                                 {/* {Admin_id &&(
                     <li className="menu nav-item relative">
                     <NavLink to="/Admin/Meals" className="nav-link">
                         <div className="flex items-center">
@@ -845,17 +845,22 @@ const Header: React.FC = () => {
                         </div>
                     </NavLink>
                 </li>
-            )}
-            {Admin_id &&(
-                    <li className="menu nav-item relative">
-                    <NavLink to="/Admin/Water-Bottel-Booking" className="nav-link">
-                        <div className="flex items-center">
-                        <FontAwesomeIcon icon={faBottleWater} style={{width:'13px'}} className="nav-icon-color shrink-0 " />
-                        <span className="px-1 test nav-color">{t('Water Bottle')}</span>
-                        </div>
-                    </NavLink>
-                </li>
             )} */}
+            {Admin_id === '1' &&(
+                    <li className={`menu nav-item relative ${selected === '/Admin/WaterBottle' ? 'active-nav-item' : ''}`} onClick={() => handleSelect('/Admin/WaterBottle')}>
+                                    <NavLink to="/Admin/WaterBottle" className="nav-link">
+                                        <div className="flex items-center">
+                                            <FontAwesomeIcon
+                                                icon={faBottleWater}
+                                                style={{ width: '13px' }}
+                                                className={`nav-icon-color shrink-0 ${selected === '/Admin/WaterBottle' ? 'active-icon-color' : ''}`}
+                                            />
+                                            <span className={`px-1 test nav-color ${selected === '/Admin/WaterBottle' ? 'active-text-color' : ''}`}>{t('Water Bottle')}</span>
+                                        </div>
+                                    </NavLink>
+                                </li>
+            )} 
+                
 
                                 <li className={`menu nav-item relative ${selected === '/Admin/Bills' ? 'active-nav-item' : ''}`} onClick={() => handleSelect('/Admin/Bills')}>
                                     <NavLink to="/Admin/Bills" className="nav-link">
